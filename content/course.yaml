@@ -1,0 +1,179 @@
+title: "15.401 Managerial Finance"
+term: "Fall 2026 · Sections C, D & E"
+tagline: "Every topic on the syllabus, explained from first principles: why it matters, how it works, and lots of exam-style practice. Section drills, chapter exams and full practice midterms and finals."
+final: "2026-12-17"
+final_note: "Thu Dec 17, 1:30–4:30pm · cumulative, weighted toward Part B (end) and Part C · two double-sided formula sheets + calculator"
+
+parts:
+  - id: intro
+    label: "Introduction"
+    title: "Foundations"
+    chapters: [introduction]
+  - id: A
+    label: "Part A"
+    title: "Valuing an Asset, a Project, or a Company"
+    note: "Taha Choukhmane · first half (midterm)"
+    chapters: [npv, capital-budgeting]
+  - id: B
+    label: "Part B"
+    title: "Raising Capital"
+    note: "Stocks, bonds and startups (first half) · capital structure (second half — on the final)"
+    chapters: [stocks, bonds, bond-risk, startups, capital-structure]
+  - id: C
+    label: "Part C"
+    title: "Managing Risk"
+    note: "Jérôme Taillard · second half — the heaviest weight on the final"
+    chapters: [risk-statistics, portfolios, capm, capm-evidence, risk-management, forwards-futures, options, option-pricing]
+  - id: cases
+    label: "Cases"
+    title: "Case Studies"
+    note: "Tottenham Hotspur, Strava, Buffett's bid for Media General — the concepts each case exercises"
+    chapters: [cases]
+
+# Official syllabus (15.401 C/D/E Fall 2026) — every topic & bullet, mapped to where it is taught.
+syllabus:
+  - topic: "Introduction to Finance and Course Overview"
+    part: "Introduction"
+    bmae: "Chap. 1"
+    sessions: ["9/9 Introduction"]
+    lectures: ["L1 (recap slides)", "L8 s.7–8"]
+    bullets:
+      - text: "Big picture: finance from the user's perspective (households, businesses, financial markets and institutions)."
+        covered_by: [introduction/users-of-finance]
+      - text: "Fundamental principles of finance: money today vs. tomorrow, risk aversion, absence of arbitrage, incentives for crowdsourcing and collaboration."
+        covered_by: [introduction/four-principles, introduction/users-of-finance]
+  - topic: "Net Present Value"
+    part: "Part A"
+    bmae: "Chap. 2"
+    sessions: ["9/14 Net Present Value"]
+    lectures: ["L1", "L2 s.3–20"]
+    bullets:
+      - text: "Present value vs. future value, annuities, perpetuities."
+        covered_by: [npv/time-value, npv/npv-rule, npv/future-value, npv/perpetuities, npv/annuities]
+      - text: "Applications to mortgages, refinancing, basic financial projections for business plans."
+        covered_by: [npv/mortgages, npv/valuing-a-business]
+      - text: "Real vs. nominal cash flows."
+        covered_by: [npv/real-nominal]
+  - topic: "Capital Budgeting"
+    part: "Part A"
+    bmae: "Chap. 5, 6"
+    sessions: ["9/16 Capital Budgeting 1", "9/21 Capital Budgeting 2", "9/28 Case 1: Tottenham"]
+    lectures: ["L2 s.21–41", "L3"]
+    bullets:
+      - text: "NPV rule, cash flow, calculations, discount rates."
+        covered_by: [capital-budgeting/npv-rule-in-practice, capital-budgeting/free-cash-flow, capital-budgeting/working-capital, capital-budgeting/project-valuation]
+      - text: "Alternatives to NPV: payback period, IRR."
+        covered_by: [capital-budgeting/irr, capital-budgeting/payback-pi, capital-budgeting/in-practice]
+  - topic: "Stocks"
+    part: "Part B"
+    bmae: "Chap. 4"
+    sessions: ["9/23 Stocks 1", "9/30 Stocks 2"]
+    lectures: ["L4", "Recitation W5 Stocks"]
+    bullets:
+      - text: "Equity markets."
+        covered_by: [stocks/equity-markets]
+      - text: "Discounted Cash Flow (DCF) method applied to stock valuation."
+        covered_by: [stocks/dcf-valuation, stocks/dividend-discount, stocks/growth-and-payout, stocks/multi-stage]
+  - topic: "Bonds"
+    part: "Part B"
+    bmae: "Chap. 3, 23, 24"
+    sessions: ["10/5 Bonds 1", "10/7 Bonds 2"]
+    lectures: ["L5", "L6", "Recitation W5 Bonds"]
+    bullets:
+      - text: "Fixed-income markets."
+        covered_by: [bonds/fixed-income-markets, bond-risk/default-risk]
+      - text: "Term structure of interest rates."
+        covered_by: [bonds/zero-coupon, bonds/term-structure]
+      - text: "Properties of bond prices and market conventions."
+        covered_by: [bonds/coupon-bonds, bonds/ytm, bond-risk/interest-rate-risk, bond-risk/duration, bond-risk/immunization, bond-risk/inflation-risk]
+  - topic: "Financing a Start-Up"
+    part: "Part B"
+    bmae: "Chap. 15"
+    sessions: ["10/13 Financing a Startup", "11/9 Case 2: Strava"]
+    lectures: ["L7", "L20 s.21–22"]
+    bullets:
+      - text: "Venture capital financing, term sheets, dilution, staging, convertible securities, covenants, valuation by multiples."
+        covered_by: [startups/vc-financing, startups/dilution, startups/term-sheet-staging, startups/convertibles-covenants, startups/multiples, cases/strava]
+  - topic: "Capital Structure"
+    part: "Part B"
+    bmae: "Chap. 17"
+    sessions: ["10/21 Capital structure"]
+    lectures: ["L9", "L10 s.3–12"]
+    bullets:
+      - text: "Weighted average cost of capital."
+        covered_by: [capital-structure/leverage-and-risk, capital-structure/modigliani-miller, capital-structure/tax-shield, capital-structure/wacc, capital-structure/distress-tradeoff, capital-structure/levering-beta, cases/buffett]
+  - topic: "Diversification"
+    part: "Part C"
+    bmae: "Chap. 7"
+    sessions: ["11/2 Diversification 1", "11/4 Diversification 2"]
+    lectures: ["L10–11"]
+    bullets:
+      - text: "Systematic and idiosyncratic risks."
+        covered_by: [risk-statistics/why-diversify, risk-statistics/return-moments, risk-statistics/historical-returns, risk-statistics/covariance-beta, portfolios/limits-of-diversification]
+      - text: "Portfolio optimization."
+        covered_by: [portfolios/two-asset, portfolios/shorting-riskfree, portfolios/efficient-frontier, portfolios/tangency]
+  - topic: "Risk and Return"
+    part: "Part C"
+    bmae: "Chap. 8"
+    sessions: ["11/16 Risks and Returns 1", "11/18 Risks and Returns 2", "11/23 Case 3: Buffett"]
+    lectures: ["L13–14", "Recitation Risk & Returns"]
+    bullets:
+      - text: "Applications of the CAPM."
+        covered_by: [capm/market-portfolio, capm/capm-sml, capm/estimating-beta, capm/cost-of-capital, cases/buffett]
+      - text: "Empirical evidence and extensions of the CAPM."
+        covered_by: [capm/estimating-beta, capm-evidence/evaluating-managers, capm-evidence/no-free-lunch, capm-evidence/limits-of-capm, capm-evidence/factor-models]
+  - topic: "Hedging Basics: Futures and Forwards"
+    part: "Part C"
+    bmae: "Chap. 26"
+    sessions: ["11/30 Hedging Basics: Futures and Forwards"]
+    lectures: ["L16"]
+    bullets:
+      - text: "Why (and when) firms should manage risk; risk-management tools."
+        covered_by: [risk-management/why-hedge, risk-management/tools]
+      - text: "Forward and futures contracts: payoffs, no-arbitrage pricing, hedging."
+        covered_by: [forwards-futures/forward-contracts, forwards-futures/forward-pricing, forwards-futures/speculation-leverage, forwards-futures/futures, forwards-futures/hedging-with-forwards]
+  - topic: "Options"
+    part: "Part C"
+    bmae: "Chap. 20–22"
+    sessions: ["12/2 Options 1", "12/7 Options 2"]
+    lectures: ["L17", "L18/L19"]
+    bullets:
+      - text: "Basic properties of options: payoff diagrams."
+        covered_by: [options/option-basics, options/payoffs-profits, options/hedging-strategies, options/speculative-strategies]
+      - text: "Black-Scholes formula, binomial option pricing."
+        covered_by: [option-pricing/put-call-parity, option-pricing/binomial-one-period, option-pricing/binomial-multi-period, option-pricing/black-scholes, option-pricing/implied-volatility]
+      - text: "Real options."
+        covered_by: [options/options-everywhere, option-pricing/real-options]
+  - topic: "Final Review"
+    part: "Conclusion"
+    sessions: ["12/9 Final Review"]
+    lectures: ["L20"]
+    bullets:
+      - text: "Cumulative review; open topics for next courses: optimal capital structure, the price of risk, the cost of derivatives, portfolio management."
+        covered_by: [capital-structure/distress-tradeoff, capm-evidence/factor-models, option-pricing/implied-volatility]
+
+schedule:
+  - { date: "9/9", topic: "Introduction", who: "Choukhmane", chapter: introduction }
+  - { date: "9/14", topic: "Net Present Value", who: "Choukhmane", chapter: npv }
+  - { date: "9/16", topic: "Capital Budgeting 1", who: "Choukhmane", chapter: capital-budgeting }
+  - { date: "9/21", topic: "Capital Budgeting 2 (PSet 1 due)", who: "Choukhmane", chapter: capital-budgeting }
+  - { date: "9/23", topic: "Stocks 1", who: "Choukhmane", chapter: stocks }
+  - { date: "9/28", topic: "Case 1: Tottenham", who: "Choukhmane", chapter: cases/tottenham }
+  - { date: "9/30", topic: "Stocks 2", who: "Choukhmane", chapter: stocks }
+  - { date: "10/5", topic: "Bonds 1", who: "Choukhmane", chapter: bonds }
+  - { date: "10/7", topic: "Bonds 2", who: "Choukhmane", chapter: bond-risk }
+  - { date: "10/13", topic: "Financing a Startup", who: "Choukhmane", chapter: startups }
+  - { date: "10/14", topic: "Midterm review (PSet 2 due)", who: "Choukhmane", chapter: "" }
+  - { date: "10/19", topic: "In-class midterm exam", who: "", chapter: "" }
+  - { date: "10/21", topic: "Capital structure", who: "Taillard", chapter: capital-structure }
+  - { date: "11/2", topic: "Diversification 1", who: "Taillard", chapter: risk-statistics }
+  - { date: "11/4", topic: "Diversification 2", who: "Taillard", chapter: portfolios }
+  - { date: "11/9", topic: "Case 2: Strava", who: "Taillard", chapter: cases/strava }
+  - { date: "11/16", topic: "Risk and Returns 1", who: "Taillard", chapter: capm }
+  - { date: "11/18", topic: "Risk and Returns 2", who: "Taillard", chapter: capm-evidence }
+  - { date: "11/23", topic: "Case 3: Buffett's bid for Media General", who: "Taillard", chapter: cases/buffett }
+  - { date: "11/30", topic: "Hedging basics: futures and forwards", who: "Taillard", chapter: forwards-futures }
+  - { date: "12/2", topic: "Options 1", who: "Taillard", chapter: options }
+  - { date: "12/7", topic: "Options 2", who: "Taillard", chapter: option-pricing }
+  - { date: "12/9", topic: "Final review", who: "Taillard", chapter: "" }
+  - { date: "12/17", topic: "Final exam (1:30–4:30pm)", who: "", chapter: "" }
