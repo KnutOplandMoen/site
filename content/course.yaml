@@ -53,7 +53,7 @@ syllabus:
       - text: "Applications to mortgages, refinancing, basic financial projections for business plans."
         covered_by: [npv/mortgages, npv/valuing-a-business]
       - text: "Real vs. nominal cash flows."
-        covered_by: [npv/real-nominal]
+        covered_by: [npv/real-nominal, bond-risk/inflation-risk]
   - topic: "Capital Budgeting"
     part: "Part A"
     bmae: "Chap. 5, 6"
@@ -61,7 +61,7 @@ syllabus:
     lectures: ["L2 s.21–41", "L3"]
     bullets:
       - text: "NPV rule, cash flow, calculations, discount rates."
-        covered_by: [capital-budgeting/npv-rule-in-practice, capital-budgeting/free-cash-flow, capital-budgeting/working-capital, capital-budgeting/project-valuation]
+        covered_by: [capital-budgeting/npv-rule-in-practice, capital-budgeting/free-cash-flow, capital-budgeting/working-capital, capital-budgeting/project-valuation, npv/time-value, cases/tottenham]
       - text: "Alternatives to NPV: payback period, IRR."
         covered_by: [capital-budgeting/irr, capital-budgeting/payback-pi, capital-budgeting/in-practice]
   - topic: "Stocks"
@@ -83,7 +83,7 @@ syllabus:
       - text: "Fixed-income markets."
         covered_by: [bonds/fixed-income-markets, bond-risk/default-risk]
       - text: "Term structure of interest rates."
-        covered_by: [bonds/zero-coupon, bonds/term-structure]
+        covered_by: [bonds/zero-coupon, bonds/coupon-bonds, bonds/term-structure]
       - text: "Properties of bond prices and market conventions."
         covered_by: [bonds/coupon-bonds, bonds/ytm, bond-risk/interest-rate-risk, bond-risk/duration, bond-risk/immunization, bond-risk/inflation-risk]
   - topic: "Financing a Start-Up"
@@ -109,9 +109,9 @@ syllabus:
     lectures: ["L10–11"]
     bullets:
       - text: "Systematic and idiosyncratic risks."
-        covered_by: [risk-statistics/why-diversify, risk-statistics/return-moments, risk-statistics/historical-returns, risk-statistics/covariance-beta, portfolios/limits-of-diversification]
+        covered_by: [risk-statistics/why-diversify, risk-statistics/covariance-beta, portfolios/limits-of-diversification, capm/estimating-beta]
       - text: "Portfolio optimization."
-        covered_by: [portfolios/two-asset, portfolios/shorting-riskfree, portfolios/efficient-frontier, portfolios/tangency]
+        covered_by: [risk-statistics/return-moments, risk-statistics/historical-returns, portfolios/two-asset, portfolios/shorting-riskfree, portfolios/efficient-frontier, portfolios/tangency]
   - topic: "Risk and Return"
     part: "Part C"
     bmae: "Chap. 8"
@@ -119,7 +119,7 @@ syllabus:
     lectures: ["L13–14", "Recitation Risk & Returns"]
     bullets:
       - text: "Applications of the CAPM."
-        covered_by: [capm/market-portfolio, capm/capm-sml, capm/estimating-beta, capm/cost-of-capital, cases/buffett]
+        covered_by: [capm/market-portfolio, capm/capm-sml, capm/estimating-beta, capm/cost-of-capital, capital-structure/levering-beta, cases/buffett]
       - text: "Empirical evidence and extensions of the CAPM."
         covered_by: [capm/estimating-beta, capm-evidence/evaluating-managers, capm-evidence/no-free-lunch, capm-evidence/limits-of-capm, capm-evidence/factor-models]
   - topic: "Hedging Basics: Futures and Forwards"
@@ -150,7 +150,7 @@ syllabus:
     lectures: ["L20"]
     bullets:
       - text: "Cumulative review; open topics for next courses: optimal capital structure, the price of risk, the cost of derivatives, portfolio management."
-        covered_by: [capital-structure/distress-tradeoff, capm-evidence/factor-models, option-pricing/implied-volatility]
+        covered_by: [capital-structure/distress-tradeoff, capm/capm-sml, capm-evidence/factor-models, capm-evidence/evaluating-managers, option-pricing/implied-volatility]
 
 schedule:
   - { date: "9/9", topic: "Introduction", who: "Choukhmane", chapter: introduction }
