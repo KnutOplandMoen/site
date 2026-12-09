@@ -76,7 +76,8 @@ Two equations, two unknowns. Subtracting the second from the first (\(B_u = B_d\
 \[ a = \Delta = \frac{C_u - C_d}{S_u - S_d} \]
 \[ b = \frac{C_u - a\,S_u}{1+r} = \frac{C_d - a\,S_d}{1+r} \]
 By no arbitrage, the option costs what its replicating portfolio costs:
-\[ C_0 = a\,S_0 + b\,B_0 = a\,S_0 + b \quad (\text{since } B_0 = 1) \]
+\[ C_0 = a\,S_0 + b\,B_0 = a\,S_0 + b \]
+(using \(B_0 = 1\)).
 - \(a\): number of shares — the option's **delta** or **hedge ratio**;
 - \(b\): number of \$1 bonds; \(b < 0\) means **borrowing** \(|b|\) dollars today (repay \(|b|(1+r)\) next period);
 - \(r\): risk-free rate per period.
@@ -169,7 +170,8 @@ Same tree, \(K = \$50\). Price the European put by replication and check with pa
 ::: solution Show the solution
 \(P_u = 0\), \(P_d = 25\).
 \[ 75a + 1.1b = 0, \qquad 25a + 1.1b = 25 \]
-\[ \Rightarrow\; 50a = -25,\quad a = -0.5,\quad b = \frac{0 + 0.5 \times 75}{1.1} = 34.09. \]
+\[ \Rightarrow\; 50a = -25,\quad a = -0.5 \]
+\[ b = \frac{0 + 0.5 \times 75}{1.1} = 34.09. \]
 \(P_0 = -0.5 \times 50 + 34.09 = \$9.09\): **short ½ share and lend \$34.09**.
 Parity check: \(13.64 + 50/1.1 - 50 = 9.09\) ✓.
 :::
@@ -215,7 +217,8 @@ Price the call.
 
 ::: solution Show the solution
 \(C_u = 60 - 50 = 10\), \(C_d = 0\).
-\[ a = \frac{10 - 0}{60 - 40} = 0.5, \qquad b = \frac{0 - 0.5 \times 40}{1.1} = -18.18 \]
+\[ a = \frac{10 - 0}{60 - 40} = 0.5 \]
+\[ b = \frac{0 - 0.5 \times 40}{1.1} = -18.18 \]
 \[ C_0 = 0.5 \times 50 - 18.18 = \$6.82. \]
 With \$75/\$25 moves the call was worth \$13.64; with \$60/\$40 moves it is worth only \$6.82. In both trees the call
 pays nothing in the down state, so the bigger drop to \$25 costs the call holder nothing. The bigger rise to \$75,

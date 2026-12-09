@@ -51,7 +51,7 @@
   answer: 0
   solution: |
     \(8{,}000(1+r)^4 = 10{,}000\), so
-    \[ r = \left(\frac{10{,}000}{8{,}000}X)^{1/4} - 1 = 1.25^{0.25} - 1 = 5.74\%. \]
+    \[ r = \left(\frac{10{,}000}{8{,}000}\right)^{1/4} - 1 = 1.25^{0.25} - 1 = 5.74\%. \]
     - "6.25%" is the shortcut \(25\%/4\). It ignores compounding and overstates the annual rate.
     - "25%" is the total return over four years, not an annual rate.
     - "4.56%" takes the fifth root, i.e. counts five years instead of four.

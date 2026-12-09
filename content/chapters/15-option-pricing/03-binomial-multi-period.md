@@ -53,7 +53,8 @@ At a node with stock price \(S\), whose two successor nodes have stock prices \(
 
 **Node u** (\(S = 75\)): replicate \((62.5, 0)\):
 \[ 112.5a + 1.1b = 62.5,\quad 37.5a + 1.1b = 0 \]
-\[ \Rightarrow\; a = \frac{62.5}{75} = 0.8333,\quad b = \frac{-0.8333 \times 37.5}{1.1} = -28.41 \]
+\[ \Rightarrow\; a = \frac{62.5}{75} = 0.8333 \]
+\[ b = \frac{-0.8333 \times 37.5}{1.1} = -28.41 \]
 \(C_u = 0.8333 \times 75 - 28.41 = \$34.09\).
 
 **Node d** (\(S = 25\)): replicate \((0, 0)\): \(a = 0\), \(b = 0\), \(C_d = \$0\). (The call is dead: even an up move
@@ -61,7 +62,8 @@ only gets the stock to \$37.50 < \$50.)
 
 **Node 0** (\(S = 50\)): replicate \((C_u, C_d) = (34.09, 0)\):
 \[ 75a + 1.1b = 34.09,\quad 25a + 1.1b = 0 \]
-\[ \Rightarrow\; a = \frac{34.09}{50} = 0.6818,\quad b = \frac{-0.6818 \times 25}{1.1} = -15.50 \]
+\[ \Rightarrow\; a = \frac{34.09}{50} = 0.6818 \]
+\[ b = \frac{-0.6818 \times 25}{1.1} = -15.50 \]
 \(C_0 = 0.6818 \times 50 - 15.50 = 34.09 - 15.50 = \$18.60\) (exactly \$18.595; L18 s.40 shows \$18.59). The slides
 round \(a\) to 0.68 — keep four decimals when you multiply, or \(0.68 \times 50 - 15.50\) gives a misleading \$18.50.
 
