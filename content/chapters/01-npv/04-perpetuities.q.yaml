@@ -177,7 +177,7 @@
   choices:
     - At the date of the first payment
     - One period before the first payment
-    - At \(t = 0\), whatever the date of the first payment
+    - 'At \(t = 0\), whatever the date of the first payment'
     - One period after the first payment
   answer: 1
   solution: |

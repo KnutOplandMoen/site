@@ -59,8 +59,8 @@ three years, so the two are equivalent at a 5% exchange rate.
 
 ::: definition Discount rate
 The discount rate \(r\) is the number such that you are **indifferent between $1 today and $\((1+r)\) one period
-from now** (L1 s.21). The course uses four names for it interchangeably: **discount rate, expected rate of return,
-required rate of return, cost of capital**.
+from now** (L1 s.21). The course uses four names for it interchangeably (L1 s.20): **discount rate, expected rate of
+return, required rate of return, cost of capital**.
 :::
 
 A few remarks from the lecture (L1 s.21):

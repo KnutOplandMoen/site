@@ -14,16 +14,23 @@
   tags: [terminal-value]
 
 - id: npv-valuing-a-business-02
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    Continuing: what is that $1,700M terminal value at \(t = 5\) worth today, at 8%? (in $ millions, 2 decimals)
-  answer: 1156.99
-  unit: '$M'
-  tol: '0.1%'
+    A firm's terminal value at \(t = 5\) is $1,700M (computed from year-6 cash flow of $102M, growing 2%, at 8%). What is
+    it worth today, at 8%?
+  choices:
+    - '$1,156.99M'
+    - '$1,071.29M'
+    - '$1,700.00M'
+    - '$1,134.31M'
+  answer: 0
   solution: |
     \(1{,}700/1.08^5 = 1{,}700/1.469328 = \$1{,}156.99\)M. Discount by \(N = 5\) periods, not 6. \(TV_5\) is already a
     date-5 value.
+    - $1,071.29M discounts six periods because the first cash flow in the TV is at \(t = 6\), double-counting a year.
+    - $1,700.00M forgets that the TV is a future value.
+    - $1,134.31M discounts correctly but starts from the wrong TV, \(CF_5/(r-g) = 100/0.06\).
   source: 'L8 s.10'
   tags: [terminal-value, timing]
 
@@ -118,8 +125,8 @@
     What is wrong?
   choices:
     - Nothing. This is the standard method.
-    - She should use \(CF_5 = CF_4(1+g)\) in the numerator and discount by \((1+r)^4\).
-    - She should use \(CF_4\) in the numerator but discount by \((1+r)^3\).
+    - 'She should use \(CF_5 = CF_4(1+g)\) in the numerator and discount by \((1+r)^4\).'
+    - 'She should use \(CF_4\) in the numerator but discount by \((1+r)^3\).'
     - She should not discount the terminal value, since it is already a present value.
   answer: 1
   solution: |
@@ -176,17 +183,21 @@
   tags: [terminal-value]
 
 - id: npv-valuing-a-business-11
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     A mature firm's enterprise value is $1,000M. Its free cash flow next year is expected to be $40M and to grow at a
-    constant rate forever. The discount rate is 9%. What long-run growth rate does this value imply? (in %)
-  answer: 5
-  unit: '%'
-  tol: 0.01
+    constant rate forever. The discount rate is 9%. What long-run growth rate does this value imply?
+  choices:
+    - '5%'
+    - '4%'
+    - '13%'
+    - '9%'
+  answer: 0
   solution: |
     \(1{,}000 = 40/(0.09 - g) \Rightarrow 0.09 - g = 0.04 \Rightarrow g = 5\%\). Backing out implied growth is a quick sanity check
-    on a market price.
+    on a market price. 4% is the cash-flow yield \(r - g\), not \(g\); 13% adds instead of subtracting; and \(g = 9\% = r\)
+    would make the value infinite.
   tags: [growing-perpetuity, implied-growth]
 
 - id: npv-valuing-a-business-12
@@ -236,17 +247,191 @@
   tags: [ev-equity]
 
 - id: npv-valuing-a-business-14
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     In the lecture's Tesla mini-case (Scenario 1), the DCF enterprise value is about $118.8 billion. Tesla had about
-    $44.1 billion of cash and $14.7 billion of debt. What equity value does this imply? (in $ billions, 1 decimal)
-  answer: 148.2
-  unit: '$bn'
-  tol: 0.1
+    $44.1 billion of cash and $14.7 billion of debt. What equity value does this imply?
+  choices:
+    - '$148.2 billion'
+    - '$89.4 billion'
+    - '$118.8 billion'
+    - '$177.6 billion'
+  answer: 0
   solution: |
     \(118.8 + 44.1 - 14.7 = \$148.2\)bn, far below Tesla's market capitalization of over $1 trillion at the time. The
     market was pricing in much more optimistic cash flows than Scenario 1. Details in
     [DCF valuation](/ch/stocks/dcf-valuation/).
+
+    ($89.4bn subtracts cash and adds debt, the reverse of the rule; $118.8bn ignores both; $177.6bn adds both.)
   source: 'L4 s.37–39'
   tags: [ev-equity, tesla]
+
+- id: npv-valuing-a-business-15
+  type: group
+  difficulty: 3
+  prompt: |
+    (Find the error.) An analyst values a firm with forecast free cash flows ($ millions) of 10, 12, 14, 15 and 16 in
+    years 1–5. After year 5, free cash flow grows 3% per year forever, and the discount rate is 9%. The analyst's
+    spreadsheet computes the PV of years 1–5 as $51.11M, then a terminal value of \(16/(0.09 - 0.03) = \$266.67\)M, which
+    it discounts by \(1.09^6\) "because the terminal value starts in year 6". The result is an EV of $210.11M.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the correct terminal value at \(t = 5\)? (in $ millions, 2 decimals)'
+      answer: 274.67
+      unit: '$M'
+      tol: '0.1%'
+      solution: |
+        The TV's first cash flow is \(CF_6 = 16 \times 1.03 = 16.48\):
+        \(TV_5 = 16.48/(0.09 - 0.03) = \$274.67\)M. The analyst used \(CF_5\) in the numerator.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the correct enterprise value? (in $ millions, 2 decimals)'
+      answer: 229.62
+      unit: '$M'
+      tol: '0.1%'
+      solution: |
+        \(TV_5\) is a value at \(t = 5\) (one period before its first cash flow), so discount it **five** periods:
+        \(274.67/1.09^5 = 274.67/1.538624 = 178.51\). \(EV = 51.11 + 178.51 = \$229.62\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: 'By how much does the analyst understate the enterprise value? (in $ millions, 2 decimals)'
+      answer: 19.51
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        \(229.62 - 210.11 = \$19.51\)M, about 8.5% of the value. Both mistakes push the same way: the numerator is one
+        year of growth too small (−2.9% on the TV) and the extra discounting year removes another 8.3% of the TV's PV.
+        Fixing only one of them leaves an error of $5.19M or $14.73M.
+  source: 'L8 s.10'
+  tags: [terminal-value, timing]
+
+- id: npv-valuing-a-business-16
+  type: group
+  difficulty: 3
+  prompt: |
+    A firm's planning team forecasts free cash flow **in today's dollars** (real): $50M, $52M and $54M in years 1–3.
+    After year 3, real free cash flow grows 1% per year forever. Expected inflation is 2% per year, and investors'
+    (nominal) required return is 8.12%.
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which discount rate goes with these forecasts?'
+      choices:
+        - '6% real, since \(1.0812/1.02 - 1 = 6\%\)'
+        - '8.12%, the investors'' required return'
+        - '10.12%, the nominal rate plus inflation'
+        - '7.12%, the nominal rate minus real growth'
+      answer: 0
+      solution: |
+        The forecasts are real, so they need a real rate: \(1.0812/1.02 - 1 = 6.00\%\). Discounting real forecasts at
+        8.12% would charge them for inflation they do not contain.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the enterprise value today? (in $ millions, 2 decimals)'
+      answer: 1054.65
+      unit: '$M'
+      tol: '0.1%'
+      solution: |
+        Everything in real terms at 6%. Explicit period: \(50/1.06 + 52/1.06^2 + 54/1.06^3 = 47.17 + 46.28 + 45.34 = 138.79\).
+        Terminal value at \(t = 3\) with **real** growth: \(TV_3 = 54 \times 1.01/(0.06 - 0.01) = 54.54/0.05 = 1{,}090.80\),
+        worth \(1{,}090.80/1.06^3 = 915.86\) today. \(EV = 138.79 + 915.86 = \$1{,}054.65\)M.
+        Mixing real forecasts with the nominal 8.12% would give only about $740M.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"Inflating the forecasts to nominal dollars (\(50 \times 1.02\), \(52 \times 1.02^2\), \(54 \times 1.02^3\)), using
+        nominal long-run growth \(1.01 \times 1.02 - 1 = 3.02\%\) and discounting at 8.12% gives the same enterprise value."**
+      answer: true
+      solution: |
+        True. Each nominal cash flow is the real one times \((1.02)^t\), and each nominal discount factor is the real one
+        times \((1.02)^t\), so every term is unchanged, including the terminal value
+        (\(r_{nom} - g_{nom} = 1.0812 - 1.0302 = 0.051 = 0.05 \times 1.02\)). Both routes give $1,054.65M, as long as each is
+        internally consistent.
+  tags: [terminal-value, consistency, real-nominal]
+
+- id: npv-valuing-a-business-17
+  type: multi
+  difficulty: 3
+  prompt: |
+    Which of the following mistakes would make a DCF value **too high**? Select all that apply.
+  choices:
+    - 'Discounting the terminal value \(TV_N\) by \(N - 1\) periods instead of \(N\)'
+    - 'Using \(CF_N\) instead of \(CF_{N+1}\) in the numerator of the terminal value'
+    - Computing equity value as enterprise value plus debt (instead of minus debt)
+    - Using a nominal long-run growth rate with real cash flows and a real discount rate
+    - 'Discounting the terminal value by \(N + 1\) periods instead of \(N\)'
+  answer: [0, 2, 3]
+  solution: |
+    Too high:
+    - Too few discounting periods inflates the PV of the TV.
+    - Adding debt instead of subtracting it overstates equity (Equity = EV + cash − debt, L8 s.11).
+    - A nominal \(g\) against a real \(r\) shrinks \(r - g\) and inflates the TV.
+
+    Too low: using \(CF_N\) (one year of growth missing) and discounting the TV one period too many both understate the
+    value.
+  tags: [terminal-value, ev-equity, timing]
+
+- id: npv-valuing-a-business-18
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Holding the explicit forecast and the discount rate fixed, a higher long-run growth rate raises the share of
+    enterprise value that comes from the terminal value."**
+  answer: true
+  solution: |
+    True. A higher \(g\) raises \(TV_N = CF_{N+1}/(r - g)\) (and its PV) while the PV of the explicit forecast is unchanged,
+    so the terminal value becomes an even larger fraction of EV. In the 20, 24, 27, 30 example at 10%, raising \(g\) from
+    2.5% to 3.5% lifts the TV's share from 78.0% to 80.5%.
+  tags: [terminal-value, sensitivity]
+
+- id: npv-valuing-a-business-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A mature firm's enterprise value in the market is $1,500M. Next year's free cash flow is expected to be $60M, and the
+    discount rate is 8%. You believe the firm can grow at only 2% per year forever. What do you conclude?
+  choices:
+    - The market prices in 4% perpetual growth; at your 2% the firm is worth $1,000M, so the market value looks too high
+    - The market prices in 4% perpetual growth; at your 2% the firm is worth $3,000M, so the market value looks too low
+    - The market prices in 2% growth, so the market value is fair
+    - Implied growth cannot be computed without the firm's debt
+  answer: 0
+  solution: |
+    Implied growth: \(1{,}500 = 60/(0.08 - g) \Rightarrow 0.08 - g = 0.04 \Rightarrow g = 4\%\). At 2% the value would be
+    \(60/(0.08 - 0.02) = \$1{,}000\)M, below the market's $1,500M: by your estimate the market is too optimistic.
+    $3,000M uses \(60/0.02\), forgetting to subtract \(g\) from \(r\). Debt matters for going from EV to equity, not for
+    the EV itself.
+  tags: [growing-perpetuity, implied-growth]
+
+- id: npv-valuing-a-business-20
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A firm's free cash flow will be flat at $20M per year in years 1–3 while it restructures. From year 4 on, free cash
+    flow grows 4% per year forever (so year 4 is $20.8M). The discount rate is 10%. What is the enterprise value
+    today? (in $ millions, 2 decimals)
+  answer: 310.19
+  unit: '$M'
+  tol: '0.1%'
+  solution: |
+    Years 1–3, a level annuity: \(20 \times \frac{1}{0.10}\left(1 - 1.1^{-3}\right) = 20 \times 2.4869 = 49.74\).
+    Terminal value at \(t = 3\): \(TV_3 = 20.8/(0.10 - 0.04) = 346.67\), worth \(346.67/1.1^3 = 260.46\) today.
+    \[ EV = 49.74 + 260.46 = \$310.19\text{M}. \]
+    Discounting the TV four periods gives $286.52M, and using $20M instead of $20.8M in the TV gives $300.18M.
+  tags: [terminal-value, annuity]
+
+- id: npv-valuing-a-business-21
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A firm whose free cash flow is negative in every year of a 5-year explicit forecast must have a negative
+    enterprise value."**
+  answer: false
+  solution: |
+    False. Young, fast-growing firms often invest heavily at first (negative FCF) and generate positive cash flows
+    later. If the cash flows from year 6 on are positive and large, the terminal value can more than offset the
+    negative early years. The Tesla mini-case and start-up valuations work exactly this way: most of the value sits in
+    the terminal value.
+  tags: [terminal-value]

@@ -438,9 +438,9 @@
   difficulty: 2
   prompt: 'Which of the following statements are correct? Select all that apply.'
   choices:
-    - The future value in \(T\) years of a cash flow today is \(CF_0(1+r)^T\).
+    - 'The future value in \(T\) years of a cash flow today is \(CF_0(1+r)^T\).'
     - At 6% vs 7% for 400 years, the value of the $24 paid for Manhattan differs by a factor of about 43.
-    - The future value of a stream of cash flows at date \(T\) equals its NPV today times \((1+r)^T\).
+    - 'The future value of a stream of cash flows at date \(T\) equals its NPV today times \((1+r)^T\).'
     - The effective annual rate of a loan equals its APR divided by the number of compounding periods per year.
     - Future values and present values can be added together as long as they come from the same project.
   answer: [0, 1, 2]

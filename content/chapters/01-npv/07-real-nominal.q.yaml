@@ -55,17 +55,23 @@
   tags: [deflating]
 
 - id: npv-real-nominal-05
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     (Like the lecture's Whopper example.) A burger cost $8.00 last year and $8.60 this year. You saved your money at 4%
-    nominal. By what percentage did your wealth change **in burgers**? (in %, 2 decimals; negative if it fell)
-  answer: -3.26
-  unit: '%'
-  tol: 0.01
+    nominal. By what percentage did your wealth change **in burgers**?
+  choices:
+    - '−3.26%'
+    - '−3.50%'
+    - '+4.00%'
+    - '−7.50%'
+  answer: 0
   solution: |
     Inflation (burger price) \(= 8.60/8.00 - 1 = 7.5\%\). Real return \(= 1.04/1.075 - 1 = -3.26\%\). Your nominal wealth rose
     4%, but you can buy 3.26% fewer burgers.
+    - −3.50% is the approximation \(4\% - 7.5\%\), noticeably off when inflation is this high.
+    - +4.00% is the nominal return, measured in dollars rather than burgers.
+    - −7.50% forgets that your savings earned interest.
   source: 'L6 s.37 (variant)'
   tags: [fisher, real-wealth]
 
@@ -102,9 +108,9 @@
     quoted in nominal terms. Which approach is correct?
   choices:
     - Discount the forecasts at the nominal rate
-    - Discount the forecasts at the real rate \((1 + r_{nom})/(1 + i) - 1\)
+    - 'Discount the forecasts at the real rate \((1 + r_{nom})/(1 + i) - 1\)'
     - Discount the forecasts at the nominal rate plus inflation
-    - Discount at the real rate, then multiply the NPV by \((1+i)\)
+    - 'Discount at the real rate, then multiply the NPV by \((1+i)\)'
   answer: 1
   solution: |
     Real cash flows go with a real rate. The equivalent alternative is to inflate each cash flow by \((1+i)^t\) and
@@ -235,16 +241,20 @@
   tags: [fisher]
 
 - id: npv-real-nominal-15
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     The lecture describes McDonald's 4% growth as "2% inflation + 2% real growth". What is the **exact** nominal growth
-    rate implied by 2% real growth and 2% inflation? (in %, 2 decimals)
-  answer: 4.04
-  unit: '%'
-  tol: 0.005
+    rate implied by 2% real growth and 2% inflation?
+  choices:
+    - '4.04%'
+    - '4.00%'
+    - '2.00%'
+    - '0.04%'
+  answer: 0
   solution: |
     \((1.02)(1.02) - 1 = 4.04\%\). The "+" is the approximation, which ignores the cross term \(0.02 \times 0.02\).
+    2.00% is the real growth alone (forgetting inflation), and 0.04% is the cross term alone.
   source: 'L1 s.51'
   tags: [fisher, growth]
 
@@ -276,3 +286,178 @@
     False. The exact real rate is \(1.60/1.50 - 1 = 6.67\%\), while the approximation gives 10%. The neglected cross term
     \(r_{real} \times i\) is large when rates are large. Use \((1 + r_{nom})/(1 + i) - 1\).
   tags: [fisher]
+
+- id: npv-real-nominal-18
+  type: group
+  difficulty: 3
+  prompt: |
+    (Exam-style.) A union negotiates a pension that pays **$40,000 per year in today's dollars** (i.e. indexed to
+    inflation) for 20 years, with the first payment at \(t = 11\) and the last at \(t = 30\). Expected inflation is 2.5% per
+    year and the nominal discount rate is 6%.
+  parts:
+    - type: mcq
+      difficulty: 1
+      prompt: 'What is the exact real discount rate?'
+      choices:
+        - '3.41%'
+        - '3.50%'
+        - '8.65%'
+        - '2.50%'
+      answer: 0
+      solution: |
+        \(1.06/1.025 - 1 = 3.4146\%\). 3.50% is the approximation \(6\% - 2.5\%\), 8.65% multiplies instead of dividing,
+        and 2.50% is inflation.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the pension worth today? (in $, rounded to the nearest dollar)'
+      answer: 409514
+      unit: '$'
+      tol: '0.1%'
+      solution: |
+        The payments are constant in **real** terms, so use the real rate \(r = 3.4146\%\). A level annuity of 20 payments
+        starting at \(t = 11\) is valued by the formula at \(t = 10\):
+        \[ V_{10} = 40{,}000 \times \frac{1}{0.034146}\left(1 - 1.034146^{-20}\right) = 40{,}000 \times 14.3228 = \$572{,}913. \]
+        Discount 10 years at the real rate: \(572{,}913/1.034146^{10} = 572{,}913/1.39901 = \$409{,}514\).
+        Using the 3.5% approximation gives about $403,000, a 1.6% error.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How many (nominal) dollars will the first payment, at \(t = 11\), actually be? (in $, 2 decimals)'
+      answer: 52483.47
+      unit: '$'
+      tol: '0.1%'
+      solution: |
+        $40,000 in today's dollars, inflated for 11 years: \(40{,}000 \times 1.025^{11} = 40{,}000 \times 1.312087 = \$52{,}483.47\).
+        (Check: discounting the nominal stream, a growing annuity with first payment 52,483.47 and \(g = 2.5\%\), at 6%
+        gives the same $409,514.)
+    - type: mcq
+      difficulty: 3
+      prompt: |
+        A colleague values the pension by discounting $40,000 a year at the 6% nominal rate and gets $256,190. What went
+        wrong?
+      choices:
+        - 'He discounted real cash flows at a nominal rate, so inflation is removed although it was never added: the pension is undervalued'
+        - 'Nothing: 6% is the market rate, so his value is the right one'
+        - 'He should have discounted at 6% + 2.5% = 8.5%, because the pension is inflation-indexed'
+        - 'His value is too high, because nominal rates overstate the cost of time'
+      answer: 0
+      solution: |
+        $40,000 is a **real** amount. The 6% rate includes compensation for 2.5% inflation, which these real cash flows do
+        not contain, so his calculation penalizes inflation the payments never experience and undervalues the pension by
+        about $153,000. Either inflate the payments to nominal dollars and discount at 6%, or keep them real and discount
+        at the real rate. Adding inflation to the rate (8.5%) makes the mismatch worse.
+  tags: [consistency, annuity, deferred, inflation]
+
+- id: npv-real-nominal-19
+  type: group
+  difficulty: 2
+  prompt: |
+    (Like the lecture's Impossible Whopper, L6 s.37–39.) A burger costs $12.00 today and you have $600, so you can buy
+    50 burgers. You put the $600 in a savings account paying 4% nominal for one year. Burger-price inflation over the
+    year is equally likely to be 3%, 6% or 9%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'If burger inflation turns out to be 6%, how many burgers can you buy in one year? (2 decimals)'
+      answer: 49.06
+      unit: 'burgers'
+      tol: 0.02
+      solution: |
+        Wealth \(= 600 \times 1.04 = \$624\). Burger price \(= 12 \times 1.06 = \$12.72\). Burgers \(= 624/12.72 = 49.06\).
+        Your dollars grew by 4%, but your burgers fell by \(49.06/50 - 1 = -1.89\%\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'What are your real returns in the three inflation scenarios (3%, 6%, 9%)?'
+      choices:
+        - '+0.97%, −1.89%, −4.59%'
+        - '+1.00%, −2.00%, −5.00%'
+        - '+4.00% in every scenario'
+        - '−3.00%, −6.00%, −9.00%'
+      answer: 0
+      solution: |
+        \(1.04/1.03 - 1 = +0.97\%\), \(1.04/1.06 - 1 = -1.89\%\), \(1.04/1.09 - 1 = -4.59\%\). The approximation \(r_{nom} - i\) gives
+        the round numbers. The nominal return is a sure 4%, but the **real** return is risky: this is inflation risk
+        (L6 s.39). Ignoring the 4% interest gives minus the inflation rate.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"An inflation-indexed account paying a 1% real return would have given you exactly 50.5 burgers in each of the
+        three scenarios."**
+      answer: true
+      solution: |
+        True. An indexed account pays \((1.01)(1+i) - 1\) in nominal terms, so your dollars grow with the burger price
+        plus 1%. You can buy \(50 \times 1.01 = 50.5\) burgers whatever inflation turns out to be. Indexation (like TIPS)
+        removes inflation risk, at the cost of a lower expected nominal return in this example.
+  source: 'L6 s.37–39 (variant)'
+  tags: [fisher, inflation-risk, real-wealth]
+
+- id: npv-real-nominal-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A cash flow of $C (in today's dollars) per year forever, starting next year, can be valued either as \(C/r_{real}\),
+    or as a nominal growing perpetuity whose first payment is \(C(1+i)\), growing at inflation \(i\), discounted at the
+    nominal rate. The two values are identical."**
+  answer: true
+  solution: |
+    True. Nominal route: \(\frac{C(1+i)}{r_{nom} - i}\). Since \(1 + r_{nom} = (1 + r_{real})(1+i)\),
+    \(r_{nom} - i = r_{real}(1+i)\), so the nominal value is \(\frac{C(1+i)}{r_{real}(1+i)} = \frac{C}{r_{real}}\). Consistent
+    real and nominal valuations always agree. (Example: \(C = 100\), \(i = 2\%\), \(r_{nom} = 7.1\%\): \(r_{real} = 5\%\) and
+    both routes give $2,000.)
+  tags: [consistency, growing-perpetuity]
+
+- id: npv-real-nominal-21
+  type: multi
+  difficulty: 2
+  prompt: 'Which of the following statements are correct? Select all that apply.'
+  choices:
+    - '\(1 + r_{nominal} = (1 + r_{real})(1 + i)\)'
+    - Real cash flows must be discounted at a real rate, and nominal cash flows at a nominal rate.
+    - 'A nominal amount \(X\) received in \(T\) years has a purchasing power of \(X/(1+i)^T\) in today''s dollars.'
+    - If inflation is zero, a project's NPV equals the sum of its cash flows.
+    - A one-year nominal Treasury bill has no risk at all for an investor who cares about what her money can buy.
+  answer: [0, 1, 2]
+  solution: |
+    Correct: the Fisher relation (L6 s.38), the consistency rule, and deflating by \((1+i)^T\).
+
+    Wrong:
+    - Zero inflation does not make the discount rate zero. Real time value remains (Midterm S25 Q1a).
+    - The T-bill's nominal payoff is certain, but its real payoff depends on inflation: inflation risk (L6 s.39).
+  source: 'L6 s.38–39'
+  tags: [fisher, consistency, inflation-risk]
+
+- id: npv-real-nominal-22
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Sofia wants to retire in 30 years with savings worth **$1 million in today's dollars**. Inflation is expected to be
+    2% per year. She will make 30 equal **nominal** deposits at the end of each year (\(t = 1, \dots, 30\)) into an account
+    earning 7% nominal. How large must each deposit be? (in $, 2 decimals)
+  answer: 19175.8
+  unit: '$'
+  tol: '0.1%'
+  solution: |
+    Step 1, nominal target: \(1{,}000{,}000 \times 1.02^{30} = \$1{,}811{,}362\).
+    Step 2, level nominal deposits at 7%: \(X \times \frac{1.07^{30} - 1}{0.07} = 94.4608\,X = 1{,}811{,}362\), so
+    \[ X = \$19{,}175.80. \]
+    Ignoring inflation gives $10,586, which would leave her with only about 55% of the purchasing power she wants. Do not
+    mix: the deposits are level in **nominal** dollars, so they belong with the nominal rate and the nominal target.
+  source: 'Like Midterm S26 Q2b–c'
+  tags: [inflation, annuity, savings-target]
+
+- id: npv-real-nominal-23
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Your salary is $100,000 today and will grow 3% per year in nominal terms. Inflation is also 3% per year. In
+    10 years, what will your salary be in **today's dollars**?
+  choices:
+    - '$100,000'
+    - '$134,392'
+    - '$74,409'
+    - '$130,000'
+  answer: 0
+  solution: |
+    Nominal salary in 10 years: \(100{,}000 \times 1.03^{10} = \$134{,}392\). In today's dollars:
+    \(134{,}392/1.03^{10} = \$100{,}000\). Growing at the inflation rate means zero **real** growth. $134,392 is the
+    nominal amount, $74,409 deflates today's salary as if it were paid in 10 years, and $130,000 is simple growth.
+  tags: [deflating, inflation]

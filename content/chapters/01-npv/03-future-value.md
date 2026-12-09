@@ -80,7 +80,8 @@ for mortgages and credit cards, semiannually for some CDs and bonds. You must kn
 :::
 
 ::: formula Converting between APR and EAR
-With \(m\) compounding periods per year:
+With \(m\) compounding periods per year (the lecture only asks for APR → EAR, L1 s.66; the third formula, back from an
+EAR, is a convenience beyond the slides):
 \[ r_{\text{period}} = \frac{\text{APR}}{m}, \qquad \text{EAR} = \left(1 + \frac{\text{APR}}{m}\right)^m - 1, \qquad \text{APR} = m\left[(1+\text{EAR})^{1/m} - 1\right]. \]
 :::
 

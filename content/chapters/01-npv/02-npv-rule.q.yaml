@@ -228,7 +228,7 @@
     - The NPV of undertaking two non-interacting projects together equals the sum of their NPVs.
     - The NPV of a project can be computed by valuing years 1–5 and years 6–20 separately and adding the two values, as long as both are expressed in today's dollars.
     - Doubling the discount rate halves the NPV.
-    - The initial investment \(CF_0\) should be divided by \((1+r)\) because it is paid at the start of year 1.
+    - 'The initial investment \(CF_0\) should be divided by \((1+r)\) because it is paid at the start of year 1.'
   answer: [0, 1, 2]
   solution: |
     The statements on doubled cash flows, on two projects together, and on valuing years 1–5 and 6–20 separately are

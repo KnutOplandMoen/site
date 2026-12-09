@@ -8,7 +8,7 @@ summary: 'How to convert cash flows between dates, value any stream with NPV, an
 objectives:
   - 'Compute the PV of a future cash flow and the FV of a present one for any rate and horizon, and explain the discount rate as an exchange rate between dates (risk-free rate + risk premium).'
   - 'Compute the NPV of any finite stream; use scaling, additivity and splitting by time; choose between strategies by NPV.'
-  - 'Convert between APR and EAR for any compounding frequency, and match the rate to the payment period.'
+  - 'Turn a quoted APR into the per-period rate and the effective annual rate, and match the rate to the payment period.'
   - 'Value perpetuities, growing perpetuities (\(r > g\)), annuities and growing annuities (incl. \(r = g\)), and handle annuities due and deferred streams by shifting timing.'
   - 'Solve for an unknown payment, amount or rate (savings plans, car loans, mortgages, leases, lotteries, career choices).'
   - 'Compute a mortgage payment, build and read an amortization schedule, compute the remaining balance and evaluate a refinancing.'
@@ -41,8 +41,8 @@ and build complicated streams out of simple ones.
 
 **Why it matters for the exam.** Both past midterms gave **25 points** to a growing-annuity life decision. Spring 2025
 asked about an MBA versus an engineering career; Spring 2026 asked about a retirement savings plan with an inflation
-twist. The True/False block regularly includes "it depends on the discount rate", APR vs EAR comparisons and
-inflation traps. The exam attaches a page with the four annuity and perpetuity formulas, plus power tables such as
+twist. The True/False block regularly includes "it depends on the discount rate" and inflation traps (APR vs EAR
+comparisons also appeared, but were marked "not yet covered" in the posted versions). The exam attaches a page with the four annuity and perpetuity formulas, plus power tables such as
 \(1.10^{30} = 17.45\). So the challenge is not remembering formulas but **setting up the timing correctly**: when the
 first payment arrives, which date a formula values a stream at, and whether rates and periods match. Every section
 below ends with exam-style practice, and the [chapter exam](/ch/npv/exam/) is a full midterm-style NPV block.

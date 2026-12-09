@@ -21,7 +21,7 @@ cash flows).
 |---|---|
 | \(r_{\text{period}} = \text{APR}/m\) | APR = per-period rate × periods per year |
 | \(\text{EAR} = (1 + \text{APR}/m)^m - 1\) | Effective annual rate (compare loans with this) |
-| \(\text{APR} = m[(1+\text{EAR})^{1/m} - 1]\) | Back from EAR; monthly rate from EAR is \((1+\text{EAR})^{1/12} - 1\), not EAR/12 |
+| \(\text{APR} = m[(1+\text{EAR})^{1/m} - 1]\) | Extension (the lecture only goes APR → EAR): back from EAR; monthly rate from EAR is \((1+\text{EAR})^{1/12} - 1\), not EAR/12 |
 
 ## Perpetuities and annuities (first payment at \(t = 1\); value at \(t = 0\))
 

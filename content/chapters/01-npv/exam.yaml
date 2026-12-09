@@ -2,7 +2,7 @@ title: 'Chapter 1 exam: Net Present Value and the Time Value of Money'
 minutes: 70
 instructions: |
   Closed book, calculator allowed, one formula sheet. 100 points, about 70 minutes, in the format of the NPV part of a
-  15.401 midterm. Question 1 is a True/False block: give True/False **and** a brief explanation. Questions 2–4 are
+  15.401 midterm. Question 1 is a True/False block: give True/False **and** a brief explanation. Questions 2–5 are
   multi-part problems. Show your work: write the formula you use and the numbers you plug in. Useful formulas (as on the
   exam page): perpetuity \(A/r\); growing perpetuity \(A/(r-g)\); annuity \(\frac{A}{r}\left[1 - (1+r)^{-T}\right]\);
   growing annuity \(\frac{A}{r-g}\left[1 - \left(\frac{1+g}{1+r}\right)^T\right]\). All assume the first payment at \(t = 1\).
@@ -14,14 +14,17 @@ questions:
     parts:
       - type: tf
         points: 5
-        difficulty: 2
+        difficulty: 3
         prompt: |
-          **"A one-year loan at 6% APR compounded monthly is cheaper than a one-year loan at a 6.1% effective annual
-          rate."**
-        answer: false
+          **"A lottery pays its jackpot in 30 annual installments, the first one today, each 5% larger than the previous
+          one. If your discount rate is 5%, the installments are worth exactly 30 times the first installment."**
+        answer: true
         solution: |
-          False. The EAR of the first loan is \((1 + 0.06/12)^{12} - 1 = 6.17\% > 6.1\%\), so the 6.1% EAR loan is cheaper.
-          Compare effective rates, not quoted APRs.
+          True. The installment paid at \(t\) is \(A(1.05)^t\), and discounting it at 5% gives \(A(1.05)^t/1.05^t = A\). Each
+          of the 30 installments is worth exactly \(A\) today, so the total is \(30A\). Note the timing: because the first
+          installment is **today** (a growing annuity due), the answer is \(30A\), not the ordinary-annuity special case
+          \(TA/(1+r) = 30A/1.05\). This is the lecture's Mega Millions exercise (L1 s.62), where the annuity's PV at 5% is
+          almost exactly the cash option.
       - type: tf
         points: 5
         difficulty: 2
@@ -57,13 +60,14 @@ questions:
         points: 5
         difficulty: 2
         prompt: |
-          **"Discounting a project's nominal cash flows at the nominal rate and discounting its real cash flows at the real
-          rate give the same NPV."**
+          **"You invest $10,000 today at 8% per year (annual compounding) and leave it for 30 years. More than half of the
+          final balance is interest earned during the last 10 years."**
         answer: true
         solution: |
-          True, if done consistently. Nominal cash flows are real cash flows times \((1+i)^t\), and the nominal discount
-          factor is the real one times \((1+i)^t\), so the inflation terms cancel. Mixing (real cash flows at a nominal
-          rate) is what goes wrong.
+          True. The balance is \(10{,}000 \times 1.08^{20} = \$46{,}610\) after 20 years and \(10{,}000 \times 1.08^{30} = \$100{,}627\)
+          after 30. The last 10 years add \(\$54{,}017\), or 53.7% of the final balance. In general the share is
+          \(1 - 1/1.08^{10} = 53.7\%\), whatever the amount invested. Compounding makes late years the most productive,
+          which is why starting to save early matters so much.
       - type: tf
         points: 5
         difficulty: 2
@@ -139,14 +143,14 @@ questions:
   - id: npv-exam-03
     type: group
     prompt: |
-      **Question 3 (20 points). Refinancing a mortgage.**
+      **Question 3 (12 points). Should you refinance?**
 
       Five years ago you financed a home with a $500,000, 30-year fixed-rate mortgage at 6% APR, compounded monthly. You
       have just made your 60th payment. Mortgage rates have fallen to 4.5% APR. A new loan for the outstanding balance,
       repaid over the remaining 25 years, would cost $6,000 in fees.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is your current monthly payment? (in $, 2 decimals)'
         answer: 2997.75
@@ -155,7 +159,7 @@ questions:
         solution: |
           \(r = 0.06/12 = 0.5\%\), \(T = 360\): \(A = 500{,}000 \times 0.005/(1 - 1.005^{-360}) = \$2{,}997.75\).
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'What is the outstanding balance after the 60th payment? (in $, rounded to the nearest dollar)'
         answer: 465272
@@ -167,15 +171,6 @@ questions:
           been repaid in five years.
       - type: numeric
         points: 5
-        difficulty: 2
-        prompt: 'What would the new monthly payment be? (in $, 2 decimals)'
-        answer: 2586.13
-        unit: '$'
-        tol: '0.1%'
-        solution: |
-          \(r_1 = 0.045/12 = 0.375\%\), \(T = 300\): \(A_1 = 465{,}272 \times 0.00375/(1 - 1.00375^{-300}) = \$2{,}586.13\).
-      - type: numeric
-        points: 6
         difficulty: 3
         prompt: |
           What is the NPV of refinancing, valuing the payment savings at the new 4.5% APR and subtracting the fee? (in $,
@@ -184,21 +179,74 @@ questions:
         unit: '$'
         tol: '0.1%'
         solution: |
+          New payment: \(r_1 = 0.045/12 = 0.375\%\), \(T = 300\):
+          \(A_1 = 465{,}272 \times 0.00375/(1 - 1.00375^{-300}) = \$2{,}586.13\).
           Monthly saving \(= 2{,}997.75 - 2{,}586.13 = \$411.62\) for 300 months:
           \(\PV = 411.62 \times \frac{1}{0.00375}\left(1 - 1.00375^{-300}\right) = \$74{,}055\). NPV \(= 74{,}055 - 6{,}000 = +\$68{,}055\).
-          **Refinance.**
+          **Refinance.** Typical errors: valuing the savings at the old 6% rate, or not discounting them at all
+          (\(300 \times 411.62 = \$123{,}486\)).
 
   - id: npv-exam-04
     type: group
     prompt: |
-      **Question 4 (25 points). Valuing a café chain.**
+      **Question 4 (11 points). Two gifts.**
+
+      A donor offers a university a choice between two gifts. The university's discount rate is 5%.
+
+      - **Gift I:** $1 million per year for 10 years, with the **first payment today** (\(t = 0, 1, \dots, 9\)).
+      - **Gift II:** an endowed fund that pays nothing for four years. Its first payment, $500,000, arrives at \(t = 5\),
+        and payments then grow 2% per year forever.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the present value of Gift I? (in $ millions, 3 decimals)'
+        answer: 8.108
+        unit: '$M'
+        tol: '0.1%'
+        solution: |
+          An annuity due: the ordinary 10-payment annuity times \(1.05\).
+          \[ \PV_I = 1 \times \frac{1}{0.05}\left(1 - 1.05^{-10}\right) \times 1.05 = 7.7217 \times 1.05 = \$8.108\text{M}. \]
+          (Equivalently, \(1 + 1 \times \frac{1}{0.05}(1 - 1.05^{-9}) = 1 + 7.108\).) Treating it as an ordinary annuity
+          ($7.722M) misses the timing.
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: 'What is the present value of Gift II? (in $ millions, 3 decimals)'
+        answer: 13.712
+        unit: '$M'
+        tol: '0.1%'
+        solution: |
+          A growing perpetuity whose first payment is at \(t = 5\) is valued by the formula one period earlier, at \(t = 4\):
+          \(V_4 = 0.5/(0.05 - 0.02) = \$16.667\)M. Discount four years:
+          \[ \PV_{II} = \frac{16.667}{1.05^4} = \frac{16.667}{1.215506} = \$13.712\text{M}. \]
+          Discounting five years gives $13.059M (off by one period), and ignoring growth gives $8.227M.
+      - type: mcq
+        points: 2
+        difficulty: 2
+        prompt: 'Which gift should the university accept?'
+        choices:
+          - Gift II, because its PV (about $13.7M) is well above Gift I's (about $8.1M)
+          - Gift I, because its payments start today and are twice as large
+          - Gift II, because a perpetuity is always worth more than an annuity
+          - Gift I, because Gift II's growth only compensates for inflation
+        answer: 0
+        solution: |
+          Compare PVs: Gift II is worth about $5.6M more. Earlier and larger payments do not settle it on their own, and a
+          perpetuity is not always worth more (a tiny perpetuity can be worth less than a large annuity). Whatever the
+          growth represents, it is real money in the cash flows, and the PV already accounts for it.
+
+  - id: npv-exam-05
+    type: group
+    prompt: |
+      **Question 5 (22 points). Valuing a café chain.**
 
       Forecast free cash flows ($ millions) are 12 in year 1, 15 in year 2 and 18 in year 3. From year 4 on, free cash
       flow grows at 2% per year in **real** terms forever. Expected inflation is 2.5% per year. The nominal discount rate is
       10%. The chain has $10M of excess cash, $50M of debt and 5 million shares.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the long-run **nominal** growth rate of free cash flow? (in %, 2 decimals)'
         answer: 4.55
@@ -217,7 +265,7 @@ questions:
         solution: |
           \(TV_3 = CF_4/(r - g) = 18 \times 1.0455/(0.10 - 0.0455) = 18.819/0.0545 = \$345.30\)M.
       - type: numeric
-        points: 7
+        points: 6
         difficulty: 2
         prompt: 'What is the enterprise value today? (in $ millions, 2 decimals)'
         answer: 296.26
@@ -227,7 +275,7 @@ questions:
           Explicit period: \(12/1.1 + 15/1.1^2 + 18/1.1^3 = 10.91 + 12.40 + 13.52 = 36.83\).
           Terminal value today: \(345.30/1.1^3 = 259.43\). \(EV = 36.83 + 259.43 = \$296.26\)M.
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 1
         prompt: 'What is the value per share? (in $, 2 decimals)'
         answer: 51.25

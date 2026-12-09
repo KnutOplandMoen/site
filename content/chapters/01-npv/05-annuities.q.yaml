@@ -361,9 +361,9 @@
     The lecture derives the annuity formula by no arbitrage. Which combination has exactly the same cash flows as an
     annuity paying \(A\) at \(t = 1, \dots, T\)?
   choices:
-    - Buy a perpetuity today and sell a perpetuity that starts at \(t = T\)
-    - Buy a perpetuity today and, at \(t = T\), sell the perpetuity of remaining payments (worth \(A/r\) at \(T\))
-    - Buy \(T\) perpetuities today and sell them at \(t = 1\)
+    - 'Buy a perpetuity today and sell a perpetuity that starts at \(t = T\)'
+    - 'Buy a perpetuity today and, at \(t = T\), sell the perpetuity of remaining payments (worth \(A/r\) at \(T\))'
+    - 'Buy \(T\) perpetuities today and sell them at \(t = 1\)'
     - Buy a perpetuity today and sell it today
   answer: 1
   solution: |
