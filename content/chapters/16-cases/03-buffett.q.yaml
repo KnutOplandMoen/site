@@ -405,11 +405,12 @@
     - 'The loan''s coupon is below market rates, so Berkshire subsidises MEG.'
   answer: [0, 2]
   solution: |
-    Value is **created** when distress costs (legal fees, lost customers, fire sales) are avoided (A), so the two
-    sides can split a bigger pie. That makes (B) wrong: a deal is zero-sum only if it creates no value. The speed (C)
-    is how those costs are avoided: no other source of \$400M could close before May 25. (D) is wrong: the discount
-    rate reflects the risk of the **cash flows** (newspapers), not the identity or financing cost of the buyer, so
-    Berkshire must use a newspaper WACC like anyone else. (E) is wrong: the effective yield (about 12.8%) is *above*
+    Value is **created** when distress costs (legal fees, lost customers, fire sales) are avoided, so the two
+    sides can split a bigger pie. That makes the zero-sum statement wrong: a deal is zero-sum only if it creates no
+    value. The speed of the financing is how those costs are avoided: no other source of \$400M could close before
+    May 25. Berkshire's own cost of capital is irrelevant: the discount rate reflects the risk of the **cash flows**
+    (newspapers), not the identity or financing cost of the buyer, so Berkshire must use a newspaper WACC like anyone
+    else. The "below-market coupon" story is wrong too: the effective yield (about 12.8%) is *above*
     the CCC+ market yield, so MEG pays a high price. The market's verdict: MEG stock +33% on a down day.
   tags: [distress, deal-npv, buffett]
 
@@ -461,8 +462,8 @@
   solution: |
     The guidance defines coverage as **EBIT / annual interest**. The choice of year changes the answer: with \$14.2M,
     30% leverage rates A (coverage about 8.9); with \$30M it rates AAA (about 18.8). Rating agencies care about the
-    ability to pay in weak years, so the first forecast year is a defensible, conservative choice. State it either
-    way. 2011 actual EBIT is distorted (a 2.1% margin), and EBITDA is not the table's definition.
+    ability to pay in weak years, so the first forecast year is a defensible, conservative choice. Either choice is
+    acceptable if stated; the point is that the choice matters. 2011 actual EBIT is distorted (a 2.1% margin), and EBITDA is not the table's definition.
   tags: [credit-rating, buffett]
 
 - id: cases-buffett-21
@@ -542,11 +543,12 @@
 
 - id: cases-buffett-22
   type: mcq
-  difficulty: 3
+  difficulty: 2
   prompt: |
-    Berkshire's loan: \$400M face, 10.5% coupon paid quarterly (\$10.5M a quarter), 8 years, \$354M paid today. Suppose
-    you read the CCC+ yield of 10.26% as an **effective annual** rate (the Bonds chapters' convention) instead of an
-    APR. What is the loan's NPV to Berkshire?
+    Berkshire's loan: \$400M face, 10.5% coupon paid quarterly (\$10.5M a quarter, as the case states), 8 years,
+    \$354M paid today. Suppose you read the CCC+ yield of 10.26% as an **effective annual** rate (the Bonds chapters'
+    convention) instead of an APR. The equivalent quarterly rate is 2.472% (because \(1.02472^4 = 1.1026\)). What is
+    the loan's NPV to Berkshire?
   choices:
     - '+$51.2M'
     - '+$13.4M'
@@ -554,7 +556,7 @@
     - '$0, because a loan priced at the market yield has zero NPV'
   answer: 2
   solution: |
-    The quarterly rate is \(1.1026^{1/4} - 1 = 2.472\%\). Over 32 quarters the annuity factor is 21.936 and the
+    At the given quarterly rate of 2.472%, over 32 quarters the annuity factor is 21.936 and the
     discount factor is 0.45778, so
     \[ PV = 10.5 \times 21.936 + 400 \times 0.45778 = 230.33 + 183.11 = 413.44, \qquad \NPV = 413.44 - 354 = +59.4. \]
     +\$51.2M is the APR reading (quarterly rate 2.565%). An effective 10.26% is a lower quarterly rate, hence a
@@ -659,3 +661,116 @@
         pay no cash taxes for years, so extra interest deductions are worth little to it.
   source: 'Buffett case Q3 (both sides of the deal); MEG stock reaction'
   tags: [distress, deal-npv, buffett]
+
+- id: cases-buffett-27
+  type: group
+  difficulty: 3
+  prompt: |
+    **Choosing comparables from Exhibit 12.** Assume \(\beta_D = 0\) and, hypothetically, \(r_f = 2\%\) and a market
+    risk premium of 6%. The target D/V for the newspaper subsidiary is 30%. Comparables (D/V, \(\beta_E\)): A.H. Belo,
+    newspapers only (0%, 1.49); Gannett, newspapers (41%, 2.11); Journal Communications, half publishing and half
+    broadcasting (31%, 2.24); Beasley Broadcast, radio (60%, 1.11); Saga Communications, radio/TV (52%, 1.05); Courier
+    Corp., book manufacturing (11%, 1.21).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the average asset beta of all six comparables?'
+      answer: 1.051
+      unit: ''
+      tol: 0.005
+      solution: |
+        \(\beta_A = \beta_E(1 - D/V)\): Belo 1.490, Gannett 1.245, Journal 1.546, Beasley 0.444, Saga 0.504, Courier
+        1.077. Sum 6.305, average **1.051**.
+    - type: multi
+      difficulty: 1
+      prompt: 'Which of the six are newspaper pure plays? Select all that apply.'
+      choices:
+        - 'A.H. Belo'
+        - 'Gannett'
+        - 'Journal Communications'
+        - 'Beasley Broadcast'
+        - 'Saga Communications'
+        - 'Courier Corp.'
+      answer: [0, 1]
+      solution: |
+        Only Belo and Gannett are in the newspaper business alone. Journal Communications is half broadcasting, the
+        radio and TV companies have different risk, and Courier makes books.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the average asset beta of the pure plays only?'
+      answer: 1.367
+      unit: ''
+      tol: 0.005
+      solution: |
+        \((1.49 + 2.11 \times 0.59)/2 = (1.49 + 1.245)/2 = 1.367\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Relever both averages to 30% D/V and apply the CAPM. By how many percentage points does the pure-play cost of equity exceed the all-six one?'
+      answer: 2.71
+      unit: 'pp'
+      tol: 0.03
+      solution: |
+        All six: \(\beta_E = 1.051/0.7 = 1.501\), \(r_E = 2\% + 1.501 \times 6\% = 11.01\%\). Pure plays:
+        \(\beta_E = 1.367/0.7 = 1.954\), \(r_E = 2\% + 1.954 \times 6\% = 13.72\%\). Gap \(= 6\% \times (1.954 - 1.501) =
+        2.71\) points. A cost of equity 2.7 points too low would overvalue the papers substantially.
+    - type: tf
+      difficulty: 2
+      prompt: 'More comparables always give a better estimate of the asset beta, because averaging reduces estimation error.'
+      answer: false
+      solution: |
+        **False.** Averaging reduces noise only among firms with the **same** business risk. Adding radio, TV and
+        book companies averages in a different asset beta (here it pulls 1.37 down to 1.05). Pick comparables by
+        business first, then average.
+  source: 'Buffett case Exhibit 12; pure-play method (L20 s.32; chapter 7 levering beta)'
+  tags: [pure-play, beta, comparables, buffett]
+
+- id: cases-buffett-28
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Media General's 2011 consolidated EBIT was \$38.4M and its interest expense \$64.4M. Using the case's coverage →
+    rating table, which rating does its coverage point to?
+  choices:
+    - 'A'
+    - 'BB'
+    - 'B'
+    - 'CCC'
+  answer: 3
+  solution: |
+    Coverage \(= 38.4/64.4 = 0.60\), below 1.75: **CCC**, consistent with the CCC+ rating of MEG's notes. The newspaper
+    subsidiary at 30% D/V has coverage of about 8.9, an A. The difference is leverage, not the newspapers.
+  source: 'Buffett case Exhibits 7/8 and the guidance rating table'
+  tags: [credit-rating, coverage, buffett]
+
+- id: cases-buffett-29
+  type: numeric
+  difficulty: 3
+  prompt: |
+    The case's cost-of-equity table gives \(r_E = 12.2\%\) at 10% D/V and 13.2% at 20% D/V. Assume MM II,
+    \(r_E = r_A + \frac{D}{E}(r_A - r_D)\), with constant \(r_A\) and \(r_D\). What \(r_E\) does that imply at 30%
+    D/V, in percent?
+  answer: 14.49
+  unit: '%'
+  tol: 0.03
+  solution: |
+    \(D/E\) is 1/9 at 10% and 0.25 at 20%. Subtracting the two equations: \(13.2 - 12.2 = (0.25 - 0.1111)(r_A - r_D)\),
+    so \(r_A - r_D = 1.0/0.1389 = 7.2\%\) and \(r_A = 12.2 - 7.2/9 = 11.4\%\). At 30%, \(D/E = 3/7\):
+    \[ r_E = 11.4 + \tfrac{3}{7} \times 7.2 = 14.49\%, \]
+    which matches the table's 14.5%.
+  source: 'Derived (not on the slides): MM II (L9) applied to the case table; see the derived note in the lesson'
+  tags: [mm-ii, cost-of-equity, buffett]
+
+- id: cases-buffett-30
+  type: tf
+  difficulty: 2
+  prompt: |
+    Because eight major newspaper companies went bankrupt in 2008–2010, any debt at all is too risky for Berkshire's
+    newspaper subsidiary; the case's 10–30% D/V range is far above what newspapers have historically carried.
+  answer: false
+  solution: |
+    **False.** The case notes that newspapers historically carried about 20–40% D/V with an A rating, so 10–30% is
+    the normal range. What matters is how much debt the cash flows can support: MEG itself, with coverage of 0.6,
+    was in distress, while with a rating-consistent cost of debt, 30% D/V keeps an A rating and the tax shield raises value; the risk is in the
+    cash flows, which the growth assumption must reflect.
+  source: 'Buffett case (industry background); trade-off theory (L10)'
+  tags: [leverage, industry, buffett]

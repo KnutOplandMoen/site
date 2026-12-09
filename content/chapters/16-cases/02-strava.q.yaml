@@ -40,11 +40,12 @@
   type: tf
   difficulty: 2
   prompt: |
-    Sigma's 39.19% is defined on the fully diluted post-money capitalization, which includes the 7.5% employee option
-    pool. So creating the pool dilutes the existing shareholders, not Sigma.
+    The Series A's 39.19% (Sigma and the other Series A investors) is defined on the fully diluted post-money
+    capitalization, which includes the 7.5% employee option pool. So creating the pool dilutes the existing
+    shareholders, not the Series A.
   answer: true
   solution: |
-    **True.** Because Sigma's percentage is fixed *after* the pool, the pool comes entirely out of the existing
+    **True.** Because the Series A percentage is fixed *after* the pool, the pool comes entirely out of the existing
     holders' share. It is a hidden reduction in the effective pre-money price. Negotiating the size of the pool is
     one way founders can push back on a term sheet.
   tags: [option-pool, term-sheet, strava]
@@ -65,7 +66,7 @@
     Annual subscriptions are prepaid. Most of the cash received is booked as **deferred revenue**, a current
     liability. As subscriptions grow, that liability grows, NOWC becomes more negative, and \(-\Delta NOWC\) adds cash.
     Strava has no inventory, and its projections have no capex. Prepaid expenses (30% of expenses) work in the
-    opposite direction but are small. It is the same mechanism as Tottenham's prepaid season tickets.
+    opposite direction but are small. It is the same mechanism as Tottenham's prepaid tickets.
   tags: [working-capital, free-cash-flow, strava]
 
 - id: cases-strava-05
@@ -132,8 +133,10 @@
     The expected margin in year \(t\) is \(38 \times 0.8^t\), a growing perpetuity with \(g = -20\%\) that starts at
     \(t = 0\):
     \[ PV = 38 + \frac{38 \times 0.8}{0.16 + 0.20} = 38 \times \frac{1.16}{0.36} = 122.44, \qquad \text{LTV} = 122.44 - 15 = \$107.44. \]
-    The case's \$175 is \(38/(1-0.8) - 15\): the same sum **without discounting**. Undiscounted lifetime values
-    overstate value, and here the overstatement is about 60%.
+    This is just a growing perpetuity (L1) with a negative growth rate; there is no separate "lifetime value
+    formula" to learn. The case states only the number \$175, which is consistent with \(38/(1-0.8) - 15\): the same
+    sum **without discounting**. Undiscounted lifetime values overstate value, and here the overstatement is about 60%.
+  source: 'Case 2 facts; growing perpetuity with g < 0 (L1 s.50–52)'
   tags: [perpetuity, negative-growth, unit-economics, strava]
 
 - id: cases-strava-09
@@ -160,11 +163,10 @@
     the discount rate until the DCF value matches the term sheet.
   answer: false
   solution: |
-    **False** (as a general principle). The discount rate should reflect the risk of the cash flows. Optimism is a
-    problem with the **cash flows**: replace best-case projections with expected values (probability-weighted
-    scenarios, slower growth, lower renewal). In practice, VCs do use very high hurdle rates, partly to offset
-    optimistic plans, and showing the value at 25–50% is a useful sensitivity check. But reverse-engineering \(r\)
-    hides *which* assumption is wrong.
+    **False** (as a general principle). In the CAPM logic of the course, the discount rate reflects the **risk**
+    (beta) of the cash flows. Optimism is a problem with the **cash flows**: replace best-case projections with
+    expected values (probability-weighted scenarios, slower growth, lower renewal). Showing the value at 25–50% is a
+    useful sensitivity check, but reverse-engineering \(r\) hides *which* assumption is wrong.
   tags: [sensitivity, discount-rate, strava]
 
 - id: cases-strava-11
@@ -192,7 +194,8 @@
   difficulty: 2
   prompt: |
     **Valuing Strava's preferred dividend more carefully.** The Series A preferred dividend is 4% of $4.595M =
-    $183,800 a year, non-cumulative. Use 16% throughout. Sigma owns 39.19% on an as-converted basis.
+    $183,800 a year, non-cumulative. Use 16% throughout. The Series A investors (led by Sigma) own 39.19% on an
+    as-converted basis.
   parts:
     - type: mcq
       difficulty: 1
@@ -221,14 +224,14 @@
     - type: numeric
       difficulty: 3
       prompt: |
-        The dividend is paid out of Strava's value, and Sigma owns 39.19% of that value as converted. If the
-        dividend is a perpetuity starting next year, by how much does it raise the value of Sigma's position
+        The dividend is paid out of Strava's value, and the Series A owns 39.19% of that value as converted. If the
+        dividend is a perpetuity starting next year, by how much does it raise the value of the Series A position
         **relative to** a plain 39.19% common stake, in $ millions?
       answer: 0.699
       unit: '$M'
       tol: '1%'
       solution: |
-        Sigma receives the full PV of \$1.149M, but its 39.19% of the firm falls by \(0.3919 \times 1.149\). Net gain:
+        The Series A receives the full PV of \$1.149M, but its 39.19% of the firm falls by \(0.3919 \times 1.149\). Net gain:
         \[ (1 - 0.3919) \times 1.149 = 0.6081 \times 1.149 = \$0.699\text{M}. \]
         The common holders pay for the rest. The guidelines accept the simpler first pass (\$1.149M or \$0.602M) as an
         upper bound.
@@ -237,7 +240,7 @@
 
 - id: cases-strava-13
   type: group
-  difficulty: 3
+  difficulty: 2
   prompt: |
     **Liquidation preference.** A VC invested $5M for 40% of a start-up (as converted) through non-participating 1×
     convertible preferred. In a sale, the VC receives the **greater** of (i) its $5M preference (or the whole sale
@@ -252,42 +255,16 @@
       tol: 0.01
       solution: |
         Preference: \(\min(8, 5) = 5\). Converting gives \(0.4 \times 8 = 3.2\). The VC takes the preference: **\$5M**.
-    - type: numeric
-      difficulty: 1
-      prompt: 'In the same $8M sale, how much do the common shareholders receive, in $ millions?'
-      answer: 3
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        \(8 - 5 = \$3\)M. That is 37.5% of the proceeds, though they own 60% as converted. This is the cost of
-        the preference to the founders.
-    - type: numeric
-      difficulty: 2
-      prompt: 'The company is sold for $30M instead. How much does the VC receive, in $ millions?'
-      answer: 12
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        Converting gives \(0.4 \times 30 = 12 > 5\), so the VC converts: **\$12M**. In good outcomes the preferred is
-        just like common.
-    - type: numeric
-      difficulty: 2
-      prompt: 'Above what sale price (in $ millions) does the VC prefer to convert?'
-      answer: 12.5
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        \(0.4\,V > 5 \iff V > 12.5\). That is exactly the post-money valuation \(5/0.4\). For Strava:
-        \(4.595/0.3919 = \$11.72\)M.
     - type: tf
       difficulty: 2
       prompt: 'Because of the liquidation preference, the VC''s preferred stake is worth more than 40% of the common equity would be.'
       answer: true
       solution: |
-        **True.** In every outcome the VC gets at least 40% as converted, and in bad outcomes (sale below \$12.5M)
-        strictly more. That downside protection is a put-like option with positive value. Its value is largest when
-        failure is likely, which is exactly when the founders' projections are least believable.
-  source: 'Case 2 Q3 (liquidation preference); L7 s.46–48'
+        **True.** In every outcome the VC gets at least 40% as converted (it can always convert), and in bad
+        outcomes, such as the \$8M sale, strictly more. That downside protection is a put-like option with positive
+        value. Its value is largest when failure is likely, which is exactly when the founders' projections are least
+        believable.
+  source: 'Direct application of the definition (Strava term sheet footnote 1); Case 2 Q3; L7 s.46–48'
   tags: [liquidation-preference, preferred-stock, options, strava]
 
 - id: cases-strava-14
@@ -371,12 +348,12 @@
     - 'Two of the five board seats designated by the founders'
   answer: [0, 1, 3]
   solution: |
-    Anti-dilution (A) protects Sigma in a down round. Pro-rata rights (B) give Sigma the option to invest more if
-    Strava succeeds. Protective provisions (D) give Sigma veto power. Mandatory conversion at a qualified IPO (C)
+    Anti-dilution protects Sigma if later shares are issued cheaper. Pro-rata rights give Sigma the option to invest
+    more if Strava succeeds. Protective provisions give Sigma veto power. Mandatory conversion at a qualified IPO
     mainly protects the **common** holders: it removes the preferences once the company is a clear success. (Its
     thresholds, an IPO at ≥ 3× the Series A price raising ≥ \$20M, do protect Sigma from being forced to convert
     in a weak IPO. But the clause's main effect is to end Sigma's preferences, which helps the common holders.) The
-    founders' board seats (E) protect the founders.
+    founders' board seats protect the founders.
   tags: [term-sheet, covenants, strava]
 
 - id: cases-strava-17
@@ -390,8 +367,8 @@
     - 'Modigliani–Miller says financing never matters, so there is no reason to prefer debt.'
   answer: 1
   solution: |
-    Debt is normally *cheaper* than equity, so the first choice is wrong in general. Debt does not dilute ownership
-    (third choice). MM's irrelevance needs frictionless markets, and here distress costs and taxes are exactly the
+    Debt is normally *cheaper* than equity, so "always more expensive" is wrong. Debt does not dilute ownership at
+    all. MM's irrelevance needs frictionless markets, and here distress costs and taxes are exactly the
     frictions. The real problem is that a cash-burning start-up cannot service fixed payments: distress risk is high
     and, with tax losses, the interest tax shield is worth little. That is why VC deals use convertible preferred
     equity.
@@ -415,66 +392,48 @@
   type: group
   difficulty: 3
   prompt: |
-    **The other reading of Strava's preference: participation with a 2× cap ($ millions).** A VC paid \(P = \$4\)M
-    for \(\alpha = 40\%\) of a start-up as converted. Its preferred is *participating with a cap*: in a sale for
-    \(V\), it first gets its \$4M back, then shares in the rest as if converted, but its **total** payout is capped at
-    \(2P = \$8\)M. It can instead convert to common and take \(\alpha V\) if that is larger. So the VC receives
-    \(\max\{\min[\,P + \alpha (V - P),\ 2P\,],\ \alpha V\}\) (and at most \(V\)).
+    **Angel now, VC later (hypothetical numbers, $ millions).** Simplify Strava's choice: ignore the option pool and
+    the converted founder loans, so Sigma's term sheet leaves the existing holders with \(1 - 0.3919 = 60.81\%\).
+    Plan B: raise \$1M from angels now at a \$6M pre-money, then \$3.6M from a VC in a year at a \$16M pre-money.
   parts:
     - type: numeric
       difficulty: 2
-      prompt: 'The company is sold for $8M. How much does the VC receive?'
-      answer: 5.6
-      unit: '$M'
-      tol: 0.02
+      prompt: 'Under Plan B, what percentage of the company do the existing holders keep after both rounds?'
+      answer: 69.97
+      unit: '%'
+      tol: 0.1
       solution: |
-        Participation: \(4 + 0.4 \times (8 - 4) = 5.6\), below the \$8M cap. Converting gives \(0.4 \times 8 = 3.2\).
-        The VC takes **\$5.6M**. (Non-participating, it would get only \$4M.)
+        Each round, the existing owners keep pre-money / post-money:
+        \[ \frac{6}{7} \times \frac{16}{19.6} = 0.8571 \times 0.8163 = 69.97\%, \]
+        against 60.81% with Sigma now. This is the staging logic of L7 s.40–41: money raised later, at a higher
+        valuation, costs a smaller fraction.
     - type: numeric
       difficulty: 3
-      prompt: 'The company is sold for $15M. How much does the VC receive?'
-      answer: 8
+      prompt: 'What is the lowest pre-money valuation for the later $3.6M round at which Plan B still leaves the existing holders at least 60.81%?'
+      answer: 8.79
       unit: '$M'
-      tol: 0.02
+      tol: '1%'
       solution: |
-        Participation: \(4 + 0.4 \times 11 = 8.4\), which exceeds the cap, so it is cut to \(2P = 8\). Converting
-        gives \(0.4 \times 15 = 6\). The VC takes **\$8M**. Two checks are needed: the cap, then conversion.
-    - type: numeric
-      difficulty: 3
-      prompt: 'Above what sale price does the VC prefer to convert?'
-      answer: 20
-      unit: '$M'
-      tol: 0.05
-      solution: |
-        Converting beats the capped amount when \(\alpha V > 2P\), i.e. \(V > 2P/\alpha = 8/0.4 = \$20\)M. Compare the
-        non-participating 1× preference, where the VC converts above \(P/\alpha = \$10\)M (the post-money). The cap
-        doubles the conversion point.
+        Solve \(\frac{6}{7} \times \frac{X}{X + 3.6} = 0.6081\): \(\frac{X}{X+3.6} = 0.7095\), so
+        \(X = 0.7095 \times 3.6/0.2905 = \$8.79\)M. If the plan stalls and the later round is priced below about
+        \$8.8M pre-money, staging leaves the founders worse off than taking Sigma's money now.
     - type: mcq
       difficulty: 3
-      prompt: 'Over which range of sale prices is the VC''s payoff flat at $8M?'
+      prompt: 'Which risk of Plan B does the case (Exhibit 3) point to most directly?'
       choices:
-        - 'From $4M to $10M'
-        - 'From $14M to $20M'
-        - 'From $10M to $20M'
-        - 'From $8M to $14M'
+        - 'The angels will demand a larger liquidation preference than Sigma.'
+        - 'With only about $1M, the plan reaches profitability only if Strava adds about 2,000 subscribers a month with 80% renewal; if growth falls short, cash runs low before the later round and that round comes at a low valuation, or not at all.'
+        - 'Staging always dilutes the founders more than raising all the money at once.'
+        - 'The later VC round must be priced at the same valuation as Sigma''s offer.'
       answer: 1
       solution: |
-        The cap binds when \(P + \alpha(V - P) \ge 2P\), i.e. \(V \ge P + P/\alpha = 4 + 10 = \$14\)M. Conversion takes
-        over above \$20M. In between, the VC gets exactly \$8M: more sale value goes entirely to the common holders.
-        (\$4M–\$10M is the flat zone of the *non-participating* preference, where it receives \$4M.)
-    - type: tf
-      difficulty: 3
-      prompt: |
-        Compared with a non-participating 1× preference on the same \$4M and 40%, the capped participating preferred
-        gives the VC strictly more in every sale between \$4M and \$20M, and the same amount above \$20M.
-      answer: true
-      solution: |
-        **True.** Non-participating pays \(\max(\min(V, 4), 0.4V)\): \$4M up to \$10M, then \(0.4V\). Capped
-        participation pays \(4 + 0.4(V - 4)\), which is more than both 4 and \(0.4V\) for \(V > 4\), until the cap of
-        \$8M; and \$8M is more than \(0.4V\) until \(V = 20\). Above \$20M both convert and get \(0.4V\). So the
-        participation reading is more valuable to the VC (and more costly to the founders) in all middle outcomes.
-  source: 'Case 2 Q3 (liquidation preference; charter wording with participation up to 2×)'
-  tags: [liquidation-preference, preferred-stock, options, strava]
+        Exhibit 3's plan has cash falling from about \$1.7M to about \$1.2M during 2011 and reaches profitability only
+        if subscriber growth and renewal hold up. Financing that is too tight can slow growth (L7 s.44), and a stalled
+        plan means a cheaper later round (see the break-even above). Staging does not always dilute more: it dilutes
+        less when the later round is priced higher. Nothing ties the later price to Sigma's, and the case says nothing
+        about the angels' preference.
+  source: 'Case 2 Q4 (angel vs VC); hypothetical round sizes; staging L7 s.40–44; Exhibit 3'
+  tags: [staging, dilution, angel, strava]
 
 - id: cases-strava-20
   type: numeric
@@ -515,15 +474,15 @@
   type: group
   difficulty: 3
   prompt: |
-    **A first-pass value for the liquidation preference ($ millions).** Use Strava's terms: Sigma's Series A cost
-    \$4.595M for 39.19% as converted, with a 1× non-participating preference (the lesson's main reading). Suppose there
+    **Preferred versus common in two outcomes ($ millions).** Use Strava's terms: the Series A (led by Sigma) cost
+    \$4.595M for 39.19% as converted, with a 1× non-participating preference (per the term sheet's footnote). Suppose there
     are only two outcomes, both a sale at the end of year 4: **success** (probability 30%), a sale for \$60M; or
     **failure** (probability 70%), a sale for \$6M. Ignore dividends and later rounds, and discount expected payoffs
     at the case's 16% as a first pass (\(1.16^4 = 1.8106\)).
   parts:
     - type: mcq
       difficulty: 2
-      prompt: 'What does Sigma receive in the failure and in the success outcome?'
+      prompt: 'What does the Series A receive in the failure and in the success outcome?'
       choices:
         - 'Failure $2.35M; success $23.51M'
         - 'Failure $4.595M; success $23.51M'
@@ -536,31 +495,9 @@
         \$28.11M adds the preference to the converted share (that would be full participation, which a
         non-participating preferred does not have). \$6.00M ignores the 1× limit: the preference returns the
         original \$4.595M, not the whole sale price.
-    - type: numeric
-      difficulty: 3
-      prompt: 'What is the present value today of Sigma''s expected payoff?'
-      answer: 5.67
-      unit: '$M'
-      tol: '1%'
-      solution: |
-        \(E[\text{payoff}] = 0.3 \times 23.514 + 0.7 \times 4.595 = 7.054 + 3.217 = 10.271\).
-        \(PV = 10.271/1.8106 = \$5.67\)M, above the \$4.595M price, so the deal has a positive NPV for Sigma under these
-        assumptions.
-    - type: numeric
-      difficulty: 3
-      prompt: 'How much of that value comes from the liquidation preference, i.e. what is the PV of Sigma''s payoff minus the PV of a plain 39.19% common stake?'
-      answer: 0.867
-      unit: '$M'
-      tol: '1%'
-      solution: |
-        The two payoffs differ only in the failure state: \(4.595 - 2.351 = 2.244\).
-        \[ PV = \frac{0.7 \times 2.244}{1.8106} = \frac{1.571}{1.8106} = \$0.867\text{M}. \]
-        The preference is downside protection: it pays off exactly when the founders' projections fail. (Its
-        failure-state payoff is safer than the equity, so discounting it at 16% is conservative; at a rate closer to
-        the 2% risk-free rate it would be worth more.)
     - type: mcq
       difficulty: 3
-      prompt: 'If the probability of success rises from 30% to 60%, what happens to the value of the liquidation preference?'
+      prompt: 'If the probability of success rises from 30% to 60%, what happens to the value of the liquidation preference (the extra the preferred gets over a plain 39.19% common stake)?'
       choices:
         - 'It rises, because Sigma''s expected payoff rises.'
         - 'It falls, because the preference pays only in the failure outcome, which is now less likely.'
@@ -568,9 +505,28 @@
         - 'It becomes negative, because converting is now optimal on average.'
       answer: 1
       solution: |
-        The extra payoff of 2.244 arrives only on failure: \(0.4 \times 2.244/1.8106 = \$0.50\)M, down from \$0.87M.
-        Sigma's *total* expected payoff rises, but the part due to the preference falls. A put-like protection is
-        worth most when bad outcomes are likely. It never becomes negative: Sigma chooses the better of the
+        The preferred differs from a plain 39.19% common stake only in the failure state (4.595 instead of
+        \(0.3919 \times 6 = 2.351\)), so the extra payoff arrives only on failure, which is now less likely.
+        The Series A's *total* expected payoff rises, but the part due to the preference falls. A put-like protection
+        is worth most when bad outcomes are likely. It never becomes negative: the Series A takes the better of the
         preference and conversion in each state.
-  source: 'Case 2 Q3 (preferred vs common), first pass with scenarios'
+  source: 'Case 2 Q3 (preferred vs common); direct application of the definition (Strava term sheet footnote 1)'
   tags: [liquidation-preference, expected-cash-flows, preferred-stock, strava]
+
+- id: cases-strava-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Strava's Series A dividend is \$183,800 a year. Suppose it is paid only in years 3, 4, 5 and 6, and the preferred
+    then converts at an IPO at the end of year 6 (no dividends after conversion). At 16%, what is the dividend worth
+    today, in \$ millions?
+  answer: 0.382
+  unit: '$M'
+  tol: '1%'
+  solution: |
+    The four payments are an annuity whose value at \(t = 2\) is
+    \[ 0.1838 \times \frac{1 - 1.16^{-4}}{0.16} = 0.1838 \times 2.7982 = 0.5143. \]
+    Discount two years: \(0.5143/1.16^2 = 0.5143/1.3456 = \$0.382\)M, well below the \$1.149M perpetuity upper bound.
+    Conversion ends the dividend, so a perpetuity overstates its value.
+  source: 'Case 2 Q3 (dividend); annuities L1'
+  tags: [annuity, preferred-stock, strava]

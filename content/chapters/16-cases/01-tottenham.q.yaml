@@ -125,30 +125,32 @@
   choices:
     - 'The construction cost of the stadium'
     - 'The £3M already paid last year to architects for preliminary designs'
-    - 'Extra advance season-ticket sales for the larger stadium (the change in working capital)'
+    - 'Extra prepaid ticket sales for the larger stadium (the change in working capital)'
     - 'Interest on the bank loan used to finance construction'
     - 'Revenue lost while home games are played at a temporary venue during construction'
     - 'The tax shield on the stadium''s depreciation'
   answer: [0, 2, 4, 5]
   solution: |
-    Include the capex (A), the working-capital change (C), the side effect / opportunity cost of games at a temporary
-    venue (E), and the depreciation tax shield (F). Exclude the architects' fees (B): they are **sunk**, paid whatever
-    you decide now. Exclude interest (D): it is a **financing** flow, and the discount rate takes care of the cost of
-    capital.
+    Include the construction cost, the working-capital change from the prepaid tickets, the side effect / opportunity
+    cost of games at a temporary venue, and the depreciation tax shield. Exclude the architects' fees: they are
+    **sunk**, paid whatever you decide now. Exclude the interest on the bank loan: it is a **financing** flow, and the
+    discount rate takes care of the cost of capital.
   tags: [incremental-cash-flows, sunk-cost, tottenham]
 
 - id: cases-tottenham-09
   type: tf
   difficulty: 2
   prompt: |
-    If building the stadium has a positive NPV and signing the striker has a positive NPV, then doing both has an NPV
-    equal to the sum of the two NPVs.
+    If building the stadium has a positive stand-alone NPV and signing the striker has a positive stand-alone NPV,
+    then doing both has an NPV equal to the sum of the two stand-alone NPVs.
   answer: false
   solution: |
-    **False** when the projects interact, as they do in the case: the striker raises revenue by 24% **if the stadium
-    is built**, more than he would in the old stadium. Then
-    \(\NPV(\text{both}) = \NPV(\text{stadium}) + \NPV(\text{striker}\mid\text{stadium})\), which differs from the sum
-    of the stand-alone NPVs. Value the combination directly, or value the second project *given* the first.
+    **False** when the projects interact. The guidelines tie the striker's 24% boost to the new stadium ("if the
+    stadium is built"); his effect without it is not the same assumption. Then
+    \(\NPV(\text{both}) = \NPV(\text{stadium}) + \NPV(\text{striker}\mid\text{stadium})\), which in general differs
+    from the sum of the stand-alone NPVs. Additivity (L1 s.24) still holds for cash flows: with an interaction, the
+    cash flows of "both" are not the sum of the stand-alone cash flows, so the NPVs do not add either. Value the
+    combination directly, or value the second project *given* the first.
   tags: [incremental-cash-flows, interactions, tottenham]
 
 - id: cases-tottenham-10
@@ -418,13 +420,13 @@
     - 'If the stadium''s cost rises by £20M (in PV), doing both is still better than doing nothing.'
   answer: [0, 1, 4]
   solution: |
-    (A) \(\NPV(\text{both}) = 15 + 7 = +22\). Correct.
-    (B) Interaction \(= \NPV(\text{both}) - \NPV(\text{stadium}) - \NPV(\text{striker alone}) = 22 - 15 - (-18) = +25\).
-    Correct: the striker is worth 25 more with the stadium than without it.
-    (C) Wrong. With a £20M overrun, stadium alone is −5 and both is \(-5 + 7 = +2\), so "both" still beats the
-    baseline (0). (E) is the correct version of the same statement.
-    (D) Wrong. Then both \(= 15 - 2 = 13 < 15\): choose the stadium alone. Add a project to a combination only if its
-    *conditional* NPV is positive.
+    NPV(both) \(= 15 + 7 = +22\): correct.
+    Interaction \(= \NPV(\text{both}) - \NPV(\text{stadium}) - \NPV(\text{striker alone}) = 22 - 15 - (-18) = +25\):
+    correct; the striker is worth 25 more with the stadium than without it.
+    "Choose the baseline after a £20M overrun" is wrong: stadium alone is then −5 and both is \(-5 + 7 = +2\), so
+    "both" still beats the baseline (0). That is why "doing both is still better than doing nothing" is correct.
+    "Still choose both at −2" is wrong: both \(= 15 - 2 = 13 < 15\), so choose the stadium alone. Add a project to a
+    combination only if its *conditional* NPV is positive.
   tags: [interactions, mutually-exclusive, tottenham]
 
 - id: cases-tottenham-23

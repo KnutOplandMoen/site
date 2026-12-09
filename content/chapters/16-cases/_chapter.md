@@ -52,7 +52,7 @@ The final is cumulative and weighted toward the second half. The final-review de
 Media General case" as its example of a pure-play beta. Expect short, self-contained problems that reuse a case's
 *structure* with numbers supplied in the question, for example: a FCF line with negative working capital, a terminal
 value with \(g \le 0\), post-money from a stake and an investment, a preferred dividend as a perpetuity, a WACC with a
-rating-consistent cost of debt, a loan sold below face, or penny warrants. Expect True/False items on the case lessons
-too: interactions between projects, why a 2015 working-capital inflow cannot be capitalised forever, and why leverage
+rating-consistent cost of debt, a loan sold below face, or penny warrants. True/False items on the case lessons could
+also appear: interactions between projects, why a 2015 working-capital inflow cannot be capitalised forever, and why leverage
 helps only while the rating holds.
 :::

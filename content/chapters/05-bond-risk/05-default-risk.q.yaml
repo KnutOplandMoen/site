@@ -388,7 +388,8 @@
   answer: 1
   solution: |
     Value \(= 0.90 \times 1{,}000/1.04 = \$865.38 < \$900\). The implied probability of full payment is
-    \(900 \times 1.04/1{,}000 = 0.936\), i.e. a 6.4% default probability. The third choice forgets to discount. The
+    \(900 \times 1.04/1{,}000 = 0.936\), i.e. a 6.4% default probability. The "fairly priced at 90%" answer forgets to
+    discount. The
     expected return at $900 is \(900/900 - 1 = 0\%\), not 4%. A high promised yield does not make a bond a good buy.
   tags: [default-pricing, implied-probability, expected-return]
 

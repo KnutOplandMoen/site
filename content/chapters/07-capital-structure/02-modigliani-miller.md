@@ -25,7 +25,7 @@ where \(V_L = D + E\) is the value of a levered firm and \(V_U\) the value of an
 1. **No taxes.**
 2. **No transaction costs, and no bankruptcy or financial distress costs.**
 3. **Efficient markets**: rational investors and no information asymmetries.
-4. **Complete markets**: investors can trade any risk. In particular, they can borrow and lend on the same terms as firms and replicate any payoff.
+4. **Complete markets**: "for any risk, can buy/sell a contract on it" (L9 s.19). The usual gloss: investors can borrow and lend on the same terms as firms and so replicate any payoff.
 5. **Investment decisions are fixed**: the firm's cash flows do not depend on how it is financed.
 
 These assumptions are clearly too strong to be literally true. Their value is that they tell you **where to look** (L9 s.32): if capital structure creates value in the real world, it must be because one of them fails. The next sections relax assumption 1 (taxes) and assumption 2 (distress costs).
@@ -84,7 +84,7 @@ Net today: \(-84 + 37 + 49 = +\$2\)M. Net next year: \(150 - 100 - 50 = 0\) in t
 
 ### Homemade leverage: why investors will not pay for the firm's leverage
 
-The arbitrage has a practical reading. An investor who *wants* a levered bet on the cars does not need Firm L. She can **create leverage at home**. Buying 1% of U and borrowing the PV of $0.5M (repaying $0.5M next year) pays \(1.5 - 0.5 = 1\) or \(0.5 - 0.5 = 0\). That is exactly 1% of L's equity. Likewise, an investor holding L's equity who dislikes the leverage can **undo** it by also buying L's bonds in the same proportion. Investors can create or undo leverage on their own at no cost (assumption 4), so they will never pay a premium for a firm that does it for them.
+"Homemade leverage" is textbook vocabulary (not a slide term) for the replication argument of L9 s.21–23. The arbitrage has a practical reading. An investor who *wants* a levered bet on the cars does not need Firm L. She can **create leverage at home**. Buying 1% of U and borrowing the PV of $0.5M (repaying $0.5M next year) pays \(1.5 - 0.5 = 1\) or \(0.5 - 0.5 = 0\). That is exactly 1% of L's equity. Likewise, an investor holding L's equity who dislikes the leverage can **undo** it by also buying L's bonds in the same proportion. Investors can create or undo leverage on their own at no cost (assumption 4), so they will never pay a premium for a firm that does it for them.
 
 ## MM Proposition II: the cost of equity rises with leverage
 
@@ -146,9 +146,7 @@ In both cases the firm ends up with the same leverage (\(D/V = 25\%\)) and share
 :::
 ::::
 
-::: note With taxes, the price *does* move at the announcement
-In [Section 3](../tax-shield/) debt creates a tax shield. Then the firm becomes more valuable as soon as the debt policy is announced, and the share price jumps by \(PV(\text{ITS})/N\) *before* any shares are bought. The buyback then happens at the new, higher price.
-:::
+
 
 ## The "cheap debt" fallacy (L9 s.27–31)
 

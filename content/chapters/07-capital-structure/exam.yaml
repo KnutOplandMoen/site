@@ -35,16 +35,14 @@ questions:
         points: 4
         difficulty: 3
         prompt: |
-          **"With corporate taxes but no distress costs, an all-equity firm announces a permanent debt-financed share
-          repurchase. The shareholders who keep their shares capture the tax-shield gain, while those who sell their shares
-          in the buyback miss out on it."**
+          **"An all-equity firm worth $500M (no growth, \(r_A = 10\%\), tax rate 25%) adds $200M of permanent debt at
+          \(r_D = 5\%\) and keeps its debt-to-value ratio constant. Ignoring distress costs, its value rises by
+          \(\tau D = \$50\)M."**
         answer: false
         solution: |
-          False. The share price jumps at the **announcement** to \(V_L/N_0 = (V_U + PV(\text{ITS}))/N_0\), before any
-          shares are bought. The buyback is then done at that higher price, so sellers receive their full share of the
-          tax-shield gain in cash, and holders keep shares still worth that price. Both groups gain \(PV(\text{ITS})/N_0\)
-          per share. If the firm could buy back at the old price, holders would gain at sellers' expense, but no informed
-          shareholder would sell at that price.
+          False. The annual tax shield is \(\tau r_D D = 0.25 \times 5\% \times 200 = \$2.5\)M. With constant \(D/V\) it is
+          discounted at \(r_A\): \(PV(\text{ITS}) = 2.5/0.10 = \$25\)M, not \(\tau D = 50\) (which would discount at
+          \(r_D\), the fixed-debt APV case that the course does not use). \(V_L = 500 + 25 = \$525\)M.
       - type: tf
         points: 4
         difficulty: 3

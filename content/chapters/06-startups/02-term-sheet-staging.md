@@ -216,7 +216,8 @@ asked to compute with these terms, but you should recognize each one and say wha
 "Non-participating vs participating" preferences, option-pool sizing and anti-dilution formulas all have their own
 arithmetic in practice. The lecture only defines them. Section 6.4 gives one direct application of the
 liquidation-preference definition; payoff calculations, participation and the anti-dilution and option-pool formulas
-are not tested.
+are not tested. The same goes for vesting schedules: in market usage a "1-year cliff" means nothing vests in the
+first year, but the slide only names the schedule, and no vesting arithmetic is tested.
 :::
 
 ::: case Strava's Series A term sheet

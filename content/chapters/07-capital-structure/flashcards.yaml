@@ -29,7 +29,7 @@
 - front: 'The five MM assumptions'
   back: |
     (1) No taxes. (2) No transaction or distress costs. (3) Efficient markets, with no information asymmetry. (4) Complete
-    markets (investors borrow and lend like firms). (5) Investment decisions fixed.
+    markets: for any risk, you can buy or sell a contract on it. (5) Investment decisions fixed.
 - front: 'MM arbitrage proof: if V(U) < V(L), what do you do?'
   back: |
     Buy U's equity, short L's equity and L's bonds. You receive \(V(L) - V(U) > 0\) today, and the net payoff is 0 in every
@@ -85,7 +85,8 @@
     of equity is usually estimated with the CAPM.
 - front: 'WACC as \(r_A\) minus a tax subsidy'
   back: |
-    Under the course's conventions, \(r_{WACC} = r_A - \tau\,r_D\,\frac{D}{V}\). For a perpetuity, \(FCF/r_{WACC} = V_U + PV(\text{ITS})\).
+    Under the course's conventions, \(r_{WACC} = r_A - \tau\,r_D\,\frac{D}{V}\) (derived, not on the slides). For a
+    perpetuity, \(FCF/r_{WACC} = V_U + PV(\text{ITS})\).
 - front: 'WG Flower Farm: the numbers'
   back: |
     WACC = 8.47%, FCF = 17.775, NPV = +9.77 (WACC) vs −11.90 (all-equity at 9.45%). PV(ITS) = 21.67 = 0.21 × 7.75% ×
@@ -93,7 +94,7 @@
 - front: 'Costs of financial distress'
   back: |
     Direct: legal and administrative fees (about 3–10% of pre-bankruptcy assets). Indirect: lost customers, employees and
-    supplier terms, brand damage, fire sales, distracted management, gambling for resurrection.
+    supplier terms, brand damage, fire sales, gambling for resurrection.
 - front: 'Gambling for resurrection'
   back: |
     Near default, limited liability lets shareholders keep the upside of risky (even negative-NPV) bets while creditors bear
@@ -133,12 +134,12 @@
   back: |
     Wrong. Equity betas mix business risk with each firm's leverage. Unlever first, average the asset betas, then relever at
     your own target.
-- front: 'Share price when a debt-financed buyback is announced'
+- front: 'Who gains from the interest tax shield?'
   back: |
-    \(P = V_L/N_0\) with \(N_0\) the shares before the buyback. Without taxes (MM) the price does not move. With taxes it
-    jumps by \(PV(\text{ITS})/N_0\) at the announcement, and the buyback is done at that new price, so sellers and holders
-    share the gain equally.
+    The shareholders. Debt is fairly priced, so after a debt-financed payout equity is worth \(V_L - D\) and the
+    shareholders also hold the \(D\) paid out: their wealth rises from \(V_U\) to \(V_L\), a gain of \(PV(\text{ITS})\).
 - front: 'Equity volatility and leverage (safe debt)'
   back: |
-    \(\sigma_E = \frac{A}{E}\sigma_A = \frac{\sigma_A}{1 - D/V}\). Going from 40% to 80% debt multiplies \(\sigma_E\) by 3
+    \(\sigma_E = \frac{A}{E}\sigma_A = \frac{\sigma_A}{1 - D/V}\), the same as \(SD(r_p) = w \cdot SD(r_1)\) for a
+    portfolio that borrows at the risk-free rate (L11 s.72). Going from 40% to 80% debt multiplies \(\sigma_E\) by 3
     (1.67× to 5× \(\sigma_A\)), not by 2.

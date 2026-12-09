@@ -135,7 +135,8 @@
   answer: 2
   solution: |
     If inflation exceeds the breakeven, TIPS (fixed real return) beat nominal bonds (whose real return is eroded).
-    Buy TIPS, sell nominals (L6 s.42). The first choice is the trade for someone expecting inflation **below** 2.45%.
+    Buy TIPS, sell nominals (L6 s.42). Buying nominals and selling TIPS is the trade for someone expecting inflation
+    **below** 2.45%.
     The two earn the same real return only if realized inflation equals the breakeven.
   source: 'L6 s.42'
   tags: [breakeven, tips]

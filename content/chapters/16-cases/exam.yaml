@@ -20,7 +20,7 @@ questions:
         solution: |
           **True.** With \(WC = w \times \text{Revenue}\), \(-\Delta WC = -w\,\Delta\text{Revenue}\). That is a cash
           **inflow** when \(w<0\) and an outflow when \(w>0\). Customers' prepayments finance the growth (Tottenham's
-          season tickets, Strava's deferred revenue). Caveat: if the extra revenue later ends, the release reverses.
+          prepaid tickets, Strava's deferred revenue). Caveat: if the extra revenue later ends, the release reverses.
       - type: tf
         points: 4
         difficulty: 2
@@ -31,7 +31,8 @@ questions:
         solution: |
           **False.** The alternatives are mutually exclusive ("both" *is* academy + coach), so choose the single
           highest NPV: the academy alone (+£22M). The combination is worth less than the sum (22 + 6 = 28 > 19)
-          because the projects interact.
+          because the projects interact: additivity holds for cash flows, and the cash flows of "both" are not the sum
+          of the stand-alone cash flows.
       - type: tf
         points: 4
         difficulty: 3
@@ -85,16 +86,15 @@ questions:
         points: 4
         difficulty: 3
         prompt: |
-          Ignoring dividends, a 1× non-participating convertible preferred stake and a common stake with the same
-          as-converted percentage are worth the same, provided there is no chance that the company is ever sold for
-          less than the post-money valuation of the round.
-        answer: true
+          A VC's liquidation preference (in a sale, the greater of its money back and its as-converted share) adds the
+          most value over an equal common stake when the founders' projections are most credible, i.e. when success
+          is very likely.
+        answer: false
         solution: |
-          **True.** The preferred receives \(\max\{\min(V, P),\ \alpha V\}\), and \(\alpha V \ge P\) exactly when
-          \(V \ge P/\alpha\), the post-money valuation. If every possible sale price is at or above the post-money, the
-          investor converts in every state and receives \(\alpha V\), the same as common. The preference is
-          downside protection: it has value only because of the outcomes **below** the post-money, and its value grows
-          with their probability.
+          **False.** In a good outcome the VC converts and gets exactly what common would get, so the preference adds
+          nothing there. It pays extra only in bad outcomes (low sale prices), where its money back exceeds its
+          as-converted share. It is downside protection, worth the most when failure is likely, which is exactly when
+          the projections are least credible.
 
   - id: cases-exam-02
     type: group
@@ -246,30 +246,30 @@ questions:
         points: 3
         difficulty: 2
         prompt: |
-          The preferred has a 1× non-participating liquidation preference: in a sale, the VC receives the greater of
-          $6M (capped at the sale price) and 30% of the proceeds. If Cadence is sold for $12M, how much does the VC
-          receive?
-        answer: 6
+          Cadence expects to convert the preferred at an IPO after 5 years, so the 6% dividend is paid at most in years
+          1–5. Value it as a 5-year annuity instead.
+        answer: 1.126
         unit: '$M'
-        tol: 0.01
+        tol: '1%'
         solution: |
-          \(\max(\min(12, 6),\ 0.3 \times 12 = 3.6) = \$6\)M. The common holders get \$6M, i.e. 50% of the
-          proceeds, though they own 70%. Conversion pays only above \(6/0.3 = \$20\)M (the post-money).
+          \[ 0.36 \times \frac{1 - 1.18^{-5}}{0.18} = 0.36 \times 3.1272 = \$1.126\text{M}, \]
+          well below the \$2.0M perpetuity. It is still an upper bound if the dividend is non-cumulative and may be
+          skipped.
       - type: numeric
         points: 3
         difficulty: 3
         prompt: |
-          Suppose instead the preferred is **participating with a 2× cap**: in a sale, the VC first gets its $6M back,
-          then 30% of the remaining proceeds, with its total payout capped at $12M, unless converting to 30% of the
-          proceeds pays more. If Cadence is sold for $30M, how much does the VC receive?
-        answer: 12
-        unit: '$M'
-        tol: 0.01
+          Suppose Cadence either meets its projections (equity worth your DCF value from the stake part, including the
+          cash) or fails (equity worth only its $7M of cash after the round). What probability of success makes the
+          post-money valuation of the term sheet a fair price for the equity? Answer in percent.
+        answer: 34.68
+        unit: '%'
+        tol: 0.5
         solution: |
-          Participation: \(6 + 0.3 \times (30 - 6) = 13.2\), above the cap, so it is cut to \$12M. Converting gives
-          \(0.3 \times 30 = 9\). The VC takes **\$12M**. With the cap, the VC converts only above
-          \(12/0.3 = \$40\)M, twice the post-money. Between \$26M (where the cap starts to bind:
-          \(6 + 0.3(V - 6) = 12\)) and \$40M, extra sale value goes entirely to the common holders.
+          Equity on success \(= 44.49\) (from the stake part: \(0.3 \times 44.49 = 13.35\)); on failure \(= 7\). Set the
+          expected value equal to the \$20M post-money:
+          \[ p \times 44.49 + (1 - p) \times 7 = 20 \;\Rightarrow\; p = \frac{20 - 7}{44.49 - 7} = \frac{13}{37.49} \approx 34.7\%. \]
+          The VC's price is fair if success is only about a one-in-three chance (the Strava "read the gap" logic).
       - type: open
         points: 3
         difficulty: 2

@@ -403,7 +403,7 @@
   answer: false
   solution: |
     False. Indirect costs start as soon as the *risk* of distress becomes material: customers and employees leave, suppliers
-    tighten terms, management is distracted, and risk-shifting incentives appear. Investors price this in through higher
+    tighten terms, and risk-shifting incentives appear. Investors price this in through higher
     \(r_D\) and \(r_E\) (L9 s.39: "beyond some point, a firm will have a higher cost of capital").
   tags: [distress-costs]
 
@@ -513,17 +513,21 @@
   tags: [tradeoff]
 
 - id: capital-structure-distress-tradeoff-25
-  type: tf
+  type: numeric
   difficulty: 3
   prompt: |
-    **"When a firm is close to default, its shareholders may refuse to fund a positive-NPV project, even though the
-    project would raise the total value of the firm."**
-  answer: true
+    A distressed firm owes $100M due next year, and its assets are worth $90M today. Management can switch to a risky
+    strategy worth either $150M or $10M next year with equal probability. Ignore discounting. By how much does the
+    switch change the expected value of the **creditors'** claim, in $M? (Enter a negative number for a loss.)
+  answer: -35
+  unit: '$M'
+  tol: 0.1
   solution: |
-    True. Shareholders would pay the whole cost of the project, but much of its payoff would go to repairing the
-    creditors' claim. If their own share of the gain is smaller than what they put in, they say no, and value is lost.
-    This underinvestment is the mirror image of gambling for resurrection: both are bad incentives created by
-    distress, and both are indirect costs of debt.
+    Today the creditors would get the \$90M of assets. With the gamble they get 100 in the good state and 10 in the bad
+    state: \(0.5 \times 100 + 0.5 \times 10 = 55\), a change of **−35**. The shareholders go from about 0 to
+    \(0.5 \times 50 = 25\), and the firm from 90 to 80 (−10). Shareholders gain 25 while creditors lose 35: gambling for
+    resurrection, the bad incentive the slides list among the indirect costs of distress (L9 s.39; L10 s.9).
+  source: 'L9 s.39, L10 s.9 (gambling for resurrection)'
   tags: [distress-costs, gambling]
 
 - id: capital-structure-distress-tradeoff-26

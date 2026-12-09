@@ -1,6 +1,6 @@
 - front: 'Tottenham: why is working capital negative, and what does that do to FCF?'
   back: |
-    Season tickets are sold before the games, so the club "owes" fans the matches (a current liability). With
+    Tickets are prepaid, so the club "owes" fans the matches (a current liability). With
     \(WC = -58\%\) of revenue, revenue **growth** gives \(\Delta WC < 0\), which **adds** cash. A revenue decline drains
     cash.
 - front: 'Case 1 equity bridge'
@@ -37,10 +37,11 @@
   back: |
     \(D = 0.04 \times 4.595 = \$183{,}800\). Perpetuity \(D/0.16 = \$1.15\)M; 5-year annuity ≈ \$0.60M. Both are
     upper bounds (paid only if declared; skipped dividends are lost).
-- front: 'Liquidation preference (non-participating 1×): payoff and conversion point'
+- front: 'Liquidation preference (Strava: 1×, non-participating)'
   back: |
-    Preferred gets \(\max\{\min(V, P),\ \alpha V\}\). It converts when \(\alpha V > P\), i.e. \(V >\) post-money. It is
-    downside protection, so preferred is worth more than the same % of common.
+    In a sale, the Series A gets the **greater** of its \$4.595M back and its as-converted 39.19%, never both. It is
+    downside protection, so preferred is worth more than the same % of common. (Payoff calculations beyond this
+    definition are beyond the course.)
 - front: 'Why is debt a poor alternative to VC equity for Strava?'
   back: |
     Negative early cash flows and no collateral make fixed payments a distress risk, and losses make the interest tax
@@ -59,8 +60,9 @@
     at 30% D/V: \(\beta_E = 1.37/0.7 \approx 1.95\). Do not use MEG's own distressed beta.
 - front: 'Berkshire''s $400M loan: yield and NPV'
   back: |
-    Pays \$354M (11.5% discount) and receives \$10.5M a quarter for 8 years plus \$400M. Yield ≈ 12.8% APR. At the
-    CCC+ yield of 10.26%, PV ≈ \$405M, so NPV ≈ +\$51M.
+    Pays \$354M (11.5% discount) and receives \$10.5M a quarter (the case's terms) for 8 years plus \$400M. Yield ≈
+    12.8% APR. At the CCC+ yield of 10.26% read as an APR, PV ≈ \$405M, so NPV ≈ +\$51M (≈ +\$59M if 10.26% is an
+    effective annual rate). State your reading.
 - front: 'Penny warrants'
   back: |
     Calls with a \$0.01 strike, so value ≈ shares × (price − 0.01): \(4.65\text{M} \times 3.13 \approx \$14.6\)M.
@@ -73,15 +75,6 @@
   back: |
     A VC investing \(I\) for a stake \(\alpha\) of the post-money equity implies post \(= I/\alpha\) and pre \(= I/\alpha - I\).
     \$3M for 25% means \$12M post and \$9M pre, not \$12M pre. The post-money includes the VC's own cash.
-- front: 'Why does a 1× non-participating preferred convert exactly above the post-money valuation?'
-  back: |
-    It gets \(\max\{\min(V, P),\ \alpha V\}\), and \(\alpha V > P \iff V > P/\alpha\), which is the post-money. Below
-    that, the preference pays more than conversion; above it, the preferred behaves like common.
-- front: 'Strava: the "participate up to 2×" reading of the preference'
-  back: |
-    Preferred gets \(\min\{P + \alpha(V - P),\ 2P\}\), or converts if \(\alpha V\) is larger (\(V > 2P/\alpha \approx \$23.4\)M).
-    In an \$8M sale: \(4.595 + 0.3919 \times 3.405 = \$5.93\)M. More valuable to Sigma than the non-participating
-    reading in every middle outcome; either reading is fine if stated.
 - front: 'Option pool: headline vs effective pre-money (Strava)'
   back: |
     Headline pre-money \$7.13M includes the new 7.5% pool (\$0.88M at \$0.3234 a share). The existing holders' shares

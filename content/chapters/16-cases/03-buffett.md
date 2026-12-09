@@ -65,6 +65,21 @@ Inputs given in the guidance: the cost of equity at each leverage ratio and a co
 For context: revenue was \$524.8M in 2007 and fell by 8–18% a year to 2011. The forecast has small declines in
 2012–13, then +2% a year. By 2016, D&A = CapEx (steady state).
 
+**Media General as a whole (Exhibits 7/8, 2011).** EBIT \$38.4M against interest of \$64.4M: a coverage of
+\(38.4/64.4 = 0.60\), deep in CCC territory on the guidance table (below 1.75), which is consistent with the CCC+
+rating of its notes. Debt was 95% of total capitalization. Contrast the newspaper subsidiary that Berkshire will
+run: at 30% D/V its coverage is about 8.9, an **A** rating (Step 3). Same newspapers, very different leverage.
+
+<div data-q="cases-buffett-28"></div>
+
+**The industry (case text).** Newspapers historically carried market leverage of about **20–40% D/V with an A
+rating**. Then advertising collapsed: eight major newspaper bankruptcies in 2008–2010 (among them Tribune,
+Philadelphia Newspapers and Journal Register), and the Philadelphia Inquirer and Daily News sold for \$515M in 2006,
+\$139M in 2010 and \$55M in 2012. So the 10–30% range in the guidance is the industry's normal range, not an
+aggressive one; the risk is in the cash flows.
+
+<div data-q="cases-buffett-30"></div>
+
 **Exhibit 11, 10-year yields (May 16, 2012):** AAA 2.51%, AA 2.66%, A 2.86%, BBB 3.71%, BB 6.26%, B 7.01%,
 **CCC+ 10.26%**; 10-year Treasury 1.76%.
 
@@ -176,7 +191,36 @@ average them, then relever at the target D/V. With \(\beta_D = 0\): \(\beta_A = 
 (\(\beta_E = 2.11\), D/V = 41%) → \(\beta_A = 2.11 \times 0.59 = 1.245\). Average \(\beta_A \approx 1.37\). Relevered
 at 30%: \(\beta_E = 1.37/0.7 \approx 1.95\). Then CAPM gives \(r_E\). Do **not** use MEG's own beta (2.29 at 84%
 leverage, distorted by distress) or radio and TV companies for a newspaper business.
+
+**Exhibit 12, the full comparables list** (D/V = book debt / (book debt + market equity), 2-year average; equity
+betas from 2 years of daily returns against the S&P 500):
+
+| Company | Business | D/V | \(\beta_E\) |
+|---|---|---:|---:|
+| Media General | Newspapers + TV (the target's parent) | 84% | 2.29 |
+| A.H. Belo | Newspapers only (4 dailies) | 0% | 1.49 |
+| Gannett | Newspapers (82 dailies, incl. USA Today) | 41% | 2.11 |
+| Journal Communications | 48% publishing / 52% broadcasting | 31% | 2.24 |
+| Beasley Broadcast | Radio | 60% | 1.11 |
+| Saga Communications | Radio / TV | 52% | 1.05 |
+| Courier Corp. | Book manufacturing / publishing | 11% | 1.21 |
+
+Only Belo and Gannett are newspaper pure plays. Averaging all six non-MEG companies gives an asset beta of about
+1.05 instead of 1.37: more comparables are not better if they are in a different business.
 :::
+
+<div data-q="cases-buffett-27"></div>
+
+::: note Derived (not on the slides): the r_A and r_D implied by the cost-of-equity table
+MM II, \(r_E = r_A + \frac{D}{E}(r_A - r_D)\) (chapter 7), applied to two rows of the case's table: at 10% D/V
+(\(D/E = 1/9\)) \(12.2 = r_A + (r_A - r_D)/9\); at 20% (\(D/E = 0.25\)) \(13.2 = r_A + 0.25\,(r_A - r_D)\).
+Subtracting, \(1.0 = 0.1389\,(r_A - r_D)\), so \(r_A - r_D = 7.2\%\), \(r_A = 11.4\%\) and \(r_D = 4.2\%\). At 30%
+(\(D/E = 3/7\)) the same line predicts \(r_E = 11.4 + \tfrac{3}{7} \times 7.2 = 14.49\%\), matching the table's 14.5%.
+So the table is consistent with MM II with a fixed \(r_D\) of about 4.2% (higher than the 2.5–2.9% investment-grade
+yields, so it is a modelling assumption, not a market yield).
+:::
+
+<div data-q="cases-buffett-29"></div>
 
 ## Step 4: the loan and the warrants (Q2)
 

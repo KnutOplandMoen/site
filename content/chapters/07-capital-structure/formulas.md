@@ -6,7 +6,7 @@
 | \(\frac{D}{E} = \frac{D/V}{1-D/V}\), \(\frac{D}{V} = \frac{D/E}{1+D/E}\) | Converting between the two. |
 | \(\frac{A}{E} = 1 + \frac{D}{E}\); cushion \(= \frac{E}{A}\) | With safe debt, % change in equity = % change in assets × \(A/E\). Lehman: 30.7× gives a 3.26% cushion. |
 | \(r_E = r_A + \frac{D}{E}(r_A - r_D)\) (realized) | Leverage amplifier, state by state, as long as the debt is paid in full. |
-| \(\sigma_E = \left(1 + \frac{D}{E}\right)\sigma_A\) | Equity volatility with risk-free debt. |
+| \(\sigma_E = \left(1 + \frac{D}{E}\right)\sigma_A\) | Equity volatility with risk-free debt; the same as \(SD(r_p) = w \cdot SD(r_1)\) with borrowing (L11 s.72), with \(w = A/E\). |
 
 ### Modigliani–Miller (no taxes)
 | Formula | Meaning |
@@ -23,14 +23,14 @@
 | \(FCF^L = (1-\tau)\text{EBITDA} + \tau(\text{Dep} + \text{Int}) - \text{CapEx} - \Delta WC = FCF + \tau\,\text{Int}\) | Cash flow to all investors of a levered firm. |
 | \(V_L = V_U + PV(\text{ITS})\) | MM 1963 with corporate taxes. |
 | Constant \(D/V\): discount ITS at \(r_A\); perpetuity \(PV = \tau r_D D / r_A\) | Tax shields carry asset risk. (Fixed debt: at \(r_D\), APV, not in this course.) |
-| Recap price: \(P = V_L/N_0\) at the announcement; shares bought \(= D/P\) | No taxes: \(P\) unchanged. With taxes: \(P\) rises by \(PV(\text{ITS})/N_0\) before the buyback, which then happens at the new price. |
+| Equity after a debt-financed payout \(= V_L - D\) | The shareholders gain \(PV(\text{ITS})\) (debt is fairly priced). |
 
 ### WACC
 | Formula | Meaning |
 |---|---|
 | \(r_{WACC} = (1-\tau)\,r_D\frac{D}{V} + r_E\frac{E}{V}\) | After-tax WACC, with market weights. |
 | \(V_0 = \sum_t \frac{FCF_t}{(1+r_{WACC})^t}\); \(\frac{FCF}{r_{WACC}}\); \(\frac{FCF_1}{r_{WACC} - g}\) | FCF on an **all-equity basis** (no interest, no ITS). Valid with constant \(D/V\) and the firm's risk. Equity \(= V - D\). |
-| \(r_{WACC} = r_A - \tau\, r_D \frac{D}{V}\) | Same thing under the course's conventions (MM II without a tax term). |
+| \(r_{WACC} = r_A - \tau\, r_D \frac{D}{V}\) | Derived, not on the slides: the same thing under the course's conventions (MM II without a tax term). |
 | Flower Farm: 8.47%, FCF 17.775, NPV +9.77 vs −11.90, PV(ITS) 21.67 | L9 s.43–50 benchmark numbers. |
 
 ### Distress and the tradeoff theory

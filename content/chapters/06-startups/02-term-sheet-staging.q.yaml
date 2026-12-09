@@ -355,19 +355,19 @@
   type: mcq
   difficulty: 1
   prompt: |
-    The term sheet says founders and employees have "**4-year monthly vesting with a 1-year cliff**". A founder leaves after **18 months**. What fraction of her shares has vested? (An application: the slide only names the schedule. Read it the standard way: nothing vests before month 12, then 1/48 of the shares per month counted from the start.)
+    The YC term sheet on L7 s.55 gives founders and employees "**4-year monthly vesting with a 1-year cliff**". What is
+    the main purpose of this vesting provision?
   choices:
-    - 0%, because she left before 4 years
-    - 25%
-    - 37.5%
-    - 100%, because founders' shares are not subject to vesting
-  answer: 2
+    - Founders and employees get less if they leave early, which ties the team to the company
+    - It protects the investors if later shares are issued at a lower price
+    - It gives the investors their money back first in a sale
+    - It stops the company from seeking competing offers for about 30 days
+  answer: 0
   solution: |
-    Nothing vests before the 1-year cliff. At 12 months, 12/48 = 25% vests at once, and then 1/48 vests each month.
-    At 18 months: 18/48 = **37.5%**. Vesting means "founders and employees get less compensation if they leave
-    early" (L7 s.55), which ties the team to the firm. (The slide only names the schedule; reading "1-year cliff,
-    then monthly" this way is the standard market convention, not a course formula.)
-  source: 'Application of the term on L7 s.55 (the slide gives no computation)'
+    L7 s.55 annotates vesting as "founders and employees get less compensation if they leave early": shares are earned
+    over time, so the team has a reason to stay. Protection against cheaper future shares is anti-dilution; money back
+    first in a sale is the liquidation preference; a ban on competing offers is the no-shop clause.
+  source: 'L7 s.55'
   tags: [term-sheet-terms]
 
 - id: startups-term-sheet-staging-17

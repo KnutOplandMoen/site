@@ -341,10 +341,10 @@
   type: group
   difficulty: 3
   prompt: |
-    **Announcing a permanent recapitalization.** Marlin Corp. is all-equity, worth $1,000M, with 50 million shares at $20.
-    It announces that it will borrow $300M at \(r_D = 5\%\), keep its debt at a constant fraction of firm value forever
-    (no growth, so about $300M of debt), and use the money to repurchase shares. Its tax rate is 25% and \(r_A = 10\%\).
-    Ignore distress costs.
+    **A permanent recapitalization, at the firm level.** Marlin Corp. is all-equity and worth $1,000M (a no-growth
+    perpetuity of $100M of FCF a year at \(r_A = 10\%\)). It will borrow $300M at \(r_D = 5\%\), keep its debt at a
+    constant fraction of firm value forever (no growth, so about $300M of debt), and pay the money out to its
+    shareholders. Its tax rate is 25%. Ignore distress costs.
   parts:
     - type: numeric
       difficulty: 2
@@ -355,26 +355,44 @@
       solution: |
         Annual ITS \(= 0.25 \times 5\% \times 300 = 3.75\). \(PV = 3.75/0.10 = \$37.5\)M.
     - type: numeric
-      difficulty: 3
-      prompt: |
-        When the policy is announced, but before any shares are repurchased, what should Marlin's share price be? Round to
-        2 decimals.
-      answer: 20.75
-      unit: '$'
-      tol: 0.01
+      difficulty: 2
+      prompt: 'What is the value of the levered firm, \(V_L\), in $M?'
+      answer: 1037.5
+      unit: '$M'
+      tol: 0.5
       solution: |
-        Firm value rises to \(V_L = 1{,}000 + 37.5 = 1{,}037.5\). The debt has not been issued yet, so all of it belongs to
-        the 50M existing shares: \(1{,}037.5/50 = \$20.75\). The existing shareholders capture the tax benefit.
+        \(V_L = V_U + PV(\text{ITS}) = 1{,}000 + 37.5 = \$1{,}037.5\)M (L9 s.50).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the value of Marlin''s equity after the recapitalization, in $M?'
+      answer: 737.5
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        \(E = V_L - D = 1{,}037.5 - 300 = \$737.5\)M. With the \$300M they received, the shareholders hold \$1,037.5M in
+        total, \$37.5M more than before: debt is fairly priced, so the whole tax-shield gain is theirs.
     - type: numeric
       difficulty: 3
-      prompt: 'How many shares (in millions) remain after the $300M buyback at that price? Round to 2 decimals.'
-      answer: 35.54
-      unit: 'M shares'
+      prompt: 'Using MM II, what is Marlin''s cost of equity after the recapitalization, in percent?'
+      answer: 12.03
+      unit: '%'
       tol: 0.02
       solution: |
-        \(300/20.75 = 14.46\) million shares are repurchased, leaving \(50 - 14.46 = 35.54\) million.
-        Check: equity \(= 1{,}037.5 - 300 = 737.5 = 35.54 \times 20.75\). The price stays at $20.75 after the buyback.
-  tags: [mm-taxes, pv-its]
+        \[ r_E = r_A + \frac{D}{E}(r_A - r_D) = 10\% + \frac{300}{737.5}(10\% - 5\%) = 10\% + 2.03\% = 12.03\%. \]
+        Use market values: \(E = 737.5\), not the old \$1,000M.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is Marlin''s after-tax WACC, in percent? (Check: the FCF of $100M a year discounted at it should give \(V_L\).)'
+      answer: 9.64
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(D/V = 300/1{,}037.5 = 28.92\%\), \(E/V = 71.08\%\).
+        \[ r_{WACC} = 0.75 \times 5\% \times 0.2892 + 12.034\% \times 0.7108 = 1.084\% + 8.554\% = 9.64\%. \]
+        Check: \(100/0.09639 = 1{,}037.5 = V_L\) ✓. The WACC already contains the tax shield, so the all-equity FCF
+        discounted at it gives \(V_U + PV(\text{ITS})\).
+  source: 'L9 s.36–38, 50 (firm-level recap); MM II (L9 s.24)'
+  tags: [mm-taxes, pv-its, wacc]
 
 - id: capital-structure-tax-shield-19
   type: tf
@@ -496,17 +514,6 @@
         \[ PV(\text{ITS}) = \frac{2.105}{0.10 - 0.02} = 26.32 \]
         Check: \(V_U + PV(\text{ITS}) = 500 + 26.32 = 526.32 = V_L\) ✓. Forgetting the growth (\(2.105/0.10 = 21.05\))
         breaks the identity.
-    - type: numeric
-      difficulty: 3
-      prompt: 'What is Sable''s share price when the policy is announced, before any shares are repurchased? ($)'
-      answer: 26.32
-      unit: '$'
-      tol: 0.02
-      solution: |
-        Before the announcement the shares are worth \(500/20 = \$25\). At the announcement the firm becomes worth
-        \(V_L = 526.32\), all of it owned by the 20M existing shares: \(526.32/20 = \$26.32\). The jump of $1.32 per
-        share is \(PV(\text{ITS})/N_0 = 26.32/20\). The buyback of \(D_0 = 210.53\) at $26.32 then retires exactly 8M
-        shares (40% of them), leaving 12M shares worth \(526.32 - 210.53 = 315.79\).
   tags: [pv-its, mm-taxes, growth]
 
 - id: capital-structure-tax-shield-25
@@ -522,3 +529,22 @@
     destroy their value is having no taxable income to deduct the interest from, and, at high leverage, the expected
     costs of distress that come with the debt (Section 5).
   tags: [its, pv-its]
+
+- id: capital-structure-tax-shield-26
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An all-equity firm is worth \(V_U = \$600\)M (no growth, \(r_A = 10\%\)). It adopts a permanent policy of
+    \(D/V = 40\%\), borrowing at \(r_D = 5\%\); the tax rate is 25%. Ignore distress costs. Debt is 40% of the
+    **levered** value, so the tax shields depend on \(V_L\) itself. What is \(V_L\), in $M?
+  answer: 631.58
+  unit: '$M'
+  tol: 0.5
+  solution: |
+    With constant \(D/V\), \(PV(\text{ITS}) = \tau r_D D/r_A\) and \(D = 0.4\,V_L\):
+    \[ V_L = 600 + \frac{0.25 \times 0.05 \times 0.4\,V_L}{0.10} = 600 + 0.05\,V_L \;\Rightarrow\; V_L = \frac{600}{0.95} = 631.58. \]
+    So \(D = 252.63\) and \(PV(\text{ITS}) = 31.58\). Same answer with the WACC route: FCF \(= 60\),
+    \(r_{WACC} = r_A - \tau r_D D/V = 10\% - 0.5\% = 9.5\%\) (derived, not on the slides), \(60/0.095 = 631.58\).
+    Using \(D = 0.4 \times 600 = 240\) gives 630, slightly too low: the debt is a fraction of the levered value.
+  source: 'L9 s.38, 50 (constant D/V, discount ITS at r_A)'
+  tags: [pv-its, mm-taxes]

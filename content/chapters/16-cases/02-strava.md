@@ -8,9 +8,10 @@ minutes: 25
 ::: motivation
 October 2010. Strava, a social network for serious cyclists (and soon runners), has about 5,000 users, about 1,000 of
 them paying. The two founders have put in roughly $1.5M of their own money and wanted to raise about **$1M from
-angels**. Instead, a cyclist-turned-VC at Sigma Partners offers a **Series A term sheet**: about $4.6M for 39.19% of
-the company, paid in **convertible preferred stock**, with a list of control terms. Should the founders sign? To
-answer, you need a value for the company (DCF), a value for what Sigma gets (a stake *plus* preferred-stock features),
+angels**. Instead, a cyclist-turned-VC at Sigma Partners offers a **Series A term sheet** led by his firm: about $4.6M
+(from Sigma, the founders' converted loans and a few other investors) for 39.19% of the company, paid in **convertible
+preferred stock**, with a list of control terms. Should the founders sign? To answer, you need a value for the company
+(DCF), a value for what the Series A gets (a stake *plus* preferred-stock features),
 and a judgement on how believable the founders' own projections are.
 :::
 
@@ -55,18 +56,30 @@ month** in 2011, slowing afterwards.
 
 - **Amount:** up to **$4,595,000**. This *includes* $1,170,000 of founder loans that convert into Series A shares, so
   new cash is about **$3,425,000**. Sigma itself puts in $2.925M; the founders ($1.37M, including their $1.17M of
-  converted loans) and other investors ($0.3M) make up the rest.
+  converted loans) and other investors ($0.3M) make up the rest. So the **39.19% belongs to all Series A investors**;
+  Sigma alone holds about \(2.925/4.595 \times 39.19\% \approx 25\%\) as converted. The case guidelines call the whole
+  round "the Sigma deal", and this page follows them: "Sigma's 39.19%" below means the Series A's stake.
 - **Stake:** investors get **39.19%** of the fully diluted post-money capitalization, which includes a **7.5%**
   employee option pool. Cap table: 14,210,232 Series A shares out of 36,257,969 fully diluted shares, so the price is
   about **$0.3234** per share.
 - **Dividend:** **4% a year, non-cumulative**, paid only when and if the board declares it.
-- **Liquidation preference:** in a liquidation or sale, preferred gets its original price back first. The term sheet's
-  wording on extra participation is ambiguous, but a footnote says the security is non-participating, so Sigma takes
-  the **greater** of its preference and its as-converted share.
+- **Liquidation preference:** a **1× non-participating liquidation preference**, the same definition as in
+  [section 6.4](/ch/startups/convertibles-covenants/). In a liquidation or sale, the preferred may take its original
+  price back first or convert, "but not benefit from both" (term sheet, footnote 1), so the Series A takes the
+  **greater** of its preference and its as-converted share. (The charter text also mentions participation up to 2×;
+  see the Beyond-the-course box in Step 4.)
 - **Control terms:** a 5-seat board (2 founders, 1 Sigma, 2 others), protective provisions, drag-along, broad-based
   weighted-average anti-dilution, conversion 1:1 at any time, mandatory conversion at a qualified IPO (≥ 3× the Series
   A price and ≥ $20M raised), pro-rata rights (and a right to keep 25%), right of first refusal / co-sale,
   registration and information rights.
+
+**The founders' angel plan (Exhibit 3).** Before Sigma's offer, the founders planned to raise $1–2M of preferred
+from angels: three business-development and two developer hires, $350K of marketing and $200K for the running launch.
+Without new capital, cash would fall from about $1.7M at the start of 2011 to about $1.2M at the end of 2011, and the
+plan reaches profitability in early 2012 **if** Strava adds about 2,000 new subscribers a month with 80% renewal. The
+deck sizes the U.S. addressable market at $240M growing to $1.04B by 2014, and lists competitors such as Garmin, Nike,
+MapMyFitness, TrainingPeaks, Runkeeper and Endomondo. The term sheet adds a 180-day IPO lock-up and a drag-along that
+needs 66.67% of the preferred.
 
 **Founders' projections (Exhibit 2), in $:** no capex or depreciation; 40% tax rate (2015 tax is lower because of loss
 carry-forwards). Free cash flow is EBIAT minus the change in net operating working capital. \(\Delta\)NOWC is **very
@@ -163,19 +176,25 @@ A pro forma written by founders who are raising money is a **best case**, not an
   (2011) to \$48.5M (2015). Any slowdown in subscriber growth cuts every later year *and* the terminal value.
 - **Conversion and renewal.** "One in five pays" was measured on early, avid cyclists. Runners and mobile users may
   convert at different rates (the case flags both as open questions). The 80% renewal assumption drives lifetime value.
-- **Lifetime value ignores discounting.** \$175 is \((40-2)/(1-0.8) - 15\): a margin of \$38 a year that "decays" by
-  20% a year, summed without discounting. Discounting at 16%, it is \(38 \times 1.16/(0.16+0.20) - 15 \approx \$107\),
-  a growing perpetuity with \(g = -20\%\).
+- **Lifetime value ignores discounting.** The case gives only the number \$175. It is consistent with
+  \((40-2)/(1-0.8) - 15 = 175\): a margin of \$38 a year that "decays" by 20% a year, summed **without** discounting
+  (our reading, not a formula from the case). Discounting at 16% instead, the same stream is a growing perpetuity with
+  \(g = -20\%\): \(38 \times 1.16/(0.16+0.20) - 15 \approx \$107\).
 - **Working capital.** Much of the FCF is subscribers' prepayments. That is real cash, but it lasts only while the
   subscriber base keeps growing, and it reverses if growth stalls.
-- **The discount rate.** 16% is given. VCs use much higher hurdle rates for early-stage deals, partly because they
-  apply them to optimistic founder projections. The course's view: fix the cash flows (use expected values) rather
-  than inflate \(r\). Still, it is useful to see how much it takes to close the gap.
+- **The discount rate.** 16% is given. In the CAPM logic of the course, \(r\) reflects the **risk** of the cash flows
+  (their beta), not how optimistic they are: optimism is fixed in the cash flows (expected values), not by inflating
+  \(r\). Still, it is useful to see how much it takes to close the gap.
 
 | Discount rate (naive TV, \(g = 3\%\)) | 16% | 25% | 30% | 40% | 50% |
 |---|---:|---:|---:|---:|---:|
 | EV (\$M) | 147.9 | 68.4 | 49.0 | 28.2 | 17.8 |
 | 39.19% stake incl. cash (\$M) | 60.0 | 28.8 | 21.2 | 13.1 | 9.0 |
+
+::: note Beyond the course
+In practice VCs often apply much higher "hurdle rates" to early-stage deals, partly to offset optimistic founder
+projections. The course does not cover VC hurdle rates; the table above is just a sensitivity analysis.
+:::
 
 **A useful way to read the gap.** Sigma's price implies an equity value of \$11.72M. Suppose Strava either hits the
 projections (worth the DCF value) or fails (worth about zero beyond its cash). Then the price is fair if the
@@ -202,28 +221,29 @@ board seats. A more careful refinement: the dividend comes out of the firm's val
 converted. Sigma's net gain over a pure 39.19% common stake is therefore about \((1 - 0.3919) \times PV\), e.g.
 \(0.6081 \times 1.149 \approx \$0.70\)M for the perpetuity.
 
-**(ii) The liquidation preference.** In a sale or liquidation, Sigma receives the **greater** of its \$4.595M
-preference and its as-converted 39.19%. This is downside protection, an option-like payoff:
+**(ii) The liquidation preference.** In a sale or liquidation, the Series A receives the **greater** of its \$4.595M
+preference and its as-converted 39.19%, never both. This is downside protection, an option-like payoff. Two sale
+values show it (a direct application of the definition; the lecture computes no payoffs):
 
-| Sale value of Strava (\$M) | 3 | 8 | 11.72 | 20 | 50 |
-|---|---:|---:|---:|---:|---:|
-| 39.19% as common | 1.18 | 3.14 | 4.595 | 7.84 | 19.60 |
-| Series A preferred receives | 3.00 (all of it) | **4.595** | 4.595 | 7.84 | 19.60 |
+| Sale value of Strava (\$M) | 8 | 50 |
+|---|---:|---:|
+| 39.19% as common | 3.14 | 19.60 |
+| Series A preferred receives | **4.595** (preference) | 19.60 (converts) |
 
-Conversion becomes better than the preference exactly when \(0.3919\,V > 4.595\), i.e. above \(V = \$11.72\)M, the
-post-money valuation. In bad outcomes, preferred gets much more than common. In good outcomes, it converts and is
-just like common.
+In bad outcomes, preferred gets more than common. In good outcomes, it converts and is just like common. The term
+sheet's wording is ambiguous on participation; either reading is acceptable in a write-up if you state it, and the
+direction of the answer to Q3 does not change: preferred is worth more than common.
 
-::: note The other reading: participation up to 2×
-Read literally, the charter gives Sigma its \$4.595M back **and then** a share of the rest as if converted, until its
-total reaches 2× the original price (\(2P = \$9.19\)M). With \(P = 4.595\) and \(\alpha = 0.3919\), preferred then gets
-\(\min\{P + \alpha (V - P),\ 2P\}\), or converts if \(\alpha V\) is larger, i.e. when \(V > 2P/\alpha \approx \$23.4\)M.
-In an \$8M sale it receives \(4.595 + 0.3919 \times 3.405 = \$5.93\)M instead of \$4.595M. The cap binds from
-\(V = P + P/\alpha \approx \$16.3\)M, so between \$16.3M and \$23.4M Sigma gets a flat \$9.19M. This reading is
-**more** valuable to Sigma than the non-participating one in every sale between \$4.6M and \$23.4M. Either reading is
-acceptable in a write-up if you state it. The direction of the answer to Q3 does not change: preferred is worth more
-than common.
-:::
+:::: note Beyond the course: liquidation-preference payoff calculations
+Not tested on this site (the same box as in [section 6.4](/ch/startups/convertibles-covenants/)).
+
+- **Switch point.** Non-participating preferred converts when \(0.3919\,V > 4.595\), i.e. above \(V = \$11.72\)M,
+  which is exactly the post-money valuation.
+- **The participation reading.** Read literally, the charter gives the Series A its \$4.595M back **and then** a
+  share of the rest as if converted, until its total reaches 2× the original price (\(2P = \$9.19\)M). With
+  \(P = 4.595\) and \(\alpha = 0.3919\), preferred then gets \(\min\{P + \alpha (V - P),\ 2P\}\), or converts if
+  \(\alpha V\) is larger (above about \$23.4M). In an \$8M sale it would receive \$5.93M instead of \$4.595M.
+::::
 
 <div data-q="cases-strava-22"></div>
 
@@ -233,13 +253,15 @@ scenarios a skeptic of the projections worries about.
 
 <div data-q="cases-strava-12"></div>
 
+<div data-q="cases-strava-23"></div>
+
 ## Step 5: the other terms and the alternatives (Q4)
 
 | Term | Who it protects | Why it matters here |
 |---|---|---|
 | Board: 2 founders, 1 Sigma, 2 others | Balance | Founders keep influence but not outright control. The two "others" are pivotal. |
 | Protective provisions, drag-along | VC | Sigma can block some actions and force a sale under some conditions, which affects the founders' "lifestyle business" vision. |
-| Broad-based weighted-average anti-dilution | VC (moderately) | In a down round, Sigma's conversion price falls. Milder than full ratchet. |
+| Broad-based weighted-average anti-dilution | VC (moderately) | If later shares are issued cheaper, the Series A's conversion price is adjusted down. |
 | Pro-rata rights, right to keep 25%, ROFR / co-sale | VC | Option value: Sigma can invest more if Strava succeeds. |
 | Mandatory conversion at a qualified IPO (≥ 3× price, ≥ \$20M) | Founders / common | Preferences disappear in a successful IPO. |
 | Option pool (7.5%, in the pre-money) | Employees, but costs the founders | Dilutes the founders, not Sigma. |
@@ -248,10 +270,13 @@ scenarios a skeptic of the projections worries about.
 
 - **Angel round (\$1M).** Less money and fewer control terms. If Strava does well, a later round at a higher valuation
   dilutes the founders less: this is the **staging** logic of the L7 "raise \$8M now or later" exercise. But less
-  capital may slow growth, and Sigma brings expertise and credibility.
+  capital may slow growth ("financing that is too tight can slow growth", L7 s.44): Exhibit 3's plan only reaches
+  profitability if subscriber growth holds up, and Sigma brings expertise and credibility.
 - **Debt.** No dilution, but fixed payments from a company with negative early cash flows and no collateral means high
   distress risk. And with losses, there is no interest tax shield to exploit. Equity-like financing fits a start-up
   better, which is why convertible preferred is the norm in VC deals.
+
+<div data-q="cases-strava-19"></div>
 
 ::: example Illustrative recommendation (one reasonable answer)
 "Under the founders' projections, the DCF says Sigma's stake is worth \$26–64M against a \$4.6M price, so the term
@@ -269,7 +294,8 @@ would dilute them less."
 - A **DCF** of a short forecast with a terminal value at a given WACC. Watch the date of the terminal value, and know
   why a working-capital-driven FCF cannot be capitalised forever.
 - **Value of a preferred dividend** as a perpetuity or annuity, and why non-cumulative means "worth less than that".
-- **Preferred vs common:** the payoff of a liquidation preference at different sale values, and the conversion threshold.
+- **Preferred vs common:** what the liquidation preference is (the larger of the preference or the as-converted
+  share, never both) and why it makes the preferred worth more than common, especially when failure is likely.
 - **True/False** on term-sheet terms (staging, anti-dilution, why VCs use convertible preferred) and on optimistic
   projections.
 :::

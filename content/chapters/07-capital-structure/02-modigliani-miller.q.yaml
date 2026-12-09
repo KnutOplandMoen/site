@@ -142,8 +142,7 @@
     - Tax deductibility breaks **no taxes** (A1).
     - Fire sales and legal fees are distress costs (A2).
     - Managers knowing more is an **information asymmetry** (A3).
-    - Passing up good projects because of leverage means **investment depends on financing** (A5). This is the
-      underinvestment problem, an agency cost.
+    - Passing up good projects because of leverage means **investment depends on financing**, which breaks A5.
 
     Diversified shareholders are perfectly consistent with MM, so that feature does not break any assumption.
     L9 s.32: "if capital structure creates value, it must be by breaking one of these assumptions; MM tells you where to look."

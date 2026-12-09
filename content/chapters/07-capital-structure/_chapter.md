@@ -2,7 +2,7 @@
 title: 'Capital Structure and the WACC'
 short: 'Capital Structure'
 lectures: 'L9, L10 s.3–12'
-bmae: 'Ch. 17–19'
+bmae: 'Ch. 17–19 (standard BMAE chapters; not listed in the syllabus)'
 instructor: 'Prof. Taillard'
 summary: 'How should a firm finance its projects — and can the mix of debt and equity change what the firm is worth and the rate at which we discount its cash flows?'
 objectives:

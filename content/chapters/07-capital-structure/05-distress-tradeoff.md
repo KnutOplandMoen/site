@@ -19,8 +19,9 @@ MM assume that financial distress is costless: if the firm cannot pay, ownership
   - key employees leave, and suppliers tighten their terms;
   - the brand loses value;
   - assets are **fire-sold** below their value;
-  - management is distracted;
   - managers have bad incentives to **gamble for resurrection**.
+
+(Also often cited, though not on the slide: management distraction.)
 :::
 
 These costs matter even if the firm never formally defaults. The *threat* of distress lowers the value of the firm's cash flows, and investors anticipate it. In the words of L9 s.39: "beyond some point, a firm will have a higher cost of capital (WACC) to compensate investors for bankruptcy risk."
@@ -37,7 +38,9 @@ Near default, shareholders capture the upside of risky bets while creditors bear
 :::
 ::::
 
-The same conflict also works in reverse. Near default, shareholders may **refuse to fund a good project**: they would pay its full cost, but much of its payoff would go to repaying the creditors. A positive-NPV investment is passed up, and the pie shrinks again. Both behaviors are the "bad incentives" the slide lists among the indirect costs, and both are reasons investors charge a distressed firm more.
+::: note Beyond the course: debt overhang
+A related idea that is not on the slides (the slides list only gambling for resurrection): near default, shareholders may **refuse to fund a good project**, because they would pay its full cost while much of its payoff would go to repaying the creditors. Textbooks call this underinvestment or debt overhang. It is not tested on this site.
+:::
 
 <div data-q="capital-structure-distress-tradeoff-06"></div>
 

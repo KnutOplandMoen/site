@@ -6,7 +6,7 @@ minutes: 25
 ---
 
 ::: motivation
-Tottenham Hotspur plc is a listed company that owns a Premier League football club in north London. Management faces
+Tottenham Hotspur plc is a listed company that owns a football club. Management faces
 two big, expensive choices: build a **new, larger stadium**, and/or **sign a new star striker**. Before judging either
 one, you need a baseline: what is the club worth *as it is*, and is its share price (£13.80 in the case) fair? This is
 capital budgeting applied to a whole company. It is the same "forecast, add a terminal value, discount" logic as the
@@ -55,7 +55,8 @@ official answer.
 
 ## Step 1: free cash flow when working capital is negative
 
-A football club sells **season tickets in advance**. It receives the cash before it plays the games, so until the
+A football club sells **prepaid tickets** (the guidelines: ticket sales are generally prepaid). It receives the cash
+before it plays the games, so until the
 matches happen it "owes" the fans the tickets. That debt to fans sits in current liabilities, which is why working
 capital is **negative** (−58% of revenue in the case's assumption).
 
@@ -177,11 +178,15 @@ alternative with the **highest NPV**, not every alternative with a positive NPV,
 
 ### Why "both" is not "stadium + striker"
 
-The assumptions tie the striker to the stadium: the 24% revenue boost applies **if the stadium is built**. A star
-player is worth more in a bigger stadium (more seats to fill, higher ticket prices, more corporate boxes). So
+The guidelines tie the striker's 24% revenue boost to the new stadium: it applies **if the stadium is built**. His
+effect without the stadium is not given in our materials (check the case), and nothing says it is the same 24%. So
 \[ \NPV(\text{both}) = \NPV(\text{stadium}) + \NPV(\text{striker} \mid \text{stadium}) \]
-which is **not** the same as \(\NPV(\text{stadium}) + \NPV(\text{striker} \mid \text{no stadium})\).
+which is in general **not** the same as \(\NPV(\text{stadium}) + \NPV(\text{striker} \mid \text{no stadium})\).
 Evaluating 2c by adding the answers to 2a and 2b is the classic mistake.
+
+Additivity (L1 s.24) still holds, but for **cash flows**. With an interaction, the cash flows of "both" are not the sum
+of the stand-alone cash flows, so the stand-alone NPVs do not add either. Value the combination from its own cash
+flows, or value the second project *given* the first.
 
 ### Uncertainty: "if healthy"
 

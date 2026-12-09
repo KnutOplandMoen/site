@@ -524,3 +524,17 @@
     - Lehman's market capitalization went from about $45 billion (February 2007) to **zero**, not half.
   source: 'L9 s.9–14'
   tags: [evidence, lehman]
+
+- id: capital-structure-leverage-and-risk-27
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"About 81% of CFOs report some target debt ratio. That is consistent with the tradeoff theory (there is a best
+    amount of debt) rather than with MM's irrelevance result."**
+  answer: true
+  solution: |
+    True. Under MM (no taxes, no distress costs) any debt ratio is as good as any other, so a target would be pointless.
+    A target makes sense if debt has benefits (the tax shield) and costs (distress) that balance at some ratio, which
+    is the tradeoff theory (L9 s.9; L10 s.9–12).
+  source: 'L9 s.9 (CFO survey); tradeoff theory L10'
+  tags: [evidence, tradeoff]

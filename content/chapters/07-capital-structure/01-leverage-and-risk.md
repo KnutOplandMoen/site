@@ -109,6 +109,8 @@ Graham and Harvey (2001) surveyed 392 CFOs (L9 s.9):
 
 So **about 81% have some target**, and 44% have a tight or strict one. The most important factors in their debt decisions were **financial flexibility** and **credit ratings** (each about 60%), then **earnings volatility** (48%) and the **tax advantage of interest deductibility** (about 45%). A repeat of the survey two decades later (Graham, 2022) found very similar answers. Having a target suggests that CFOs believe there *is* a best amount of debt, so capital structure must matter somehow. That is the puzzle the rest of the chapter solves.
 
+<div data-q="capital-structure-leverage-and-risk-27"></div>
+
 ::: note Optional slides: where US firms get their money (L9 s.52–54)
 The optional supplementary slides show aggregate US corporate financing over time. Internal funds (retained earnings) pay for most investment, debt is the main *external* source, and net equity issuance has been negative since about 2005, because buybacks exceed new share issues. This background is not tested.
 :::
@@ -165,7 +167,7 @@ An all-equity firm earns +20% or −10%: a 30-point spread. The levered equity s
 
 <div data-q="capital-structure-leverage-and-risk-07"></div>
 
-Because the extra return is a multiple of the asset return, **equity volatility scales with \(A/E\)** when debt is safe: \(\sigma_E = \frac{A}{E}\,\sigma_A = \left(1 + \frac{D}{E}\right)\sigma_A\). The assets are exactly as risky as before. The firm has simply packed the same risk into a smaller equity slice.
+Because the extra return is a multiple of the asset return, **equity volatility scales with \(A/E\)** when debt is safe: \(\sigma_E = \frac{A}{E}\,\sigma_A = \left(1 + \frac{D}{E}\right)\sigma_A\) (derived: it is the portfolio rule \(SD(r_p) = w \cdot SD(r_1)\) for a risky asset combined with risk-free borrowing, L11 s.72, with \(w = A/E\)). The assets are exactly as risky as before. The firm has simply packed the same risk into a smaller equity slice.
 
 ### The data: a 40% drop becomes a 90% drop
 

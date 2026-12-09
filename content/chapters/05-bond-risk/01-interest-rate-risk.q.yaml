@@ -200,9 +200,9 @@
     - '\(r_{t,n}\), the yield at purchase'
   answer: 1
   solution: |
-    Next year the bond has \(n-1\) years left and is priced at **next year's** \((n-1)\)-year rate. The first choice
-    is the hold-to-maturity return. The third uses the wrong maturity and today's rate. The yield at purchase equals
-    the one-period return only if rates do not change.
+    Next year the bond has \(n-1\) years left and is priced at **next year's** \((n-1)\)-year rate. The formula with
+    \(P_{t+1,n}\) priced at \(r_{t,n}\) uses the wrong maturity and today's rate. The yield at purchase equals the
+    one-period return only if rates do not change, and \(1/P_{t,n} - 1\) is the hold-to-maturity return.
   tags: [one-period-return, notation]
 
 - id: bond-risk-interest-rate-risk-12
@@ -392,9 +392,10 @@
         - 'Both bonds lost the same amount per year of remaining maturity; the 20-year zero simply has more years left.'
       answer: 2
       solution: |
-        Both bonds were bought at the same 4% yield and are default-free, so the first two choices are wrong. A ZCB's
+        Both bonds were bought at the same 4% yield and are default-free, so the "higher yield" and "default"
+        explanations are wrong. A ZCB's
         price is \(1/(1+r)^n\): a rate change hits the discount factor once per year of waiting, so the longer the wait
-        (the duration), the bigger the percentage move (L6 s.13; L8 s.36). The last choice is false: per year of
+        (the duration), the bigger the percentage move (L6 s.13; L8 s.36). "The same loss per year" is false: per year of
         remaining maturity the loss is about 1.09% for the 20-year zero (20.77/19) but only 0.45% for the 5-year zero
         (1.79/4).
     - type: tf
