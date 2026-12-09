@@ -388,7 +388,7 @@
 
 - id: startups-convertibles-covenants-21
   type: numeric
-  difficulty: 3
+  difficulty: 2
   prompt: |
     A VC holds **2M shares of Series A preferred**, convertible **1-to-1**; the founders hold **6M common shares**. A financial covenant says that if 2027 revenue is below target, the conversion ratio rises to **1.25 common shares per preferred share**. Revenue misses the target. What percentage of the common stock does the VC now own **on an as-converted basis**? Answer to two decimals.
   answer: 29.41
@@ -399,7 +399,7 @@
     \[ \frac{2.5}{2.5 + 6} = 29.41\% \]
     The VC gains about 4.4 percentage points of ownership, taken from the founders. This is how a **financial
     covenant** creates incentives (L7 s.50): missing the target costs the founders ownership, and often votes too.
-  source: 'Original; L7 s.50 (financial covenants)'
+  source: 'Original illustration (share-count dilution); L7 s.50 (financial covenants)'
   tags: [covenants]
 
 - id: startups-convertibles-covenants-22

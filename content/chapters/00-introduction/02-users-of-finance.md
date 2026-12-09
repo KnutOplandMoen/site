@@ -1,7 +1,7 @@
 ---
 title: 'Who Uses Finance, and for What'
 summary: 'Households, businesses, and financial markets and institutions: the problems each one solves with finance, what the course means by crowdsourcing and incentives, and a map of the whole course.'
-slides: 'Syllabus "Introduction" bullets; L1 s.21; L8 s.8, s.38; L20 s.6–7'
+slides: 'Syllabus "Introduction" bullets; L1 s.21; L8 s.8, s.18, s.38; L20 s.6–7'
 minutes: 12
 ---
 
