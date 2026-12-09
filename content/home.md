@@ -17,7 +17,10 @@ Every chapter ends with a **chapter exam** in the real exam's format: a true/fal
 - **Closed book.** Two double-sided formula sheets and a calculator are allowed.
 - **Black-Scholes:** you will *not* be asked to compute \(N(x)\), but you may be asked how an option's value responds to each input.
 - **Not covered:** pecking-order theory.
+- **On the day (L20 s.3):** for every question, think about the basic intuition of what is being asked *before* you look for a formula. Don't sink too much time into one problem, and read the whole question and answer all of it.
 :::
+
+**Review sessions before the final (L20 s.2):** Fri Dec 11, 3–5pm, review session with Prof. Taillard · Mon Dec 14, 7pm, past exam 1 review · Tue Dec 15, 7pm, past exam 2 review · Wed Dec 16, 4:30pm, past exam 3 review · Prof. Taillard's office hours Wed Dec 16, 11am–1pm (Zoom). Check Canvas for any changes.
 
 **A 9-day plan:**
 

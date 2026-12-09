@@ -220,7 +220,7 @@ Concise reference: every formula of the chapter with one-line meaning and conven
 ## 4. Conventions (course-wide)
 - Cash flows at end of period unless stated; \(t=0\) is today. Annual compounding unless stated (state it!).
 - Notation follows the slides: \(r\) discount rate, \(g\) growth, \(C\) cash flow, \(r_E, r_D, r_A\), \(\beta_E,
-  \beta_D, \beta_A\), \(T_c\) corporate tax, \(\sigma\), \(\rho\), \(S, K, T\) for options, \(F_{0,T}\) forwards.
+  \beta_D, \beta_A\), \(\tau\) corporate tax (as in the slides; never \(T_c\)), \(\sigma\), \(\rho\), \(S, K, T\) for options, \(F_{0,T}\) forwards.
 - Write numbers with thousands separators; state units ("$ millions"). Round final answers sensibly (2 decimals
   for $ and %, more for rates when needed).
 - Use "the professor" / "the lecture" neutrally; refer to slides as "L9 s.38".
