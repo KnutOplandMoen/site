@@ -122,50 +122,6 @@ equity does not change firm value.
 :::
 ::::
 
-<figure class="fig">
-<svg viewBox="0 0 660 280" width="100%" role="img" aria-label="Bar chart of shareholder value by state for three cases">
-  <line class="grid" x1="60" x2="650" y1="41" y2="41"/>
-  <line class="grid" x1="60" x2="650" y1="98" y2="98"/>
-  <line class="grid" x1="60" x2="650" y1="154" y2="154"/>
-  <line class="axis" x1="60" x2="650" y1="210" y2="210"/>
-  <line class="axis" x1="60" x2="60" y1="30" y2="210"/>
-  <text x="52" y="214" text-anchor="end">$0</text>
-  <text x="52" y="158" text-anchor="end">$5M</text>
-  <text x="52" y="102" text-anchor="end">$10M</text>
-  <text x="52" y="45" text-anchor="end">$15M</text>
-  <rect class="f3" x="90" y="41" width="42" height="169"/>
-  <rect class="f4" x="140" y="154" width="42" height="56"/>
-  <text x="111" y="35" text-anchor="middle">15</text>
-  <text x="161" y="148" text-anchor="middle">5</text>
-  <line class="s1 dash" x1="80" x2="195" y1="52" y2="52"/>
-  <rect class="f3" x="290" y="41" width="42" height="169"/>
-  <rect class="f4" x="340" y="208" width="42" height="2"/>
-  <text x="311" y="35" text-anchor="middle">15</text>
-  <text x="361" y="202" text-anchor="middle">0</text>
-  <line class="s1 dash" x1="280" x2="395" y1="58" y2="58"/>
-  <rect class="f3" x="490" y="52" width="42" height="158"/>
-  <rect class="f4" x="540" y="52" width="42" height="158"/>
-  <text x="511" y="46" text-anchor="middle">14</text>
-  <text x="561" y="46" text-anchor="middle">14</text>
-  <line class="s1 dash" x1="480" x2="595" y1="52" y2="52"/>
-  <text x="136" y="232" text-anchor="middle">No insurance,</text>
-  <text x="136" y="248" text-anchor="middle">perfect markets: E = $14M</text>
-  <text x="336" y="232" text-anchor="middle">No insurance,</text>
-  <text x="336" y="248" text-anchor="middle">can't raise funds: E = $13.5M</text>
-  <text x="536" y="232" text-anchor="middle">With fair insurance:</text>
-  <text x="536" y="248" text-anchor="middle">E = $14M</text>
-  <rect class="f3" x="200" y="262" width="12" height="10"/>
-  <text x="217" y="271">No fire (90%)</text>
-  <rect class="f4" x="320" y="262" width="12" height="10"/>
-  <text x="337" y="271">Fire (10%)</text>
-  <line class="s1 dash" x1="420" x2="448" y1="267" y2="267"/>
-  <text x="453" y="271">Expected value</text>
-</svg>
-<figcaption>Shareholders' value (in $M) by state. Insurance flattens the bars without changing the expected value
-(dashed line), unless a friction destroys value in the fire state (middle case, discussed below). Then insurance raises
-the expected value from $13.5M to $14M.</figcaption>
-</figure>
-
 ### Step 3: Why can we just compare expected values?
 
 A natural objection (the lecture raises it, L16 s.9): *shouldn't risk-averse shareholders still prefer the certain
@@ -175,6 +131,10 @@ $14M to a gamble between $15M and $5M?* The answer comes from diversification an
 2. Shareholders can **diversify it away very cheaply**. Across many stocks, firm-specific shocks average out.
 3. So shareholders are **not compensated** for bearing it. In the CAPM only systematic risk earns a premium, so the
    fire does not change the discount rate.
+
+The lecture opens with this CAPM recap (L16 s.3): covariance with the market, not total variance, is what sets the
+discount rate, and firms do think this way. In a survey, firms with higher betas report higher costs of capital
+(Gormsen & Huber, 2022).
 
 ::: intuition Shareholders already own the "insurance"
 A diversified investor holds this factory as a tiny slice of a portfolio of hundreds of firms. In any given year a
@@ -255,6 +215,51 @@ fair. The value comes entirely from avoiding the friction.
 :::
 ::::
 
+<figure class="fig">
+<svg viewBox="0 0 660 280" width="100%" role="img" aria-label="Bar chart of shareholder value by state for three cases">
+  <line class="grid" x1="60" x2="650" y1="41" y2="41"/>
+  <line class="grid" x1="60" x2="650" y1="98" y2="98"/>
+  <line class="grid" x1="60" x2="650" y1="154" y2="154"/>
+  <line class="axis" x1="60" x2="650" y1="210" y2="210"/>
+  <line class="axis" x1="60" x2="60" y1="30" y2="210"/>
+  <text x="52" y="214" text-anchor="end">$0</text>
+  <text x="52" y="158" text-anchor="end">$5M</text>
+  <text x="52" y="102" text-anchor="end">$10M</text>
+  <text x="52" y="45" text-anchor="end">$15M</text>
+  <rect class="f3" x="90" y="41" width="42" height="169"/>
+  <rect class="f4" x="140" y="154" width="42" height="56"/>
+  <text x="111" y="35" text-anchor="middle">15</text>
+  <text x="161" y="148" text-anchor="middle">5</text>
+  <line class="s1 dash" x1="80" x2="195" y1="52" y2="52"/>
+  <rect class="f3" x="290" y="41" width="42" height="169"/>
+  <rect class="f4" x="340" y="208" width="42" height="2"/>
+  <text x="311" y="35" text-anchor="middle">15</text>
+  <text x="361" y="202" text-anchor="middle">0</text>
+  <line class="s1 dash" x1="280" x2="395" y1="58" y2="58"/>
+  <rect class="f3" x="490" y="52" width="42" height="158"/>
+  <rect class="f4" x="540" y="52" width="42" height="158"/>
+  <text x="511" y="46" text-anchor="middle">14</text>
+  <text x="561" y="46" text-anchor="middle">14</text>
+  <line class="s1 dash" x1="480" x2="595" y1="52" y2="52"/>
+  <text x="136" y="232" text-anchor="middle">No insurance,</text>
+  <text x="136" y="248" text-anchor="middle">perfect markets: E = $14M</text>
+  <text x="336" y="232" text-anchor="middle">No insurance,</text>
+  <text x="336" y="248" text-anchor="middle">can't raise funds: E = $13.5M</text>
+  <text x="536" y="232" text-anchor="middle">With fair insurance:</text>
+  <text x="536" y="248" text-anchor="middle">E = $14M</text>
+  <rect class="f3" x="200" y="262" width="12" height="10"/>
+  <text x="217" y="271">No fire (90%)</text>
+  <rect class="f4" x="320" y="262" width="12" height="10"/>
+  <text x="337" y="271">Fire (10%)</text>
+  <line class="s1 dash" x1="420" x2="448" y1="267" y2="267"/>
+  <text x="453" y="271">Expected value</text>
+</svg>
+<figcaption>Shareholders' value (in $M) by state in the lecture example (L16 s.9 and s.12). Under perfect markets, fair
+insurance flattens the bars without changing the expected value (dashed line): $14M either way. When the firm can't
+raise funds after a fire (middle case), the fire state drops to $0 and the expected value to $13.5M; insurance then
+raises it to $14M.</figcaption>
+</figure>
+
 This gives the general recipe that every exam variant uses.
 
 ::: formula Value of hedging with frictions
@@ -263,8 +268,9 @@ This gives the general recipe that every exam variant uses.
    \;-\; \underbrace{(\text{Premium} - \E[\text{payout}])}_{\text{loading}} \end{aligned} \]
 - Under perfect markets the first term is 0, so the value of a fair hedge is 0 and a loaded hedge has *negative* value.
 - In the fire example: \(0.1 \times \$5\text{M} - 0 = \$0.5\text{M}\).
-- **Maximum premium** the firm should pay: insured, shareholders get \(V - \text{Premium}\) in every state, so buy as
-  long as \(V - \text{Premium} \ge \E[V_\text{unhedged}]\), i.e. Premium \(\le V - \E[V_\text{unhedged}]\). With the
+- **Maximum premium** the firm should pay (an extension: not on the slides, but it follows directly from the
+  table): insured, shareholders get \(V - \text{Premium}\) in every state, so buy as long as
+  \(V - \text{Premium} \ge \E[V_\text{unhedged}]\), i.e. Premium \(\le V - \E[V_\text{unhedged}]\). With the
   plant example: \(\$15\text{M} - \$13.5\text{M} = \$1.5\text{M}\), the fair premium ($1M) plus the expected
   deadweight cost avoided ($0.5M).
 :::
@@ -279,7 +285,7 @@ something extra.
 :::: example New money is expensive (extends L16 s.12)
 Same plant. After a fire the firm *can* raise $10M, but because investors fear the worst, the new investors demand a
 stake worth **$13M** in exchange for their $10M. That is a $3M deadweight financing cost. What is fair insurance worth?
-What if they demanded $16M?
+What if investors would only put up the $10M in exchange for the **entire** rebuilt plant (a stake worth $15M)?
 
 ::: solution
 **$13M stake.** Rebuilding still makes sense for old shareholders: they end up with
@@ -287,10 +293,12 @@ What if they demanded $16M?
 \[ \E[V_\text{unhedged}] = 0.9 \times 15 + 0.1 \times 2 = \$13.7\text{M}
    \quad\Rightarrow\quad \text{Value of insuring} = 14 - 13.7 = \$0.3\text{M} = 10\% \times \$3\text{M} \]
 
-**$16M stake.** Now rebuilding would leave old shareholders with \(15 - 16 < 0\), so they **don't rebuild** and the fire
-state is worth $0, the same as the "impossible" case.
+**$15M stake (the whole plant).** Now the financing cost ($5M) eats the entire rebuild NPV ($5M). Old shareholders are
+left with \(15 - 15 = \$0\) whether or not they rebuild, exactly as in the "impossible" case.
 \[ \E[V_\text{unhedged}] = 0.9 \times 15 + 0.1 \times 0 = \$13.5\text{M}
    \quad\Rightarrow\quad \text{Value of insuring} = \$0.5\text{M} \]
+Investors cannot be promised more than the whole firm, so any harsher terms simply mean that funding is unavailable:
+the lecture's "can't raise funds" case.
 
 **The threshold.** The deadweight cost in the fire state is the *smaller* of (a) the extra cost of outside money and
 (b) the NPV of the project you would give up:
@@ -337,7 +345,10 @@ them, which is why the lecture frames hedging as lowering the *expected* cost of
 ::::
 
 The second widget shows the same idea with a whole distribution of outcomes instead of two states. Hedging squeezes the
-distribution toward its mean and away from the danger zone.
+distribution toward its mean and away from the danger zone. The bell-shaped (normal) distribution, the threshold \(K\)
+and the cost \(D\) are illustrative assumptions, not part of the lecture. Nothing in the course asks you to compute
+with them. Use the widget to see the logic: hedging pays only when it reduces the chance of hitting a friction by more
+than it costs.
 
 <div data-widget="risk-management-threshold" data-title="Hedging and the friction threshold: distribution of next year's cash"></div>
 

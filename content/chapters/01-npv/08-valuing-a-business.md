@@ -65,7 +65,7 @@ value**. Shareholders own what is left after debt holders are paid, plus anythin
 operations (L8 s.11):
 
 ::: formula Enterprise value to equity value
-\[ \begin{aligned} \text{EV} &= \PV(\text{all future free cash flows}) \ \text{MV of equity} &= \text{EV} + \text{non-operating assets} - \text{MV of debt} \ \text{price per share} &= \frac{\text{MV of equity}}{\text{number of shares}} \end{aligned} \]
+\[ \begin{aligned} \text{EV} &= \PV(\text{all future free cash flows}) \\ \text{MV of equity} &= \text{EV} + \text{non-operating assets} - \text{MV of debt} \\ \text{price per share} &= \frac{\text{MV of equity}}{\text{number of shares}} \end{aligned} \]
 Non-operating assets are, for example, excess cash (L8 s.11).
 :::
 

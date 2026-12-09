@@ -235,7 +235,8 @@
       tol: 0.05
       solution: |
         A $1 payoff priced at $0.089 implies a probability of about \(0.089 / 1 = 8.9\%\) (premium = probability × payout,
-        as for fair insurance).
+        as for fair insurance). This reading is intuition built on the fair-premium logic; the slides only show the
+        percentages.
     - type: numeric
       difficulty: 1
       prompt: 'How many contracts must the producer buy to fully offset the $2M loss?'
@@ -398,12 +399,13 @@
       a rubber producer).
     - **Financial:** offsetting positions in derivatives that lock (forwards/futures) or insure (options) commodity prices,
       exchange rates, interest rates and so on. Highly customizable.
-    - Prefer **operational** when no liquid derivative exists (geopolitical, credit, many supply risks) or when the
-      exposure is long-lived and structural. Drawbacks: slow, costly, hard to reverse.
-    - Prefer **financial** when liquid contracts exist (FX is the one area where derivatives are used more than
-      operational tools, L16 s.22) and flexibility or precise sizing matters. Drawbacks: need a counterparty or market;
-      contracts expire.
+    - **When each is used (survey, L16 s.22):** firms rely more on operational tools for every material risk except FX
+      (e.g. credit 88% operational vs 40% derivatives; geopolitical 83% vs 20%). FX is the one area where derivatives are
+      used more (73% vs 66%), because liquid, standardized currency contracts exist. So prefer **financial** tools when a
+      good contract on the exposure exists, and **operational** ones when it does not.
     - Either way, hedging adds value only if it reduces deadweight costs or stakeholder charges.
+    - Bonus (intuition, not slide content): operational changes are slow, costly and hard to reverse; derivatives are
+      quick to adjust but need a counterparty and expire.
   source: 'L16 s.17, s.22'
   tags: [operational, financial]
 
@@ -497,3 +499,69 @@
     justify staying exposed.)
   source: 'L16 s.49 (and the airline discussion at the end of L16)'
   tags: [natural-exposure]
+
+- id: risk-management-tools-23
+  type: tf
+  difficulty: 3
+  prompt: |
+    A European exporter that opens a plant in the US to match its dollar revenues with dollar costs has hedged its
+    currency risk for free, because, unlike an option or an insurance policy, an operational hedge has no premium.
+  answer: false
+  solution: |
+    False. No premium is paid, but the hedge is not free. Building or moving a plant costs money and may sacrifice
+    efficiency. And like every hedge it gives up upside (L16 s.6): if the dollar strengthens, dollar revenues are now
+    largely offset by dollar costs, so the exporter no longer gains. Whether it creates value still depends on the
+    frictions it removes (L16 s.11–15), exactly as for a derivative hedge.
+  source: 'L16 s.6, s.17'
+  tags: [operational]
+
+- id: risk-management-tools-24
+  type: group
+  difficulty: 2
+  prompt: |
+    **A producer's partial forward hedge.** An oil producer will sell **4 million barrels** next year. Today it sells
+    **3 million** of them forward at **$50 per barrel** (no upfront cost, fairly priced); it will sell the rest at next
+    year's market price. Next year's price will be **$40** or **$60**, each with probability 50%. The producer must repay
+    **$175M** of debt out of next year's revenue; if revenue falls short, it defaults and incurs **$20M** of deadweight
+    distress costs. Ignore discounting. Answers in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the hedged producer''s total revenue (forward sales plus spot sales) if the price is $40?'
+      answer: 190
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        Forward sales: \(3 \times 50 = \$150\text{M}\). Spot sales: \(1 \times 40 = \$40\text{M}\). Total \(\$190\text{M}\)
+        (unhedged it would be \(4 \times 40 = \$160\text{M}\)).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the price is $60, how much revenue does the hedged producer give up compared with selling everything at the market price?'
+      answer: 30
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        Unhedged: \(4 \times 60 = \$240\text{M}\). Hedged: \(150 + 1 \times 60 = \$210\text{M}\). Upside given up:
+        \(\$30\text{M}\) = 3 million barrels × ($60 − $50).
+    - type: numeric
+      difficulty: 3
+      prompt: 'How much value does the hedge create for the whole firm (debt + equity)?'
+      answer: 10
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Unhedged, low state: \(160 < 175\), so the firm defaults and loses $20M. High state: \(240 > 175\), no default.
+        Hedged: \(190\) and \(210\), both above 175, so no default ever.
+        The forward is fairly priced (expected price \(0.5 \times 40 + 0.5 \times 60 = \$50\)), so its only effect on value
+        is the expected distress cost avoided: \(0.5 \times 20 = +\$10\text{M}\). A partial hedge is enough here because it
+        keeps revenue above the debt in the bad state.
+    - type: tf
+      difficulty: 3
+      prompt: 'If the producer owed only $150M, the hedge would still create value, because it narrows the range of revenue from $160–240M to $190–210M.'
+      answer: false
+      solution: |
+        False. With $150M of debt even the unhedged low state ($160M) repays the debt, so there is no distress cost to
+        avoid. A fair forward then only moves revenue across states (zero NPV), and narrower firm-specific risk is not
+        rewarded by diversified shareholders. Value comes from the friction, not from lower volatility (L16 s.11; L20 s.33).
+  source: 'Variant of L16 s.50 (producer: natural long + short forward) with the distress channel of L16 s.11'
+  tags: [natural-exposure, financial, lock, distress]

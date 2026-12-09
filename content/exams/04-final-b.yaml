@@ -1,0 +1,811 @@
+title: 'Practice Final B'
+kind: final
+minutes: 180
+covers: 'Cumulative · ~70% second half'
+description: 'MM arbitrage and the tradeoff theory, scenario statistics and diversification limits, fund alphas and a Madoff check, hedging with frictions, an American put, a real option to wait, plus annuities, DDM and startup staging.'
+instructions: |
+  Closed book. Two double-sided formula sheets and a calculator allowed. Show your work: answers without work receive
+  no credit. For every True/False statement, give a one- to three-sentence explanation (most of the points are for the
+  explanation). Unless stated otherwise, cash flows occur at the end of each period and rates are annually compounded.
+  Give percentages to two decimals unless a part says otherwise.
+
+  You may use these values (not all are needed):
+
+  | \(1.06^{30}\) | \(1.07^{2}\) | \(1.07^{3}\) | \(1.07^{25}\) | \(\left(\tfrac{1.025}{1.07}\right)^{25}\) | \(1.04^{2}\) |
+  |---:|---:|---:|---:|---:|---:|
+  | 5.7435 | 1.1449 | 1.2250 | 5.4274 | 0.3416 | 1.0816 |
+
+  Useful formulas: perpetuity \(A/r\); growing perpetuity \(A/(r-g)\); annuity \(\frac{A}{r}\left[1-\frac{1}{(1+r)^T}\right]\);
+  growing annuity \(\frac{A}{r-g}\left[1-\left(\frac{1+g}{1+r}\right)^T\right]\) (first payment \(A\) at \(t = 1\)).
+questions:
+  # ------------------------------------------------------------------ Q1 True/False
+  - id: px-final-b-01
+    type: group
+    prompt: |
+      **Question 1 (45 points). True or False? Briefly explain or qualify your answer.** (9 statements × 5 points)
+    parts:
+      - id: px-final-b-01-a
+        type: tf
+        points: 5
+        difficulty: 1
+        prompt: |
+          **"A retailer is deciding whether to convert a warehouse it bought ten years ago, and which now stands empty,
+          into a data center. Because the warehouse has already been paid for, it should enter the project's cash flows
+          at a cost of zero."**
+        answer: false
+        solution: |
+          **False.** The purchase price paid ten years ago is a sunk cost and is indeed irrelevant, but the warehouse is not
+          free: using it means giving up what it could earn otherwise (sale price or rent). That **opportunity cost** must be
+          charged to the project (L2 "with vs without": include opportunity costs of existing facilities).
+        tags: [capital-budgeting, opportunity-cost]
+      - id: px-final-b-01-b
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"A pension fund whose liabilities have a duration of 12 years can immunize its funded position against small
+          parallel shifts in interest rates even if it can only buy 5-year and 20-year zero-coupon bonds."**
+        answer: true
+        solution: |
+          **True.** Immunization requires matching the (value-weighted) duration of assets to that of liabilities (with equal
+          values). A portfolio's duration is the value-weighted average of the bonds' durations, so the fund needs
+          \(5w + 20(1-w) = 12\Rightarrow w = 8/15 \approx 53.3\%\) of its assets in the 5-year zero and 46.7% in the 20-year
+          zero. (The match must be re-done as time passes and rates move.)
+        tags: [duration, immunization]
+      - id: px-final-b-01-c
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"At a 6% discount rate, the payments made after year 30 account for less than one-fifth of the present value
+          of a level perpetuity."**
+        answer: true
+        solution: |
+          **True.** A perpetuity = a 30-year annuity + a perpetuity that starts after year 30. The second piece is worth
+          \(\frac{A/r}{1.06^{30}}\), i.e. a fraction \(1/1.06^{30} = 1/5.7435 = 17.4\%\) of the perpetuity's value \(A/r\),
+          which is less than 20%. Distant cash flows contribute little once discounted.
+        tags: [annuities, perpetuities]
+      - id: px-final-b-01-d
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"A project with cash flows of −$100 today, +$230 in one year and −$132 in two years has two internal rates of
+          return, 10% and 20%, and it has a positive NPV at a 15% cost of capital."**
+        answer: true
+        solution: |
+          **True.** \(NPV(10\%) = -100 + 230/1.1 - 132/1.21 = -100 + 209.09 - 109.09 = 0\) and
+          \(NPV(20\%) = -100 + 191.67 - 91.67 = 0\): two IRRs, because the cash flows change sign twice.
+          \(NPV(15\%) = -100 + 200 - 99.81 = +0.19 > 0\). With non-conventional cash flows the IRR rule is ambiguous;
+          compute the NPV at the actual cost of capital.
+        tags: [irr, npv]
+      - id: px-final-b-01-e
+        type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          **"In a Modigliani–Miller world without taxes, a firm that issues risk-free debt to buy back shares raises the
+          expected return of its equity and, with it, the Sharpe ratio of its shares."**
+        answer: false
+        solution: |
+          **False.** The expected return on equity rises (MM II), but so does its risk. With risk-free debt,
+          \(r_E - r_f = (r_A - r_f)(1 + D/E)\) and \(\sigma_E = \sigma_A(1 + D/E)\): both scale by the same factor, so the
+          Sharpe ratio \((r_E - r_f)/\sigma_E = (r_A - r_f)/\sigma_A\) is **unchanged**. Leverage moves shareholders along a
+          line; it is the same as homemade leverage and creates no value.
+        tags: [mm2, leverage, sharpe-ratio]
+      - id: px-final-b-01-f
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"Two stocks trade at $50 and have the same volatility. Stock H has a beta of 2.0 and stock L a beta of 0.5.
+          A one-year European call with strike $55 on H is worth more than the same call on L, because H has the higher
+          expected return."**
+        answer: false
+        solution: |
+          **False.** Option prices come from replication/no arbitrage: they depend on \(S, K, T, r\) and the volatility
+          \(\sigma\), not on the stock's expected return (L18: "no need to model expected returns"). With the same
+          \(S, K, T, r, \sigma\) the two calls have the **same** price; beta affects the stock's expected return, not the
+          call's no-arbitrage value.
+        tags: [black-scholes, binomial, capm]
+      - id: px-final-b-01-g
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"A copper producer that buys put options on its output keeps the upside if prices rise. Hedging with puts is
+          therefore always cheaper for the producer than hedging with a short forward."**
+        answer: false
+        solution: |
+          **False.** The put (a floor) does keep the upside, but that flexibility has a price: the premium paid upfront.
+          A forward at the market forward price costs nothing to enter; it removes the downside **and** gives up the upside.
+          Neither is "cheaper" in value terms: the put costs its premium, the forward costs the upside.
+        tags: [hedging, options, forwards]
+      - id: px-final-b-01-h
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"Under the CAPM, an investor who wants a higher expected return than the tangency (market) portfolio offers
+          should tilt her stock portfolio toward high-beta stocks rather than borrow at the risk-free rate."**
+        answer: false
+        solution: |
+          **False.** The best risk–return trade-off is on the capital market line: she should **borrow** at \(r_f\) and invest
+          more than 100% in the tangency portfolio. Tilting toward high-beta stocks gives a portfolio off the efficient
+          frontier: it carries idiosyncratic risk that is not rewarded, so it has a lower Sharpe ratio than the levered
+          tangency portfolio with the same expected return. (In practice, borrowing constraints are one explanation for
+          the flat empirical SML.)
+        tags: [cml, tangency, capm]
+      - id: px-final-b-01-i
+        type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          **"Shareholders of a firm close to default may gain from switching to a riskier strategy even if the switch has
+          a negative NPV for the firm as a whole."**
+        answer: true
+        solution: |
+          **True.** Equity is like a call option on the firm's assets with strike equal to the face value of debt. A call
+          gains value when volatility rises. Near default, shareholders capture the upside of a gamble while debtholders
+          bear most of the downside ("gambling for resurrection"). The wealth transfer from creditors can exceed the
+          negative NPV. This is an indirect cost of financial distress.
+        tags: [real-options, financial-distress, equity-as-call]
+
+  # ------------------------------------------------------------------ Q2 MM
+  - id: px-final-b-02
+    type: group
+    prompt: |
+      **Question 2 (16 points). Leverage, arbitrage and the tradeoff theory.**
+
+      Firms **Ursa** and **Lynx** own identical assets that will pay \$1,160M (boom) or \$600M (bust) next year, each with
+      probability ½, and then close. Ursa is all-equity financed and its shares are worth **\$800M** in total. Lynx has
+      also issued bonds that promise **\$315M** next year. The bonds are risk-free, and the risk-free rate is **5%**.
+      There are no taxes, no transaction costs and no costs of financial distress, and investors can borrow and lend at
+      the risk-free rate.
+    parts:
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'According to MM, what should Lynx''s equity be worth today? Answer in $ millions.'
+        answer: 500
+        unit: '$M'
+        tol: 0.5
+        solution: |
+          Lynx's debt is worth \(D = 315/1.05 = \$300\)M. MM I: \(V_L = V_U = 800\), so \(E_L = 800 - 300 = \$500\)M.
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the expected return on Lynx''s equity? Answer in percent.'
+        answer: 13
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Asset return: \(r_A = \frac{0.5(1{,}160) + 0.5(600)}{800} - 1 = \frac{880}{800} - 1 = 10\%\).
+          MM II: \(r_E = r_A + \frac{D}{E}(r_A - r_D) = 10\% + \frac{300}{500}(10\% - 5\%) = 13\%\).
+          Check: Lynx's equity pays \(1{,}160 - 315 = 845\) or \(600 - 315 = 285\), expected 565, and \(565/500 - 1 = 13\%\).
+      - type: mcq
+        points: 2
+        difficulty: 2
+        prompt: |
+          Suppose Lynx's shares actually trade at **\$540M** in total, and you own 5% of them. Which transaction gives you
+          exactly the same payoffs next year and puts cash in your pocket today?
+        choices:
+          - 'Keep the Lynx shares and buy 5% of Ursa''s shares'
+          - 'Sell your Lynx shares, buy 5% of Ursa''s shares and borrow $15M at 5%'
+          - 'Sell your Lynx shares, buy 5% of Ursa''s shares and lend $15M at 5%'
+          - 'Sell your Lynx shares and buy 5% of Lynx''s bonds'
+        answer: 1
+        solution: |
+          **Homemade leverage.** Lynx's equity = Ursa's assets minus a risk-free loan. Holding 5% of Lynx's equity is
+          therefore equivalent to holding 5% of Ursa (pays 58 or 30) financed by borrowing 5% of Lynx's debt,
+          \(0.05 \times 300 = \$15\)M (repay \(15 \times 1.05 = 15.75\)). Payoffs: \(58 - 15.75 = 42.25\) or \(30 - 15.75 = 14.25\),
+          exactly \(5\% \times 845\) and \(5\% \times 285\). Lending (third choice) would undo leverage rather than recreate it;
+          buying more Ursa shares while keeping Lynx (first choice) changes your risk.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'How much riskless cash does that transaction generate today? Answer in $ millions.'
+        answer: 2
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          Sell Lynx stake: \(+0.05 \times 540 = +27\). Buy 5% of Ursa: \(-0.05 \times 800 = -40\). Borrow: \(+15\).
+          Net today \(= 27 - 40 + 15 = +\$2\)M, with identical payoffs next year: an arbitrage. Investors doing this push
+          Lynx's equity back to \$500M, so \(V_L = V_U\).
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          Now consider a different setting with corporate taxes and costs of financial distress. An all-equity firm, Orca,
+          is worth \(V_U = \$600\)M. Its CFO estimates the present values below for different amounts of permanent debt
+          (\$ millions):
+
+          | Debt | PV(interest tax shields) | PV(expected costs of financial distress) |
+          |---:|---:|---:|
+          | 0 | 0 | 0 |
+          | 200 | 50 | 5 |
+          | 300 | 75 | 20 |
+          | 400 | 100 | 50 |
+          | 500 | 125 | 95 |
+
+          What is the highest firm value Orca can reach with one of these debt levels? Answer in $ millions.
+        answer: 655
+        unit: '$M'
+        tol: 0.5
+        solution: |
+          Tradeoff theory: \(V_L = V_U + PV(\text{ITS}) - PV(\text{distress costs})\).
+
+          | Debt | \(V_L\) |
+          |---:|---:|
+          | 0 | 600 |
+          | 200 | 600 + 50 − 5 = 645 |
+          | 300 | 600 + 75 − 20 = **655** |
+          | 400 | 600 + 100 − 50 = 650 |
+          | 500 | 600 + 125 − 95 = 630 |
+
+          Debt of \$300M maximizes value at \$655M. Going from 300 to 400 adds 25 of tax shields but 30 of expected
+          distress costs.
+      - type: mcq
+        points: 2
+        difficulty: 2
+        prompt: 'Which change would, according to the tradeoff theory, lower the optimal amount of debt for a firm like Orca?'
+        choices:
+          - 'An increase in the corporate tax rate'
+          - 'More stable, predictable operating cash flows'
+          - 'Assets consisting mostly of R&D, brand and growth opportunities that lose much of their value in distress'
+          - 'Selling assets to a buyer who pays their full value even in bankruptcy'
+        answer: 2
+        solution: |
+          Intangible assets and growth options lose value in distress (lost customers, fire sales, underinvestment), so
+          expected distress costs rise faster with debt and the optimum moves to less debt. A higher tax rate raises the
+          value of the tax shields (more debt); stable cash flows lower default probability (more debt); assets that keep
+          their value in bankruptcy lower distress costs (more debt).
+      - type: open
+        points: 2
+        difficulty: 2
+        prompt: |
+          Back in the MM world of Ursa and Lynx, Lynx's CFO says: **"Our bonds cost only 5% while our shareholders demand
+          13%. Swapping more equity for debt is cheap financing that lowers our cost of capital."** Evaluate.
+        solution: |
+          - Wrong under MM (no taxes, no distress costs). Debt looks cheap, but every extra dollar of debt makes the
+            remaining equity riskier, so \(r_E\) rises (MM II: \(r_E = r_A + \frac{D}{E}(r_A - r_D)\)).
+          - The weighted average stays at \(r_A = 10\%\): \(\frac{300}{800}5\% + \frac{500}{800}13\% = 10\%\). Firm value stays
+            \$800M (MM I).
+          - Debt only adds value through frictions (tax shields), and then only up to the point where distress costs bite
+            (tradeoff theory).
+
+  # ------------------------------------------------------------------ Q3 statistics + diversification
+  - id: px-final-b-03
+    type: group
+    prompt: |
+      **Question 3 (15 points). Scenario statistics and the limits of diversification.**
+
+      An analyst describes next year with three scenarios for the economy:
+
+      | Scenario | Probability | Market return | Stock K return |
+      |---|---:|---:|---:|
+      | Recession | 25% | −12% | −16% |
+      | Normal | 50% | 8% | 20% |
+      | Boom | 25% | 24% | 8% |
+
+      Work in decimals for variances and covariances.
+    parts:
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is the expected return of stock K? Answer in percent.'
+        answer: 8
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(E[r_K] = 0.25(-16\%) + 0.5(20\%) + 0.25(8\%) = -4\% + 10\% + 2\% = 8\%\).
+          (For later parts: \(E[r_M] = 0.25(-12\%) + 0.5(8\%) + 0.25(24\%) = 7\%\).)
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the standard deviation of stock K''s return? Answer in percent, two decimals.'
+        answer: 14.70
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(\mathrm{Var}(r_K) = 0.25(-0.24)^2 + 0.5(0.12)^2 + 0.25(0)^2 = 0.0144 + 0.0072 + 0 = 0.0216\);
+          \(\sigma_K = \sqrt{0.0216} = 14.70\%\).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the covariance between stock K and the market? Answer in decimal units (e.g. 0.0123), four decimals.'
+        answer: 0.012
+        tol: 0.0002
+        solution: |
+          Deviations from the means: market \(-0.19, +0.01, +0.17\); K \(-0.24, +0.12, 0\).
+          \(\mathrm{Cov} = 0.25(-0.19)(-0.24) + 0.5(0.01)(0.12) + 0.25(0.17)(0) = 0.0114 + 0.0006 + 0 = 0.0120\).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the correlation between stock K and the market? Two decimals.'
+        answer: 0.64
+        tol: 0.01
+        solution: |
+          \(\mathrm{Var}(r_M) = 0.25(0.0361) + 0.5(0.0001) + 0.25(0.0289) = 0.00903 + 0.00005 + 0.00723 = 0.0163\),
+          \(\sigma_M = 12.77\%\).
+          \(\rho = \frac{0.0120}{0.1470 \times 0.1277} = 0.64\).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is stock K''s beta? Two decimals.'
+        answer: 0.736
+        tol: 0.01
+        solution: |
+          \(\beta_K = \frac{\mathrm{Cov}(r_K, r_M)}{\mathrm{Var}(r_M)} = \frac{0.0120}{0.0163} = 0.74\)
+          (equivalently \(\rho\,\sigma_K/\sigma_M = 0.64 \times 14.70/12.77\)). K is **more volatile** than the market but has a
+          beta **below 1**: much of its volatility is idiosyncratic.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          Suppose the market contains many stocks that, like K, each have a volatility of 14.70%, and every pair of them has
+          a correlation of 0.25. What is the standard deviation of an equally weighted portfolio of **20** such stocks?
+          Answer in percent, two decimals.
+        answer: 7.88
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Equal weights: \(\sigma_p^2 = \frac{1}{N}\overline{\mathrm{Var}} + \left(1 - \frac{1}{N}\right)\overline{\mathrm{Cov}}\), with
+          \(\overline{\mathrm{Var}} = 0.0216\) and \(\overline{\mathrm{Cov}} = 0.25 \times 0.0216 = 0.0054\).
+          \(\sigma_p^2 = 0.0216/20 + 0.95 \times 0.0054 = 0.00108 + 0.00513 = 0.00621\), so \(\sigma_p = 7.88\%\).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the lowest standard deviation an equally weighted portfolio of such stocks can reach, however many stocks it holds? Answer in percent, two decimals.'
+        answer: 7.35
+        unit: '%'
+        tol: 0.05
+        solution: |
+          As \(N \to \infty\), \(\sigma_p^2 \to \overline{\mathrm{Cov}} = 0.0054\), so \(\sigma_p \to \sqrt{0.0054} = 7.35\%\)
+          (\(= \sigma\sqrt{\rho}\)). Only the idiosyncratic part (75% of each stock's variance) diversifies away; the
+          covariance (systematic) part remains. Going from 20 stocks to infinitely many only lowers risk from 7.88% to 7.35%.
+
+  # ------------------------------------------------------------------ Q4 fund evaluation
+  - id: px-final-b-04
+    type: group
+    prompt: |
+      **Question 4 (12 points). Evaluating fund managers.**
+
+      Over the past ten years the T-bill rate averaged **3%**, and the market portfolio returned **9%** a year on average
+      with a volatility of **16%**. A family office is reviewing three funds:
+
+      | Fund | Average return | Volatility | Beta | Annual fee |
+      |---|---:|---:|---:|---:|
+      | Xenon Growth | 12.5% (before fees) | 24% | 1.40 | 1.2% |
+      | Yardley Value | 8.6% (before fees) | 12% | 0.60 | 0.9% |
+      | Zephyr Absolute Return | 10.0% (after fees) | 2.5% | 0.05 | included |
+
+      Treat the averages as expected returns and use the CAPM as the benchmark.
+    parts:
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is Xenon''s CAPM alpha **before fees**? Answer in percent.'
+        answer: 1.1
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Required return: \(3\% + 1.40 \times (9\% - 3\%) = 11.4\%\). \(\alpha = 12.5\% - 11.4\% = +1.1\%\).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is Xenon''s CAPM alpha **after fees**? Answer in percent (negative if below the SML).'
+        answer: -0.1
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Net return \(12.5\% - 1.2\% = 11.3\%\); \(\alpha_{net} = 11.3\% - 11.4\% = -0.1\%\). The manager's stock-picking
+          skill is entirely consumed by the fee, as Jensen found for the average fund.
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is Yardley''s CAPM alpha **after fees**? Answer in percent.'
+        answer: 1.1
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Required: \(3\% + 0.6 \times 6\% = 6.6\%\). Gross alpha \(= 8.6\% - 6.6\% = 2.0\%\); net alpha
+          \(= 2.0\% - 0.9\% = +1.1\%\).
+      - type: mcq
+        points: 2
+        difficulty: 2
+        prompt: 'Which statement about Xenon is correct?'
+        choices:
+          - 'Xenon beat the market by 3.5% a year before fees, which shows that its manager is skilled'
+          - 'Xenon''s Sharpe ratio is above the market''s, so it lies above the capital market line'
+          - 'Most of Xenon''s excess return over the market is compensation for its beta; after fees, an index fund levered to a beta of 1.4 would have done as well'
+          - 'Xenon''s high volatility of 24% means its CAPM required return should be higher than 11.4%'
+        answer: 2
+        solution: |
+          Xenon's beta of 1.4 explains 11.4% of its 12.5%; investing 140% in the index (borrowing 40% at \(r_f\)) gives
+          11.4% at almost no cost, which beats Xenon's 11.3% net. Its Sharpe ratio \((12.5 - 3)/24 = 0.40\) is barely above
+          the market's 0.375 before fees and below it after fees (0.35); the raw 3.5% outperformance ignores risk; and the
+          CAPM prices beta, not total volatility.
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What Sharpe ratio does Zephyr report (using its after-fee return)? Two decimals.'
+        answer: 2.8
+        tol: 0.02
+        solution: |
+          \(SR_Z = (10\% - 3\%)/2.5\% = 2.80\), compared with the market's \((9\% - 3\%)/16\% = 0.375\): about 7.5 times
+          the market's Sharpe ratio.
+      - type: open
+        points: 2
+        difficulty: 2
+        prompt: |
+          The family office is tempted by Zephyr. Using the CAPM and the capital market line, explain why Zephyr's track
+          record should be treated as a red flag rather than as evidence of skill.
+        solution: |
+          - With \(\beta = 0.05\), the CAPM required return is \(3\% + 0.05 \times 6\% = 3.3\%\), so Zephyr claims an alpha of
+            about 6.7% a year with almost no risk: a free lunch.
+          - Its Sharpe ratio (2.8) puts it far above the capital market line; no combination of traded assets comes close.
+            "No return without risk".
+          - This is the Fairfield Sentry / Madoff pattern (Sharpe ≈ 2.5, β ≈ 0.06, smooth returns), which was a Ponzi
+            scheme. Before investing, demand independent verification: custodian, auditor, how the strategy can produce
+            such returns.
+          - Even genuine past alpha rarely persists (pension sponsors' hired managers, Berk–Green).
+
+  # ------------------------------------------------------------------ Q5 risk management
+  - id: px-final-b-05
+    type: group
+    prompt: |
+      **Question 5 (15 points). Should a copper miner hedge?**
+
+      Cordillera Copper will produce **50 million pounds** of copper next year (the quantity is certain) at a cash cost of
+      **\$2.00 per pound**. Next year's copper price will be either **\$4.00** or **\$2.60** per pound, each with
+      probability ½. The one-year forward price is **\$3.30** per pound. Ignore the time value of money, and assume
+      shareholders are well diversified and copper-price risk carries no risk premium.
+
+      At the end of next year Cordillera will have the chance to build an expansion that costs **\$40M** and has an NPV of
+      **\$15M**. Because of asymmetric information, the firm cannot raise outside financing after a bad year: the expansion
+      can only be paid for with next year's operating cash flow. Cordillera has no other cash.
+    parts:
+      - type: mcq
+        points: 2
+        difficulty: 1
+        prompt: 'Which position fully hedges Cordillera''s copper-price risk?'
+        choices:
+          - 'A long forward on 50 million pounds at $3.30'
+          - 'A short forward on 50 million pounds at $3.30'
+          - 'Buying call options on 50 million pounds'
+          - 'A short forward on 40 million pounds, the amount needed for the expansion'
+        answer: 1
+        solution: |
+          The miner is naturally **long** copper (revenue rises with the price), so it offsets the exposure with a **short**
+          forward on its full output: it agrees today to sell 50M lb at \$3.30. A long forward or calls would double the
+          exposure; hedging 40M lb would leave part of the output exposed (and confuses dollars with pounds).
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'With the full forward hedge, what is Cordillera''s operating cash flow next year? Answer in $ millions.'
+        answer: 65
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          \(50 \times (3.30 - 2.00) = \$65\)M in both states. (Unhedged: \(50 \times 2.00 = 100\) if high, \(50 \times 0.60 = 30\)
+          if low; the forward pays \(50 \times (3.30 - S_T)\), i.e. −35 or +35.)
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Without any hedge, what is the expected value to shareholders of next year''s cash flow plus the expansion opportunity? Answer in $ millions.'
+        answer: 72.5
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          High price: cash flow 100 ≥ 40, so the expansion is built: \(100 + 15 = 115\).
+          Low price: cash flow 30 < 40 and no outside funding, so the expansion is lost: 30.
+          Expected value \(= 0.5 \times 115 + 0.5 \times 30 = \$72.5\)M.
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'How much value does the full forward hedge create? Answer in $ millions.'
+        answer: 7.5
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          Hedged: 65 in both states, always enough to build: \(65 + 15 = 80\). Value created \(= 80 - 72.5 = \$7.5\)M
+          \(= 0.5 \times 15\): the probability of the bad state times the NPV that would be lost (same logic as the
+          fire-insurance example: deadweight costs cannot be diversified away).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'How much value would the hedge create if Cordillera could raise funds at a fair price after a bad year? Answer in $ millions.'
+        answer: 0
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          With perfect capital markets the firm raises the missing \$10M fairly and builds in both states:
+          \(0.5(115) + 0.5(30 + 15) = 80\), the same as hedged. Value created \(= \$0\): the forward is a zero-NPV trade
+          and diversified shareholders do not pay for removing firm-specific risk (MM logic).
+      - type: numeric
+        points: 2
+        difficulty: 3
+        prompt: 'What is the smallest fraction of its output Cordillera must sell forward to guarantee that the expansion can be financed? Answer in percent, two decimals.'
+        answer: 28.57
+        unit: '%'
+        tol: 0.1
+        solution: |
+          Selling \(h\) million lb forward, low-state cash flow \(= 30 + h(3.30 - 2.60) = 30 + 0.7h \ge 40\), so
+          \(h \ge 14.29\)M lb, i.e. \(14.29/50 = 28.57\%\) of output. (The high state then yields \(100 - 0.7 \times 14.29 = 90\) ≥ 40.)
+      - type: open
+        points: 2
+        difficulty: 2
+        prompt: |
+          Copper ends the year at \$4.00. A shareholder complains: **"The hedge lost us \$35M. Management gambled with our
+          money."** How should the CFO respond?
+        solution: |
+          - The forward was a zero-NPV contract: it paid +35 in the low state and −35 in the high state. Ex post losses on
+            the hedge are offset by higher revenue on the copper sold. The firm locked in \$65M as intended.
+          - Hedging removed a bet; **not** hedging would have been the gamble (the Delta CEO "got it backwards").
+          - The hedge's value lies in guaranteeing the \$15M-NPV expansion in the bad state (+\$7.5M ex ante). It also
+            lowers distress risk and the premia charged by undiversified stakeholders.
+
+  # ------------------------------------------------------------------ Q6 American put
+  - id: px-final-b-06
+    type: group
+    prompt: |
+      **Question 6 (14 points). A two-period American put.**
+
+      A non-dividend-paying stock trades at **\$80**. In each of the next two periods it either rises by 25% (\(u = 1.25\)) or
+      falls by 25% (\(d = 0.75\)). The risk-free rate is **4% per period**. Consider two-period puts with strike **\$80**.
+      Price everything by replication with \(a\) shares and \(b\) dollars in the risk-free bond, starting from the last
+      period.
+    parts:
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the put worth at the up node at \(t = 1\) (\(S = 100\))? Answer in dollars.'
+        answer: 2.0192
+        unit: '$'
+        tol: 0.02
+        solution: |
+          Stock tree: \(S_u = 100\), \(S_d = 60\); \(S_{uu} = 125\), \(S_{ud} = 75\), \(S_{dd} = 45\). Put payoffs at \(t = 2\): 0, 5, 35.
+          Node u: \(125a + 1.04b = 0\) and \(75a + 1.04b = 5\), so \(a = -5/50 = -0.10\) and \(b = 12.5/1.04 = 12.02\).
+          \(P_u = -0.10 \times 100 + 12.02 = \$2.02\) (exercise value 0, so hold).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'At the down node at \(t = 1\) (\(S = 60\)), what is the put worth **if it is held** (not exercised)? Answer in dollars.'
+        answer: 16.9231
+        unit: '$'
+        tol: 0.02
+        solution: |
+          \(75a + 1.04b = 5\) and \(45a + 1.04b = 35\), so \(a = -30/30 = -1\) and \(b = (5 + 75)/1.04 = 76.92\).
+          Hold value \(= -60 + 76.92 = \$16.92\).
+      - type: tf
+        points: 2
+        difficulty: 2
+        prompt: 'If the put is American, its holder should exercise it at the down node at \(t = 1\).'
+        answer: true
+        solution: |
+          **True.** Exercise value \(80 - 60 = \$20 > \$16.92\). Exercising collects the strike now: \$80 invested at 4% beats
+          keeping a put whose best possible payoff next period is \$35. So the American put is worth \$20 at that node.
+      - type: numeric
+        points: 3
+        difficulty: 3
+        prompt: 'What is the **American** put worth today? Answer in dollars.'
+        answer: 9.2030
+        unit: '$'
+        tol: 0.03
+        solution: |
+          Replicate \((P_u, P_d) = (2.02, 20)\): \(a = (2.02 - 20)/(100 - 60) = -0.4495\);
+          \(b = (2.02 + 0.4495 \times 100)/1.04 = 45.16\).
+          \(P_0 = -0.4495 \times 80 + 45.16 = \$9.20\). That exceeds the exercise value today (\$0), so do not exercise at \(t = 0\).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the **European** put worth today? Answer in dollars.'
+        answer: 7.9604
+        unit: '$'
+        tol: 0.03
+        solution: |
+          Use the hold value at node d: \((P_u, P_d) = (2.02, 16.92)\). \(a = (2.02 - 16.92)/40 = -0.3726\);
+          \(b = (2.02 + 0.3726 \times 100)/1.04 = 37.77\). \(P_0 = -29.81 + 37.77 = \$7.96\).
+          The right to exercise early is worth \(9.20 - 7.96 = \$1.24\).
+      - type: mcq
+        points: 3
+        difficulty: 2
+        prompt: 'A dealer sells the American put today at its fair value and hedges by buying the replicating portfolio. What does she hold right after the sale?'
+        choices:
+          - 'Long 0.45 shares financed by borrowing $45.16'
+          - 'Short 0.37 shares and $37.77 lent at the risk-free rate'
+          - 'Short 0.45 shares and $45.16 lent at the risk-free rate'
+          - 'Short 1 share and $76.92 lent at the risk-free rate'
+        answer: 2
+        solution: |
+          The dealer owes the put's payoff, so she buys the portfolio that produces it: \(a = -0.4495\) (short 0.45 shares,
+          raising \$35.96) and \(b = +45.16\) (lend). Net cost \(45.16 - 35.96 = \$9.20\), exactly the premium she received:
+          no extra capital is needed. The second choice replicates the **European** put; the fourth is the **hold** portfolio at
+          node d (irrelevant there, since the holder exercises); the first is the mirror image, which would double her
+          exposure instead of hedging it.
+
+  # ------------------------------------------------------------------ Q7 real option
+  - id: px-final-b-07
+    type: group
+    prompt: |
+      **Question 7 (9 points). Invest now or wait?**
+
+      A logistics firm can build an automated warehouse for **\$100M**. If it builds today, the warehouse is worth
+      **\$104M** today (the PV of all its cash flows). Building today also captures a first-year cash flow of **\$10M** that
+      is lost if the firm waits. Next year, demand will be known: the warehouse (excluding that first-year cash flow) will
+      then be worth either **\$130M** or **\$76M**, so the total value next year of a warehouse built today is \$140M or
+      \$86M. The construction cost stays \$100M if the firm waits one year. After one year the opportunity disappears.
+      The risk-free rate is **5%**. Assume a traded security exists that is worth \$104M today and \$140M or \$86M next
+      year, so payoffs linked to the warehouse can be replicated.
+    parts:
+      - type: numeric
+        points: 1
+        difficulty: 1
+        prompt: 'What is the NPV of building today? Answer in $ millions.'
+        answer: 4
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(NPV_{now} = 104 - 100 = +\$4\)M.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: 'What is the value today of the option to wait one year and then decide? Answer in $ millions, two decimals.'
+        answer: 12.2751
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          Waiting gives a call on the warehouse (ex first-year cash flow) with strike \$100M:
+          payoffs \(\max(130 - 100, 0) = 30\) or \(\max(76 - 100, 0) = 0\).
+          Replicate with the traded security (140 / 86) and bonds:
+          \(140a + 1.05b = 30\), \(86a + 1.05b = 0\), so \(a = 30/54 = 0.5556\) and \(b = -0.5556 \times 86/1.05 = -45.50\).
+          Value \(= 0.5556 \times 104 - 45.50 = 57.78 - 45.50 = \$12.28\)M.
+      - type: mcq
+        points: 2
+        difficulty: 2
+        prompt: 'What should the firm do?'
+        choices:
+          - 'Build today, because the NPV is positive'
+          - 'Wait, because the option to wait is worth more than building today'
+          - 'Never build, because the warehouse is worth only $76M in the bad state'
+          - 'Build today, because waiting loses the $10M first-year cash flow'
+        answer: 1
+        solution: |
+          Building today kills the option: it is worth \$4M. Keeping the option is worth \$12.28M. **Wait**, and build next
+          year only if demand is high. A positive NPV is not enough: the project must beat the value of waiting. The lost
+          \$10M cash flow is already reflected in the option payoffs (130 rather than 140).
+      - type: tf
+        points: 2
+        difficulty: 2
+        prompt: |
+          Keeping the warehouse's value today (\$104M) and its total values next year (\$140M or \$86M) fixed, a **larger**
+          first-year cash flow lost by waiting would make the option to wait **less** valuable.
+        answer: true
+        solution: |
+          **True.** A larger forgone cash flow lowers the warehouse's value next year ex cash flow (e.g. a \$30M cash flow
+          gives 110 or 56), so the call pays less (10 instead of 30) and is worth less (\$4.09M), close to building now.
+          Forgone cash flows play the role of dividends on the underlying: they make waiting costly.
+
+  # ------------------------------------------------------------------ Q8 first half
+  - id: px-final-b-08
+    type: group
+    prompt: |
+      **Question 8 (24 points). First-half review: annuities, stocks and startup staging.**
+
+      **A. A land lease.** A wind-farm developer offers a farmer a 25-year lease paying **\$1.2M** at the end of year 1,
+      growing at **2.5%** a year (last payment at \(t = 25\)). The farmer's discount rate is **7%**. Alternatively, the
+      developer would buy the land outright for **\$18M** today.
+
+      **B. Harbor Logistics** has book equity of **\$40 per share** today and expects earnings of **\$5.00 per share** next
+      year. It reinvests **60%** of its earnings every year, its ROE is constant, it never issues shares, and its cost of
+      equity is **11%**.
+
+      **C. Lumen Bio.** The founders of Lumen own 100% of the company and need **\$12M** of venture funding. Today's
+      pre-money valuation is **\$18M**. They can raise all \$12M now, or stage it: **\$4M now** at the \$18M pre-money
+      valuation and **\$8M in 18 months**.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: '(A) What is the present value of the 25-year lease? Answer in $ millions, two decimals.'
+        answer: 17.5577
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          Growing annuity: \(PV = \frac{1.2}{0.07 - 0.025}\left[1 - \left(\frac{1.025}{1.07}\right)^{25}\right]
+          = 26.667 \times (1 - 0.3416) = \$17.56\)M.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          (A) The developer offers a third alternative: a lease that lasts **forever**, with the first payment of \$1.2M at the
+          end of year **3**, growing at 2.5% a year after that. What is it worth today? Answer in $ millions, two decimals.
+        answer: 23.2917
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          The growing-perpetuity formula values the stream one period before the first payment, i.e. at \(t = 2\):
+          \(PV_2 = 1.2/(0.07 - 0.025) = 26.667\). Discount two years: \(PV_0 = 26.667/1.07^2 = 26.667/1.1449 = \$23.29\)M.
+          (Discounting by \(1.07^3\) is the classic timing mistake: \$21.77M.)
+      - type: mcq
+        points: 2
+        difficulty: 1
+        prompt: '(A) Which offer should the farmer accept?'
+        choices:
+          - 'The 25-year lease, because it pays the most in total'
+          - 'The $18M sale, because it is paid today'
+          - 'The perpetual lease starting in year 3'
+          - 'She is indifferent, because all three are worth about $18M'
+        answer: 2
+        solution: |
+          PVs: 25-year lease \$17.56M < sale \$18M < perpetual lease \$23.29M. She should take the **perpetual lease**: the
+          two-year delay costs less than the value of the payments after year 25. Undiscounted totals are irrelevant.
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: '(B) What is Harbor''s ROE? Answer in percent.'
+        answer: 12.5
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(ROE = EPS_1/BV_0 = 5.00/40 = 12.5\%\).
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: '(B) At what rate will Harbor''s dividends grow? Answer in percent.'
+        answer: 7.5
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(g = b \times ROE = 0.60 \times 12.5\% = 7.5\%\).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: '(B) What is Harbor''s share price today according to the Gordon model? Answer in dollars.'
+        answer: 57.1429
+        unit: '$'
+        tol: 0.05
+        solution: |
+          \(D_1 = (1 - 0.6) \times 5.00 = \$2.00\). \(P_0 = D_1/(r - g) = 2.00/(0.11 - 0.075) = \$57.14\).
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: '(B) What is the present value of Harbor''s growth opportunities (PVGO) per share? Answer in dollars.'
+        answer: 11.6883
+        unit: '$'
+        tol: 0.05
+        solution: |
+          No-growth value \(= EPS_1/r = 5.00/0.11 = \$45.45\). \(PVGO = 57.14 - 45.45 = \$11.69\) > 0, as expected since
+          \(ROE = 12.5\% > r = 11\%\): reinvesting creates value.
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: '(C) If the founders raise all $12M now, what fraction of Lumen do they keep? Answer in percent.'
+        answer: 60
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Post-money \(= 18 + 12 = 30\). Founders keep \(18/30 = 60\%\).
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: '(C) If they stage the financing and the second round is priced at a pre-money valuation of **$40M** (the clinical trial succeeds), what fraction do the founders own after both rounds? Answer in percent, two decimals.'
+        answer: 68.18
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Round 1: founders keep \(18/22 = 81.82\%\). Round 2: existing holders keep \(40/48 = 83.33\%\).
+          Founders: \(0.8182 \times 0.8333 = 68.18\%\), more than the 60% from raising everything now. Staging reduces
+          dilution when the valuation rises between rounds.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: '(C) If instead the trial disappoints and the second round is priced at a pre-money valuation of only **$15M**, what fraction do the founders own after both rounds? Answer in percent, two decimals.'
+        answer: 53.36
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(0.8182 \times 15/(15 + 8) = 0.8182 \times 0.6522 = 53.36\%\), below 60%. Staging is a bet on good news: it
+          lowers dilution if the firm succeeds but raises it after bad news (and gives the VC the option to walk away
+          instead of funding round 2).

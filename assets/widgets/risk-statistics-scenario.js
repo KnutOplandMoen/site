@@ -46,14 +46,14 @@ W.register('risk-statistics-scenario', (el, W) => {
   const pc = (x, d = 2) => (x * 100).toFixed(d) + '%';
 
   function buildTable() {
-    const head = `<tr><th>Scenario</th><th style="text-align:right">Probability (%)</th><th style="text-align:right">${names.a} (%)</th>${two ? `<th style="text-align:right">${names.b} (%)</th>` : ''}</tr>`;
+    const head = `<tr><th title="Scenario">#</th><th style="text-align:right">Prob. (%)</th><th style="text-align:right">${names.a} (%)</th>${two ? `<th style="text-align:right">${names.b} (%)</th>` : ''}</tr>`;
     const body = rows
       .map(
         (r, i) =>
           `<tr><td>${String.fromCharCode(65 + i)}</td>` +
           [0, 1, 2]
             .filter((j) => two || j < 2)
-            .map((j) => `<td style="text-align:right"><input type="number" step="any" data-r="${i}" data-c="${j}" value="${r[j]}" style="width:6.5em;text-align:right"></td>`)
+            .map((j) => `<td style="text-align:right"><input type="number" step="any" data-r="${i}" data-c="${j}" value="${r[j]}" style="width:4.3em;max-width:100%;text-align:right;padding:2px 4px"></td>`)
             .join('') +
           '</tr>'
       )

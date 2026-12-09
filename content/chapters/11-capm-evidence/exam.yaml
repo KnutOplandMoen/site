@@ -20,7 +20,7 @@ questions:
     points: 4
     difficulty: 2
     prompt: |
-      True or false: Under the CAPM, a long–short portfolio with a beta of zero has an expected return equal to the risk-free rate plus the weighted average of the alphas of its positions.
+      True or false: Using the CAPM as the benchmark (each position's expected return is \(r_f + \beta\,\text{MRP} + \alpha\)), a long–short portfolio with a beta of zero has an expected return equal to the risk-free rate plus the weighted average of the alphas of its positions.
     answer: true
     solution: |
       **True.** \(E[r_p] = r_f + \beta_p\,\text{MRP} + \alpha_p\) with \(\beta_p = \sum w_k\beta_k\) and \(\alpha_p = \sum w_k\alpha_k\). With \(\beta_p = 0\) the market premium drops out, leaving \(r_f + \alpha_p\). If the CAPM holds exactly (all alphas zero), it is just \(r_f\). The portfolio is not riskless, though: idiosyncratic risk remains.

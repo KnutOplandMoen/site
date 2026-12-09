@@ -1,7 +1,7 @@
 ---
 title: 'Risk Management: Why and How Firms Hedge'
 short: 'Risk Management'
-lectures: 'L16 s.1–22, s.49; L20 s.33'
+lectures: 'L16 s.1–22, s.49–50, s.54; L20 s.33'
 bmae: 'Ch. 26'
 instructor: 'Prof. Taillard'
 summary: 'If diversified shareholders can get rid of firm-specific risk on their own, when does it create value for the firm to hedge, and which tools does it use?'

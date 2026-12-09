@@ -388,3 +388,61 @@
     for floating.
   source: 'L16 s.56 (optional)'
   tags: [optional, swaps]
+
+- id: forwards-futures-hedging-with-forwards-20
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An airline will buy 10 million gallons of jet fuel in six months. A six-month forward is available at $2.50 per
+    gallon. Under its loan covenants, the airline's fuel bill for the period must not exceed $27 million. Its risk
+    team believes the jet fuel price in six months could be as high as $3.10 per gallon (but no higher). It will hedge
+    a fraction \(h\) of its needs with long forwards and buy the rest at the spot price. What is the **smallest**
+    fraction \(h\) that keeps the fuel bill within the covenant in every scenario? Answer in %, to 2 decimals.
+  answer: 66.67
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The airline is naturally **short** fuel, so it hedges with a **long** forward on \(h \times 10\text{M}\) gallons.
+    Its net fuel bill is
+    \[ 10\text{M} \times [\,h \times 2.50 + (1-h)\,S_T\,], \]
+    which is highest at the highest price, \(S_T = 3.10\). Require
+    \[ 10\text{M} \times [\,2.50h + 3.10(1-h)\,] \le 27\text{M} \;\Rightarrow\; 3.10 - 0.60h \le 2.70 \;\Rightarrow\; h \ge \frac{0.40}{0.60} = 66.67\%. \]
+    Unhedged, the worst-case bill is $31M (covenant breached). Fully hedged, it is $25M in every state. With
+    \(h = 2/3\) the bill is exactly $27M at $3.10 and lower at any lower price. The airline keeps one third of the
+    benefit if fuel gets cheaper.
+  source: 'L16 s.50–51 ("either fully or partially"); distress motive from the risk-management chapter'
+  tags: [partial-hedge, hedged-cost, distress]
+
+- id: forwards-futures-hedging-with-forwards-21
+  type: group
+  difficulty: 3
+  prompt: |
+    A US manufacturer will receive €30 million from European customers in three months. On the same date it must pay
+    €12 million to a German supplier. The three-month forward rate is quoted at $1.08 per euro. (The forward rate is
+    given. How it is set is not part of the course.)
+  parts:
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which single forward position fully hedges the firm''s currency exposure?'
+      choices:
+        - 'A short forward on €30 million and a long forward on €12 million are both required; one position cannot do it'
+        - 'A short forward on €18 million (agree to sell euros at $1.08)'
+        - 'A long forward on €18 million (agree to buy euros at $1.08)'
+        - 'A short forward on €42 million, to cover both flows'
+      answer: 1
+      solution: |
+        Net the flows first: the firm will receive €30M and pay €12M, so it is **net long €18M** and is hurt if the
+        euro falls. A **short** forward on €18M offsets exactly that. Two separate forwards (short €30M, long €12M)
+        would also work, but they net to the same €18M short, so one position suffices. A long forward doubles the
+        exposure, and €42M adds the two flows instead of netting them (it leaves the firm net short €24M).
+    - type: numeric
+      difficulty: 2
+      prompt: 'How many net dollars does the firm lock in from the two euro flows plus the forward? (in $ millions, 2 decimals)'
+      answer: 19.44
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        The €12M payment is made out of the €30M received, and the remaining €18M is sold forward:
+        \(18\text{M} \times 1.08 = \$19.44\text{M}\), whatever the exchange rate is in three months.
+  source: 'L16 s.49 (multinationals: currency exposure)'
+  tags: [fx-hedge, hedge-direction, exposure]

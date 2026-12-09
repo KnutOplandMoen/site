@@ -534,7 +534,7 @@
     \[ \sigma^2 = \tfrac18(0.25) + \tfrac38(\tfrac1{36}) + \tfrac38(\tfrac1{36}) + \tfrac18(0.25) = 0.0833, \qquad \sigma = \$0.289\text{M}. \]
     Same expected dividend as one whole firm, about 42% less risk. Unlike SGS/URU the risk does not vanish, because the firms are
     unrelated rather than perfectly offsetting; with more firms it keeps shrinking.
-  source: 'Like L10 s.21–22 (diversifying unrelated risks)'
+  source: 'Like L10 s.18–22 (diversifying unrelated risks)'
   tags: [diversification, variance]
 
 - id: risk-statistics-why-diversify-25

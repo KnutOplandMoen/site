@@ -36,8 +36,13 @@ W.register('npv-mortgage', (el, W) => {
       ch.add('line', { parent: g, x1: ch.sx(k), x2: ch.sx(k), y1: ch.sy(0), y2: ch.sy(L), class: 'muted' });
       ch.text(g, k, L * 0.95, ' refinance', {});
     }
-    const ymax = A * 1.05;
-    const ch2 = W.chart(h2, { x: [0, N], y: [0, ymax], h: 200, xlabel: 'Month', ylabel: 'Split of each payment', xticks: xt, yfmt: kfmt, m: { l: 62 } });
+    const raw = A * 1.05;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw / 4)));
+    const ystep = [1, 2, 2.5, 5, 10].map((s) => s * mag).find((s) => raw / s <= 5);
+    const ymax = Math.ceil(raw / ystep) * ystep;
+    const yt = [];
+    for (let v = 0; v <= ymax + 1e-9; v += ystep) yt.push(v);
+    const ch2 = W.chart(h2, { x: [0, N], y: [0, ymax], h: 200, xlabel: 'Month', ylabel: 'Split of each payment', xticks: xt, yticks: yt, yfmt: kfmt, m: { l: 62 } });
     const g2 = ch2.layer();
     ch2.path(g2, ints, 's4');
     ch2.path(g2, prins, 's2');

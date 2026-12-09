@@ -371,18 +371,19 @@
   type: numeric
   difficulty: 3
   prompt: |
-    Same as the previous question, but new investors now demand a stake worth **$16M** for their $10M. What is the
-    value created by buying the fair insurance? Answer in $ millions.
+    Same as the previous question, but new investors will now provide the $10M only in exchange for the **entire**
+    rebuilt plant (a stake worth $15M). What is the value created by buying the fair insurance? Answer in $ millions.
   answer: 0.5
   unit: '$M'
   tol: 0.005
   solution: |
-    Rebuilding would leave old shareholders \(15 - 16 = -\$1\text{M}\), worse than the $0 they keep by not rebuilding (in
-    fact no investor can receive a $16M stake in a $15M firm, so the financing is effectively unavailable). So they don't
-    rebuild, the fire state is worth $0 and the full $5M rebuild NPV is lost.
-    \[ \E[V_\text{unhedged}] = 0.9 \times 15 = \$13.5\text{M}, \qquad \text{Value} = 14 - 13.5 = \$0.5\text{M} \]
-    The deadweight cost is \(\min(\text{financing cost}, \text{NPV of rebuild}) = \min(6, 5) = \$5\text{M}\). Beyond the
-    point where the project is abandoned, higher financing costs no longer matter.
+    The financing cost is now \(15 - 10 = \$5\text{M}\), the whole rebuild NPV. Old shareholders are left with
+    \(15 - 15 = \$0\) whether or not they rebuild, the same as when funds cannot be raised at all. The full $5M rebuild
+    NPV is lost in the fire state.
+    \[ \E[V_\text{unhedged}] = 0.9 \times 15 + 0.1 \times 0 = \$13.5\text{M}, \qquad \text{Value} = 14 - 13.5 = \$0.5\text{M} \]
+    The deadweight cost is \(\min(\text{financing cost}, \text{NPV of rebuild}) = \min(5, 5) = \$5\text{M}\). Investors
+    cannot be promised more than the whole firm, so harsher terms simply mean funding is unavailable (the lecture's
+    case). Beyond that point, the value of insurance stays at \(10\% \times \$5\text{M} = \$0.5\text{M}\).
   source: 'Extension of L16 s.12'
   tags: [costly-finance, value-of-hedging]
 
@@ -563,3 +564,64 @@
       Programs not justified by frictions are a waste of money.
   source: 'L16 s.11–12; L20 s.33'
   tags: [frictions, underinvestment]
+
+- id: risk-management-why-hedge-27
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A plant is worth $12M to shareholders and costs $9M to rebuild after a fire (probability 20%). After a fire the firm
+    **cannot raise any funds**. The only insurer charges **$2.5M** for a policy that pays $9M in case of fire. Ignore the
+    time value of money. What is the value created by buying this policy? Answer in $ millions (negative if it destroys
+    value).
+  answer: -0.1
+  unit: '$M'
+  tol: 0.005
+  solution: |
+    Without insurance the fire state is worth $0 (no rebuild):
+    \(\E[V_\text{unhedged}] = 0.8 \times 12 + 0.2 \times 0 = \$9.6\text{M}\).
+    With insurance: \(12 - 2.5 = \$9.5\text{M}\) in both states (the payout funds the rebuild).
+    \[ \text{Value} = 9.5 - 9.6 = -\$0.1\text{M} \]
+    Decomposition: expected deadweight cost avoided \(0.2 \times (12 - 9) = 0.6\), minus the loading
+    \(2.5 - 0.2 \times 9 = 0.7\). The friction is real, but the insurer charges more than it is worth, so the firm
+    should not buy. Common error: answering +0.6 by forgetting the loading.
+  source: 'Variant of L16 s.8 and s.12 (loading + friction)'
+  tags: [underinvestment, value-of-hedging, loading]
+
+- id: risk-management-why-hedge-28
+  type: tf
+  difficulty: 3
+  prompt: |
+    In the lecture's fire example, suppose the plant were worth only $8M while rebuilding still cost $10M. If the firm
+    cannot raise funds after a fire, buying fair insurance (premium $1M, payout $10M, probability 10%) creates value.
+  answer: false
+  solution: |
+    False. Rebuilding is now a **negative-NPV** project (\(8 - 10 = -\$2\text{M}\)), so the firm would not rebuild even
+    with money in hand. The friction destroys nothing: there is no deadweight cost to avoid.
+    Without insurance: \(0.9 \times 8 + 0.1 \times 0 = \$7.2\text{M}\). With insurance the firm keeps the $10M payout
+    instead of rebuilding: \(0.9 \times (8 - 1) + 0.1 \times (10 - 1) = 6.3 + 0.9 = \$7.2\text{M}\). Same value: the fair
+    policy has zero NPV. Insurance creates value only by funding a **positive-NPV** project that would otherwise be lost.
+  source: 'Extension of L16 s.12 (why the lost value is the rebuild NPV)'
+  tags: [underinvestment, value-of-hedging]
+
+- id: risk-management-why-hedge-29
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the lecture's "can't raise funds" example (plant $15M, rebuild $10M, fire probability 10%, fair insurance), fair
+    insurance is worth +$0.5M. Which **single** change leaves that value unchanged? (Unless the choice says
+    otherwise, the premium is the fair premium for the new numbers.)
+  choices:
+    - The fire probability rises to 20%
+    - The plant is worth $20M instead of $15M
+    - The plant is worth $17M and rebuilding costs $12M
+    - The insurer charges $1.2M instead of $1M
+  answer: 2
+  solution: |
+    Value of fair insurance = probability × lost rebuild NPV.
+    - Plant $17M, rebuild $12M: NPV still $5M, so \(0.1 \times 5 = \$0.5\text{M}\). Unchanged. (Check: insured
+      \(17 - 1.2 = 15.8\); uninsured \(0.9 \times 17 = 15.3\).)
+    - Probability 20%: \(0.2 \times 5 = \$1.0\text{M}\).
+    - Plant $20M: NPV $10M, so \(0.1 \times 10 = \$1.0\text{M}\).
+    - Premium $1.2M is no longer fair: \(0.5 - 0.2 = \$0.3\text{M}\).
+  source: 'Variant of L16 s.12'
+  tags: [underinvestment, value-of-hedging]

@@ -143,7 +143,7 @@ The lessons:
 4. **Individual stocks are more volatile than the index** (Pfizer and Genentech vs the S&P 500, L10 s.37–39). In the lecture's words,
    "the higher the volatility, the more jagged the time series."
 
-<div data-q="risk-statistics-historical-returns-05"></div>
+<div data-q="risk-statistics-historical-returns-23"></div>
 
 ## The normal distribution: a ruler for volatility
 

@@ -86,22 +86,22 @@ The course draws payoffs against the **underlying asset price at \(T\)** on the 
     <line class="axis" x1="40" y1="20" x2="40" y2="240"/>
     <line class="s1" x1="60" y1="220" x2="300" y2="40"/>
     <circle class="f1" cx="180" cy="130" r="4"/>
-    <text x="172" y="150">F₀,T</text>
+    <text x="172" y="150">F<tspan baseline-shift="sub" font-size="0.75em">0,T</tspan></text>
     <text x="46" y="32">Payoff</text>
     <text x="305" y="150" text-anchor="end">price at T →</text>
     <text x="80" y="80">slope +1</text>
-    <text x="70" y="250">Long: S_T − F₀,T</text>
+    <text x="70" y="250">Long: S<tspan baseline-shift="sub" font-size="0.75em">T</tspan> − F<tspan baseline-shift="sub" font-size="0.75em">0,T</tspan></text>
   </g>
   <g>
     <line class="axis" x1="370" y1="130" x2="640" y2="130"/>
     <line class="axis" x1="370" y1="20" x2="370" y2="240"/>
     <line class="s4" x1="390" y1="40" x2="630" y2="220"/>
     <circle class="f4" cx="510" cy="130" r="4"/>
-    <text x="502" y="150">F₀,T</text>
+    <text x="502" y="150">F<tspan baseline-shift="sub" font-size="0.75em">0,T</tspan></text>
     <text x="376" y="32">Payoff</text>
-    <text x="635" y="120" text-anchor="end">price at T →</text>
+    <text x="635" y="150" text-anchor="end">price at T →</text>
     <text x="560" y="80">slope −1</text>
-    <text x="400" y="250">Short: F₀,T − S_T</text>
+    <text x="400" y="250">Short: F<tspan baseline-shift="sub" font-size="0.75em">0,T</tspan> − S<tspan baseline-shift="sub" font-size="0.75em">T</tspan></text>
   </g>
 </svg>
 <figcaption>Long (left) and short (right) forward payoffs. Both are straight lines through zero at the forward

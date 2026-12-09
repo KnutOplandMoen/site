@@ -133,6 +133,14 @@ forward.
 :::
 ::::
 
+::: note Currency forwards in this course
+The lecture lists currency exposure among the natural exposures of multinationals (L16 s.49), so the hedging
+logic applies to it unchanged: work out whether the firm is long or short the currency, take the opposite forward,
+and multiply the amount by the **quoted** forward rate. In every example and question here the forward exchange
+rate is simply given. How currency forwards are priced (interest-rate parity) is not covered in the course and is
+never asked.
+:::
+
 <div data-q="forwards-futures-hedging-with-forwards-10"></div>
 
 ## The Delta Air Lines debate: did hedging "burn" Delta?

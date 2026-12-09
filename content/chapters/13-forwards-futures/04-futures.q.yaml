@@ -82,21 +82,6 @@
   source: 'L16 s.46'
   tags: [futures-vs-forwards]
 
-- id: forwards-futures-futures-06
-  type: numeric
-  difficulty: 2
-  prompt: |
-    *(Marking-to-market mechanics, illustration.)* You are long 2 oil futures contracts of 1,000 barrels each, opened
-    at a futures price of $80.00. At the end of day 1 the settlement price is $78.50. What is your day-1
-    marking-to-market cash flow, in $ (negative if you pay)?
-  answer: -3000
-  unit: '$'
-  tol: 1
-  solution: |
-    \(2 \times 1{,}000 \times (78.50 - 80.00) = 2{,}000 \times (-1.50) = -\$3{,}000\). It is deducted from your margin
-    account and credited to the shorts.
-  tags: [marking-to-market, illustration]
-
 - id: forwards-futures-futures-07
   type: numeric
   difficulty: 2
@@ -205,7 +190,7 @@
 
 - id: forwards-futures-futures-14
   type: numeric
-  difficulty: 3
+  difficulty: 2
   prompt: |
     *(Optional appendix material.)* A commodity trades at $80. The continuously compounded risk-free rate is 3%, the
     storage cost is 2% per year (continuous), and the convenience yield is 10% per year (continuous). What is the
@@ -222,7 +207,7 @@
 
 - id: forwards-futures-futures-15
   type: mcq
-  difficulty: 3
+  difficulty: 2
   prompt: |
     *(Optional appendix material.)* In the model \(F_{0,T} = S_0 e^{(c - y)T}\) with \(c = r + u\), when does the
     futures curve slope **downward** in maturity?
@@ -305,37 +290,55 @@
   type: group
   difficulty: 2
   prompt: |
-    *(Marking-to-market mechanics, illustration.)* A gold producer is **short** one gold futures contract on 100 ounces,
-    opened at $2,000/oz. The settlement prices on the following three days are $2,015, $1,990 and $1,980.
+    A gold producer hedges next year's output by going **short** gold futures. Over the first weeks after it opens
+    the position, the gold price rises sharply. The producer will not sell any of its gold until next year.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What is the short''s marking-to-market cash flow on day 1? (in $, negative if paid)'
-      answer: -1500
-      unit: '$'
-      tol: 1
+      prompt: 'While the futures price is rising, who pays whom each day?'
+      choices:
+        - 'The producer (short) pays the day''s loss out of its margin account, and the clearing house credits it to the longs'
+        - 'The longs pay the producer, because the producer owns the gold that has become more valuable'
+        - 'Nobody pays anything until the contract expires, as with a forward'
+        - 'The clearing house pays the producer to compensate it for the price move'
+      answer: 0
       solution: |
-        The futures price rose by $15. The short loses \(100 \times 15 = \$1{,}500\), which is paid out of its margin
-        account.
-    - type: numeric
-      difficulty: 2
-      prompt: 'What is the short''s cumulative marking-to-market gain after day 3? (in $)'
-      answer: 2000
-      unit: '$'
-      tol: 1
-      solution: |
-        Day flows: \(-1{,}500\), \(+2{,}500\), \(+1{,}000\), total \(+\$2{,}000 = 100 \times (2{,}000 - 1{,}980)\).
+        Each day the contract is marked to market. When the futures price rises, the short has lost and the long has
+        gained, so the short's margin account is debited and the long's is credited, with the clearing house in
+        between (L16 s.46). The gold the producer will sell next year is indeed worth more, but that gain arrives
+        only when it sells the gold. Settlement only at \(T\) is the forward, not the futures.
     - type: tf
       difficulty: 2
       prompt: |
-        Even though the short position ends with a gain, the producer had to pay cash on day 1, which is one reason the
-        lecture lists "costly to set aside cash in a margin account" as a drawback of futures.
+        Even if the gold price later falls back so that the short futures position ends with an overall gain, the
+        producer still had to pay cash during the price rise. This is why the lecture lists "costly to set aside cash
+        in a margin account" as a drawback of futures.
       answer: true
       solution: |
         True. With daily settlement, interim losses must be paid in cash as they occur, even if the position is
-        profitable overall. A forward would have settled only once, at maturity. This liquidity need is the price
-        of eliminating counterparty risk.
-  tags: [marking-to-market, illustration]
+        profitable overall. A forward would have settled only once, at maturity. This liquidity need is the price of
+        eliminating counterparty risk. The **total** over the life of the contract is the same as a forward's: only
+        the timing differs.
+    - type: open
+      difficulty: 3
+      prompt: |
+        The producer has very little spare cash. Explain why it might prefer an OTC forward with its bank to the
+        futures hedge, even though the forward carries counterparty risk. What could go wrong with the futures hedge
+        if gold keeps rising and the producer cannot meet its margin calls?
+      solution: |
+        Model answer:
+        - **Futures:** no counterparty risk (clearing house, margin, daily settlement), but a price rise forces the
+          short hedger to pay cash **now**, while the offsetting gain on its physical gold arrives only when the gold
+          is sold next year. The hedge is economically sound but creates a liquidity need.
+        - If the producer cannot top up its margin account, the position is **closed out**. It then loses the hedge
+          (and has already paid the interim losses) exactly when prices are most volatile, and is left unhedged.
+        - **Forward:** settles once, at maturity, when the producer has the gold to deliver. No interim cash flows,
+          so no liquidity strain. The cost is **counterparty risk** (here small for the producer while gold rises,
+          because it is the producer that owes money) and lower liquidity and flexibility to exit.
+        - This is the lecture's pros/cons list (L16 s.46) applied to a cash-constrained hedger: futures trade
+          counterparty risk for liquidity (cash) risk.
+  source: 'L16 s.46'
+  tags: [marking-to-market, futures-vs-forwards, concept]
 
 - id: forwards-futures-futures-19
   type: mcq
@@ -386,3 +389,132 @@
     With pure cost of carry the futures curve slopes **upward** at the risk-free rate. A downward-sloping curve
     therefore needs something extra, namely a convenience yield.
   tags: [futures-price, futures-curve]
+
+- id: forwards-futures-futures-22
+  type: group
+  difficulty: 3
+  prompt: |
+    A stock index pays no dividends. Its futures contracts are correctly priced by the course's cost-of-carry formula
+    with continuous compounding. The six-month futures price is 4,909.22 and the one-year futures price is 5,020.93.
+    The newspaper you are reading does not show the index level or the interest rate.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What continuously compounded risk-free rate is implied by the two futures prices? (in % per year, 2 decimals)'
+      answer: 4.50
+      unit: '%'
+      tol: 0.01
+      solution: |
+        With \(F_{0,T} = S_0 e^{rT}\), the ratio of the two prices removes \(S_0\):
+        \[ \frac{F_{0,1}}{F_{0,0.5}} = \frac{S_0 e^{r}}{S_0 e^{0.5r}} = e^{0.5r} \;\Rightarrow\; r = 2\ln\frac{5{,}020.93}{4{,}909.22} = 2 \times 0.022500 = 4.50\%. \]
+        The slope of a pure cost-of-carry curve **is** the risk-free rate.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the index level today? (in index points, to the nearest point)'
+      answer: 4800
+      unit: 'points'
+      tol: 1
+      solution: |
+        \(S_0 = F_{0,0.5}\,e^{-0.5r} = 4{,}909.22 \times e^{-0.0225} = 4{,}800\). Equivalently,
+        \(S_0 = F_{0,0.5}^2 / F_{0,1} = 4{,}909.22^2 / 5{,}020.93 = 4{,}800\): the curve extended back to \(T = 0\)
+        starts at the spot price.
+  source: 'L16 s.29, 47 (continuous cost of carry, futures curve)'
+  tags: [futures-price, futures-curve, continuous]
+
+- id: forwards-futures-futures-23
+  type: group
+  difficulty: 3
+  prompt: |
+    A stock index (no dividends) stands at 5,000. The continuously compounded risk-free rate is 4% per year. The
+    three-month index futures contract is quoted at 5,080, and each index point is worth $50 per contract. Assume
+    you can trade the index basket itself at 5,000 and borrow or lend at the risk-free rate.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage three-month futures price? (in index points, 2 decimals)'
+      answer: 5050.25
+      unit: 'points'
+      tol: 0.05
+      solution: |
+        \(F_{0,0.25} = 5{,}000 \times e^{0.04 \times 0.25} = 5{,}000 \times e^{0.01} = 5{,}050.25\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which strategy exploits the quote?'
+      choices:
+        - 'Long futures, short-sell the index basket, lend the proceeds'
+        - 'Short futures, borrow at the risk-free rate and buy the index basket'
+        - 'Short futures and short-sell the index basket'
+        - 'Long futures and buy the index basket with borrowed money'
+      answer: 1
+      solution: |
+        The quote (5,080) is above the fair price (5,050.25): the futures is too expensive, so **sell it** and buy
+        the replicating portfolio (borrow and buy the basket), i.e. cash-and-carry. The other choices are the reverse
+        trade or doubled directional bets.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the riskless profit at maturity on **one contract**? (in $, 2 decimals)'
+      answer: 1487.46
+      unit: '$'
+      tol: 1
+      solution: |
+        | Position (per index unit) | Today | In 3 months |
+        |---|---:|---:|
+        | Short futures at 5,080 | 0 | \(5{,}080 - S_T\) |
+        | Buy the basket | \(-5{,}000\) | \(S_T\) |
+        | Borrow 5,000 | \(+5{,}000\) | \(-5{,}050.25\) |
+        | **Total** | **0** | **29.75** |
+
+        Per contract: \(50 \times (5{,}080 - 5{,}050.2508) = \$1{,}487.46\) (or $1,487.50 with the rounded fair
+        price). The daily marking to market of the futures changes only the timing of the futures leg's cash
+        flows, not their total (ignoring interest on them).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Suppose instead the futures were quoted at 5,020. Using the appropriate strategy, what would the riskless
+        profit at maturity be on one contract? (in $, 2 decimals)
+      answer: 1512.54
+      unit: '$'
+      tol: 1
+      solution: |
+        Now the futures is too cheap: **long** futures at 5,020, short-sell the basket for 5,000 and lend the
+        proceeds. In three months the loan returns 5,050.25, the futures delivers the index for 5,020 to close the
+        short, and the profit is \(50 \times (5{,}050.2508 - 5{,}020) = \$1{,}512.54\) per contract.
+  source: 'Like L16 s.31–34, applied to index futures'
+  tags: [arbitrage, futures-price, table]
+
+- id: forwards-futures-futures-24
+  type: tf
+  difficulty: 3
+  prompt: |
+    Oil futures curves can slope downward without any arbitrage opportunity, so the same must be true of the futures
+    curve of a stock index that pays no dividends: a one-year index futures price below today's index level (with a
+    positive risk-free rate) is perfectly consistent with no arbitrage.
+  answer: false
+  solution: |
+    False. For a non-dividend index there is no convenience yield: holding the index basket gives no benefit that a
+    futures holder misses, so \(F_{0,T} = S_0 e^{rT} > S_0\) when \(r > 0\). A futures price below \(S_0\) is too cheap:
+    buy the futures, short-sell the basket and lend the proceeds, and you earn \(S_0e^{rT} - F^{mkt} > 0\) riskless.
+    Oil curves can be backwardated because holding physical oil is valuable when supply is tight (convenience yield),
+    and owners of oil will not lend it out cheaply for the reverse trade (L16 s.48).
+  source: 'L16 s.48 vs s.29'
+  tags: [futures-curve, convenience-yield, arbitrage]
+
+- id: forwards-futures-futures-25
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Trader A is long and trader B is short the same oil futures contract, which they traded with each other on the
+    exchange. After a large price rise, B defaults and cannot pay. What happens to A?
+  choices:
+    - 'A loses the gain it was owed, as it would with a forward'
+    - 'A must sue B in court to recover the gain'
+    - 'A is unaffected: the clearing house is A''s counterparty and covers the loss, first from B''s margin'
+    - 'The exchange cancels both contracts and returns A''s margin'
+  answer: 2
+  solution: |
+    Once the trade is registered, the **clearing house** is the seller to every buyer and the buyer to every seller.
+    A's counterparty is the clearing house, not B. B's losses have been collected daily through marking to market, and
+    B's margin covers the remaining one-day move. Any shortfall is the clearing house's problem. This is why futures
+    have essentially no counterparty risk (L16 s.46). With a forward, A would bear B's default (first choice).
+  source: 'L16 s.45–46'
+  tags: [clearing-house, counterparty-risk]

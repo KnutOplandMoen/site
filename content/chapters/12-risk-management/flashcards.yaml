@@ -42,7 +42,7 @@
   back: |
     \(\E[V_\text{hedged}] - \E[V_\text{unhedged}] = \E[\text{deadweight cost avoided}] - \text{loading}\).
     MM: first term = 0 → fair hedge worth 0, loaded hedge negative.
-- front: 'Maximum premium worth paying for insurance'
+- front: 'Maximum premium worth paying for insurance (extension, not on the slides)'
   back: |
     Fair premium + expected deadweight cost avoided. Lecture: \(1 + 0.5 = \$1.5\text{M}\) (= 15 − 13.5).
 - front: 'Costly (not impossible) outside finance: deadweight cost in the bad state'

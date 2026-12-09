@@ -8,6 +8,7 @@ W.register('risk-management-threshold', (el, W) => {
   const out = W.readout(el);
   const note = W.el('p', { class: 'widget-out', style: 'font-size:0.86rem;margin:8px 0 0' });
   el.appendChild(note);
+  let narrow = false;
   const f1 = (v) => (v < 0 ? '−$' : '$') + W.num(Math.abs(v), 2) + 'M';
   const pdf = (x, m, s) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
   const probBelow = (K, m, s) => (s < 1e-9 ? (m < K ? 1 : 0) : W.normCdf((K - m) / s));
@@ -20,10 +21,11 @@ W.register('risk-management-threshold', (el, W) => {
     const value = dwU - dwH - hedgeCost;
 
     holder.innerHTML = '';
+    narrow = el.clientWidth > 0 && el.clientWidth < 560;
     const shDraw = Math.max(sh, 3); // keep the spike drawable when h is close to 1
     const peak = Math.max(pdf(mu, mu, sg), pdf(mu, mu, shDraw));
-    const ch = W.chart(holder, { x: [0, 200], y: [0, peak * 1.08], h: 280, xlabel: 'Cash available next year ($M)',
-      ylabel: 'Likelihood', yticks: [0], yfmt: () => '', xticks: [0, 25, 50, 75, 100, 125, 150, 175, 200], xfmt: (v) => '$' + v });
+    const ch = W.chart(holder, { x: [0, 200], y: [0, peak * 1.08], w: narrow ? 420 : 640, h: narrow ? 300 : 280, xlabel: 'Cash available next year ($M)',
+      ylabel: 'Likelihood', yticks: [0], yfmt: () => '', xticks: narrow ? [0, 50, 100, 150, 200] : [0, 25, 50, 75, 100, 125, 150, 175, 200], xfmt: (v) => '$' + v });
     const g = ch.layer();
     const curve = (s) => { const pts = []; for (let x = 0; x <= 200; x += 1) pts.push([x, pdf(x, mu, s)]); return pts; };
     const shade = (s, cls) => {
@@ -42,7 +44,7 @@ W.register('risk-management-threshold', (el, W) => {
     ch.add('text', { parent: g, x: lxK, y: ch.m.t + 12, 'text-anchor': anc }, 'Threshold K = $' + K + 'M');
     ch.add('text', { parent: g, x: lxK, y: ch.m.t + 26, 'text-anchor': anc }, 'below K: lose ' + f1(D));
     // legend
-    const lx = ch.w - ch.m.r - 150;
+    const lx = ch.w - ch.m.r - (narrow ? 130 : 150);
     ch.add('line', { parent: g, x1: lx, x2: lx + 22, y1: ch.m.t + 8, y2: ch.m.t + 8, class: 's3' });
     ch.add('text', { parent: g, x: lx + 27, y: ch.m.t + 12 }, 'Unhedged');
     ch.add('line', { parent: g, x1: lx, x2: lx + 22, y1: ch.m.t + 24, y2: ch.m.t + 24, class: 's1' });
@@ -58,7 +60,7 @@ W.register('risk-management-threshold', (el, W) => {
     ]);
     let msg;
     if (D === 0) msg = 'No friction (D = 0): this is the MM world. Hedging only reshuffles cash across outcomes, so its value is minus the fees.';
-    else if (mu < K && h > 0.5) msg = 'The mean is below the threshold: hedging locks in a shortfall. Here risk actually helps (a chance to clear K), so hedging destroys value. Frictions decide, not volatility.';
+    else if (mu < K && h > 0) msg = 'The expected cash is already below the threshold K: pulling the distribution toward its mean cannot keep the firm above K, so hedging cannot help here. Hedging pays when it keeps the firm out of the bad states.';
     else if (value > 0) msg = 'Hedging pulls the distribution toward its mean ($' + mu + 'M) and away from the threshold, avoiding ' + f1(dwU - dwH) + ' of expected deadweight cost, more than its fees.';
     else msg = 'The expected deadweight cost avoided (' + f1(dwU - dwH) + ') does not cover the fees: hedging does not pay here.';
     note.textContent = msg;
@@ -70,4 +72,6 @@ W.register('risk-management-threshold', (el, W) => {
   const hr = W.slider(c, { label: 'Hedge ratio h', min: 0, max: 1, step: 0.05, value: 0.5, fmt: (v) => W.pct(v, 0), onChange: draw });
   const cost = W.slider(c, { label: 'Fee for a full hedge (above fair)', min: 0, max: 5, step: 0.1, value: 1, fmt: (v) => '$' + W.num(v, 1) + 'M', onChange: draw });
   draw();
+  // Redraw with a narrower viewBox on small screens so that the SVG labels stay legible.
+  window.addEventListener('resize', () => { const n = el.clientWidth > 0 && el.clientWidth < 560; if (n !== narrow) draw(); });
 });

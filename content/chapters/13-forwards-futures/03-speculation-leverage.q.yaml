@@ -348,3 +348,24 @@
     losses exceed it, she must pay the difference. Zero investment with full exposure is exactly what "fully
     leveraged" means.
   tags: [leverage, speculation]
+
+- id: forwards-futures-speculation-leverage-19
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An investor has $300. She buys 300 shares of a non-dividend-paying stock at \(S_0 = \$1\) and goes long a one-year
+    forward on another 200 shares at the no-arbitrage price. The one-year risk-free rate is 4%. At what stock price
+    \(S_T\) in one year is the return on her $300 **exactly equal** to the return she would have earned by simply
+    holding 300 shares without the forward? Answer in $, to 2 decimals.
+  answer: 1.04
+  unit: '$'
+  tol: 0.005
+  solution: |
+    \(F_{0,1} = 1 \times 1.04 = \$1.04\). Levered payoff \(= 300S_T + 200(S_T - 1.04) = 500S_T - 208\).
+    \[ \underbrace{\frac{500S_T - 208 - 300}{300}}_{\text{levered}} = \underbrace{\frac{S_T - 1}{1}}_{\text{unlevered}}
+    \;\Rightarrow\; 500S_T - 508 = 300S_T - 300 \;\Rightarrow\; S_T = \frac{208}{200} = \$1.04. \]
+    Both returns equal 4% there: **the forward price itself**. The forward is like borrowing at the risk-free rate, so
+    leverage helps only when the stock beats the risk-free rate (\(S_T > F_{0,1}\)) and hurts when it does not. At
+    \(S_T = 1.10\), for example, the levered return is 14% against 10%. At \(S_T = 1.00\) it is \(-2.67\%\) against 0%.
+  source: 'Extension of L16 s.38'
+  tags: [leverage, break-even]

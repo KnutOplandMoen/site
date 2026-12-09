@@ -119,15 +119,15 @@ Tax shields are cash flows, so we discount them at a rate that matches their ris
 - **Debt fixed in dollar terms.** Then \(D/V\) drifts over time. The tax shields are about as safe as the debt itself and should be discounted at \(r_D\). The right tool for this is the **adjusted present value (APV)** method, which is covered in 15.402/15.434, not here.
 
 <figure class="fig">
-<svg viewBox="0 0 560 200" width="100%" style="max-width:520px" role="img" aria-label="Firm value, total debt and interest tax shields move together over time when the debt-to-value ratio is constant">
+<svg viewBox="0 0 680 200" width="100%" style="max-width:620px" role="img" aria-label="Firm value, total debt and interest tax shields move together over time when the debt-to-value ratio is constant">
   <line x1="50" y1="175" x2="530" y2="175" class="axis" />
   <line x1="50" y1="175" x2="50" y2="15" class="axis" />
   <path d="M50 70 C 110 20, 170 20, 230 70 S 350 120, 410 60 S 490 40, 520 70" class="s3" />
   <path d="M50 110 C 110 80, 170 80, 230 110 S 350 140, 410 104 S 490 92, 520 110" class="s1" />
   <path d="M50 145 C 110 128, 170 128, 230 145 S 350 162, 410 141 S 490 134, 520 145" class="s2 dash" />
-  <text x="525" y="64" text-anchor="end">firm value</text>
-  <text x="525" y="104" text-anchor="end">total debt</text>
-  <text x="525" y="139" text-anchor="end">interest tax shields</text>
+  <text x="528" y="74">firm value</text>
+  <text x="528" y="114">total debt</text>
+  <text x="528" y="149">interest tax shields</text>
   <text x="290" y="193" text-anchor="middle">time</text>
 </svg>
 <figcaption>With a constant debt-to-value ratio, debt and its tax shields move one-for-one with firm value (after L9 s.38). They carry the firm's asset risk and are discounted at \(r_A\).</figcaption>

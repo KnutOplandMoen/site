@@ -1,7 +1,7 @@
 ---
 title: 'Risk-Management Tools: Operational Hedges and Derivatives'
 summary: 'Firms offset natural exposures either by rearranging operations or with derivatives that lock or insure a price; notional amounts overstate what is really at stake.'
-slides: 'L16 s.16–22, s.49'
+slides: 'L16 s.16–22, s.49–50, s.54'
 minutes: 25
 ---
 ::: motivation
@@ -47,8 +47,13 @@ L16 s.17 splits the toolbox in two.
 |---|---|---|
 | Idea | Arrange the firm's assets and operations to **reduce exposure to undesirable risks** | Take an offsetting position with **derivative securities** |
 | Examples | FX risk: **match revenues and costs** (Toyota builds cars for the US market in Indiana). Supply-chain risk: **vertically integrate** (Bridgestone buys an Indonesian rubber producer) | **Lock** or **insure** commodity prices, stock prices, exchange rates, interest rates… |
-| Strengths | Works even where no derivative market exists; can remove the exposure at its source | **Highly customizable**, can be designed to fit any specific need; quick to put on and take off |
-| Limits | Slow, costly and hard to reverse (you can't move a factory every quarter); may sacrifice efficiency | Needs a market or a counterparty for the underlying; contracts expire and must be rolled |
+| On the slide | Reduce exposure to undesirable risks | **Highly customizable**: can be designed to fit a specific need |
+| Practical pros *(intuition)* | Works even where no derivative market exists; removes the exposure at its source | Quick to put on and take off |
+| Practical cons *(intuition)* | Slow, costly and hard to reverse (you can't move a factory every quarter); may sacrifice efficiency | Needs a market or a counterparty for the underlying; contracts expire and must be rolled |
+
+The first three rows are the lecture's (L16 s.17). The "practical" rows are standard intuition, not slide content, but
+they fit the survey evidence below (L16 s.22): firms use derivatives more than operational tools only for FX, where
+liquid contracts exist, and rely on operations where no good contract exists.
 
 ### Operational hedging: removing the exposure at the source
 
@@ -76,6 +81,8 @@ remaining $4B could be hedged financially, or left alone if it causes no frictio
 ::::
 
 <div data-q="risk-management-tools-01"></div>
+
+<div data-q="risk-management-tools-23"></div>
 
 ### Financial hedging: derivatives that lock or insure
 
@@ -140,6 +147,30 @@ range avoids deadweight costs (missed investments, distress) or lowers stakehold
 :::
 ::::
 
+The producer is the mirror image. L16 s.50 shows an oil producer, naturally long oil, that **sells its output
+forward** at the forward price \(F_{0,T} = \$50\) per barrel: it agrees today to deliver the oil at $50 whatever the
+price turns out to be.
+
+:::: example Locking in a selling price: the oil producer (L16 s.50, s.54)
+Per barrel, compare the producer's revenue with and without the short forward at $50 if next year's price is $42 or $65
+(the range on the slide).
+
+::: solution
+A short forward pays \(F_{0,T} - S_T\) per barrel: it gains when the price falls.
+
+| Price \(S_T\) | Unhedged revenue | Short forward payoff \(50 - S_T\) | Hedged revenue |
+|---:|---:|---:|---:|
+| $42 | $42 | +$8 | **$50** |
+| $65 | $65 | −$15 | **$50** |
+
+Natural exposure (long) + short forward = **$50 per barrel, whatever the price**. The hedge removes the uncertainty
+about revenue, and with it the danger that low prices push the producer into **financial distress**, the objective the
+slide gives for the hedge. It also removes the upside: at $65 the producer gives up $15 per barrel. Forwards cap both
+the downside and the upside (L16 s.54). The full payoff mechanics are in the
+[forwards chapter](/ch/forwards-futures/hedging-with-forwards/).
+:::
+::::
+
 <div data-q="risk-management-tools-09"></div>
 
 ## What exactly is a derivative?
@@ -165,7 +196,8 @@ are regulated by the **CFTC** (the derivatives regulator). Platforms such as Kal
 before Jan 1, 2027?": 8.9%).
 :::
 
-How to read those percentages: a typical event contract pays **$1 if the event happens** and $0 otherwise, so it trades
+How to read those percentages (intuition; the slides only show the screenshots): a typical event contract pays
+**$1 if the event happens** and $0 otherwise, so it trades
 at a price between 0 and $1. If the price is $0.089, buying the contract costs 8.9 cents for a $1 payoff that arrives
 only if the event occurs. The price can therefore be read as the market's (approximate) **probability** of the event,
 the same "premium = probability × payout" logic as the fair fire premium.

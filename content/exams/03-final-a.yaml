@@ -1,0 +1,705 @@
+title: 'Practice Final A'
+kind: final
+minutes: 180
+covers: 'Cumulative · ~70% second half'
+description: 'Full 180-minute final: CAPM → relevered beta → WACC → NPV, portfolios and the CAL, forward and put-call-parity arbitrage, collars, a binomial put, plus capital budgeting and duration.'
+instructions: |
+  Closed book. Two double-sided formula sheets and a calculator allowed. **Show your work**: answers without work
+  receive no credit, and partially correct work earns partial credit. For each True/False statement, say whether it is
+  true or false **and briefly explain or qualify** — the explanation carries most of the points.
+
+  The exam has 8 questions and 150 points. Allocate your time: roughly one minute per point leaves 30 minutes to check.
+
+  - Unless stated otherwise, cash flows occur at the end of each year and rates are effective annual rates.
+  - Ignore the time value of option premiums when you compute *net* payoffs at expiration (as in the lecture's payoff
+    diagrams).
+  - You will not need to compute \(N(\cdot)\).
+  - Values you may use: \(1.07^2 = 1.1449\), \(1.12^2 = 1.2544\), \(1.12^3 = 1.4049\), \(1.05^2 = 1.1025\), \(1.05^3 = 1.1576\),
+    \(1.05^4 = 1.2155\), \(1.05^5 = 1.2763\), \(1.05^{0.5} = 1.0247\), \(\sqrt{0.0165} = 0.12845\), \(\sqrt{0.02386} = 0.15447\).
+  - The usual formula page applies: perpetuity \(A/r\), growing perpetuity \(A/(r-g)\), annuity
+    \(\frac{A}{r}\left[1-\frac{1}{(1+r)^T}\right]\), growing annuity \(\frac{A}{r-g}\left[1-\left(\frac{1+g}{1+r}\right)^T\right]\).
+questions:
+  # ------------------------------------------------------------------ Q1 True/False (45)
+  - id: px-final-a-01
+    type: group
+    prompt: |
+      **Question 1 (45 points). True or False?** Decide whether each statement in bold is true or false and briefly
+      explain or qualify your answer (9 × 5 points).
+    parts:
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Orion Tools is all-equity financed. In a world with no taxes and no costs of financial distress, it borrows at
+          5% and uses the money to repurchase shares. Its analysts correctly compute that expected earnings per share rise
+          from $4.00 to $4.40. **"Because expected EPS rises by 10%, Orion's share price must rise."**
+        answer: false
+        solution: |
+          **False.** Under MM I a purely financial transaction does not change firm value, so the share price is unchanged
+          (the repurchase is done at the fair price). Expected EPS rises, but so does the risk of each share: by MM II,
+          \(r_E = r_A + \frac{D}{E}(r_A - r_D)\) rises exactly enough that the higher, riskier EPS is worth the same per
+          share. A higher expected EPS is not the same as a higher value.
+        tags: [modigliani-miller, leverage]
+
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          A licensing deal pays $5M per year, growing at 2% per year forever. The first payment arrives in **three**
+          years (\(t = 3\)). The discount rate is 7%. **"The deal is worth about $87.3M today."**
+        answer: true
+        solution: |
+          **True.** The growing-perpetuity formula values the stream **one period before** its first payment, here at
+          \(t = 2\):
+          \[ PV_2 = \frac{5}{0.07 - 0.02} = \$100\text{M}, \qquad PV_0 = \frac{100}{1.07^2} = \$87.3\text{M}. \]
+          The common mistake is to discount three years (\(100/1.07^3 = \$81.6\)M), which treats the first payment as if
+          it arrived at \(t = 4\).
+        tags: [perpetuities, timing]
+
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          In a large market, every stock has a return volatility of 40% and every pair of stocks has a correlation of 0.30.
+          **"An equally weighted portfolio of 500 of these stocks has a volatility below 15%."**
+        answer: false
+        solution: |
+          **False.** Diversification removes idiosyncratic risk but not the common (covariance) part:
+          \[ \sigma_p^2 = \frac{1}{N}\sigma^2 + \frac{N-1}{N}\,\overline{\text{Cov}}, \qquad
+             \overline{\text{Cov}} = 0.30 \times 0.40^2 = 0.048. \]
+          With \(N = 500\): \(\sigma_p^2 = 0.16/500 + (499/500)(0.048) = 0.04822\), so \(\sigma_p \approx 21.96\%\).
+          Even with infinitely many stocks the floor is \(\sqrt{0.048} = 21.9\%\) (systematic risk).
+        tags: [diversification]
+
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Over the past ten years, fund manager Ruiz earned 9% per year while the market earned 10% per year and T-bills
+          3%. Her fund's beta was 0.6. **"Measured by CAPM alpha, Ruiz outperformed, even though she trailed the market."**
+        answer: true
+        solution: |
+          **True.** Her benchmark is the return the CAPM requires for her beta, not the market return:
+          \[ \alpha = 9\% - [3\% + 0.6 \times (10\% - 3\%)] = 9\% - 7.2\% = +1.8\% \text{ per year}. \]
+          A low-beta fund should trail the market when the market risk premium is positive; she beat her risk-adjusted
+          benchmark. (Qualification: one would still check whether the alpha is statistically significant.)
+        tags: [capm-alpha, evaluating-managers]
+
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Kestrel Foods expects EPS of $5.00 next year and pays out all of its earnings. Its return on equity (on existing
+          and new investment) is 8%, and its cost of equity is 10%. **"Kestrel's share price would rise if it cut its
+          payout ratio to 50% and reinvested the rest."**
+        answer: false
+        solution: |
+          **False.** Reinvesting creates value only if ROE > r; here 8% < 10%.
+
+          - Full payout: \(P_0 = 5.00/0.10 = \$50.00\).
+          - 50% payout: \(g = b \times ROE = 0.5 \times 8\% = 4\%\), \(D_1 = 2.50\), \(P_0 = 2.50/(0.10 - 0.04) = \$41.67\).
+
+          Growth goes up, but the price falls, because each dollar retained earns less than shareholders' 10% opportunity
+          cost.
+        tags: [stocks, growth-and-payout]
+
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          A small-cap value fund has a CAPM alpha of +3% per year, statistically significant over a long sample.
+          **"The fund's Fama–French three-factor alpha could nevertheless be close to zero."**
+        answer: true
+        solution: |
+          **True.** Small and value stocks load positively on the SMB and HML factors, which have earned positive average
+          returns. The three-factor model
+          \(E(r_i) - r_f = \beta_{i,m}[E(r_m) - r_f] + \beta_{i,smb}E(r_{smb}) + \beta_{i,hml}E(r_{hml})\) counts those
+          premia as compensation for factor exposure, so the CAPM "alpha" may just be a missing risk factor rather than
+          skill or mispricing ("alpha or missing risk factor?").
+        tags: [fama-french, capm-evidence]
+
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Brightwater Chemicals' shareholders all hold well-diversified portfolios. **"Since its shareholders can diversify
+          away firm-specific risk on their own, hedging firm-specific risk cannot lower what Brightwater has to pay its
+          employees, managers or suppliers."**
+        answer: false
+        solution: |
+          **False.** Diversified shareholders do not need the hedge, but other stakeholders cannot diversify: employees'
+          human capital, managers' incentive pay and a dedicated supplier's relationship-specific investment are all tied
+          to this one firm. They charge a premium (higher wages, pay or contract prices) for bearing that risk. Hedging
+          reduces the risk they bear and so the premium — one of the frictions that make risk management valuable (L20
+          s.33).
+        tags: [risk-management, why-hedge]
+
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          The founders of Tidal Labs hold all 6 million shares. A VC invests $4M at a **$12M post-money** valuation.
+          **"The VC buys new shares at $2.00 each and ends up owning 25% of Tidal Labs."**
+        answer: false
+        solution: |
+          **False.** That answer treats $12M as the pre-money valuation. With a post-money of $12M:
+
+          - Pre-money \(= 12 - 4 = \$8\)M, so the price per share is \(8/6 = \$1.333\).
+          - New shares \(= 4/1.333 = 3\)M; the VC owns \(3/(6+3) = 33.3\%\) \(= 4/12\).
+
+          (At a $12M **pre**-money valuation the statement would be right: $2.00 per share, 2M new shares, 4/16 = 25%.)
+        tags: [startups, pre-post-money, dilution]
+
+      - type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          Consider a European call and a European put on the same non-dividend-paying stock, with the same strike and
+          maturity. **"If the volatility of the stock rises (everything else unchanged), both option prices rise, and they
+          rise by exactly the same dollar amount."**
+        answer: true
+        solution: |
+          **True.** Both options gain from higher volatility (their payoffs are asymmetric: bigger good outcomes help, bigger
+          bad outcomes cost nothing beyond zero). By put-call parity, \(C - P = S - K/(1+r)^T\) (or \(S - Ke^{-rT}\)),
+          which does not depend on \(\sigma\). So \(C - P\) is unchanged, and any change in \(C\) must be matched by the
+          same change in \(P\).
+        tags: [black-scholes, put-call-parity]
+
+  # ------------------------------------------------------------------ Q2 Capital budgeting (15)
+  - id: px-final-a-02
+    type: group
+    prompt: |
+      **Question 2 (15 points). Capital budgeting: Lumen Bikes' cargo e-bike line.** All figures in $ millions.
+
+      - Lumen has already spent **$0.8M** designing a prototype.
+      - Equipment costs **$9M** at \(t = 0\), is depreciated straight-line to zero over **3 years**, and is sold at the
+        end of year 3 for **$1.5M** (before tax).
+      - Revenues are **12, 15 and 10** in years 1, 2 and 3. Variable costs are **50%** of revenue; fixed cash costs are
+        **$1M** per year.
+      - The new bikes will take sales from Lumen's scooters, cutting the scooter line's EBITDA by **$0.6M** per year
+        in years 1–3.
+      - Lumen's accountants will allocate **$0.4M** per year of existing headquarters overhead to the new line. Total
+        overhead does not change.
+      - Net working capital must equal **15% of the next year's revenue** and is in place at the start of each year
+        (so NWC at \(t = 0\) is 15% of year-1 revenue). It falls to zero at \(t = 3\).
+      - The tax rate is **25%**; the discount rate is **12%**. Lumen is profitable, so it can always use tax losses.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the total cash outflow at \(t = 0\)? Enter a positive number, in $ millions.'
+        answer: 10.8
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          Equipment 9 + initial NWC \(0.15 \times 12 = 1.8\) → outflow **$10.8M**.
+          The $0.8M design cost is **sunk** and is ignored.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 1? In $ millions.'
+        answer: 3.6
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          - EBITDA\(_1\) = \(0.5 \times 12 - 1 - 0.6 = 4.4\). Cannibalization (0.6) is incremental and **is** charged; the
+            allocated overhead (0.4) is **not**, because total overhead is unchanged.
+          - Depreciation \(= 9/3 = 3\) per year, tax shield \(0.25 \times 3 = 0.75\).
+          - Operating cash flow \(= (1-\tau)\,EBITDA + \tau\,Dep = 0.75 \times 4.4 + 0.75 = 4.05\).
+          - NWC rises from 1.8 to \(0.15 \times 15 = 2.25\): \(\Delta NWC = +0.45\), a cash outflow.
+
+          \[ FCF_1 = 4.05 - 0.45 = \$3.60\text{M}. \]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 3 (including the sale of the equipment and the NWC recovery)? In $ millions.'
+        answer: 5.925
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          - EBITDA\(_3\) = \(0.5 \times 10 - 1 - 0.6 = 3.4\); OCF \(= 0.75 \times 3.4 + 0.75 = 3.30\).
+          - NWC falls from \(0.15 \times 10 = 1.5\) to 0: \(+1.5\).
+          - Equipment is fully depreciated (book value 0), so the whole $1.5M sale price is a taxable gain: after-tax
+            salvage \(= 1.5 \times (1 - 0.25) = 1.125\).
+
+          \[ FCF_3 = 3.30 + 1.50 + 1.125 = \$5.925\text{M}. \]
+          (For reference, \(FCF_2 = 0.75 \times 5.9 + 0.75 + (2.25 - 1.5) = 5.175 + 0.75 = 5.925\).)
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the NPV of the project? In $ millions. (Should Lumen go ahead?)'
+        answer: 1.355
+        unit: '$M'
+        tol: 0.04
+        solution: |
+          | | 0 | 1 | 2 | 3 |
+          |---|---:|---:|---:|---:|
+          | EBITDA (after cannibalization) | | 4.40 | 5.90 | 3.40 |
+          | \((1-\tau)\)EBITDA | | 3.30 | 4.425 | 2.55 |
+          | \(\tau \times\) Dep | | 0.75 | 0.75 | 0.75 |
+          | CapEx / after-tax salvage | −9.00 | | | +1.125 |
+          | NWC (level) | 1.80 | 2.25 | 1.50 | 0 |
+          | −ΔNWC | −1.80 | −0.45 | +0.75 | +1.50 |
+          | **FCF** | **−10.80** | **3.60** | **5.925** | **5.925** |
+          | PV at 12% | −10.80 | 3.214 | 4.723 | 4.217 |
+
+          \[ NPV = -10.80 + \frac{3.60}{1.12} + \frac{5.925}{1.2544} + \frac{5.925}{1.4049} = +\$1.35\text{M}. \]
+          **NPV > 0, so Lumen should build the line.** Common errors: charging the sunk $0.8M (NPV 0.55) or the allocated
+          overhead (NPV 0.63); ignoring cannibalization (NPV 2.44); forgetting to tax the salvage.
+        tags: [capital-budgeting, free-cash-flow, working-capital]
+
+  # ------------------------------------------------------------------ Q3 Bonds (13)
+  - id: px-final-a-03
+    type: group
+    prompt: |
+      **Question 3 (13 points). Bonds: duration and immunization.** Harbor Mutual, an insurer, is looking at a
+      5-year Treasury bond with face value **$1,000** and a **7% annual coupon** (next coupon in one year). Its yield to
+      maturity is **5%**. Assume a flat term structure at 5%.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the price of the bond? In dollars.'
+        answer: 1086.59
+        unit: '$'
+        tol: 0.5
+        solution: |
+          \[ P = \frac{70}{1.05} + \frac{70}{1.05^2} + \frac{70}{1.05^3} + \frac{70}{1.05^4} + \frac{1{,}070}{1.05^5}
+               = 66.67 + 63.49 + 60.47 + 57.59 + 838.37 = \$1{,}086.59. \]
+          It trades above par because its coupon (7%) exceeds its yield (5%).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is its Macaulay duration? In years, to 2 decimals.'
+        answer: 4.415
+        unit: 'years'
+        tol: 0.01
+        solution: |
+          Weight each date by the share of the price it represents:
+          \[ D = \frac{1(66.67) + 2(63.49) + 3(60.47) + 4(57.59) + 5(838.37)}{1{,}086.59} = \frac{4{,}797.3}{1{,}086.59} = 4.41 \text{ years}. \]
+          Less than the 5-year maturity, because the coupons arrive earlier.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Use modified duration to estimate the percentage price change if the yield rises from 5% to 5.75%. In percent, with sign.'
+        answer: -3.15
+        unit: '%'
+        tol: 0.03
+        solution: |
+          \(MD = D/(1+y) = 4.415/1.05 = 4.205\).
+          \[ \frac{\Delta P}{P} \approx -MD \times \Delta y = -4.205 \times 0.75\% = -3.15\%. \]
+          (Exact repricing at 5.75% gives −3.09%; the duration estimate is what is asked.)
+      - type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          Harbor Mutual must pay a single claim in **4 years**. It wants to immunize it with a portfolio of this 5-year
+          bond and a 1-year zero-coupon Treasury (both yielding 5%), with total value equal to the PV of the claim. What
+          fraction of the portfolio's value should be in the 5-year bond? In percent.
+        answer: 87.85
+        unit: '%'
+        tol: 0.3
+        solution: |
+          Match durations: the portfolio's duration is the value-weighted average of the two durations (both at the same
+          5% yield).
+          \[ w \times 4.415 + (1 - w) \times 1 = 4 \;\Rightarrow\; w = \frac{4 - 1}{4.415 - 1} = \frac{3}{3.415} = 87.8\%. \]
+          About 87.8% in the coupon bond and 12.2% in the 1-year zero. With equal PVs and equal durations, a small parallel
+          shift in rates moves the assets and the liability by the same amount.
+        tags: [bonds, duration, immunization]
+
+  # ------------------------------------------------------------------ Q4 Integrated CAPM -> WACC -> NPV (22)
+  - id: px-final-a-04
+    type: group
+    prompt: |
+      **Question 4 (22 points). From the CAPM to a project NPV: Northwind's drone venture.**
+
+      Northwind Freight, a trucking company whose company-wide WACC is **7.0%**, is considering a drone-delivery
+      venture. The only listed pure play is **SkyDrop**:
+
+      | SkyDrop data | |
+      |---|---:|
+      | Volatility of stock returns | 40% |
+      | Correlation of stock returns with the market | 0.70 |
+      | Average realized stock return, last 3 years | 25% |
+      | Debt / value (market values) | 25% |
+      | Beta of its debt | 0.20 |
+
+      Market data: risk-free rate **3%**, expected market return **9%**, market volatility **20%**. Corporate tax rate
+      **25%**.
+
+      Northwind will finance the venture with **40% debt and 60% equity** (market values, kept constant). The venture's
+      debt has a beta of **0.20** and yields **4.2%**; treat the yield as the expected return on debt. Use the course's
+      levering formula \(\beta_E = \beta_A + (\beta_A - \beta_D)\,D/E\) (no tax adjustment to betas).
+
+      The venture costs **$50M** today. Its unlevered after-tax free cash flow is **$4.0M** at \(t = 1\) and grows at **2%**
+      per year forever.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the beta of SkyDrop''s equity? To 2 decimals.'
+        answer: 1.40
+        tol: 0.01
+        solution: |
+          \[ \beta_E = \frac{\text{Cov}(r_i, r_m)}{\sigma_m^2} = \rho_{im}\frac{\sigma_i}{\sigma_m} = 0.70 \times \frac{0.40}{0.20} = 1.40. \]
+          (The 25% average realized return is a distractor: three years of realized returns are far too noisy to estimate
+          an expected return.)
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What is SkyDrop''s asset beta? To 2 decimals.'
+        answer: 1.10
+        tol: 0.01
+        solution: |
+          The asset beta is the value-weighted average of the debt and equity betas:
+          \[ \beta_A = \frac{D}{V}\beta_D + \frac{E}{V}\beta_E = 0.25 \times 0.20 + 0.75 \times 1.40 = 0.05 + 1.05 = 1.10. \]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Relever: what is the equity beta of the venture at Northwind''s planned 40% debt-to-value ratio? To 2 decimals.'
+        answer: 1.70
+        tol: 0.01
+        solution: |
+          \(D/E = 0.40/0.60 = 0.667\).
+          \[ \beta_E = \beta_A + (\beta_A - \beta_D)\frac{D}{E} = 1.10 + (1.10 - 0.20)\times 0.667 = 1.10 + 0.60 = 1.70. \]
+          Check: \(0.4 \times 0.20 + 0.6 \times 1.70 = 1.10 = \beta_A\). ✓
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the venture''s cost of equity? In percent.'
+        answer: 13.2
+        unit: '%'
+        tol: 0.03
+        solution: |
+          CAPM: \(r_E = r_f + \beta_E(E[r_m] - r_f) = 3\% + 1.70 \times 6\% = 13.2\%\).
+          (Consistency check on the debt: \(r_D = 3\% + 0.20 \times 6\% = 4.2\%\), the quoted yield.)
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the venture''s (after-tax) WACC? In percent.'
+        answer: 9.18
+        unit: '%'
+        tol: 0.03
+        solution: |
+          \[ r_{WACC} = \frac{D}{V}(1-\tau)r_D + \frac{E}{V}r_E = 0.40 \times 0.75 \times 4.2\% + 0.60 \times 13.2\%
+             = 1.26\% + 7.92\% = 9.18\%. \]
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What is the NPV of the venture? In $ millions. (Should Northwind invest?)'
+        answer: 5.71
+        unit: '$M'
+        tol: 0.15
+        solution: |
+          The unlevered FCF is a growing perpetuity; the tax benefit of debt is already in the WACC.
+          \[ NPV = -50 + \frac{4.0}{0.0918 - 0.02} = -50 + \frac{4.0}{0.0718} = -50 + 55.71 = +\$5.71\text{M}. \]
+          **NPV > 0: Northwind should invest.**
+      - type: mcq
+        points: 2
+        difficulty: 2
+        prompt: 'Northwind''s CFO proposes to discount the venture at the company-wide WACC of 7.0% instead. Which statement is correct?'
+        choices:
+          - 'This gives an NPV of +$30M, and it is the right rate because Northwind''s own investors are financing the venture.'
+          - 'This gives an NPV of −$20M, so using the company-wide rate would wrongly reject the venture.'
+          - 'This gives an NPV of +$30M, which overstates the value: the venture''s assets (asset beta 1.10) are riskier than Northwind''s trucking business, so it needs a higher rate.'
+          - 'It makes no difference, because WACC does not depend on which assets are being financed (MM).'
+        answer: 2
+        solution: |
+          At 7%: \(4.0/(0.07 - 0.02) - 50 = 80 - 50 = +\$30\)M, far above the correct +$5.71M. The discount rate must reflect
+          the risk of the **project's** cash flows, not of the firm doing the investing (L20 s.20, s.32). Using a low
+          company-wide WACC for a riskier project overstates its value; here the decision happens to be the same, but the
+          value is off by $24M, and a less attractive venture would be wrongly accepted. (Choice 1 is the classic mistake;
+          choice 2 has the wrong sign; MM says the WACC does not depend on **leverage** without taxes, not that it is the
+          same for all assets.)
+        tags: [capm, levering-beta, wacc, cost-of-capital]
+
+  # ------------------------------------------------------------------ Q5 Portfolios (16)
+  - id: px-final-a-05
+    type: group
+    prompt: |
+      **Question 5 (16 points). Two funds, the tangency portfolio and the CAL.**
+
+      | | Expected return | Volatility |
+      |---|---:|---:|
+      | Equity fund (S) | 11% | 20% |
+      | Bond fund (B) | 6% | 10% |
+
+      The correlation between the two funds is **0.40**. You can borrow and lend at the risk-free rate of **3%**.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the volatility of a portfolio with 70% in S and 30% in B? In percent.'
+        answer: 15.447
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(\text{Cov} = 0.40 \times 0.20 \times 0.10 = 0.008\).
+          \[ \sigma_p^2 = 0.7^2(0.20^2) + 0.3^2(0.10^2) + 2(0.7)(0.3)(0.008) = 0.0196 + 0.0009 + 0.00336 = 0.02386 \]
+          \(\sigma_p = 15.45\%\). (Expected return: \(0.7 \times 11\% + 0.3 \times 6\% = 9.5\%\).)
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the Sharpe ratio of the 70/30 portfolio? To 3 decimals.'
+        answer: 0.4208
+        tol: 0.003
+        solution: |
+          \[ SR = \frac{9.5\% - 3\%}{15.45\%} = 0.421. \]
+          Higher than either fund alone: \(SR_S = 8/20 = 0.40\), \(SR_B = 3/10 = 0.30\). Diversification with
+          \(\rho < 1\) improves the risk–return trade-off.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Your analyst tells you that the tangency portfolio of the two funds is 50% S / 50% B. What is its Sharpe ratio? To 3 decimals.'
+        answer: 0.4282
+        tol: 0.003
+        solution: |
+          \(E[r_T] = 0.5 \times 11\% + 0.5 \times 6\% = 8.5\%\).
+          \(\sigma_T^2 = 0.25(0.04) + 0.25(0.01) + 2(0.25)(0.008) = 0.0165\), \(\sigma_T = 12.85\%\).
+          \[ SR_T = \frac{8.5\% - 3\%}{12.85\%} = 0.428 > 0.421. \]
+          As it must, the tangency portfolio has the highest Sharpe ratio of any risky portfolio. (50/50 is indeed the
+          exact tangency portfolio for these inputs.)
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          An investor wants an expected return of **10%** and invests efficiently (on the capital allocation line through
+          the tangency portfolio). What is the volatility of her portfolio? In percent.
+        answer: 16.35
+        unit: '%'
+        tol: 0.06
+        solution: |
+          Put a fraction \(y\) of wealth in T and \(1 - y\) in the risk-free asset:
+          \[ 3\% + y(8.5\% - 3\%) = 10\% \;\Rightarrow\; y = \frac{7}{5.5} = 1.273. \]
+          \(y > 1\): she borrows 27.3% of her wealth at 3%. Volatility \(= y \times \sigma_T = 1.273 \times 12.85\% = 16.35\%\).
+          (Compare: to earn 9.5%, the CAL needs only \(6.5/0.428 = 15.18\%\) volatility, less than the 15.45% of the 70/30
+          mix. The 70/30 portfolio is inefficient.)
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'If she has $200,000, how much does she borrow? In dollars.'
+        answer: 54545
+        unit: '$'
+        tol: '0.5%'
+        solution: |
+          Borrowing \(= (y - 1) \times 200{,}000 = 0.2727 \times 200{,}000 = \$54{,}545\).
+          She invests \(1.2727 \times 200{,}000 = \$254{,}545\) in T: \$127,273 in each fund.
+        tags: [portfolios, sharpe-ratio, tangency, cal]
+
+  # ------------------------------------------------------------------ Q6 Forwards (13)
+  - id: px-final-a-06
+    type: group
+    prompt: |
+      **Question 6 (13 points). Forward pricing and arbitrage.** NovaChip stock trades at **$80** and will pay no
+      dividends over the next six months. The risk-free rate is **5% per year (effective annual)**. A dealer quotes a
+      **six-month** forward price of **$83.00** per share; one contract covers **100 shares**. You can borrow and lend at
+      the risk-free rate and short-sell the stock.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the no-arbitrage six-month forward price? In dollars, to 2 decimals.'
+        answer: 81.98
+        unit: '$'
+        tol: 0.02
+        solution: |
+          Cost of carry: \(F_{0,T} = S_0(1+r)^T = 80 \times 1.05^{0.5} = 80 \times 1.0247 = \$81.98\).
+      - type: mcq
+        points: 3
+        difficulty: 2
+        prompt: 'Which strategy, per contract, is an arbitrage?'
+        choices:
+          - 'Buy the forward, short-sell 100 shares, and lend the $8,000 proceeds for six months.'
+          - 'Sell the forward, borrow $8,000 for six months, and buy 100 shares.'
+          - 'Sell the forward and buy 100 shares with $8,000 of your own money.'
+          - 'Buy the forward, borrow $8,000 for six months, and buy 100 shares.'
+        answer: 1
+        solution: |
+          The quoted forward ($83.00) is **too expensive** relative to the replicating "homemade forward" ($81.98), so
+          sell the forward and buy the cheap synthetic: borrow and buy the stock (cash-and-carry). Choice 1 is the
+          strategy for an underpriced forward (it loses money here). Choice 3 earns the same payoff but requires $8,000 of
+          capital, so it is not an arbitrage (zero investment). Choice 4 doubles the long exposure instead of hedging it.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What riskless profit does the strategy lock in at the end of six months, per contract? In dollars.'
+        answer: 102.44
+        unit: '$'
+        tol: 1
+        solution: |
+          | Position (100 shares) | CF today | CF in 6 months |
+          |---|---:|---:|
+          | Short forward at $83.00 | 0 | \(100(83.00 - S_T)\) |
+          | Buy 100 shares | −8,000 | \(+100\,S_T\) |
+          | Borrow $8,000 | +8,000 | \(-8{,}000 \times 1.05^{0.5} = -8{,}197.56\) |
+          | **Total** | **0** | **+102.44** |
+
+          The stock price \(S_T\) cancels: profit \(= 100 \times (83.00 - 81.98) = \$102.44\) whatever happens, with no
+          money down.
+      - type: tf
+        points: 3
+        difficulty: 2
+        prompt: |
+          A research report says NovaChip's expected return is 12% per year (from the CAPM). **"Then the fair forward price
+          is \(80 \times 1.12^{0.5} = \$84.66\), so the dealer's $83.00 quote is actually too low."**
+        answer: false
+        solution: |
+          **False.** The forward price is set by no arbitrage, not by expectations: anyone can manufacture the forward by
+          borrowing at the **risk-free** rate and buying the stock, so \(F = S_0(1+r_f)^T = \$81.98\). The expected return
+          (risk premium) is already reflected in today's price \(S_0\). Selling at $84.66 would still be an arbitrage
+          opportunity for others.
+        tags: [forwards, forward-pricing, arbitrage]
+
+  # ------------------------------------------------------------------ Q7 Options: hedging + parity (16)
+  - id: px-final-a-07
+    type: group
+    prompt: |
+      **Question 7 (16 points). Protective puts, collars and put-call parity.** A pension fund holds **10,000 shares** of
+      Orbis, which trades at **$50** and pays no dividends. One-year European options on Orbis trade at the prices below.
+      The one-year risk-free rate is **4%**.
+
+      | Strike | Call | Put |
+      |---:|---:|---:|
+      | $45 | $9.13 | $2.40 |
+      | $50 | $6.22 | $4.30 |
+      | $55 | $3.80 | $7.40 |
+
+      Ignore the time value of premiums when computing net values at expiration.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'The fund buys one $50-strike put per share (a protective put). What is the lowest possible net value per share at expiration, after the premium? In dollars.'
+        answer: 45.70
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Share + put pays \(\max(S_T, 50)\): a floor of $50. Net of the $4.30 premium the floor is
+          \(50 - 4.30 = \$45.70\) per share (the whole hedge costs \(10{,}000 \times 4.30 = \$43{,}000\) today).
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: |
+          To cut the cost, the fund instead sets up a collar: it **buys the $45 put and writes the $55 call** on each
+          share. What is the net premium per share? Enter a positive number if the fund **receives** money, negative if
+          it pays. In dollars.
+        answer: 1.40
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Receives $3.80 for the written call and pays $2.40 for the put: net \(+\$1.40\) per share (a credit; $14,000 in
+          total). Payoff at expiration: $45 if \(S_T \le 45\), \(S_T\) between 45 and 55, $55 if \(S_T \ge 55\). Net of the
+          credit: floor $46.40, cap $56.40.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Above what stock price at expiration does the protective put (from the first part) leave the fund better off than the collar (net of premiums)? In dollars.'
+        answer: 60.70
+        unit: '$'
+        tol: 0.02
+        solution: |
+          Protective put, net: \(\max(S_T, 50) - 4.30\). Collar, net: \(\min(\max(S_T, 45), 55) + 1.40\), capped at
+          \(56.40\).
+
+          - For \(S_T \le 55\) the collar is better (e.g. at \(S_T \le 45\): 46.40 vs 45.70; between 50 and 55:
+            \(S_T + 1.40\) vs \(S_T - 4.30\)).
+          - Above 55 the collar is stuck at 56.40 while the protective put keeps rising: \(S_T - 4.30 > 56.40\) when
+            \(S_T > \$60.70\).
+
+          The collar is cheaper (it even pays the fund) but gives up the upside above $55.
+      - type: mcq
+        points: 3
+        difficulty: 2
+        prompt: 'Check put-call parity, \(C + K/(1+r)^T = P + S\). Which option pair violates it?'
+        choices:
+          - 'The $45 pair'
+          - 'The $50 pair'
+          - 'The $55 pair'
+          - 'None: all three pairs satisfy parity (up to rounding)'
+        answer: 2
+        solution: |
+          Parity requires \(C - P = S - K/1.04\):
+
+          | \(K\) | \(S - K/1.04\) | Quoted \(C - P\) |
+          |---:|---:|---:|
+          | 45 | \(50 - 43.27 = 6.73\) | \(9.13 - 2.40 = 6.73\) ✓ |
+          | 50 | \(50 - 48.08 = 1.92\) | \(6.22 - 4.30 = 1.92\) ✓ |
+          | 55 | \(50 - 52.88 = -2.88\) | \(3.80 - 7.40 = -3.60\) ✗ |
+
+          At \(K = 55\) the put should be worth \(3.80 + 52.88 - 50 = \$6.68\); at $7.40 it is overpriced (or the call is
+          underpriced).
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: 'Set up the arbitrage with the mispriced pair (one option of each type, one share, and borrowing or lending). How much riskless profit per share does it lock in today? In dollars.'
+        answer: 0.715
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Sell the expensive side (put + share) and buy the cheap side (call + bond): **write the put, short one share, buy
+          the call, lend \(55/1.04 = 52.88\)**.
+
+          | Position | CF today | \(S_T < 55\) | \(S_T \ge 55\) |
+          |---|---:|---:|---:|
+          | Write $55 put | +7.40 | \(-(55 - S_T)\) | 0 |
+          | Short 1 share | +50.00 | \(-S_T\) | \(-S_T\) |
+          | Buy $55 call | −3.80 | 0 | \(S_T - 55\) |
+          | Lend PV(55) | −52.88 | +55 | +55 |
+          | **Total** | **+0.72** | **0** | **0** |
+
+          Profit today \(= 7.40 + 50 - 3.80 - 52.885 = \$0.715\) per share ($71.54 per 100-share contract) with zero
+          payoff later in every state.
+        tags: [options, protective-put, collar, put-call-parity]
+
+  # ------------------------------------------------------------------ Q8 Binomial (10)
+  - id: px-final-a-08
+    type: group
+    prompt: |
+      **Question 8 (10 points). One-period binomial pricing of a put.** A stock trades at **$40**. In six months it will be
+      worth either **$52** or **$32**. The risk-free rate is **4% per six-month period**. Consider six-month European
+      options with strike **$42**. Analysts put a 70% probability on the up move.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'How many shares \(a\) are in the portfolio that replicates one put? (Negative means a short position.)'
+        answer: -0.5
+        tol: 0.005
+        solution: |
+          Put payoffs: \(P_u = \max(42 - 52, 0) = 0\), \(P_d = \max(42 - 32, 0) = 10\).
+          \[ a = \frac{P_u - P_d}{S_u - S_d} = \frac{0 - 10}{52 - 32} = -0.5 \]
+          i.e. short half a share.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What is the put worth today? In dollars.'
+        answer: 5.00
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Bonds: \(a S_u + b(1.04) = P_u \Rightarrow -0.5 \times 52 + 1.04b = 0 \Rightarrow b = 25\) (lend $25).
+          Check the down state: \(-0.5 \times 32 + 25 \times 1.04 = -16 + 26 = 10\) ✓.
+          \[ P_0 = aS_0 + b = -0.5 \times 40 + 25 = \$5.00. \]
+          The 70% probability is irrelevant: replication does not use probabilities or expected returns.
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'Use put-call parity to find the price of the $42 call. In dollars.'
+        answer: 4.615
+        unit: '$'
+        tol: 0.01
+        solution: |
+          \[ C = P + S - \frac{K}{1+r} = 5.00 + 40 - \frac{42}{1.04} = 5.00 + 40 - 40.385 = \$4.62. \]
+          (Replication confirms it: \(a = 0.5\), \(b = -15.38\), \(C = 20 - 15.38 = 4.62\).)
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'A dealer can sell 1,000 of these puts at $5.40 each and hedge by replication. What riskless profit does she lock in today? In dollars.'
+        answer: 400
+        unit: '$'
+        tol: 1
+        solution: |
+          She writes the puts (+$5,400) and buys the replicating portfolio for \(1{,}000 \times 5.00 = \$5{,}000\):
+          short 500 shares (+$20,000) and lend $25,000. In six months the hedge pays exactly what she owes on the puts
+          in both states, so she keeps \(5{,}400 - 5{,}000 = \$400\) today.
+        tags: [binomial, replication, put-call-parity]

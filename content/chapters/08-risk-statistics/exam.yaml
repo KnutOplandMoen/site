@@ -22,14 +22,15 @@ questions:
           can be as low as \(r_f\).
       - type: tf
         points: 4
-        difficulty: 2
+        difficulty: 3
         prompt: |
-          Two stocks each have a volatility of 30%. A portfolio with half of your money in each must also have a volatility of 30%.
+          In the lecture's scenario model, the correlation between GDP growth and the S&P 500 return is 0.96. So when the S&P 500
+          return is 1 percentage point higher, GDP growth is on average about 0.96 points higher.
         answer: false
         solution: |
-          **False.** That is true only if the two returns are perfectly positively correlated. With any lower correlation, losses on
-          one are partly offset by gains on the other and the portfolio is less volatile; with perfectly opposite payoffs (SGS/URU)
-          the risk disappears entirely.
+          **False.** Correlation measures how tightly the points cluster around a line, not its slope. The slope is the beta,
+          \(\beta_{GDP,S\&P} = \Cov/\sigma^2_{S\&P} = \rho\,\sigma_{GDP}/\sigma_{S\&P} = 0.96 \times 4.1/12.7 = 0.31\): GDP growth
+          moves about 0.31 points per point of S&P return. GDP is much less volatile than stocks, so the slope is far below \(\rho\).
       - type: tf
         points: 4
         difficulty: 2

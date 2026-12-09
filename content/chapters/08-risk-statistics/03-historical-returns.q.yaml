@@ -410,7 +410,7 @@
 
 - id: risk-statistics-historical-returns-20
   type: numeric
-  difficulty: 2
+  difficulty: 3
   prompt: |
     A colleague computed the variance of 10 annual returns by dividing by \(T = 10\) and got 0.036. Convert this to the sample
     standard deviation used in the course (divide by \(T - 1\)). Answer in percent.
@@ -457,3 +457,172 @@
     three-scenario distribution is not normal.
   source: 'L10 s.45'
   tags: [normal-rule]
+
+- id: risk-statistics-historical-returns-23
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** A large, established company such as Pfizer has a lower return volatility than the S&P 500 index, because the
+    index also contains many small, risky firms.
+  answer: false
+  solution: |
+    **False.** The lecture's charts of Pfizer and Genentech against the S&P 500 show the opposite: each individual stock's return
+    series is far more jagged than the index's. The index averages over hundreds of firms, so much of each firm's specific risk
+    cancels out. Even a large, stable company carries firm-specific risk (drug trials, lawsuits, patent expiries) that the index
+    diversifies away.
+  source: 'L10 s.34–39'
+  tags: [individual-stocks, volatility, tf]
+
+- id: risk-statistics-historical-returns-24
+  type: group
+  difficulty: 3
+  prompt: |
+    A forecaster sees three scenarios for next year's GDP growth: recession (15% chance) −8%; normal (60%) 2%; boom (25%) 6%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected growth? Answer in percent.'
+      answer: 1.5
+      unit: '%'
+      tol: 0.02
+      solution: '\(0.15(-8\%) + 0.6(2\%) + 0.25(6\%) = -1.2\% + 1.2\% + 1.5\% = 1.5\%\).'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of growth? Answer in percent, 2 decimals.'
+      answer: 4.33
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Deviations from 1.5%: \(-9.5\%, +0.5\%, +4.5\%\).
+        \[ \sigma^2 = 0.15(0.009025) + 0.6(0.000025) + 0.25(0.002025) = 0.00135375 + 0.000015 + 0.00050625 = 0.001875, \]
+        \(\sigma = 4.33\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        The normal rule says about 68% of outcomes fall within one SD of the mean. In this scenario model, what is the actual
+        probability that growth lands within one SD of the mean? Answer in percent.
+      answer: 60
+      unit: '%'
+      tol: 0.1
+      solution: |
+        The 1σ range is \(1.5\% \pm 4.33\% = [-2.83\%, 5.83\%]\). Only the normal scenario (2%) is inside; the boom (6%) is just
+        outside. Actual probability: 60%, not 68%.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        The normal rule puts about 2.5% probability below the mean minus two SDs. In this scenario model, what is the actual
+        probability of growth below that level? Answer in percent.
+      answer: 15
+      unit: '%'
+      tol: 0.1
+      solution: |
+        Mean − 2σ \(= 1.5\% - 8.66\% = -7.16\%\). The recession (−8%) lies below it, so the actual probability is 15%, six times the
+        normal rule's 2.5%. As the lecture warns for its GDP example, the normal ranges are only rough when the distribution is a
+        few lopsided scenarios.
+  source: 'Like L10 s.43–45'
+  tags: [normal-rule, scenarios, variance]
+
+- id: risk-statistics-historical-returns-25
+  type: group
+  difficulty: 3
+  prompt: |
+    A fund's annual returns over six years were 12%, −6%, 18%, 3%, 9% and 6%. T-bill returns in the same years were 2%, 2%, 3%, 3%,
+    4% and 4%. Treat the six years as a historical sample.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Average excess return of the fund over T-bills? Answer in percent.'
+      answer: 4
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Excess returns year by year: 10, −8, 15, 0, 5, 2 (%). Average \(= 24/6 = 4\%\). (Equivalently \(7\% - 3\%\).)
+    - type: numeric
+      difficulty: 3
+      prompt: 'Sample standard deviation of the excess returns? Answer in percent, 2 decimals.'
+      answer: 8.02
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Deviations from 4: \(6, -12, 11, -4, 1, -2\). Squares: \(36 + 144 + 121 + 16 + 1 + 4 = 322\).
+        Sample variance \(= 322/(6 - 1) = 64.4\,\%^2\); \(\sigma = \sqrt{64.4} = 8.02\%\). Note that this is not the fund's SD minus
+        the T-bill SD: the excess return must be computed year by year first.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Using the normal approximation (95% within two SDs), below what excess return would you expect the worst 2.5% of years?
+        Answer in percent, 2 decimals.
+      answer: -12.05
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(4\% - 2 \times 8.02\% = -12.05\%\). The 95% range is about \([-12.05\%, 20.05\%]\), so 2.5% of years fall below the lower
+        end. With only six observations, these estimates are themselves very imprecise.
+  source: 'Like L10 s.31–33 (sample statistics, excess returns)'
+  tags: [sample-variance, excess-return, normal-rule]
+
+- id: risk-statistics-historical-returns-26
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An analyst models next year's return with four **equally likely scenarios**: −10%, 5%, 10% and 35%. She types the four numbers
+    into Excel and uses STDEV.S. What standard deviation should she report instead? Answer in percent, 2 decimals.
+  answer: 16.20
+  unit: '%'
+  tol: 0.03
+  solution: |
+    These are scenarios with known probabilities (25% each), not a historical sample, so weight by probability and do **not** divide
+    by \(T - 1\). Mean \(= 10\%\); squared deviations \(400, 25, 0, 625\) (%²).
+    \[ \sigma^2 = 0.25(400 + 25 + 0 + 625) = 262.5\,\%^2, \qquad \sigma = 16.20\%. \]
+    STDEV.S divides the sum 1050 by 3 instead of 4 and gives 18.71%, overstating the risk.
+  source: 'L10 s.26–27 vs s.31 (scenario vs sample conventions)'
+  tags: [variance, sample-variance, conventions]
+
+- id: risk-statistics-historical-returns-27
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Suppose monthly stock returns were exactly normal. Using the 68–95–99.7 rule, about how many **years** would pass, on average,
+    between months whose return falls more than 3 SDs **below** the mean? Give 1 decimal.
+  answer: 55.6
+  tol: 1
+  solution: |
+    99.7% lie within \(\pm 3\sigma\), so 0.3% lie outside, split evenly: 0.15% below. One month in \(1/0.0015 = 667\) months, i.e.
+    once every \(667/12 = 55.6\) years. The S&P 500 has had many more such months than that, the fat tails seen in the lesson.
+  source: 'Like L10 s.40–42 (normal rule, fat tails)'
+  tags: [normal-rule, fat-tails]
+
+- id: risk-statistics-historical-returns-28
+  type: multi
+  difficulty: 3
+  prompt: |
+    A stock's monthly returns over seven months were 3%, 2%, 4%, 1%, 3%, −25% and 2%. Which statements are correct? Select all that
+    apply.
+  choices:
+    - 'The sample mean is about −1.43%.'
+    - 'The median is 2%.'
+    - 'The distribution of these returns is negatively skewed.'
+    - 'Dropping the −25% month would raise the mean by about 3.9 points but the median by only 0.5 points.'
+    - 'Because the median is above the mean, the stock is safer than its average suggests.'
+  answer: [0, 1, 2, 3]
+  solution: |
+    Sum \(= -10\%\), mean \(= -10/7 = -1.43\%\). Sorted: −25, 1, 2, **2**, 3, 3, 4, so the median is 2%. One extreme loss drags the
+    mean far below the median: a long left tail, negative skew. Without the crash the mean is \(15/6 = 2.5\%\) (up 3.93 points)
+    and the median \((2 + 3)/2 = 2.5\%\) (up 0.5). The last statement is backwards: a long left tail means rare large losses, which
+    is extra risk, not less.
+  source: 'Like L10 s.32 (median, skewness)'
+  tags: [median, skewness]
+
+- id: risk-statistics-historical-returns-29
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Five annual returns have a sample standard deviation of 20%. A sixth year is added whose return equals exactly the average of the
+    first five. What is the new sample standard deviation? Answer in percent, 2 decimals.
+  answer: 17.89
+  unit: '%'
+  tol: 0.03
+  solution: |
+    The mean does not change, and the new year adds a squared deviation of 0. Sum of squared deviations
+    \(= 0.20^2 \times (5 - 1) = 0.16\). New sample variance \(= 0.16/(6 - 1) = 0.032\); \(\sigma = \sqrt{0.032} = 17.89\%\).
+  tags: [sample-variance]

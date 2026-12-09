@@ -27,8 +27,9 @@ Yes (L16 s.35):
 5. Repay the loan: \(\$100 \times 1.01 = \$101\).
 
 You have put no money down today. In three months you own a barrel and pay $101. **That is exactly what a forward
-at $101 does.** So nobody should pay $150 in a forward contract: the homemade version costs $101. And nobody
-should sell forward at $101 if he could get more, which is the arbitrage logic below. The fair forward price is
+at $101 does.** So nobody should pay $150 in a forward contract: the homemade version costs $101. Conversely,
+if someone offered to *buy* forward above $101, you would sell to them and carry the oil yourself, which is the
+arbitrage logic below. The fair forward price is
 the **spot price plus the cost of carrying the asset to \(T\)**, here the interest on the money tied up.
 
 ## The no-arbitrage argument, step by step

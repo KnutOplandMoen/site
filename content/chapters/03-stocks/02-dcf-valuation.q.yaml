@@ -269,7 +269,7 @@
     - 'The 2032 cash flow is the first one discounted at 10%. The terminal value should be based on 2031.'
   answer: 2
   solution: |
-    Between 2026 and 2031, fixed assets/sales falls from 59% to 24% and WC/sales to 8.6%. Sales nearly triple while
+    From 2025 to 2031, fixed assets/sales falls from 59% to 24% and WC/sales to 8.6%. Sales nearly triple while
     assets barely grow, so investment is temporarily low. Once the ratios are stable, fixed assets and WC must grow
     5% a year with sales, so investment jumps. A terminal value repeats one year's cash flow (growing) forever, so it
     must come from a **steady-state** year. Using 2031 would more than double the TV. After-tax EBITDA actually

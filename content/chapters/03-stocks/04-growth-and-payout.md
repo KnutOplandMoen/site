@@ -9,8 +9,8 @@ minutes: 25
 The Gordon model takes the growth rate \(g\) as given. But \(g\) is not handed down from above. It comes from
 **management decisions**. Every year the board decides how much of the year's earnings to pay out as dividends and
 how much to **plow back** into new investment. Plowing back more makes the firm grow faster, but it also means
-lower dividends today. Which effect wins? A CEO who "believes in reinvesting everything" (as in the recitation's
-Computers Inc. example) may be creating value, or destroying it. This section gives the exact condition, and it is one
+lower dividends today. Which effect wins? A CEO who is "a strong believer in reinvesting profits" (as in the
+recitation's Computers Inc. example, which plows back 80%) may be creating value, or destroying it. This section gives the exact condition, and it is one
 of the most frequently tested ideas in the stocks unit.
 :::
 

@@ -113,20 +113,23 @@ The lecture's WTI chart shows how the curve's **shape** changes with market cond
 <svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Schematic futures curves: upward sloping, flat, backwardation">
   <line class="axis" x1="60" y1="20" x2="60" y2="210"/>
   <line class="axis" x1="60" y1="210" x2="620" y2="210"/>
-  <line class="grid" x1="60" y1="130" x2="620" y2="130"/>
-  <path class="s3" d="M70 130 C 220 118, 400 100, 600 82"/>
-  <path class="s2" d="M70 150 L 600 150"/>
-  <path class="s4" d="M70 40 C 160 95, 300 150, 600 172"/>
-  <text x="420" y="72">upward sloping (pure cost of carry)</text>
-  <text x="430" y="144">flat</text>
-  <text x="430" y="186">downward sloping: backwardation</text>
-  <text x="74" y="34">high front-month price</text>
+  <line class="grid dash" x1="60" y1="120" x2="620" y2="120"/>
+  <path class="s3" d="M70 120 C 250 104, 420 82, 600 60"/>
+  <path class="s2" d="M70 120 L 600 120"/>
+  <path class="s4" d="M70 120 C 230 150, 420 172, 600 182"/>
+  <circle class="f1" cx="70" cy="120" r="5"/>
+  <text x="54" y="124" text-anchor="end">S₀</text>
+  <text x="600" y="50" text-anchor="end">upward sloping (pure cost of carry)</text>
+  <text x="600" y="112" text-anchor="end">flat</text>
+  <text x="600" y="200" text-anchor="end">downward sloping: backwardation</text>
+  <text x="80" y="100">today's spot price</text>
   <text x="340" y="232" text-anchor="middle">maturity T (1m, 2m, …, 1y, 2y)</text>
-  <text x="22" y="120" transform="rotate(-90 22 120)" text-anchor="middle">futures price F₀,T</text>
+  <text x="22" y="120" transform="rotate(-90 22 120)" text-anchor="middle">futures price F<tspan baseline-shift="sub" font-size="0.75em">0,T</tspan></text>
 </svg>
-<figcaption>Schematic shapes of a futures curve. Pure cost of carry (spot grown at the risk-free rate) slopes upward. When holding
-the physical commodity is especially valuable (tight supply) the curve can slope down: <b>backwardation</b>
-(L16 s.47–48).</figcaption>
+<figcaption>Schematic shapes of a futures curve. All three curves start from the same spot price \(S_0\) at the
+shortest maturity: what differs is the <b>shape</b>, not the level. Pure cost of carry (spot grown at the risk-free
+rate) slopes upward. When holding the physical commodity is especially valuable (tight supply) the curve can slope
+down: <b>backwardation</b> (L16 s.47–48).</figcaption>
 </figure>
 
 ### Why a curve can slope down: backwardation and the convenience yield

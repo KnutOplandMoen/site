@@ -28,10 +28,10 @@ Besides calls and puts, two non-option ingredients appear in almost every strate
 The payoff of a portfolio is the **sum** of the payoffs of its parts, price by price. Graphically you add the diagrams **vertically**, segment by segment. Every diagram here is made of straight pieces with slopes −1, 0 or +1, so the lecture's rules (L17 s.26; L18 s.5) are all you need. Read from left to right, region by region:
 
 ::: formula Stacking rules (slopes add)
-**Up + Down = Flat**  (\(+1 + (-1) = 0\))
-**Up + Flat = Up**  (\(+1 + 0 = +1\))
-**Down + Flat = Down**  (\(-1 + 0 = -1\))
-**Flat + Flat = Flat**  (\(0 + 0 = 0\))
+- **Up + Down = Flat**  (\(+1 + (-1) = 0\))
+- **Up + Flat = Up**  (\(+1 + 0 = +1\))
+- **Down + Flat = Down**  (\(-1 + 0 = -1\))
+- **Flat + Flat = Flat**  (\(0 + 0 = 0\))
 
 General recipe (L18 s.5):
 1. start with any ingredient (option, risk-free bond, asset);

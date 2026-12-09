@@ -279,5 +279,5 @@ questions:
         answer: true
         solution: |
           True. With ROE = r, reinvestment is zero-NPV and \(P_0 = \frac{ROE - g}{r - g}BV_0 = BV_0 = \$80\) for any
-          growth path, as in World Granary.
+          growth path (with long-run growth below \(r\), so the terminal value is finite), as in World Granary.
     source: 'Original; World Granary method (L4 s.52–55, L8 s.24)'
