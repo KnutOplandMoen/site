@@ -157,7 +157,7 @@
       tol: 0.01
       solution: |
         Drawn so far: \(45 + 70 + 35 = 150\). Uncalled commitment: \(300 - 150 = \$150\text{M}\).
-        Committed money stays with the LPs until a drawdown, which is how the fund avoids holding idle cash.
+        Committed money stays with the LPs until a drawdown (L7 s.29).
     - type: numeric
       difficulty: 2
       prompt: 'What is the multiple of invested capital on the $150M invested? Answer to two decimals.'
@@ -392,52 +392,119 @@
   source: 'Original; L7 s.33, s.70; L20 s.21'
   tags: [vc-returns]
 
-- id: startups-vc-financing-20
-  type: numeric
-  difficulty: 3
-  prompt: |
-    Of the companies first funded by VCs in 1991–2000, **14%** went public and **33%** were acquired (L7 s.33). The lecture's summary says that only about **25%** of funded firms achieve a *successful* exit. If every IPO counts as successful, what percentage of the **acquisitions** must have been unsuccessful (e.g. fire sales or acqui-hires)? Answer in percent, to one decimal.
-  answer: 66.7
-  unit: '%'
-  tol: 0.2
-  solution: |
-    Successful exits are 25% of funded firms, and IPOs account for 14 of those percentage points. So successful
-    acquisitions are \(25\% - 14\% = 11\%\) of funded firms. Acquisitions are 33% of funded firms, so the unsuccessful
-    share of acquisitions is
-    \[ \frac{33 - 11}{33} = \frac{22}{33} = 66.7\% \]
-    About two acquisitions in three are not successes. "Acquired" is not the same as "won", which is why
-    "fewer than 50%, closer to 25%" is lower than IPOs plus acquisitions (47%).
-  source: 'L7 s.33, s.70 data'
-  tags: [vc-returns]
-
-- id: startups-vc-financing-21
-  type: numeric
-  difficulty: 3
-  prompt: |
-    In 2025, AI and machine-learning deals were **65.4%** of US VC deal **value** but only **39.4%** of deal **count** (L7 s.32). By what factor was the average AI deal larger than the average non-AI deal? Answer as a multiple, to two decimals.
-  answer: 2.91
-  unit: 'x'
-  tol: 0.03
-  solution: |
-    Average deal size is proportional to (share of value) ÷ (share of count):
-    - AI: \(0.654 / 0.394 = 1.660\)
-    - Non-AI: \(0.346 / 0.606 = 0.571\)
-    \[ \frac{1.660}{0.571} = 2.91\times \]
-    The trap is \(0.654/0.394 = 1.66\), which compares AI deals with the average of *all* deals, AI included.
-    The many "mega-rounds" of $100M+ explain the gap.
-  source: 'L7 s.32 data'
-  tags: [vc-market]
-
 - id: startups-vc-financing-22
-  type: tf
+  type: numeric
   difficulty: 3
   prompt: |
-    **True or false?** "Two VC funds make exactly the same investments with exactly the same exits. Fund P calls the LPs' committed capital only when it needs it for a deal; Fund Q collects all commitments at closing and holds the cash until it invests. The LPs' annual return (IRR) on the money they hand over is the same in both funds, because the investments are identical."
+    **Same multiple, different timing.** Fund P and Fund Q each take $100M from their LPs at \(t = 0\) and each pay back
+    a single lump sum of $250M, a multiple of invested capital of 2.5×. Fund P pays it back after **5 years**, Fund Q
+    after **10 years**. By how many percentage points is Fund P's IRR higher than Fund Q's? Answer to two decimals.
+  answer: 10.52
+  unit: 'pp'
+  tol: 0.05
+  solution: |
+    With one outflow and one inflow, the IRR solves \(100(1+\text{IRR})^T = 250\), so \(\text{IRR} = 2.5^{1/T} - 1\).
+    - Fund P: \(2.5^{1/5} - 1 = 20.11\%\)
+    - Fund Q: \(2.5^{1/10} - 1 = 9.60\%\)
+
+    The gap is \(20.11 - 9.60 = 10.52\) percentage points. The multiple is the same, but it says nothing about
+    **timing**; the IRR does. That is why VCs report both (multiple of invested capital 63%, IRR 42% in the survey on
+    L7 s.57). A common slip is to divide the multiple by the years (2.5/5 = 50%), which ignores compounding.
+  source: 'Original; L7 s.57 (multiple vs IRR); IRR from chapter 2'
+  tags: [vc-returns, irr]
+
+- id: startups-vc-financing-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A VC fund draws $100M from its LPs at \(t = 0\). It returns **$150M at the end of year 3** and **$150M at the end
+    of year 6** (a 3× multiple of invested capital). What is the fund's IRR? Answer in percent, to two decimals.
+    (Hint: let \(x = 1/(1+\text{IRR})^3\).)
+  answer: 29.79
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The IRR sets the NPV to zero: \(-100 + 150x + 150x^2 = 0\) with \(x = 1/(1+\text{IRR})^3\). Divide by 150:
+    \[ x^2 + x - \tfrac{2}{3} = 0 \;\Rightarrow\; x = \frac{-1 + \sqrt{1 + 8/3}}{2} = \frac{-1 + 1.9149}{2} = 0.45743 \]
+    So \((1+\text{IRR})^3 = 1/0.45743 = 2.1861\) and \(\text{IRR} = 2.1861^{1/3} - 1 = 29.79\%\).
+    Compare: the same 3× paid in one lump at year 6 gives only \(3^{1/6} - 1 = 20.09\%\). Getting half the money back
+    at year 3 raises the IRR by almost 10 points, while the multiple stays at 3×.
+  source: 'Original; L7 s.57 (multiple vs IRR); IRR by a quadratic as in L2–L3'
+  tags: [vc-returns, irr]
+
+- id: startups-vc-financing-24
+  type: multi
+  difficulty: 3
+  prompt: |
+    Which of the following statements are supported by the lecture's account of venture capital (L7 s.26–37, s.70;
+    L20 s.21)? Select all that apply.
+  choices:
+    - 'LPs can lose at most what they invested, while the GPs can be legally liable for the fund''s actions.'
+    - 'Because LPs supply the capital, they also pick the start-ups the fund invests in.'
+    - 'Fewer than half of VC-funded firms achieve a successful exit; the lecture says closer to 25%.'
+    - 'Since about a third of funded firms are acquired and 10–15% go public, roughly half of funded firms are successes.'
+    - 'Top-performing VC funds tend to be large, stable, experienced and specialized.'
+    - 'A fund that grows 80% versus its previous fund is, on the evidence, the more promising employer.'
+  answer: [0, 2, 4]
+  solution: |
+    - True: LPs have **limited liability**; GPs manage the fund and **can be liable** (L7 s.27–28).
+    - False: LPs **do not manage** the fund; the GPs pick and manage the investments.
+    - True: L7 s.70, "fewer than 50% (closer to 25%)" of funded firms exit successfully.
+    - False: the lecture's own bottom line is "fewer than 50%, closer to 25%". Being acquired is not automatically
+      a successful exit, so you cannot simply add acquisitions and IPOs.
+    - True: L7 s.70, top funds are large, stable, experienced and specialized.
+    - False: **moderate** growth goes with better performance; fast growth stretches the partners (the
+      Magic Bean vs Ancient Oak poll, L7 s.62).
+  source: 'L7 s.27–28, s.33, s.62, s.70; L20 s.21'
+  tags: [fund-structure, vc-returns]
+
+- id: startups-vc-financing-25
+  type: open
+  difficulty: 3
+  prompt: |
+    "Most funded firms fail, with some spectacular winners to compensate" (L20 s.21). In 3–5 sentences, explain how
+    this fact shapes **three** features of how VCs invest, using the tools of this chapter (staging, convertible
+    preferred, choice of deals).
+  solution: |
+    Credit for any three, each linked to the skewed outcomes:
+    - **Deal choice:** a fund only makes money if a few deals return many times their cost, so VCs back only firms
+      that could plausibly "return the fund" (very large markets, big exits).
+    - **Staging** (L7 s.44): investing in rounds gives the VC the right to **abandon** losers early, so less money
+      is sunk into the many failures.
+    - **Convertible preferred** (L7 s.46–48): seniority over common protects the VC's money in mediocre outcomes,
+      while conversion keeps the full upside of the rare winner.
+    - **Pressure for very large liquidity events** (a risk listed on L7 s.48) follows from the same logic.
+  source: 'L20 s.21; L7 s.44, s.46–48'
+  tags: [vc-returns, staging, convertible]
+
+- id: startups-vc-financing-26
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "A unicorn is a venture-backed company that went public at a market capitalization of more than
+    $1 billion."
   answer: false
   solution: |
-    **False.** In Fund Q the LPs hand over money earlier and it sits idle as cash, earning little, before it is
-    invested. The same exit proceeds then come back on more dollar-years of LP capital, so the IRR is lower. This is
-    why VC funds use **drawdowns** (L7 s.29): committed capital stays with the LPs until a deal needs it. The
-    multiple of invested capital also ignores this timing, which is why VCs look at IRR as well (L7 s.57).
-  source: 'L7 s.29, s.57'
-  tags: [fund-structure, vc-returns]
+    **False.** A unicorn is a **private**, venture-backed start-up valued at $1 billion or more (L7 s.34). The point of
+    the term is that such a valuation is rare *before* any IPO. Of the lecture's Sloan unicorn candidates, one went
+    public, one was sold and one folded.
+  source: 'L7 s.34'
+  tags: [vc-market]
+
+- id: startups-vc-financing-27
+  type: mcq
+  difficulty: 1
+  prompt: |
+    By capital committed to US VC funds (NVCA, L7 s.30), which type of limited partner is the largest?
+  choices:
+    - 'Pension funds (about 28%)'
+    - 'Sovereign wealth funds (about 8%)'
+    - 'Corporations (about 7%)'
+    - 'Insurance companies (about 6%)'
+  answer: 0
+  solution: |
+    **Pension funds**, about 28% of committed capital, ahead of endowments and foundations (18%), family offices and
+    wealthy individuals (15%) and funds of funds (14%). They are long-horizon investors that can tie up money for a
+    decade in illiquid private companies.
+  source: 'L7 s.30'
+  tags: [fund-structure]

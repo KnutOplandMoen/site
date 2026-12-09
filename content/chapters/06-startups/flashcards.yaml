@@ -137,4 +137,4 @@
 - front: 'Value of a preferred dividend (Strava first pass)'
   back: |
     Perpetuity: \( PV = C/r \). Strava: \(0.04 \times 4{,}595{,}000 = \$183{,}800\); \(183{,}800/0.16 = \$1.149\)M.
-    An **upper bound**, because the div
+    An **upper bound**, because the dividend is non-cumulative and paid only if declared.

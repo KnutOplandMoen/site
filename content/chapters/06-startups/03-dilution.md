@@ -170,7 +170,8 @@ L20 writes the stage-1 stake as "16.6%" and gets 16.6% × 20 = 3.32 and 3.32/26 
 
 ## Down rounds, anti-dilution and option pools
 
-If a later round is priced **below** the previous round's price per share, it is a **down round**. In the
+If a later round is priced **below** the previous round's price per share, it is a **down round** (an industry term;
+the lecture says "if future shares are issued cheaper", L7 s.55). In the
 three-round example above, suppose Series B had been priced at a $14M pre-money value instead of $35M. With 7M shares
 outstanding, the price would be 14/7M = **$2.00**, below Series A's $3.00. Series A investors paid $3.00 for shares
 now valued at $2.00.

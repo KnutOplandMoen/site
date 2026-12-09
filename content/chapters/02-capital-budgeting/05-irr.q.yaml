@@ -497,3 +497,18 @@
     is above the incremental IRR. This is the two-step check of L3 s.35 applied to the scale problem of L3 s.34.
   source: 'L3 s.34–35, s.42 (incremental IRR)'
   tags: [irr, scale, incremental]
+- id: capital-budgeting-irr-24
+  type: tf
+  difficulty: 2
+  prompt: |
+    The lecture shows Bain & Company's chart of 10-year IRRs of U.S. buyout funds (L3 s.29): top-quartile funds earned
+    roughly 15–30%. **"A fund with an IRR of 30% has necessarily created more value for its investors than a fund
+    with an IRR of 15%."**
+  answer: false
+  solution: |
+    False. An IRR is a rate, not an amount of value. It ignores **scale** (L3 s.34): 30% earned on $10M can be worth far
+    less than 15% earned on $1B. It also says nothing about how long the money was invested (the horizon problem,
+    L3 s.35), and it needs a benchmark (the cost of capital) before it means anything. That is why the lecture says
+    "buyer beware" and recommends NPV for decisions.
+  source: 'L3 s.29, s.34–35'
+  tags: [irr, scale]

@@ -194,14 +194,15 @@ questions:
       - type: numeric
         points: 4
         difficulty: 2
-        prompt: 'Kestrel is later sold. Above what sale price (in $ millions) does the VC convert to common rather than take its preference?'
-        answer: 20
+        prompt: 'Treat the two tranches as one round at the same price: the VC pays $5M for 25% of the shares (as converted). What **pre-money** valuation does the term sheet put on Kestrel, in $ millions?'
+        answer: 15
         unit: '$M'
         tol: 0.01
         solution: |
-          The VC takes the larger of its $5M preference and 25% of the sale price. It converts when
-          \(0.25\,V > 5 \iff V > \$20\text{M}\). Below $20M it takes $5M ahead of the founders (e.g. at a $12M sale the
-          founders get $7M instead of $9M). Above $20M it is an ordinary 25% shareholder.
+          The VC's stake is \(I/\text{Post}\), so \(\text{Post} = 5/0.25 = \$20\text{M}\) and
+          \(\text{Pre} = \text{Post} - I = 20 - 5 = \$15\text{M}\) (L7 s.39–40). The tempting wrong answer, $20M, is the
+          post-money value. (Because convertible preferred protects the VC's downside, it accepts a smaller stake for the
+          same money than it would as plain common, so this headline pre-money is higher than with common stock, L7 s.48.)
       - type: mcq
         points: 4
         difficulty: 1

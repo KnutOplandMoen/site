@@ -20,14 +20,15 @@
 - front: 'Allocated overhead'
   back: |
     Exclude it unless total overhead actually rises because of the project. Allocating an unchanged cost does not make it
-    incremental.
+    incremental (an application of the with-versus-without rule, like the Turbo-Widgets painting machine, L3 s.20).
 - front: 'Why are interest payments not subtracted from project cash flows?'
   back: |
     Financing costs are captured by the discount rate; subtracting interest too would double-count it. Free cash flows are
     unlevered.
 - front: 'EBITDA and EBIT'
   back: |
-    \(\text{EBITDA} = \text{Revenues} - \text{Operating expenses}\) (excluding depreciation); \(\text{EBIT} = \text{EBITDA} - \text{Depreciation}\).
+    \(\text{EBITDA} = \text{Operating revenues} - \text{Operating expenses}\) (excluding depreciation); \(\text{EBIT} = \text{EBITDA} - \text{Depreciation}\).
+    Operating revenue = sales of the core business; it excludes interest earned and proceeds from selling a used asset.
 - front: 'Free cash flow formula (both forms)'
   back: |
     \( CF = (1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} - \Delta \text{WC} = (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} - \Delta \text{WC} \)
@@ -51,7 +52,9 @@
     \(0.8\,\text{EBITDA} + 0.2\,\text{D\&A} - \text{CapEx} < 0\).
 - front: 'Working capital (course definition)'
   back: |
-    \(\text{WC} = \text{Inventory} + \text{AR} - \text{AP}\). Only **changes** matter: an increase traps cash (outflow), a decrease releases it.
+    \(\text{WC} = \text{Inventory} + \text{AR} - \text{AP}\) (alt.: current assets − current liabilities, i.e. items due within one
+    year, excluding cash and short-term debt). Only **changes** matter: an increase traps cash (outflow), a decrease releases it.
+    Default timing: \(\text{WC}_t\) is a % of the **same year's** sales.
 - front: 'Effect on FCF: AR up, inventory up, AP up'
   back: |
     AR ↑ → FCF ↓. Inventory ↑ → FCF ↓. AP ↑ → FCF ↑ (supplier financing).
@@ -132,3 +135,11 @@
 - front: 'Three key issues before trusting an NPV (L3 s.46)'
   back: |
     Competitive response; capital rationing; a believable source of positive NPV (short- or long-run competitive advantage).
+- front: 'Book equity: contributed capital and retained earnings'
+  back: |
+    Equity = contributed capital (what shareholders paid in for their shares) + retained earnings (cumulative net income
+    not paid as dividends). Retained earnings grow each year by net income − dividends.
+- front: 'The cash-flow statement: sections, and is it FCF?'
+  back: |
+    Operating, investing (CapEx appears here) and financing activities. It does **not** report free cash flow (L2 s.27);
+    build FCF yourself from the income statement and balance sheet.

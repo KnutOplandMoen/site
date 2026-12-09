@@ -611,3 +611,64 @@
     The loss even *saves* the firm \(0.25 \times 40 = 10\) of tax on its other profits. Earnings and cash flows can
     have opposite signs, in either direction.
   tags: [earnings-vs-cash, fcf-formula]
+- id: capital-budgeting-free-cash-flow-31
+  type: group
+  difficulty: 1
+  prompt: |
+    Firm Q starts the year with retained earnings of $15,000k and contributed capital of $38,300k. During the year
+    its net income is $13,725k, it pays $5,000k of dividends, and it issues no new shares. Answer in $ thousands.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What are retained earnings at the end of the year?'
+      answer: 23725
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        Retained earnings grow by net income minus dividends: \(15{,}000 + 13{,}725 - 5{,}000 = 23{,}725\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is book equity at the end of the year?'
+      answer: 62025
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        Equity = contributed capital + retained earnings \(= 38{,}300 + 23{,}725 = 62{,}025\). Contributed capital does
+        not change with profits; it changes only when shares are issued or bought back.
+  source: 'Course accounting glossary (contributed capital, retained earnings)'
+  tags: [accounting, balance-sheet]
+
+- id: capital-budgeting-free-cash-flow-32
+  type: multi
+  difficulty: 2
+  prompt: |
+    A firm launches a new product. Which of the following count as **operating revenue** of the project? Select all
+    that apply.
+  choices:
+    - Sales of the new product (price × units sold)
+    - Interest earned on the cash raised for the project while it sits in the bank
+    - Proceeds from selling the old machine that the new product line replaces
+    - Sales of the new product made on credit and not yet collected at year-end
+  answer: [0, 3]
+  solution: |
+    Operating revenue is revenue from the core business, selling products or services (course glossary). It is
+    recorded on an accrual basis, so credit sales count as revenue when booked; the unpaid part shows up as accounts
+    receivable in working capital.
+    - Interest earned is non-operating income (and financing is kept out of project cash flows).
+    - Proceeds from selling a used asset are not operating revenue. They enter the project's cash flows separately,
+      as an after-tax salvage value.
+  source: 'Course accounting glossary (operating revenue)'
+  tags: [accounting, revenue]
+
+- id: capital-budgeting-free-cash-flow-33
+  type: tf
+  difficulty: 1
+  prompt: '**"A firm''s free cash flow can be read directly off its cash-flow statement."**'
+  answer: false
+  solution: |
+    False. The cash-flow statement records actual cash flows in three sections (operating, investing and financing
+    activities) and shows CapEx under investing, but it does not report free cash flow as finance defines it (L2
+    s.27). You build FCF yourself from the income statement and balance sheet:
+    \((1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} - \Delta\text{WC}\).
+  source: 'L2 s.27; course accounting glossary'
+  tags: [accounting, fcf-formula]

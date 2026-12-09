@@ -212,6 +212,8 @@ recent Sloan "**unicorn**" candidates. A **unicorn** is a private, venture-backe
 more**. The name says how rare such firms are. These candidates had mixed fates: Beepi folded, Klaviyo went public,
 Solstice was sold. Treat these numbers as background, not as exam material.
 
+<div data-q="startups-vc-financing-26"></div>
+
 ## Which VC funds perform best? (time permitting)
 
 The lecture ends with a poll (L7 s.62). You have two summer offers:
@@ -225,6 +227,8 @@ The summary slide (L7 s.70) gives the evidence: **top VC funds are large, stable
 Large size with *moderate* growth goes with higher performance, and more experience and a clearer focus predict
 better results. Fund **B** fits that description. Fund A's 80% growth and spread-out focus are warning signs: fast
 fund growth stretches the partners across too many deals.
+
+<div data-q="startups-vc-financing-24"></div>
 
 ::: pitfall Common traps
 - **"VC is the main source of start-up funding."** False. Personal and family money (83%) dominates and VC is about

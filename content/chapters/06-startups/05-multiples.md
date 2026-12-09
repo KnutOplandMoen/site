@@ -69,7 +69,8 @@ has $100M of debt at 5% interest. Compare their multiples.
 - The *mismatched* ratio equity/EBIT makes B look half-price, which is wrong. B's equity is small only because the debt
   holders own part of the business.
 - Even the properly matched **P/E** differs (10.0× vs 6.7×), because B's levered equity is riskier and its earnings
-  are paid after interest. This is why leverage differences across comparables are a concern for equity multiples. When
+  are paid after interest (the link between leverage and the cost of equity is MM II, chapter 7). This is why leverage
+  differences across comparables are a concern for equity multiples. When
   the comparables have very different leverage, EV multiples compare the businesses more cleanly.
 :::
 ::::

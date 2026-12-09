@@ -60,9 +60,10 @@ example, so the most likely items are:
   preferred, the covenant types, the four term-sheet elements, or equity-vs-EV multiples.
 
 The lecture contains no VC-method valuation, no liquidation-preference waterfall and no option-pool or SAFE
-arithmetic. This chapter explains those terms in words. Apart from a few clearly labelled illustrations in section 6.4
-(a simple 1× liquidation-preference payoff, accumulated cumulative dividends, and a conversion ratio changed by a
-financial covenant), its practice questions only use the course's own tools: post-money = pre-money + new money,
+arithmetic. This chapter explains those terms in words. Section 6.4 shows one direct application of the
+liquidation-preference definition (the larger of the preference or the as-converted share) and one share-count
+illustration of a financial covenant; switch points, participation and waterfalls sit in a "Beyond the course" box and
+are not tested. Otherwise the practice questions only use the course's own tools: post-money = pre-money + new money,
 share counts, perpetuities and annuities, multiples and the Gordon model. Short-answer items on the **four
 term-sheet elements and their objectives** and on the **two asymmetries** are among the most likely non-numerical
 questions, so the chapter exam includes both.

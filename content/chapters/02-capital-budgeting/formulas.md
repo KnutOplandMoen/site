@@ -25,6 +25,7 @@ Unlevered: no interest subtracted (financing is in the discount rate).
 
 - \(\text{WC} = \text{Inventory} + \text{AR} - \text{AP}\) (alt.: operating current assets − current liabilities, excluding cash and short-term debt)
 - \(\Delta \text{WC}_t = \text{WC}_t - \text{WC}_{t-1}\); increase = cash **outflow**, decrease = inflow
+- WC as a % of sales: \(\text{WC}_t = k \times \text{Sales}_t\), the **same year's** sales (course default: Tesla L4 s.38, Tottenham), unless a problem says WC must be in place before the sales.
 - Finite project: \(-\text{WC}\) at start, \(+\text{WC}\) recovered at end (not taxed). Perpetual project: never recovered.
 - Cost of tying up \(W\) for \(n\) years: \(W - W/(1+r)^n\)
 

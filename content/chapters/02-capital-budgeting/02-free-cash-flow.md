@@ -34,6 +34,7 @@ Firms report three statements. For capital budgeting you need to read two of the
 ::: details Accounting terms you need (from the course glossary)
 | Term | Meaning | Role in free cash flow |
 |---|---|---|
+| Operating revenue | Revenue from the core business (price × units sold); excludes interest earned, investment gains and proceeds from selling a used asset | Top line of EBITDA; only incremental sales count |
 | Gross margin | Revenue − COGS | Step towards EBITDA |
 | COGS | Direct cost of goods **sold** (not of goods still in inventory) | Operating expense |
 | SG&A, R&D | Selling, general & administrative costs; research and development (expensed when incurred) | Operating expenses |
@@ -45,10 +46,15 @@ Firms report three statements. For capital budgeting you need to read two of the
 | PP&E | Property, plant & equipment at cost minus accumulated depreciation (book value) | Book value matters for salvage taxes |
 | Goodwill | Acquisition price above the fair value of identifiable net assets; not amortized | Not a project cash flow |
 | Deferred revenue | Cash received before delivery (a liability) | Lowers working capital |
+| Current assets / current liabilities | Assets expected to become cash or be used up within one year (cash, receivables, inventory); obligations due within one year (payables, deferred revenue, short-term debt) | Their operating parts (excluding cash and short-term debt) make up working capital |
+| Contributed capital | What shareholders paid in for their shares when they were issued (par value plus additional paid-in capital); does not change with profits | Part of book equity; not a project cash flow |
+| Retained earnings | Cumulative net income not paid out as dividends; grows each year by net income − dividends | Part of book equity, links income statement and balance sheet |
 | Interest expense | Cost of debt financing | **Not** subtracted (unlevered FCF) |
 :::
 
-The third statement, the cash-flow statement, reports cash movements, including capital expenditures. But, as the lecture warns, it does **not** report free cash flows as finance defines them, so we build those ourselves.
+Book equity has two parts: **contributed capital** (what shareholders paid in) and **retained earnings** (cumulative net income not paid out as dividends). Retained earnings are the link between the two statements: each year they grow by net income minus dividends.
+
+The third statement, the **cash-flow statement**, records actual cash inflows and outflows in three sections: **operating**, **investing** (where capital expenditures appear) and **financing** activities. But, as the lecture warns, it does **not** report free cash flows as finance defines them, so we build those ourselves.
 
 <div data-q="capital-budgeting-free-cash-flow-18"></div>
 

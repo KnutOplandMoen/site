@@ -155,6 +155,8 @@ A 5-year annuity gives about $0.602M. Both use only the perpetuity and annuity f
 
 <div data-q="startups-convertibles-covenants-20"></div>
 
+<div data-q="startups-convertibles-covenants-19"></div>
+
 ## Covenants: who controls the firm, and when
 
 ::: definition Covenants

@@ -355,7 +355,7 @@
   type: mcq
   difficulty: 1
   prompt: |
-    The term sheet says founders and employees have "**4-year monthly vesting with a 1-year cliff**". A founder leaves after **18 months**. What fraction of her shares has vested?
+    The term sheet says founders and employees have "**4-year monthly vesting with a 1-year cliff**". A founder leaves after **18 months**. What fraction of her shares has vested? (An application: the slide only names the schedule. Read it the standard way: nothing vests before month 12, then 1/48 of the shares per month counted from the start.)
   choices:
     - 0%, because she left before 4 years
     - 25%
@@ -367,7 +367,7 @@
     At 18 months: 18/48 = **37.5%**. Vesting means "founders and employees get less compensation if they leave
     early" (L7 s.55), which ties the team to the firm. (The slide only names the schedule; reading "1-year cliff,
     then monthly" this way is the standard market convention, not a course formula.)
-  source: 'L7 s.55'
+  source: 'Application of the term on L7 s.55 (the slide gives no computation)'
   tags: [term-sheet-terms]
 
 - id: startups-term-sheet-staging-17
@@ -673,4 +673,24 @@
     At the course's $20M, staging (64.1%) is worse than waiting (71.4%). The early $2M is sold cheaply. Staging is
     still worth it if the firm needs the $2M to reach the milestone at all.
   source: 'Original; L7 s.40–41, L20 s.22'
+  tags: [staging]
+
+- id: startups-term-sheet-staging-31
+  type: multi
+  difficulty: 2
+  prompt: |
+    According to the lecture (L7 s.44), which of the following are advantages of staged capital commitment **for the
+    entrepreneur**? Select all that apply.
+  choices:
+    - 'The option to bring in new investors in later rounds'
+    - 'Higher valuations at later stages lead to less dilution of the founders'' equity'
+    - 'The right to abandon the project as new information arrives'
+    - 'Lower total transaction costs than one large round'
+    - 'Tighter control of the start-up''s money'
+  answer: [0, 1]
+  solution: |
+    L7 s.44 lists two advantages for the entrepreneur: the **option to add new investors** later (not being locked
+    into one VC) and **less dilution** if later rounds are priced higher. The right to abandon and tighter control are
+    the **VC's** advantages. Transaction costs are a **risk** of staging: every round is a new negotiation.
+  source: 'L7 s.44'
   tags: [staging]

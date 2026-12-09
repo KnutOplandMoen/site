@@ -163,6 +163,8 @@ The lecture's verdict (L7 s.44): **staging of capital commitments provides contr
 | Tighter control of the start-up and its money | Option to bring in new investors later | Large transaction costs (every round is a new negotiation) |
 | **Right to abandon** as new information arrives | **Higher valuations at later stages → less dilution** | Financing that is too tight can slow growth |
 
+<div data-q="startups-term-sheet-staging-31"></div>
+
 For the VC, staging is a **real option**. Each round is a decision point: if the milestones are met, invest more; if
 not, stop and lose only the money already invested. This is how a VC copes with asymmetric information. Rather than
 trust the founder's forecast, it releases money step by step as the forecast proves true. Staging also disciplines
@@ -212,15 +214,16 @@ asked to compute with these terms, but you should recognize each one and say wha
 
 ::: note Beyond the course
 "Non-participating vs participating" preferences, option-pool sizing and anti-dilution formulas all have their own
-arithmetic in practice. The lecture only defines them. Section 6.4 gives a single illustrative payoff example for the
-liquidation preference. The anti-dilution and option-pool formulas are not tested.
+arithmetic in practice. The lecture only defines them. Section 6.4 gives one direct application of the
+liquidation-preference definition; payoff calculations, participation and the anti-dilution and option-pool formulas
+are not tested.
 :::
 
 ::: case Strava's Series A term sheet
-In **Case 2 (Strava)**, Sigma Partners offers $4.595M of Series A preferred for **39.19%** of the fully diluted
-shares, which implies a post-money value of about 4.595/0.3919 = **$11.7M**. The term sheet includes a 4%
-non-cumulative dividend, a liquidation preference with participation up to 2×, broad-based weighted-average
-anti-dilution, drag-along, and a five-seat board with one Sigma seat. The case asks whether the founders should accept.
+In **Case 2 (Strava)**, the Series A investors (led by Sigma Partners) put in $4.595M of Series A preferred for
+**39.19%** of the fully diluted shares, which implies a post-money value of about 4.595/0.3919 = **$11.7M**. The term
+sheet includes a 4% non-cumulative dividend, a 1× liquidation preference (non-participating, per the term sheet's
+footnote), broad-based weighted-average anti-dilution, drag-along, and a five-seat board with one Sigma seat. The case asks whether the founders should accept.
 See the [Strava case guide](/ch/cases/strava/) for the full analysis.
 :::
 
