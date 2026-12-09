@@ -1,0 +1,337 @@
+- id: bonds-zero-coupon-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A 3-year Treasury zero-coupon bond trades at $0.864 per $1 of face value. What is the 3-year spot rate
+    \(r_3\)? Answer in percent, to two decimals.
+  answer: 4.99
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ r_3 = \left(\frac{1}{0.864}\right)^{1/3} - 1 = 1.15741^{1/3} - 1 = 4.99\% \]
+  source: 'L5 s.11–13 data'
+  tags: [spot-rates]
+
+- id: bonds-zero-coupon-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The 6-year spot rate is 3.8% (annual compounding). What is the price today of a 6-year Treasury zero-coupon bond
+    with face value $10,000? Answer in dollars, to two decimals.
+  answer: 7994.95
+  unit: '$'
+  tol: '0.05%'
+  solution: |
+    \[ P = \frac{\$10{,}000}{1.038^6} = \frac{\$10{,}000}{1.25079} = \$7{,}994.95 \]
+  tags: [spot-rates, pricing]
+
+- id: bonds-zero-coupon-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 6-month Treasury bill (a zero-coupon bond) trades at $0.979 per $1 of face value. What is the **annualized**
+    6-month spot rate (annual compounding)? Answer in percent, to two decimals.
+  answer: 4.34
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Use the same formula with \(t = 0.5\):
+    \[ r_{0.5} = \left(\frac{1}{0.979}\right)^{1/0.5} - 1 = 1.02145^2 - 1 = 4.34\% \]
+    Over the half-year the bill earns \(1/0.979 - 1 = 2.145\%\); compounding that twice gives the annual rate.
+  source: 'L5 s.11 data'
+  tags: [spot-rates, annualizing]
+
+- id: bonds-zero-coupon-04
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A 10-year Treasury zero-coupon bond costs $0.600 per $1 of face value. What is the 10-year spot rate?
+  choices:
+    - '6.67%'
+    - '5.24%'
+    - '66.7%'
+    - '4.00%'
+  answer: 1
+  solution: |
+    \[ r_{10} = \left(\frac{1}{0.600}\right)^{1/10} - 1 = 1.6667^{0.1} - 1 = 5.24\% \]
+    - 66.7% is the **total** return over ten years, \(1/0.6 - 1\), not an annual rate.
+    - 6.67% divides that total by 10, which ignores compounding.
+    - 4.00% comes from \((1 - 0.6)/10\), which confuses the discount (40 cents) with a rate.
+  source: 'L5 s.11 data'
+  tags: [spot-rates, annualizing]
+
+- id: bonds-zero-coupon-05
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"If the 2-year discount factor rises from 0.908 to 0.915, the 2-year spot rate rises too."**
+  answer: false
+  solution: |
+    False. The discount factor is a **price**; the spot rate is the rate implied by that price,
+    \(r_2 = (1/P_2)^{1/2} - 1\). A higher price means a lower rate: from 4.94% at 0.908 to 4.54% at 0.915. Prices
+    and rates move in opposite directions.
+  source: 'L5 s.13'
+  tags: [discount-factor]
+
+- id: bonds-zero-coupon-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A 1-year and a 2-year zero-coupon bond both trade at $0.97 per $1 of face value. Since the prices are equal,
+    the 1-year and 2-year spot rates are equal."**
+  answer: false
+  solution: |
+    False. The same price buys a dollar further in the future for the 2-year bond, so the annual rate is lower:
+    \(r_1 = 1/0.97 - 1 = 3.09\%\) but \(r_2 = (1/0.97)^{1/2} - 1 = 1.53\%\). The spot rate depends on the price **and**
+    the horizon. (Spring 2026 midterm Q1e builds on exactly this: see the term-structure section.)
+  source: 'Spring 2026 midterm Q1e (data)'
+  tags: [spot-rates]
+
+- id: bonds-zero-coupon-07
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The 3-year Treasury discount factor is \(P_3 = 0.864\). What is the present value of a risk-free payment of
+    $2.5 million in 3 years? Answer in $ millions, to two decimals.
+  answer: 2.16
+  unit: '$M'
+  tol: 0.005
+  solution: |
+    A risk-free dollar in 3 years is worth $0.864 today, so
+    \[ \PV = 2.5 \times 0.864 = \$2.16\text{ million} \]
+    Equivalently \(2.5/(1.0499)^3\) with \(r_3 = 4.99\%\). Multiplying by the discount factor is the shortcut.
+  source: 'L5 s.13'
+  tags: [discount-factor, pv]
+
+- id: bonds-zero-coupon-08
+  type: group
+  prompt: |
+    You observe the following U.S. Treasury STRIPS prices, per $100 of face value:
+
+    | Maturity (years) | 1 | 2 | 3 |
+    |---|---:|---:|---:|
+    | Price | $98.20 | $95.60 | $92.10 |
+
+    A risk-free project requires an investment of **$500m** today and pays **$180m**, **$220m** and **$250m** at the
+    ends of years 1, 2 and 3.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 1-year spot rate \(r_1\)? Percent, three decimals.'
+      answer: 1.833
+      unit: '%'
+      tol: 0.005
+      solution: |
+        \( r_1 = 100/98.20 - 1 = 1.833\% \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the 2-year spot rate \(r_2\)? Percent, three decimals.'
+      answer: 2.275
+      unit: '%'
+      tol: 0.005
+      solution: |
+        \( r_2 = (100/95.60)^{1/2} - 1 = 1.04603^{0.5} - 1 = 2.275\% \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the 3-year spot rate \(r_3\)? Percent, three decimals.'
+      answer: 2.781
+      unit: '%'
+      tol: 0.005
+      solution: |
+        \( r_3 = (100/92.10)^{1/3} - 1 = 1.08578^{1/3} - 1 = 2.781\% \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the project, using the term structure? Answer in $ millions, two decimals.'
+      answer: 117.33
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Discount each cash flow with its own discount factor (price per $1):
+        \[ \NPV = -500 + 180(0.9820) + 220(0.9560) + 250(0.9210) = -500 + 176.76 + 210.32 + 230.25 = +\$117.33\text{m} \]
+        Using the rates instead, \(180/1.01833 + 220/1.02275^2 + 250/1.02781^3\), gives the same result.
+  source: 'Variant of Problem Set 2, Problem 1'
+  tags: [spot-rates, npv]
+
+- id: bonds-zero-coupon-09
+  type: group
+  prompt: |
+    Use the lecture's U.S. Treasury zero-coupon prices of 09/29/26 (per $1 face):
+
+    | Maturity (years) | 1 | 2 | 3 | 5 | 7 | 10 | 20 | 30 |
+    |---|---:|---:|---:|---:|---:|---:|---:|---:|
+    | Price | 0.956 | 0.908 | 0.864 | 0.781 | 0.704 | 0.600 | 0.336 | 0.197 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 20-year spot rate? Percent, two decimals.'
+      answer: 5.60
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( r_{20} = (1/0.336)^{1/20} - 1 = 2.97619^{0.05} - 1 = 5.60\% \)
+    - type: tf
+      difficulty: 2
+      prompt: |
+        **"On 09/29/26 the market demanded a slightly lower annual rate for lending to the Treasury for 30 years than
+        for 20 years."**
+      answer: true
+      solution: |
+        True. \(r_{30} = (1/0.197)^{1/30} - 1 = 5.56\%\) versus \(r_{20} = 5.60\%\). The curve dips slightly at the
+        long end even though the 30-year bond is much cheaper in dollar terms ($0.197 vs $0.336): the lower price
+        reflects ten more years of discounting, not a higher annual rate.
+    - type: numeric
+      difficulty: 1
+      prompt: 'A university wants a guaranteed $1,000,000 in exactly 7 years. How much must it invest today in 7-year Treasury zeros? Answer in dollars.'
+      answer: 704000
+      unit: '$'
+      tol: 1
+      solution: |
+        \( \$1{,}000{,}000 \times P_7 = \$1{,}000{,}000 \times 0.704 = \$704{,}000 \)
+    - type: mcq
+      difficulty: 1
+      prompt: 'What does the 30-year price of 0.197 mean?'
+      choices:
+        - 'The 30-year bond pays 19.7% interest per year'
+        - 'You pay $0.197 today for $1 paid for sure in 30 years'
+        - 'The 30-year spot rate is 1 − 0.197 = 80.3%'
+        - 'The bond returns 19.7% in total over 30 years'
+      answer: 1
+      solution: |
+        A ZCB price per $1 face is a **discount factor**: today's cost of one risk-free dollar at \(t = 30\). The total
+        return over 30 years is \(1/0.197 - 1 = 408\%\), which annualizes to 5.56%. None of the other readings
+        are rates the market quotes.
+  source: 'L5 s.11, s.29 data'
+  tags: [spot-rates, term-structure]
+
+- id: bonds-zero-coupon-10
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which statement about \(P_t\) (the price of a ZCB paying $1 at \(t\)) and \(r_t\) (the \(t\)-year spot rate) is
+    correct?
+  choices:
+    - '\(P_t\) is the discount rate and \(r_t\) is the discount factor'
+    - '\(P_t = (1 + r_t)^t\)'
+    - '\(P_t\) is the discount factor and \(r_t\) is the annualized discount rate, with \(P_t = 1/(1+r_t)^t\)'
+    - '\(P_t\) and \(r_t\) both increase when interest rates rise'
+  answer: 2
+  solution: |
+    L5 s.13: \(P_t = 1/(1+r_t)^t\). With $1 face value, \(P_t\) is called the **discount factor** (a price, below 1);
+    \(r_t\) is the discount **rate** (percent per year). The second choice inverts the relation (it is the future
+    value of $1). When rates rise, \(P_t\) **falls**.
+  source: 'L5 s.13'
+  tags: [discount-factor]
+
+- id: bonds-zero-coupon-11
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain, using the law of one price, why a risk-free cash flow of $CF at year \(t\) must be worth
+    \(CF \times P_t\) today, where \(P_t\) is the market price of a ZCB paying $1 at \(t\). What would you do if a
+    security promising $CF at \(t\) traded for less than \(CF \times P_t\)?
+  solution: |
+    - A security paying $CF for sure at \(t\) delivers exactly the same cash flows as \(CF\) units of the $1 ZCB.
+      Identical cash flows must have identical prices (no arbitrage), so its value is \(CF \times P_t\).
+    - If it traded **below** \(CF \times P_t\): buy the cheap security and **sell** (short) \(CF\) units of the ZCB.
+      You pocket the price difference today; at \(t\) the security's $CF exactly covers what you owe on the
+      short ZCBs. That is a riskless profit with no investment, which competition eliminates.
+    - This is why each risk-free cash flow is discounted at the spot rate for its own date.
+  source: 'L5 s.17–19 logic; L8 s.7 (no-arbitrage axiom)'
+  tags: [no-arbitrage]
+
+- id: bonds-zero-coupon-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The 3-year spot rate implied by actively traded Treasury STRIPS is 4.2%. A dealer offers you another 3-year
+    risk-free zero-coupon bond (face $100) for $89.00. Compared with the market, this bond is:
+  choices:
+    - 'Cheap: it yields more than 4.2%, so you should buy it'
+    - 'Fairly priced: any price below $100 is consistent with positive rates'
+    - 'Expensive: its fair price is $88.39 and its yield is only 3.96%'
+    - 'Expensive: its fair price is $86.38'
+  answer: 2
+  solution: |
+    Fair price \(= 100/1.042^3 = 100/1.13136 = \$88.39\). The dealer's $89.00 is **too high**; equivalently, its
+    implied rate \((100/89)^{1/3} - 1 = 3.96\%\) is below the market's 4.2%. Paying more means earning less.
+    ($86.38 would be the price at a 5% spot rate.)
+  tags: [spot-rates, no-arbitrage]
+
+- id: bonds-zero-coupon-13
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Long-maturity zero-coupon Treasuries (STRIPS) are created by separating the coupon and principal payments of
+    Treasury notes and bonds and selling each payment as its own security."**
+  answer: true
+  solution: |
+    True. L5 s.22: "Split it into pieces (STRIP bond)!" Each coupon and the principal of a Treasury become separate
+    zero-coupon securities, which is how the zero-coupon building blocks trade in practice.
+  source: 'L5 s.22'
+  tags: [strips]
+
+- id: bonds-zero-coupon-14
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The 4-year spot rate is 4.8%. You invest $50,000 today in 4-year Treasury STRIPS. What total face value (payable
+    in 4 years) do you receive? Answer in dollars, to the nearest dollar.
+  answer: 60314
+  unit: '$'
+  tol: 2
+  solution: |
+    Each $1 of face costs \(1/1.048^4\), so $50,000 buys
+    \[ F = 50{,}000 \times 1.048^4 = 50{,}000 \times 1.206272 = \$60{,}314 \]
+  tags: [spot-rates]
+
+- id: bonds-zero-coupon-15
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A 3-year Treasury STRIP trades at $86.38 per $100 face. A bank offers a risk-free 3-year CD paying 5.2% per year,
+    compounded annually, with all interest paid at maturity. You have $10,000 to invest for exactly 3 years. How
+    much **more** will you have at maturity if you choose the better of the two? Answer in dollars, two decimals.
+  answer: 65.77
+  unit: '$'
+  tol: 0.5
+  solution: |
+    STRIP: $10,000 buys \(10{,}000/0.8638 = \$11{,}576.75\) of face value, i.e. a 3-year spot rate of
+    \((100/86.38)^{1/3} - 1 = 5.00\%\).
+
+    CD: \(10{,}000 \times 1.052^3 = \$11{,}642.53\).
+
+    The CD pays 5.2% > 5.0%, and is better by \(11{,}642.53 - 11{,}576.75 = \$65.77\). The comparison works because
+    both are single risk-free payments at the same date, so you can compare annualized rates or final amounts.
+  tags: [spot-rates]
+
+- id: bonds-zero-coupon-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A 3-month T-bill trades at $0.990 per $1 face. Its annualized spot rate (annual compounding) equals four times
+    its 3-month return, i.e. about 4.04%."**
+  answer: false
+  solution: |
+    False. The 3-month return is \(1/0.990 - 1 = 1.0101\%\). With annual compounding, the annualized rate is
+    \((1.010101)^4 - 1 = 4.10\%\), not \(4 \times 1.0101\% = 4.04\%\). Multiplying by 4 ignores compounding; the
+    correct formula is \(r_t = (1/P_t)^{1/t} - 1\) with \(t = 0.25\).
+  source: 'L5 s.11 data'
+  tags: [annualizing]
+
+- id: bonds-zero-coupon-17
+  type: multi
+  difficulty: 2
+  prompt: |
+    The 3-year discount factor is \(P_3 = 0.864\) (spot rate \(r_3 = 4.99\%\)). Which of the following correctly
+    compute the PV of a risk-free $100 received in 3 years? Select all that apply.
+  choices:
+    - '\(100 \times 0.864\)'
+    - '\(100/1.0499^3\)'
+    - '\(100/(1 + 3 \times 0.0499)\)'
+    - '\(100 \times 0.864^3\)'
+  answer: [0, 1]
+  solution: |
+    Both \(100 \times P_3 = 86.40\) and \(100/(1+r_3)^3 = 86.41\) (same up to rounding of \(r_3\)) are correct: the
+    discount factor already contains the compounding. Simple interest, \(100/1.1497 = 86.98\), ignores
+    compounding. Cubing the discount factor (64.50) compounds three times too often.
+  tags: [discount-factor, pv]

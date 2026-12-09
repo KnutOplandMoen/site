@@ -1,0 +1,380 @@
+- id: cases-tottenham-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A football club's working capital is \(-58\%\) of revenue (tickets are sold before the games are played).
+    Revenue grows from £120M last year to £126M this year. What is \(\Delta WC\) this year, in £ millions?
+    (Enter a negative number if working capital falls.)
+  answer: -3.48
+  unit: '£M'
+  tol: 0.01
+  solution: |
+    \(WC = -0.58 \times \text{Revenue}\), so
+    \[ \Delta WC = -0.58 \times (126 - 120) = -3.48. \]
+    Working capital *falls* by £3.48M. In \(FCF = \ldots - \Delta WC\) this **adds** £3.48M of cash: the new fans
+    prepay their tickets, so growth is partly financed by customers.
+  source: 'Case 1 assumption (WC = −58% of revenue)'
+  tags: [working-capital, tottenham]
+
+- id: cases-tottenham-02
+  type: tf
+  difficulty: 1
+  prompt: |
+    Because Tottenham's working capital is negative, a Tottenham that grows quickly needs **more** outside financing
+    than an otherwise identical club with zero working capital.
+  answer: false
+  solution: |
+    **False.** With \(WC = w \times \text{Revenue}\) and \(w<0\), growth makes \(\Delta WC < 0\), and
+    \(-\Delta WC > 0\) adds to free cash flow. Advance ticket sales finance the growth, so the club needs **less**
+    outside financing. The flip side: if revenue falls, the release reverses and drains cash.
+  tags: [working-capital, tottenham]
+
+- id: cases-tottenham-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Hypothetical club data for next year (£ millions): revenue 150 (this year: 140), EBITDA margin 24%, depreciation
+    10, capital expenditure 12, tax rate 30%, working capital \(= -58\%\) of revenue. Interest is ignored, as in the
+    case guidelines. What is next year's free cash flow, in £ millions?
+  answer: 22.0
+  unit: '£M'
+  tol: 0.05
+  solution: |
+    \(EBITDA = 0.24 \times 150 = 36\). \(\Delta WC = -0.58 \times (150-140) = -5.8\).
+    \[ FCF = (1-0.3)(36) + 0.3(10) - 12 - (-5.8) = 25.2 + 3.0 - 12 + 5.8 = 22.0. \]
+    Common mistakes: subtracting the full depreciation (it is non-cash, only its tax shield \(\tau\,Dep = 3\)
+    counts), or subtracting \(\Delta WC\) with the wrong sign (that gives 10.4).
+  tags: [free-cash-flow, working-capital, tottenham]
+
+- id: cases-tottenham-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In a hypothetical baseline, the year-5 free cash flow is £22M. After year 5, cash flows grow at 2% a year
+    forever. The discount rate is the case's 10.25%. What is the **present value today** (\(t=0\)) of the terminal
+    value, in £ millions?
+  answer: 166.98
+  unit: '£M'
+  tol: '0.5%'
+  solution: |
+    The terminal value sits at the end of year 5 and uses the year-6 cash flow:
+    \[ TV_5 = \frac{22 \times 1.02}{0.1025 - 0.02} = \frac{22.44}{0.0825} = 272.0. \]
+    Discount it 5 years: \(PV = 272.0 / 1.1025^5 = 272.0/1.6289 = 166.98\).
+    Using \(22/(r-g)\) (forgetting the growth to year 6) gives 163.7. Discounting 6 years gives 151.5. Not
+    discounting at all gives 272.
+  tags: [terminal-value, tottenham]
+
+- id: cases-tottenham-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Your DCF gives an enterprise value (PV of the projected free cash flows plus terminal value) of £250M for a
+    hypothetical club. The club has £20M of cash, £70M of debt and 14 million shares. Using the case's bridge
+    *Equity value = PV(cash flows) + cash − debt*, what is the value per share, in £?
+  answer: 14.29
+  unit: '£'
+  tol: 0.02
+  solution: |
+    \[ \text{Equity} = 250 + 20 - 70 = 200, \qquad \frac{200}{14} = \text{£}14.29 \text{ per share}. \]
+    Cash is added because the DCF values only the operations. Debt is subtracted because debtholders are paid
+    before shareholders.
+  tags: [equity-bridge, tottenham]
+
+- id: cases-tottenham-06
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Your baseline model values Tottenham at £14.29 per share. The stock trades at £13.80. Reasonable changes in
+    \(r\) (9%–11.5%) and \(g\) (1.5%–3.5%) move your estimate between about £11 and £22. Which conclusion is best?
+  choices:
+    - 'The stock is undervalued by about 3.5%; recommend buying it.'
+    - 'The stock is roughly fairly valued: the gap is small relative to the uncertainty in the model''s long-run assumptions.'
+    - 'The stock is overvalued, because the market price is below the DCF value.'
+    - 'Nothing can be said, because DCF values cannot be compared with market prices.'
+  answer: 1
+  solution: |
+    A 3.5% gap is far inside a range of £11–£22, so the honest conclusion is "**roughly fairly valued under these
+    assumptions**". A market price *below* the DCF value would mean undervalued, not overvalued. DCF values *are*
+    compared with prices: that is the whole point of Q1b. A good write-up would add that the market price may
+    already reflect the expected NPV of the stadium project.
+  tags: [equity-bridge, sensitivity, tottenham]
+
+- id: cases-tottenham-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    The case says the balance-sheet value of debt already includes the present value of the interest payments.
+    Therefore, if you subtract interest payments when computing the cash flows **and** then subtract debt to get
+    equity value, you count the cost of debt twice.
+  answer: true
+  solution: |
+    **True.** The value of debt *is* the PV of the promised interest and principal. Subtracting interest in the cash
+    flows and then also subtracting debt charges shareholders twice for the same claims. Value the unlevered
+    operating cash flows, then subtract debt once. (Interest tax shields come later, in the capital-structure
+    chapter; the case tells you to ignore them.)
+  tags: [equity-bridge, financing-flows, tottenham]
+
+- id: cases-tottenham-08
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following belong in the **incremental** cash flows of the new-stadium decision? Select all that apply.
+  choices:
+    - 'The construction cost of the stadium'
+    - 'The £3M already paid last year to architects for preliminary designs'
+    - 'Extra advance season-ticket sales for the larger stadium (the change in working capital)'
+    - 'Interest on the bank loan used to finance construction'
+    - 'Revenue lost while home games are played at a temporary venue during construction'
+    - 'The tax shield on the stadium''s depreciation'
+  answer: [0, 2, 4, 5]
+  solution: |
+    Include the capex (0), the working-capital change (2), the side effect / opportunity cost of games at a temporary
+    venue (4), and the depreciation tax shield (5). Exclude the architects' fees (1): they are **sunk**, paid whatever
+    you decide now. Exclude interest (3): it is a **financing** flow, and the discount rate takes care of the cost of
+    capital.
+  tags: [incremental-cash-flows, sunk-cost, tottenham]
+
+- id: cases-tottenham-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    If building the stadium has a positive NPV and signing the striker has a positive NPV, then doing both has an NPV
+    equal to the sum of the two NPVs.
+  answer: false
+  solution: |
+    **False** when the projects interact, as they do in the case: the striker raises revenue by 24% **if the stadium
+    is built**, more than he would in the old stadium. Then
+    \(\NPV(\text{both}) = \NPV(\text{stadium}) + \NPV(\text{striker}\mid\text{stadium})\), which differs from the sum
+    of the stand-alone NPVs. Value the combination directly, or value the second project *given* the first.
+  tags: [incremental-cash-flows, interactions, tottenham]
+
+- id: cases-tottenham-10
+  type: numeric
+  difficulty: 1
+  prompt: |
+    With the new stadium, hypothetical annual revenue is £200M. If healthy, the striker raises revenue by 24% (the
+    case's figure). Suppose the probability that he stays healthy is 80%, and that an injured striker adds nothing.
+    What is the **expected** extra revenue per year, in £ millions?
+  answer: 38.4
+  unit: '£M'
+  tol: 0.05
+  solution: |
+    \[ E[\Delta \text{Revenue}] = 0.8 \times 0.24 \times 200 + 0.2 \times 0 = 38.4. \]
+    NPV analysis discounts **expected** cash flows. Using the healthy-case 48 would overstate the striker's value.
+  tags: [expected-cash-flows, tottenham]
+
+- id: cases-tottenham-11
+  type: group
+  difficulty: 3
+  prompt: |
+    **A simplified stadium decision (hypothetical numbers, £ millions).** A new stadium costs 270 at \(t=0\) and
+    opens in year 1. It adds revenue of 60 in year 1, and this extra revenue grows at 2% a year forever. The extra
+    revenue has a 50% EBITDA margin. The tax rate is 30%. Ignore depreciation and maintenance capex. Working capital
+    is \(-58\%\) of revenue. The discount rate is 10.25%. All cash flows are at year-end.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the incremental operating cash flow in year 1, \((1-\tau)\,\Delta EBITDA\), **excluding** working capital?'
+      answer: 21.0
+      unit: '£M'
+      tol: 0.05
+      solution: |
+        \(\Delta EBITDA = 0.5 \times 60 = 30\); after tax \(0.7 \times 30 = 21.0\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the PV at \(t=0\) of these operating cash flows (growing at 2% forever)?'
+      answer: 254.55
+      unit: '£M'
+      tol: '0.5%'
+      solution: |
+        Growing perpetuity starting at \(t=1\):
+        \[ PV = \frac{21.0}{0.1025 - 0.02} = \frac{21.0}{0.0825} = 254.55. \]
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Now the working capital. What is the PV at \(t=0\) of all the cash released by working capital? (Year 1
+        releases 58% of the first year's extra revenue. Each later year releases 58% of that year's *increase* in
+        extra revenue.)
+      answer: 39.22
+      unit: '£M'
+      tol: '1%'
+      solution: |
+        Year 1: \(-\Delta WC_1 = 0.58 \times 60 = 34.8\), with PV \(34.8/1.1025 = 31.56\).
+        From year 2 on, the increase in extra revenue is \(60 \times 0.02 = 1.2\) in year 2, growing at 2%. So the
+        release is \(0.58 \times 1.2 = 0.696\) in year 2, growing at 2%. That is a growing perpetuity starting at
+        \(t=2\): its value at \(t=1\) is \(0.696/0.0825 = 8.436\), and its PV at \(t=0\) is \(8.436/1.1025 = 7.65\).
+        Total: \(31.56 + 7.65 = 39.22\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the stadium?'
+      answer: 23.76
+      unit: '£M'
+      tol: '2%'
+      solution: |
+        \[ \NPV = -270 + 254.55 + 39.22 = +23.76. \]
+        Build the stadium (under these assumptions).
+    - type: tf
+      difficulty: 2
+      prompt: 'In this example, an analyst who ignores working capital would reach the opposite decision.'
+      answer: true
+      solution: |
+        **True.** Without the working-capital releases, \(\NPV = -270 + 254.55 = -15.45 < 0\): reject. Fans'
+        prepayments are worth about £39M here and flip the decision. With negative working capital, getting
+        \(\Delta WC\) right is not a detail.
+  source: 'Original; Case 1 Q2a structure with case assumptions (r, WC)'
+  tags: [incremental-cash-flows, working-capital, growing-perpetuity, tottenham]
+
+- id: cases-tottenham-12
+  type: group
+  difficulty: 3
+  prompt: |
+    **Striker, stadium, or both? (hypothetical numbers, £ millions; ignore taxes and working capital for this
+    question).** Baseline revenue is 200 a year; with the new stadium it is 260 a year. A striker costs a transfer
+    fee of 25 at \(t=0\) plus wages of 8 a year for 3 years (years 1–3). If healthy (probability 80%), he raises
+    revenue by 5% in the old stadium or by 24% in the new one. The extra revenue has a 60% EBITDA margin. Stand-alone,
+    the stadium has an NPV of +10. The discount rate is 10.25%. The 3-year annuity factor at 10.25% is 2.4759.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Without the new stadium, what is the striker''s **expected** extra EBITDA per year, net of his wages?'
+      answer: -3.2
+      unit: '£M'
+      tol: 0.02
+      solution: |
+        \(0.8 \times 0.05 \times 200 \times 0.6 - 8 = 4.8 - 8 = -3.2\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of signing the striker **without** the stadium?'
+      answer: -32.92
+      unit: '£M'
+      tol: '1%'
+      solution: |
+        \(\NPV = -25 + (-3.2)(2.4759) = -25 - 7.92 = -32.92\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of signing the striker **given that the stadium is built**?'
+      answer: 29.35
+      unit: '£M'
+      tol: '1%'
+      solution: |
+        Expected extra EBITDA: \(0.8 \times 0.24 \times 260 \times 0.6 - 8 = 29.952 - 8 = 21.952\).
+        \(\NPV = -25 + 21.952 \times 2.4759 = -25 + 54.35 = 29.35\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of doing **both** (stadium and striker), relative to the baseline?'
+      answer: 39.35
+      unit: '£M'
+      tol: '1%'
+      solution: |
+        \(\NPV(\text{both}) = \NPV(\text{stadium}) + \NPV(\text{striker}\mid\text{stadium}) = 10 + 29.35 = 39.35\).
+        Adding the stand-alone NPVs would give \(10 - 32.92 = -22.92\), which is badly wrong.
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which alternative should the club choose?'
+      choices:
+        - 'Baseline (neither), because the striker alone destroys value'
+        - 'Stadium only (+10)'
+        - 'Striker only, because he raises revenue immediately'
+        - 'Both (+39.35)'
+      answer: 3
+      solution: |
+        The alternatives are mutually exclusive, so choose the highest NPV: **both** (+39.35) beats stadium only
+        (+10), neither (0) and striker only (−32.92). The striker is worth signing only together with the stadium.
+        That is the interaction the case is built around.
+  source: 'Original; Case 1 Q2a–c structure'
+  tags: [interactions, expected-cash-flows, mutually-exclusive, tottenham]
+
+- id: cases-tottenham-13
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A club must choose **one** of three mutually exclusive plans: Plan A, stadium only: NPV +£15M, IRR 14%. Plan B,
+    striker only: NPV +£4M, IRR 30%. Plan C, both: NPV +£12M, IRR 13%. The discount rate is 10.25%. Which plan should it choose?
+  choices:
+    - 'Plan B, because it has the highest IRR'
+    - 'Plan C, because doing more positive-NPV projects always adds value'
+    - 'Plan A, because it has the highest NPV'
+    - 'All three plans, because each has a positive NPV'
+  answer: 2
+  solution: |
+    Among **mutually exclusive** alternatives, pick the highest NPV: **Plan A**. IRR ignores scale, which is the
+    classic IRR pitfall. Here "both" is worth *less* than the stadium alone (a negative interaction, e.g. the striker's
+    wages exceed what he adds in the new stadium), so Plan C does not follow from A and B both being positive. You
+    cannot "do all three", because Plan C *is* A and B together.
+  tags: [mutually-exclusive, irr, tottenham]
+
+- id: cases-tottenham-14
+  type: tf
+  difficulty: 2
+  prompt: |
+    The terminal value \(TV_5 = FCF_6/(r-g)\) should be discounted by \((1+r)^6\), because \(FCF_6\) is received in
+    year 6.
+  answer: false
+  solution: |
+    **False.** The growing-perpetuity formula values a stream whose first payment is one period *after* the valuation
+    date. \(FCF_6/(r-g)\) is therefore a value **at the end of year 5**, and you discount it by \((1+r)^5\).
+  tags: [terminal-value, tottenham]
+
+- id: cases-tottenham-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In a hypothetical valuation, the PV of the free cash flows for years 1–5 is £60M and the terminal value at the end
+    of year 5 is £220M. The discount rate is 10.25%. What share of the enterprise value comes from the terminal value?
+    Answer in percent.
+  answer: 69.24
+  unit: '%'
+  tol: 0.3
+  solution: |
+    \(PV(TV) = 220/1.1025^5 = 135.06\). \(EV = 60 + 135.06 = 195.06\). Share \(= 135.06/195.06 = 69.2\%\).
+    Most of a going concern's value sits in the terminal value. That is why the choice of \(g\) (and \(r\)) needs a
+    justification and a sensitivity table.
+  tags: [terminal-value, sensitivity, tottenham]
+
+- id: cases-tottenham-16
+  type: open
+  difficulty: 2
+  prompt: |
+    Your model values Tottenham at £14.90 per share against a market price of £13.80. A teammate wants the write-up to
+    say "Tottenham is undervalued by 8%: buy". Write the two or three sentences you would put in the report instead,
+    and say what else you would check.
+  solution: |
+    Credit for:
+    - Saying the estimate is **within the uncertainty band**: plausible \(r\) and \(g\) give roughly £11–£22, so an 8%
+      gap is not evidence of mispricing. Conclusion: "approximately fairly valued under the baseline".
+    - Noting that the **terminal value is ~70% of value**, so the conclusion depends on long-run growth and margins.
+    - Asking what the **market price already includes**: if investors expect the stadium (or new signings), the price
+      includes part of those projects' NPV, so the baseline is not the right comparison.
+    - Checking the inputs: the equity bridge (cash, debt), the share count, and the working-capital treatment in the
+      terminal year.
+  tags: [equity-bridge, sensitivity, tottenham]
+
+- id: cases-tottenham-17
+  type: tf
+  difficulty: 3
+  prompt: |
+    A club with working capital of −58% of revenue whose revenue is **falling** suffers a cash drain from working
+    capital, even if its EBITDA stays constant.
+  answer: true
+  solution: |
+    **True.** \(\Delta WC = -0.58\,(\text{Revenue}_t - \text{Revenue}_{t-1}) > 0\) when revenue falls, so
+    \(-\Delta WC < 0\). Fewer prepaid tickets come in while the club still has to play the games already sold. The
+    fan financing "is repaid". The same reversal happens when a project's extra revenue ends (e.g., the striker
+    leaves).
+  tags: [working-capital, tottenham]
+
+- id: cases-tottenham-18
+  type: mcq
+  difficulty: 1
+  prompt: 'Per the case guidelines, how do you get from the PV of the club''s cash flows to the value of its equity?'
+  choices:
+    - 'Equity = PV(cash flows) − cash + debt'
+    - 'Equity = PV(cash flows) + cash − debt'
+    - 'Equity = PV(cash flows) − debt − PV(interest payments)'
+    - 'Equity = PV(cash flows), because cash and debt cancel out'
+  answer: 1
+  solution: |
+    **Equity = PV(cash flows) + cash − debt.** The DCF values the operations; cash is an extra non-operating asset;
+    debtholders' claims come first. Subtracting PV(interest) on top of debt double-counts, because the debt value
+    already includes it. Cash and debt do not cancel in general.
+  tags: [equity-bridge, tottenham]

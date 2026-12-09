@@ -1,0 +1,244 @@
+title: 'Chapter 0 exam: The Principles of Finance'
+minutes: 30
+instructions: |
+  Closed book, calculator allowed. 100 points, about 30 minutes. Question 1 is a True/False block: state True or
+  False **and** give a one- or two-sentence explanation. The explanation earns most of the points.
+questions:
+  - id: introduction-exam-01
+    type: group
+    prompt: |
+      **True or False? Briefly explain or qualify your answer.** (8 statements, 5 points each)
+    parts:
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"If two projects have the same expected cash flows on the same dates, they must have the same NPV."**
+        answer: false
+        solution: |
+          False. NPV also depends on the **discount rate**, which includes a risk premium (safe > risky). If one
+          project's cash flows are riskier, investors require a higher \(r\) for it, so its NPV is lower even with
+          identical expected cash flows.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"A risk-averse investor is willing to pay exactly $1,000 today for a ticket that pays, today, $2,000 or
+          $0 with equal probability."**
+        answer: false
+        solution: |
+          False. The ticket's expected value is $1,000, but a risk-averse investor prefers a sure $1,000 to a risky
+          payoff with the same expected value. They would pay **less** than $1,000. Paying exactly the expected
+          value describes a risk-neutral investor.
+      - type: tf
+        points: 5
+        difficulty: 1
+        prompt: |
+          **"If the interest rate is positive, receiving $500 today and $500 in one year is worth more than receiving
+          $1,000 in one year."**
+        answer: true
+        solution: |
+          True. Both total $1,000, but in the first option $500 arrives earlier. Its PV is
+          \(500 + 500/(1+r)\), which is greater than \(1{,}000/(1+r)\) because \(500 > 500/(1+r)\) whenever \(r > 0\).
+          Today > tomorrow.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"Bank A pays 3% on one-year deposits while Bank B lends for one year at 2.5%. Both are riskless. These
+          rates are consistent with no arbitrage."**
+        answer: false
+        solution: |
+          False. Borrow from B at 2.5% and deposit at A at 3%. Per $1 you earn \(1.03 - 1.025 = \$0.005\) in a year,
+          with no money down and no risk. That is an arbitrage. Competition would push A's deposit rate down
+          and/or B's lending rate up.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"If a firm undertakes two projects whose cash flows do not affect each other, the NPV of doing both
+          equals the sum of the two projects' NPVs."**
+        answer: true
+        solution: |
+          True. This is **value additivity** (L1 s.24; L8 s.7). It follows from no arbitrage: the combined cash
+          flows are just the sum of the two streams, so their value must be the sum of the two values. (If the
+          projects interact, for example through shared costs or cannibalization, use the incremental cash flows
+          instead.)
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"Because financial markets are competitive and free of arbitrage, all assets must offer the same expected
+          return."**
+        answer: false
+        solution: |
+          False. No arbitrage requires *identical* cash flows to have identical prices. It does not equalize expected
+          returns across assets with different risks. Because investors are risk averse, riskier assets must offer
+          **higher** expected returns (a risk premium). Historically, small stocks averaged about 17.6% and T-bills
+          about 3.3% (L1 s.35).
+      - type: tf
+        points: 5
+        difficulty: 1
+        prompt: |
+          **"Choosing whether to pay for a new plant by issuing bonds or by issuing shares is a capital-budgeting
+          decision."**
+        answer: false
+        solution: |
+          False. Capital budgeting (investment) decides **which projects** to undertake. How to pay for them is the
+          **financing** decision (Part B: stocks, bonds, capital structure).
+      - type: tf
+        points: 5
+        difficulty: 1
+        prompt: |
+          **"If inflation is expected to be zero forever, an investor should be indifferent between $100 today and
+          $100 in five years."**
+        answer: false
+        solution: |
+          False. Money today can be invested to earn a positive real return, and people are impatient. With
+          \(r > 0\), \(\$100/(1+r)^5 < \$100\), so time value exists even with zero inflation. "It depends on the
+          discount rate", and only at \(r = 0\) would the two be equal.
+
+  - id: introduction-exam-02
+    type: group
+    prompt: |
+      **No arbitrage and value additivity (20 points).** In the Treasury market, a riskless claim to $1 in one year
+      costs $0.96 today and a riskless claim to $1 in two years costs $0.91 today. A riskless bond B pays $50 in year 1
+      and $1,050 in year 2.
+    parts:
+      - type: numeric
+        points: 8
+        difficulty: 2
+        prompt: 'What is the no-arbitrage price of bond B today (in $, 2 decimals)?'
+        answer: 1003.5
+        unit: '$'
+        tol: 0.05
+        solution: |
+          Bond B is 50 one-year claims plus 1,050 two-year claims:
+          \[ P_B = 50 \times 0.96 + 1{,}050 \times 0.91 = 48 + 955.50 = \$1{,}003.50. \]
+      - type: mcq
+        points: 6
+        difficulty: 2
+        prompt: 'Bond B actually trades at $995. Which trade is an arbitrage?'
+        choices:
+          - Sell bond B; buy 50 one-year and 1,050 two-year claims
+          - Buy bond B; sell 50 one-year and 1,050 two-year claims
+          - Buy bond B and hold it, since it is underpriced
+          - None, since all the securities are riskless
+        answer: 1
+        solution: |
+          B is **underpriced** ($995 < $1,003.50). Buy it and sell the replicating claims. B's payments ($50 and
+          $1,050) exactly cover what you owe on the claims you sold, so all future cash flows cancel. Merely
+          holding B is a good investment but not an arbitrage, because it requires money down. The first choice
+          would lose money.
+      - type: numeric
+        points: 6
+        difficulty: 1
+        prompt: 'What is the riskless profit today per bond from that trade (in $, 2 decimals)?'
+        answer: 8.5
+        unit: '$'
+        tol: 0.02
+        solution: |
+          You receive $1,003.50 from selling the claims and pay $995 for B: **$8.50** per bond today, with no future
+          obligations.
+
+  - id: introduction-exam-03
+    type: group
+    prompt: |
+      **Risk aversion and the discount rate (20 points).** A project pays in one year either $10,000 (probability
+      50%) or $4,000 (probability 50%). The one-year risk-free rate is 4%. Investors require an expected return of
+      12% on investments with this project's risk.
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'What is the expected payoff in one year (in $)?'
+        answer: 7000
+        unit: '$'
+        tol: 1
+        solution: |
+          \(0.5 \times 10{,}000 + 0.5 \times 4{,}000 = \$7{,}000\).
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'What would the payoff be worth today if it were discounted at the risk-free rate (in $, 2 decimals)?'
+        answer: 6730.77
+        unit: '$'
+        tol: 0.5
+        solution: |
+          \(7{,}000/1.04 = \$6{,}730.77\). This is what a **risk-neutral** investor would pay.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the project''s value today using the 12% required return (in $, 2 decimals)?'
+        answer: 6250
+        unit: '$'
+        tol: 0.5
+        solution: |
+          \(7{,}000/1.12 = \$6{,}250.00\). Discount rate = risk-free rate (4%) + risk premium (8%).
+      - type: mcq
+        points: 5
+        difficulty: 2
+        prompt: 'Why is the value in the previous part lower than the value at the risk-free rate?'
+        choices:
+          - Because the expected payoff is lower than $7,000 once risk is considered
+          - Because investors are risk averse and must be compensated with a higher expected return for bearing risk
+          - Because of inflation
+          - Because no-arbitrage requires risky payoffs to be discounted at the market's average return
+        answer: 1
+        solution: |
+          The expected payoff is still $7,000. What changes is the discount rate. Risk-averse investors pay less
+          for a risky payoff than for a sure one with the same expected value. A lower price means a higher
+          expected return, which is the risk premium. Inflation is not involved, since both rates are in the same
+          (nominal) units. No arbitrage does not dictate the size of the premium.
+
+  - id: introduction-exam-04
+    type: group
+    prompt: |
+      **Users of finance (20 points).**
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: |
+          A couple borrows $30,000 today to buy a car. They repay in a single payment in two years. The loan rate is 5%
+          per year, compounded annually. How much do they repay (in $)?
+        answer: 33075
+        unit: '$'
+        tol: 1
+        solution: |
+          \(30{,}000 \times 1.05^2 = 30{,}000 \times 1.1025 = \$33{,}075\). Borrowing moves future income to today
+          at the market's exchange rate between dates.
+      - type: mcq
+        points: 5
+        difficulty: 2
+        prompt: |
+          A pension fund must decide how much of its assets to hold in stocks versus long-term bonds, given
+          liabilities due in 20–30 years. Which parts of the course are most directly relevant?
+        choices:
+          - Only Part A (NPV of the fund's liabilities)
+          - Bonds and bond risk (duration matching) and Part C (portfolio choice and risk premia)
+          - Only the startups chapter
+          - Capital budgeting (payback and IRR)
+        answer: 1
+        solution: |
+          The fund must manage the interest-rate risk of long-dated liabilities (duration, immunization:
+          [Bond risk](/ch/bond-risk/)). It must also choose a risk/return mix of stocks and bonds
+          ([Portfolios](/ch/portfolios/), [CAPM](/ch/capm/)). NPV is the starting tool, but by itself it does not
+          answer the allocation question.
+      - type: open
+        points: 10
+        difficulty: 2
+        prompt: |
+          The syllabus lists "incentives for crowdsourcing and collaboration" as a principle of finance. Give **one**
+          example of how market prices crowdsource information, and **one** example of a financial contract that
+          aligns the incentives of two parties who collaborate. (3–5 sentences.)
+        solution: |
+          Credit for:
+          - **Crowdsourcing (5 pts):** market prices (interest rates, stock prices) aggregate the information and
+            preferences of many participants. Interest rates reflect a "consensus" discount rate of savers and
+            borrowers (L1 s.21). Traders who spot a mispricing profit by trading on it, which pushes the price toward
+            the right value and makes arbitrage nearly nonexistent.
+          - **Incentives (5 pts):** any well-explained example. VC **staged financing** gives the VC the option to stop
+            and keeps the founder working toward milestones. **Convertible preferred** stock protects the VC in bad
+            outcomes while sharing upside. **Covenants** protect lenders against risk shifting. Equity shares give
+            managers and founders a stake in value creation.

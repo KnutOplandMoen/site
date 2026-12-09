@@ -1,0 +1,444 @@
+- id: forwards-futures-forward-pricing-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A non-dividend-paying stock trades at $40. The risk-free rate is 6% per year (annual compounding). What is the
+    no-arbitrage forward price for delivery in one year? Answer in $, to 2 decimals.
+  answer: 42.40
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \[ F_{0,1} = S_0(1+r)^T = 40 \times 1.06 = \$42.40 \]
+  tags: [forward-price]
+
+- id: forwards-futures-forward-pricing-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    An asset with no income and no storage cost trades at $75. The risk-free rate is 5% per year, annually
+    compounded. What is the forward price for delivery in three years? Answer in $, to 2 decimals.
+  answer: 86.82
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \[ F_{0,3} = 75 \times 1.05^3 = 75 \times 1.157625 = \$86.82 \]
+  tags: [forward-price]
+
+- id: forwards-futures-forward-pricing-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Gold (assume no storage cost) trades at $1,200 per ounce. The **continuously compounded** risk-free rate is 4% per
+    year. What is the no-arbitrage forward price for delivery in nine months? Answer in $, to 2 decimals.
+  answer: 1236.55
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \(T = 9/12 = 0.75\) years:
+    \[ F_{0,T} = S_0 e^{rT} = 1{,}200 \times e^{0.04 \times 0.75} = 1{,}200 \times e^{0.03} = 1{,}200 \times 1.030455 = \$1{,}236.55 \]
+  source: 'L16 s.29 (continuous version)'
+  tags: [forward-price, continuous]
+
+- id: forwards-futures-forward-pricing-04
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A commodity (no storage cost) trades at $80. The risk-free rate is 6% APR **compounded monthly**. What is the
+    forward price for delivery in **five months**? Answer in $, to 2 decimals.
+  answer: 82.02
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Per-month rate \(= 6\%/12 = 0.5\%\) and \(T = 5\) months:
+    \[ F = 80 \times 1.005^5 = 80 \times 1.025251 = \$82.02 \]
+    Common errors: \(80 \times 1.06 = 84.80\) (treats five months as a year), or \(80 \times 1.06^{5/12}\) (treats
+    the APR as an effective annual rate; this gives 81.96).
+  source: 'Like L16 s.35 (APR converted to a per-period rate)'
+  tags: [forward-price, compounding]
+
+- id: forwards-futures-forward-pricing-05
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Oil trades at $60 today. The risk-free rate is 2% per six-month period, and there are no storage costs. Analysts
+    widely expect oil to be at $70 in six months. What is the no-arbitrage forward price for delivery in six months?
+  choices:
+    - '$70.00'
+    - '$61.20'
+    - '$71.40'
+    - '$68.63'
+  answer: 1
+  solution: |
+    \(F = S_0(1+r)^T = 60 \times 1.02 = \$61.20\). The forward is set by arbitrage, not by expectations: anyone can
+    borrow $60, buy a barrel and carry it, which delivers oil in six months for $61.20.
+    - $70 is the expected spot price, which does not enter the formula.
+    - $71.40 \(= 70 \times 1.02\) compounds the expectation.
+    - $68.63 \(= 70/1.02\) discounts the expectation. That is a PV, not a forward price.
+  source: 'Like L16 s.35'
+  tags: [forward-price, expectations]
+
+- id: forwards-futures-forward-pricing-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    If investors expect the price of copper to rise sharply over the next year, the one-year copper forward price must
+    be higher than \(S_0(1+r)\).
+  answer: false
+  solution: |
+    False. The forward price is pinned down by the cost of carry, \(F_{0,T} = S_0(1+r)^T\), and does not depend on
+    expectations. Any other price allows a riskless arbitrage. Expectations matter **only through today's spot
+    price \(S_0\)**: if investors expect a rise, they bid up \(S_0\) until copper offers its normal required return.
+  source: 'L16 s.35'
+  tags: [expectations]
+
+- id: forwards-futures-forward-pricing-07
+  type: tf
+  difficulty: 1
+  prompt: |
+    For an asset with no dividends and no storage costs, the no-arbitrage forward price is above today's spot price
+    whenever the risk-free rate is positive.
+  answer: true
+  solution: |
+    True. \(F_{0,T} = S_0(1+r)^T > S_0\) when \(r > 0\) and \(T > 0\). The gap is the interest cost of carrying the
+    asset to \(T\), not a forecast that the price will rise. Hence the slide's banner: spot price ≠ forward price.
+  source: 'L16 s.29'
+  tags: [forward-price]
+
+- id: forwards-futures-forward-pricing-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A stock trades at \(S_0 = \$50\), the one-year risk-free rate is 5%, and the market quotes a one-year forward at
+    $54. Which strategy is an arbitrage?
+  choices:
+    - 'Go long the forward, short-sell the stock and lend the $50 proceeds at 5%'
+    - 'Go short the forward, borrow $50 at 5% and buy the stock'
+    - 'Go short the forward and short-sell the stock'
+    - 'Go long the forward and buy the stock with borrowed money'
+  answer: 1
+  solution: |
+    Fair price \(= 50 \times 1.05 = \$52.50 < \$54\), so the forward is **too expensive**. **Sell it** and buy the
+    cheap replicating portfolio (borrow $50, buy the stock). At \(T\): deliver the stock for $54 and repay $52.50,
+    profit **$1.50**, with zero cost today.
+    - The first choice is the reverse trade, the right one if the forward were **too cheap**. Here it loses $1.50.
+    - Short forward plus short stock is a doubled bet on a falling price, not a hedge.
+    - Long forward plus long stock is a doubled bet on a rising price.
+  source: 'L16 s.31–32'
+  tags: [arbitrage]
+
+- id: forwards-futures-forward-pricing-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Same stock (\(S_0 = \$50\), \(r = 5\%\), \(T = 1\)), but the one-year forward is now quoted at $51. Which set of
+    positions locks in a riskless profit, and how large is it at \(T\)?
+  choices:
+    - 'Short forward, borrow $50, buy stock; profit $1.00'
+    - 'Long forward, short-sell stock, lend $50; profit $1.50'
+    - 'Long forward, short-sell stock, keep the $50 in cash; profit $1.00'
+    - 'Short forward, borrow $50, buy stock; profit $1.50'
+  answer: 1
+  solution: |
+    Fair price $52.50 > $51, so the forward is **too cheap**: buy it, and sell the replicating portfolio (short the
+    stock, lend the proceeds). At \(T\) the loan pays $52.50, you buy the stock for $51 under the forward and return
+    it. Profit \(= 52.50 - 51 = \$1.50\).
+    - Keeping the $50 in cash instead of lending it earns only \(50 - 51 = -\$1\). The interest is essential.
+    - The short-forward trades go in the wrong direction.
+  source: 'L16 s.33–34'
+  tags: [arbitrage]
+
+- id: forwards-futures-forward-pricing-10
+  type: group
+  difficulty: 2
+  prompt: |
+    A non-dividend-paying stock trades at $120. The one-year risk-free rate is 4% (annual compounding). A dealer quotes
+    a one-year forward price of $128.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the no-arbitrage forward price? (in $)'
+      answer: 124.80
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(F_{0,1} = 120 \times 1.04 = \$124.80\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'What position should the arbitrageur take in the forward contract?'
+      choices:
+        - 'Long, because the forward is cheap'
+        - 'Short, because the forward is expensive'
+        - 'Long, because investors expect the stock to rise'
+        - 'No position: a $3.20 gap is within normal market noise'
+      answer: 1
+      solution: |
+        The quote ($128) exceeds the fair price ($124.80), so the forward is overpriced: **sell (short)** it, and
+        buy the synthetic forward (borrow $120 and buy the stock).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the net cash flow **today** of the complete arbitrage strategy (forward + stock + loan)? (in $)'
+      answer: 0
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Short forward: $0. Buy stock: −$120. Borrow: +$120. Total **$0**. No capital outlay is the second
+        defining feature of an arbitrage.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the riskless profit at maturity, per share? (in $)'
+      answer: 3.20
+      unit: '$'
+      tol: 0.01
+      solution: |
+        | Position | Today | At \(T\) |
+        |---|---:|---:|
+        | Short forward | 0 | \(128 - S_T\) |
+        | Buy stock | −120 | \(S_T\) |
+        | Borrow | +120 | −124.80 |
+        | **Total** | **0** | **3.20** |
+
+        Profit \(= 128 - 124.80 = \$3.20\), whatever \(S_T\) is.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the dealer is willing to trade the forward on 1,000 shares, what is the total profit at maturity? (in $)'
+      answer: 3200
+      unit: '$'
+      tol: 1
+      solution: |
+        \(1{,}000 \times 3.20 = \$3{,}200\). Arbitrageurs scale up until their trading pushes the forward price down
+        (and the spot price up) to the fair level.
+  source: 'Like L16 s.31–32'
+  tags: [arbitrage, table]
+
+- id: forwards-futures-forward-pricing-11
+  type: group
+  difficulty: 3
+  prompt: |
+    An index fund share (assume no dividends) trades at $250. The **continuously compounded** risk-free rate is 3% per
+    year. A counterparty offers a six-month forward at $250.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage six-month forward price? (in $, 2 decimals)'
+      answer: 253.78
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(F = 250 \times e^{0.03 \times 0.5} = 250 \times e^{0.015} = 250 \times 1.015113 = \$253.78\).
+    - type: multi
+      difficulty: 3
+      prompt: 'Which positions make up the arbitrage? Select all that apply.'
+      choices:
+        - 'Long the forward at $250'
+        - 'Short the forward at $250'
+        - 'Short-sell one share today for $250'
+        - 'Buy one share today with borrowed money'
+        - 'Lend the $250 short-sale proceeds at the risk-free rate for six months'
+      answer: [0, 2, 4]
+      solution: |
+        The quoted forward ($250) is **below** fair ($253.78), so the forward is cheap: buy it, and sell the
+        replicating portfolio. That means short the share and lend the proceeds (reverse cash-and-carry). Buying
+        the share with borrowed money and shorting the forward is the trade for an *expensive* forward.
+    - type: numeric
+      difficulty: 3
+      prompt: 'How much does the lending position pay back in six months? (in $, 2 decimals)'
+      answer: 253.78
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(250 \times e^{0.015} = \$253.78\). This is exactly the fair forward price, which is why the replicating
+        portfolio "short spot + lend" is a synthetic **short** forward at $253.78.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the riskless profit per share at maturity? (in $, 2 decimals)'
+      answer: 3.78
+      unit: '$'
+      tol: 0.01
+      solution: |
+        At \(T\): receive $253.78 from the loan, pay $250 under the long forward for one share, and return that share
+        to close the short. Profit \(= 253.78 - 250 = \$3.78\), independent of \(S_T\).
+        Note that the arbitrage exists even though the forward is quoted at today's spot price. A forward equal to
+        spot is too cheap when \(r > 0\).
+  tags: [arbitrage, continuous]
+
+- id: forwards-futures-forward-pricing-12
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $40, the one-year risk-free rate is 6%, and a one-year forward is quoted at $44. An arbitrageur
+    wants to receive the entire riskless profit **today** rather than at maturity (with all positions netting to zero
+    at maturity). How much can she pocket today? Answer in $, to 2 decimals.
+  answer: 1.51
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Fair forward \(= 40 \times 1.06 = \$42.40 < \$44\): short the forward and buy the stock with borrowed money.
+    At maturity she will receive exactly $44 for the share, so she can borrow \(44/1.06 = \$41.5094\) today and repay
+    $44 at maturity. She spends $40 on the stock and pockets
+    \[ 41.5094 - 40 = \$1.51 \]
+    This equals the PV of the maturity profit: \((44 - 42.40)/1.06 = 1.60/1.06 = \$1.51\).
+  source: 'Extension of L16 s.31–32'
+  tags: [arbitrage]
+
+- id: forwards-futures-forward-pricing-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    In the arbitrage strategy that exploits an overpriced forward, the arbitrageur's final profit is larger if the
+    spot price at maturity turns out to be high.
+  answer: false
+  solution: |
+    False. The short forward pays \(F^{mkt} - S_T\) and the carried asset is worth \(S_T\), so the \(S_T\) terms
+    **cancel**. The profit is \(F^{mkt} - S_0(1+r)^T\) no matter what \(S_T\) is. That is the "no risk" part of the
+    definition of an arbitrage.
+  source: 'L16 s.30–32'
+  tags: [arbitrage]
+
+- id: forwards-futures-forward-pricing-14
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A non-dividend-paying stock trades at $50, and its correctly priced (no-arbitrage) one-year forward price is $52.
+    What one-year risk-free rate does this imply? Answer in percent.
+  answer: 4
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \(52 = 50(1+r) \Rightarrow 1 + r = 1.04 \Rightarrow r = 4\%\).
+  tags: [forward-price]
+
+- id: forwards-futures-forward-pricing-15
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The no-arbitrage two-year forward price of a non-dividend-paying stock is $110.25, and the risk-free rate is 5% per
+    year (annual compounding). What is the stock's spot price today, in $?
+  answer: 100
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \(S_0 = F_{0,2}/(1+r)^2 = 110.25/1.1025 = \$100\).
+  tags: [forward-price]
+
+- id: forwards-futures-forward-pricing-16
+  type: open
+  difficulty: 2
+  prompt: |
+    A classmate says: "Oil is $100 today but everyone expects $150 in three months, so the three-month forward price
+    should be about $150." Using the lecture's argument, explain why this is wrong and what the forward price must be
+    (risk-free rate 4% APR compounded quarterly, no storage cost).
+  solution: |
+    Model answer:
+    - **Homemade forward:** borrow $100 at 1% per quarter, buy a barrel today and store it, then repay $101 in three
+      months. That delivers oil at \(T\) for $101 with no money down, exactly what a forward does.
+    - Therefore \(F = S_0(1+r)^T = 100 \times 1.01 = \$101\). At any other price there is an arbitrage. At $150 you
+      would sell forward and carry a barrel, earning $49 riskless.
+    - **Expectations enter only through \(S_0\):** if the market truly expected $150, holding oil would offer a 50%
+      quarterly return, and buyers would bid up today's price until oil offered only its required return.
+    - So \(F \ne \E[S_T]\) in general. The forward price reflects the cost of carry, not a forecast.
+  source: 'L16 s.35'
+  tags: [expectations, concept]
+
+- id: forwards-futures-forward-pricing-17
+  type: multi
+  difficulty: 2
+  prompt: |
+    For a non-dividend-paying stock, which of the following directly affect its no-arbitrage forward price? Select all
+    that apply.
+  choices:
+    - 'Today''s stock price'
+    - 'The risk-free interest rate'
+    - 'The time to delivery'
+    - 'The expected stock price at delivery'
+    - 'The stock''s CAPM beta'
+  answer: [0, 1, 2]
+  solution: |
+    \(F_{0,T} = S_0(1+r)^T\) depends only on \(S_0\), \(r\) and \(T\). The expected future price and the beta affect
+    the **expected return** on the stock, which is already reflected in \(S_0\). They do not enter the forward
+    price separately, because the replicating portfolio is financed at the risk-free rate.
+  tags: [forward-price, expectations]
+
+- id: forwards-futures-forward-pricing-18
+  type: numeric
+  difficulty: 2
+  prompt: |
+    *(Optional appendix material.)* A stock trades at $60 and pays a known dividend of $2 that the buyer of the stock
+    receives right now (time 0). The one-year risk-free rate is 5%. Using the lecture's appendix formula, what is the
+    one-year forward price? Answer in $, to 2 decimals.
+  answer: 60.90
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \[ F_{0,T} = (S_0 - D_0)(1+r)^T = (60 - 2) \times 1.05 = 58 \times 1.05 = \$60.90 \]
+    Buying the stock and collecting the dividend costs only $58 net, so the replicating portfolio borrows $58. The
+    dividend **lowers** the forward price (compare \(60 \times 1.05 = 63\)), because the forward holder does not
+    receive it.
+  source: 'L16 s.57 (optional)'
+  tags: [optional, dividends]
+
+- id: forwards-futures-forward-pricing-19
+  type: numeric
+  difficulty: 2
+  prompt: |
+    *(Optional appendix material.)* Gold trades at $1,900/oz. Storing one ounce for a year costs $20, paid today. The
+    one-year risk-free rate is 4%. What is the one-year forward price per ounce? Answer in $, to 2 decimals.
+  answer: 1996.80
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \[ F_{0,T} = (S_0 + U_0)(1+r)^T = (1{,}900 + 20) \times 1.04 = 1{,}920 \times 1.04 = \$1{,}996.80 \]
+    Carrying physical gold costs the price plus storage, both financed at \(r\). Storage costs **raise** the forward
+    price.
+  source: 'L16 s.58 (optional)'
+  tags: [optional, storage]
+
+- id: forwards-futures-forward-pricing-20
+  type: tf
+  difficulty: 2
+  prompt: |
+    When a forward is overpriced, arbitrage activity itself tends to remove the mispricing: arbitrageurs sell forwards
+    and buy the underlying, which pushes the forward price down and the spot price up.
+  answer: true
+  solution: |
+    True. Selling pressure lowers \(F\) and buying pressure raises \(S_0\) until \(F = S_0(1+r)^T\). As the slide puts
+    it, the very fact that investors take advantage of an arbitrage makes it disappear. That is why the formula can
+    be used to price forwards.
+  source: 'L16 s.30'
+  tags: [arbitrage]
+
+- id: forwards-futures-forward-pricing-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A non-dividend-paying stock trades at $100 and the risk-free rate is 5% per year (annual compounding). A dealer
+    quotes a one-year forward at $105 and a two-year forward at $112. Which statement is correct?
+  choices:
+    - 'Both forwards are correctly priced, because forward prices rise with maturity.'
+    - 'The one-year forward is overpriced; short it, borrow $100 for one year and buy the stock. Profit $1.75 at year 1.'
+    - 'The two-year forward is overpriced; short it, borrow $100 for two years and buy the stock. Profit $1.75 at year 2.'
+    - 'The two-year forward is underpriced; go long it, short the stock and lend $100. Profit $7.00 at year 2.'
+  answer: 2
+  solution: |
+    Fair prices: \(F_{0,1} = 100 \times 1.05 = 105\) (correct) and \(F_{0,2} = 100 \times 1.05^2 = 110.25\). The
+    two-year quote of $112 is **too high** by $1.75. Short the two-year forward and carry a share financed with a
+    two-year loan (repay $110.25). Profit \(112 - 110.25 = \$1.75\) at year 2.
+    - Forward prices should rise with maturity, but only at the risk-free rate.
+    - The one-year forward is fair.
+    - $7 \(= 112 - 105\) compares the wrong numbers, and the direction is wrong too.
+  tags: [arbitrage, term]
+
+- id: forwards-futures-forward-pricing-22
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In the lecture's replication table, Portfolio 2 is "buy the underlying at \(S_0 = \$50\) and borrow $50 at 5% for
+    one year". What is Portfolio 2's value at maturity if the spot price then is \(S_T = \$45\)? (in $, negative if a
+    loss)
+  answer: -7.5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Value \(= S_T - S_0(1+r)^T = 45 - 52.50 = -\$7.50\). This equals the payoff of a long forward at $52.50, which is
+    why the replicating portfolio pins the forward price at $52.50.
+  source: 'L16 s.29; L20 s.36'
+  tags: [replication]

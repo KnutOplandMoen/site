@@ -1,0 +1,278 @@
+title: 'Chapter 14 exam: Options I — Payoffs and Strategies'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed. Ignore the time value of option premiums (lecture convention) unless told
+  otherwise. Show your reasoning: for True/False items, the explanation earns most of the credit.
+questions:
+  - id: options-exam-01
+    type: group
+    prompt: |
+      **Question 1 (24 points).** True or false? Briefly explain or qualify.
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: 'The holder of a European put can exercise it as soon as the stock falls below the strike.'
+        answer: false
+        solution: |
+          False. A **European** option can be exercised only **on** the expiration date. Early exercise is a feature of
+          American options. (The style has nothing to do with where the option trades.)
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: 'If you write a put, the most you can lose is the premium you received.'
+        answer: false
+        solution: |
+          False. The premium is the writer's maximum **gain**. If the stock collapses, the writer must buy at \(K\) an
+          asset worth \(S_T\). The maximum loss is \(K - P\) (at \(S_T = 0\)). It is the **buyer** whose loss is
+          capped at the premium.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          A producer can structure a collar that costs nothing upfront, but it then gives up all gains above the
+          strike of the written call.
+        answer: true
+        solution: |
+          True. Choose the call strike so that the call premium received equals the put premium paid (a zero-cost
+          collar). Above the call strike the short call offsets the asset's gains (up + down = flat), so the payoff is
+          capped there.
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: 'A long straddle makes its largest loss if the stock price ends exactly at the strike.'
+        answer: true
+        solution: |
+          True. At \(S_T = K\) both the call and the put expire worthless, so the loss is the whole premium
+          \(C + P\). The straddle is a volatility bet: it needs a large move in either direction.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: 'An oil exporter that buys call options on oil is hedging its oil-price exposure.'
+        answer: false
+        solution: |
+          False. An exporter is naturally **long** oil. Calls pay off when prices **rise**, when the exporter is
+          already doing well, so they **add** exposure (speculation). The hedge is a **put** (floor), a collar, or a
+          short forward.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          The equity of a levered firm is like a put option on the firm's assets with strike equal to the face value
+          of its debt.
+        answer: false
+        solution: |
+          False. Equity pays \(\max(V_T - F, 0)\): a **call** on the firm's assets with strike = face value of debt
+          (limited liability floors it at zero). The **put** appears in the debt: risky debt = safe bond − put.
+
+  - id: options-exam-02
+    type: group
+    prompt: |
+      **Question 2 (25 points): Hedging silver.** Argent Mining will produce 1 million ounces of silver next year
+      and sell them at the market price then. One-year options on silver (per ounce) trade at:
+
+      | Option | Strike | Premium |
+      |---|---:|---:|
+      | Put | \$22 | \$1.50 |
+      | Put | \$24 | \$2.60 |
+      | Call | \$28 | \$1.10 |
+      | Call | \$30 | \$0.60 |
+
+      Ignore interest. "Net" means after option premiums.
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'Argent buys the \$24 puts on its whole output. What is its net floor price per ounce? Answer in dollars.'
+        answer: 21.4
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Protective put: payoff \(\max(S_T, 24)\); net floor \(24 - 2.60 = \$21.40\).
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'With the \$24 puts only, what is Argent''s net revenue per ounce if silver ends at \$32? Answer in dollars.'
+        answer: 29.4
+        unit: '$'
+        tol: 0.01
+        solution: |
+          The puts expire worthless: \(32 - 2.60 = \$29.40\). Argent keeps the upside minus the insurance premium.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: |
+          Instead, Argent buys the \$24 puts and writes the \$28 calls (a collar). What is the net cost of the options
+          per ounce? Answer in dollars.
+        answer: 1.5
+        unit: '$'
+        tol: 0.01
+        solution: |
+          \(2.60 - 1.10 = \$1.50\). The call premium finances part of the put.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'With the collar, what is Argent''s total net revenue if silver ends at \$32? Answer in $ millions.'
+        answer: 26.5
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          Payoff capped at the call strike: \(\min(\max(32, 24), 28) = 28\). Net \(28 - 1.50 = 26.50\) per ounce,
+          \(\times\) 1M oz \(= \$26.5\)M (vs \$29.4M with the puts only: that is the upside given up).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: |
+          A jewelry maker must **buy** silver next year. It buys the \$30 calls. What is its maximum all-in cost per
+          ounce? Answer in dollars.
+        answer: 30.6
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Short exposure + call = cap: the cost never exceeds \(K + C = 30 + 0.60 = \$30.60\). If silver falls the
+          jeweler does not exercise and buys cheaply in the market (the "Delta" advantage over a forward).
+
+  - id: options-exam-03
+    type: group
+    prompt: |
+      **Question 3 (26 points): Trading views.** XYZ stock trades at \$100.60. One-month European options on XYZ
+      (interest rate 0%):
+
+      | Strike | Call | Put |
+      |---:|---:|---:|
+      | \$90 | \$13.00 | \$2.40 |
+      | \$100 | \$6.50 | \$5.90 |
+      | \$110 | \$2.80 | \$12.20 |
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'A bull spread with calls: buy the 90-call, write the 110-call. Net cost? Answer in dollars.'
+        answer: 10.2
+        unit: '$'
+        tol: 0.01
+        solution: |
+          \(13.00 - 2.80 = \$10.20\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Break-even stock price at expiry of this bull spread? Answer in dollars.'
+        answer: 100.2
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Between 90 and 110 the payoff is \(S_T - 90\). Break-even: \(90 + 10.20 = \$100.20\). (Max profit
+          \(20 - 10.20 = 9.80\); max loss \(10.20\).)
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'A long straddle at 100. What is its **upper** break-even? Answer in dollars.'
+        answer: 112.4
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Cost \(6.50 + 5.90 = 12.40\). Break-evens \(100 \pm 12.40\): \$87.60 and **\$112.40**.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: |
+          A long call butterfly: buy the 90-call, write two 100-calls, buy the 110-call. What is its maximum profit?
+          Answer in dollars.
+        answer: 7.2
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Cost \(13.00 - 2 \times 6.50 + 2.80 = 2.80\). Max payoff at \(S_T = 100\): \(100 - 90 = 10\). Max profit
+          \(10 - 2.80 = \$7.20\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Profit of this butterfly if \(S_T = 104\)? Answer in dollars.'
+        answer: 3.2
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Payoff \((104 - 90) - 2(104 - 100) + 0 = 14 - 8 = 6\) (\(= 110 - S_T\) on the falling leg). Profit
+          \(6 - 2.80 = \$3.20\).
+      - type: mcq
+        points: 4
+        difficulty: 3
+        prompt: 'Which portfolio of **puts** has exactly the same payoff at expiry as the call butterfly above?'
+        choices:
+          - 'Buy the 90-put, write two 100-puts, buy the 110-put'
+          - 'Write the 90-put, buy two 100-puts, write the 110-put'
+          - 'Buy the 90-put, buy the 110-put, write one 100-put'
+          - 'Buy two 100-puts and write the 90- and 110-puts'
+        answer: 0
+        solution: |
+          Slopes from left to right: the three puts give \(-1 + 2 - 1 = 0\) below 90 with payoff
+          \(90 - 2 \times 100 + 110 = 0\) at \(S_T = 0\); then +1 between 90 and 100, −1 between 100 and 110, 0 above.
+          Same tent, so (a). It costs \(2.40 - 11.80 + 12.20 = 2.80\), the same as the call butterfly, as it must
+          (same payoff ⇒ same price). (b) and (d) are the inverted tent (short butterfly). (c​) is not a tent at all.
+
+  - id: options-exam-04
+    type: group
+    prompt: |
+      **Question 4 (25 points): Options inside the firm.** Harbor Biotech has zero-coupon debt with face value \$50M
+      due in one year. Next year its assets will be worth \$30M, \$50M or \$90M, each with probability 1/3.
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'What do the shareholders receive if assets are worth \$90M? Answer in $ millions.'
+        answer: 40
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          Equity = call with strike 50: \(\max(90 - 50, 0) = \$40\)M.
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'What do the debtholders receive if assets are worth \$30M? Answer in $ millions.'
+        answer: 30
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \(\min(30, 50) = \$30\)M: default, and the lenders take the assets.
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          Management can switch to a riskier strategy that changes the three equally likely asset values to \$10M,
+          \$50M and \$110M (same expected asset value). By how much does the **expected payoff to debtholders** change?
+          Answer in $ millions (negative for a decrease).
+        answer: -6.6667
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          Before: debt pays 30, 50, 50, expected \(130/3 = 43.33\). After: 10, 50, 50, expected \(110/3 = 36.67\).
+          Change \(= -\$6.67\)M. Equity goes from \((0 + 0 + 40)/3 = 13.33\) to \((0 + 0 + 60)/3 = 20\), a gain of
+          exactly 6.67: the riskier strategy transfers value from lenders to shareholders, because equity is a call
+          and the lenders have written a put.
+      - type: mcq
+        points: 5
+        difficulty: 2
+        prompt: |
+          An investor wants Harbor's debt payoff but can trade only risk-free zero-coupon bonds and options on Harbor's
+          assets. What should she do?
+        choices:
+          - 'Buy a risk-free bond with face \$50M and buy a put on the assets with strike \$50M'
+          - 'Buy a risk-free bond with face \$50M and write a put on the assets with strike \$50M'
+          - 'Buy a call on the assets with strike \$50M'
+          - 'Buy the assets and write a call with strike \$50M, plus a risk-free bond'
+        answer: 1
+        solution: |
+          Risky debt \(= \min(V_T, 50) = 50 - \max(50 - V_T, 0)\): safe bond **minus** a put (L18 s.5). Check at
+          \(V_T = 30\): \(50 - 20 = 30\). (c​) is the equity. (d) gives \(\min(V_T, 50) + 50\), too high by the bond.
+          (d) without the bond would also work (assets − call = \(\min(V_T, 50)\)), but the bond spoils it.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Harbor holds a patent it can develop at any time in the next 5 years for an investment of \$40M. Greater
+          uncertainty about the drug's commercial value makes this patent more valuable to Harbor.
+        answer: true
+        solution: |
+          True. The patent is a real **option to wait / invest**: an (American) call with underlying = value of the
+          developed drug and strike = \$40M investment. Harbor develops only if the drug proves valuable and keeps the
+          upside, while the downside is cut off (it does not invest). More uncertainty raises the value of an option.

@@ -1,0 +1,499 @@
+- id: risk-management-tools-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Toyota produces cars for the US market in a plant in Indiana, paying workers and many suppliers in dollars. From a
+    risk-management perspective this is best described as:
+  choices:
+    - A financial hedge of FX risk using currency derivatives
+    - An operational hedge of FX risk, matching dollar revenues with dollar costs
+    - Vertical integration to manage supply-chain risk
+    - Speculation on a stronger dollar
+  answer: 1
+  solution: |
+    L16 s.17: operational tools arrange the firm's assets and operations to reduce exposure. For FX risk the tool is
+    **matching revenues and costs**, and Toyota in Indiana is the lecture's example. No derivative is involved, so it is not
+    a financial hedge. Vertical integration (buying a supplier) is the supply-chain tool. With matched dollar revenues and
+    costs, Toyota is *less* exposed to the dollar, the opposite of speculating on it.
+  source: 'L16 s.17'
+  tags: [operational]
+
+- id: risk-management-tools-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Bridgestone, a tire maker, buys an Indonesian natural-rubber producer. Which risk-management tool is this?
+  choices:
+    - Operational hedge of supply-chain risk through vertical integration
+    - Financial hedge of commodity risk with a rubber futures contract
+    - Operational hedge of FX risk by matching revenues and costs
+    - An event contract on rubber supply
+  answer: 0
+  solution: |
+    Owning the supplier of a key input is **vertical integration**, the operational tool for **supply-chain risk** in
+    L16 s.17. It turns an external price and availability risk into an internal transfer. A rubber futures contract would
+    be the financial alternative. No contract is signed here.
+  source: 'L16 s.17'
+  tags: [operational]
+
+- id: risk-management-tools-03
+  type: tf
+  difficulty: 1
+  prompt: |
+    A derivative must be written on a traded financial asset such as a stock, bond or currency.
+  answer: false
+  solution: |
+    False. A derivative is any financial contract that derives its value from an underlying reference asset, and the
+    reference "can be just about anything" (L16 s.18): stocks, bonds, indices, currencies, interest rates, commodities,
+    but also weather (temperature, rainfall, snowfall) and events (event contracts on games or elections, s.19–20).
+  source: 'L16 s.18–20'
+  tags: [derivatives]
+
+- id: risk-management-tools-04
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following are **derivatives**? Select all that apply.
+  choices:
+    - A contract that pays $1 if the Rams beat the Packers
+    - A contract that pays a ski resort $40,000 for each inch of snowfall below 100 inches
+    - A share of Apple common stock
+    - A contract to buy 1,000 barrels of oil in six months at a price fixed today
+    - A 10-year Treasury bond
+  answer: [0, 1, 3]
+  solution: |
+    A derivative **derives its value from an underlying** (L16 s.18).
+    - The Rams contract is an **event contract**, a derivative whose payoff depends on a specified event (s.19).
+    - The snowfall contract is a **weather derivative**.
+    - The oil contract is a **forward**. Its value depends on the oil price.
+    - Apple stock and a Treasury bond are **underlying assets** themselves (claims on a firm's or government's cash
+      flows), not contracts referencing another asset's value.
+  source: 'L16 s.18–20'
+  tags: [derivatives]
+
+- id: risk-management-tools-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    The notional amount of a derivative contract measures its market value, i.e. what it would cost to buy the contract.
+  answer: false
+  solution: |
+    False. Notional = the value of the **underlying** referenced by the contract (L16 s.21). Insurance on a $1M home has a
+    notional of $1M, which overstates the value of the policy itself. A forward has a market value of zero at inception
+    whatever its notional. Market values (and cash flows) are much smaller than notional amounts.
+  source: 'L16 s.21'
+  tags: [notional]
+
+- id: risk-management-tools-06
+  type: group
+  difficulty: 1
+  prompt: |
+    Return to the lecture's fire policy: it pays $10M if the factory burns (probability 10%) and is fairly priced, with
+    the premium paid upfront. Ignore the time value of money.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the **notional amount** of the policy? Answer in $ millions.'
+      answer: 10
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Notional = value of the underlying referenced = the $10M payout (the insured rebuild value).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is its **market value** at inception (what a buyer pays)? Answer in $ millions.'
+      answer: 1
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        The fair premium: \(0.10 \times \$10\text{M} = \$1\text{M}\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'By what factor does the notional overstate the market value?'
+      answer: 10
+      unit: 'x'
+      tol: 0.05
+      solution: |
+        \(10 / 1 = 10\times\). This is why headline notional figures (OTC notional > world GDP) overstate the value
+        actually at stake in derivatives markets.
+  source: 'Applies L16 s.21 to L16 s.8'
+  tags: [notional]
+
+- id: risk-management-tools-07
+  type: group
+  difficulty: 2
+  prompt: |
+    **Operational FX hedge.** A Japanese automaker sells 500,000 cars per year in the US at $30,000 each. Initially all
+    of its costs are in yen. It then builds a US plant, so that **$11B** of annual costs are paid in dollars. Assume the
+    number of cars and dollar prices don't change.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'After the move, what is the firm''s **net** annual dollar exposure (USD revenue minus USD costs)? Answer in $ billions.'
+      answer: 4
+      unit: '$B'
+      tol: 0.01
+      solution: |
+        Revenue \(= 500{,}000 \times \$30{,}000 = \$15\text{B}\). Net exposure \(= 15 - 11 = \$4\text{B}\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'After the move, the exchange rate falls from ¥150/$ to ¥135/$. By how much does annual profit, measured in yen, **fall**? Answer in ¥ billions (positive number).'
+      answer: 60
+      unit: '¥B'
+      tol: 0.1
+      solution: |
+        Only the net dollar position matters: \(\$4\text{B} \times (150 - 135) = \text{¥}60\text{B}\).
+        (Before the move the fall would have been \(\$15\text{B} \times 15 = \text{¥}225\text{B}\).)
+    - type: numeric
+      difficulty: 2
+      prompt: 'By what percentage did the operational hedge reduce the firm''s dollar exposure? Answer in percent.'
+      answer: 73.33
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(1 - 4/15 = 0.7333 = 73.33\%\). Matching revenues and costs (L16 s.17) removes most of the exposure at its source.
+  source: 'Original, in the spirit of L16 s.17 (Toyota in Indiana)'
+  tags: [operational, fx]
+
+- id: risk-management-tools-08
+  type: group
+  difficulty: 2
+  prompt: |
+    **Locking in fuel costs.** An airline will need 50 million gallons of jet fuel next year. Today it locks in the price
+    of **60%** of that amount at **$2.50 per gallon** through a financial contract with no upfront cost. It buys the rest at
+    next year's market price. A rival airline does not hedge. Answers in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'If next year''s market price is $3.20 per gallon, what is the hedged airline''s total fuel bill?'
+      answer: 139
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(0.6 \times 50 \times 2.50 + 0.4 \times 50 \times 3.20 = 75 + 64 = \$139\text{M}\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'In that same $3.20 scenario, how much does the hedge save compared with the unhedged rival?'
+      answer: 21
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Rival: \(50 \times 3.20 = \$160\text{M}\). Saving: \(160 - 139 = \$21\text{M}\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If instead the market price falls to $2.00, how much **more** does the hedged airline pay than the rival?'
+      answer: 15
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Hedged: \(75 + 0.4 \times 50 \times 2.00 = 75 + 40 = \$115\text{M}\). Rival: \(50 \times 2.00 = \$100\text{M}\).
+        The hedged airline pays $15M more: the upside it gave up by locking the price.
+    - type: tf
+      difficulty: 3
+      prompt: 'Since prices fell in the $2.00 scenario, the hedge was a mistake that destroyed shareholder value.'
+      answer: false
+      solution: |
+        False. A hedge must be judged *ex ante*. Locking a price always gives up the upside (L16 s.6). In exchange it removed
+        a bet on oil: not hedging means accepting exposure to fuel-price volatility (s.49). Whether hedging created value
+        depends on the frictions it addressed (distress, financing, stakeholders), not on which way prices happened to
+        move.
+  source: 'Original, in the spirit of L16 s.4 (Southwest) and s.17'
+  tags: [financial, lock]
+
+- id: risk-management-tools-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An airline wants protection against **high** fuel prices but would like to keep the benefit if fuel prices **fall**.
+    Which kind of financial contract fits best?
+  choices:
+    - A contract that locks in today a fixed purchase price for next year's fuel (forward/futures)
+    - An insurance-like contract (an option) that caps the purchase price, for a premium paid upfront
+    - Selling fuel forward at a fixed price
+    - 'No contract, since staying unhedged already keeps the upside'
+  answer: 1
+  solution: |
+    Derivatives can **lock** or **insure** a price (L16 s.17). Locking (forward/futures) removes the downside but also the
+    upside. Insuring (an option-like cap) removes the downside, keeps the upside, and costs a premium, like the fire
+    policy. Selling fuel forward is the producer's hedge, and would *add* to an airline's exposure. Staying unhedged
+    keeps the upside but provides no protection. Options are covered in the [options chapter](/ch/options/).
+  tags: [financial, lock-vs-insure]
+
+- id: risk-management-tools-10
+  type: group
+  difficulty: 2
+  prompt: |
+    **Event contract hedge.** A US sugar producer estimates that the announcement of a US–Cuba trade deal would cut its
+    profits by **$2M**. On an event-contract platform, a "Yes, a deal is announced" contract pays **$1** if the deal is
+    announced (and $0 otherwise) and trades at **$0.089**. Ignore fees and the time value of money.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What probability of a deal does the contract price imply? Answer in percent.'
+      answer: 8.9
+      unit: '%'
+      tol: 0.05
+      solution: |
+        A $1 payoff priced at $0.089 implies a probability of about \(0.089 / 1 = 8.9\%\) (premium = probability × payout,
+        as for fair insurance).
+    - type: numeric
+      difficulty: 1
+      prompt: 'How many contracts must the producer buy to fully offset the $2M loss?'
+      answer: 2000000
+      unit: 'contracts'
+      tol: 0.5
+      solution: |
+        Each contract pays $1 in the bad state: \(\$2{,}000{,}000 / \$1 = 2{,}000{,}000\) contracts.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What does the full hedge cost? Answer in $ thousands.'
+      answer: 178
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        \(2{,}000{,}000 \times \$0.089 = \$178{,}000\).
+    - type: tf
+      difficulty: 3
+      prompt: 'If 8.9% is the true probability, buying this hedge creates value for a diversified shareholder only if a $2M profit shortfall would trigger deadweight costs or stakeholder charges.'
+      answer: true
+      solution: |
+        True. The expected payout \(0.089 \times \$2\text{M} = \$178{,}000\) equals the cost: zero NPV. The hedge only
+        reshuffles cash across states. It adds value only through frictions (L16 s.11–15; L20 s.33).
+  source: 'Original, built on L16 s.19–20 (event contracts)'
+  tags: [event-contracts, derivatives]
+
+- id: risk-management-tools-11
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the Bodnar et al. (2018) survey of firms managing material risks, for which risk area did more firms use
+    derivatives/financial contracts than operational structures and decisions?
+  choices:
+    - Interest-rate risk
+    - Foreign-exchange risk
+    - Energy risk
+    - Credit risk
+  answer: 1
+  solution: |
+    Only **FX** (73% derivatives vs 66% operational, L16 s.22). For interest rates (65% vs 72%), energy (50% vs 86%),
+    commodities, credit and geopolitical risk, operational tools are more common. FX derivatives are liquid, cheap and
+    standardized, while moving production to match currencies is slow and costly.
+  source: 'L16 s.22'
+  tags: [survey]
+
+- id: risk-management-tools-12
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Only about 20% of firms facing material geopolitical risk use financial contracts to manage it, while about 83% use
+    operational responses. What is the most plausible reason?
+  choices:
+    - Geopolitical risk is systematic, so hedging it cannot create value
+    - There is no liquid, standardized derivative on "geopolitical risk", so firms respond by restructuring operations (suppliers, plant locations)
+    - Derivatives on geopolitical events are illegal
+    - Operational hedges are always cheaper than derivatives
+  answer: 1
+  solution: |
+    Financial hedging needs a contract on a well-defined underlying. Broad geopolitical risk has no liquid market, so
+    firms use **operational** tools such as diversifying suppliers and relocating production (L16 s.17, s.22).
+    - Some event contracts on political events exist (and are CFTC-regulated), so they are not illegal, but they
+      rarely match a firm's exposure.
+    - Operational hedges are often *more* costly and slower, which is why FX is mostly hedged with derivatives.
+    - Whether the risk is systematic doesn't explain the choice of tool.
+  source: 'L16 s.22'
+  tags: [survey, operational]
+
+- id: risk-management-tools-13
+  type: mcq
+  difficulty: 1
+  prompt: |
+    According to the BIS data in the lecture (2022), which category of OTC derivatives had by far the largest notional
+    amount outstanding?
+  choices:
+    - Foreign exchange
+    - Interest rates
+    - Commodities
+    - Equity
+  answer: 1
+  solution: |
+    Interest-rate derivatives: about $503T, vs. FX $109T, credit-linked $9.5T, equity $7.0T, commodities $3.0T
+    (L16 s.21). The numbers are illustrative. Remember the ranking and that the total notional exceeds world GDP.
+  source: 'L16 s.21'
+  tags: [market-size]
+
+- id: risk-management-tools-14
+  type: tf
+  difficulty: 3
+  prompt: |
+    Because the notional amount of OTC derivatives outstanding exceeds world GDP, derivatives markets expose investors to
+    potential losses larger than the world's annual output.
+  answer: false
+  solution: |
+    False. Notional is the value of the **underlying** referenced, not the value of the contracts or the amount that can
+    be lost (L16 s.21). Market values and cash flows are much smaller (zero at inception for a forward), and many positions
+    offset each other. Notional measures the scale of exposure transferred, not wealth at risk.
+  source: 'L16 s.21'
+  tags: [notional, market-size]
+
+- id: risk-management-tools-15
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An airline is **naturally short** oil. To hedge this exposure it should take a position that:
+  choices:
+    - Gains when oil prices fall, because the airline wants cheaper fuel
+    - Gains when oil prices rise, offsetting the higher fuel bill
+    - Gains when the stock market rises, since oil is correlated with the market
+    - Does not depend on oil, to diversify the airline's risk
+  answer: 1
+  solution: |
+    Naturally short = hurt when oil **rises** (L16 s.49). The hedge is the **offsetting** position, which pays off when oil
+    rises (e.g. a contract that locks in or caps the purchase price). A position that gains when oil falls would *add* to
+    the exposure. A market position or an unrelated asset does not offset the fuel-cost risk.
+  source: 'L16 s.49'
+  tags: [natural-exposure]
+
+- id: risk-management-tools-16
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An oil producer is **naturally long** oil. Which position hedges its exposure?
+  choices:
+    - A contract that gains when oil prices rise
+    - A contract that gains when oil prices fall, e.g. selling its future output at a price fixed today
+    - Buying more oil reserves
+    - Buying shares of an airline
+  answer: 1
+  solution: |
+    The producer loses when oil falls, so it needs a position that gains when oil falls: for example, selling future
+    production at a fixed price today (a short forward, covered in the
+    [forwards chapter](/ch/forwards-futures/hedging-with-forwards/)). A contract that gains when oil rises, or buying more
+    reserves, increases the exposure. Airline shares are only loosely and imperfectly related to oil.
+  source: 'L16 s.49'
+  tags: [natural-exposure]
+
+- id: risk-management-tools-17
+  type: tf
+  difficulty: 2
+  prompt: |
+    Not hedging is the neutral, "no-bet" choice for a firm; hedging with derivatives is a form of speculation.
+  answer: false
+  solution: |
+    False. L16 s.49 (circled): "Not hedging = accepting exposure to the volatility of the underlying asset your firm is
+    exposed to (on top of all the other risks it faces!)." The unhedged firm keeps a bet on, e.g., oil. A hedge
+    *offsets* an existing exposure. Speculation means taking on exposure you didn't have.
+  source: 'L16 s.49'
+  tags: [natural-exposure]
+
+- id: risk-management-tools-18
+  type: open
+  difficulty: 3
+  prompt: |
+    Compare operational and financial (derivative-based) risk management. Give one example of each from the lecture and
+    explain when a firm might prefer each.
+  solution: |
+    Credit for:
+    - **Operational:** arrange assets and operations to reduce exposure at the source. Examples: matching revenues and
+      costs for FX (Toyota building for the US in Indiana), vertical integration for supply-chain risk (Bridgestone buying
+      a rubber producer).
+    - **Financial:** offsetting positions in derivatives that lock (forwards/futures) or insure (options) commodity prices,
+      exchange rates, interest rates and so on. Highly customizable.
+    - Prefer **operational** when no liquid derivative exists (geopolitical, credit, many supply risks) or when the
+      exposure is long-lived and structural. Drawbacks: slow, costly, hard to reverse.
+    - Prefer **financial** when liquid contracts exist (FX is the one area where derivatives are used more than
+      operational tools, L16 s.22) and flexibility or precise sizing matters. Drawbacks: need a counterparty or market;
+      contracts expire.
+    - Either way, hedging adds value only if it reduces deadweight costs or stakeholder charges.
+  source: 'L16 s.17, s.22'
+  tags: [operational, financial]
+
+- id: risk-management-tools-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    A fairly priced derivative hedge of firm-specific risk creates value for diversified shareholders only if it reduces
+    deadweight costs or lowers what undiversified stakeholders charge.
+  answer: true
+  solution: |
+    True. A fair derivative is a zero-NPV reshuffling of cash across states between the firm and its counterparty. Under
+    perfect markets it leaves value unchanged. It creates value only through frictions: lower distress costs, cheaper
+    outside finance (fewer missed investments), lower taxes, or lower stakeholder premia (L16 s.11–15; L20 s.33).
+  source: 'L20 s.33'
+  tags: [financial, frictions]
+
+- id: risk-management-tools-20
+  type: group
+  difficulty: 3
+  prompt: |
+    **Weather derivative.** A ski resort's operating profit falls by $40,000 for each inch of snowfall below 100 inches.
+    Next season, snowfall will be either 70 inches (probability 25%) or at least 100 inches (75%). A weather contract pays
+    $40,000 per inch of snowfall below 100 inches. Ignore the time value of money. Answers in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What does the contract pay in the low-snow season?'
+      answer: 1.2
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        \( (100 - 70) \times \$40{,}000 = \$1{,}200{,}000 = \$1.2\text{M} \), exactly offsetting the profit shortfall.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the actuarially fair price of the contract?'
+      answer: 0.3
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        Expected payout: \(0.25 \times 1.2 + 0.75 \times 0 = \$0.3\text{M}\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Without the hedge, a low-snow season would leave the resort unable to finance a planned lift upgrade, losing $0.8M of NPV. What value does buying the contract at its fair price create?'
+      answer: 0.2
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        The contract keeps cash in the firm in the bad state, so the upgrade is funded. Value = expected deadweight cost
+        avoided \(= 0.25 \times 0.8 = \$0.2\text{M}\) (fair price, so no loading).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the **maximum price** the resort should pay for the contract?'
+      answer: 0.5
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        Fair value plus the expected deadweight cost avoided: \(0.3 + 0.2 = \$0.5\text{M}\). At any higher price the loading
+        exceeds the friction avoided.
+  source: 'Original; weather underlying from L16 s.18, valuation logic from L16 s.12'
+  tags: [derivatives, weather, value-of-hedging]
+
+- id: risk-management-tools-21
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The lecture's list of natural exposures says "recall SVB." Which natural exposure is that a reminder of?
+  choices:
+    - Currency risk of multinationals
+    - Interest-rate risk of corporations and financial institutions
+    - Commodity-price risk of airlines
+    - Weather risk of resorts
+  answer: 1
+  solution: |
+    L16 s.49: "Corporations/financials: interest-rate risk exposure (recall SVB!)". Silicon Valley Bank held long-term
+    bonds whose value fell sharply when rates rose, an unhedged interest-rate exposure.
+  source: 'L16 s.49'
+  tags: [natural-exposure]
+
+- id: risk-management-tools-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    An airline CEO says: "We don't get paid to make bets on oil prices, so we stopped hedging our fuel." This reasoning is
+    internally consistent.
+  answer: false
+  solution: |
+    False, it is backwards. An airline is naturally short fuel. Without a hedge it *is* making a bet on oil prices (L16
+    s.49: not hedging = accepting exposure to the underlying's volatility). If the CEO doesn't want to bet on oil, that
+    is an argument **for** hedging. (Whether hedging adds value still depends on frictions, but "we don't bet" can't
+    justify staying exposed.)
+  source: 'L16 s.49 (and the airline discussion at the end of L16)'
+  tags: [natural-exposure]

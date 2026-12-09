@@ -1,0 +1,348 @@
+- id: options-option-basics-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    You **bought** a European put on a stock with strike \(K = \$40\). Which statement is correct?
+  choices:
+    - 'You must sell the stock at $40 at expiry if the writer asks you to.'
+    - 'You may sell the stock at $40 at expiry; the writer must buy it if you choose to.'
+    - 'You may buy the stock at $40 at any time before expiry.'
+    - 'You received the premium today and may have to buy the stock at $40.'
+  answer: 1
+  solution: |
+    A put is the **right to sell** at the strike; the buyer (holder) decides, the writer is obliged to take the other
+    side. (a) reverses who holds the right. (c​) describes an American **call**. (d) describes the **writer** of a put,
+    who receives the premium and may be forced to buy.
+  source: 'L17 s.7, 13'
+  tags: [definitions, put]
+
+- id: options-option-basics-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A trader buys 30 call contracts on a stock trading at \$150. Each contract covers 100 shares and the premium is
+    \$6.00 per share. What does the position cost **as a percentage of its notional value** (notional measured with
+    today's stock price)? Answer in percent.
+  answer: 4
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Shares covered: \(30 \times 100 = 3{,}000\).
+    Notional \(= 3{,}000 \times 150 = \$450{,}000\); cost \(= 3{,}000 \times 6 = \$18{,}000\).
+    \[ 18{,}000 / 450{,}000 = 4\% \]
+    This is why notional amounts (≈ \$99T worldwide) dwarf the market value of options (≈ \$2.5T).
+  source: 'Like L17 s.10–11 (notional vs market value)'
+  tags: [market-size, notional]
+
+- id: options-option-basics-03
+  type: tf
+  difficulty: 1
+  prompt: |
+    The writer of a call option has the right to sell the underlying asset to the buyer at the strike price.
+  answer: false
+  solution: |
+    False. The writer has an **obligation**, not a right: if the call holder exercises, the writer must deliver the
+    asset at \(K\). The right belongs to the buyer. In exchange for this obligation the writer collects the premium
+    upfront.
+  source: 'L17 s.13'
+  tags: [definitions]
+
+- id: options-option-basics-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    An American option can only be exercised on its expiration date, while a European option can be exercised at any
+    time before expiration.
+  answer: false
+  solution: |
+    False — it is the other way round. **European:** exercise only **on** the expiration date. **American:** **on or
+    before** expiration. The names have nothing to do with where the option trades.
+  source: 'L17 s.13'
+  tags: [definitions, american-european]
+
+- id: options-option-basics-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    An American option is worth at least as much as an otherwise identical European option (same underlying, type,
+    strike and maturity).
+  answer: true
+  solution: |
+    True. The American option gives every right the European one gives (exercise at \(T\)) **plus** the right to
+    exercise earlier. An extra right can never have negative value, because the holder can always ignore it.
+  tags: [american-european]
+
+- id: options-option-basics-06
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which of the following positions carries an **obligation** (rather than a right) at expiry?
+  choices:
+    - 'Long call'
+    - 'Long put'
+    - 'Short put'
+    - 'None of them: all options are rights'
+  answer: 2
+  solution: |
+    The **writer** (short side) of any option has an obligation. A short put obliges you to **buy** the asset at
+    \(K\) if the holder exercises. Long calls and long puts are rights. "All options are rights" is true only for the
+    holder; every option has a writer on the other side.
+  tags: [definitions]
+
+- id: options-option-basics-07
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You hold a European call with strike \$45. At expiry the stock trades at \$52. What is the payoff per share
+    (ignore the premium)? Answer in dollars.
+  answer: 7
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \(S_T = 52 > K = 45\), so you exercise: buy at 45 a share worth 52. Payoff \(= 52 - 45 = \$7\).
+  tags: [exercise, call]
+
+- id: options-option-basics-08
+  type: group
+  difficulty: 2
+  prompt: |
+    An investor buys **10 put contracts** (100 shares each) on a stock with strike \$45 and premium \$2.10 per share.
+    At expiry the stock trades at \$38. Ignore interest.
+  parts:
+    - type: tf
+      difficulty: 1
+      prompt: 'The investor should exercise the puts.'
+      answer: true
+      solution: |
+        True. \(S_T = 38 < K = 45\): selling at 45 a share worth only 38 is valuable.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the total payoff at expiry of the position? Answer in dollars.'
+      answer: 7000
+      unit: '$'
+      tol: 1
+      solution: |
+        Per share \(45 - 38 = 7\); shares \(10 \times 100 = 1{,}000\). Total payoff \(= \$7{,}000\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the investor''s total profit (net of premiums)? Answer in dollars.'
+      answer: 4900
+      unit: '$'
+      tol: 1
+      solution: |
+        Premium paid \(= 1{,}000 \times 2.10 = \$2{,}100\). Profit \(= 7{,}000 - 2{,}100 = \$4{,}900\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the total profit of the writer(s) of these puts? Answer in dollars (negative for a loss).'
+      answer: -4900
+      unit: '$'
+      tol: 1
+      solution: |
+        Options are zero-sum between buyer and writer: the writers collected \$2,100 and must pay \$7,000, so
+        their profit is \(-\$4{,}900\).
+  tags: [exercise, put, zero-sum]
+
+- id: options-option-basics-09
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following are **specified in the option contract** itself? Select all that apply.
+  choices:
+    - 'The strike (exercise) price \(K\)'
+    - 'The expiration date \(T\)'
+    - 'Whether it is a call or a put, and European or American'
+    - 'The price of the underlying at expiry \(S_T\)'
+    - 'The expected return of the underlying'
+  answer: [0, 1, 2]
+  solution: |
+    The contract fixes the **type** (call/put), **style** (European/American), **underlying**, **strike** and
+    **expiration date** (L17 s.13). \(S_T\) is unknown today: it is the random variable the option pays on. The
+    expected return of the underlying is not a contract term at all. The premium is the price at which the
+    contract trades, set by the market.
+  source: 'L17 s.13'
+  tags: [definitions]
+
+- id: options-option-basics-10
+  type: mcq
+  difficulty: 1
+  prompt: |
+    An option on a German stock trades on an exchange in Frankfurt and can be exercised on any business day up to and
+    including its expiration date. It is:
+  choices:
+    - 'A European option, because it trades in Europe'
+    - 'An American option'
+    - 'A European option, because it can be exercised on the expiration date'
+    - 'Neither: the style depends on the currency of the underlying'
+  answer: 1
+  solution: |
+    Exercise **on or before** expiry = **American**, wherever the option trades. "Nothing to do with where the
+    option trades!" (L17 s.13). Being exercisable on the expiration date is true of both styles.
+  source: 'L17 s.13'
+  tags: [american-european]
+
+- id: options-option-basics-11
+  type: tf
+  difficulty: 1
+  prompt: |
+    The option buyer pays the premium only if and when the option is exercised.
+  answer: false
+  solution: |
+    False. The premium is **paid upfront**, at \(t = 0\), when the contract is bought. It is not refunded if the
+    option expires unexercised; at expiry it is a sunk cost.
+  source: 'L17 s.13, 21'
+  tags: [premium]
+
+- id: options-option-basics-12
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In 2022 the total notional value of options outstanding was about \$99 trillion, and global wealth was about
+    \$500 trillion. Roughly how many **cents** per dollar of global wealth had an option written on it? Round to the
+    nearest cent.
+  answer: 20
+  unit: 'cents'
+  tol: 0.6
+  solution: |
+    \(99 / 500 = 0.198 \approx 20\) cents per dollar (L17 s.10).
+  source: 'L17 s.10'
+  tags: [market-size]
+
+- id: options-option-basics-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    Since the notional value of options outstanding (≈ \$99T) is larger than world GDP (≈ \$96T), the options
+    themselves are worth more than everything the world economy produces in a year.
+  answer: false
+  solution: |
+    False. Notional measures the **underlying exposure** the options refer to, not what the options are worth. The
+    **market value** of all options was only about \$2.5T in 2022, because an option is worth a small fraction of
+    its underlying.
+  source: 'L17 s.10–11'
+  tags: [market-size, notional]
+
+- id: options-option-basics-14
+  type: mcq
+  difficulty: 1
+  prompt: |
+    For two decades Mexico has protected its oil revenue with the "Hacienda hedge". Which position did it take?
+  choices:
+    - 'It bought call options on oil.'
+    - 'It bought put options on oil.'
+    - 'It sold oil forward at a fixed price.'
+    - 'It wrote call options on oil to collect premiums.'
+  answer: 1
+  solution: |
+    Mexico is naturally **long** oil, so it fears price **falls**. It bought (Asian-style) **puts**: the right to
+    sell oil at a predetermined price, a floor (\$49 for 2020) that keeps all upside. A forward would also have
+    removed the upside. Buying calls would add to its oil exposure. Writing calls would *give away* the upside.
+  source: 'L17 s.28–29'
+  tags: [hacienda, hedging]
+
+- id: options-option-basics-15
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Nick Leeson sold both calls and puts on the Nikkei 225 at around the same strike before the January 1995 Kobe
+    earthquake. What bet was he making?
+  choices:
+    - 'That the Nikkei would rise sharply'
+    - 'That the Nikkei would fall sharply'
+    - 'That the Nikkei would move a lot, in either direction'
+    - 'That the Nikkei would stay close to its level (low volatility)'
+  answer: 3
+  solution: |
+    Writing a call and a put at the same strike is a **short straddle**. The writer keeps both premiums only if the
+    index ends near the strike, so it is a bet on **calm markets**. A large move either way creates large losses.
+    The earthquake triggered exactly such a move, and Barings collapsed.
+  source: 'L17 s.4–6, 36'
+  tags: [leeson, straddle]
+
+- id: options-option-basics-16
+  type: open
+  difficulty: 2
+  prompt: |
+    A long forward contract costs nothing to enter, but a call option with a strike equal to the forward price has a
+    strictly positive price. Explain why.
+  solution: |
+    - The forward is an **obligation**: its payoff \(S_T - F\) can be positive or negative, and the forward price is
+      set so that the contract is worth zero today.
+    - The call gives the **right** to buy at \(K = F\): payoff \(\max(S_T - F, 0)\). It is the forward's payoff with
+      the negative part cut off, so it is never below the forward's payoff and sometimes strictly above it.
+    - A claim that pays at least as much as a zero-value contract in every state, and more in some, must be worth
+      more than zero (no free lunch). The premium pays for removing the downside.
+  source: 'L17 s.21; L16 forwards'
+  tags: [definitions, forwards]
+
+- id: options-option-basics-17
+  type: group
+  difficulty: 2
+  prompt: |
+    A European call on a stock has strike \(K = \$150\) and premium \$8 (ignore interest). Ana buys the call; Ben
+    writes it.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'If \(S_T = \$170\), what is Ana''s payoff at expiry? Answer in dollars.'
+      answer: 20
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Ana exercises: \(170 - 150 = \$20\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'If \(S_T = \$170\), what is Ben''s profit including the premium? Answer in dollars.'
+      answer: -12
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Ben must deliver: payoff \(-20\), plus the \$8 premium received: \(-20 + 8 = -\$12\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'If \(S_T = \$140\), what is Ana''s profit? Answer in dollars.'
+      answer: -8
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Not exercised (\(140 < 150\)): payoff 0, profit \(0 - 8 = -\$8\).
+    - type: tf
+      difficulty: 1
+      prompt: 'For every possible \(S_T\), Ana''s profit plus Ben''s profit equals zero.'
+      answer: true
+      solution: |
+        True. An option is a zero-sum contract between buyer and writer: the premium and the payoff are simply
+        transferred from one to the other (ignoring transaction costs).
+  tags: [payoff, zero-sum]
+
+- id: options-option-basics-18
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The lecture gives three reasons why managers should understand options. Which of the following is **not** one of
+    them?
+  choices:
+    - 'Options allow flexible risk management (and speculation).'
+    - 'Option prices contain information about the market''s perceived likelihood of future events.'
+    - 'Options always reduce the total risk of a portfolio.'
+    - 'Option-like payoffs are everywhere, so understanding options helps valuation in general.'
+  answer: 2
+  solution: |
+    L17 s.7 lists flexible risk management, information, and "options are everywhere". Options do **not** always
+    reduce risk: a written straddle (Leeson) or a naked call position can add enormous risk. The same instrument can
+    hedge or speculate.
+  source: 'L17 s.7'
+  tags: [motivation]
+
+- id: options-option-basics-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    At expiry, the holder of a call should exercise whenever \(S_T > K\), even if \(S_T - K\) is smaller than the
+    premium originally paid.
+  answer: true
+  solution: |
+    True. The premium is sunk at expiry. Exercising gives \(S_T - K > 0\), not exercising gives 0, so exercising is
+    always better when \(S_T > K\). The total profit may still be negative, but it is less negative than if the
+    holder walked away.
+  source: 'L17 s.18–20'
+  tags: [exercise]

@@ -1,0 +1,252 @@
+- id: introduction-users-of-finance-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A manufacturer is deciding whether to build a new $50 million plant. Which kind of decision is this?
+  choices:
+    - A financing decision
+    - An investment (capital budgeting) decision
+    - A risk-management decision
+    - A household saving decision
+  answer: 1
+  solution: |
+    Choosing **which projects to undertake** is the investment, or capital-budgeting, decision (Part A). It is
+    answered with the NPV rule. How to pay for the plant (stock vs debt) would be the financing decision, and
+    whether to hedge, say, steel prices would be risk management.
+  tags: [users, decisions]
+
+- id: introduction-users-of-finance-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Having decided to build the plant, the manufacturer must choose between issuing new shares and issuing 10-year
+    bonds. Which kind of decision is this?
+  choices:
+    - An investment decision
+    - A risk-management decision
+    - A financing decision
+    - A valuation of the plant
+  answer: 2
+  solution: |
+    **How to pay** for an investment is the financing decision (Part B: stocks, bonds, capital structure). It is
+    separate from whether the plant is worth building, which is the investment decision.
+  tags: [users, decisions]
+
+- id: introduction-users-of-finance-03
+  type: multi
+  difficulty: 2
+  prompt: 'Which of the following are functions of financial markets and institutions? Select all that apply.'
+  choices:
+    - Channel savings from households to firms that want to invest
+    - Pool and share risks among many investors
+    - Aggregate the information and preferences of many participants into prices
+    - Guarantee that every investment earns a positive return
+    - Eliminate all risk from the economy
+  answer: [0, 1, 2]
+  solution: |
+    Markets and institutions intermediate across time (savings to investment), pool and reallocate risk
+    (diversification, insurance, hedging) and discover prices. They **cannot** guarantee positive returns or make
+    risk disappear. They move risk to those most willing to bear it, at a price (the risk premium).
+  tags: [users, markets]
+
+- id: introduction-users-of-finance-04
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A graduating student has a signed job offer that will pay her a $60,000 bonus in exactly one year (treat it as
+    certain). She can borrow at 6% per year. What is the most she can borrow today if the loan is repaid entirely
+    from the bonus? (in $, 2 decimals)
+  answer: 56603.77
+  unit: '$'
+  tol: 0.5
+  solution: |
+    The most she can borrow is the present value of the bonus at the borrowing rate:
+    \[ \frac{60{,}000}{1.06} = \$56{,}603.77. \]
+    Borrowing $56,603.77 today means repaying \(56{,}603.77 \times 1.06 = \$60{,}000\) next year. Financial markets
+    let her spend future income today.
+  tags: [users, households, time-value]
+
+- id: introduction-users-of-finance-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A household deposits $20,000 today in a savings account paying 4% per year, compounded annually. How much is in
+    the account after 2 years? (in $)
+  answer: 21632
+  unit: '$'
+  tol: 0.5
+  solution: |
+    \[ 20{,}000 \times 1.04^2 = 20{,}000 \times 1.0816 = \$21{,}632. \]
+    Saving moves money from today to the future. See [Future value](/ch/npv/future-value/).
+  tags: [users, households]
+
+- id: introduction-users-of-finance-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A firm should only undertake a positive-NPV project if it has enough cash on hand to pay for it, since
+    raising outside money is costly."**
+  answer: false
+  solution: |
+    False. A positive-NPV project is worth more than it costs, so investors in competitive markets are willing to
+    fund it by buying shares, lending, or providing venture capital. The investment decision is made with the NPV
+    rule, and financing is a separate decision. (Frictions in raising capital exist and are studied in Part B, but
+    "only with cash on hand" is not the rule.)
+  tags: [users, decisions, npv]
+
+- id: introduction-users-of-finance-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Interest rates set in competitive markets can be interpreted as a 'consensus' discount rate reflecting the
+    time preferences of many savers and borrowers."**
+  answer: true
+  solution: |
+    True. The lecture says interest rates "should reflect a 'consensus' average discount rate of individuals"
+    (L1 s.21). Patient savers supply funds, and impatient borrowers or investing firms demand them. The market rate
+    balances the two. An individual's personal rate may differ, but the market rate is the rate at which anyone can
+    move money across time, so we use it for discounting.
+  source: 'L1 s.21'
+  tags: [users, crowdsourcing, interest-rates]
+
+- id: introduction-users-of-finance-08
+  type: group
+  difficulty: 2
+  prompt: |
+    A firm can build a warehouse for $8 million today. It will produce net cash flows of $700,000 per year forever,
+    starting one year from now. The appropriate discount rate is 8%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the present value of the warehouse''s cash flows (in $ millions, 2 decimals)?'
+      answer: 8.75
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        A perpetuity starting at \(t = 1\): \(\PV = 700{,}000/0.08 = \$8{,}750{,}000 = \$8.75\text{M}\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV of building (in $ millions, 2 decimals)?'
+      answer: 0.75
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(\NPV = -8 + 8.75 = +\$0.75\text{M}\). The owners are $750,000 richer today if the firm builds.
+    - type: mcq
+      difficulty: 2
+      prompt: |
+        One shareholder is very impatient. She wants cash now, not in future years. Does she want the firm to build
+        the warehouse?
+      choices:
+        - No, because the warehouse's cash flows arrive in the future
+        - Yes, because building raises the value of her shares today, and she can sell shares or borrow to spend now
+        - Only if the firm pays for the warehouse with debt
+        - Only if her personal discount rate is below 8%
+      answer: 1
+      solution: |
+        The NPV is an increase in value **today**. Her shares are worth more as soon as the decision is made.
+        Because she can sell shares or borrow against them in the market, she can turn that extra value into
+        cash now. Markets let every owner agree on "maximize NPV", whatever their patience. The financing choice
+        and her personal rate do not change that. The relevant rate is the market's opportunity cost of capital.
+  tags: [users, businesses, npv]
+
+- id: introduction-users-of-finance-09
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Finance is mainly relevant to large corporations and Wall Street; ordinary households rarely face
+    financial decisions."**
+  answer: false
+  solution: |
+    False. Households face financial decisions constantly: saving for retirement (growing annuities), choosing and
+    refinancing mortgages, deciding whether a degree is worth it (NPV of salary streams), protecting savings from
+    inflation, choosing portfolios and buying insurance. The course treats all of these with the same NPV and
+    risk tools used by firms.
+  tags: [users, households]
+
+- id: introduction-users-of-finance-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A household asks: "How should I split my savings between a stock index fund and Treasury bills?" Which part of
+    the course answers this most directly?
+  choices:
+    - Part A (NPV and capital budgeting)
+    - Part B (stocks and bonds as securities a firm issues)
+    - Part C (risk and return, portfolios, CAPM)
+    - The startups chapter
+  answer: 2
+  solution: |
+    Choosing a mix of risky and riskless assets is a **portfolio choice** problem: the trade-off between expected
+    return and risk, diversification, and the capital allocation line. That is Part C
+    ([Portfolios](/ch/portfolios/)). Part B looks at stocks and bonds largely from the issuer's perspective.
+  source: 'L8 s.18, s.38'
+  tags: [users, course-map]
+
+- id: introduction-users-of-finance-11
+  type: open
+  difficulty: 2
+  prompt: |
+    The syllabus lists "incentives for crowdsourcing and collaboration" among the fundamental principles of
+    finance. Explain in 3–5 sentences how a competitive stock market "crowdsources" the value of a company, and why
+    this matters for the no-arbitrage principle.
+  solution: |
+    - Each investor has partial information and their own patience and risk aversion. They buy when they think the
+      price is too low and sell when they think it is too high.
+    - The equilibrium price aggregates all of these views. It is a consensus value that no single participant
+      could compute alone (the lecture makes the same point for interest rates as a "consensus discount rate").
+    - Anyone who spots a mispricing has an **incentive** to trade on it, and their trading moves the price toward
+      the correct value. With many competing traders, riskless profit opportunities disappear quickly, which is
+      why "arbitrage opportunities are close to nonexistent in the data" (L8 s.8).
+    - So managers and households can use market prices and rates as reliable inputs (e.g. as discount rates).
+  source: 'L1 s.21; L8 s.8'
+  tags: [crowdsourcing, no-arbitrage]
+
+- id: introduction-users-of-finance-12
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"When a venture capitalist releases funding to a startup in stages tied to milestones rather than all at
+    once, the main purpose is to reduce the time-value-of-money cost of the investment."**
+  answer: false
+  solution: |
+    False. The time-value saving from paying later is minor. Staging is mainly an **incentive and information
+    device**. The VC keeps the option to stop funding if milestones are missed, and the founder has a strong
+    incentive to hit them, since later rounds are raised at higher valuations with less dilution. It aligns the
+    interests of the collaborating parties. See [Term sheets and staging](/ch/startups/term-sheet-staging/).
+  tags: [incentives, startups]
+
+- id: introduction-users-of-finance-13
+  type: group
+  difficulty: 2
+  prompt: |
+    Leo earns $25,000 this year and $52,000 next year, both certain. He can borrow or lend at 4% per year. He wants
+    to spend the same amount \(C\) this year and next year.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the present value of Leo''s income (in $)?'
+      answer: 75000
+      unit: '$'
+      tol: 1
+      solution: |
+        \(25{,}000 + 52{,}000/1.04 = 25{,}000 + 50{,}000 = \$75{,}000\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What equal amount \(C\) can he spend in each year (in $, 2 decimals)?'
+      answer: 38235.29
+      unit: '$'
+      tol: 0.5
+      solution: |
+        The PV of spending must equal the PV of income:
+        \[ C + \frac{C}{1.04} = 75{,}000 \;\Rightarrow\; C = \frac{75{,}000}{1 + 1/1.04} = \$38{,}235.29. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much does Leo borrow today (in $, 2 decimals)?'
+      answer: 13235.29
+      unit: '$'
+      tol: 0.5
+      solution: |
+        He spends $38,235.29 but earns $25,000, so he borrows **$13,235.29**. Next year he repays
+        \(13{,}235.29 \times 1.04 = \$13{,}764.71\) and spends \(52{,}000 - 13{,}764.71 = \$38{,}235.29\), as planned.
+  tags: [users, households, time-value]

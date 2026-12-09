@@ -1,0 +1,416 @@
+- id: bonds-ytm-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A 10-year bond has face value $1,000 and pays a 5% annual coupon. Its yield to maturity is 6%. What is its price?
+    Answer in dollars, two decimals.
+  answer: 926.40
+  unit: '$'
+  tol: 0.05
+  solution: |
+    Coupons form a 10-year annuity of $50; add the PV of the face value:
+    \[ P = \frac{50}{0.06}\left[1 - \frac{1}{1.06^{10}}\right] + \frac{1{,}000}{1.06^{10}} = 368.00 + 558.39 = \$926.40 \]
+    Coupon (5%) < YTM (6%), so the bond trades at a discount, as it should.
+  tags: [pricing-ytm]
+
+- id: bonds-ytm-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 1-year bond with face value $100 pays a 6% coupon (paid at maturity together with the face value). It trades at
+    $101.00. What is its yield to maturity? Percent, two decimals.
+  answer: 4.95
+  unit: '%'
+  tol: 0.02
+  solution: |
+    One cash flow of $106 in one year:
+    \[ 101 = \frac{106}{1+y} \Rightarrow y = \frac{106}{101} - 1 = 4.95\% \]
+    A one-period bond is effectively a zero, so its YTM equals the 1-year spot rate.
+  tags: [ytm]
+
+- id: bonds-ytm-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 2-year Treasury with face value $100 and an 8% annual coupon trades at $103.50. What is its yield to
+    maturity? Percent, two decimals.
+  answer: 6.09
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Solve \(103.50 = \dfrac{8}{1+y} + \dfrac{108}{(1+y)^2}\). With \(x = 1/(1+y)\): \(108x^2 + 8x - 103.50 = 0\), so
+    \[ x = \frac{-8 + \sqrt{64 + 4(108)(103.50)}}{216} = \frac{-8 + 211.60}{216} = 0.942608 \;\Rightarrow\; y = \frac{1}{0.942608} - 1 = 6.09\% \]
+    Check: \(8/1.0609 + 108/1.0609^2 = 7.54 + 95.96 = 103.50\). ✓ (Coupon 8% > YTM 6.09%: premium bond.)
+  source: 'Method of L5 s.26'
+  tags: [ytm]
+
+- id: bonds-ytm-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"The yield to maturity of a 3-year coupon Treasury always equals the 3-year spot rate."**
+  answer: false
+  solution: |
+    False. That is true only for a **zero-coupon** bond (L5 s.25). A coupon bond's YTM blends the 1-, 2- and 3-year
+    spot rates, so it differs from \(r_3\) unless the term structure is flat. Example (PS2 P2): a 3-year 6% bond with
+    YTM 5.00% when \(r_3 = 5.04\%\).
+  source: 'L5 s.25; PS2 P2'
+  tags: [ytm-vs-spot]
+
+- id: bonds-ytm-05
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A bond pays a 5% annual coupon and its yield to maturity is 6%. Where does it trade relative to its face value?
+  choices:
+    - 'Above face value (premium)'
+    - 'At face value (par)'
+    - 'Below face value (discount)'
+    - 'It depends on the maturity: short bonds trade at a premium, long bonds at a discount'
+  answer: 2
+  solution: |
+    Coupon < YTM ⇒ **discount**. The coupon is less generous than the return the market requires, so the price falls
+    below face value until the pull-up to par at maturity makes up the difference. Maturity affects *how far*
+    below par (more for long bonds), not the direction.
+  tags: [premium-discount]
+
+- id: bonds-ytm-06
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the lecture example, the 1- and 2-year spot rates are 5% and 6%, and a 2-year 6% coupon bond has a YTM of
+    5.9706%. Why is the YTM so much closer to 6% than to 5%?
+  choices:
+    - 'Because the coupon rate is 6%'
+    - 'Because about 94% of the bond''s value comes from the payment at t = 2, which is discounted at the 2-year rate'
+    - 'Because the YTM is always the spot rate at maturity minus a small correction'
+    - 'Because the YTM is the arithmetic average of the spot rates, weighted by time'
+  answer: 1
+  solution: |
+    The YTM "aggregates across spot rates given payments at different times" (L8 s.30). The $106 at \(t = 2\) is worth
+    94.34 of the 100.05 price; the $6 coupon at \(t = 1\) is worth only 5.71. So the single rate that reproduces the
+    price must be close to the rate applied to the big payment, \(r_2 = 6\%\).
+    - The coupon rate does not determine the YTM; the price does. (If spot rates were 3% and 4%, the same 6% bond would
+      yield about 3.97%.)
+    - With an inverted curve the YTM is *above* the spot rate at maturity, so "minus a correction" is not a rule.
+    - The YTM is not a simple average of any kind; it solves the price equation.
+  source: 'L5 s.26; L8 s.30'
+  tags: [ytm-vs-spot]
+
+- id: bonds-ytm-07
+  type: group
+  prompt: |
+    Spot rates (annually compounded) are: 1-year **3.2%**, 2-year **3.6%**, 3-year **3.9%**, 4-year **4.1%**.
+    All bonds below are Treasuries with $100 face value and annual coupons.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the price of a 3-year zero-coupon bond? Dollars, two decimals.'
+      answer: 89.16
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \( P = 100/1.039^3 = 100/1.12161 = \$89.16 \)
+    - type: tf
+      difficulty: 1
+      prompt: '**"The yield to maturity of this 3-year zero-coupon bond is 3.9%."**'
+      answer: true
+      solution: |
+        True. For a zero-coupon bond the YTM equals the spot rate for its maturity: \(100/(1+y)^3 = 89.16\) gives
+        \(y = 3.9\%\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the price of a 2-year bond with a 6% coupon? Dollars, two decimals.'
+      answer: 104.58
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \( P = 6/1.032 + 106/1.036^2 = 5.814 + 98.762 = \$104.58 \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the yield to maturity of that 2-year 6% bond? Percent, three decimals.'
+      answer: 3.589
+      unit: '%'
+      tol: 0.005
+      solution: |
+        Solve \(104.575 = 6/(1+y) + 106/(1+y)^2\). With \(x = 1/(1+y)\): \(106x^2 + 6x - 104.575 = 0\),
+        \(x = [-6 + \sqrt{36 + 4(106)(104.575)}]/212 = 0.965356\), so \(y = 3.589\%\).
+        It lies between 3.2% and 3.6%, very close to \(r_2\), and slightly **below** it because the curve slopes up.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the price of a 4-year bond with a 5% coupon? Dollars, two decimals.'
+      answer: 103.37
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \[ P = \frac{5}{1.032} + \frac{5}{1.036^2} + \frac{5}{1.039^3} + \frac{105}{1.041^4} = 4.845 + 4.659 + 4.458 + 89.410 = \$103.37 \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the yield to maturity of the 4-year 5% bond? Percent, three decimals (use trial and error).'
+      answer: 4.070
+      unit: '%'
+      tol: 0.005
+      solution: |
+        Find \(y\) with \(5/(1+y) + 5/(1+y)^2 + 5/(1+y)^3 + 105/(1+y)^4 = 103.371\).
+        Start near \(r_4 = 4.1\%\): the price at 4.1% is 103.26 (too low), so \(y < 4.1\%\). At 4.0% the price is 103.63
+        (too high). Interpolating: \(y \approx 4.0\% + 0.1\% \times (103.63 - 103.37)/(103.63 - 103.26) \approx 4.07\%\).
+        Refining gives \(y = 4.070\%\), slightly below \(r_4\) because the curve is upward sloping.
+  source: 'Variant of Lecture Question 4.1'
+  tags: [pricing, ytm, ytm-vs-spot]
+
+- id: bonds-ytm-08
+  type: group
+  prompt: |
+    A bond trader sees three Treasuries with annual coupons and par value $100:
+
+    | Bond | Coupon rate | Maturity | Yield to maturity |
+    |---|---:|---:|---:|
+    | A | 0% | 1 year | 3.50% |
+    | B | 4% | 2 years | 4.20% |
+    | C | 5% | 3 years | 4.60% |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Price of bond A? Dollars, two decimals.'
+      answer: 96.62
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \( P_A = 100/1.035 = \$96.62 \)
+    - type: numeric
+      difficulty: 1
+      prompt: 'Price of bond B? Dollars, two decimals.'
+      answer: 99.62
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Discount at B's own YTM: \( P_B = 4/1.042 + 104/1.042^2 = 3.839 + 95.785 = \$99.62 \)
+    - type: numeric
+      difficulty: 1
+      prompt: 'Price of bond C? Dollars, two decimals.'
+      answer: 101.10
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \( P_C = 5/1.046 + 5/1.046^2 + 105/1.046^3 = 4.780 + 4.570 + 91.748 = \$101.10 \)
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 1-year spot rate \(r_{0,1}\)? Percent, two decimals.'
+      answer: 3.50
+      unit: '%'
+      tol: 0.01
+      solution: |
+        A is a 1-year zero: its YTM is the 1-year spot rate, 3.50%. Discount factor \(P_1 = 1/1.035 = 0.966184\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the 2-year spot rate \(r_{0,2}\)? Percent, two decimals.'
+      answer: 4.21
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Bootstrap from B's **price**:
+        \[ 99.624 = 4(0.966184) + 104P_2 \Rightarrow P_2 = \frac{99.624 - 3.8647}{104} = 0.920762 \Rightarrow r_{0,2} = (1/0.920762)^{1/2} - 1 = 4.21\% \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the 3-year spot rate \(r_{0,3}\)? Percent, two decimals.'
+      answer: 4.63
+      unit: '%'
+      tol: 0.02
+      solution: |
+        From C's price:
+        \[ 101.098 = 5(0.966184) + 5(0.920762) + 105P_3 \Rightarrow P_3 = \frac{101.098 - 9.4347}{105} = 0.872979 \]
+        \[ r_{0,3} = (1/0.872979)^{1/3} - 1 = 4.63\% \]
+        As in PS2 P2, the spot rates (4.21%, 4.63%) are slightly above the coupon bonds' YTMs (4.20%, 4.60%) because
+        the curve slopes up.
+  source: 'Variant of Problem Set 2, Problem 2'
+  tags: [pricing-ytm, bootstrapping, ytm-vs-spot]
+
+- id: bonds-ytm-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 10-year Treasury note with a 4% annual coupon ($100 face) currently yields 4%. Immediately afterwards, its yield
+    jumps to 5%. By what percentage does its price change? Percent, two decimals (negative for a fall).
+  answer: -7.72
+  unit: '%'
+  tol: 0.03
+  solution: |
+    At 4% the note trades at par: $100 (coupon = YTM). At 5%:
+    \[ P = \frac{4}{0.05}\left[1 - 1.05^{-10}\right] + \frac{100}{1.05^{10}} = 30.89 + 61.39 = 92.28 \]
+    Change: \((92.28 - 100)/100 = -7.72\%\). A one-percentage-point rise in yield costs a 10-year bond almost 8% of its
+    value. How to estimate this quickly with duration is in the next chapter.
+  source: 'Like L5 s.27'
+  tags: [price-yield]
+
+- id: bonds-ytm-10
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following bonds trade **above** their face value? Select all that apply.
+  choices:
+    - 'A 5-year bond with a 6% coupon and a YTM of 5%'
+    - 'A 5-year zero-coupon bond with a YTM of 4%'
+    - 'A 10-year bond with a 3% coupon and a YTM of 3%'
+    - 'A 2-year bond with a 7% coupon and a YTM of 6.5%'
+    - 'A 20-year bond with a 2% coupon and a YTM of 4%'
+  answer: [0, 3]
+  solution: |
+    Premium ⇔ coupon > YTM: true for (1) 6% > 5% and (4) 7% > 6.5%.
+    The zero (coupon 0% < 4%) and the 2% bond at 4% are discount bonds; the 3%/3% bond trades exactly at par.
+  tags: [premium-discount]
+
+- id: bonds-ytm-11
+  type: open
+  difficulty: 3
+  prompt: |
+    Two 3-year Treasuries trade today. Bond L has a 1% coupon and a YTM of 4.95%; bond H has a 9% coupon and a YTM of
+    4.86%. A classmate concludes that bond L is the better deal because it "yields more". Assess this claim.
+  solution: |
+    - Both are default-free and priced off the **same spot rates**. If prices are arbitrage-free, neither is a
+      better deal: each costs exactly the PV of its cash flows.
+    - The YTMs differ because each YTM is a **different blend** of the spot rates. With an upward-sloping curve,
+      the low-coupon bond L has almost all its value at \(t = 3\), so its YTM is close to the (higher) 3-year spot
+      rate. Bond H gets more value from early coupons discounted at lower short rates, so its YTM is lower.
+    - So a YTM difference between bonds of the same maturity can reflect only coupon size and curve shape (the
+      "coupon effect"), not a mispricing. To find a mispricing you must compare each price with its replication
+      value from zero-coupon prices.
+  source: 'L5 s.25–26; L8 s.30'
+  tags: [ytm-vs-spot]
+
+- id: bonds-ytm-12
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"When a bond's market price rises, its yield to maturity rises too, because investors are paying more for it."**
+  answer: false
+  solution: |
+    False. The cash flows are fixed, so paying **more** for them means earning a **lower** return: the YTM falls.
+    Prices and yields move inversely (L5 s.27).
+  source: 'L5 s.27'
+  tags: [price-yield]
+
+- id: bonds-ytm-13
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A 3-year Treasury with a 4% annual coupon and $100 face trades at $93.98. What is its yield to maturity? Percent,
+    two decimals (use trial and error).
+  answer: 6.26
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Solve \(93.98 = 4/(1+y) + 4/(1+y)^2 + 104/(1+y)^3\). The bond is at a discount, so \(y > 4\%\).
+    At 6%: price \(= 3.774 + 3.560 + 87.320 = 94.65\) (too high) ⇒ \(y > 6\%\).
+    At 6.5%: price \(= 93.38\) (too low). Interpolating gives \(\approx 6.26\%\); checking, the price at 6.26% is ≈ 93.99 ✓ (the exact YTM is 6.263%).
+  source: 'Problem Set 2, Bonus problem part 1 (bond C)'
+  tags: [ytm]
+
+- id: bonds-ytm-14
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Suppose the term structure is **flat**: every spot rate equals 5%. Which statement is correct?
+  choices:
+    - 'Every default-free bond has a YTM of 5%, and a 5% coupon bond trades exactly at par'
+    - 'Only zero-coupon bonds have a YTM of 5%; coupon bonds have YTMs equal to their coupon rates'
+    - 'All bonds trade at par'
+    - 'A bond with a 7% coupon has a YTM of 7%'
+  answer: 0
+  solution: |
+    If every cash flow is discounted at 5%, the single rate that reproduces any bond's price is 5%: YTM = 5% for
+    all bonds. Then coupon = YTM = 5% ⇒ par. Bonds with other coupons trade at a premium (7% coupon) or a discount, so
+    not all bonds trade at par, and coupon rates do not equal YTMs.
+  tags: [ytm-vs-spot, premium-discount]
+
+- id: bonds-ytm-15
+  type: group
+  prompt: |
+    The 1-year spot rate is 3% and the 2-year spot rate is 4.5%. A 2-year Treasury has face value $1,000 and a 4%
+    annual coupon.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the bond''s price? Dollars, two decimals.'
+      answer: 991.19
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \( P = 40/1.03 + 1{,}040/1.045^2 = 38.83 + 952.36 = \$991.19 \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is its yield to maturity? Percent, two decimals.'
+      answer: 4.47
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Solve \(991.19 = 40/(1+y) + 1{,}040/(1+y)^2\). With \(x = 1/(1+y)\): \(1{,}040x^2 + 40x - 991.19 = 0\), so
+        \(x = [-40 + \sqrt{1{,}600 + 4(1{,}040)(991.19)}]/2{,}080 = 0.957212\) and \(y = 4.47\%\).
+    - type: mcq
+      difficulty: 1
+      prompt: 'Relative to its face value, the bond trades:'
+      choices:
+        - 'at a premium, because its coupon (4%) exceeds the 1-year spot rate (3%)'
+        - 'at a discount, because its coupon (4%) is below its YTM (4.47%)'
+        - 'at par, because its coupon is between the two spot rates'
+      answer: 1
+      solution: |
+        Compare the coupon with the **YTM**, not with one spot rate: 4% < 4.47% ⇒ discount ($991.19 < $1,000). The
+        $1,040 at \(t = 2\), discounted at 4.5%, dominates the value.
+    - type: tf
+      difficulty: 2
+      prompt: '**"If the 2-year spot rate rose to 5% (with the 1-year rate unchanged), both the price and the YTM of this bond would fall."**'
+      answer: false
+      solution: |
+        False. The price would fall (to \(40/1.03 + 1{,}040/1.05^2 = 38.83 + 943.31 = \$982.14\)) but the YTM would
+        **rise** (to about 4.96%). Price and yield always move in opposite directions.
+  source: 'Variant of L5 s.26'
+  tags: [pricing, ytm, premium-discount]
+
+- id: bonds-ytm-16
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A 2-year bond has face value $1,000, a 5% annual coupon and a yield to maturity of 4%. What is its price? Dollars,
+    two decimals.
+  answer: 1018.86
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \[ P = \frac{50}{1.04} + \frac{1{,}050}{1.04^2} = 48.08 + 970.78 = \$1{,}018.86 \]
+    Premium bond: coupon 5% > YTM 4%.
+  source: 'Style of Spring 2025 midterm Q2 (first step)'
+  tags: [pricing-ytm]
+
+- id: bonds-ytm-17
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"When the term structure slopes upward, a 5-year coupon bond's yield to maturity is above the 5-year spot
+    rate."**
+  answer: false
+  solution: |
+    False. With an upward-sloping curve, the coupons paid before year 5 are discounted at **lower** spot rates. The
+    YTM blends all the rates, so it ends up slightly **below** \(r_5\) (PS2 P2: YTM 5.00% vs \(r_3\) = 5.04%). It is
+    *above* the spot rate at maturity only when the curve slopes down (LQ 4.1: 4.307% vs 4.3%).
+  source: 'PS2 P2; LQ 4.1'
+  tags: [ytm-vs-spot]
+
+- id: bonds-ytm-18
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Spot rates are 3% (1 year), 4% (2 years) and 5% (3 years). Bond A is a 3-year bond with a 2% coupon; bond B is a
+    3-year bond with a 10% coupon. Both have $100 face and are fairly priced. Which statement is correct?
+  choices:
+    - 'Both have a YTM of 5%, since they have the same maturity'
+    - 'A has a higher YTM than B (about 4.97% vs 4.88%)'
+    - 'B has a higher YTM than A, because it pays more coupon'
+    - 'Both have a YTM equal to the average spot rate, 4%'
+  answer: 1
+  solution: |
+    Prices: \(P_A = 2/1.03 + 2/1.04^2 + 102/1.05^3 = 91.91\) and \(P_B = 10/1.03 + 10/1.04^2 + 110/1.05^3 = 113.98\). Solving
+    for the YTMs gives \(y_A = 4.97\%\) and \(y_B = 4.88\%\).
+    A's value is concentrated at \(t = 3\) (discounted at 5%), so its YTM is closer to \(r_3\). B puts more weight on
+    the early coupons discounted at 3% and 4%, which pulls its YTM down. This is the "coupon effect": same maturity,
+    different YTMs, both fairly priced.
+  tags: [ytm-vs-spot]

@@ -1,0 +1,365 @@
+- id: bond-risk-interest-rate-risk-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The 6-year spot rate is 4% (annual compounding). What is the price of a 6-year zero-coupon Treasury bond with face
+    value $1,000? Round to the cent.
+  answer: 790.31
+  unit: '$'
+  tol: 0.05
+  solution: |
+    \[ P_{t,6} = \frac{1{,}000}{1.04^{6}} = \frac{1{,}000}{1.26532} = \$790.31. \]
+  tags: [zcb-price]
+
+- id: bond-risk-interest-rate-risk-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You buy the 6-year zero-coupon bond from the previous question at $790.31 and hold it to maturity (no default).
+    What is your **total** hold-to-maturity return over the 6 years? Answer in percent, two decimals.
+  answer: 26.53
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \[ R_{t,t+6} = \frac{1{,}000}{790.31} - 1 = (1.04)^6 - 1 = 26.53\%. \]
+    Per year this is exactly the 4% spot rate. The shortcut \(n \times r = 24\%\) understates it because it ignores
+    compounding.
+  tags: [hold-to-maturity]
+
+- id: bond-risk-interest-rate-risk-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You buy a 10-year zero-coupon Treasury when the 10-year rate is 5%. One year later you sell it, and the 9-year rate
+    is then 6.5%. What is your one-year (holding-period) return? Answer in percent, two decimals (negative if a loss).
+  answer: -7.58
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Buy at \(P_{t,10} = 1/1.05^{10} = 0.61391\). Sell a 9-year bond at \(P_{t+1,9} = 1/1.065^{9} = 0.56736\).
+    \[ R_{t,t+1} = \frac{0.56736 - 0.61391}{0.61391} = -7.58\%. \]
+    A rise of 1.5 points in rates wipes out the 5% yield and more: a loss on a default-free bond.
+  source: 'Like L6 s.11–12 (one-period return)'
+  tags: [one-period-return]
+
+- id: bond-risk-interest-rate-risk-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You buy a 10-year zero-coupon Treasury when the 10-year rate is 5%. One year later the 9-year rate has **fallen**
+    to 3.5%, and you sell. What is your one-year return? Percent, two decimals.
+  answer: 19.52
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Sale price \(1/1.035^9 = 0.73373\).
+    \[ R = 0.73373/0.61391 - 1 = +19.52\%. \]
+    Compare with −7.58% when rates rose by the same 1.5 points. The gain from a fall is larger than the loss from an
+    equal rise: the price–yield curve is convex.
+  tags: [one-period-return]
+
+- id: bond-risk-interest-rate-risk-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A 30-year U.S. Treasury STRIP has no default risk, so an investor who buys it today knows exactly what return
+    she will earn over the next year."**
+  answer: false
+  solution: |
+    False. Only the **hold-to-maturity** return is known. If she sells after one year, she receives
+    \(P_{t+1,29} = 1/(1+r_{t+1,29})^{29}\), which depends on next year's 29-year rate. A change in rates over the year
+    produces a large capital gain or loss. Historically, quarterly returns on 30-year Treasuries have ranged from about
+    −15% to +33% (L6 s.11).
+  tags: [interest-rate-risk, tf]
+
+- id: bond-risk-interest-rate-risk-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If the yield curve is flat at \(r\) and does not change over the year, then buying an \(n\)-year zero-coupon bond
+    and selling it one year later earns exactly \(r\), whatever \(n\) is."**
+  answer: true
+  solution: |
+    True. \(R_{t,t+1} = \dfrac{1/(1+r)^{n-1}}{1/(1+r)^{n}} - 1 = (1+r) - 1 = r\). The bond "rolls" one year closer to
+    maturity and its price rises at exactly the rate \(r\). Capital gains or losses beyond \(r\) arise only when rates
+    **change**.
+  tags: [one-period-return, tf]
+
+- id: bond-risk-interest-rate-risk-07
+  type: mcq
+  difficulty: 1
+  prompt: |
+    All interest rates rise by 1 percentage point overnight. Which of these default-free bonds suffers the largest
+    **percentage** price drop?
+  choices:
+    - 'A 1-year zero-coupon bond'
+    - 'A 5-year zero-coupon bond'
+    - 'A 30-year bond paying an 8% annual coupon'
+    - 'A 30-year zero-coupon bond'
+  answer: 3
+  solution: |
+    The 30-year **zero** has all its value 30 years away, so the rate change compounds over 30 periods for its entire
+    value. The 30-year coupon bond has the same maturity, but much of its value comes from coupons paid earlier, so
+    it is less sensitive. Its duration (next section) is far below 30. Short bonds barely move.
+  tags: [maturity, interest-rate-risk]
+
+- id: bond-risk-interest-rate-risk-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The 5-year spot rate rises from 4% to 5% (and stays there). By what percentage does the price of a 5-year
+    zero-coupon bond change? Use exact prices, percent, two decimals.
+  answer: -4.67
+  unit: '%'
+  tol: 0.03
+  solution: |
+    \[ \frac{P_{new}}{P_{old}} - 1 = \frac{1/1.05^5}{1/1.04^5} - 1 = \left(\frac{1.04}{1.05}\right)^5 - 1 = -4.67\%. \]
+    Compare: −0.95% for a 1-year ZCB and −24.96% for a 30-year ZCB. The longer the wait, the more often the higher
+    rate is compounded.
+  tags: [maturity, zcb-price]
+
+- id: bond-risk-interest-rate-risk-09
+  type: group
+  difficulty: 3
+  prompt: |
+    You will need cash in **4 years**. The yield curve is flat at **4.5%**. You consider:
+
+    - **Strategy A:** buy a 4-year zero-coupon bond and hold it to maturity.
+    - **Strategy B:** buy a 12-year zero-coupon bond (face $1,000) and sell it after 4 years.
+
+    Annual compounding throughout.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the price today of the 12-year ZCB (face $1,000)? Round to the cent.'
+      answer: 589.66
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \(1{,}000/1.045^{12} = \$589.66\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'In 4 years the 8-year rate is **6%**. At what price do you sell the bond? Round to the cent.'
+      answer: 627.41
+      unit: '$'
+      tol: 0.05
+      solution: |
+        After 4 years the bond has 8 years left: \(1{,}000/1.06^{8} = \$627.41\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is Strategy B''s **annualized** return over the 4 years? Percent, two decimals.'
+      answer: 1.56
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Total return \(627.41/589.66 - 1 = 6.40\%\); annualized \((1.0640)^{1/4} - 1 = 1.56\%\) per year, versus
+        4.50% per year for Strategy A.
+    - type: mcq
+      difficulty: 2
+      prompt: 'Suppose instead the 8-year rate in 4 years is **3%**. Which statement is correct?'
+      choices:
+        - 'Strategy B now earns about 7.57% a year and beats A; B is a bet that rates fall, A is the riskless choice for a 4-year horizon.'
+        - 'Both strategies earn 4.5% a year because both bonds were bought at 4.5%.'
+        - 'Strategy B earns less than A because the bond is sold before maturity.'
+        - 'Strategy A is now risky because rates changed during the 4 years.'
+      answer: 0
+      solution: |
+        Sale price \(1{,}000/1.03^8 = \$789.41\); annualized \((789.41/589.66)^{1/4} - 1 = 7.57\%\). B wins when rates
+        fall and loses when they rise, so it is a bet on rates. A, with maturity equal to the horizon, earns 4.5% a year
+        whatever happens: matching maturity (duration) to the horizon removes the interest-rate risk. The yield at
+        purchase is **not** the realized return if you sell early, and selling early is not bad in itself; it depends
+        on the rate path.
+  source: 'Original, in the spirit of L6 s.11–13'
+  tags: [one-period-return, horizon, interest-rate-risk]
+
+- id: bond-risk-interest-rate-risk-10
+  type: open
+  difficulty: 2
+  prompt: |
+    Two zero-coupon Treasuries, one with 1 year to maturity and one with 30 years, both yield 4%. Explain in 2–3
+    sentences why the 30-year bond's price is so much more sensitive to a change in interest rates.
+  solution: |
+    - The price is the PV of a single payment: \(P = 1/(1+r)^n\). A change in \(r\) changes the discount factor once
+      for **each** of the \(n\) years, so its effect compounds over 30 periods instead of 1.
+    - Example: 4% → 5% multiplies the 1-year price by \(1.04/1.05\) (−0.95%) but the 30-year price by
+      \((1.04/1.05)^{30}\) (−25%).
+    - The longer you must wait for the cash flows (longer duration), the more a given change in the per-period rate
+      matters for today's price (L8 s.36).
+  tags: [maturity, intuition]
+
+- id: bond-risk-interest-rate-risk-11
+  type: mcq
+  difficulty: 2
+  prompt: |
+    You buy an \(n\)-year zero-coupon bond (face $1) at date \(t\) and sell it at \(t+1\). Which expression is your
+    one-period return?
+  choices:
+    - '\(\dfrac{1}{P_{t,n}} - 1\)'
+    - '\(\dfrac{P_{t+1,n-1} - P_{t,n}}{P_{t,n}}\) with \(P_{t+1,n-1} = 1/(1+r_{t+1,n-1})^{n-1}\)'
+    - '\(\dfrac{P_{t+1,n} - P_{t,n}}{P_{t,n}}\) with \(P_{t+1,n} = 1/(1+r_{t,n})^{n}\)'
+    - '\(r_{t,n}\), the yield at purchase'
+  answer: 1
+  solution: |
+    Next year the bond has \(n-1\) years left and is priced at **next year's** \((n-1)\)-year rate. The first choice
+    is the hold-to-maturity return. The third uses the wrong maturity and today's rate. The yield at purchase equals
+    the one-period return only if rates do not change.
+  tags: [one-period-return, notation]
+
+- id: bond-risk-interest-rate-risk-12
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"An investor who buys a zero-coupon Treasury and is certain to hold it to maturity bears no risk on that
+    investment at all."**
+  answer: false
+  solution: |
+    False, with a qualification. Her **nominal** return is locked in at \((1+r_{t,n})^n - 1\), so she bears no price
+    (interest-rate) risk on this investment. But she still bears **inflation risk**: the purchasing power of the
+    dollar she receives is uncertain (section 4). She also gives up the chance to earn more if rates rise
+    (opportunity cost). For a defaultable issuer there would be default risk too.
+  tags: [hold-to-maturity, inflation-risk, tf]
+
+- id: bond-risk-interest-rate-risk-13
+  type: multi
+  difficulty: 2
+  prompt: 'Select **all** statements that are correct.'
+  choices:
+    - 'Bond prices and yields move in opposite directions.'
+    - 'For the same change in rates, a longer-maturity zero-coupon bond has a larger percentage price change.'
+    - 'A portfolio of 3-month T-bills has almost no price risk but substantial reinvestment risk.'
+    - 'If rates fall, an investor holding long-term bonds suffers a capital loss.'
+    - 'Long-term bonds are subject to interest-rate risk even though their final payoff is risk-free.'
+  answer: [0, 1, 2, 4]
+  solution: |
+    The fourth statement is backwards: when rates **fall**, the PV of fixed payments **rises**, so long bonds gain.
+    All the others are lecture facts. T-bills mature quickly, so their price barely moves, but the proceeds must be
+    reinvested at whatever rate prevails (reinvestment risk).
+  tags: [interest-rate-risk, reinvestment-risk]
+
+- id: bond-risk-interest-rate-risk-14
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A 20-year zero-coupon bond is priced at a 5% yield. Rates then jump instantly, and its price falls by exactly 10%.
+    What is its new yield? Percent, two decimals.
+  answer: 5.55
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(P_{new} = 0.9\,P_{old}\), so \(\dfrac{1}{(1+y)^{20}} = \dfrac{0.9}{1.05^{20}}\), giving
+    \[ 1+y = \left(\frac{1.05^{20}}{0.9}\right)^{1/20} = 1.05 \times 0.9^{-1/20} = 1.05555. \]
+    The new yield is 5.55%. A yield increase of only about 0.55 points costs a 20-year zero 10% of its value.
+  tags: [zcb-price, maturity]
+
+- id: bond-risk-interest-rate-risk-15
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A defined-benefit pension fund whose payments to retirees are due in 20–30 years eliminates its interest-rate
+    risk by holding only 3-month Treasury bills, because T-bill prices barely move."**
+  answer: false
+  solution: |
+    False. The fund's risk is the **gap** between assets and liabilities. If rates fall, the PV of the 20–30-year
+    liabilities rises a lot, while the T-bills' value is almost unchanged. The bills must also be reinvested at the
+    new, lower rates (reinvestment risk). The fund ends up underfunded. Matching the duration of assets to that of
+    liabilities would reduce the risk (style of Midterm S25 Q1c).
+  source: 'Style of Midterm S25 Q1c'
+  tags: [reinvestment-risk, immunization, tf]
+
+- id: bond-risk-interest-rate-risk-16
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The 5-year spot rate is 3%. What is the exact total hold-to-maturity return on a 5-year zero-coupon bond? Percent,
+    two decimals. (Then note how far the approximation \(n\,r\) is off.)
+  answer: 15.93
+  unit: '%'
+  tol: 0.03
+  solution: |
+    \((1.03)^5 - 1 = 15.93\%\). The approximation \(n\,r = 5 \times 3\% = 15\%\) misses the interest on interest.
+  tags: [hold-to-maturity]
+
+- id: bond-risk-interest-rate-risk-17
+  type: group
+  difficulty: 2
+  prompt: |
+    A company issues a 15-year zero-coupon bond with face value $100 million when the 15-year rate is 6%. One year
+    later, the 14-year rate has risen to 7%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much does the company raise at issue? In $ millions, two decimals.'
+      answer: 41.73
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        \(100/1.06^{15} = \$41.73\) million.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the market value of the debt one year later? In $ millions, two decimals.'
+      answer: 38.78
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        The bond now has 14 years left: \(100/1.07^{14} = \$38.78\) million. Had rates stayed at 6%, it would be worth
+        \(100/1.06^{14} = \$44.23\) million.
+    - type: mcq
+      difficulty: 2
+      prompt: 'Who gained and who lost from the rate increase?'
+      choices:
+        - 'The bondholders lost (one-year return −7.06%); the issuer gained, because the market value of what it owes fell.'
+        - 'Nobody: the face value is still $100 million, so nothing changed.'
+        - 'The bondholders gained, because the bond now yields 7% instead of 6%.'
+        - 'The issuer lost, because it now has to pay a 7% rate on its debt.'
+      answer: 0
+      solution: |
+        Bondholders paid $41.73M and the bond is worth $38.78M: \(38.78/41.73 - 1 = -7.06\%\). The issuer's
+        obligation is fixed at $100M in 14 years, and its **PV** fell, so in market-value terms the firm is better
+        off. (It could, for example, buy back the bonds for less.) The issuer pays the 6% locked in at issue, not 7%.
+        New buyers earn 7% from today, but existing holders suffered the price drop.
+  tags: [interest-rate-risk, sign]
+
+- id: bond-risk-interest-rate-risk-18
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If the yield curve is upward sloping (the 10-year rate is 5%, the 9-year rate 4.5%) and does not change over the
+    next year, buying a 10-year zero today and selling it in one year earns exactly 5%."**
+  answer: false
+  solution: |
+    False. Next year the bond is a 9-year zero, priced at the (unchanged) 9-year rate of 4.5%:
+    \(R = \dfrac{1/1.045^{9}}{1/1.05^{10}} - 1 = \dfrac{1.05^{10}}{1.045^{9}} - 1 = 9.61\%\). The one-period return equals
+    the yield only if the rate used to price the bond next year, \(r_{t+1,n-1}\), equals \(r_{t,n}\). Here the bond
+    "rolls down" to a lower yield and gains in price.
+  tags: [one-period-return, tf]
+
+- id: bond-risk-interest-rate-risk-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"When interest rates rise, investors who already hold long-term fixed-rate bonds are better off, because their
+    bonds now yield more."**
+  answer: false
+  solution: |
+    False. Their bonds' coupons and face value are fixed, so the higher rate applies only to **new** buyers. Existing
+    holders see the market value of their bonds fall: the PV of fixed payments at a higher rate is lower. They would
+    have been better off waiting to buy.
+  tags: [sign, tf]
+
+- id: bond-risk-interest-rate-risk-20
+  type: mcq
+  difficulty: 3
+  prompt: |
+    You buy a 2-year zero-coupon bond when the 2-year rate is 4% and plan to sell it after one year. What would the
+    1-year rate need to be next year for your one-year return to be exactly **zero**?
+  choices:
+    - '4.00%'
+    - '8.00%'
+    - '8.16%'
+    - '0.00%'
+  answer: 2
+  solution: |
+    Zero return means \(P_{t+1,1} = P_{t,2}\): \(\dfrac{1}{1+r_{t+1,1}} = \dfrac{1}{1.04^{2}}\), so
+    \(r_{t+1,1} = 1.04^2 - 1 = 8.16\%\). The 1-year rate would have to roughly double to wipe out the first year's
+    return. 8.00% ignores compounding. 4% would give a 4% return.
+  tags: [one-period-return]

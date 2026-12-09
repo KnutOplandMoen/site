@@ -1,0 +1,408 @@
+- id: stocks-dcf-valuation-01
+  type: group
+  difficulty: 1
+  prompt: |
+    A DCF of Kestrel Foods' operations gives an **enterprise value of $500 million**. Kestrel holds **$60 million of
+    excess cash** and has **$180 million of debt** (market value). It has **20 million shares** outstanding.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the market value of Kestrel''s equity? Answer in $ millions.'
+      answer: 380
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        \[ \text{Equity} = EV + \text{excess cash} - \text{debt} = 500 + 60 - 180 = \$380\text{M} \]
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the DCF value per share? Answer in dollars.'
+      answer: 19
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(380 / 20 = \$19.00\) per share.
+    - type: mcq
+      difficulty: 2
+      prompt: 'Kestrel''s shares trade at $25. Which statement is the best interpretation?'
+      choices:
+        - 'The market agrees with the DCF, because 20 × $25 = $500M equals the EV.'
+        - 'The market values Kestrel''s equity at $500M, $120M more than the DCF equity value. Either the market expects higher cash flows or lower risk than the model assumes, or the stock is overpriced.'
+        - 'The stock is cheap, because $25 is below the EV per share of $25 plus cash per share.'
+        - 'Nothing can be concluded, because market cap should be compared with EV, not with equity value.'
+      answer: 1
+      solution: |
+        Market cap = 20M × $25 = **$500M**, and it must be compared with the DCF **equity** value of $380M, not with
+        EV. The first choice makes exactly that mistake: the match with EV is a coincidence that means nothing.
+        The last choice gets the rule backwards. The gap of $120M means the market's forecast or discount rate
+        differs from yours, or the stock is mispriced. A DCF makes you ask which.
+  source: 'Like L4 s.32 (four-step DCF process)'
+  tags: [ev-bridge, market-cap]
+
+- id: stocks-dcf-valuation-02
+  type: group
+  difficulty: 2
+  prompt: |
+    **Northwind Motors.** Analysts forecast free cash flows of **$50M, $60M and $70M** in years 1, 2 and 3. From
+    year 4 on, FCF grows at **4%** per year forever. The discount rate is **10%**. Northwind has **$80M** of cash, of
+    which **$30M** is needed as operating working capital. It has **$300M** of debt and **40 million** shares.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the terminal value at the end of year 3? Answer in $ millions.'
+      answer: 1213.33
+      unit: '$M'
+      tol: '0.3%'
+      solution: |
+        \[ TV_3 = \frac{FCF_4}{r-g} = \frac{70 \times 1.04}{0.10 - 0.04} = \frac{72.8}{0.06} = \$1{,}213.33\text{M} \]
+        The TV uses \(FCF_4\), not \(FCF_3\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is Northwind''s enterprise value today? Answer in $ millions.'
+      answer: 1059.23
+      unit: '$M'
+      tol: '0.3%'
+      solution: |
+        \[ EV = \frac{50}{1.1} + \frac{60}{1.1^2} + \frac{70 + 1{,}213.33}{1.1^3}
+          = 45.45 + 49.59 + 964.19 = \$1{,}059.23\text{M} \]
+        The terminal value sits at \(t = 3\), so it is discounted three years along with \(FCF_3\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the market value of Northwind''s equity? Answer in $ millions.'
+      answer: 809.23
+      unit: '$M'
+      tol: '0.3%'
+      solution: |
+        Only the **excess** cash (80 − 30 = $50M) is a non-operating asset. The $30M is operating working capital
+        and is already reflected in the FCFs.
+        \[ \text{Equity} = 1{,}059.23 + 50 - 300 = \$809.23\text{M} \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the value per share? Answer in dollars.'
+      answer: 20.23
+      unit: '$'
+      tol: '0.3%'
+      solution: |
+        \(809.23 / 40 = \$20.23\) per share. Adding all $80M of cash would give $20.98, which double-counts the
+        operating cash.
+  source: 'Original; style of L4 s.32 and Midterm S25 Q4 (terminal value)'
+  tags: [dcf, terminal-value, ev-bridge]
+
+- id: stocks-dcf-valuation-03
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"On the Tesla slide, Scenario 2's '$358.6 billion' can be compared directly with Tesla's market cap, because it
+    is the sum of the discounted free cash flows."**
+  answer: false
+  solution: |
+    False. The sum of discounted FCFs (including the terminal value) is the **enterprise value**, the value of
+    operations. Market cap is an **equity** value. Before comparing, add the cash ($44.1B) and subtract the debt
+    ($14.7B): equity ≈ 358.6 + 44.1 − 14.7 ≈ **$388.0B**. That is still far below the $1.14 trillion market cap.
+  source: 'L4 s.37, s.40 (slide labels the EV as "equity value")'
+  tags: [tesla, ev-bridge]
+
+- id: stocks-dcf-valuation-04
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In Tesla's Scenario 1, the lecture finds an equity value of $148.2 billion, and Tesla has 3.7 billion common
+    shares. What is the DCF value per share? Answer in dollars (two decimals).
+  answer: 40.05
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \(148.2 / 3.7 = \$40.05\) per share. The slide prints $39.5, an arithmetic slip. The point stands: the DCF value
+    is a small fraction of the market price implied by a $1.14 trillion market cap.
+  source: 'L4 s.32 (corrected)'
+  tags: [tesla, price-per-share]
+
+- id: stocks-dcf-valuation-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A DCF analyst should add all of the cash on the firm's balance sheet to enterprise value, because cash is
+    always worth its face value to shareholders."**
+  answer: false
+  solution: |
+    False. Only **excess** (non-operating) cash is added. Cash that the business needs to operate is part of working
+    capital. It is already in the free cash flows through \(\Delta WC\), so adding it again double-counts it. That
+    is exactly the lecture's question about Tesla: "maybe some of Tesla's $44.1B in cash isn't working capital!"
+  source: 'L4 s.28, s.32'
+  tags: [excess-cash, ev-bridge]
+
+- id: stocks-dcf-valuation-06
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Holding its operations (and so its enterprise value) fixed, a firm that borrows $1 billion and simply keeps
+    the money in its bank account as excess cash does not change the value of its equity."**
+  answer: true
+  solution: |
+    True. Equity = EV + excess cash − debt. Borrowing adds $1B of cash and $1B of debt, so the two cancel:
+    \(\Delta \text{Equity} = 0 + 1 - 1 = 0\). Equity value changes only if the money is invested in projects whose
+    value differs from their cost (NPV ≠ 0), or if there are frictions such as taxes, which the course covers in
+    capital structure.
+  source: 'L4 s.37 (cash and debt in equity valuation)'
+  tags: [ev-bridge, debt, cash]
+
+- id: stocks-dcf-valuation-07
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's free cash flow in year 5 is $40M. From then on it grows 3% per year forever, and the discount rate is
+    9%. What is the terminal value at the end of year 5? Answer in $ millions.
+  answer: 686.67
+  unit: '$M'
+  tol: '0.3%'
+  solution: |
+    \[ TV_5 = \frac{FCF_6}{r - g} = \frac{40 \times 1.03}{0.09 - 0.03} = \frac{41.2}{0.06} = \$686.67\text{M} \]
+    Using \(FCF_5\) instead of \(FCF_6\) would give 666.67, the most common timing mistake.
+  source: 'L8 s.10 (terminal value)'
+  tags: [terminal-value]
+
+- id: stocks-dcf-valuation-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Following the Tesla method, CapEx is "backed out" from the forecast path of fixed assets. A firm's fixed assets
+    are $200M at the end of year 1 and are forecast at $230M at the end of year 2. Depreciation in year 2 is $25M.
+    What is CapEx in year 2? Answer in $ millions.
+  answer: 55
+  unit: '$M'
+  tol: '0.5%'
+  solution: |
+    \[ CapEx_2 = FA_2 - FA_1 + Dep_2 = 230 - 200 + 25 = \$55\text{M} \]
+    The firm must replace the $25M of capital that wore out **and** fund $30M of net growth in fixed assets.
+  source: 'L4 s.38 (CapEx rule)'
+  tags: [capex, fcf, tesla]
+
+- id: stocks-dcf-valuation-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Next year a firm expects EBITDA of $120M and depreciation of $30M. It will spend $50M on CapEx, and working
+    capital will rise by $10M. The tax rate is 21%. What is next year's free cash flow? Answer in $ millions.
+  answer: 41.1
+  unit: '$M'
+  tol: '0.5%'
+  solution: |
+    \[ FCF = (1-\tau)EBITDA + \tau \cdot Dep - CapEx - \Delta WC = 0.79 \times 120 + 0.21 \times 30 - 50 - 10
+       = 94.8 + 6.3 - 60 = \$41.1\text{M} \]
+    Check with the EBIT form: EBIT = 90, so \(0.79 \times 90 + 30 - 50 - 10 = 41.1\). These are the rows of the
+    Tesla table: after-tax EBITDA, −(ΔWC + CapEx), and the depreciation tax shield.
+  source: 'L8 s.15; L4 s.39'
+  tags: [fcf]
+
+- id: stocks-dcf-valuation-10
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which of the following is a **relative** (rather than intrinsic) valuation method?
+  choices:
+    - 'Discounted cash flow (DCF) valuation of enterprise value'
+    - 'The discounted dividend model'
+    - 'Applying the average EV/EBITDA multiple of comparable carmakers to Tesla''s EBITDA'
+    - 'The Gordon growth model'
+  answer: 2
+  solution: |
+    Trading multiples (EV/Revenue, EV/EBITDA, P/E) value a firm **relative** to the market prices of comparable
+    firms. DCF, the discounted dividend model and its special case, the Gordon model, are **intrinsic** methods
+    built from the firm's own forecast cash flows. (Precedent transactions are also relative, but they are not
+    covered in this course.)
+  source: 'L4 s.27'
+  tags: [methods, multiples]
+
+- id: stocks-dcf-valuation-11
+  type: group
+  difficulty: 3
+  prompt: |
+    **Tesla, Scenario 1, with standard timing.** The lecture's free cash flows ($ millions) are 1,760 (2026),
+    3,075 (2027), 4,917 (2028), 7,443 (2029), 10,848 (2030), 15,380 (2031) and 7,059 (2032). After 2031, FCF grows
+    5% per year forever and \(r = 10\%\). Tesla has $44.1B of cash (treat it all as excess), $14.7B of debt and
+    3.7B shares. Unlike the lecture's spreadsheet, assume today is the start of 2026, so the **2026 cash flow
+    arrives at \(t = 1\)**.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the terminal value at the end of 2031? Answer in $ millions.'
+      answer: 141180
+      unit: '$M'
+      tol: '0.2%'
+      solution: |
+        The first steady-state cash flow is 2032's:
+        \[ TV_{2031} = \frac{FCF_{2032}}{r - g} = \frac{7{,}059}{0.10 - 0.05} = 141{,}180 \]
+        The slide shows 141,172, an Excel rounding difference.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is Tesla''s enterprise value with 2026 at \(t = 1\) (so 2031 is \(t = 6\))? Answer in $ billions.'
+      answer: 108.03
+      unit: '$B'
+      tol: '0.3%'
+      solution: |
+        \[ EV = \frac{1{,}760}{1.1} + \frac{3{,}075}{1.1^2} + \frac{4{,}917}{1.1^3} + \frac{7{,}443}{1.1^4}
+           + \frac{10{,}848}{1.1^5} + \frac{15{,}380 + 141{,}180}{1.1^6} \approx 108{,}029 \]
+        So EV ≈ **$108.0B**. Each cash flow is discounted one extra year compared with the lecture's 118,827,
+        which is very close to 118,827/1.1 = 108,025. (The small difference is because the lecture's spreadsheet
+        leaves the 2026 cash flow undiscounted.)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the resulting value per share? Answer in dollars.'
+      answer: 37.14
+      unit: '$'
+      tol: '0.5%'
+      solution: |
+        Equity = 108.03 + 44.1 − 14.7 = $137.43B. Per share: \(137.43 / 3.7 = \$37.14\). The timing convention
+        moves the answer by about 7%, but it is still a small fraction of the market price.
+  source: 'L4 s.39 (re-timed; see the slide-quirk note in the lesson)'
+  tags: [tesla, terminal-value, dcf, timing]
+
+- id: stocks-dcf-valuation-12
+  type: mcq
+  difficulty: 3
+  prompt: |
+    In Tesla's Scenario 1, free cash flow drops from $15.4B in 2031 to $7.1B in 2032. Investment
+    (ΔWC + CapEx) jumps from $3.7B to $12.8B. What is the best explanation, and why does it matter?
+  choices:
+    - 'Tesla''s margin collapses in 2032. The terminal value should therefore be based on 2031, the last good year.'
+    - 'The tax rate rises in 2032. This is irrelevant for the terminal value.'
+    - 'Until 2031, Tesla''s fixed-asset and working-capital ratios are falling toward industry averages, so investment is unusually low. From 2032 on, assets must grow with sales. 2032 is the first steady-state year, so the terminal value should be based on it.'
+    - 'The 2032 cash flow is the first one discounted at 10%. The terminal value should be based on 2031.'
+  answer: 2
+  solution: |
+    Between 2026 and 2031, fixed assets/sales falls from 59% to 24% and WC/sales to 8.6%. Sales nearly triple while
+    assets barely grow, so investment is temporarily low. Once the ratios are stable, fixed assets and WC must grow
+    5% a year with sales, so investment jumps. A terminal value repeats one year's cash flow (growing) forever, so it
+    must come from a **steady-state** year. Using 2031 would more than double the TV. After-tax EBITDA actually
+    rises from 17,288 to 18,153, so margins did not collapse. Taxes stay at 21% and the discount rate is the same
+    in every year.
+  source: 'L4 s.38–39'
+  tags: [tesla, terminal-value, steady-state]
+
+- id: stocks-dcf-valuation-13
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Tesla's market cap was about $1.14 trillion, with $44.1B of cash and $14.7B of debt. What **enterprise value**
+    is the market implicitly assigning to Tesla's operations? Answer in $ billions.
+  answer: 1110.6
+  unit: '$B'
+  tol: '0.3%'
+  solution: |
+    Reverse the bridge: \(EV = \text{Equity} - \text{Cash} + \text{Debt} = 1{,}140 - 44.1 + 14.7 = \$1{,}110.6\text{B}\),
+    about 9.3 times the Scenario 1 DCF EV of $118.8B.
+  source: 'L4 s.37, s.39'
+  tags: [tesla, ev-bridge]
+
+- id: stocks-dcf-valuation-14
+  type: multi
+  difficulty: 2
+  prompt: |
+    You have computed a firm's enterprise value by DCF. Which adjustments are needed to get the market value of its
+    **equity**? Select all that apply.
+  choices:
+    - 'Add excess cash not needed for operations'
+    - 'Subtract the market value of the firm''s debt'
+    - 'Add non-operating assets such as marketable securities held as investments'
+    - 'Subtract the firm''s operating working capital'
+    - 'Add back depreciation, since it is a non-cash expense'
+  answer: [0, 1, 2]
+  solution: |
+    Equity = EV + **non-operating assets** (excess cash, marketable securities) − **debt**. Operating working capital
+    is already inside the FCFs through \(\Delta WC\), so subtracting it again would double-count. Depreciation is
+    handled inside the FCF (through the tax shield \(\tau \cdot Dep\)). Adding it back at the EV level makes no
+    sense.
+  source: 'L4 s.28, s.37'
+  tags: [ev-bridge]
+
+- id: stocks-dcf-valuation-15
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Tesla's fixed assets/sales ratio is 59%, versus a competitor average of 24%. What does this tell you, and how
+    does it feed into a DCF?
+  choices:
+    - 'Tesla is more asset-efficient. It needs less CapEx per dollar of new sales, which raises FCF.'
+    - 'Tesla needs much more plant and equipment per dollar of sales. Each dollar of sales growth requires more CapEx, which lowers FCF unless the ratio improves.'
+    - 'Tesla''s EBITDA margin is higher, which directly raises EV.'
+    - 'Nothing. Fixed assets are sunk costs and do not affect a DCF.'
+  answer: 1
+  solution: |
+    A **lower** fixed-assets/sales ratio means more sales per unit of assets. Tesla's 59% means it is
+    **asset-heavy** relative to peers. Since \(CapEx_t = FA_t - FA_{t-1} + Dep_t\), growing sales at a high FA/sales
+    ratio requires heavy investment. Scenario 1 assumes the ratio converges to 24%, which frees up cash. Existing
+    assets are sunk, but **future** CapEx is not. The margin is a separate metric: 11.1% vs. 7.9%.
+  source: 'L4 s.35–36'
+  tags: [tesla, capex, benchmarking]
+
+- id: stocks-dcf-valuation-16
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Larkspur Inc. trades at $50 per share with 10 million shares. It has $50M of excess cash and $200M of debt. Its
+    free cash flow next year is expected to be $30M and to grow at a constant rate forever. The discount rate is 10%.
+    What perpetual growth rate is the market implicitly assuming? Answer in percent.
+  answer: 5.385
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Market equity = 10M × $50 = $500M. Implied EV = 500 − 50 + 200 = $650M. Set EV equal to a growing perpetuity:
+    \[ 650 = \frac{30}{0.10 - g} \Rightarrow 0.10 - g = 0.04615 \Rightarrow g = 5.385\% \]
+    This reverse-engineering ("what must the market believe?") is how the lecture uses Tesla's market cap.
+  source: 'Original; idea of L4 s.39–41'
+  tags: [ev-bridge, implied-growth]
+
+- id: stocks-dcf-valuation-17
+  type: open
+  difficulty: 2
+  prompt: |
+    Your DCF of Tesla gives an equity value of about $150 billion, while the market capitalization is about $1.14
+    trillion. Using the lecture's "key issues in estimating NPV", discuss what your model may be missing and how you
+    would decide whether to trust the model or the market.
+  solution: |
+    Points that earn credit:
+    - **Competitive response:** does the forecast account for rivals (BYD, VW, …) catching up and squeezing
+      margins? If the market assumes Tesla keeps its edge, it will value Tesla higher.
+    - **Capital rationing / scale:** is there a limit to how big Tesla can get? Scenario 2 (dominant player) is
+      already worth about $388B of equity.
+    - **Source of positive NPV:** is Tesla's advantage short-run (right place, right time) or long-run (technology,
+      patents, economies of scale)? Only a long-run advantage justifies high terminal-value cash flows.
+    - **Missing value drivers:** a car-company model may ignore other businesses (software, energy, autonomy).
+      These would have to be modelled explicitly.
+    - **Method:** reverse-engineer the market price (implied EV ≈ $1.11T) and ask what growth, margins and asset
+      intensity it requires. Then judge whether that story is believable and backed by data.
+  source: 'L4 s.36, s.40–41'
+  tags: [tesla, npv-issues]
+
+- id: stocks-dcf-valuation-18
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"In a typical DCF of a growing firm, most of the enterprise value comes from the explicit forecast years, so
+    the long-run growth assumption in the terminal value matters little."**
+  answer: false
+  solution: |
+    False. The terminal value usually dominates. In Tesla's Scenario 2, the PV of the terminal value alone is about
+    98% of EV. In a simple example with FCFs of 20, 26, 30 and then 3% growth at 9%, it is 86%. Small changes in
+    \(g\) or in the steady-state cash flow move the valuation a lot, so the terminal value must be based on a
+    believable steady state.
+  source: 'L4 s.39–40'
+  tags: [terminal-value]
+
+- id: stocks-dcf-valuation-19
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Granite Tools' operations are worth $1,000M (EV). It has $100M of excess cash, $300M of debt and 40 million
+    shares, so its shares are worth $20 each. Granite now borrows an additional **$200M** and immediately pays it
+    all out as a special cash dividend. Assume the EV of operations is unchanged (ignore taxes and distress). What
+    is the share price just after the dividend is paid? Answer in dollars.
+  answer: 15
+  unit: '$'
+  tol: 0.02
+  solution: |
+    Before: equity = 1,000 + 100 − 300 = $800M, or $20 per share. After: the cash comes in and goes straight out, so
+    excess cash is unchanged at $100M, while debt rises to $500M. Equity = 1,000 + 100 − 500 = **$600M**, or
+    **$15 per share** (ex-dividend). Shareholders also received $200M / 40M = $5 per share in cash, so their wealth is
+    unchanged at $20. The bridge tracks who holds the claims on the same operations.
+  source: 'Original; L4 s.28, s.37 (equity = EV + cash − debt)'
+  tags: [ev-bridge, debt, dividends]

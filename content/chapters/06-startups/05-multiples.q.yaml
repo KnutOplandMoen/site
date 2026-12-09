@@ -1,0 +1,332 @@
+- id: startups-multiples-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    You want to value a firm using an **enterprise-value** multiple. Which earnings measure belongs in the denominator?
+  choices:
+    - Net income
+    - EBITDA
+    - Dividends per share
+    - Earnings per share after interest
+  answer: 1
+  solution: |
+    EV is the value of the business **before** debt holders are paid, so it must be scaled by earnings **before
+    interest**: EBIT, EBITDA, FCF, or sales (L7 s.58). Net income, EPS and dividends are after-interest,
+    equity-holder measures and belong with the **equity** value (e.g. P/E).
+  source: 'L7 s.58'
+  tags: [ev-vs-equity]
+
+- id: startups-multiples-02
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following multiples are **internally consistent** (numerator and denominator refer to the same claimholders)? Select all that apply.
+  choices:
+    - Equity value / Net income
+    - Equity value / EBITDA
+    - EV / EBITDA
+    - EV / Net income
+    - EV / Sales
+  answer: [0, 2, 4]
+  solution: |
+    **Equity ↔ after-interest earnings; EV ↔ pre-interest earnings or sales.**
+    - Equity/Net income (P/E): consistent.
+    - EV/EBITDA and EV/Sales: consistent, since both are measured before payments to debt holders.
+    - Equity/EBITDA: inconsistent. EBITDA belongs to debt *and* equity holders, so highly levered firms look cheap.
+    - EV/Net income: inconsistent. Net income is what remains after the debt holders, who are part of EV, have been paid.
+  source: 'L7 s.58'
+  tags: [ev-vs-equity]
+
+- id: startups-multiples-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Comparable firms trade at an average P/E of **18×**. Your target is expected to earn **net income of $5M**. Estimate the target's **equity** value, in $ millions.
+  answer: 90
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Equity value ≈ 18 × 5 = **$90M**. Net income is after interest, so the result is already an equity value, and no
+    debt adjustment is needed.
+  source: 'Original'
+  tags: [applying-multiples]
+
+- id: startups-multiples-04
+  type: group
+  difficulty: 2
+  prompt: |
+    **Valuing Harbor Logistics with EV/EBITDA.** Harbor has EBITDA of **$30M**, debt of **$120M**, excess cash of **$20M**, and **10M shares**. Three close comparables trade at EV/EBITDA multiples of **8×, 10× and 12×**. Use the median multiple.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the median EV/EBITDA multiple of the comparables?'
+      answer: 10
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        Sorted: 8, 10, 12. The median is **10×**.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Harbor''s estimated enterprise value, in $ millions?'
+      answer: 300
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        EV = 10 × 30 = **$300M**.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is Harbor''s estimated equity value, in $ millions?'
+      answer: 200
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Equity = EV + excess cash − debt = 300 + 20 − 120 = **$200M**.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the estimated value per share, in $?'
+      answer: 20
+      unit: '$'
+      tol: 0.01
+      solution: |
+        200 / 10M = **$20.00** per share. If you forgot to subtract the debt you would get $30, overstating the value by 50%.
+  source: 'Original; L7 s.58 + EV bridge from L4/L8'
+  tags: [applying-multiples, ev-vs-equity]
+
+- id: startups-multiples-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm pays out **40%** of its earnings, its cost of equity is **10%**, and its earnings and dividends are expected to grow at **6%** forever. What **forward P/E** (\(P_0/EPS_1\)) does the Gordon growth model imply?
+  answer: 10
+  unit: 'x'
+  tol: 0.01
+  solution: |
+    \[ \frac{P_0}{EPS_1} = \frac{p}{r-g} = \frac{0.40}{0.10-0.06} = \frac{0.40}{0.04} = 10\times \]
+  source: 'L7 s.70 (Gordon link)'
+  tags: [pe-drivers, gordon]
+
+- id: startups-multiples-06
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stock trades at a forward P/E of **20×**. The firm pays out **60%** of earnings, and its cost of equity is **9%**. Using the Gordon model, what **long-run growth rate** does the market price imply? Answer in percent.
+  answer: 6
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(P/E = p/(r-g) \Rightarrow r - g = p/(P/E) = 0.60/20 = 0.03\), so \(g = 0.09 - 0.03 = \mathbf{6\%}\).
+    A high P/E is a statement about expected growth.
+  source: 'Original; L7 s.60, s.70'
+  tags: [pe-drivers, gordon]
+
+- id: startups-multiples-07
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm reinvests half of its earnings (\(b = 0.5\)) at an ROE of **16%**. Its cost of equity is **12%**. What forward P/E does the Gordon model imply?
+  answer: 12.5
+  unit: 'x'
+  tol: 0.01
+  solution: |
+    \(g = b \times ROE = 0.5 \times 16\% = 8\%\).
+    \[ \frac{P_0}{EPS_1} = \frac{1-b}{r - b\cdot ROE} = \frac{0.5}{0.12-0.08} = 12.5\times \]
+  source: 'L7 s.70; L8 growth formulas'
+  tags: [pe-drivers, gordon]
+
+- id: startups-multiples-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "Biotechnology firms trade at an average P/E of about 146× while the S&P 500 trades near 15×. Biotech stocks must therefore be overvalued."
+  answer: false
+  solution: |
+    **False.** P/E reflects investors' expectations of **growth**, risk and payout, and growth is the main driver
+    (L7 s.60). Biotech firms often have tiny current earnings and large expected future earnings, so the ratio of price
+    to *current* earnings is high. A high P/E means overvaluation only if the expected growth is unjustified.
+  source: 'L7 s.60'
+  tags: [pe-drivers]
+
+- id: startups-multiples-09
+  type: mcq
+  difficulty: 1
+  prompt: |
+    According to the lecture, what seems to be the **main driver** of differences in P/E multiples across firms and industries?
+  choices:
+    - Differences in accounting standards
+    - Expected earnings growth
+    - Firm size
+    - The number of analysts covering the stock
+  answer: 1
+  solution: |
+    P/E multiples are determined by expectations of the **payout rate, risk and future earnings growth**, and
+    "**expected growth seems to be the main driver**" (L7 s.60). This matches the Gordon link \(P/E = p/(r-g)\).
+  source: 'L7 s.60'
+  tags: [pe-drivers]
+
+- id: startups-multiples-10
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** "For an early-stage start-up with negative earnings, the P/E ratio of comparable firms is the most appropriate multiple."
+  answer: false
+  solution: |
+    **False.** With negative earnings, a P/E is meaningless: you would get a negative value. The lecture notes it is
+    "common to scale by **sales** early in firms' life cycle, when profits are often negative" (L7 s.60), for example
+    EV/Sales.
+  source: 'L7 s.60'
+  tags: [applying-multiples]
+
+- id: startups-multiples-11
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the survey of VCs reported in the lecture (Gompers, Gornall & Kaplan 2020), which valuation methodology is used by the **largest share** of VCs?
+  choices:
+    - NPV / discounted cash flow
+    - IRR
+    - Multiple of invested capital
+    - No formal method
+  answer: 2
+  solution: |
+    **Multiple of invested capital: 63%**, then IRR at 42% and NPV at only 22%. 9% use none, and 44% say they often
+    make gut decisions (L7 s.57). VCs think in terms of "how many times my money", which fits their skewed,
+    home-run-driven returns.
+  source: 'L7 s.57'
+  tags: [vc-methods]
+
+- id: startups-multiples-12
+  type: group
+  difficulty: 3
+  prompt: |
+    **Same business, different leverage.** Firms A and B both have EBITDA of **$50M** and enterprise value of **$500M**. Firm A has no debt. Firm B has **$200M** of debt (and no excess cash).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the EV/EBITDA multiple of each firm?'
+      answer: 10
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        500 / 50 = **10×** for both. EV multiples look through the financing, and the two businesses are identical.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Firm B''s equity value, in $ millions?'
+      answer: 300
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Equity = EV − debt = 500 − 200 = **$300M**.
+    - type: tf
+      difficulty: 2
+      prompt: '**True or false?** "Firm B trades at 6× equity value/EBITDA while Firm A trades at 10×, so B is the cheaper business to buy."'
+      answer: false
+      solution: |
+        **False.** Equity value/EBITDA mixes claimholders. B's equity is smaller because its debt holders own $200M of
+        the business, while EBITDA is earned for both. On a consistent basis (EV/EBITDA) both trade at 10×. To buy the
+        whole business B you would pay $300M for the equity **plus** take on $200M of debt.
+  source: 'Original; L7 s.58'
+  tags: [ev-vs-equity]
+
+- id: startups-multiples-13
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A software start-up has revenue of **$12M**, no debt and **$5M** of excess cash, and it is not yet profitable. Comparable growth-stage software firms trade at **EV/Sales of 4×**. Estimate the start-up's **equity** value, in $ millions.
+  answer: 53
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    EV = 4 × 12 = $48M. Equity = EV + excess cash − debt = 48 + 5 − 0 = **$53M**.
+    A sales multiple is used because earnings are negative (L7 s.60). Sales are a pre-interest measure, so the
+    multiple gives EV first.
+  source: 'Original; L7 s.60'
+  tags: [applying-multiples]
+
+- id: startups-multiples-14
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A mature firm has a payout ratio of **45%**, a cost of equity of **8.5%**, and an expected growth rate of **5.5%** forever. What forward P/E does the Gordon model imply?
+  answer: 15
+  unit: 'x'
+  tol: 0.02
+  solution: |
+    \[ \frac{p}{r-g} = \frac{0.45}{0.085-0.055} = \frac{0.45}{0.03} = 15\times \]
+    This is close to the S&P 500 average in the lecture (14.8×).
+  source: 'Original; style of Midterm S25 Q5 data'
+  tags: [pe-drivers, gordon]
+
+- id: startups-multiples-15
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain (a) why valuing a firm with comparables is justified by the Law of One Price, (b) why it is only an approximation, and (c) how you would choose good comparable firms.
+  solution: |
+    A strong answer:
+    - **(a)** Two *identical* firms must have the same value, otherwise there would be an arbitrage opportunity
+      (L7 s.58). Scaling value by a measure of size or earnings (a multiple) lets you compare firms of different scale.
+    - **(b)** Firms are never identical. They differ in growth, risk, payout, leverage and accounting, so a multiple
+      transfers the market's view of the peers to the target only approximately.
+    - **(c)** Pick firms with similar expected **payout rates, risk and earnings growth**. In practice that means the
+      same industry, a similar business model and the same stage of the life cycle (L7 s.59). Use consistent
+      definitions and a median to reduce the influence of outliers.
+  source: 'L7 s.58–59'
+  tags: [comparables]
+
+- id: startups-multiples-16
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** "If a firm's ROE equals its cost of equity, its forward P/E equals \(1/r\) no matter how much of its earnings it reinvests."
+  answer: true
+  solution: |
+    **True.** With \(ROE = r\):
+    \[ \frac{P_0}{EPS_1} = \frac{1-b}{r - b\cdot r} = \frac{1-b}{r(1-b)} = \frac{1}{r} \]
+    Reinvestment earns exactly the cost of capital, so growth adds no value (the stock-valuation chapter's result).
+    The P/E rises with plowback only if \(ROE > r\).
+  source: 'L7 s.70; links to L4–L5 growth/payout'
+  tags: [pe-drivers, gordon]
+
+- id: startups-multiples-17
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Holding everything else constant, which change would **raise** a firm's forward P/E according to the Gordon-model link?
+  choices:
+    - An increase in the firm's systematic risk (higher cost of equity)
+    - An increase in expected growth that comes from projects with ROE above the cost of equity
+    - A fall in the payout ratio while ROE equals the cost of equity
+    - A fall in the expected long-run growth rate
+  answer: 1
+  solution: |
+    \(P/E = p/(r-g)\). Growth that creates value (\(ROE > r\)) raises P/E. Higher risk (higher \(r\)) and lower
+    growth lower P/E. If \(ROE = r\), changing payout leaves P/E at \(1/r\).
+  source: 'L7 s.60, s.70'
+  tags: [pe-drivers]
+
+- id: startups-multiples-18
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A VC invested **$4M** in a start-up. At exit, its stake is sold for **$28M**. What is the **multiple of invested capital** on this deal?
+  answer: 7
+  unit: 'x'
+  tol: 0.01
+  solution: |
+    28 / 4 = **7×**. The multiple of invested capital (used by 63% of VCs, L7 s.57) ignores *how long* the money was
+    tied up. That is why VCs also look at the IRR (42%).
+  source: 'L7 s.57'
+  tags: [vc-methods]
+
+- id: startups-multiples-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "Applying the average P/E of a fast-growing industry to a firm in that industry whose expected growth is much lower than its peers' will tend to **overvalue** the firm."
+  answer: true
+  solution: |
+    **True.** Comparables should have similar expected growth, risk and payout (L7 s.59). The peers' high P/E reflects
+    their high expected growth. A slower-growing firm deserves a lower multiple, so using the peer average overstates
+    its value.
+  source: 'L7 s.59–60'
+  tags: [comparables, pe-drivers]

@@ -1,0 +1,159 @@
+- front: 'Forward contract'
+  back: |
+    An **obligation** to buy (long) or sell (short) an underlying asset at a fixed price \(F_{0,T}\) on a future date
+    \(T\). No premium is paid at initiation. It is a customized OTC contract, so it is illiquid and carries
+    counterparty risk.
+
+- front: 'Payoff of a long and of a short forward at maturity'
+  back: |
+    Long: \(S_T - F_{0,T}\). Short: \(F_{0,T} - S_T\). Multiply by the number of units. Since nothing is paid
+    upfront, payoff = profit.
+
+- front: 'Why does the lecture call the forward payoff "symmetric"?'
+  back: |
+    It is a straight line with slope ±1 through \(F_{0,T}\): a $1 move up or down gives a $1 gain or loss. There is
+    no floor or cap, unlike an option's kinked payoff.
+
+- front: 'Is a forward zero-sum?'
+  back: |
+    Yes. Long + short \(= (S_T - F) + (F - S_T) = 0\). The contract transfers price risk and creates no value by
+    itself.
+
+- front: 'Value of a forward contract at the moment it is signed'
+  back: |
+    **Zero.** That is why no money changes hands. \(F_{0,T}\) is the delivery price paid at \(T\), not a price paid
+    today.
+
+- front: 'Who bears counterparty risk in a forward?'
+  back: |
+    The side that is **owed** money. If \(S_T\) rises far above \(F\), the long bears the risk that the short
+    defaults, and vice versa.
+
+- front: 'No-arbitrage forward price (cost of carry)'
+  back: |
+    \(F_{0,T} = S_0(1+r)^T\), or \(S_0e^{rT}\) with continuous compounding. \(r\) is the **risk-free** rate per
+    period and \(T\) is in the same periods.
+
+- front: 'Replicating portfolio for a long forward'
+  back: |
+    Borrow \(S_0\) at \(r\) and buy the asset. Cost today 0, value at \(T\) \(= S_T - S_0(1+r)^T\). Same payoff as a
+    long forward, so \(F_{0,T} = S_0(1+r)^T\).
+
+- front: 'Two defining features of an arbitrage'
+  back: |
+    (1) **No risk**: the profit is guaranteed. (2) **No capital outlay**: zero investment today. The trading of
+    arbitrageurs makes the opportunity disappear.
+
+- front: 'Forward too expensive: \(F^{mkt} > S_0(1+r)^T\). What do you do?'
+  back: |
+    **Cash-and-carry**: short the forward, borrow \(S_0\), buy the asset and hold it. Profit at \(T\) \(= F^{mkt} -
+    S_0(1+r)^T\). Lecture: \(54 - 52.50 = \$1.50\).
+
+- front: 'Forward too cheap: \(F^{mkt} < S_0(1+r)^T\). What do you do?'
+  back: |
+    **Reverse cash-and-carry**: long the forward, short-sell the asset, lend the proceeds. Profit at \(T\) \(=
+    S_0(1+r)^T - F^{mkt}\). Lecture: \(52.50 - 51 = \$1.50\).
+
+- front: 'Oil at $100, risk-free 4% APR compounded quarterly, you expect $150 in 3 months. Forward price?'
+  back: |
+    \(F = 100 \times 1.01 = \$101\), whatever you expect. The homemade forward: borrow $100, buy oil, store it, repay
+    $101.
+
+- front: 'Is the forward price the expected future spot price?'
+  back: |
+    **No.** It is set by arbitrage (cost of carry), not by expectations. Expectations matter only through today's
+    spot price \(S_0\), which adjusts until the asset offers its required return.
+
+- front: 'Forward price with a known dividend \(D_0\) received at time 0 (optional)'
+  back: |
+    \(F_{0,T} = (S_0 - D_0)(1+r)^T\). Income the forward holder does not get lowers the forward price.
+
+- front: 'Forward price with a known storage cost \(U_0\) paid at time 0 (optional)'
+  back: |
+    \(F_{0,T} = (S_0 + U_0)(1+r)^T\). Carrying costs that the forward holder avoids raise the forward price.
+
+- front: 'Convenience yield formula (optional)'
+  back: |
+    \(F_{0,T} = S_0e^{(c-y)T}\) with \(c = r + u\) (borrowing + storage) and \(y\) = convenience yield (all
+    continuous). If \(y > c\), the curve slopes down: backwardation.
+
+- front: 'How can a forward replicate a short sale?'
+  back: |
+    Short forward profit \(F_{0,T} - S_T = S_0(1+r)^T - S_T\), the same as borrowing a share, selling it and
+    investing the proceeds at \(r\). In practice fees, margin, shorting constraints and dividends break the exact
+    equivalence.
+
+- front: 'How can a forward create leverage? (L16 s.38)'
+  back: |
+    $100 of own money and $120 of exposure at \(S_0 = 1\): buy 100 shares + long forward on 20 shares. Payoff
+    \(120S_T - 20(1+r)^T\), identical to borrowing $20 and buying 120 shares.
+
+- front: '"Without any underlying exposure, futures allow you to take on fully leveraged bets." Why?'
+  back: |
+    A long forward/futures equals buying the asset with 100% borrowed money: full exposure and zero own capital.
+    Losses can greatly exceed what was invested.
+
+- front: 'Futures contract'
+  back: |
+    A standardized, exchange-traded forward (NYMEX, CME), guaranteed by a **clearing house**, **marked to market**
+    daily, with **margin** as collateral.
+
+- front: 'Pros and cons of futures vs forwards'
+  back: |
+    Pros: greater liquidity and less counterparty risk. Cons: less flexibility in contract terms, and cash tied up
+    in a margin account for the life of the contract.
+
+- front: 'Marking to market'
+  back: |
+    Each day the futures position is settled at the new settlement price: losers pay winners through margin
+    accounts. Losses cannot accumulate, which removes counterparty risk. The total over the life equals the forward
+    payoff (ignoring interest). Only the timing changes.
+
+- front: 'Futures curve'
+  back: |
+    Futures prices \(F_{0,T}\) across maturities (1m, 2m, …, 1y, 2y). The quoted "oil price" is the front-month (M1)
+    WTI contract. Oil futures are physically settled.
+
+- front: 'Backwardation'
+  back: |
+    A **downward-sloping** futures curve. It happens when holding the physical commodity is valuable (tight supply),
+    i.e. a high **convenience yield**.
+
+- front: 'Is the futures curve a forecast of spot prices?'
+  back: |
+    No: it is "what you can lock in today, not a reliable forecast" (L16 s.48). In April 2014 five-year oil was
+    around $80–90, and spot fell to about $30 by 2016.
+
+- front: 'How do you choose the hedge direction?'
+  back: |
+    Ask "am I hurt if the price rises?". If yes, you are naturally **short**: hedge with a **long** forward
+    (airline). If you are hurt when it falls, you are naturally **long**: hedge with a **short** forward (producer).
+
+- front: 'Oil producer + short forward at \(F = \$50\)'
+  back: |
+    \(S_T + (50 - S_T) = \$50\) per barrel, flat. Uncertainty is removed, and so is the upside of high prices.
+    Purpose: lower the risk of financial distress.
+
+- front: 'Airline + long forward at \(F = \$50\)'
+  back: |
+    \(-S_T + (S_T - 50) = -\$50\): "guaranteed cost of $50 per barrel". The airline gives up the benefit of falling
+    fuel prices.
+
+- front: 'Partial hedge revenue (producer hedging fraction \(h\))'
+  back: |
+    \(Q[hF_{0,T} + (1-h)S_T]\): the hedged part earns the locked-in price and the rest floats with the market.
+
+- front: 'Delta CEO: "We''ve been burned [by hedging]... I don''t get paid to make those types of bets." Why "got it backwards"?'
+  back: |
+    For a naturally short airline, **not hedging is the bet**. The hedge removed speculation. Forward losses were
+    offset by cheaper fuel, so the cost was as locked in. Judge a hedge ex ante, not by its ex-post P&L.
+
+- front: 'What do forwards do to the downside and the upside?'
+  back: |
+    They cap **both**. To limit the downside but keep the upside you need an **option**: the right, not the
+    obligation, to buy or sell at a set price.
+
+- front: 'Swap (optional)'
+  back: |
+    An exchange of a series of cash flows at preset prices and times, equivalent to a series of forwards.
+    Interest-rate swap: pay \(r_{\text{fixed}} N\), receive \(r_{\text{floating}} N\) each period.

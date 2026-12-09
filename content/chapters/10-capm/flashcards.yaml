@@ -1,0 +1,97 @@
+- front: 'The three CAPM assumptions'
+  back: |
+    1. Investors agree on expected returns, variances and covariances (homogeneous expectations).
+    2. Everyone can borrow and lend at the risk-free rate \(r_f\).
+    3. Investors are mean-variance optimizers: they like expected return and dislike volatility.
+- front: 'Why is the tangency portfolio the market portfolio under the CAPM?'
+  back: |
+    Everyone holds the same risky portfolio (same inputs ⇒ same tangency portfolio). All portfolios added together make up the market, so **supply = demand**: the market weights must equal the tangency weights. ("If we all want Apple to be 7% of our risky portfolio, Apple must be 7% of the market.") Prices adjust until this holds.
+- front: 'What differs between a risk-averse and a risk-tolerant CAPM investor?'
+  back: |
+    Only the split between T-bills and the market portfolio (their point on the CML). Both hold risky assets in **identical proportions**. The risk-tolerant investor may borrow at \(r_f\) and hold more than 100% in the market.
+- front: 'Net position in the risk-free asset across all investors'
+  back: |
+    **Zero.** The risk-free asset is in zero net supply: total borrowing = total lending. Use it to fill in a missing entry in the investor table.
+- front: 'The CAPM equation'
+  back: |
+    \( E[r_i] = r_f + \beta_i\,(E[r_m]-r_f) \). Risk premium = quantity of systematic risk (\(\beta_i\)) × price of risk (MRP). It gives the expected return, the cost of capital and the risk-adjusted discount rate.
+- front: 'Two formulas for beta'
+  back: |
+    \( \beta_i = \frac{\Cov(r_i,r_m)}{\Var(r_m)} = \rho_{im}\frac{\sigma_i}{\sigma_m} \). "When the market is 1% higher, asset \(i\) is \(\beta_i\)% higher on average."
+- front: 'Why is only systematic risk priced?'
+  back: |
+    Idiosyncratic risk can be diversified away **at no cost**, so investors holding the market do not bear it and need no compensation. Market (systematic) risk cannot be diversified, and every investor bears it, so it must be rewarded. Beta measures each asset's contribution to it.
+- front: 'Expected return of a stock with 25% volatility and zero correlation with the market'
+  back: |
+    \(\beta = 0\) ⇒ \(E[r] = r_f\). Volatility per se is not priced (L13–14 "Your turn", case A).
+- front: 'How can a risky asset have a negative expected return?'
+  back: |
+    If \(\beta < 0\), then \(E[r] = r_f + \beta\,\text{MRP} < r_f\) and may be negative (lecture: \(\rho = -0.5\) ⇒ \(\beta = -0.625\) ⇒ \(E[r] = -3\%\)). The asset is **insurance**: it pays off when the market is down, and investors pay for that protection.
+- front: 'Portfolio beta'
+  back: |
+    \( \beta_p = \sum_k w_k\beta_k \), the weighted average of the holdings' betas. Risk-free \(\beta = 0\), market \(\beta = 1\). No covariances between holdings are needed.
+- front: 'CML vs SML: axes and slopes'
+  back: |
+    **CML:** \(E[r]\) vs \(\sigma\), slope \((E[r_m]-r_f)/\sigma_m\) = Sharpe ratio. Only efficient portfolios lie on it; stocks lie below.
+    **SML:** \(E[r]\) vs \(\beta\), slope \(E[r_m]-r_f\) = MRP. Every asset lies on it if the CAPM holds.
+- front: 'Why does Apple lie far right of the CML but on the SML?'
+  back: |
+    Apple has a lot of firm-specific (idiosyncratic) risk. That raises its total volatility (CML x-axis) but not its beta (SML x-axis). What matters for its expected return is its beta.
+- front: 'Correlation of any CML portfolio with the market'
+  back: |
+    **1.** A CML portfolio is a scaled market portfolio (plus T-bills), so \(\rho = 1\), and \(\beta_p = \sigma_p/\sigma_m\) = the weight in the market.
+- front: 'Two quick CAPM consistency tests (PSet 3-5)'
+  back: |
+    **Betas given:** a higher beta must come with a higher expected return, and all assets lie on one line through \(r_f\) and \(M\).
+    **Volatilities given:** no asset can have a higher Sharpe ratio than the market. Lying below the CML is fine.
+- front: 'CAPM alpha (definition and sign)'
+  back: |
+    \( \alpha_i = E[r_i] - [r_f + \beta_i(E[r_m]-r_f)] \): the excess return beyond the compensation for risk. CAPM ⇔ \(\alpha = 0\) (no free lunch). \(\alpha > 0\) means above the SML, i.e. **underpriced**.
+- front: 'The "two job offers" analogy for alpha vs beta'
+  back: |
+    Twice the pay for the same job = **alpha** (a genuine better deal). Twice the pay for twice the hours = **beta** (more pay for bearing more of something unpleasant). The CAPM says high returns are beta compensation.
+- front: 'A project that earns exactly its CAPM required return has NPV = ?'
+  back: |
+    **Zero.** E.g. invest \$100M, receive \$112M in a year, with \(E(R) = 12\%\): \(-100 + 112/1.12 = 0\). Positive NPV means plotting above the SML.
+- front: 'The three CAPM inputs and where they come from'
+  back: |
+    \(r_f\): the **current** T-bill yield (e.g. 1-month, 3.7%). MRP: the **historical** average S&P 500 excess return over T-bills (8.44%, 1926–2024). \(\beta\): a regression of the stock's returns on the market's (or a provider like Yahoo, e.g. Tesla 1.91).
+- front: 'The CAPM regression'
+  back: |
+    \( r_{i,t}-r_{f,t} = \alpha_i + \beta_i(r_{m,t}-r_{f,t}) + \varepsilon_{i,t} \). Slope = beta, intercept = alpha. OLS minimizes \(\sum\varepsilon_t^2\). If the CAPM holds, \(\alpha_i = 0\).
+- front: 'Excel: which formula gives beta?'
+  back: |
+    `=SLOPE(stock_returns, market_returns)`, with the **y variable (stock) first**. `=INTERCEPT(...)` gives alpha.
+- front: 'Apple regression results (L13–14)'
+  back: |
+    10 years of monthly returns: \(\hat\beta = 1.17\) (CI [0.91, 1.41]), \(\hat\alpha = 0.95\%\)/month (CI [−0.2%, 2.0%], so not significant). Yahoo 5Y beta: 1.11. Cost of equity: \(3.7\% + 1.17 \times 8.44\% = 13.57\%\).
+- front: 'Variance decomposition and \(R^2\)'
+  back: |
+    \( \Var(r_i) = \beta_i^2\Var(r_m) + \Var(\varepsilon_i) \) (systematic + idiosyncratic). \( R^2 = \beta_i^2\Var(r_m)/\Var(r_i) \): low for single stocks, ≈ 1 for well-diversified portfolios.
+- front: 'Idiosyncratic volatility formula (PSet 3-4)'
+  back: |
+    \( \sigma_\varepsilon = \sqrt{\sigma_i^2 - \beta_i^2\sigma_m^2} \). E.g. \(\beta = 0.6\), \(\sigma = 33\%\), \(\sigma_m = 30\%\): \(\sqrt{0.1089 - 0.0324} = 27.66\%\). Subtract variances, not volatilities.
+- front: 'Four interpretations of a positive estimated alpha'
+  back: |
+    1. Small-sample noise, or a poor market proxy (S&P 500 ≠ entire market).
+    2. Past alpha may not predict future alpha.
+    3. Compensation for other (systematic) risks.
+    4. Genuine mispricing.
+- front: 'Lesson from Zoom''s betas (1.71, −0.34, 0.74)'
+  back: |
+    Beta estimates are noisy and unstable, and short windows around special events are not forecasts. Best practice: 3–5 years of weekly/monthly data, plus economics such as sector (pure-play) betas.
+- front: 'Unlevering and relevering beta'
+  back: |
+    \( \beta_A = \frac{D}{V}\beta_D + \frac{E}{V}\beta_E \); \( \beta_E = \beta_A + (\beta_A-\beta_D)\frac{D}{E} \). With \(\beta_D = 0\): \(\beta_E = \beta_A(1+D/E)\). Mechanics are in [levering beta](/ch/capital-structure/levering-beta/).
+- front: 'PSet 3-3 chain (\(\beta_A = 0.84\), \(r_f = 3\%\), \(E[r_m] = 10\%\))'
+  back: |
+    \(r_A = 8.88\%\). At 40% debt: \(\beta_E = 0.84/0.6 = 1.4\), \(r_E = 12.8\%\). WACC (borrow at 3%, τ = 30%) \(= 0.6 \times 12.8\% + 0.4 \times 3\% \times 0.7 = 8.52\%\).
+- front: 'Pure-play method for a project''s cost of capital'
+  back: |
+    Find comparables → estimate equity betas → unlever each → average the asset betas (industry beta) → relever at the target D/E → CAPM \(r_E\) → WACC. (Media General: newspaper asset beta ≈ 1.37 from Belo and Gannett.)
+- front: 'Why not use the company-wide WACC for every project?'
+  back: |
+    The discount rate must match the **project's** beta. A single hurdle rate rejects good low-beta projects and accepts bad high-beta ones, so the firm drifts into riskier, value-destroying investments.
+- front: 'When is \(\beta_D = 0\) a bad assumption?'
+  back: |
+    For highly levered or distressed firms (e.g. Media General at 84% D/V, CCC+). Their debt is risky and comoves with the market, so assuming \(\beta_D = 0\) makes the unlevered beta far too low (0.37). Use pure plays instead.

@@ -1,0 +1,303 @@
+- id: capital-budgeting-working-capital-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's balance sheet shows inventory of $420k, accounts receivable of $310k, accounts payable of $260k,
+    cash of $900k and short-term debt of $150k. Using the course definition, what is its working capital? Answer
+    in $ thousands.
+  answer: 470
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    \[ WC = \text{Inventory} + AR - AP = 420 + 310 - 260 = 470. \]
+    Cash and short-term debt are financing items and are left out.
+  source: 'L2 s.35; L8 s.15'
+  tags: [working-capital]
+
+- id: capital-budgeting-working-capital-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Continuing the previous question (WC = $470k this year), next year inventory will be $500k, receivables $360k and
+    payables $300k. By how much does the change in working capital **change next year's free cash flow**? Answer in
+    $ thousands (negative for a reduction).
+  answer: -90
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    Next year: \(WC = 500 + 360 - 300 = 560\). \(\Delta WC = 560 - 470 = +90\): more cash is trapped in the business,
+    so free cash flow falls by **90**.
+  tags: [working-capital]
+
+- id: capital-budgeting-working-capital-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project has EBITDA of $1,000k, depreciation of $200k, capital expenditures of $250k, and its working capital
+    increases by $90k this year. The tax rate is 25%. What is the free cash flow? Answer in $ thousands.
+  answer: 460
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    \[ CF = 0.75 \times 1{,}000 + 0.25 \times 200 - 250 - 90 = 750 + 50 - 250 - 90 = 460. \]
+  source: 'L2 s.40 (takeaway formula)'
+  tags: [fcf-formula, working-capital]
+
+- id: capital-budgeting-working-capital-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    A firm offers its customers longer payment terms, so its accounts receivable rise by $2M while sales are unchanged.
+    **"This increases the firm's free cash flow this year."**
+  answer: false
+  solution: |
+    False. Higher receivables mean more of the recorded sales have **not** yet been paid in cash. Working capital rises by
+    $2M, and free cash flow falls by $2M this year (\(CF = \dots - \Delta WC\)). The cash comes in later, when customers pay.
+  tags: [working-capital, receivables]
+
+- id: capital-budgeting-working-capital-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If a firm negotiates to pay its suppliers 60 days after delivery instead of 30 days, its free cash flow this year
+    rises, all else equal."**
+  answer: true
+  solution: |
+    True. Accounts payable rise: the firm receives inputs but pays for them later, in effect borrowing from suppliers.
+    Higher AP **lowers** working capital (\(WC = Inv + AR - AP\)), so \(\Delta WC < 0\) and this year's free cash flow
+    rises. (It is a one-time timing gain, not a permanent increase.)
+  tags: [working-capital, payables]
+
+- id: capital-budgeting-working-capital-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If all of a project's working capital is recovered at the end, working capital has no effect on the project's
+    NPV, because the outflows and inflows cancel."**
+  answer: false
+  solution: |
+    False. The undiscounted flows cancel, but the outflows come **early** and the recovery comes **late**. At a positive
+    discount rate the PV of the recovery is smaller than the PV of the investment. For example, $10M tied up for 5 years at
+    10% costs \(10 - 10/1.1^5 = \$3.79\)M of value.
+  tags: [working-capital, time-value]
+
+- id: capital-budgeting-working-capital-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    A project sets aside $5M of working capital at \(t=0\), keeps it at exactly $5M during years 1–10, and recovers it at
+    the end of year 10. **"The project has no working-capital cash flows in years 1 through 9."**
+  answer: true
+  solution: |
+    True. Only **changes** in working capital are cash flows. \(\Delta WC = +5\) at \(t=0\) (outflow of 5), zero in
+    years 1–9, and \(-5\) in year 10 (inflow of 5 when it is recovered). Subtracting $5M every year would be the classic
+    "level instead of change" mistake.
+  tags: [working-capital]
+
+- id: capital-budgeting-working-capital-08
+  type: group
+  difficulty: 2
+  prompt: |
+    An outdoor-clothing retailer buys **400,000 jackets at $50** each this quarter (Q0) and pays cash. It sells
+    **200,000 jackets in each of the next two quarters** (Q1, Q2) at **$90** each, for cash. There is no CapEx or
+    depreciation. Taxes are 25% of profits, paid in the same quarter. Answer in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the cash flow in Q0?'
+      answer: -20
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Nothing is sold, so profit is 0. But inventory rises from 0 to \(400{,}000 \times 50 = 20\):
+        \(\Delta WC = +20\), so \(CF_0 = 0 - 20 = -20\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the after-tax accounting profit in Q1?'
+      answer: 6
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Revenue \(= 200{,}000 \times 90 = 18\); COGS \(= 200{,}000 \times 50 = 10\); pre-tax profit 8; tax 2; after-tax profit **6**.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the cash flow in Q1?'
+      answer: 16
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Inventory falls from 20 to 10: \(\Delta WC = -10\), which releases cash. \(CF_1 = 6 - (-10) = 16\).
+        (Check: cash in 18, taxes out 2, nothing bought: \(18 - 2 = 16\).)
+    - type: numeric
+      difficulty: 2
+      prompt: 'At a discount rate of 3% per quarter, what is the NPV of the jacket operation?'
+      answer: 10.62
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        Q2 is identical to Q1 (CF = 16; inventory goes to 0).
+        \[ \NPV = -20 + \frac{16}{1.03} + \frac{16}{1.03^2} = -20 + 15.53 + 15.08 = \$10.62\text{M}. \]
+        Total profit is 12 and total cash flow is also 12, but the NPV is lower because the 20 goes out first.
+  source: 'Variant of L2 s.36 (sweaters)'
+  tags: [working-capital, inventory]
+
+- id: capital-budgeting-working-capital-09
+  type: group
+  difficulty: 3
+  prompt: |
+    A new service line runs for 4 years. Revenues ($k) are 200, 300, 300 and 150 in years 1–4. Working capital
+    must be in place **at the start of each year equal to 12% of that year's revenue** (so \(WC_0\) supports year 1).
+    It is fully released when the line closes at the end of year 4. The discount rate is 10%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the level of working capital at date 1, \(WC_1\)? Answer in $ thousands.'
+      answer: 36
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        \(WC_1\) supports year 2's revenue: \(0.12 \times 300 = 36\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the working-capital cash flow at \(t=1\)? Answer in $ thousands (negative for an outflow).'
+      answer: -12
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        \(WC_0 = 0.12 \times 200 = 24\), \(WC_1 = 36\), so \(\Delta WC_1 = +12\) and the cash flow is \(-12\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the working-capital cash flow at \(t=4\)? Answer in $ thousands.'
+      answer: 18
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        \(WC_3 = 0.12 \times 150 = 18\) (supports year 4) and \(WC_4 = 0\) (the line closes). \(\Delta WC_4 = -18\), so
+        the cash flow is **+18**.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the PV of all working-capital cash flows? Answer in $ thousands.'
+      answer: -9.09
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        | \(t\) | 0 | 1 | 2 | 3 | 4 |
+        |---|---:|---:|---:|---:|---:|
+        | \(WC_t\) | 24 | 36 | 36 | 18 | 0 |
+        | \(-\Delta WC_t\) | −24 | −12 | 0 | +18 | +18 |
+
+        \[ PV = -24 - \frac{12}{1.1} + 0 + \frac{18}{1.1^3} + \frac{18}{1.1^4} = -24 - 10.91 + 13.52 + 12.29 = -\$9.09\text{k}. \]
+  tags: [working-capital]
+
+- id: capital-budgeting-working-capital-10
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which of the following **increases** a firm's working capital (and therefore reduces its free cash flow), all else equal?
+  choices:
+    - Customers start paying their invoices faster
+    - The firm builds up inventory ahead of the holiday season
+    - The firm delays payments to its suppliers
+    - The firm sells annual subscriptions paid in advance
+  answer: 1
+  solution: |
+    Building inventory raises \(WC = Inv + AR - AP\), which is a cash outflow. Faster customer payment lowers AR.
+    Delaying supplier payments raises AP. Prepaid subscriptions raise deferred revenue, a liability. All three of those
+    **lower** working capital and release cash.
+  tags: [working-capital]
+
+- id: capital-budgeting-working-capital-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A football club's working capital is −58% of its revenue (fans prepay season tickets). Revenue is expected to grow
+    from £400M this year to £460M next year. What is the effect of working capital on next year's free cash flow?
+    Answer in £ millions (positive if it raises cash flow).
+  answer: 34.8
+  unit: '£M'
+  tol: 0.05
+  solution: |
+    \(WC\) goes from \(-0.58 \times 400 = -232\) to \(-0.58 \times 460 = -266.8\), so \(\Delta WC = -34.8\).
+    Cash flow effect \(= -\Delta WC = +34.8\). With negative working capital, growth **releases** cash.
+  source: 'Case 1 (Tottenham) assumption'
+  tags: [working-capital, tottenham]
+
+- id: capital-budgeting-working-capital-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project ties up $10M of working capital at \(t=0\), which is fully recovered at \(t=5\). At a 10% discount
+    rate, what is the cost of this working capital in present-value terms (PV of the outflow minus PV of the
+    recovery)? Answer in $ millions, as a positive number.
+  answer: 3.79
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    \[ 10 - \frac{10}{1.1^5} = 10 - 6.209 = \$3.79\text{M}. \]
+    The cash comes back, but it comes back 5 years later. The lost time value is a real cost.
+  tags: [working-capital, time-value]
+
+- id: capital-budgeting-working-capital-13
+  type: open
+  difficulty: 2
+  prompt: |
+    A manufacturer doubles production this year in anticipation of higher sales next year, but sales this year are
+    unchanged. Explain why its cash flow falls even though its income statement (revenues, COGS, profit) is unchanged.
+  solution: |
+    - COGS records only the cost of goods **sold**. The extra units were paid for (materials, labour) but not sold, so
+      their cost sits on the balance sheet as **inventory**, not in COGS.
+    - Inventory rises, so working capital rises: \(\Delta WC > 0\). In the formula
+      \(CF = (1-\tau)EBITDA + \tau\,Dep - CapEx - \Delta WC\), this is a cash outflow equal to the increase.
+    - Profit is unchanged, but cash is "trapped" in unsold goods. It will be released next year when the goods are sold
+      (inventory falls, \(\Delta WC < 0\)).
+  source: 'L2 s.35, 39'
+  tags: [working-capital, inventory]
+
+- id: capital-budgeting-working-capital-14
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A start-up books $5.0M of revenue in its first year. At year-end customers still owe it $0.8M (accounts receivable
+    started the year at zero). How much cash did it actually collect from customers during the year? Answer in $ millions.
+  answer: 4.2
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Cash collected \(=\) revenue \(-\) increase in AR \(= 5.0 - 0.8 = \$4.2\)M. Revenues overstate cash inflows when
+    receivables grow.
+  tags: [working-capital, receivables]
+
+- id: capital-budgeting-working-capital-15
+  type: numeric
+  difficulty: 1
+  prompt: |
+    XYZ Company's balance sheet (L2 s.27) shows inventory $1,500k, accounts receivable $6,000k and accounts payable
+    $5,000k. What is its working capital according to the course definition? Answer in $ thousands.
+  answer: 2500
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    \[ WC = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500. \]
+  source: 'L2 s.27, 35'
+  tags: [working-capital, accounting]
+
+- id: capital-budgeting-working-capital-16
+  type: mcq
+  difficulty: 2
+  prompt: |
+    For XYZ Company, total current assets minus total current liabilities is \(43{,}100 - 12{,}500 = 30{,}600\) ($k), far
+    above the 2,500 from Inventory + AR − AP. What is the main reason the larger number is a poor measure of the working
+    capital tied up in operations?
+  choices:
+    - Current liabilities should be added, not subtracted
+    - It includes $35,000k of cash, which is a financing (non-operating) item
+    - It ignores depreciation
+    - Working capital can never exceed inventory
+  answer: 1
+  solution: |
+    XYZ's current assets include **$35,000k of cash**. Cash is not trapped by operations; it belongs to the firm's
+    financing side (in a valuation, excess cash is added separately: Equity = EV + cash − debt). That is why the lecture
+    calls CA − CL "often but **not always** appropriate", and why the glossary's operating version excludes cash and
+    short-term debt. Liabilities are subtracted (choice 1 is wrong). Depreciation has nothing to do with WC.
+  source: 'L8 s.15; accounting glossary (NWC)'
+  tags: [working-capital, accounting]

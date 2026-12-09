@@ -1,0 +1,303 @@
+- id: option-pricing-real-options-01
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm can invest $55M in a project whose cash flows are worth $50M today (static NPV = −$5M). Alternatively it can
+    wait one year: by then the project will be worth either $70M or $35M, and the investment cost will still be $55M.
+    The risk-free rate is 4%. Assume waiting costs no cash flows and the project value can be replicated with traded
+    assets. What is the value of the opportunity if the firm keeps the option to wait? Answer in $ millions.
+  answer: 7.0055
+  unit: '$M'
+  tol: 0.02
+  solution: |
+    Option to wait = call on the project with strike \$55M. Payoffs: \(\max(70 - 55, 0) = 15\); \(\max(35 - 55, 0) = 0\).
+    \(a = 15/35 = 0.4286\); \(b = (0 - 0.4286 \times 35)/1.04 = -14.42\).
+    Value \(= 0.4286 \times 50 - 14.42 = 21.43 - 14.42 = \$7.01\)M > 0 > −\$5M: wait.
+  tags: [real-options, option-to-wait, binomial]
+
+- id: option-pricing-real-options-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    An oil company develops a new offshore field. If oil prices collapse, it can shut the field down and sell its
+    drilling platform to another producer for a known price. What type of real option is this, and what is its option
+    analogue?
+  choices:
+    - 'Option to wait — a call on the field with strike equal to the development cost'
+    - 'Option to abandon — a put on the field with strike equal to the platform''s resale value'
+    - 'Option to expand — a call on additional fields'
+    - 'Option to abandon — a call on the platform with strike equal to the oil price'
+  answer: 1
+  solution: |
+    Being able to stop and recover a salvage value is the **option to abandon** (L20 s.43). It pays
+    \(\max(\text{salvage} - V, 0)\): a put on the project's value with strike equal to the resale value. It insures the
+    firm against the bad state, like a protective put.
+  source: 'L20 s.43'
+  tags: [real-options, abandon]
+
+- id: option-pricing-real-options-03
+  type: tf
+  difficulty: 2
+  prompt: |
+    Holding the value of the firm's assets fixed, the shareholders of a highly levered firm benefit if the firm's assets
+    become riskier.
+  answer: true
+  solution: |
+    True. Equity is a call on the firm's assets with strike equal to the face value of the debt: shareholders get
+    \(\max(V - F, 0)\). Like any option, a call gains value when volatility rises — shareholders keep the upside while
+    limited liability caps their downside, at the debtholders' expense (the risk-shifting incentive).
+  source: 'L20 s.43'
+  tags: [real-options, equity-as-call]
+
+- id: option-pricing-real-options-04
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which of the following are among the types of real options listed in the lecture? Select all that apply.
+  choices:
+    - 'The option to wait before investing'
+    - 'The option to make follow-on investments'
+    - 'The option to abandon a project'
+    - 'The option to vary output or production methods'
+    - 'The option to change the firm''s cost of capital'
+  answer: [0, 1, 2, 3]
+  solution: |
+    L20 s.43 lists exactly four: wait, follow-on investments (expand), abandon, and vary output / production methods.
+    The cost of capital is not an option the firm can exercise; it is determined by the project's risk.
+  source: 'L20 s.43'
+  tags: [real-options]
+
+- id: option-pricing-real-options-05
+  type: mcq
+  difficulty: 2
+  prompt: |
+    When an option to delay an investment is analysed as a call option, which quantities play the roles of the stock
+    price and the strike?
+  choices:
+    - 'Stock price = investment cost; strike = value of the project'
+    - 'Stock price = value of the project (PV of its cash flows); strike = investment cost'
+    - 'Stock price = NPV of the project; strike = zero'
+    - 'Stock price = firm''s share price; strike = the project''s IRR'
+  answer: 1
+  solution: |
+    L20 s.43: value of the (new or continuing) project ↔ price of the underlying; investment / opportunity cost ↔ strike
+    price. Investing means "paying the strike to receive the project".
+  source: 'L20 s.43'
+  tags: [real-options]
+
+- id: option-pricing-real-options-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    Adding a valuable real option (e.g. the possibility to abandon the project later) can never make a project less
+    valuable than its static NPV.
+  answer: true
+  solution: |
+    True. An option is a right, not an obligation: in every state the manager can still follow the original plan, so
+    value with flexibility = static NPV + option value ≥ static NPV. (Exercising the option is only done when it pays.)
+  tags: [real-options]
+
+- id: option-pricing-real-options-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    Greater uncertainty about a project's future value reduces the value of the option to wait, because it makes the
+    investment riskier.
+  answer: false
+  solution: |
+    False. More uncertainty **increases** the value of the option to wait. In bad states the firm does not invest, so a
+    worse bad state costs nothing; in good states it invests and benefits from the better outcome. In the lesson's
+    example the option is worth \$21.43M with values \$150M/\$60M and \$30.95M with \$170M/\$40M, while static NPV is
+    −\$5M in both cases.
+  source: 'L18 s.50; L20 s.43'
+  tags: [real-options, volatility]
+
+- id: option-pricing-real-options-08
+  type: group
+  difficulty: 2
+  prompt: |
+    A biotech firm considers a pilot study with a static NPV of −$6M. If it runs the pilot, it obtains the right to launch
+    a full-scale product next year at a cost of $200M. The product's cash flows are worth $180M today and will be worth
+    either $260M or $120M next year, once the pilot results are known. The risk-free rate is 5%. Assume the product value
+    can be replicated with traded assets.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'How many "units" of product value (the delta) are in the portfolio that replicates the follow-on option? Answer to 4 decimals.'
+      answer: 0.4286
+      tol: 0.002
+      solution: |
+        Follow-on option = call with strike \$200M: payoffs \(\max(260 - 200, 0) = 60\) and 0.
+        \(a = 60/(260 - 120) = 0.4286\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the follow-on option worth today? Answer in $ millions.'
+      answer: 28.1633
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        \(b = (0 - 0.4286 \times 120)/1.05 = -48.98\). Value \(= 0.4286 \times 180 - 48.98 = 77.14 - 48.98 = \$28.16\)M.
+    - type: mcq
+      difficulty: 1
+      prompt: 'Should the firm run the pilot?'
+      choices:
+        - 'No: the pilot has a negative NPV.'
+        - 'Yes: including the follow-on option, the pilot is worth about +$22.2M.'
+        - 'No: the full-scale product has a negative NPV today (180 − 200/1.05 < 0).'
+      answer: 1
+      solution: |
+        Value \(= -6 + 28.16 = +\$22.16\)M. The full-scale product has a negative NPV if committed to today, but the firm
+        only launches it in the good state — that flexibility is what the pilot buys.
+  source: 'Follow-on investment option, L20 s.43'
+  tags: [real-options, expand, binomial]
+
+- id: option-pricing-real-options-09
+  type: group
+  difficulty: 3
+  prompt: |
+    A project requires $210M today and its cash flows are worth $200M today. In one year, the project will be worth either
+    $260M or $150M. At that time the firm can abandon the project and sell its assets for $180M. The risk-free rate is 4%.
+    Assume the project value can be replicated with traded assets.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the value today of the option to abandon? Answer in $ millions.'
+      answer: 13.6364
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        Abandonment = put with strike \$180M. Payoffs: \(\max(180 - 260, 0) = 0\); \(\max(180 - 150, 0) = 30\).
+        \(a = (0 - 30)/(260 - 150) = -0.2727\); \(b = (0 + 0.2727 \times 260)/1.04 = 68.18\).
+        Value \(= -0.2727 \times 200 + 68.18 = -54.55 + 68.18 = \$13.64\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the project including the abandonment option? Answer in $ millions.'
+      answer: 3.6364
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        Static NPV \(= 200 - 210 = -10\). With the option: \(-10 + 13.64 = +\$3.64\)M — accept.
+    - type: tf
+      difficulty: 1
+      prompt: 'The firm will abandon the project if it turns out to be worth $150M next year.'
+      answer: true
+      solution: |
+        True. Selling the assets for \$180M beats continuing a project worth \$150M.
+  tags: [real-options, abandon, binomial]
+
+- id: option-pricing-real-options-10
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm's assets are worth $200M today and will be worth $260M or $140M in one year, when its zero-coupon debt with face
+    value $150M matures. The risk-free rate is 5%. Treating equity as a call option on the firm's assets, what is the
+    equity worth today? Answer in $ millions.
+  answer: 61.1111
+  unit: '$M'
+  tol: 0.03
+  solution: |
+    Equity pays \(\max(V - 150, 0)\): 110 or 0. \(a = 110/(260 - 140) = 0.9167\);
+    \(b = (0 - 0.9167 \times 140)/1.05 = -122.22\). \(E = 0.9167 \times 200 - 122.22 = 183.33 - 122.22 = \$61.11\)M.
+  tags: [equity-as-call, binomial]
+
+- id: option-pricing-real-options-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Continuing the previous question (assets $200M today; equity worth $61.11M; debt face value $150M due in one year;
+    \(r = 5\%\)): what is the market value of the risky debt today? Answer in $ millions.
+  answer: 138.8889
+  unit: '$M'
+  tol: 0.03
+  solution: |
+    \(D = V - E = 200 - 61.11 = \$138.89\)M. (Check: debt pays \(\min(V, 150)\): 150 or 140; replicating gives the same.)
+    A safe bond would be worth \(150/1.05 = 142.86\); the \$3.97M gap is the put that shareholders hold (the default
+    option): risky debt = safe debt − put.
+  tags: [equity-as-call, risky-debt]
+
+- id: option-pricing-real-options-12
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture warns that ignoring option value "changes everything about how we view valuation, especially for young
+    firms with growth opportunities". Explain why a standard DCF can badly undervalue such firms, and how real options
+    fix this.
+  solution: |
+    - A static DCF assumes a fixed plan (expected cash flows, committed now). Young firms' value lies largely in
+      **future decisions**: whether to expand, launch follow-on products, enter new markets, or stop failing projects.
+    - These are **real options** (follow-on/expansion, wait, abandon): the firm invests only in good states and cuts
+      losses in bad ones, so value with flexibility = static NPV + option value.
+    - Young firms face **high uncertainty**, and option value increases with volatility — so the omitted option value is
+      largest exactly for them.
+    - Fix: identify the options (underlying = project value, strike = investment), value them (e.g. binomial/Black-Scholes
+      logic), and add them to the static NPV.
+  source: 'L20 s.43; L18 s.50'
+  tags: [real-options]
+
+- id: option-pricing-real-options-13
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The lecture describes a summer internship as an option on a full-time job offer. Which description fits best?
+  choices:
+    - 'A European call on the full-time job, with strike equal to your best alternative job'
+    - 'A put on the full-time job, with strike equal to the internship salary'
+    - 'An American put on your current employer'
+    - 'A forward contract: you must accept the full-time offer'
+  answer: 0
+  solution: |
+    At the end of the internship you may (not must) accept the offer — a call, exercised at a fixed date (European). You
+    exercise if the job is worth more than what you give up, your next-best job, which plays the role of the strike
+    (L18 s.6–7).
+  source: 'L18 s.6–7'
+  tags: [real-options]
+
+- id: option-pricing-real-options-14
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A project costs $90M and is worth $100M today, so investing now has an NPV of +$10M. The firm could instead wait one year,
+    when the project will be worth $130M or $75M (the cost stays $90M). \(r = 5\%\); waiting costs no cash flows; the project
+    value can be replicated. What is the value of the opportunity if the firm waits (i.e. the value of the option to
+    invest next year)? Answer in $ millions.
+  answer: 20.7792
+  unit: '$M'
+  tol: 0.03
+  solution: |
+    Call with strike 90: payoffs 40 and 0. \(a = 40/55 = 0.7273\); \(b = (0 - 0.7273 \times 75)/1.05 = -51.95\).
+    Value \(= 72.73 - 51.95 = \$20.78\)M > \$10M from investing now. Even a positive-NPV project can be worth more as an
+    option: investing now "kills" an option worth \$20.78M to collect \$10M. (In reality waiting often costs cash flows
+    or lets competitors in, which reduces the value of waiting.)
+  tags: [real-options, option-to-wait, binomial]
+
+- id: option-pricing-real-options-15
+  type: tf
+  difficulty: 2
+  prompt: |
+    Risky corporate debt is economically equivalent to a risk-free bond with the same face value **plus** a put option on
+    the firm's assets.
+  answer: false
+  solution: |
+    False — it is the safe bond **minus** a put. Debtholders receive \(\min(V, F) = F - \max(F - V, 0)\): the safe
+    payment \(F\) less the put that shareholders effectively hold (their right to default and hand over the assets when
+    \(V < F\)).
+  source: 'L18 s.5'
+  tags: [risky-debt, equity-as-call]
+
+- id: option-pricing-real-options-16
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An electric utility builds a plant that can burn either natural gas or oil, whichever is cheaper at the time. It costs
+    more than a gas-only plant. Which real option justifies the extra cost?
+  choices:
+    - 'The option to abandon'
+    - 'The option to wait'
+    - 'The option to vary output or production methods'
+    - 'No option: the extra cost is wasted if gas stays cheaper'
+  answer: 2
+  solution: |
+    Switching inputs is an option to vary production methods (L20 s.43). It is valuable precisely because relative fuel
+    prices are uncertain; even if gas stays cheaper, the option had value ex ante — like an unexercised insurance policy.
+  source: 'L20 s.43'
+  tags: [real-options]

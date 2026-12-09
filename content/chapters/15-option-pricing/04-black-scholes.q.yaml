@@ -1,0 +1,361 @@
+- id: option-pricing-black-scholes-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock trades at $50. A one-year European call has strike $50. The continuously compounded risk-free rate is 5% and
+    the volatility is 20% per year. You are given \(x = 0.35\), \(x - \sigma\sqrt{T} = 0.15\), \(N(0.35) = 0.6368\) and
+    \(N(0.15) = 0.5596\). What is the Black-Scholes price of the call? Answer in dollars.
+  answer: 5.2246
+  unit: '$'
+  tol: '0.5%'
+  solution: |
+    \[ C = S\,N(x) - Ke^{-rT}N(x - \sigma\sqrt{T}) = 50 \times 0.6368 - 50 e^{-0.05} \times 0.5596
+    = 31.84 - 47.561 \times 0.5596 = 31.84 - 26.62 = \$5.22. \]
+  tags: [black-scholes]
+
+- id: option-pricing-black-scholes-02
+  type: tf
+  difficulty: 2
+  prompt: |
+    A put is insurance against a fall in the stock. Since higher volatility makes the stock riskier for its owner, it
+    makes puts more valuable but calls less valuable.
+  answer: false
+  solution: |
+    False. Higher volatility raises the value of **both** calls and puts. Each option has a capped downside (it can
+    expire worthless but never pays a negative amount) while its upside grows with bigger moves. For a call: really bad
+    vs mildly bad outcomes both give zero, really good vs mildly good gives a lot vs a little (L18 s.44, s.50).
+  source: 'L18 s.44, s.50'
+  tags: [black-scholes, volatility, comparative-statics]
+
+- id: option-pricing-black-scholes-03
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Holding everything else fixed, which change **lowers** the Black-Scholes value of a European call on a
+    non-dividend-paying stock?
+  choices:
+    - 'The stock price rises'
+    - 'The volatility of the stock rises'
+    - 'The strike price rises'
+    - 'The time to maturity rises'
+  answer: 2
+  solution: |
+    A higher strike makes exercise less likely and costlier, so the call is worth less. The call value increases with
+    \(S\), \(\sigma\) and \(T\) (L18 s.44 / L20 s.42).
+  source: 'L20 s.42'
+  tags: [comparative-statics]
+
+- id: option-pricing-black-scholes-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    For a European call with \(S = \$60\), \(K = \$55\), \(T = 0.25\) years, \(r = 3\%\) (continuously compounded) and
+    \(\sigma = 25\%\), compute the Black-Scholes value of \(x\). Answer to 4 decimals.
+  answer: 0.8186
+  tol: 0.003
+  solution: |
+    \(\sigma\sqrt{T} = 0.25 \times 0.5 = 0.125\). \(\ln(60/55) = 0.08701\).
+    \((r + \tfrac12\sigma^2)T = (0.03 + 0.03125) \times 0.25 = 0.01531\).
+    \[ x = \frac{0.08701 + 0.01531}{0.125} = \frac{0.10232}{0.125} = 0.8186. \]
+  tags: [black-scholes]
+
+- id: option-pricing-black-scholes-05
+  type: group
+  difficulty: 2
+  prompt: |
+    A stock trades at $80. A European call has strike $85 and 9 months to maturity (\(T = 0.75\)). The volatility is 35% per
+    year and the continuously compounded risk-free rate is 5%. You may use \(N(0.0753) = 0.5300\) and
+    \(N(-0.2278) = 0.4099\).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Compute \(\sigma\sqrt{T}\). Answer to 4 decimals.'
+      answer: 0.3031
+      tol: 0.001
+      solution: |
+        \(0.35 \times \sqrt{0.75} = 0.35 \times 0.8660 = 0.3031\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Compute \(x\). Answer to 4 decimals.'
+      answer: 0.0753
+      tol: 0.003
+      solution: |
+        \(\ln(80/85) = -0.06062\); \((0.05 + 0.06125) \times 0.75 = 0.08344\).
+        \(x = (-0.06062 + 0.08344)/0.3031 = 0.02281/0.3031 = 0.0753\). Then \(x - \sigma\sqrt{T} = -0.2278\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the Black-Scholes value of the call? Answer in dollars.'
+      answer: 8.8409
+      unit: '$'
+      tol: '0.5%'
+      solution: |
+        \(Ke^{-rT} = 85 e^{-0.0375} = 85 \times 0.96319 = 81.87\).
+        \(C = 80 \times 0.5300 - 81.87 \times 0.4099 = 42.40 - 33.56 = \$8.84\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'A dealer who has **written** 1,000 of these calls wants to delta-hedge. How many shares should she hold?'
+      answer: 530
+      unit: 'shares'
+      tol: 1
+      solution: |
+        Delta \(= N(x) = 0.5300\) shares per call, so \(1{,}000 \times 0.53 = 530\) shares (financed by the premium plus
+        borrowing \(1{,}000 \times 33.56 = \$33{,}560\)).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the value of the European put with the same strike and maturity? Answer in dollars.'
+      answer: 10.7124
+      unit: '$'
+      tol: '0.5%'
+      solution: |
+        Parity with continuous compounding: \(P = C + Ke^{-rT} - S = 8.84 + 81.87 - 80 = \$10.71\).
+  tags: [black-scholes, put-call-parity, delta]
+
+- id: option-pricing-black-scholes-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    To value a call with the Black-Scholes formula, you need an estimate of the stock's expected return.
+  answer: false
+  solution: |
+    False. The inputs are \(S, K, T, r, \sigma\). Like the binomial model, Black-Scholes prices the call by replication,
+    so expected returns, probabilities and risk aversion do not enter (they are already reflected in \(S\)).
+  tags: [black-scholes, inputs]
+
+- id: option-pricing-black-scholes-07
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following changes (each on its own) **increase** the Black-Scholes value of a European call on a
+    non-dividend-paying stock? Select all that apply.
+  choices:
+    - 'A higher stock price'
+    - 'A higher strike price'
+    - 'A longer time to maturity'
+    - 'Higher volatility'
+    - 'A higher expected return on the stock'
+    - 'A higher risk-free rate'
+  answer: [0, 2, 3, 5]
+  solution: |
+    \(S\uparrow\), \(T\uparrow\), \(\sigma\uparrow\) all raise the call (L18 s.44). A higher \(r\) lowers the PV of the strike
+    \(Ke^{-rT}\), which also raises the call (you saw it in the binomial model: Intel's one-period call is \$12.50 at
+    \(r = 0\) and \$13.64 at 10%). A higher strike lowers it. Expected return is not an input.
+  tags: [comparative-statics]
+
+- id: option-pricing-black-scholes-08
+  type: numeric
+  difficulty: 1
+  prompt: |
+    An option expires in 73 days and the stock's annual volatility is 40%. What is \(\sigma\sqrt{T}\) (with \(T\) in years,
+    365-day year)? Answer to 4 decimals.
+  answer: 0.1789
+  tol: 0.001
+  solution: |
+    \(T = 73/365 = 0.2\) years; \(\sigma\sqrt{T} = 0.40 \times \sqrt{0.2} = 0.40 \times 0.4472 = 0.1789\).
+    Using \(T = 73\) would give a nonsensical 3.42.
+  tags: [black-scholes, units]
+
+- id: option-pricing-black-scholes-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A six-month European call (\(T = 0.5\)) on a stock trading at $120 has strike $115; \(r = 5\%\) continuously
+    compounded, \(\sigma = 25\%\). You are given \(N(x) = 0.6810\) and \(N(x - \sigma\sqrt{T}) = 0.6155\). How much money
+    does the call's replicating portfolio **borrow**? Answer in dollars.
+  answer: 69.0349
+  unit: '$'
+  tol: '0.5%'
+  solution: |
+    Borrowing \(= Ke^{-rT}N(x - \sigma\sqrt{T}) = 115 \times e^{-0.025} \times 0.6155 = 115 \times 0.97531 \times 0.6155 = \$69.03\).
+    The stock position is \(120 \times 0.6810 = \$81.72\), so the call is worth \(81.72 - 69.03 = \$12.69\).
+  source: 'Interpretation of L18 s.43'
+  tags: [black-scholes, replication]
+
+- id: option-pricing-black-scholes-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the Black-Scholes formula \(C = S\,N(x) - Ke^{-rT}N(x - \sigma\sqrt{T})\), what does \(N(x)\) represent?
+  choices:
+    - 'The probability that the call will be exercised'
+    - 'The number of shares in the call''s replicating portfolio (the delta)'
+    - 'The amount of money borrowed to replicate the call'
+    - 'The expected return of the call'
+  answer: 1
+  solution: |
+    L18 s.43: \(S\cdot N(x)\) is the amount invested in the stock, so \(N(x)\) is the number of shares — the option's
+    delta. The borrowed amount is \(Ke^{-rT}N(x - \sigma\sqrt{T})\). (\(N(x)\) is not the exercise probability; that
+    interpretation is not used in the course and would be incorrect anyway.)
+  source: 'L18 s.43'
+  tags: [black-scholes, delta]
+
+- id: option-pricing-black-scholes-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A six-month European call (\(T = 0.5\)) on a stock trading at $50 with strike $52 is worth $8.50 according to
+    Black-Scholes. The continuously compounded risk-free rate is 3%. What is the European put with the same strike and
+    maturity worth? Answer in dollars.
+  answer: 9.7258
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \(Ke^{-rT} = 52 e^{-0.015} = 52 \times 0.98511 = 51.23\).
+    \(P = C + Ke^{-rT} - S = 8.50 + 51.23 - 50 = \$9.73\). Use \(e^{-rT}\), not \((1+r)^T\), because Black-Scholes rates
+    are continuously compounded.
+  tags: [put-call-parity, black-scholes]
+
+- id: option-pricing-black-scholes-12
+  type: tf
+  difficulty: 2
+  prompt: |
+    Before maturity, the Black-Scholes value of a European call on a non-dividend-paying stock can be lower than
+    \(S - Ke^{-rT}\).
+  answer: false
+  solution: |
+    False. Parity gives \(C = P + S - Ke^{-rT}\), and \(P \ge 0\), so \(C \ge S - Ke^{-rT}\) (and \(C \ge 0\)). In the
+    widget the call curve always lies above the payoff line — the extra is the value of the "insurance" (the embedded put).
+  tags: [black-scholes, put-call-parity]
+
+- id: option-pricing-black-scholes-13
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A call has a Black-Scholes delta of \(N(x) = 0.62\). If the stock price immediately rises by $2 (everything else
+    unchanged), by approximately how much does the call price change? Answer in dollars.
+  answer: 1.24
+  unit: '$'
+  tol: 0.02
+  solution: |
+    The call behaves like \(N(x) = 0.62\) shares: \(\Delta C \approx 0.62 \times 2 = \$1.24\). This is why a hedger who
+    is short one call holds 0.62 shares — the two price changes offset (for small moves; delta then changes and the
+    hedge is rebalanced).
+  tags: [delta]
+
+- id: option-pricing-black-scholes-14
+  type: open
+  difficulty: 2
+  prompt: |
+    A shareholder holding an undiversified position dislikes volatility, but the holder of a call on the same stock
+    likes it. Explain why higher volatility increases the value of a call (and of a put), using the lecture's argument.
+  solution: |
+    - The option payoff is **asymmetric**: the call pays \(\max(S_T - K, 0)\), so losses are capped at zero (the
+      premium) while gains are unlimited.
+    - Really bad vs mildly bad outcome: the call is worthless either way, so extra downside costs the holder nothing.
+    - Really good vs mildly good outcome: the call is worth a lot vs a little, so extra upside helps.
+    - Higher volatility spreads outcomes in both directions; the option keeps the extra upside and avoids the extra
+      downside, so its value rises. The same logic (mirrored) applies to a put. The shareholder bears both tails, so
+      for her the extra downside hurts.
+  source: 'L18 s.44, s.50'
+  tags: [volatility, comparative-statics]
+
+- id: option-pricing-black-scholes-15
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Imagine the stock's volatility in the Black-Scholes formula falls toward zero (\(\sigma \to 0\)), with \(S > Ke^{-rT}\).
+    What does the call value approach?
+  choices:
+    - 'Zero, because without volatility there is no option value'
+    - '\(S - K\)'
+    - '\(S - Ke^{-rT}\)'
+    - '\(S\)'
+  answer: 2
+  solution: |
+    With no uncertainty the stock surely ends at \(Se^{rT} > K\), so the call surely pays \(Se^{rT} - K\), worth
+    \(S - Ke^{-rT}\) today. In the formula, \(x \to +\infty\), so \(N(x)\) and \(N(x - \sigma\sqrt{T})\) both go to 1.
+    The value is above \(S - K\) because the strike is paid later. Volatility adds value on top of this floor.
+  tags: [black-scholes, volatility]
+
+- id: option-pricing-black-scholes-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    The Black-Scholes formula shown in class can be used directly to value an American put.
+  answer: false
+  solution: |
+    False. The formula prices a **European call**. A European put follows from put-call parity. An American put may be
+    exercised early, so it is generally worth more than the European put; it needs a model with an early-exercise check,
+    such as a binomial tree. (An American call on a non-dividend stock equals the European call, so the formula does work
+    for it.)
+  tags: [black-scholes, american]
+
+- id: option-pricing-black-scholes-17
+  type: tf
+  difficulty: 2
+  prompt: |
+    Two stocks trade at the same price and have the same volatility, but analysts expect stock A to return 15% per year
+    and stock B only 5%. Black-Scholes gives a higher value to a call on stock A than to an otherwise identical call on
+    stock B.
+  answer: false
+  solution: |
+    False. Expected returns are not an input; with identical \(S, K, T, r, \sigma\) the calls have identical prices.
+    Both calls can be replicated with the respective stock and the bond at the same cost.
+  tags: [black-scholes, inputs]
+
+- id: option-pricing-black-scholes-18
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In the lecture's Microsoft example, the call (\(S = 424.82\), \(K = 440\), \(T = 32/365\), \(r = 3.67\%\) continuously
+    compounded) is worth $14.21. What is the European put with the same strike and expiration worth? Answer in dollars.
+  answer: 27.9766
+  unit: '$'
+  tol: 0.03
+  solution: |
+    \(Ke^{-rT} = 440 \times e^{-0.0367 \times 32/365} = 440 \times 0.99679 = 438.59\).
+    \(P = 14.21 + 438.59 - 424.82 = \$27.98\). The put is in the money (\(K > S\)), so it is worth more than the call.
+  source: 'L18 s.45 with parity'
+  tags: [put-call-parity, black-scholes]
+
+- id: option-pricing-black-scholes-19
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A dealer is short 100 Microsoft calls and delta-hedged with \(N(x) = 0.4167\) shares per call (41.67 shares). The stock
+    rises and the new delta is \(N(x) = 0.45\). What must she do to stay hedged?
+  choices:
+    - 'Sell about 3.3 shares'
+    - 'Buy about 3.3 shares, financed by borrowing'
+    - 'Buy 45 shares'
+    - 'Nothing; Black-Scholes hedges are static'
+  answer: 1
+  solution: |
+    She needs \(100 \times 0.45 = 45\) shares and holds 41.67, so she buys \(45 - 41.67 = 3.33\) more, financed by
+    borrowing (the replicating portfolio is self-financing). Black-Scholes assumes **continuous** rebalancing — the
+    dynamic hedging of the multi-period binomial model taken to the limit.
+  tags: [delta-hedging, black-scholes]
+
+- id: option-pricing-black-scholes-20
+  type: group
+  difficulty: 3
+  prompt: |
+    A three-month European call on a stock trading at $200 has strike $210, \(\sigma = 30\%\) and \(r = 4\%\) (continuously
+    compounded). You are given \(N(-0.1836) = 0.4272\) and \(N(-0.3336) = 0.3693\).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Verify the value of \(x\): compute it to 4 decimals.'
+      answer: -0.1836
+      tol: 0.003
+      solution: |
+        \(\sigma\sqrt{T} = 0.30 \times 0.5 = 0.15\); \(\ln(200/210) = -0.04879\); \((0.04 + 0.045) \times 0.25 = 0.02125\).
+        \(x = (-0.04879 + 0.02125)/0.15 = -0.1836\); \(x - \sigma\sqrt{T} = -0.3336\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the call worth? Answer in dollars.'
+      answer: 8.6587
+      unit: '$'
+      tol: '0.5%'
+      solution: |
+        \(C = 200 \times 0.4272 - 210 e^{-0.01} \times 0.3693 = 85.44 - 76.78 = \$8.66\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'If the volatility were 40% instead of 30% (all else equal), the call would be worth:'
+      choices:
+        - 'less than $8.66'
+        - 'exactly $8.66, since volatility only affects the put'
+        - 'more than $8.66'
+      answer: 2
+      solution: |
+        Call value increases with volatility (L18 s.44). (At 40% it would be about \$12.6.)
+  tags: [black-scholes, comparative-statics]

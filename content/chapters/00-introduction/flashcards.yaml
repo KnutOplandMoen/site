@@ -1,0 +1,53 @@
+- front: 'The four principles of finance (L1 s.4)'
+  back: |
+    1. More > less. 2. Today > tomorrow (time value). 3. Safe > risky (risk aversion). 4. Competitive markets, no
+    arbitrage ("$1 = $1").
+- front: '"Larger, safer, sooner": which part of the NPV formula does each word affect?'
+  back: |
+    Larger → the cash flows \(CF_t\). Safer → the discount rate \(r\) (smaller risk premium). Sooner → the date \(t\).
+- front: 'Why is money today worth more than money tomorrow, even with zero inflation?'
+  back: |
+    Money today can be invested at a positive (real) rate, and people are impatient. With \(r>0\),
+    \(\$1/(1+r)^t < \$1\). Time value is not the same thing as inflation.
+- front: 'Risk aversion: definition'
+  back: |
+    Between a sure payoff and a risky payoff with the **same expected value**, a risk-averse investor prefers the sure
+    one. Example: sure $1,000 over a 50/50 chance of $2,000 or $0.
+- front: 'Does risk aversion mean investors avoid risky assets?'
+  back: |
+    No. They hold risky assets **if compensated**: the price is low enough that the expected return exceeds the
+    risk-free rate. That gap is the risk premium.
+- front: 'Discount rate for a risky cash flow'
+  back: |
+    Risk-free rate (compensation for waiting) + risk premium (compensation for risk) (L1 s.34).
+- front: 'What is an arbitrage?'
+  back: |
+    A strategy that costs nothing (or pays you) today, never loses money, and sometimes makes money: a riskless free
+    lunch. In competitive markets such opportunities are "close to nonexistent" (L8 s.8).
+- front: 'Law of one price'
+  back: |
+    Two assets with identical cash flows (same amounts, dates and states) must have the same price. Otherwise you
+    buy the cheap one, sell the expensive one, and keep the difference.
+- front: 'Value additivity and why it holds'
+  back: |
+    The value of a stream = the sum of the values of its pieces. If not, sell the expensive side and buy the cheap
+    side. All future cash flows cancel and you keep a riskless profit. It is what lets us write NPV as a sum of PVs.
+- front: 'Investment vs financing decision'
+  back: |
+    Investment (capital budgeting): which projects to undertake (NPV rule). Financing: how to pay for them (stocks,
+    bonds, VC, capital structure).
+- front: 'The three users of finance (syllabus)'
+  back: |
+    Households (save, borrow, invest, insure), businesses (invest, finance, manage risk), and financial markets and
+    institutions (intermediate, pool risk, discover prices, monitor).
+- front: 'How do market prices "crowdsource" information?'
+  back: |
+    Every trader acts on their own information and preferences, and the price balances them all. Interest rates
+    reflect a "consensus" discount rate (L1 s.21). Anyone who spots a mispricing has an incentive to trade it away.
+- front: 'Example of a contract that aligns incentives in a collaboration'
+  back: |
+    VC staged financing (option to abandon, founder motivated to hit milestones), convertible preferred stock,
+    covenants protecting lenders, equity stakes for managers.
+- front: 'Trap: "equal expected value ⇒ equal value"'
+  back: |
+    False for risk-averse investors. The riskier payoff is worth less, because it is discounted at a higher rate.

@@ -1,0 +1,121 @@
+- front: 'Common stock: three legal characteristics'
+  back: |
+    (1) **Residual claim**: paid after all creditors. (2) **Limited liability**: can lose at most the amount
+    invested. (3) **Voting rights**: elect the board of directors, at meetings or by proxy.
+- front: 'Three ways a firm pays its common shareholders'
+  back: |
+    Cash dividends, stock dividends (extra shares), and share repurchases. All are **uncertain** in timing and size.
+- front: 'Seniority order in bankruptcy'
+  back: |
+    Bonds (debt) → preferred stock → common stock. Preferred: usually no vote, often a pre-set dividend, senior to
+    common but junior to bonds.
+- front: 'Primary vs. secondary market'
+  back: |
+    **Primary**: the firm sells new shares and gets the money (VC, IPO, SEO). **Secondary**: investors trade existing
+    shares (exchanges such as NYSE/NASDAQ, or OTC). A "secondary offering" (SEO) is a primary-market transaction!
+- front: 'U.S. stock returns 1926–2024: the key facts'
+  back: |
+    Average ≈ 11.7% per year, SD ≈ 20%. Big swings (1931: −44%, 2008: −38%). Even 10-year average **real** returns
+    have been negative (mid-1970s to early 1980s, around 2009).
+- front: 'Intrinsic vs. relative valuation'
+  back: |
+    **Intrinsic**: DCF and the discounted dividend model (from the firm's own cash flows). **Relative**: trading
+    multiples (EV/Revenue, EV/EBITDA, P/E) and precedent transactions (not covered in the course).
+- front: 'Enterprise value → equity value → price per share'
+  back: |
+    \( EV = PV(\text{FCFs}) \). Equity = EV + non-operating assets (excess cash) − MV of debt. Price = equity /
+    shares. Compare **equity** with market cap.
+- front: 'Why add cash and subtract debt to get equity value?'
+  back: |
+    If you buy all the shares, you get the operations (EV), you keep the cash in the bank, and you must still repay
+    the firm's debts.
+- front: 'Which cash is added to EV?'
+  back: |
+    Only **excess** (non-operating) cash. Cash needed to run the business is working capital and is already in the
+    FCFs.
+- front: 'Terminal value in a DCF'
+  back: |
+    \( TV_N = FCF_{N+1}/(r - g) \). It sits at date \(N\), so discount by \((1+r)^N\). Base it on a **steady-state**
+    cash flow (Tesla: 2032, not 2031).
+- front: 'Tesla CapEx rule'
+  back: |
+    \( CapEx_t = FA_t - FA_{t-1} + Dep_t \): replace worn-out capital and fund the growth in fixed assets.
+- front: 'Tesla Scenario 1: headline numbers'
+  back: |
+    EV $118.8B + cash $44.1B − debt $14.7B = equity $148.2B; ÷ 3.7B shares = **$40.05** (slide prints $39.5). Market
+    cap ≈ $1.14 trillion.
+- front: 'Key issues in estimating NPV (Tesla, L4 s.41)'
+  back: |
+    (1) Competitive response of rivals. (2) Capital rationing: is there a limit to scale? (3) A believable source of
+    positive NPV: short-run (right place, right time) vs. long-run advantage (patents, technology, scale).
+- front: 'Discounted dividend model'
+  back: |
+    \( P_0 = \sum_{t\ge1} D_t/(1+r)^t \). \(P_t\) is ex-dividend, \(D_t\) expected dividends, \(r\) risk-adjusted.
+    Your holding period doesn't matter: the sale price is the PV of later dividends.
+- front: 'Gordon growth model'
+  back: |
+    \( P_0 = \dfrac{D_1}{r-g} = \dfrac{D_0(1+g)}{r-g} \), valid only for \(g < r\). The price grows at \(g\).
+- front: 'Implied cost of capital'
+  back: |
+    \( r = D_1/P_0 + g = (D_0/P_0)(1+g) + g \). McDonald's: 2.97% × 1.04 + 4% ≈ **7.1%**. Quoted yields are
+    trailing (\(D_0/P_0\)).
+- front: 'Why must \(g < r\) in Gordon?'
+  back: |
+    Otherwise the discounted dividends don't shrink and the sum is infinite. The negative "price" from
+    \(D_1/(r-g)\) is meaningless. No firm can outgrow \(r\) forever, so use a multi-stage model.
+- front: 'Berkshire pays no dividends. Is it worth zero under the DDM?'
+  back: |
+    No. The DDM values **expected future** payouts (later dividends, repurchases, a sale). Bitcoin is different: it
+    is not a claim on any cash flows.
+- front: 'Payout ratio, plowback ratio, ROE'
+  back: |
+    \( p = D/EPS \), \( b = RE/EPS = 1 - p \), \( ROE = EPS_t/BV_{t-1} \). These are **accounting** numbers, not
+    market values.
+- front: 'Sustainable growth rate'
+  back: |
+    \( g = b \times ROE \): how much is reinvested × how well. With constant \(b\) and ROE, BV, EPS and dividends all
+    grow at \(g\).
+- front: 'Organic growth process, one year'
+  back: |
+    \(EPS_1 = ROE \times BV_0\) → \(D_1 = (1-b)EPS_1\), \(RE_1 = b \times EPS_1\) → \(BV_1 = BV_0 + RE_1\) →
+    \(EPS_2 = ROE \times BV_1\) …
+- front: 'Price in terms of ROE and book value'
+  back: |
+    \( P_0 = \dfrac{ROE - g}{r - g} \times BV_0 \). Growth raises the price **if and only if ROE > r**. ROE = r ⇒
+    \(P_0 = BV_0\).
+- front: 'Why does growth create value only if ROE > r?'
+  back: |
+    Retaining $1 gives up $1 of dividends today and buys a stream worth about ROE/r dollars. That is positive NPV
+    only if ROE > r. Growth by itself is not valuable.
+- front: 'Optimal reinvestment policy'
+  back: |
+    ROE > r: reinvest (growth stage). ROE = r: payout doesn't matter. ROE < r: don't reinvest, pay out or even shrink
+    (late life cycle).
+- front: 'Firm life cycle (multi-stage growth model)'
+  back: |
+    **Growth**: high sales growth and margins, many opportunities, low payout. **Transition**: competition cuts
+    growth and margins, higher payout. **Maturity**: growth, payout and ROE stabilize.
+- front: 'Two-stage DDM'
+  back: |
+    \( P_0 = \sum_{t=1}^{N} D_t/(1+r)^t + P_N/(1+r)^N \) with \(P_N = D_{N+1}/(r - g_2)\). Stage-1 growth may exceed
+    \(r\).
+- front: 'What happens to the dividend when growth slows from \(g_1\) to \(g_2\) (constant ROE)?'
+  back: |
+    It **jumps up**. Plowback falls from \(g_1/ROE\) to \(g_2/ROE\), so the payout ratio rises. World Granary:
+    \(D_5 = \$14.16\) → \(D_6 = \$31.72\).
+- front: 'World Granary: setup and answer'
+  back: |
+    BV₀ = $150/share, ROE = r = 18%. Plans: 12% for 5 years then 6%; no growth; 12% forever. All give **P₀ = $150**
+    (D₁ = $9 or $27). Growth at ROE = r creates no value.
+- front: 'World Granary: plowback ratios'
+  back: |
+    12% growth: \(b = 12/18 = 2/3\) (payout 1/3). 6% growth: \(b = 6/18 = 1/3\) (payout 2/3). \(BV_5 = 150 \times
+    1.12^5 = 264.35 = P_5\).
+- front: 'Trap: "Higher plowback always raises the share price"'
+  back: |
+    False. It raises \(g\) but lowers \(D_1\). Net effect is positive only if ROE > r (Midterm S25 Q5 asks exactly
+    this).
+- front: 'Trap: \(D_0\) vs. \(D_1\)'
+  back: |
+    "Just paid"/"current" dividend = \(D_0\); Gordon needs \(D_1 = D_0(1+g)\). The terminal value at \(N\) uses
+    \(D_{N+1}\).

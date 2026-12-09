@@ -1,0 +1,357 @@
+- id: startups-convertibles-covenants-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Convertible preferred stock is used in about 95% of US VC deals. **Before conversion**, which kind of security does it most resemble?
+  choices:
+    - Common stock, because it has no priority over other shareholders
+    - A debt-like claim, because it is senior to common stock and carries a priority dividend
+    - A call option written by the VC
+    - A government-guaranteed loan
+  answer: 1
+  solution: |
+    Before conversion the **debt-like features outweigh the equity features** (L7 s.47). The preferred is **senior to
+    common in liquidation**, has a **dividend with priority** (cumulative in the generic description), and carries
+    **veto rights**. Only after conversion does it become like common stock. It is not literally debt: there are no
+    bankruptcy-enforced interest payments.
+  source: 'L7 s.46–47'
+  tags: [convertible]
+
+- id: startups-convertibles-covenants-02
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which of the following are features of convertible preferred stock **before conversion**, as described in the lecture? Select all that apply.
+  choices:
+    - Senior to common stock in liquidation
+    - Cumulative dividend with priority over common stock
+    - Veto rights
+    - Fixed interest payments whose non-payment triggers bankruptcy
+    - Reduced voting rights compared with common stock
+  answer: [0, 1, 2]
+  solution: |
+    L7 s.47: before conversion the preferred is **senior to common**, has a **cumulative dividend with priority**, and
+    has **veto rights**. Fixed interest whose non-payment triggers bankruptcy is a feature of debt, which start-ups
+    avoid. Voting rights are *reduced after* conversion, not before.
+  source: 'L7 s.47'
+  tags: [convertible]
+
+- id: startups-convertibles-covenants-03
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which of the following is an example of a **conversion trigger** for VC convertible preferred given in the lecture?
+  choices:
+    - The firm misses a quarterly revenue target
+    - An IPO at a price more than 3× the previous share price
+    - The founders decide to issue new common stock
+    - The VC's fund reaches the end of its life
+  answer: 1
+  solution: |
+    Conversion is triggered by a **liquidity event**: an IPO or M&A, an **IPO price above 3× the prior price**, or a
+    sales target (L7 s.47). A missed target tends to *strengthen* the VC's preferred rights through financial covenants
+    rather than trigger conversion. Strava's term sheet has a similar rule: mandatory conversion at a qualified IPO of at
+    least 3× the Series A price.
+  source: 'L7 s.47'
+  tags: [convertible]
+
+- id: startups-convertibles-covenants-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "Convertible preferred benefits only the VC: the entrepreneur would always be better off issuing plain common stock."
+  answer: false
+  solution: |
+    **False.** L7 s.48 lists advantages for the entrepreneur too. They **give up less equity up front**, because the
+    protected VC accepts a higher valuation. They **regain control when the firm is successful**, after conversion.
+    They have **high-powered incentives**, and there is **no required repayment** while cash flows are low because
+    dividends accumulate. The cost is that the founders bear more of the residual risk.
+  source: 'L7 s.48'
+  tags: [convertible]
+
+- id: startups-convertibles-covenants-05
+  type: group
+  difficulty: 2
+  prompt: |
+    **A simple preference payoff.** A VC invests **$6M** in convertible preferred that converts into **30%** of the common shares. The preferred has a **1× non-participating** liquidation preference. The founders own the remaining 70% as common stock, and the firm has no debt. The company is later sold.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'If the company is sold for $12M, how much does the VC receive (in $ millions)?'
+      answer: 6
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Preference: min(12, 6) = 6. Convert: 0.3 × 12 = 3.6. The VC takes the larger, **$6M**, and does not convert.
+    - type: numeric
+      difficulty: 1
+      prompt: 'In that $12M sale, how much do the founders (common) receive, in $ millions?'
+      answer: 6
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        12 − 6 = **$6M**. With plain common stock for the VC they would have received 0.7 × 12 = $8.4M. The $2.4M
+        difference is the value of the VC's downside protection in this outcome.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the company is sold for $40M, how much does the VC receive (in $ millions)?'
+      answer: 12
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Preference: 6. Convert: 0.3 × 40 = 12. The VC **converts** and receives **$12M**. The founders get $28M, exactly
+        70%, as if the VC held plain common stock.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Above what sale value (in $ millions) does the VC prefer to convert?'
+      answer: 20
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Convert when \(0.3\,V > 6\), i.e. \(V > 6/0.3 = \$20\text{M}\). Below $20M the preferred behaves like a $6M
+        debt claim. Above $20M it behaves like 30% of the common.
+  source: 'Original illustration of the 1× non-participating preference (L7 s.54)'
+  tags: [liquidation-preference]
+
+- id: startups-convertibles-covenants-06
+  type: group
+  difficulty: 2
+  prompt: |
+    **Cumulative dividends.** A VC holds **$5M** of Series A convertible preferred with an **8% cumulative** annual dividend. Cash is tight, and the board pays **no dividends for 3 years**. Assume unpaid dividends accrue at simple interest (no compounding) and are added to the VC's liquidation preference, which is otherwise 1× the investment.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much in unpaid dividends (in $ millions) has accumulated after 3 years?'
+      answer: 1.2
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(8\% \times 5 = \$0.4\text{M}\) per year, so \(3 \times 0.4 = \$1.2\text{M}\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the VC''s total liquidation preference now (in $ millions)?'
+      answer: 6.2
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(5 + 1.2 = \$6.2\text{M}\). "Dividends accumulate, added to equity ownership at conversion ('liquidation
+        preference')" (L7 s.46).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the company is now sold for $5M, how much do the common shareholders (founders) receive, in $ millions?'
+      answer: 0
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        The VC's preference ($6.2M) exceeds the sale value, so the VC takes the entire $5M and common receives **$0**.
+        This is the "entrepreneur bears a large fraction of the residual risk" point from L7 s.48. If the dividend had
+        been **non-cumulative**, the missed dividends would have been lost and the preference would have stayed at $5M.
+  source: 'Original; L7 s.46–48'
+  tags: [convertible, dividends]
+
+- id: startups-convertibles-covenants-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "With a **non-cumulative** preferred dividend, any dividend the board skips this year must be paid to preferred holders before common shareholders can receive a dividend in a later year."
+  answer: false
+  solution: |
+    **False.** That describes a **cumulative** dividend. A non-cumulative dividend (as in the Y Combinator sample and
+    Strava) is paid only "if and when declared", and a skipped year is lost for good. Non-cumulative dividends are
+    therefore worth less to the investor.
+  source: 'L7 s.46, s.54; Strava'
+  tags: [dividends]
+
+- id: startups-convertibles-covenants-08
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Strava's Series A preferred ($4,595,000 invested) carries a **4% non-cumulative** dividend on the amount invested. What is the annual dividend, in dollars, if declared?
+  answer: 183800
+  unit: '$'
+  tol: '0.1%'
+  solution: |
+    \(0.04 \times 4{,}595{,}000 = \$183{,}800\) per year. Because it is non-cumulative and paid only if declared, it is
+    worth less than a guaranteed perpetuity of $183,800. The case guide values it.
+  source: 'Case 2 Strava term sheet'
+  tags: [dividends, strava]
+
+- id: startups-convertibles-covenants-09
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A term sheet states: "The company may not incur debt above $500,000 or issue any new class of securities without the approval of the Series A investors." What type of covenant is this?
+  choices:
+    - Financial covenant
+    - Negative covenant
+    - Affirmative covenant
+    - Registration right
+  answer: 1
+  solution: |
+    It **restricts** what the firm may do, which makes it a **negative covenant**. The lecture's examples include
+    restrictions on indebtedness and on issuing new securities, and asset purchases subject to investor approval
+    (L7 s.50). Its effect is to reduce the information and incentive asymmetry for the VC.
+  source: 'L7 s.50'
+  tags: [covenants]
+
+- id: startups-convertibles-covenants-10
+  type: mcq
+  difficulty: 1
+  prompt: |
+    "If 2027 revenue falls below $10M, the conversion ratio of the Series A preferred increases and the Series A gains an additional board vote." What type of covenant is this?
+  choices:
+    - Financial covenant
+    - Negative covenant
+    - Affirmative covenant
+    - Drag-along right
+  answer: 0
+  solution: |
+    Failing a **financial target** changes the **conversion ratio** and preferred **voting rights**, which makes it a
+    **financial covenant** (L7 s.50). Its effect is to give the entrepreneur incentives: hit the target or lose
+    ownership and control.
+  source: 'L7 s.50'
+  tags: [covenants]
+
+- id: startups-convertibles-covenants-11
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The lecture describes one type of covenant as "boilerplate". Which type, and what does it cover?
+  choices:
+    - Negative covenants: restrictions on new debt
+    - Financial covenants: revenue and profit targets
+    - Affirmative covenants: legal compliance, property rights and patents, disclosure rights
+    - Registration rights: redemption and piggy-back
+  answer: 2
+  solution: |
+    **Affirmative covenants**, things the firm *must* do (comply with the law, protect its intellectual property,
+    disclose information), are standard "boilerplate" (L7 s.50). Financial and negative covenants are where the real
+    control and incentive effects lie.
+  source: 'L7 s.50'
+  tags: [covenants]
+
+- id: startups-convertibles-covenants-12
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In Schoar (2000) (L7 s.51), VCs control 44.4% of the votes in **first rounds** when contingencies are fulfilled and 64.8% when they fail. By how many percentage points does VC control rise when first-round contingencies fail?
+  answer: 20.4
+  unit: 'pp'
+  tol: 0.05
+  solution: |
+    \(64.8 - 44.4 = 20.4\) percentage points, compared with +15.0 pp across all rounds and +11.0 pp in later rounds.
+    The shift is largest in first rounds, where uncertainty and information asymmetry are greatest.
+  source: 'L7 s.51'
+  tags: [covenants, evidence]
+
+- id: startups-convertibles-covenants-13
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** "The evidence shows that VCs tend to control a larger share of the votes when the start-up meets its contractual milestones, as a reward for their support."
+  answer: false
+  solution: |
+    **False.** The VC's voting control is **higher when contingencies fail**: 70.8% vs 55.8% across all rounds
+    (Schoar 2000, L7 s.51). The bottom line is that the VC gets control when the firm performs poorly. In good states,
+    control stays with the entrepreneur.
+  source: 'L7 s.51'
+  tags: [covenants, evidence]
+
+- id: startups-convertibles-covenants-14
+  type: open
+  difficulty: 3
+  prompt: |
+    In the Schoar (2000) data, the increase in VC voting control after failed contingencies is larger in **first rounds** (+20.4 pp) than in **later rounds** (+11.0 pp). Give an economic explanation in 2–4 sentences, linking it to the purpose of the term sheet.
+  solution: |
+    A strong answer:
+    - In first rounds, **uncertainty and asymmetric information are greatest**. The VC knows little about the founder's
+      ability and the product, so a missed milestone is very informative bad news.
+    - The term sheet's purpose is to give the VC **control in bad states**. The value of being able to step in
+      (replace management, change strategy) is highest when the VC knows least and the founder's choices matter most.
+    - In later rounds the VC already has more votes (65.1% even when contingencies are met), and much of the
+      uncertainty has been resolved, so a smaller additional shift is needed.
+  source: 'L7 s.37, s.51'
+  tags: [covenants, evidence]
+
+- id: startups-convertibles-covenants-15
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "A VC holding preferred stock with a 1× non-participating liquidation preference is guaranteed to get at least its investment back when the company is sold."
+  answer: false
+  solution: |
+    **False.** The preference puts the VC **ahead of common**, but the VC cannot receive more than the company is sold
+    for (and any debt ranks ahead of preferred). If a firm that raised $4M is sold for $2M, the VC gets $2M. The
+    preference is downside **protection**, not a guarantee.
+  source: 'L7 s.47, s.54'
+  tags: [liquidation-preference]
+
+- id: startups-convertibles-covenants-16
+  type: mcq
+  difficulty: 2
+  prompt: |
+    According to the lecture, which of the following is a **risk** of using convertible securities?
+  choices:
+    - The VC gets no share of the upside in an IPO
+    - The entrepreneur must make large fixed interest payments early on
+    - There is pressure to obtain very large liquidity events, and the entrepreneur bears a large fraction of the residual risk
+    - The VC loses all control rights before conversion
+  answer: 2
+  solution: |
+    L7 s.48 lists two risks: **pressure to obtain very large liquidity events** (mediocre exits mostly go to the
+    preferred) and **the entrepreneur bearing a large fraction of the residual risk**. Choice A is wrong because the VC
+    converts and shares the upside. Choice B is wrong because there is no required repayment up front. Choice D is
+    wrong because the VC has the *most* control before conversion.
+  source: 'L7 s.48'
+  tags: [convertible]
+
+- id: startups-convertibles-covenants-17
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following are advantages of convertible financing **for the entrepreneur**, according to the lecture? Select all that apply.
+  choices:
+    - Gives up less equity up front
+    - Regains control when the firm is successful
+    - No required repayment up front when cash flows are low
+    - Keeps all veto rights over major decisions before conversion
+    - High-powered incentives
+  answer: [0, 1, 2, 4]
+  solution: |
+    L7 s.48: the entrepreneur **gives up less equity up front**, **regains control when the firm is successful**,
+    has **high-powered incentives**, and faces **no required repayment up front** because dividends accumulate.
+    Veto rights before conversion belong to the **VC**, not the entrepreneur.
+  source: 'L7 s.48'
+  tags: [convertible]
+
+- id: startups-convertibles-covenants-18
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which statement correctly describes convertible preferred **after conversion**?
+  choices:
+    - It keeps its liquidation priority but loses its dividend
+    - It becomes common stock; priority in liquidation and special voting rights are reduced, and there is a vesting period before investors can exit
+    - It turns back into debt if the share price falls below the conversion price
+    - It gains additional board seats because the firm is now public
+  answer: 1
+  solution: |
+    After conversion, "convertibles become similar to common stock": they **convert into common**, **priority in
+    liquidation and voting rights are reduced**, and there is a **vesting period before investors can exit** (L7 s.47).
+    Control passes back to the founders in the successful state.
+  source: 'L7 s.47'
+  tags: [convertible]
+
+- id: startups-convertibles-covenants-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** "Holding the investment and the as-converted percentage fixed, a **participating** liquidation preference gives the VC at least as much as a **non-participating** one at every sale value, so founders should, all else equal, prefer non-participating terms."
+  answer: true
+  solution: |
+    **True.** Participating preferred gets its 1× back **and** a pro-rata share of the remainder, while
+    non-participating must *choose* between the two. For any sale value, preference + share of the remainder ≥ the larger
+    of the two. Example from the lesson: at a $20M sale with $4M for 40%, participating gives $10.4M vs $8M. The extra
+    comes out of the founders' common. This is why Strava's term sheet caps participation at 2×.
+  source: 'L7 s.54; Strava term sheet (qualitative)'
+  tags: [liquidation-preference]

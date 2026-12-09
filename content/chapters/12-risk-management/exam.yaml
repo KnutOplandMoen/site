@@ -1,0 +1,265 @@
+title: 'Chapter 12 exam: Risk Management'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed. Part A: True/False, and explain your answer in 1–3 sentences (the explanation earns
+  most of the credit). Part B: three multi-part problems. Ignore the time value of money unless told otherwise. Write
+  state-by-state tables where useful.
+questions:
+  - id: risk-management-exam-01
+    type: tf
+    points: 5
+    difficulty: 2
+    prompt: |
+      Since well-diversified shareholders do not care about firm-specific risk, hedging firm-specific risk can never create
+      value for them.
+    answer: false
+    solution: |
+      False. Under perfect markets hedging firm-specific risk is indeed zero-NPV. But with frictions it creates value even
+      for diversified shareholders: it avoids **deadweight costs** (distress, costly or unavailable external finance,
+      taxes), which cannot be diversified away, and lowers the premia that **undiversified stakeholders** (employees,
+      managers, suppliers, large shareholders) charge (L20 s.33).
+
+  - id: risk-management-exam-02
+    type: tf
+    points: 5
+    difficulty: 1
+    prompt: |
+      Ignoring the time value of money, an insurance contract whose premium equals its expected payout has zero NPV for
+      both the buyer and the insurer.
+    answer: true
+    solution: |
+      True. Buyer: \(-\text{Premium} + p \times \text{Payout} = 0\). The insurer's cash flows are the mirror image, so its NPV
+      is also 0 ("actuarially fair", L16 s.8). Real-world premiums are higher because of admin costs, adverse selection and
+      moral hazard.
+
+  - id: risk-management-exam-03
+    type: tf
+    points: 5
+    difficulty: 2
+    prompt: |
+      A bank reports $50 trillion of interest-rate swaps (notional). This means the bank could lose up to about $50 trillion
+      on these contracts.
+    answer: false
+    solution: |
+      False. Notional is the value of the underlying **referenced** by the contracts, not their market value or the
+      potential loss (L16 s.21). A swap exchanges interest payments computed on the notional. The notional itself is not
+      at stake. Market values are a small fraction of notional, and many positions offset.
+
+  - id: risk-management-exam-04
+    type: tf
+    points: 5
+    difficulty: 1
+    prompt: |
+      A German machine maker that opens a factory in the US to serve its US customers is using a financial hedge of its
+      currency risk.
+    answer: false
+    solution: |
+      False. It is an **operational** hedge: matching dollar revenues with dollar costs (like Toyota in Indiana, L16 s.17).
+      Financial hedging would use derivatives such as currency forwards or options.
+
+  - id: risk-management-exam-05
+    type: tf
+    points: 5
+    difficulty: 2
+    prompt: |
+      A risk-management program that is not justified by frictions or market imperfections is, at best, a waste of money.
+    answer: true
+    solution: |
+      True (L16 s.11). Without frictions, a fair hedge only reshuffles cash between the firm and its counterparty (zero
+      NPV). Real-world hedges carry fees and loadings, so they have negative NPV. As with capital structure, value can only
+      come from frictions.
+
+  - id: risk-management-exam-06
+    type: tf
+    points: 5
+    difficulty: 3
+    prompt: |
+      Hedging creates value because it raises the firm's cash flows in every state of the world.
+    answer: false
+    solution: |
+      False. A hedge moves cash **across** states. It raises cash in bad states and lowers it in good ones (premium paid,
+      upside given up). It never raises cash flows in every state, since the counterparty must be paid. Its value comes from
+      avoiding deadweight costs in the bad states (e.g. keeping the $5M rebuild NPV in the fire example) or lowering
+      stakeholder charges.
+
+  - id: risk-management-exam-07
+    type: group
+    difficulty: 2
+    prompt: |
+      **Insuring a distribution centre.** A distribution centre is worth **$40M** to shareholders. If it burns down
+      (probability **8%** this year), rebuilding costs **$25M**. An insurer offers a policy that pays $25M in case of fire
+      for a premium of **$2.4M**, paid upfront. Ignore the time value of money. All answers in $ millions.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What would the actuarially fair premium be?'
+        answer: 2
+        unit: '$M'
+        tol: 0.005
+        solution: |
+          \(0.08 \times 25 = \$2.0\text{M}\).
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the NPV of buying the policy at $2.4M, considered on its own? (Negative if it destroys value.)'
+        answer: -0.4
+        unit: '$M'
+        tol: 0.005
+        solution: |
+          \(-2.4 + 0.08 \times 25 = -2.4 + 2.0 = -\$0.4\text{M}\), i.e. minus the loading.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Assume perfect capital markets: after a fire the firm can raise $25M at a fair price. What is the expected shareholder value **without** insurance?'
+        answer: 38
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          Fire state: \(40 - 25 + 25 - 25 = \$15\text{M}\). \(\E = 0.92 \times 40 + 0.08 \times 15 = 36.8 + 1.2 = \$38.0\text{M}\).
+      - type: mcq
+        points: 5
+        difficulty: 2
+        prompt: 'Under these perfect markets, should the firm buy the policy at $2.4M?'
+        choices:
+          - Yes, because it makes shareholder value certain
+          - No, because insured value is $37.6M in both states, $0.4M below the $38.0M expected value without insurance
+          - Yes, because the fire-state value rises from $15M to $37.6M
+          - It makes no difference, because the premium is fair
+        answer: 1
+        solution: |
+          Insured: \(40 - 2.4 = \$37.6\text{M}\) in both states (fire: \(40 - 2.4 + 25 - 25\)). Value of insuring \(= 37.6 - 38.0
+          = -\$0.4\text{M}\). Certainty has no value to diversified shareholders (firm-specific risk), and the premium is
+          **not** fair: it carries a $0.4M loading.
+      - type: numeric
+        points: 6
+        difficulty: 3
+        prompt: 'Now suppose that after a fire, new investors would provide the $25M only in exchange for a stake worth **$33M**. With this friction, what is the value created by buying the policy at $2.4M?'
+        answer: 0.24
+        unit: '$M'
+        tol: 0.005
+        solution: |
+          Without insurance, rebuilding leaves \(40 - 33 = \$7\text{M} > 0\), so the firm rebuilds.
+          \(\E[V_\text{unhedged}] = 0.92 \times 40 + 0.08 \times 7 = 36.8 + 0.56 = \$37.36\text{M}\).
+          Value of insuring \(= 37.6 - 37.36 = +\$0.24\text{M}\). Equivalently: expected deadweight cost avoided
+          \(0.08 \times 8 = 0.64\) minus loading 0.40.
+      - type: numeric
+        points: 6
+        difficulty: 3
+        prompt: 'With this friction, what is the maximum premium the firm should be willing to pay?'
+        answer: 2.64
+        unit: '$M'
+        tol: 0.005
+        solution: |
+          Buy if \(40 - P \ge 37.36\), so \(P \le \$2.64\text{M}\) = fair premium (2.0) + expected deadweight cost avoided (0.64).
+    source: 'Variant of L16 s.8–12 / L20 s.33'
+
+  - id: risk-management-exam-08
+    type: group
+    difficulty: 2
+    prompt: |
+      **Hedging and distress.** A mining company's assets will be worth **$300M** next year if metal prices are high
+      (probability 70%) or **$140M** if they are low (30%). It owes **$180M** of debt due next year. If the asset value is
+      below the face value of debt, the firm defaults and loses an additional **$30M** to deadweight distress costs. The
+      treasurer can lock in the expected asset value with derivatives at a fair price, plus fees of **$3M**. Ignore
+      discounting. Answers in $ millions, for the whole firm (debt + equity).
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the expected asset value before distress costs?'
+        answer: 252
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(0.7 \times 300 + 0.3 \times 140 = 210 + 42 = \$252\text{M}\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the expected firm value without hedging?'
+        answer: 243
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          Default only in the low state (140 < 180): expected distress cost \(0.3 \times 30 = 9\).
+          \(\E[V] = 252 - 9 = \$243\text{M}\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the net value created by hedging, after fees?'
+        answer: 6
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          Hedged: assets \(= \$252\text{M}\) for sure (> 180, no default), minus $3M fees \(= \$249\text{M}\).
+          Net value \(= 249 - 243 = +\$6\text{M}\) = expected distress cost avoided (9) − fees (3).
+      - type: mcq
+        points: 6
+        difficulty: 3
+        prompt: 'Which single change would make this hedge **destroy** value (holding everything else fixed)?'
+        choices:
+          - Debt of $120M instead of $180M
+          - A probability of the low state of 40% instead of 30%
+          - Distress costs of $40M instead of $30M
+          - Fees of $2M instead of $3M
+        answer: 0
+        solution: |
+          With $120M of debt even the low state (140) repays the debt, so there are no distress costs to avoid. Hedging then
+          gains nothing and costs $3M in fees: value \(-\$3\text{M}\). The other changes *raise* the expected distress cost
+          avoided (0.4 × 30 = 12; 0.3 × 40 = 12) or lower the fees, so hedging becomes even more valuable.
+    source: 'Original; distress channel of L16 s.11'
+
+  - id: risk-management-exam-09
+    type: group
+    difficulty: 2
+    prompt: |
+      **A family firm's risk policy.** Alpine Foods is 60% owned by its founding family, which has most of its wealth in
+      the firm. It buys $40M per year of specialty ingredients from a supplier that built a production line dedicated
+      to Alpine's recipes. Alpine exports 70% of its output to the US but produces everything in Switzerland.
+    parts:
+      - type: multi
+        points: 5
+        difficulty: 2
+        prompt: 'Which of these parties are likely to **charge** Alpine for bearing its firm-specific risk? Select all that apply.'
+        choices:
+          - The founding family
+          - The dedicated supplier
+          - Alpine's plant employees
+          - A global index fund holding a small stake in Alpine
+        answer: [0, 1, 2]
+        solution: |
+          Undiversified stakeholders (L16 s.14): the family (concentrated wealth → higher required return), the supplier
+          (relationship-specific investment → worse terms), employees (one job, firm-specific skills → wage premium). The
+          index fund is diversified and indifferent to firm-specific risk.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'The supplier offers a **3% discount** on the $40M of annual purchases if Alpine adopts a hedging program that removes its currency risk. The program costs $0.5M per year in fees. What is the **net annual** gain from hedging? Answer in $ millions.'
+        answer: 0.7
+        unit: '$M'
+        tol: 0.005
+        solution: |
+          Discount: \(0.03 \times 40 = \$1.2\text{M}\) per year. Net: \(1.2 - 0.5 = \$0.7\text{M}\) per year.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Treating the net gain as a perpetuity starting next year, discounted at 7%, what is the value created by the program? Answer in $ millions.'
+        answer: 10
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          \(\PV = 0.7 / 0.07 = \$10\text{M}\). Hedging creates value because it lowers what an undiversified stakeholder charges,
+          by more than it costs (L16 s.15).
+      - type: open
+        points: 5
+        difficulty: 2
+        prompt: 'Suggest one **operational** and one **financial** way for Alpine to reduce its currency exposure, and say what each gives up.'
+        solution: |
+          Credit for:
+          - **Operational:** match revenues and costs, e.g. produce or source part of the US volume in the US, or pay some
+            costs in dollars (like Toyota in Indiana). Gives up: slow and costly to set up and reverse, possible loss of
+            "Swiss-made" efficiency or branding.
+          - **Financial:** derivatives on USD/CHF, i.e. *lock* the exchange rate (forward/futures: no upfront cost, gives up the
+            upside if the dollar strengthens) or *insure* it (option: keeps the upside, costs a premium).
+          - Either adds value only through frictions (here the supplier's discount and the family's required return).
+    source: 'Original; L16 s.14–17, L20 s.33'

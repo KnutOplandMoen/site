@@ -1,0 +1,389 @@
+- id: capm-capm-sml-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock has a volatility of 40% and a correlation of 0.6 with the market. The market has \(E[r_m] = 9\%\) and \(\sigma_m = 16\%\), and \(r_f = 3\%\). What is the stock's CAPM expected return? Answer in percent.
+  answer: 12
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ \beta = \rho\,\frac{\sigma_i}{\sigma_m} = 0.6 \times \frac{40\%}{16\%} = 1.5, \qquad E[r_i] = 3\% + 1.5 \times (9\% - 3\%) = 12\%. \]
+  source: 'Like L13–14 s.18–24'
+  tags: [beta, capm]
+
+- id: capm-capm-sml-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A portfolio holds 40% in stock X (\(\beta = 1.5\)), 35% in stock Y (\(\beta = 0.8\)) and 25% in T-bills. What is the portfolio's beta? (Round to 2 decimals.)
+  answer: 0.88
+  tol: 0.005
+  solution: |
+    \[ \beta_p = 0.40 \times 1.5 + 0.35 \times 0.8 + 0.25 \times 0 = 0.60 + 0.28 + 0 = 0.88. \]
+    T-bills have \(\beta = 0\), but their weight still counts in the average.
+  source: 'Like PSet 3-3 Q3–4'
+  tags: [portfolio-beta]
+
+- id: capm-capm-sml-03
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The risk-free rate is 3%. The market has \(E[r_m] = 11\%\) and \(\sigma_m = 20\%\). Stock A has \(E[r_A] = 13\%\), \(\beta_A = 1.25\) and \(\sigma_A = 30\%\). Which statement is correct?
+  choices:
+    - Inconsistent with the CAPM, because A has a higher expected return than the market.
+    - Inconsistent with the CAPM, because A does not lie on the CML.
+    - Consistent with the CAPM. A lies on the SML and below the CML.
+    - Inconsistent with the CAPM, because A's volatility is 1.5 times the market's but its beta is only 1.25.
+  answer: 2
+  solution: |
+    **SML:** \(3\% + 1.25 \times 8\% = 13\% = E[r_A]\), so A is on the SML. ✓
+    **CML:** Sharpe(A) \(= (13-3)/30 = 0.333 <\) Sharpe(M) \(= (11-3)/20 = 0.40\), so A is below the CML, as individual stocks should be. ✓
+    (A) is wrong because high-beta assets *should* beat the market. (B) is wrong because only efficient portfolios lie on the CML. (D) is wrong because \(\beta = \rho\sigma_A/\sigma_m\) with \(\rho = 1.25 \times 20/30 = 0.83 < 1\), which is perfectly possible.
+  source: 'Like PSet 3-5'
+  tags: [cml-vs-sml, consistency]
+
+- id: capm-capm-sml-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    Under the CAPM, a stock with 50% volatility whose returns are uncorrelated with the market has an expected return equal to the risk-free rate.
+  answer: true
+  solution: |
+    True. \(\beta = \rho\sigma_i/\sigma_m = 0\), so \(E[r] = r_f\). All of its volatility is idiosyncratic and diversifies away in the market portfolio, so investors require no premium for it. This is case A of the lecture's "Your turn" (25% volatility, \(\rho = 0\) ⇒ 2% = \(r_f\)).
+  source: 'L13–14 s.24'
+  tags: [beta, volatility-not-priced]
+
+- id: capm-capm-sml-05
+  type: tf
+  difficulty: 1
+  prompt: |
+    Under the CAPM, a risky stock can have an expected return below the risk-free rate.
+  answer: true
+  solution: |
+    True. If \(\beta < 0\) (and MRP > 0), then \(E[r] = r_f + \beta \cdot \text{MRP} < r_f\), possibly even negative (the lecture example: \(\beta = -0.625 \Rightarrow E[r] = -3\%\)). Such an asset is **insurance**: it pays off when the market is down, so investors accept a low expected return to hold it.
+  source: 'L13–14 s.24'
+  tags: [negative-beta]
+
+- id: capm-capm-sml-06
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A gold-mining stock has volatility 30% and a correlation of −0.4 with the market. \(\sigma_m = 15\%\), \(E[r_m] = 10\%\), \(r_f = 4\%\). What is its CAPM expected return? Answer in percent.
+  answer: -0.8
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ \beta = -0.4 \times \frac{30\%}{15\%} = -0.8, \qquad E[r] = 4\% + (-0.8)(10\% - 4\%) = 4\% - 4.8\% = -0.8\%. \]
+    A negative expected return is the "insurance premium" investors pay for a hedge against market declines.
+  source: 'Like L13–14 s.18–24 case C'
+  tags: [negative-beta, capm]
+
+- id: capm-capm-sml-07
+  type: group
+  difficulty: 2
+  prompt: |
+    You are given the following variance–covariance data for stocks A, B and the market portfolio M:
+
+    | | A | B | M |
+    |---|---:|---:|---:|
+    | A | 0.0841 | 0.0250 | 0.0360 |
+    | B | 0.0250 | 0.1600 | 0.0216 |
+    | M | 0.0360 | 0.0216 | 0.0400 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the beta of stock A? (2 decimals)'
+      answer: 0.9
+      tol: 0.005
+      solution: |
+        \(\beta_A = \Cov(A, M)/\Var(M) = 0.0360/0.0400 = 0.90\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the beta of stock B? (2 decimals)'
+      answer: 0.54
+      tol: 0.005
+      solution: |
+        \(\beta_B = 0.0216/0.0400 = 0.54\). Do not divide by B's own variance. Beta is always covariance with the market over the **market's** variance.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the beta of a portfolio with 70% in A and 30% in the risk-free asset? (2 decimals)'
+      answer: 0.63
+      tol: 0.005
+      solution: |
+        \(0.7 \times 0.90 + 0.3 \times 0 = 0.63\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the beta of a portfolio with 50% in A and 50% in B? (2 decimals)'
+      answer: 0.72
+      tol: 0.005
+      solution: |
+        \(0.5 \times 0.90 + 0.5 \times 0.54 = 0.72\). \(\Cov(A, B) = 0.0250\) is not needed: portfolio betas are simple weighted averages.
+    - type: tf
+      difficulty: 2
+      prompt: 'True or false: under the CAPM, A must have a higher expected return than B, even though B is much more volatile.'
+      answer: true
+      solution: |
+        True. \(\beta_A = 0.90 > \beta_B = 0.54\), and with a positive MRP the CAPM ranks expected returns by beta. B's larger total variance (0.16 vs 0.0841) is mostly idiosyncratic, which is unpriced.
+  source: 'Original variant of PSet 3-3 Q1–5'
+  tags: [beta, portfolio-beta]
+
+- id: capm-capm-sml-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The CAPM holds. Security A has an expected return of 17.2% and a beta of 1.4. The market portfolio has an expected return of 13%. What is the risk-free rate? Answer in percent.
+  answer: 2.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ 17.2\% = r_f + 1.4\,(13\% - r_f) = 18.2\% - 0.4\,r_f \;\Rightarrow\; r_f = \frac{1.0\%}{0.4} = 2.5\%. \]
+  source: 'Variant of Recitation 9, Example 3'
+  tags: [sml]
+
+- id: capm-capm-sml-09
+  type: group
+  difficulty: 2
+  prompt: |
+    \(r_f = 4\%\), \(E[r_m] = 11\%\), \(\sigma_m = 18\%\). A portfolio lies on the Capital Market Line and has an expected return of 14.5%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the portfolio''s beta? (2 decimals)'
+      answer: 1.5
+      tol: 0.005
+      solution: |
+        \(14.5\% = 4\% + \beta(11\% - 4\%) \Rightarrow \beta = 10.5/7 = 1.5\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What weight does the portfolio have in the risk-free asset? Answer in percent (negative = borrowing).'
+      answer: -50
+      unit: '%'
+      tol: 0.1
+      solution: |
+        A CML portfolio is \(w\) in T-bills and \(1-w\) in the market: \(14.5\% = 4\% \cdot w + 11\% \cdot (1-w) \Rightarrow 7w = -3.5 \Rightarrow w = -0.5\). It borrows 50% and invests 150% in the market.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the portfolio''s volatility? Answer in percent.'
+      answer: 27
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma_p = 1.5 \times 18\% = 27\%\) (the T-bill position adds no risk).
+    - type: tf
+      difficulty: 2
+      prompt: 'True or false: the portfolio''s correlation with the market is 1.'
+      answer: true
+      solution: |
+        True. \(\beta_p = \rho\,\sigma_p/\sigma_m \Rightarrow 1.5 = \rho \times 27/18 \Rightarrow \rho = 1\). Every CML portfolio is a scaled version of the market, so it is perfectly correlated with it.
+  source: 'Variant of Recitation 9, Example 2'
+  tags: [cml, portfolio-beta]
+
+- id: capm-capm-sml-10
+  type: group
+  difficulty: 2
+  prompt: |
+    Stock KLM has a beta of 1.3. The risk-free rate is 3% and the market risk premium is 5%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is KLM''s expected return according to the CAPM? Answer in percent.'
+      answer: 9.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(3\% + 1.3 \times 5\% = 9.5\%\). Note that 5% is the *premium*, not \(E[r_m]\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'The market''s volatility is 18% and KLM''s correlation with the market is 0.45. What is KLM''s volatility? Answer in percent.'
+      answer: 52
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(\beta = \rho\sigma_i/\sigma_m \Rightarrow \sigma_i = \beta\sigma_m/\rho = 1.3 \times 18\%/0.45 = 52\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Analysts expect KLM to pay a dividend of $2.40 in one year and to trade at $60 right after. What should KLM''s price be today? Answer in dollars.'
+      answer: 56.99
+      unit: '$'
+      tol: 0.02
+      solution: |
+        The CAPM return is the discount rate:
+        \[ P_0 = \frac{E[D_1 + P_1]}{1 + E[r]} = \frac{2.40 + 60}{1.095} = \frac{62.40}{1.095} = \$56.99. \]
+  source: 'Variant of Recitation 9, Example 1'
+  tags: [capm, pricing]
+
+- id: capm-capm-sml-11
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock has a beta of 1.2 and you expect it to return 12% next year. \(r_f = 3\%\) and \(E[r_m] = 10\%\). What is the stock's CAPM alpha? Answer in percent.
+  answer: 0.6
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Required return \(= 3\% + 1.2 \times 7\% = 11.4\%\). Alpha \(= 12\% - 11.4\% = +0.6\%\). The stock plots above the SML.
+  source: 'Like PSet 3-4 Q1'
+  tags: [alpha]
+
+- id: capm-capm-sml-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Based on your forecasts, stock Q plots **above** the SML (positive alpha). If your forecasts are shared by all investors and the CAPM holds, what should happen?
+  choices:
+    - Investors buy Q, its price rises, and its expected return falls until it lies on the SML.
+    - Investors sell Q, its price falls, and its expected return rises further above the SML.
+    - Q's beta rises until the stock lies on the SML.
+    - Nothing. Positive alpha is the reward for Q's idiosyncratic risk.
+  answer: 0
+  solution: |
+    Positive alpha means Q offers more expected return than its beta requires. It is **underpriced**. Demand pushes the price up, and with the same expected payoff a higher price means a lower expected return, until \(\alpha = 0\). Beta measures comovement and is not what adjusts (C). The CAPM does not reward idiosyncratic risk (D).
+  tags: [alpha, equilibrium]
+
+- id: capm-capm-sml-13
+  type: tf
+  difficulty: 1
+  prompt: |
+    The slope of the Security Market Line equals the Sharpe ratio of the market portfolio.
+  answer: false
+  solution: |
+    False. The SML plots expected return against **beta**, and its slope is the market risk premium \(E[r_m] - r_f\). The Sharpe ratio \((E[r_m]-r_f)/\sigma_m\) is the slope of the **CML**, which plots expected return against standard deviation.
+  source: 'L13–14 s.16'
+  tags: [cml-vs-sml]
+
+- id: capm-capm-sml-14
+  type: multi
+  difficulty: 3
+  prompt: |
+    Which of the following scenarios are **inconsistent** with the CAPM? (A, B are arbitrary securities; M is the market; F is the risk-free asset.) Select all that apply.
+  choices:
+    - 'A: \(E[r] = 8\%\), \(\beta = 0.5\); B: \(E[r] = 12\%\), \(\beta = 1.5\).'
+    - 'A: \(E[r] = 10\%\), \(\sigma = 20\%\); M: \(E[r] = 9\%\), \(\sigma = 25\%\).'
+    - 'A: \(E[r] = 14\%\), \(\beta = 1.5\); M: \(E[r] = 11\%\), \(\beta = 1\); F: 5%.'
+    - 'A: \(E[r] = 7\%\), \(\sigma = 30\%\); M: \(E[r] = 11\%\), \(\sigma = 18\%\); F: 3%.'
+    - 'A: \(E[r] = 6\%\), \(\beta = 1.3\); M: \(E[r] = 10\%\), \(\beta = 1\); F: 4%.'
+  answer: [1, 4]
+  solution: |
+    - **1st: consistent.** A higher beta comes with a higher return. Any two points with an upward slope can lie on an SML (here it would imply \(r_f = 6\%\) and MRP = 4%).
+    - **2nd: inconsistent.** A has a higher expected return *and* lower volatility than M, so for any \(r_f\) its Sharpe ratio beats the market's. But M must have the maximum Sharpe ratio.
+    - **3rd: consistent.** SML: \(5\% + 1.5 \times 6\% = 14\%\). ✓
+    - **4th: consistent.** Sharpe(A) \(= 4/30 = 0.13 <\) Sharpe(M) \(= 8/18 = 0.44\). A is below the CML, as individual assets should be.
+    - **5th: inconsistent.** SML requires \(4\% + 1.3 \times 6\% = 11.8\%\), not 6%. A higher beta than the market cannot come with a lower return.
+  source: 'Original variant of PSet 3-5'
+  tags: [consistency, cml-vs-sml]
+
+- id: capm-capm-sml-15
+  type: numeric
+  difficulty: 1
+  prompt: |
+    \(r_f = 2\%\) and the market risk premium is 8%. What beta must a portfolio have for a CAPM expected return of 14%? (2 decimals)
+  answer: 1.5
+  tol: 0.005
+  solution: |
+    \(14\% = 2\% + \beta \times 8\% \Rightarrow \beta = 12/8 = 1.5\). One way to get it: 150% in the market and −50% in T-bills (borrowing).
+  tags: [capm, portfolio-beta]
+
+- id: capm-capm-sml-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You want a portfolio with a beta of exactly 1.0 using only stock X (\(\beta = 1.6\)) and T-bills. What fraction of your money goes into stock X? Answer in percent.
+  answer: 62.5
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(w \times 1.6 + (1-w) \times 0 = 1.0 \Rightarrow w = 1/1.6 = 62.5\%\) in X and 37.5% in T-bills.
+    The portfolio has the market's beta and hence the market's CAPM expected return, but it still carries X's idiosyncratic risk, so it is **not** efficient (it lies below the CML).
+  tags: [portfolio-beta]
+
+- id: capm-capm-sml-17
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stock has a beta of 0.5 and a correlation of 0.25 with the market. The market's volatility is 16%. What is the stock's volatility? Answer in percent.
+  answer: 32
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(\sigma_i = \beta\,\sigma_m/\rho = 0.5 \times 16\%/0.25 = 32\%\). The stock is twice as volatile as the market yet has half its beta: most of its risk is idiosyncratic.
+  source: 'Like Recitation 9, Example 1(2)'
+  tags: [beta]
+
+- id: capm-capm-sml-18
+  type: tf
+  difficulty: 1
+  prompt: |
+    A stock that plots above the Security Market Line is overpriced.
+  answer: false
+  solution: |
+    False. Above the SML means the stock's expected return exceeds what its beta requires (\(\alpha > 0\)). It offers "too much" return for its risk, so it is **underpriced**. Overpriced stocks plot below the SML.
+  tags: [alpha]
+
+- id: capm-capm-sml-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A firm's stock becomes riskier because of a new lawsuit whose outcome is unrelated to the economy. Its covariance with the market is unchanged but its total volatility doubles. Under the CAPM, how does its expected return change?
+  choices:
+    - It doubles.
+    - It increases, but by less than double.
+    - It does not change.
+    - It falls, because the stock is now less correlated with the market.
+  answer: 2
+  solution: |
+    \(\beta = \Cov(r_i, r_m)/\Var(r_m)\) is unchanged, so the CAPM expected return is unchanged. The lawsuit risk is idiosyncratic and diversifiable. (D) is tempting: correlation does fall, but \(\sigma_i\) rises by an offsetting amount, since \(\beta = \rho\sigma_i/\sigma_m\) and the product \(\rho\sigma_i\) is unchanged.
+  tags: [idiosyncratic-risk, beta]
+
+- id: capm-capm-sml-20
+  type: open
+  difficulty: 2
+  prompt: |
+    Under the CAPM, an asset with a negative beta can have a negative expected return. Why would any rational investor hold an asset that is expected to lose money?
+  solution: |
+    Model answer:
+    - A negative-beta asset tends to pay off **when the market falls**, exactly when the investor's (market) portfolio is doing badly.
+    - Adding it **reduces** the risk of the overall portfolio. Its contribution to portfolio risk is negative, so it acts like **insurance**.
+    - Investors pay for insurance: they accept a low or even negative expected return in exchange for the hedge, just as a home-insurance premium has a negative expected payoff.
+    - The CAPM prices the asset's contribution to portfolio risk (beta), not its stand-alone risk.
+  source: 'L13–14 s.24'
+  tags: [negative-beta]
+
+- id: capm-capm-sml-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A hedge fund holds 120% of its capital in stock A (\(\beta = 1.1\)) and is short stock B (\(\beta = 0.5\)) for 20% of its capital. \(r_f = 4\%\), market risk premium = 6%. What is the fund's CAPM expected return? Answer in percent.
+  answer: 11.32
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Weights: \(+1.2\) in A, \(-0.2\) in B (they sum to 1).
+    \[ \beta_p = 1.2 \times 1.1 + (-0.2) \times 0.5 = 1.32 - 0.10 = 1.22, \qquad E[r_p] = 4\% + 1.22 \times 6\% = 11.32\%. \]
+  tags: [portfolio-beta, short-selling]
+
+- id: capm-capm-sml-22
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which statement about the CML and the SML is correct?
+  choices:
+    - Both lines have the market's Sharpe ratio as slope; they only differ in the x-axis.
+    - Under the CAPM all individual stocks lie on the CML, but only efficient portfolios lie on the SML.
+    - Under the CAPM all individual stocks lie on the SML, but only efficient portfolios lie on the CML.
+    - The CML measures risk by beta and the SML measures risk by standard deviation.
+  answer: 2
+  solution: |
+    The SML (x-axis beta, slope MRP) holds for **every** asset and portfolio in a CAPM world. The CML (x-axis standard deviation, slope = market Sharpe ratio) contains only combinations of T-bills and the market. Individual stocks lie below it because they carry idiosyncratic risk. (A) and (D) mix up the slopes and axes, and (B) reverses the two lines.
+  source: 'L13–14 s.16; Recitation 9 s.11'
+  tags: [cml-vs-sml]
+
+- id: capm-capm-sml-23
+  type: tf
+  difficulty: 2
+  prompt: |
+    If every stock satisfies the CAPM, then every portfolio of those stocks (with or without T-bills) also satisfies the CAPM, with a beta equal to the value-weighted average of the holdings' betas.
+  answer: true
+  solution: |
+    True. Expected returns and betas are both linear in portfolio weights. If each \(E[r_k] = r_f + \beta_k \text{MRP}\), then \(E[r_p] = \sum w_k E[r_k] = r_f + (\sum w_k \beta_k)\text{MRP} = r_f + \beta_p\text{MRP}\) (using \(\sum w_k = 1\)). So portfolios lie on the SML too (s.25).
+  source: 'L13–14 s.25'
+  tags: [portfolio-beta]

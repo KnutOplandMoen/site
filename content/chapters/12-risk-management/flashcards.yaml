@@ -1,0 +1,111 @@
+- front: 'Risk management vs. risk minimization'
+  back: |
+    Risk management ≠ minimizing risk ("no risks ⟺ no rewards"). Keep and manage the **strategic** risks the firm has an
+    edge in; offload the **undesirable** ones (L16 s.6).
+- front: 'Hedging (definition)'
+  back: |
+    Reducing or eliminating a source of risk by taking an **offsetting position** in another asset. It reduces the risk of
+    loss but also some or all of the upside.
+- front: 'Actuarially fair premium'
+  back: |
+    Premium = expected payout = \(p \times \text{Payout}\) (ignoring time value). NPV of the policy = 0 for buyer **and**
+    insurer. Lecture: \(-1 + 0.1 \times 10 = 0\).
+- front: 'Why are real-world premiums above fair?'
+  back: |
+    Administrative costs, **adverse selection** (risky firms buy more insurance), **moral hazard** (insured firms take less
+    care).
+- front: 'Fire example under perfect markets: shareholder value with/without insurance'
+  back: |
+    Without: no fire $15M, fire $15 − 10 + 10 − 10 = $5M → E = $14M. With: $14M in both states → E = $14M.
+    Hedging redistributes risk but does not change value (like MM).
+- front: 'Why can diversified shareholders just compare expected values?'
+  back: |
+    Fire risk is **firm-specific**: diversifiable at almost no cost and not compensated (CAPM prices only systematic risk).
+    Removing it doesn't change beta or the discount rate.
+- front: 'Stulz (1996): what must risk management do to create value?'
+  back: |
+    **Increase the size of the pie**, i.e. reduce deadweight costs. Shuffling cash flows between the firm and its
+    counterparty creates no value.
+- front: 'Three deadweight-cost channels (L16 s.11)'
+  back: |
+    1. Lower expected costs of **financial distress**. 2. Less costly **outside financing**, fewer missed investments.
+    3. Lower **taxes** (smoother taxable income).
+- front: 'Underinvestment example (Froot–Scharfstein–Stein): value of insurance'
+  back: |
+    Can't raise $10M after a fire → fire state $0 → \(\E = 0.9 \times 15 = \$13.5\text{M}\). Insured: $14M.
+    Value = **+$0.5M = 10% × $5M** (probability × lost NPV of rebuild).
+- front: '"Deadweight costs cannot be diversified away" — why?'
+  back: |
+    Diversification averages out random **transfers**. A deadweight cost (e.g. a forgone positive-NPV project) destroys
+    value for everyone, so a diversified portfolio is still worth less.
+- front: 'General formula: value of hedging'
+  back: |
+    \(\E[V_\text{hedged}] - \E[V_\text{unhedged}] = \E[\text{deadweight cost avoided}] - \text{loading}\).
+    MM: first term = 0 → fair hedge worth 0, loaded hedge negative.
+- front: 'Maximum premium worth paying for insurance'
+  back: |
+    Fair premium + expected deadweight cost avoided. Lecture: \(1 + 0.5 = \$1.5\text{M}\) (= 15 − 13.5).
+- front: 'Costly (not impossible) outside finance: deadweight cost in the bad state'
+  back: |
+    \(\min(\text{extra financing cost},\ \text{NPV of the project})\). If new money costs more than the project's NPV, the
+    project is abandoned and the loss is capped at its NPV.
+- front: 'When does hedging avoid financial distress costs?'
+  back: |
+    When the unhedged firm would default in some states but the hedged value stays above the debt. Value = Pr(default) ×
+    distress cost. If the firm never defaults anyway, hedging adds nothing.
+- front: 'Undiversified stakeholders (L16 s.14)'
+  back: |
+    **Employees** (one job), **management** (career, pay), **key suppliers/customers** (relationship-specific investments),
+    **large shareholders** (founder, family, PE fund). They can't diversify firm-specific risk.
+- front: 'What undiversified stakeholders do without hedging'
+  back: |
+    Employees: higher wages or leave. Managers: higher pay, **pass on risky positive-NPV projects**. Suppliers/customers:
+    better terms or refuse to invest. Large shareholder: higher required return, resist growth.
+- front: 'Why diversified shareholders benefit from hedging via stakeholders'
+  back: |
+    Stakeholders **charge the firm** for bearing firm-specific risk. Hedging lowers the risk, so it lowers the charge,
+    and the savings go to all shareholders (L16 s.15).
+- front: 'L20 s.33 key principle'
+  back: |
+    The value of risk management depends on **frictions**: (1) avoid deadweight costs, (2) lower what undiversified
+    stakeholders charge. "Hedging protects what diversification cannot: the firm's cash flows and its undiversified
+    stakeholders."
+- front: 'Without frictions, why don''t undiversified employees justify hedging?'
+  back: |
+    In a frictionless world stakeholders could hedge their own exposure, so they bear no firm-specific risk and charge no
+    premium (L20 s.33).
+- front: '"Not hedging = …" (L16 s.49)'
+  back: |
+    Accepting exposure to the volatility of the underlying asset your firm is exposed to, **on top of** all its other
+    risks. Not hedging is a bet, not a neutral default.
+- front: 'Naturally long vs. naturally short; which hedge?'
+  back: |
+    Oil producer: long oil → hedge with a position that gains when oil **falls**. Airline: short oil → position that gains
+    when oil **rises**.
+- front: 'Operational vs. financial risk-management tools'
+  back: |
+    **Operational:** change operations, e.g. match revenues and costs (Toyota in Indiana), vertical integration (Bridgestone
+    buys a rubber firm). **Financial:** derivatives that lock or insure prices, highly customizable.
+- front: 'Lock vs. insure'
+  back: |
+    **Lock** (forward/futures): fixed price, no upfront cost, no downside **and no upside**. **Insure** (option): premium
+    upfront, protection against bad outcomes, **keeps upside**.
+- front: 'Derivative'
+  back: |
+    Financial contract that **derives its value from an underlying reference asset**: stocks, bonds, indices, currencies,
+    rates, commodities, even weather (L16 s.18).
+- front: 'Event contract'
+  back: |
+    "A derivative contract whose payoff depends on a specified event or occurrence." Regulated by the CFTC (e.g. Kalshi).
+    The price of a $1-if-yes contract ≈ the market's probability.
+- front: 'Notional amount'
+  back: |
+    Value of the **underlying** referenced by a derivative, not the contract's value. Home insurance on a $1M house has
+    notional $1M. Market values are much smaller; a forward is worth 0 at inception.
+- front: 'Size of OTC derivatives markets (2022 notional)'
+  back: |
+    Interest rates $503T (largest), FX $109T, credit $9.5T, equity $7.0T, commodities $3.0T. Total notional > world GDP.
+- front: 'Survey (Bodnar et al. 2018): derivatives vs. operational tools'
+  back: |
+    Operational tools are used more for every risk **except FX** (73% derivatives vs 66% operational). Geopolitical: 20%
+    derivatives vs 83% operational (no good contract exists).

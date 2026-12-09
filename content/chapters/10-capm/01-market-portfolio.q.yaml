@@ -1,0 +1,342 @@
+- id: capm-market-portfolio-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The CAPM assumptions hold. Ann is very risk-averse and Bob is very risk-tolerant. Which statement about their portfolios is correct?
+  choices:
+    - Ann holds a risky portfolio tilted toward low-volatility stocks; Bob tilts toward high-volatility stocks.
+    - Both hold risky assets in exactly the same proportions; Ann simply holds more of the risk-free asset than Bob.
+    - Both hold 100% of their wealth in the market portfolio, because the market is the tangency portfolio.
+    - Ann holds only T-bills, because any risky asset would lower her utility.
+  answer: 1
+  solution: |
+    Under the CAPM everyone agrees on the inputs, so everyone computes the **same tangency portfolio** and holds risky assets in the same proportions (two-fund separation). Risk aversion only decides the split between T-bills and that portfolio: Ann sits near \(r_f\) on the CML (lending a lot), and Bob may sit beyond \(M\) (borrowing).
+    - Tilting by volatility (A) contradicts "same proportions".
+    - (C) ignores that people choose different points on the CML.
+    - (D): a mean-variance investor with finite risk aversion always holds *some* of the tangency portfolio when its risk premium is positive.
+  source: 'L13–14 s.7, s.9–10'
+  tags: [two-fund-separation]
+
+- id: capm-market-portfolio-02
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Suppose that at current prices stock X is 9% of the total value of all risky assets, but every investor's tangency portfolio puts only 7% in X. According to the supply-and-demand logic behind the CAPM, what happens next?
+  choices:
+    - X's price rises until its market weight reaches 7%.
+    - Nothing. Market weights and tangency weights are unrelated.
+    - X's price falls, its expected return rises, and the tangency weight rises while the market weight falls until the two match.
+    - Investors short X until its market weight is 0%.
+  answer: 2
+  solution: |
+    There is **excess supply** of X (more outstanding than investors want to hold). Its price falls, which lowers its market weight. With the same expected payoff, a lower price means a **higher expected return** (\(1+E[r] = E[P_1+D_1]/P_0\)). That makes X more attractive and raises its tangency weight. Prices adjust until tangency weight = market weight. A price *rise* (A) would worsen the imbalance.
+  source: 'L13–14 optional s.43'
+  tags: [market-portfolio, equilibrium]
+
+- id: capm-market-portfolio-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The tangency portfolio is 30% A, 45% B, 25% C. An investor with wealth of $800,000 holds a risk-free position of −$200,000 (she borrows $200,000). How much does she hold in asset B? Answer in $ thousands.
+  answer: 450
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    Risky money = wealth − risk-free position = \(800 - (-200) = 1{,}000\) (thousand).
+    \[ \text{B holding} = 45\% \times 1{,}000 = \$450\text{k} \]
+    A common mistake is \(45\% \times 800 = 360\), which forgets that borrowed money is also invested in the tangency portfolio.
+  source: 'Like L13–14 s.11–12'
+  tags: [market-portfolio]
+
+- id: capm-market-portfolio-04
+  type: group
+  difficulty: 2
+  prompt: |
+    An economy has three risky assets P, Q, R and a risk-free bond. Everyone agrees that the tangency portfolio is 20% P, 50% Q, 30% R. There are three investors (all amounts in $bn):
+
+    | Investor | Wealth | Risk-free position |
+    |---|---:|---:|
+    | 1 | 600 | 150 |
+    | 2 | 900 | −90 |
+    | 3 | 1,500 | ? |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is investor 3''s risk-free position (in $bn; negative = borrowing)?'
+      answer: -60
+      unit: '$bn'
+      tol: 0.5
+      solution: |
+        The risk-free asset is in zero net supply: \(150 - 90 + b_3 = 0 \Rightarrow b_3 = -60\). Investor 3 borrows \$60bn.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much of asset Q does investor 2 hold (in $bn)?'
+      answer: 495
+      unit: '$bn'
+      tol: 0.5
+      solution: |
+        Investor 2's risky money \(= 900 - (-90) = 990\). Q holding \(= 50\% \times 990 = \$495\)bn.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the total market value of asset R (in $bn)?'
+      answer: 900
+      unit: '$bn'
+      tol: 0.5
+      solution: |
+        Risky money: \(600-150 = 450\), \(990\), \(1{,}500+60 = 1{,}560\). Total \(= 3{,}000\), equal to total wealth because net lending is zero.
+        R holdings: \(0.3 \times 450 + 0.3 \times 990 + 0.3 \times 1{,}560 = 135 + 297 + 468 = 900\). So R's market weight is \(900/3{,}000 = 30\%\), the tangency weight.
+    - type: mcq
+      difficulty: 1
+      prompt: 'Which investors borrow at the risk-free rate?'
+      choices:
+        - Investor 1 only
+        - Investors 2 and 3
+        - Investor 3 only
+        - Nobody. Borrowing is impossible in the CAPM.
+      answer: 1
+      solution: |
+        Negative risk-free positions mean borrowing: investor 2 (−90) and investor 3 (−60). They hold more than 100% of their wealth in risky assets (110% and 104%). The CAPM explicitly allows borrowing at \(r_f\). In equilibrium, investor 1's lending of 150 exactly funds their combined borrowing of 150.
+  source: 'Original variant of L13–14 s.11–12'
+  tags: [market-portfolio, zero-net-supply]
+
+- id: capm-market-portfolio-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The tangency portfolio puts 45% in stock B. An investor with total wealth of $500,000 holds $360,000 of stock B and follows the CAPM. What is her risk-free position? Answer in $ thousands (negative = borrowing).
+  answer: -300
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    Her B holding is 45% of her risky money, so risky money \(= 360/0.45 = 800\) (thousand).
+    Risk-free position \(=\) wealth − risky money \(= 500 - 800 = -300\). She **borrows \$300k** and invests 160% of her wealth in the tangency portfolio.
+  source: 'Reverse of L13–14 s.11–12'
+  tags: [market-portfolio]
+
+- id: capm-market-portfolio-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    Under the CAPM, a very risk-averse investor should hold a risky portfolio tilted toward low-volatility stocks.
+  answer: false
+  solution: |
+    False. All investors hold the **same** risky portfolio (the tangency = market portfolio). A risk-averse investor reduces risk by holding **less** of it and more T-bills, i.e., by moving down the CML. Tilting the risky mix would move her off the CML to a lower Sharpe ratio.
+  source: 'L13–14 s.7, s.9'
+  tags: [two-fund-separation]
+
+- id: capm-market-portfolio-07
+  type: tf
+  difficulty: 1
+  prompt: |
+    In the CAPM equilibrium, the total amount investors borrow at the risk-free rate equals the total amount they lend.
+  answer: true
+  solution: |
+    True. The risk-free asset is in zero net supply. Every dollar borrowed is lent by another investor, so the riskless column of the investors' table sums to zero ("Sum of all borrowing and lending must be zero", L13–14 s.12). It follows that aggregate wealth equals the value of the risky assets.
+  source: 'L13–14 s.12'
+  tags: [zero-net-supply]
+
+- id: capm-market-portfolio-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    Apple's stock is more volatile than Meta's. Therefore, under the CAPM, Apple must have a higher expected return than Meta.
+  answer: false
+  solution: |
+    False. An individual stock's expected return is **not** a function of its own volatility (stocks form a "cloud" to the right of the frontier). Much of a single stock's volatility is idiosyncratic and is diversified away at no cost, so it earns no premium. Under the CAPM, what matters is the stock's comovement with the market, its **beta**. In the lecture's chart, Apple is further right than Meta on the CML graph yet has a lower beta and a lower expected return.
+  source: 'L13–14 s.5, s.16'
+  tags: [volatility-not-priced]
+
+- id: capm-market-portfolio-09
+  type: tf
+  difficulty: 1
+  prompt: |
+    If the CAPM assumptions hold, no portfolio of risky assets has a higher Sharpe ratio than the market portfolio.
+  answer: true
+  solution: |
+    True. The tangency portfolio is by definition the risky portfolio with the highest Sharpe ratio, and under the CAPM the tangency portfolio *is* the market portfolio. So the CML (slope = market Sharpe ratio) is the best risk/return line available.
+  source: 'L13–14 s.7, s.9'
+  tags: [sharpe-ratio, market-portfolio]
+
+- id: capm-market-portfolio-10
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which of the following are assumptions of the CAPM as stated in the lecture? (Select all that apply.)
+  choices:
+    - Investors agree on the expected returns, variances and covariances of all assets.
+    - All investors have the same degree of risk aversion.
+    - Everyone can borrow and lend at the risk-free rate.
+    - Every investor has the same wealth.
+    - Investors like higher expected returns and dislike portfolio volatility (mean-variance preferences).
+  answer: [0, 2, 4]
+  solution: |
+    The three CAPM assumptions are homogeneous expectations, risk-free borrowing/lending, and mean-variance preferences (L13–14 s.9, s.26). Investors may differ in **risk aversion** and in **wealth**. Those differences only change how much of the tangency portfolio each one holds (the three-investor example has different wealth and different risk-free positions).
+  source: 'L13–14 s.9, s.26'
+  tags: [assumptions]
+
+- id: capm-market-portfolio-11
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The market portfolio has an expected return of 9% and a volatility of 15%. The risk-free rate is 3%. What is the slope of the Capital Market Line? (Round to 2 decimals.)
+  answer: 0.4
+  tol: 0.005
+  solution: |
+    The CML slope is the market's Sharpe ratio:
+    \[ \frac{E[r_m] - r_f}{\sigma_m} = \frac{9\% - 3\%}{15\%} = 0.40 \]
+  tags: [cml, sharpe-ratio]
+
+- id: capm-market-portfolio-12
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Same market as before: \(E[r_m] = 9\%\), \(\sigma_m = 15\%\), \(r_f = 3\%\). An efficient portfolio has a volatility of 10%. What is its expected return? Answer in percent.
+  answer: 7
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Efficient portfolios lie on the CML: \(E[r_p] = 3\% + 0.40 \times 10\% = 7\%\).
+    Equivalently, it holds \(w = 10/15 = 2/3\) in the market: \(3\% + \tfrac23 \times 6\% = 7\%\).
+  tags: [cml]
+
+- id: capm-market-portfolio-13
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Same market: \(E[r_m] = 9\%\), \(\sigma_m = 15\%\), \(r_f = 3\%\). An investor wants an expected return of 12% using only T-bills and the market portfolio. What percentage of her own wealth must she **borrow**? Answer in percent of wealth.
+  answer: 50
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(12\% = 3\% + w(9\% - 3\%) \Rightarrow w = 9/6 = 1.5\). She invests 150% of her wealth in the market and finances the extra 50% by borrowing at \(r_f\).
+  tags: [cml, leverage]
+
+- id: capm-market-portfolio-14
+  type: numeric
+  difficulty: 2
+  prompt: |
+    For the investor in the previous question (150% in the market, \(\sigma_m = 15\%\)), what is the volatility of her portfolio? Answer in percent.
+  answer: 22.5
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The risk-free asset has zero volatility, so \(\sigma_p = w\,\sigma_m = 1.5 \times 15\% = 22.5\%\). Check on the CML: \(3\% + 0.4 \times 22.5\% = 12\%\). ✓
+  tags: [cml, leverage]
+
+- id: capm-market-portfolio-15
+  type: group
+  difficulty: 2
+  prompt: |
+    \(r_f = 2\%\), \(E[r_m] = 8\%\), \(\sigma_m = 16\%\). An investor with $200,000 follows the CAPM and wants a portfolio volatility of 20%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What fraction of her wealth \(w\) must she invest in the market portfolio? (Decimal, e.g. 0.75.)'
+      answer: 1.25
+      tol: 0.005
+      solution: |
+        \(w = \sigma_p/\sigma_m = 20/16 = 1.25\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much does she borrow? Answer in dollars.'
+      answer: 50000
+      unit: '$'
+      tol: 1
+      solution: |
+        She invests \(1.25 \times 200{,}000 = 250{,}000\) in the market, so she borrows \(250{,}000 - 200{,}000 = \$50{,}000\) at \(r_f\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is her expected return? Answer in percent.'
+      answer: 9.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(E[r_p] = 2\% + 1.25 \times (8\% - 2\%) = 9.5\%\). (Equivalently \(2\% + \frac{6}{16} \times 20\% = 9.5\%\).)
+    - type: numeric
+      difficulty: 2
+      prompt: 'Stock S makes up 4% of the total market value of risky assets. How many dollars of S does she hold?'
+      answer: 10000
+      unit: '$'
+      tol: 1
+      solution: |
+        She holds the market portfolio, so 4% of her risky money is in S: \(4\% \times 250{,}000 = \$10{,}000\).
+  source: 'Original; CML allocation'
+  tags: [cml, market-portfolio]
+
+- id: capm-market-portfolio-16
+  type: numeric
+  difficulty: 1
+  prompt: |
+    An economy has four risky stocks with market capitalizations of $250bn, $150bn, $400bn and $200bn. Under the CAPM, what weight does the third stock ($400bn) have in every investor's risky portfolio? Answer in percent.
+  answer: 40
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Tangency = market, and market weights are value weights: \(400/(250+150+400+200) = 400/1{,}000 = 40\%\).
+  tags: [market-portfolio]
+
+- id: capm-market-portfolio-17
+  type: mcq
+  difficulty: 1
+  prompt: |
+    An investor's portfolio lies on the CML **above and to the right of** the market portfolio \(M\). What does this mean?
+  choices:
+    - She holds a risky portfolio with more high-beta stocks than the market.
+    - She holds some T-bills and some market portfolio.
+    - She borrows at the risk-free rate and invests more than 100% of her wealth in the market portfolio.
+    - Her portfolio is not efficient.
+  answer: 2
+  solution: |
+    Points on the CML are mixes of T-bills and \(M\). At the intercept she is 100% in T-bills, between the intercept and \(M\) she lends, at \(M\) she is 100% in the market, and **beyond \(M\) she is levered**: she borrows at \(r_f\) and puts more than 100% in \(M\) (recitation reminder). Her risky portfolio is still exactly the market, so (A) is wrong. All points on the CML are efficient, so (D) is wrong.
+  source: 'Recitation 9, CML reminders'
+  tags: [cml, leverage]
+
+- id: capm-market-portfolio-18
+  type: open
+  difficulty: 2
+  prompt: |
+    A classmate says: "It's just a coincidence of the model that the best risky portfolio turns out to be the market portfolio." Explain why it is not a coincidence, and describe the mechanism that makes the two portfolios equal.
+  solution: |
+    Model answer (key points):
+    - Under the CAPM assumptions everyone holds the **same** tangency portfolio, in different amounts.
+    - Aggregating all investors' holdings gives the market (every security is owned by someone). If everyone's risky weights are identical, the aggregate weights must be those same weights, so **supply = demand** ⇒ tangency = market ("if we all want Apple to be 7% of our risky portfolios, Apple must be 7% of the market").
+    - **Prices adjust** to make this true. If an asset's market weight exceeded its tangency weight (excess supply), its price would fall. That lowers its market weight and raises its expected return \((E[P_1+D_1]/P_0 - 1)\), which raises its tangency weight. This continues until the weights coincide.
+  source: 'L13–14 s.10, optional s.43'
+  tags: [market-portfolio, equilibrium]
+
+- id: capm-market-portfolio-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    According to the CAPM, the S&P 500 index is the market portfolio, so any deviation of a stock from the S&P 500-based SML must be mispricing.
+  answer: false
+  solution: |
+    False. The CAPM's market portfolio contains **all** risky assets (all stocks, bonds, real estate, private firms…). The S&P 500 is only a convenient **proxy**. A stock can appear off the line simply because the proxy is imperfect. The professor's annotation reads "S&P500 ≠ entire market"; this is one of the reasons an estimated alpha need not mean mispricing.
+  source: 'L13–14 s.15, s.39 annotation'
+  tags: [market-proxy]
+
+- id: capm-market-portfolio-20
+  type: tf
+  difficulty: 1
+  prompt: |
+    Two CAPM investors hold efficient portfolios with volatilities of 10% and 25%. They have the same Sharpe ratio.
+  answer: true
+  solution: |
+    True. Both portfolios lie on the CML, which is a straight line from \(r_f\). Every point on it has the same slope, the market's Sharpe ratio. Leverage changes risk and expected return in proportion, so the Sharpe ratio is unchanged.
+  tags: [cml, sharpe-ratio]
+
+- id: capm-market-portfolio-21
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the risk/return (standard deviation) diagram, individual stocks such as Apple, Meta and Alphabet lie well to the right of the efficient frontier. What is the best explanation?
+  choices:
+    - Individual stocks are mispriced; in equilibrium they would move onto the CML.
+    - Individual stocks carry idiosyncratic risk that diversification removes at no cost, so their total volatility is high relative to the return they earn.
+    - Individual stocks have betas above 1.
+    - The diagram is drawn with nominal rather than real returns.
+  answer: 1
+  solution: |
+    A single stock's volatility includes a large **firm-specific** component. Inside a diversified portfolio that component largely cancels out, so investors are not rewarded for it. Stocks therefore lie inside the frontier, below the CML, even in equilibrium. Only efficient portfolios (no idiosyncratic risk) lie on the CML, so (A) is wrong. Beta has nothing to do with lying inside the frontier, so (C) is wrong, and (D) is irrelevant.
+  source: 'L13–14 s.5, s.16 annotation "Apple has a lot of firm-specific risk"'
+  tags: [idiosyncratic-risk, cml]

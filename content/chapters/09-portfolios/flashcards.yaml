@@ -1,0 +1,168 @@
+- front: 'Portfolio weight of asset \(i\)'
+  back: |
+    \(w_i = N_iP_i / V_p\): market value of the holding divided by your **net** portfolio value. The weights sum to 1.
+    Negative = short sale (or borrowing, for the risk-free bond).
+
+- front: 'Expected return of a two-asset portfolio'
+  back: |
+    \(E[r_p] = w_1E[r_1] + w_2E[r_2]\): always a weighted average, whatever the correlation.
+
+- front: 'Variance of a two-asset portfolio'
+  back: |
+    \(\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2\). Use decimals and take the square
+    root at the end.
+
+- front: 'The weighted covariance table'
+  back: |
+    Rows and columns are \(w_ir_i\); each cell is \(w_iw_j\sigma_{ij}\) (diagonal: \(w_i^2\sigma_i^2\)).
+    **Portfolio variance = sum of all cells.** Each covariance appears twice.
+
+- front: 'When does diversification reduce risk?'
+  back: |
+    Whenever \(\rho < 1\). Then \(\sigma_p < w_1\sigma_1 + w_2\sigma_2\) (long-only). With \(\rho = 1\) the SD is just
+    the weighted average of SDs, so there is no benefit.
+
+- front: 'Why is diversification a "free lunch"?'
+  back: |
+    It lowers risk (the variance shrinks through the covariance term) while the expected return stays the weighted
+    average. You give up no expected return.
+
+- front: 'Riskless portfolio with \(\rho = -1\)'
+  back: |
+    \(w_1 = \sigma_2/(\sigma_1 + \sigma_2)\) gives \(\sigma_p = 0\) (sunglasses + umbrellas). By no-arbitrage it must
+    earn \(r_f\).
+
+- front: 'Weight for a target expected return (two assets)'
+  back: |
+    \(w_1 = (\bar\mu - E[r_2])/(E[r_1] - E[r_2])\).
+
+- front: 'IBM–Merck lesson (L11 s.69–70)'
+  back: |
+    Correlation ≈ 0.16 (the slide prints 11.97%, which is inconsistent). The 50/50 mix has SD ≈ 5.58% per month, below
+    both IBM (7.69%) and Merck (6.98%). The mean–SD curve bends to the left.
+
+- front: 'Short sale'
+  back: |
+    Borrow shares, sell them at \(P_0\), later buy back at \(P_1\) and return them (and pay any dividends).
+    Negative weight; gains when the price falls. It lets other weights exceed 100%.
+
+- front: 'Properties of the risk-free asset'
+  back: |
+    Return \(r_f\) known in advance, \(\sigma_f = 0\), and zero covariance/correlation with every risky asset.
+
+- front: 'Risky asset + risk-free asset'
+  back: |
+    \(E[r_p] = r_f + w(E[r_1] - r_f)\), \(\sigma_p = w\sigma_1\): a straight line with slope
+    \((E[r_1] - r_f)/\sigma_1\). \(w > 1\) means borrowing at \(r_f\).
+
+- front: 'Buying on margin (weights)'
+  back: |
+    Borrowed money is a **negative** weight in the risk-free bond. E.g. borrow 100% of equity and double every
+    holding: risky weights sum to 200%, risk-free weight −100%.
+
+- front: 'Leverage and realized returns'
+  back: |
+    \(r_p = w\,r_1 + (1-w)\,r_f\). With \(w = 1.5\), a −20% market return and \(r_f = 3\%\): \(-31.5\%\).
+    Leverage magnifies losses, plus the cost of interest.
+
+- front: 'Variance of an N-asset portfolio'
+  back: |
+    \(\sigma_p^2 = \sum_i\sum_j w_iw_j\sigma_{ij}\): \(N^2\) cells, \(N\) variances, \(N(N-1)/2\) distinct covariances.
+    50 stocks need 1,225 distinct covariances.
+
+- front: 'Equally weighted portfolio of n assets'
+  back: |
+    \(\sigma_p^2 = \frac1n\overline{\Var} + (1 - \frac1n)\overline{\Cov} \to \overline{\Cov}\) as \(n \to \infty\).
+    What remains is the average covariance.
+
+- front: 'SD floor with identical stocks'
+  back: |
+    \(\sigma\sqrt\rho\), not \(\rho\sigma\). E.g. \(\sigma = 40\%\), \(\rho = 0.3\): floor 21.9%. Most of the reduction
+    comes from the first 10–20 stocks.
+
+- front: 'Systematic risk: names and sources'
+  back: |
+    Also called market, common or non-diversifiable risk. Sources: business cycle, inflation, volatility shocks,
+    credit, liquidity. Remains in every diversified portfolio, so it is priced.
+
+- front: 'Idiosyncratic risk: names and examples'
+  back: |
+    Also called firm-specific, diversifiable or unsystematic risk. Examples: a factory fire, a lawsuit, a CEO scandal,
+    a failed drug trial. Diversified away at no cost, so it earns no premium.
+
+- front: 'Why did mortgage-backed securities fail to diversify in 2008?'
+  back: |
+    Defaults were highly correlated: a nationwide fall in house prices is **systematic** risk. Pooling only
+    removes independent (idiosyncratic) risk. (Optional material.)
+
+- front: 'Mean–variance utility'
+  back: |
+    \(U = E[R_p] - \frac{\gamma}{2}\Var(R_p)\), \(\gamma\) = risk aversion. \(U\) is a certainty equivalent: the risk-free
+    return the investor would accept instead.
+
+- front: 'Indifference curves: shape and risk aversion'
+  back: |
+    \(E = U + \frac{\gamma}{2}\sigma^2\): upward sloping and convex. Higher curves are better. **Higher \(\gamma\) → steeper
+    curves**.
+
+- front: 'Minimum-variance frontier vs efficient frontier'
+  back: |
+    Minimum-variance frontier: lowest SD for each expected return (left edge of the feasible set). Efficient frontier:
+    its **upper** part, above the GMV portfolio. The lower branch is dominated.
+
+- front: 'GMV weight (two assets)'
+  back: |
+    \(w_1 = (\sigma_2^2 - \sigma_{12})/(\sigma_1^2 + \sigma_2^2 - 2\sigma_{12})\).
+
+- front: 'Would anyone hold a dominated stock (PSet 3-1: XYZ)?'
+  back: |
+    Yes. With \(\rho < 1\), mixing it in lowers portfolio risk: the GMV mix has 36.4% XYZ and SD 17.06% < 20%.
+    What matters is an asset's contribution to the portfolio.
+
+- front: 'Why can adding an asset never hurt the frontier?'
+  back: |
+    You can always give it a weight of zero. The frontier moves north-west whenever the new asset isn't perfectly
+    correlated with existing portfolios.
+
+- front: 'Do efficient portfolios carry idiosyncratic risk?'
+  back: |
+    No (L20 s.25). If they did, diversifying it away would give the same return with lower risk, so they would not
+    be efficient.
+
+- front: 'Sharpe ratio'
+  back: |
+    \(SR = (E[r_P] - r_f)/\sigma_P\): risk premium per unit of volatility, the slope of the line from \(r_f\) to \(P\).
+
+- front: 'Tangency portfolio'
+  back: |
+    The risky portfolio with the **highest Sharpe ratio**: the point where a line from \(r_f\) is tangent to the
+    efficient frontier. Not the same as the GMV portfolio.
+
+- front: 'Capital market line (CML)'
+  back: |
+    \(E[r_p] = r_f + \frac{E[r_T] - r_f}{\sigma_T}\sigma_p\): all mixes of \(r_f\) and \(T\). Slope = max Sharpe ratio.
+    Nothing lies above it, and individual stocks lie below it.
+
+- front: 'Two-fund separation'
+  back: |
+    With borrowing and lending at \(r_f\), everyone holds the same risky portfolio \(T\). Risk aversion only sets the
+    weight in \(T\): cautious investors lend, risk-tolerant ones borrow.
+
+- front: 'Does leverage change the Sharpe ratio?'
+  back: |
+    No. Excess return and SD both scale with the weight \(y\) in \(T\), so you move along the CML at the same slope.
+
+- front: 'Correlation and beta of a CML portfolio'
+  back: |
+    Correlation with \(T\) (the market) = 1. Beta = weight in \(T\) (e.g. 111% in M → \(\beta = 1.11\)). SD = weight ×
+    \(\sigma_T\).
+
+- front: 'Consistency check (PSet 3-5 style)'
+  back: |
+    No asset may have a higher Sharpe ratio than the tangency/market portfolio. Same SD and higher return than M is
+    inconsistent; below the CML is fine.
+
+- front: 'From tangency to CAPM (L20 s.27)'
+  back: |
+    If all investors agree on the inputs and share the same \(r_f\), all hold \(T\), so \(T\) = the market portfolio.
+    The CML slope becomes \((E[r_M] - r_f)/\sigma_M\). Individual assets are priced by beta (SML), not by \(\sigma\).

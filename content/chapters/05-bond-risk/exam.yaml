@@ -1,0 +1,257 @@
+title: 'Chapter 5 exam: Bond Risk (Duration, Immunization, Inflation and Default)'
+minutes: 60
+instructions: |
+  Closed book; calculator and your formula sheet allowed. Annual compounding throughout. For True/False items, state
+  True or False **and** give a one- to three-sentence explanation; the explanation carries most of the credit. Show
+  your duration tables. Keep at least four significant digits in intermediate steps.
+questions:
+  - id: bond-risk-exam-01
+    type: group
+    prompt: |
+      **Question 1 (30 points): True or False? Explain briefly.**
+    parts:
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: '**"Two 10-year Treasury bonds with the same yield to maturity are equally exposed to interest-rate risk."**'
+        answer: false
+        solution: |
+          False. Exposure depends on **duration**, not maturity. A lower-coupon bond has more of its value at maturity,
+          so a longer duration and larger price swings. Same maturity and yield do not mean the same duration
+          (e.g., a 10-year zero has \(D = 10\); a 10-year 8% coupon bond has \(D \approx 7.2\)).
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"A bank funded entirely with overnight deposits that invests all its assets in 10-year Treasury notes
+          faces little risk, because Treasuries cannot default."**
+        answer: false
+        solution: |
+          False. It has a huge **duration mismatch** (\(D^{A} \approx 8\)–9 years vs. \(D^{L} \approx 0\)). If rates rise,
+          the notes lose much more value than the deposits, wiping out equity. This is the SVB (and S&L) story. No
+          default is needed.
+      - type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          **"If a pension fund sets \(D^{A}P^{A} = D^{L}P^{L}\) today, its surplus will be unaffected even if all interest
+          rates fall by 3 percentage points tomorrow."**
+        answer: false
+        solution: |
+          False. Duration matching equates the **first-order** (small-change) sensitivities. A 3-point move is large, and
+          the linear MD approximation breaks down. The surplus will change somewhat (and the durations themselves change
+          as rates move), so immunization is local and requires rebalancing.
+      - type: tf
+        points: 5
+        difficulty: 3
+        prompt: '**"TIPS protect their holders against both inflation risk and interest-rate risk."**'
+        answer: false
+        solution: |
+          False. TIPS remove **inflation** risk: payments are indexed to the CPI, so they are risk-free in real terms if
+          held to maturity. But their price is the PV of those payments at the **real** yield. If real yields rise before
+          you sell, a long TIPS loses value. It still has a duration.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: '**"Holding the bond''s cash flows fixed, an increase in its yield to maturity lowers its duration."**'
+        answer: true
+        solution: |
+          True. A higher yield shrinks the PV of distant cash flows proportionally more than near ones, so the PV weights
+          shift toward early dates and the weighted-average time falls. (For a zero, \(D\) stays at maturity; for any
+          bond with intermediate payments it falls.)
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"A junk bond with a 12% promised yield must offer a higher expected return than a Treasury yielding 4%."**
+        answer: false
+        solution: |
+          False. The 12% is the **promised** yield, earned only if the issuer pays in full. With default, the expected
+          payoff is lower. In the lecture's model \(P = p/(1+r)\), a bond fairly priced at the 4% rate has an expected
+          return of exactly 4%, however high its promised yield.
+
+  - id: bond-risk-exam-02
+    type: group
+    prompt: |
+      **Question 2 (25 points): Duration and price sensitivity.** A 3-year Treasury bond pays a **5% annual coupon** on
+      a **$1,000** face value. Its yield to maturity is **6%**.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the bond''s price? Round to the cent.'
+        answer: 973.27
+        unit: '$'
+        tol: 0.05
+        solution: |
+          \(50/1.06 + 50/1.06^2 + 1{,}050/1.06^3 = 47.17 + 44.50 + 881.60 = \$973.27\).
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is its (Macaulay) duration? Years, three decimals.'
+        answer: 2.857
+        unit: 'years'
+        tol: 0.005
+        solution: |
+          | \(t\) | \(CF\) | \(PV\) at 6% | \(t\times PV\) |
+          |---:|---:|---:|---:|
+          | 1 | 50 | 47.1698 | 47.1698 |
+          | 2 | 50 | 44.4998 | 88.9996 |
+          | 3 | 1,050 | 881.6003 | 2,644.8008 |
+          | Sum | | 973.2699 | 2,780.9702 |
+
+          \(D = 2{,}780.97/973.27 = 2.857\) years.
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is its modified duration? Three decimals.'
+        answer: 2.696
+        tol: 0.005
+        solution: |
+          \(MD = 2.857/1.06 = 2.696\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Use MD to estimate the percentage price change if the yield rises by 75 basis points. Percent, two decimals, with sign.'
+        answer: -2.02
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \(\Delta P/P \approx -2.696 \times 0.0075 = -2.02\%\).
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Estimate the dollar price change. Round to the cent, with sign.'
+        answer: -19.68
+        unit: '$'
+        tol: 0.1
+        solution: |
+          \(\Delta P \approx -0.02022 \times 973.27 = -\$19.68\); estimated new price ≈ $953.59.
+      - type: mcq
+        points: 5
+        difficulty: 3
+        prompt: 'The exact price at a 6.75% yield is $953.86. Which statement is correct?'
+        choices:
+          - 'The MD estimate ($953.59) is slightly below the exact price because the price–yield curve is convex; the gap would be negligible for a 5-basis-point move and larger for a 3-point move.'
+          - 'The MD estimate is above the exact price, so MD understates the loss from rising yields.'
+          - 'The gap shows that the duration was miscalculated; with the correct duration the estimate is exact for any yield change.'
+          - 'The gap arises because coupons are reinvested at 6.75%.'
+        answer: 0
+        solution: |
+          \(953.59 < 953.86\): MD slightly **overstates** the loss. The tangent line lies below the convex price–yield curve
+          (L6 s.21–22), and the error grows with \(|\Delta y|\). The duration is correct; a linear approximation cannot be
+          exact for finite changes. Reinvestment of coupons does not enter today's price.
+
+  - id: bond-risk-exam-03
+    type: group
+    prompt: |
+      **Question 3 (25 points): Immunization.** An insurance company must pay **$30 million in 8 years** and another
+      **$30 million in 16 years**. The term structure is flat at **4%**. The company sets aside assets equal to the PV of
+      these liabilities and can invest only in **2-year** and **20-year** zero-coupon Treasuries.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the PV of the liabilities? In $ millions, two decimals.'
+        answer: 37.94
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          \(30/1.04^{8} + 30/1.04^{16} = 21.921 + 16.017 = \$37.94\)M.
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is the duration of the liabilities? Years, two decimals.'
+        answer: 11.38
+        unit: 'years'
+        tol: 0.02
+        solution: |
+          \(D^{L} = (8 \times 21.921 + 16 \times 16.017)/37.938 = (175.37 + 256.28)/37.938 = 11.38\) years.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What fraction of the assets should be invested in the 20-year zero to immunize? Percent, two decimals.'
+        answer: 52.10
+        unit: '%'
+        tol: 0.1
+        solution: |
+          \(20w + 2(1-w) = 11.378 \Rightarrow w = 9.378/18 = 52.10\%\) (47.90% in the 2-year zero).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'How many dollars go into the 20-year zero? In $ millions, two decimals.'
+        answer: 19.76
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(0.5210 \times 37.938 = \$19.76\)M (and $18.17M in the 2-year zero).
+      - type: mcq
+        points: 6
+        difficulty: 3
+        prompt: 'Shortly afterwards, rates rise to a flat 5%. What should the company do to remain immunized?'
+        choices:
+          - 'Nothing: both assets and liabilities fell in value, so the hedge still holds exactly.'
+          - 'Shift toward the 20-year zero, because the liabilities are now worth less.'
+          - 'Shift toward the 2-year zero, because the liability duration has fallen (to about 11.23 years) while the zeros'' durations are unchanged.'
+          - 'Move everything into the 20-year zero, because higher rates make long bonds cheaper.'
+        answer: 2
+        solution: |
+          At 5%, PVs are \(30/1.05^8 = 20.305\) and \(30/1.05^{16} = 13.743\), so \(D^{L} = (8 \times 20.305 + 16 \times 13.743)/34.048 = 11.23\)
+          years. The distant payment lost more PV weight. The zeros' durations are still 2 and 20, so the target weight
+          on the 20-year falls to \((11.23 - 2)/18 = 51.3\%\): sell some 20-year, buy 2-year. Immunization is local, so
+          rebalance after rate changes.
+
+  - id: bond-risk-exam-04
+    type: group
+    prompt: |
+      **Question 4 (20 points): Inflation and default.** The 1-year nominal Treasury yields **5%** and the 1-year TIPS
+      yields **2%** (real). A 1-year zero-coupon corporate bond promises **$1,000**; it pays in full with probability
+      **97%** and nothing otherwise. Use the 5% nominal Treasury rate to discount its expected payoff.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the 1-year breakeven inflation rate? Percent.'
+        answer: 3
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \(5\% - 2\% = 3\%\) (L6 s.41).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Inflation turns out to be 4%. What real return did the nominal Treasury earn (exact formula)? Percent, two decimals.'
+        answer: 0.96
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \(1.05/1.04 - 1 = 0.96\%\), less than the TIPS's 2% because inflation exceeded the breakeven.
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the price of the corporate bond? Round to the cent.'
+        answer: 923.81
+        unit: '$'
+        tol: 0.05
+        solution: |
+          \(P = 0.97 \times 1{,}000/1.05 = 970/1.05 = \$923.81\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is its promised yield? Percent, two decimals.'
+        answer: 8.25
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \(1{,}000/923.81 - 1 = 8.25\%\) (spread of 3.25 points over the Treasury).
+      - type: open
+        points: 4
+        difficulty: 2
+        prompt: |
+          An analyst says: "The corporate bond yields 8.25% versus 5% on the Treasury, so it is the better investment."
+          Evaluate the claim in two or three sentences.
+        solution: |
+          - 8.25% is the **promised** yield, earned only if the firm pays. With a 3% chance of receiving nothing, the
+            **expected** return is \(970/923.81 - 1 = 5\%\), the same as the Treasury.
+          - The 3.25-point spread just compensates for expected default losses. In addition, the corporate bond
+            has more risk (defaults cluster in recessions), so it is not "better" on a risk-adjusted basis.

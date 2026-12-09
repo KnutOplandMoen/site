@@ -1,0 +1,415 @@
+- id: capital-structure-leverage-and-risk-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's shares have a total market value of $200M and its debt has a market value of $300M.
+    What is its leverage ratio \(D/(D+E)\)? Answer in percent.
+  answer: 60
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \[ \frac{D}{D+E} = \frac{300}{300 + 200} = 60\% \]
+    The course measures leverage as **market** debt-to-value. Note that \(D/E = 1.5\) here, which is a different number.
+  source: 'L9 s.7, s.24 (definition)'
+  tags: [leverage-ratio]
+
+- id: capital-structure-leverage-and-risk-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm targets a leverage ratio \(D/V = 40\%\). What debt-to-equity ratio \(D/E\) does this correspond to?
+    Answer as a decimal (e.g. 1.25), rounded to 3 decimals.
+  answer: 0.667
+  unit: 'x'
+  tol: 0.003
+  solution: |
+    Per $1 of value there is $0.40 of debt and $0.60 of equity:
+    \[ \frac{D}{E} = \frac{D/V}{1 - D/V} = \frac{0.40}{0.60} = 0.667 \]
+  tags: [leverage-ratio]
+
+- id: capital-structure-leverage-and-risk-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    An investment bank has an assets-to-equity ratio of 25. Assume the value of its debt does not change.
+    By what percentage must the value of its assets fall to wipe out its equity entirely? Answer in percent.
+  answer: 4
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Equity is \(1/25 = 4\%\) of assets: $4 of equity per $100 of assets. Any loss in asset value is borne first by equity,
+    so a 4% fall in asset value wipes it out. This is the Lehman logic of L9 s.12, where \(100/30.7 = 3.26\%\).
+  source: 'Like L9 s.12 (Lehman)'
+  tags: [equity-cushion, lehman]
+
+- id: capital-structure-leverage-and-risk-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Lehman's Q2 2008 balance sheet showed assets of $639B and equity of $26B. Suppose the market value of its assets
+    falls by 2% and the value of its debt is unchanged. By what percentage does the value of its equity fall?
+    Answer in percent (a positive number), rounded to 1 decimal.
+  answer: 49.2
+  unit: '%'
+  tol: 0.3
+  solution: |
+    The loss in assets is \(0.02 \times 639 = \$12.78\)B, and all of it falls on equity:
+    \[ \frac{12.78}{26} = 49.2\% \]
+    Equivalently, the % change in equity = % change in assets \(\times A/E = 2\% \times 639/26 = 2\% \times 24.58 = 49.2\%\).
+  source: 'L9 s.11 numbers'
+  tags: [equity-cushion, lehman]
+
+- id: capital-structure-leverage-and-risk-05
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In 15.401, when we say a firm's "leverage ratio" is 30%, which quantity are we referring to?
+  choices:
+    - 'Book value of debt divided by book value of equity'
+    - 'Market value of debt divided by the market value of the firm, \(D/(D+E)\)'
+    - 'Market value of debt divided by market value of equity, \(D/E\)'
+    - 'Total debt divided by EBITDA'
+  answer: 1
+  solution: |
+    The **market leverage ratio** (debt-to-value) is \(D/(D+E)\) with market values (L9 s.24).
+    - \(D/E\) is a related but different number: 30% debt-to-value means \(D/E = 0.3/0.7 = 0.43\).
+    - Book ratios can be very misleading, because book equity can be tiny or negative.
+    - Debt/EBITDA is a credit or covenant ratio, not the capital structure weight used in WACC.
+  tags: [leverage-ratio]
+
+- id: capital-structure-leverage-and-risk-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"A firm with a leverage ratio \(D/V\) of 50% has a debt-to-equity ratio of 50%."**
+  answer: false
+  solution: |
+    False. If \(D/V = 50\%\), debt and equity are equal, so \(D/E = 0.5/0.5 = 1\) (100%). In general
+    \(D/E = \frac{D/V}{1-D/V}\), which is always larger than \(D/V\) when there is any debt.
+  tags: [leverage-ratio]
+
+- id: capital-structure-leverage-and-risk-07
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm has assets worth $500M financed with $300M of risk-free debt at \(r_D = 4\%\) and $200M of equity.
+    This year its assets earn a return of 12%. What is the return earned by the shareholders? Answer in percent.
+  answer: 24
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(D/E = 300/200 = 1.5\).
+    \[ r_E = r_A + \frac{D}{E}(r_A - r_D) = 12\% + 1.5 \times (12\% - 4\%) = 24\% \]
+    Check in dollars: assets become \(500 \times 1.12 = 560\). Debt holders get \(300 \times 1.04 = 312\). Equity is worth \(248\),
+    which is \(+24\%\) on 200.
+  tags: [leverage-amplifier]
+
+- id: capital-structure-leverage-and-risk-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Same firm as before: assets $500M, risk-free debt $300M at 4%, equity $200M. Suppose instead that the
+    assets return **−6%** this year. What is the return on equity? Answer in percent (negative if a loss).
+  answer: -21
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \[ r_E = -6\% + 1.5 \times (-6\% - 4\%) = -6\% - 15\% = -21\% \]
+    In dollars: assets \(470\), debt holders \(312\), equity \(158\), which is \(-21\%\) on 200. The asset return swung by 18 points
+    (+12% vs −6%), and the equity return swung by \(18 \times A/E = 18 \times 2.5 = 45\) points.
+  tags: [leverage-amplifier]
+
+- id: capital-structure-leverage-and-risk-09
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Leverage only magnifies losses: in good years, the shareholders of a levered firm earn the same return as the
+    shareholders of an otherwise identical all-equity firm."**
+  answer: false
+  solution: |
+    False. Since \(r_E = r_A + \frac{D}{E}(r_A - r_D)\), the levered shareholders earn **more** than \(r_A\) whenever the
+    assets earn more than the cost of debt, and less otherwise. Leverage magnifies gains and losses symmetrically.
+    That is exactly why levered equity is riskier.
+  tags: [leverage-amplifier]
+
+- id: capital-structure-leverage-and-risk-10
+  type: multi
+  difficulty: 2
+  prompt: |
+    Based on the cross-industry evidence in L9 s.8 and the professor's explanation, which characteristics are associated
+    with **higher** leverage ratios? Select all that apply.
+  choices:
+    - 'Stable cash flows through the business cycle'
+    - 'Mostly intangible assets (software code, patents, human capital)'
+    - 'Tangible assets that can serve as collateral (real estate, networks)'
+    - 'Highly cyclical revenues (like semiconductors)'
+    - 'Mature industry with high, predictable capital expenditures'
+  answer: [0, 2, 4]
+  solution: |
+    High-leverage sectors (wireless telecom 48.8%, utilities 43.1%, REITs 46.3%) are **mature** and
+    **capital-intensive**, with **stable** cash flows and **tangible collateral**, so they can reliably service debt.
+    Intangible assets and highly cyclical or volatile cash flows go with **low** leverage: software is at 5.4% and
+    semiconductors, which are "super cyclical", at 2.5%.
+  source: 'L9 s.8 annotations'
+  tags: [evidence]
+
+- id: capital-structure-leverage-and-risk-11
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which of these US industries had the **highest** market leverage ratio \(D/(D+E)\) in the January 2026 data shown in class?
+  choices:
+    - 'Software'
+    - 'Biotech'
+    - 'Semiconductors'
+    - 'Utilities'
+  answer: 3
+  solution: |
+    Utilities were at about 43%, versus software 5.4%, biotech 11.1% and semiconductors 2.5%. Utilities have regulated,
+    stable cash flows and huge tangible assets, which is ideal for borrowing. The other three have volatile or growth-driven
+    cash flows and mostly intangible assets.
+  source: 'L9 s.8'
+  tags: [evidence]
+
+- id: capital-structure-leverage-and-risk-12
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In Graham and Harvey's survey of 392 CFOs (L9 s.9), which factor(s) were cited **most often** as important for debt decisions?
+  choices:
+    - 'The tax advantage of interest deductibility'
+    - 'Earnings volatility'
+    - 'Financial flexibility and credit ratings'
+    - 'Matching the leverage of industry peers exactly'
+  answer: 2
+  solution: |
+    Financial flexibility and credit ratings were each cited by close to 60% of CFOs. Earnings volatility came next (48%),
+    then the tax advantage of interest (about 45%). About 81% of firms reported some target debt ratio.
+  source: 'L9 s.9'
+  tags: [evidence]
+
+- id: capital-structure-leverage-and-risk-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"When a CEO announces that the firm can raise essentially unlimited amounts of investment-grade debt, this should be
+    good news for shareholders, because debt is a cheap source of financing."**
+  answer: false
+  solution: |
+    False (the CoreWeave episode, L9 s.16). Shareholders are residual claimants. More debt hands the safest part of the
+    cash flows to lenders, so the remaining equity becomes riskier. Even under MM, that makes the "cheap" debt no free lunch,
+    because the cost of equity rises. Beyond some point, more debt also raises the risk of costly financial distress.
+    The stock fell on the news.
+  source: 'L9 s.16'
+  tags: [coreweave, residual-claim]
+
+- id: capital-structure-leverage-and-risk-14
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Because the equity of a highly levered firm is much riskier than the equity of an otherwise identical all-equity
+    firm, the levered firm's assets must also be riskier."**
+  answer: false
+  solution: |
+    False. The assets, and so the firm's cash flows, are the same. Leverage only changes how that risk is **split**
+    between debt and equity holders. The safe part goes to debt, so the residual equity claim carries the same
+    asset risk concentrated on a smaller base (\(\sigma_E = \frac{A}{E}\sigma_A\) with safe debt). This ignores distress
+    costs, which come in Section 5.
+  tags: [leverage-amplifier]
+
+- id: capital-structure-leverage-and-risk-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A bank reports an assets-to-equity multiple \(A/E = 4\). What is its leverage ratio \(D/V\)? Answer in percent.
+  answer: 75
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(E/A = 1/4 = 25\%\), so \(D/V = 1 - 25\% = 75\%\). Equivalently \(D/E = A/E - 1 = 3\), and \(D/V = 3/(1+3) = 75\%\).
+  tags: [leverage-ratio]
+
+- id: capital-structure-leverage-and-risk-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm's assets have a return volatility of \(\sigma_A = 20\%\). It is financed 50% with risk-free debt (\(D/V = 50\%\)).
+    What is the volatility of its equity returns? Answer in percent.
+  answer: 40
+  unit: '%'
+  tol: 0.1
+  solution: |
+    With risk-free debt, \(r_E = r_A + \frac{D}{E}(r_A - r_D)\) moves \((1 + D/E)\) times as much as \(r_A\). So
+    \[ \sigma_E = \left(1 + \frac{D}{E}\right)\sigma_A = \frac{A}{E}\,\sigma_A = 2 \times 20\% = 40\%. \]
+  tags: [leverage-amplifier]
+
+- id: capital-structure-leverage-and-risk-17
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"For a bank whose equity is 3.26% of its assets, a 3% decline in asset value (with debt values unchanged) destroys
+    roughly 92% of its equity."**
+  answer: true
+  solution: |
+    True. The loss of 3 per 100 of assets falls entirely on 3.26 of equity: \(3/3.26 = 92\%\) of equity is gone. With an
+    assets-to-equity multiple of 30.7, a 3% asset decline becomes a \(3\% \times 30.7 = 92\%\) equity decline.
+  source: 'L9 s.12'
+  tags: [lehman, equity-cushion]
+
+- id: capital-structure-leverage-and-risk-18
+  type: open
+  difficulty: 2
+  prompt: |
+    The professor annotated the CoreWeave slide with "shareholders are residual claimants". In 3–4 sentences, explain what this
+    means and why it implies that adding debt makes equity riskier, even if the firm's business does not change.
+  solution: |
+    Credit-worthy answers mention:
+    - Debt holders have a **fixed, senior** claim: they are paid first. Equity holders get only what is **left over** after
+      the debt is paid.
+    - With more debt, a larger and *safer* part of the cash flows goes to lenders. Equity keeps the same total
+      business risk on a smaller stake. In good states the leftover is large, in bad states tiny or zero.
+    - So equity cash flows and returns become more volatile (L9 s.26: a 40% drop in total cash flow became a 90% drop for
+      equity). Investors therefore require a higher return on levered equity (MM II).
+  source: 'L9 s.16, s.26'
+  tags: [residual-claim]
+
+- id: capital-structure-leverage-and-risk-19
+  type: group
+  difficulty: 2
+  prompt: |
+    **Harbor Logistics.** Harbor's assets are worth $800M today. They are financed with $560M of one-year debt that is
+    risk-free and pays \(r_D = 5\%\), and the rest with equity. Next year the assets will either return **+30%** (boom,
+    probability ½) or **−10%** (bust, probability ½).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Harbor''s leverage ratio \(D/V\)? Answer in percent.'
+      answer: 70
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(D/V = 560/800 = 70\%\), and equity is \(800 - 560 = 240\), so \(D/E = 560/240 = 2.333\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the return on Harbor''s equity in the **boom**? Answer in percent, rounded to 2 decimals.'
+      answer: 88.33
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \[ r_E = 30\% + 2.333 \times (30\% - 5\%) = 30\% + 58.33\% = 88.33\% \]
+        Check: assets \(1{,}040\), debt holders get \(560 \times 1.05 = 588\), equity \(452\), which is \(452/240 - 1 = 88.33\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the return on Harbor''s equity in the **bust**? Answer in percent.'
+      answer: -45
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \[ r_E = -10\% + 2.333 \times (-10\% - 5\%) = -10\% - 35\% = -45\% \]
+        Check: assets \(720\), debt \(588\), equity \(132\), which is \(132/240 - 1 = -45\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the **expected** return on Harbor''s equity? Answer in percent, rounded to 2 decimals.'
+      answer: 21.67
+      unit: '%'
+      tol: 0.1
+      solution: |
+        Average of the two states: \(\tfrac12(88.33\%) + \tfrac12(-45\%) = 21.67\%\). Or apply the formula to expected
+        returns: \(\E[r_A] = 10\%\), so \(\E[r_E] = 10\% + 2.333 \times (10\% - 5\%) = 21.67\%\). This is MM II, coming in
+        the next section. Equity earns more on average because it bears much more risk (+88% or −45%) than the assets
+        (+30% or −10%).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        By how much (in %) could the value of Harbor's assets fall over the year before the shareholders are left with
+        nothing at year-end? Remember that debt holders are owed principal **plus interest**. Answer as a positive
+        percentage, rounded to 1 decimal.
+      answer: 26.5
+      unit: '%'
+      tol: 0.1
+      solution: |
+        At year-end debt holders are owed \(560 \times 1.05 = 588\). Equity is worthless if assets end below 588:
+        \[ \frac{588}{800} - 1 = -26.5\% \]
+        The cushion is a bit smaller than \(E/A = 30\%\) because the interest also has to be paid. Beyond this point the
+        debt would not be risk-free.
+  tags: [leverage-amplifier]
+
+- id: capital-structure-leverage-and-risk-20
+  type: group
+  difficulty: 2
+  prompt: |
+    **The 40% → 90% chart (L9 s.25–26), with numbers.** A firm generates free cash flow of $100M in a normal year.
+    Part of it goes to debt holders as a fixed payment, and the rest goes to equity holders. In a bad year, total
+    free cash flow falls by 40%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: |
+        If the fixed payment to debt holders is $50M, by what percentage does the cash flow to equity fall in the bad year?
+        Answer in percent.
+      answer: 80
+      unit: '%'
+      tol: 0.1
+      solution: |
+        Equity normally gets \(100 - 50 = 50\). In the bad year the total is 60, debt still gets 50, and equity gets 10.
+        The drop is \(40/50 = 80\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        What fixed debt payment (in $M) would make the 40% fall in total cash flow a **90%** fall in the cash flow to
+        equity, as on the slide? Round to 1 decimal.
+      answer: 55.6
+      unit: '$M'
+      tol: 0.2
+      solution: |
+        The whole $40M drop hits equity, whose normal cash flow is \(100 - d\):
+        \[ \frac{40}{100 - d} = 0.9 \;\Rightarrow\; 100 - d = 44.4 \;\Rightarrow\; d = 55.6 \]
+    - type: mcq
+      difficulty: 2
+      prompt: 'What does the slide conclude from this pattern?'
+      choices:
+        - 'Equity holders will require a higher rate of return, because their cash flows are much more volatile with debt'
+        - 'Debt makes the firm''s total free cash flow more volatile'
+        - 'Debt holders bear most of the risk of the 40% drop'
+        - 'The firm should repay its debt, because a 90% fall in equity cash flow destroys firm value'
+      answer: 0
+      solution: |
+        Equity holders are residual claimants, so all the variation in total cash flow lands on their smaller slice and they
+        demand a higher expected return (\(r_E = r_A + \frac{D}{E}(r_A - r_D)\)).
+        - Total free cash flow is unchanged by financing, so the second choice is wrong.
+        - Debt holders are paid in full here, so the third is wrong.
+        - The last choice confuses the risk of equity with the value of the firm.
+  source: 'L9 s.25–26'
+  tags: [residual-claim, leverage-amplifier]
+
+- id: capital-structure-leverage-and-risk-21
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which of the following is **not** one of the sources of financing for a firm's projects listed in L9 s.6?
+  choices:
+    - 'Issuing new shares in a seasoned equity offering'
+    - 'Internal funds (plowing back cash from past operations)'
+    - 'Paying a special dividend to shareholders'
+    - 'Issuing convertible debt'
+  answer: 2
+  solution: |
+    Paying a dividend is a **payout** decision: cash flows *out* to shareholders and does not raise money for projects.
+    The other three are sources of financing: equity (SEO), internal funds, and a hybrid security (convertible debt).
+  source: 'L9 s.6'
+  tags: [definitions]
+
+- id: capital-structure-leverage-and-risk-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"The formula \(r_E = r_A + \frac{D}{E}(r_A - r_D)\), with \(r_D\) the promised interest rate, correctly gives the
+    shareholders' return in every state, however badly the assets perform."**
+  answer: false
+  solution: |
+    False. With limited liability, shareholders cannot lose more than 100%. If the assets fall below what is owed to the
+    debt holders, equity is worth zero and the **debt holders** absorb the rest of the loss: the debt is no longer
+    risk-free and its realized return is below the promised rate. The formula would then give a return below −100%.
+    The formula holds state by state only as long as the debt is actually paid in full, so that its realized return
+    equals \(r_D\).
+  tags: [leverage-amplifier, limited-liability]

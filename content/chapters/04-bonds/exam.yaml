@@ -1,0 +1,315 @@
+title: 'Chapter 4 exam: Bonds (Pricing, Yields and the Term Structure)'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed. All bonds are default-free U.S. Treasuries with **annual** coupons; all rates are
+  annually compounded. Show your reasoning: in the True/False block the explanation earns the points, and in the
+  problems the setup (cash-flow table, replicating portfolio) earns partial credit.
+questions:
+  - id: bonds-exam-01
+    type: group
+    prompt: |
+      **True or False?** Determine whether each statement in bold is true or false, and briefly explain or qualify
+      your answer (4 points each).
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          **"A 5-year bond with a 7% annual coupon that trades at $96 per $100 of face value has a yield to maturity
+          above 7%."**
+        answer: true
+        solution: |
+          True. A price below par means a discount bond, and a bond trades at a discount exactly when its coupon
+          rate is **below** its YTM. So YTM > 7% (it is about 8.0%).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          Assume the Expectations Hypothesis holds. Zero-coupon bonds paying $1 trade at $0.96 (1 year) and $0.93
+          (2 years). **"The market expects next year's 1-year rate to be lower than today's 1-year rate."**
+        answer: true
+        solution: |
+          True. Today's 1-year rate: \(1/0.96 - 1 = 4.17\%\). Implied expected 1-year rate next year:
+          \(P_1/P_2 - 1 = 0.96/0.93 - 1 = 3.23\%\), lower. (Equivalently, \(r_2 = (1/0.93)^{1/2} - 1 = 3.70\% < r_1\): the curve
+          slopes down, which under the EH signals falling short rates.)
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"Two 5-year Treasuries with different coupon rates must have the same yield to maturity; otherwise there is
+          an arbitrage opportunity."**
+        answer: false
+        solution: |
+          False. Each bond's YTM is a different blend of the same spot rates, weighted by when that bond pays its
+          value. Unless the curve is flat, a low-coupon bond's YTM is closer to \(r_5\) than a high-coupon bond's. Both
+          can be priced exactly by replication with zeros, so there is no arbitrage. Arbitrage requires a price that
+          differs from the cost of the replicating portfolio, not different YTMs.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"Since 1952 the average return on 30-year Treasuries (6.5%) has exceeded that on 3-month Treasuries (4.6%).
+          This is what the pure Expectations Hypothesis predicts."**
+        answer: false
+        solution: |
+          False. Under the pure EH investors are indifferent between long bonds and rolling over short bonds, so
+          expected returns should be **equal**. Higher average returns on long bonds point to a **risk premium** for
+          holding long bonds, which are riskier if you must sell before maturity (L5 s.40).
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          **"Because coupons and principal of Treasuries can be stripped and traded as separate zero-coupon bonds, the
+          price of a coupon Treasury cannot stay far from the total value of its stripped pieces."**
+        answer: true
+        solution: |
+          True. The coupon bond and the bundle of STRIPS have identical cash flows. If the prices differed, traders would
+          buy the cheaper one and sell the more expensive one for a riskless profit, which pushes prices back together
+          (law of one price / no arbitrage).
+      - type: tf
+        points: 4
+        difficulty: 3
+        prompt: |
+          **"A Treasury bond's yield to maturity is the return an investor will earn if she buys the bond today and
+          sells it one year from now."**
+        answer: false
+        solution: |
+          False. The YTM is the IRR from buying at today's price and **holding to maturity** (and is exactly earned only
+          in that case, with coupons reinvested at the same rate). If she sells after one year, her return depends on the
+          bond's price next year, which depends on interest rates then. If rates rise, the price falls and her return
+          can be far below the YTM (interest-rate risk, next chapter).
+
+  - id: bonds-exam-02
+    type: group
+    prompt: |
+      **Spot rates and replication (26 points).** The following Treasuries trade today:
+
+      | Bond | Maturity | Face | Coupon | Price |
+      |---|---:|---:|---:|---:|
+      | A | 1 year | $100 | 0% | $97.00 |
+      | B | 2 years | $100 | 0% | $93.50 |
+      | C | 3 years | $100 | 0% | $89.60 |
+      | D | 3 years | $10,000 | 5% | not traded |
+
+      Fractional units can be traded, and there is no arbitrage.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the 1-year spot rate \(s_1\)? Percent, two decimals.'
+        answer: 3.09
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \( s_1 = 100/97 - 1 = 3.09\% \)
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the 2-year spot rate \(s_2\)? Percent, two decimals.'
+        answer: 3.42
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \( s_2 = (100/93.5)^{1/2} - 1 = 3.42\% \)
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the 3-year spot rate \(s_3\)? Percent, two decimals.'
+        answer: 3.73
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \( s_3 = (100/89.6)^{1/3} - 1 = 3.73\% \)
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: 'Which portfolio replicates bond D?'
+        choices:
+          - '5 A, 5 B and 100 C'
+          - '500 A, 500 B and 10,500 C'
+          - '5 A, 5 B and 105 C'
+          - '0.05 A, 0.05 B and 1.05 C'
+        answer: 2
+        solution: |
+          D pays \(5\% \times 10{,}000 = \$500\) at \(t = 1, 2\) and \(\$10{,}500\) at \(t = 3\). Each zero pays $100, so you need
+          \(500/100 = 5\) A, 5 B and \(10{,}500/100 = 105\) C. ("500, 500, 10,500" would be the answer for $1-face zeros;
+          "100 C" forgets the last coupon.)
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the arbitrage-free price of bond D? Dollars, two decimals.'
+        answer: 10360.50
+        unit: '$'
+        tol: 0.05
+        solution: |
+          \( 5(97.00) + 5(93.50) + 105(89.60) = 485.00 + 467.50 + 9{,}408.00 = \$10{,}360.50 \)
+      - type: mcq
+        points: 4
+        difficulty: 3
+        prompt: 'Which of the following is closest to the yield to maturity of bond D?'
+        choices:
+          - '3.09%'
+          - '3.71%'
+          - '3.73%'
+          - '5.00%'
+        answer: 1
+        solution: |
+          The YTM solves \(10{,}360.50 = 500/(1+y) + 500/(1+y)^2 + 10{,}500/(1+y)^3\). It must lie between the spot rates and
+          close to \(s_3\) (most value is paid at \(t = 3\)), and slightly **below** \(s_3\) because the curve slopes up and the
+          early coupons are discounted at lower rates. Check \(y = 3.71\%\): \(482.11 + 464.87 + 9{,}412.99 = 10{,}359.97 \approx 10{,}360.5\) ✓ (exact YTM 3.708%).
+          5% is the coupon rate (the bond is at a premium, so YTM < coupon); 3.73% is \(s_3\) itself.
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: '**"Bond D trades at a premium to its face value."**'
+        answer: true
+        solution: |
+          True: $10,360.50 > $10,000. Its 5% coupon exceeds its YTM (3.71%) and every spot rate, so investors pay more than
+          face value for the generous coupons.
+
+  - id: bonds-exam-03
+    type: group
+    prompt: |
+      **Bootstrapping and arbitrage (25 points).** Two Treasuries with $100 face trade today:
+
+      | Bond | Maturity | Coupon | Price |
+      |---|---:|---:|---:|
+      | X | 1 year | 3% | $99.52 |
+      | Y | 2 years | 6% | $102.80 |
+
+      A dealer offers to buy or sell a **2-year zero-coupon** Treasury with $100 face at **$91.80**. All securities can be
+      bought or sold short; fractional units are allowed.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the 1-year spot rate? Percent, two decimals.'
+        answer: 3.50
+        unit: '%'
+        tol: 0.02
+        solution: |
+          X pays only $103 at \(t = 1\): \(P_1 = 99.52/103 = 0.966214\), so \(r_1 = 103/99.52 - 1 = 3.50\%\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Bootstrap the 2-year spot rate. Percent, two decimals.'
+        answer: 4.53
+        unit: '%'
+        tol: 0.02
+        solution: |
+          Y pays $6 at \(t = 1\) and $106 at \(t = 2\):
+          \[ 102.80 = 6(0.966214) + 106P_2 \Rightarrow P_2 = \frac{102.80 - 5.7973}{106} = 0.915120 \Rightarrow r_2 = (1/0.915120)^{1/2} - 1 = 4.53\% \]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the no-arbitrage price of the 2-year zero (face $100)? Dollars, two decimals.'
+        answer: 91.51
+        unit: '$'
+        tol: 0.02
+        solution: |
+          \( 100 \times P_2 = \$91.51 \)
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: 'Which strategy exploits the dealer''s quote?'
+        choices:
+          - 'Buy the zero from the dealer; sell Y; buy X'
+          - 'Sell the zero to the dealer; buy Y; sell (short) X'
+          - 'Sell the zero to the dealer; buy Y; buy X'
+          - 'There is no arbitrage at $91.80'
+        answer: 1
+        solution: |
+          The dealer's $91.80 is above the fair $91.51, so **sell** the zero to the dealer and **buy** its replica.
+          Replica of a 2-year zero: buy Y to get $100 at \(t = 2\) (0.9434 units), which also delivers an unwanted
+          \(6 \times 0.9434 = \$5.66\) at \(t = 1\); cancel it by **shorting** \(5.66/103 = 0.0550\) units of X.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'How many units of bond Y do you buy per zero sold? Four decimals.'
+        answer: 0.9434
+        unit: 'units'
+        tol: 0.0005
+        solution: |
+          At \(t = 2\) only Y pays: \(106q_Y = 100 \Rightarrow q_Y = 0.9434\). Then \(103q_X + 6(0.9434) = 0 \Rightarrow q_X = -0.0550\).
+          Cost of the replica: \(0.9434 \times 102.80 - 0.0550 \times 99.52 = \$91.51\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is your riskless profit today per zero sold? Dollars, two decimals.'
+        answer: 0.29
+        unit: '$'
+        tol: 0.01
+        solution: |
+          \( 91.80 - 91.51 = \$0.29 \) received today; at \(t = 1\) the 0.9434 Y bonds pay $5.66, exactly what you owe on the
+          short X position; at \(t = 2\) they pay $100, exactly what you owe on the zero you sold. Net future cash flows: zero.
+
+  - id: bonds-exam-04
+    type: group
+    prompt: |
+      **Term structure (25 points).** Today's Treasury spot rates are: 1-year **4.5%**, 2-year **4.2%**, 3-year **4.0%**.
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Under the Expectations Hypothesis, what 1-year rate does the market expect one year from now? Percent, two decimals (exact formula).'
+        answer: 3.90
+        unit: '%'
+        tol: 0.01
+        solution: |
+          \( 1 + E_t(r_{t+1,1}) = 1.042^2/1.045 = 1.085764/1.045 = 1.039009 \Rightarrow 3.90\% \)
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: 'Under the EH, what 1-year rate does the market expect two years from now? Percent, two decimals (exact formula).'
+        answer: 3.60
+        unit: '%'
+        tol: 0.01
+        solution: |
+          \( 1 + E_t(r_{t+2,1}) = 1.04^3/1.042^2 = 1.124864/1.085764 = 1.036012 \Rightarrow 3.60\% \)
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'Using the arithmetic approximation \(E_t(r_{t+1,1}) \approx 2r_{t,2} - r_{t,1}\), what is the expected rate one year from now? Percent.'
+        answer: 3.90
+        unit: '%'
+        tol: 0.01
+        solution: |
+          \( 2(4.2\%) - 4.5\% = 3.9\% \), essentially the exact answer.
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the price of a 3-year Treasury with a 6% annual coupon and $100 face? Dollars, two decimals.'
+        answer: 105.50
+        unit: '$'
+        tol: 0.02
+        solution: |
+          \( 6/1.045 + 6/1.042^2 + 106/1.04^3 = 5.742 + 5.526 + 94.233 = \$105.50 \)
+      - type: mcq
+        points: 4
+        difficulty: 3
+        prompt: |
+          Now suppose long bonds carry a positive risk premium. Compared with the pure-EH answers above, what does the
+          inverted curve imply for the market's true expectations of future short rates?
+        choices:
+          - 'They are even lower than the EH numbers (3.90%, 3.60%)'
+          - 'They are higher than the EH numbers'
+          - 'They are unchanged; the risk premium only affects long-bond returns'
+          - 'They must be rising, since long rates include a premium'
+        answer: 0
+        solution: |
+          Observed long rates = EH-implied part + a positive premium. If the observed 2- and 3-year rates already lie
+          below the 1-year rate *including* a premium, the expectations part is even lower. The EH numbers **overstate**
+          expected short rates when there is a risk premium, so the market expects even sharper rate cuts.
+      - type: open
+        points: 4
+        difficulty: 2
+        prompt: |
+          The 6% bond above has a yield to maturity of about 4.02%. A colleague proposes using 4.02% to discount a
+          risk-free cash flow that a project will receive in **2 years**. Is this right? What rate should be used, and why?
+        solution: |
+          - No. 4.02% is a blend of the 1-, 2- and 3-year spot rates specific to that bond's cash-flow pattern (mostly
+            weighted on year 3). It is not the market price of a dollar in year 2.
+          - A risk-free cash flow at \(t = 2\) should be discounted at the **2-year spot rate, 4.2%** (or multiplied by the
+            2-year discount factor \(1/1.042^2 = 0.921\)), by the law of one price: it is worth what a 2-year zero paying the
+            same amount costs.
+          - Using 4.02% would overvalue the cash flow slightly (lower rate ⇒ higher PV).

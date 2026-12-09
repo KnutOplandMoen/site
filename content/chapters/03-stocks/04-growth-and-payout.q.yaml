@@ -1,0 +1,475 @@
+- id: stocks-growth-and-payout-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm retains 60% of its earnings and earns a constant ROE of 15% on its book equity. At what rate will its
+    book value, earnings and dividends grow? Answer in percent.
+  answer: 9
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(g = b \times ROE = 0.60 \times 15\% = 9\%\). With constant \(b\) and ROE, book value, EPS and dividends all
+    grow at this rate.
+  source: 'L4 s.48'
+  tags: [sustainable-growth]
+
+- id: stocks-growth-and-payout-02
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Raising the plowback ratio always increases a firm's dividend growth rate, and therefore always increases its
+    share price."**
+  answer: false
+  solution: |
+    False. A higher \(b\) does raise \(g = b \times ROE\), but it also lowers today's dividends. The price
+    \(P_0 = \frac{ROE - g}{r - g}BV_0\) rises with \(g\) **if and only if ROE > r**. If ROE < r, the extra growth
+    comes from investments that earn less than the cost of capital, and the price **falls**. If ROE = r, it does
+    not change.
+  source: 'L8 s.22, s.24'
+  tags: [roe-vs-r, plowback]
+
+- id: stocks-growth-and-payout-03
+  type: group
+  difficulty: 2
+  prompt: |
+    **Builder Tech** trades at **$60** per share. Its CEO insists on reinvesting heavily and keeps the plowback ratio
+    at **75%**. Book value is **$120 per share**. Dividends grow at **6%** per year, and investors require
+    **10%** on the stock. Assume ROE and \(b\) are constant.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What dividend does the market expect next year? Answer in dollars.'
+      answer: 2.4
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Flip Gordon: \(D_1 = P_0(r - g) = 60 \times (0.10 - 0.06) = \$2.40\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is Builder Tech''s return on equity? Answer in percent.'
+      answer: 8
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(ROE = g/b = 6\%/0.75 = 8\%\). Check via earnings: \(EPS_1 = D_1/(1-b) = 2.40/0.25 = 9.60\) and
+        \(9.60/120 = 8\%\). ✓
+    - type: mcq
+      difficulty: 2
+      prompt: 'Is the CEO''s reinvestment policy in shareholders'' interest?'
+      choices:
+        - 'Yes, because it produces 6% growth, which is above zero.'
+        - 'Yes, because the dividend yield (4%) is below the required return (10%).'
+        - 'No, because ROE (8%) is below the required return (10%), so each retained dollar is worth less than a dollar to shareholders.'
+        - 'No, because the plowback ratio exceeds 50%.'
+      answer: 2
+      solution: |
+        Growth creates value only if ROE > r. Here ROE = 8% < r = 10%, so reinvesting destroys value. Positive
+        growth alone proves nothing. The dividend yield is always \(r - g\) in the Gordon model and says nothing
+        about the policy. There is no 50% rule.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        What would the share be worth if Builder Tech stopped reinvesting and paid out all its earnings (ROE
+        unchanged)? Answer in dollars.
+      answer: 96
+      unit: '$'
+      tol: 0.05
+      solution: |
+        With \(b = 0\): \(g = 0\) and \(D_1 = EPS_1 = 0.08 \times 120 = 9.60\), so \(P_0 = 9.60/0.10 = \$96\).
+        Equivalently \(\frac{ROE - 0}{r - 0} \times BV_0 = 0.8 \times 120 = 96\). The heavy reinvestment costs
+        shareholders $36 per share.
+  source: 'Based on Recitation W5, Example 2 (Computers Inc.), with consistent numbers'
+  tags: [roe-vs-r, gordon, plowback]
+
+- id: stocks-growth-and-payout-04
+  type: group
+  difficulty: 1
+  prompt: |
+    **Organic growth.** A firm has book value of **$50 per share**, a constant ROE of **16%**, and a plowback ratio
+    of **25%**. It issues no new shares.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What are earnings per share in year 1? Answer in dollars.'
+      answer: 8
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(EPS_1 = ROE \times BV_0 = 0.16 \times 50 = \$8.00\). Earnings come from **beginning-of-year** book value.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the year-1 dividend per share? Answer in dollars.'
+      answer: 6
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(D_1 = (1 - b) \times EPS_1 = 0.75 \times 8 = \$6.00\). The other $2 is retained.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is book value per share at the end of year 1? Answer in dollars.'
+      answer: 52
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(BV_1 = BV_0 + b \times EPS_1 = 50 + 2 = \$52\). That is 4% growth, equal to \(b \times ROE = 0.25 \times 16\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the year-2 dividend per share? Answer in dollars.'
+      answer: 6.24
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(EPS_2 = 0.16 \times 52 = 8.32\), and \(D_2 = 0.75 \times 8.32 = \$6.24\), which is \(6.00 \times 1.04\): the
+        dividend grows at \(g = 4\%\).
+  source: 'L4 s.49; L8 s.23 (organic growth process)'
+  tags: [organic-growth]
+
+- id: stocks-growth-and-payout-05
+  type: group
+  difficulty: 2
+  prompt: |
+    **Signal Data Corp.** expects earnings of **$2.4 million** next year. It will retain **30%** of earnings. Its ROE
+    is **20%** and is expected to stay there. It has **400,000 shares** outstanding (constant), and the discount rate
+    on its stock is **12%**. This year's dividend has already been paid.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'At what rate will earnings grow? Answer in percent.'
+      answer: 6
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(g = b \times ROE = 0.30 \times 20\% = 6\%\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is next year''s dividend per share? Answer in dollars.'
+      answer: 4.2
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(EPS_1 = 2{,}400{,}000/400{,}000 = \$6.00\), and \(D_1 = (1 - 0.30) \times 6.00 = \$4.20\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the share price? Answer in dollars.'
+      answer: 70
+      unit: '$'
+      tol: 0.05
+      solution: |
+        Constant \(b\) and ROE mean dividends grow at 6%:
+        \[ P_0 = \frac{4.20}{0.12 - 0.06} = \$70.00 \]
+        Since ROE (20%) > r (12%), this exceeds the no-growth value \(EPS_1/r = 6/0.12 = \$50\).
+  source: 'Like Recitation W5, Example 1 (Special Info Inc.)'
+  tags: [gordon, sustainable-growth]
+
+- id: stocks-growth-and-payout-06
+  type: group
+  difficulty: 2
+  prompt: |
+    **Casa Verde**, a chain of restaurants, expects earnings of **$12 million** next year. Its current book value of
+    equity is **$96 million**, and it has **3 million shares** outstanding (no new shares will be issued). Management
+    sets the payout policy so that EPS grows at **4.5%** per year. The discount rate is **9%**. ROE and the discount
+    rate stay constant.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Casa Verde''s ROE? Answer in percent.'
+      answer: 12.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Per share: \(EPS_1 = 12/3 = \$4\) and \(BV_0 = 96/3 = \$32\). \(ROE = EPS_1/BV_0 = 4/32 = 12.5\%\). (Same
+        with totals: 12/96.)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What payout ratio delivers 4.5% growth? Answer in percent.'
+      answer: 64
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(b = g/ROE = 4.5\%/12.5\% = 36\%\), so \(p = 1 - b = 64\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What should the share price be? Answer in dollars.'
+      answer: 56.89
+      unit: '$'
+      tol: '0.3%'
+      solution: |
+        \(D_1 = 0.64 \times 4 = 2.56\), so \(P_0 = 2.56/(0.09 - 0.045) = \$56.89\).
+        Check: \(\frac{ROE - g}{r - g}BV_0 = \frac{0.125 - 0.045}{0.09 - 0.045} \times 32 = 1.778 \times 32 = 56.89\). ✓
+    - type: tf
+      difficulty: 2
+      prompt: '**"Increasing the plowback ratio would increase Casa Verde''s share price."**'
+      answer: true
+      solution: |
+        True, because ROE = 12.5% > r = 9%. Every retained dollar earns more than shareholders require, so faster
+        growth raises \(P_0 = \frac{ROE-g}{r-g}BV_0\). For example, \(b = 50\%\) gives \(g = 6.25\%\) and
+        \(P_0 = \frac{6.25}{2.75} \times 32 = \$72.73\).
+  source: 'Style of Midterm S25 Q5 (ROE, payout, plowback vs. r)'
+  tags: [roe, payout, roe-vs-r, exam-style]
+
+- id: stocks-growth-and-payout-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If a firm's ROE equals its cost of capital, its share price equals its book value per share no matter what
+    payout ratio it chooses."**
+  answer: true
+  solution: |
+    True. \(P_0 = \frac{ROE - g}{r - g}BV_0\), and with ROE = r the ratio is 1 for every \(g = b \times ROE\).
+    Retained earnings earn exactly the opportunity cost of capital, so reinvesting has zero NPV. This is the
+    World Granary result.
+  source: 'L8 s.24'
+  tags: [roe-vs-r, world-granary]
+
+- id: stocks-growth-and-payout-08
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"If the plowback ratio and ROE are constant, a firm's book value, earnings and dividends all grow at the
+    same rate."**
+  answer: true
+  solution: |
+    True. \(BV\) grows at \(b \times ROE\). \(EPS_t = ROE \times BV_{t-1}\) grows with BV because ROE is constant,
+    and \(D_t = (1-b)EPS_t\) grows with EPS because \(b\) is constant. So all three grow at \(g = b \times ROE\).
+  source: 'L4 s.49; L8 s.22'
+  tags: [sustainable-growth]
+
+- id: stocks-growth-and-payout-09
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the course's accounting framework, which book value generates the earnings of year \(t\)?
+  choices:
+    - 'Book value at the end of year \(t\): \(EPS_t = ROE \times BV_t\)'
+    - 'Book value at the beginning of year \(t\): \(EPS_t = ROE \times BV_{t-1}\)'
+    - 'The market value of equity: \(EPS_t = ROE \times P_{t-1}\)'
+    - 'The average of beginning and end book value'
+  answer: 1
+  solution: |
+    \(EPS_t = ROE \times BV_{t-1}\): capital in place at the start of the year produces that year's earnings. End-of-year
+    book value already includes the retained part of year-\(t\) earnings, so using it would be circular. ROE is an
+    accounting ratio based on book value, not market value.
+  source: 'L8 s.21'
+  tags: [roe, timing]
+
+- id: stocks-growth-and-payout-10
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A firm has rapidly expanding sales, high profit margins, many attractive investment opportunities and a very
+    low dividend payout ratio. In the lecture's life-cycle model, it is in which stage?
+  choices:
+    - 'Maturity stage'
+    - 'Transition stage'
+    - 'Growth stage'
+    - 'Liquidation stage'
+  answer: 2
+  solution: |
+    That is the **growth stage**: many high-return opportunities (ROE well above \(r\)), so the firm reinvests most
+    earnings. In the **transition** stage competition reduces growth and margins and payout rises. In **maturity**,
+    growth, payout and ROE stabilize. "Liquidation stage" is not one of the lecture's three stages.
+  source: 'L4 s.50'
+  tags: [life-cycle]
+
+- id: stocks-growth-and-payout-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm has book value of $40 per share, ROE of 14%, a plowback ratio of 50% and a cost of capital of 10%. Use
+    \(P_0 = \frac{ROE - g}{r - g} \times BV_0\) to find the share price. Answer in dollars.
+  answer: 93.33
+  unit: '$'
+  tol: '0.3%'
+  solution: |
+    \(g = 0.5 \times 14\% = 7\%\).
+    \[ P_0 = \frac{0.14 - 0.07}{0.10 - 0.07} \times 40 = \frac{0.07}{0.03} \times 40 = \$93.33 \]
+    Same as Gordon: \(D_1 = 0.5 \times 0.14 \times 40 = 2.80\), and \(2.80/0.03 = 93.33\).
+  source: 'L8 s.22'
+  tags: [roe-vs-r, gordon]
+
+- id: stocks-growth-and-payout-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A mature firm earns ROE = 8%, plows back 50% of earnings, and has a cost of capital of 10%. What is its
+    price-to-book ratio \(P_0/BV_0\)? Answer as a multiple (e.g. 1.25).
+  answer: 0.6667
+  unit: 'x'
+  tol: 0.005
+  solution: |
+    \(g = 0.5 \times 8\% = 4\%\).
+    \[ \frac{P_0}{BV_0} = \frac{ROE - g}{r - g} = \frac{0.08 - 0.04}{0.10 - 0.04} = \frac{0.04}{0.06} = 0.667 \]
+    The stock trades **below book** because the firm earns less than its cost of capital and keeps reinvesting.
+    With \(b = 0\) the ratio would be \(0.08/0.10 = 0.8\).
+  source: 'L8 s.22'
+  tags: [roe-vs-r, price-to-book]
+
+- id: stocks-growth-and-payout-13
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A firm's ROE is 7% and will stay at 7% on any new investment. Its shareholders require 9%. Within the course's
+    framework, what is the best payout policy?
+  choices:
+    - 'Retain as much as possible to maximize growth.'
+    - 'Retain exactly enough to grow at 7%.'
+    - 'Pay out all earnings (or even shrink), since every dollar retained is worth less than a dollar to shareholders.'
+    - 'Payout policy does not matter for the share price.'
+  answer: 2
+  solution: |
+    ROE < r means reinvesting destroys value (L8 s.24: "optimal to not reinvest, or even to shrink"). The price is
+    highest with \(b = 0\): \(P_0 = EPS_1/r\). Payout policy is irrelevant only when ROE = r. Maximizing growth is
+    the classic mistake.
+  source: 'L8 s.24'
+  tags: [roe-vs-r, payout-policy]
+
+- id: stocks-growth-and-payout-14
+  type: open
+  difficulty: 3
+  prompt: |
+    A board member argues: "Our ROE is 9% and our investors require 11%, but we should still retain 70% of
+    earnings. Growth is always good for shareholders, because it makes future dividends bigger." Evaluate this
+    argument.
+  solution: |
+    A strong answer:
+    - Retaining more does raise growth (\(g = 0.7 \times 9\% = 6.3\%\)) and future dividends. But it **cuts today's
+      dividends**, and that money is invested at only 9%.
+    - Shareholders could earn 11% elsewhere at the same risk. Each retained dollar creates future cash flows worth
+      only about \(9/11\) of a dollar to them, so retaining has negative NPV.
+    - Formally, \(P_0 = \frac{ROE - g}{r - g}BV_0\) **falls** as \(g\) rises when ROE < r. Here
+      \(P_0/BV_0 = (9 - 6.3)/(11 - 6.3) = 0.57\) with 70% plowback, versus \(9/11 = 0.82\) with full payout.
+    - Conclusion: growth creates value **only if ROE > r**. This firm should pay out more (or shrink) unless it
+      can find investments earning above 11%.
+  source: 'L8 s.22, s.24'
+  tags: [roe-vs-r, plowback]
+
+- id: stocks-growth-and-payout-15
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm with a constant ROE of 15% wants its dividends to grow at 6% per year forever without issuing new shares.
+    What **payout** ratio must it choose? Answer in percent.
+  answer: 60
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(b = g/ROE = 6\%/15\% = 40\%\), so \(p = 1 - b = 60\%\). Watch the question: it asks for the **payout**, not the
+    plowback.
+  source: 'L4 s.48'
+  tags: [payout, sustainable-growth]
+
+- id: stocks-growth-and-payout-16
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Book value of equity measures what the market thinks the firm's equity is worth."**
+  answer: false
+  solution: |
+    False. Book value is an **accounting** number: cumulative retained earnings (plus capital originally paid in),
+    i.e. what has been invested. The **market** value (price × shares) is what that equity is worth. The two are
+    equal only when ROE = r. With ROE > r the market value exceeds book.
+  source: 'L4 s.47'
+  tags: [book-value, definitions]
+
+- id: stocks-growth-and-payout-17
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at 1.5 times its book value per share. The market expects dividends to grow at a constant 5% per
+    year, and investors require 10%. Assuming constant ROE and plowback, what ROE is the market expecting? Answer
+    in percent.
+  answer: 12.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(\frac{P_0}{BV_0} = \frac{ROE - g}{r - g}\), so \(1.5 = \frac{ROE - 0.05}{0.05}\) and
+    \(ROE = 0.05 + 1.5 \times 0.05 = 12.5\%\). (The implied plowback is \(b = 5/12.5 = 40\%\).) A price above book
+    signals that the market expects ROE > r.
+  source: 'Original; L8 s.22'
+  tags: [roe, price-to-book]
+
+- id: stocks-growth-and-payout-18
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following statements are correct? Select all that apply.
+  choices:
+    - '\(p + b = 1\)'
+    - 'Dividends per share equal \(p \times ROE \times BV_{t-1}\).'
+    - 'The sustainable growth rate is \(g = p \times ROE\).'
+    - 'If ROE > r, the share price exceeds book value per share.'
+    - 'Retained earnings in year \(t\) equal \(b \times BV_{t-1}\).'
+  answer: [0, 1, 3]
+  solution: |
+    A) True: every dollar of earnings is paid out or retained. B) True: \(D_t = p \times EPS_t\) and
+    \(EPS_t = ROE \times BV_{t-1}\). C) False: growth uses the **plowback** ratio, \(g = b \times ROE\).
+    D) True: \(\frac{ROE - g}{r - g} > 1\) when ROE > r. E) False: retained earnings are \(b \times EPS_t =
+    b \times ROE \times BV_{t-1}\). The ROE is missing.
+  source: 'L4 s.47–49; L8 s.21–22'
+  tags: [definitions, identities]
+
+- id: stocks-growth-and-payout-19
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Hilltop Software has book value of $80 per share, a constant ROE of 15%, and a cost of capital of 12%. It
+    currently plows back 20% of earnings. By how much would its share price rise if it raised plowback to 60%
+    (ROE unchanged)? Answer in dollars per share.
+  answer: 53.33
+  unit: '$'
+  tol: '0.5%'
+  solution: |
+    At \(b = 20\%\): \(g = 3\%\), \(P_0 = \frac{0.15 - 0.03}{0.12 - 0.03} \times 80 = 1.333 \times 80 = \$106.67\).
+
+    At \(b = 60\%\): \(g = 9\%\), \(P_0 = \frac{0.15 - 0.09}{0.12 - 0.09} \times 80 = 2 \times 80 = \$160.00\).
+
+    Increase = \(160.00 - 106.67 = \$53.33\). Reinvesting creates value because ROE (15%) > r (12%).
+  source: 'Original; L8 s.22, s.24'
+  tags: [roe-vs-r, plowback]
+
+- id: stocks-growth-and-payout-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A firm with ROE below its cost of capital (constant ROE and plowback, \(g < r\)) must trade below its book
+    value per share."**
+  answer: true
+  solution: |
+    True. \(P_0/BV_0 = \frac{ROE - g}{r - g}\). If ROE < r, the numerator is smaller than the denominator (both are
+    positive, since \(g = b \times ROE \le ROE\)). So the ratio is below 1 for any \(b\), and below \(ROE/r\) if the
+    firm reinvests anything. Investors pay less than a dollar for each dollar of book equity because it earns less
+    than they require.
+  source: 'L8 s.22'
+  tags: [roe-vs-r, price-to-book]
+
+- id: stocks-growth-and-payout-21
+  type: group
+  difficulty: 3
+  prompt: |
+    **Ridgeway Tools** has book value of **$50 per share**, a constant ROE of **12%**, and plows back **50%** of its
+    earnings. Its stock trades at **$75**.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What cost of equity does the market price imply? Answer in percent.'
+      answer: 10
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(g = 0.5 \times 12\% = 6\%\). Then \(\frac{P_0}{BV_0} = \frac{ROE - g}{r - g}\) gives
+        \(1.5 = \frac{0.06}{r - 0.06}\), so \(r - 0.06 = 0.04\) and \(r = 10\%\).
+        Gordon check: \(D_1 = 0.5 \times 0.12 \times 50 = 3\), and \(3/75 + 6\% = 10\%\). ✓
+    - type: mcq
+      difficulty: 2
+      prompt: 'Should Ridgeway raise its plowback ratio?'
+      choices:
+        - 'Yes, because ROE (12%) exceeds the implied cost of equity (10%).'
+        - 'No, because the stock already trades above book value.'
+        - 'No, because the dividend yield (4%) is below ROE.'
+        - 'It makes no difference, because the price already reflects growth.'
+      answer: 0
+      solution: |
+        Growth adds value iff ROE > r: 12% > 10%, so yes. Trading above book (\(P/BV = 1.5\)) is a **consequence** of
+        ROE > r, not a reason to stop. The dividend yield equals \(r - g\) and is not the benchmark.
+  source: 'Original; L8 s.22, s.24'
+  tags: [implied-r, roe-vs-r, price-to-book]

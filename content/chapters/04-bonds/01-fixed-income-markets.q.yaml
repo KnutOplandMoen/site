@@ -1,0 +1,302 @@
+- id: bonds-fixed-income-markets-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which description best matches the lecture's definition of a fixed-income security?
+  choices:
+    - 'A security whose market price is fixed until maturity'
+    - 'A financial claim with promised cash flows of fixed amounts paid at fixed dates'
+    - 'A security that pays a fixed share of the issuer''s profits each year'
+    - 'Any security issued by a government'
+  answer: 1
+  solution: |
+    L5 s.8: fixed-income securities are claims with **promised cash flows of fixed amounts paid at fixed dates**.
+    - The *price* is not fixed: it moves inversely with interest rates (first choice is wrong).
+    - A fixed share of profits describes equity-like claims, not debt.
+    - Governments issue bonds, but so do corporations, agencies, municipalities and SPVs.
+  source: 'L5 s.8'
+  tags: [definitions]
+
+- id: bonds-fixed-income-markets-02
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Because a U.S. Treasury note pays fixed coupons and is default-free, its market price stays essentially
+    constant until it matures."**
+  answer: false
+  solution: |
+    False. Only the promised *cash flows* are fixed. The price is the present value of those cash flows, so it falls
+    when market interest rates rise and rises when they fall. Example from L5 s.27: the 4% Treasury note due 2035
+    fell from about $100.3 to about $91.2 per $100 face during 2026 as the 10-year yield rose from about 3.95% to
+    about 5.3%.
+  source: 'L5 s.27, s.45'
+  tags: [price-yield, definitions]
+
+- id: bonds-fixed-income-markets-03
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Corporate bondholders rank ahead of shareholders when the firm pays its claims, and in addition they vote
+    on the board of directors."**
+  answer: false
+  solution: |
+    False. Corporate debt is **senior to equity** (bondholders are paid first), but bondholders have **no voting
+    rights** (L8 s.26). They are creditors, not owners. Their protection comes from the contract, not from votes.
+  source: 'L8 s.26'
+  tags: [definitions, corporate]
+
+- id: bonds-fixed-income-markets-04
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which of the following are fixed-income securities? Select all that apply.
+  choices:
+    - 'A 13-week U.S. Treasury bill'
+    - 'Commercial paper issued by a large manufacturer'
+    - 'A share of common stock that has paid the same dividend for 20 years'
+    - 'A mortgage-backed security'
+    - 'A municipal bond issued by the City of Boston'
+  answer: [0, 1, 3, 4]
+  solution: |
+    T-bills (government debt), commercial paper (short-term corporate debt), MBS (asset-backed) and munis are all
+    claims with **promised** fixed payments at fixed dates (L5 s.8).
+
+    The common stock is not fixed income even if its dividend has been stable: dividends are **not promised**. The
+    board can cut them at any time, and shareholders are residual claimants.
+  source: 'L5 s.8'
+  tags: [classification]
+
+- id: bonds-fixed-income-markets-05
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A bond issued by Freddie Mac (a government-sponsored mortgage agency) belongs to which category in the
+    lecture's classification?
+  choices:
+    - 'Government (sovereign) debt'
+    - 'Federal agency securities'
+    - 'Corporate securities'
+    - 'Municipal securities'
+  answer: 1
+  solution: |
+    Fannie Mae, Freddie Mac and the Federal Home Loan Banks are **government-sponsored agencies**; their bonds are
+    *federal agency securities* (L5 s.8). They are not direct obligations of the U.S. Treasury (so not sovereign
+    debt), not ordinary corporations, and not issued by a state or city (so not munis).
+  source: 'L5 s.8'
+  tags: [classification]
+
+- id: bonds-fixed-income-markets-06
+  type: numeric
+  difficulty: 1
+  prompt: |
+    According to the SIFMA figures in the lecture, $30,267.3 billion of the $49,810 billion of U.S. bonds
+    outstanding in 2025 were Treasuries. What share of the U.S. bond market do Treasuries represent? Answer in
+    percent, to one decimal.
+  answer: 60.8
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \[ \frac{30{,}267.3}{49{,}810} = 0.6077 = 60.8\% \]
+    Treasuries are by far the largest segment, which is why Treasury prices are the reference for risk-free rates.
+  source: 'L5 s.6'
+  tags: [market-size]
+
+- id: bonds-fixed-income-markets-07
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In 2025, U.S. issuers raised about $11.4 trillion in the bond market and about $0.2 trillion through new
+    equity. How many times larger was bond issuance than equity issuance? Answer as a multiple.
+  answer: 57
+  unit: 'x'
+  tol: 0.5
+  solution: |
+    \[ \frac{11.4}{0.2} = 57 \]
+    Bond issuance was about 57 times new equity issuance. Debt markets are where most external capital is raised.
+  source: 'L5 s.6'
+  tags: [market-size]
+
+- id: bonds-fixed-income-markets-08
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A bond has a face value of $5,000 and an annual coupon rate of 4.5%. What is each annual coupon payment, in
+    dollars?
+  answer: 225
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Coupon = coupon rate × face value:
+    \[ C = 0.045 \times \$5{,}000 = \$225 \]
+  source: 'L5 s.14'
+  tags: [cash-flows]
+
+- id: bonds-fixed-income-markets-09
+  type: group
+  prompt: |
+    Northfield Corp. issues a **7-year** bond today with face value **$1,000** and an annual coupon rate of
+    **5.25%**. Coupons are paid at the end of each year; the face value is repaid at the end of year 7.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the cash flow at the end of year 3, in dollars?'
+      answer: 52.5
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Years 1–6 pay only the coupon: \(C = 5.25\% \times \$1{,}000 = \$52.50\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the cash flow at the end of year 7, in dollars?'
+      answer: 1052.5
+      unit: '$'
+      tol: 0.01
+      solution: |
+        The last coupon **plus** the principal: \(\$52.50 + \$1{,}000 = \$1{,}052.50\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the total (undiscounted) cash the bond promises over its life, in dollars?'
+      answer: 1367.5
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(7 \times \$52.50 + \$1{,}000 = \$367.50 + \$1{,}000 = \$1{,}367.50\).
+        This is just a sum of promised cash, not a value: the cash arrives at different dates.
+    - type: tf
+      difficulty: 2
+      prompt: |
+        **"Since the coupon rate is 5.25%, investors should value the bond by discounting all of its cash flows
+        at 5.25%."**
+      answer: false
+      solution: |
+        False. The coupon rate only fixes the **size of the coupons** (L5 s.14: "it is not the discount rate").
+        The right discount rates come from the market, from the prices of comparable zero-coupon bonds, i.e. the
+        spot rate for each horizon. (If market rates happened to equal 5.25% at all horizons, the bond would
+        trade at par, but that is a coincidence, not a rule.)
+  source: 'Like L5 s.14; L8 s.29'
+  tags: [cash-flows]
+
+- id: bonds-fixed-income-markets-10
+  type: group
+  prompt: |
+    The 4% U.S. Treasury note due November 15, 2035 (annual coupon of $4 per $100 face, in this course's
+    convention) traded at about **$100.3** per $100 face on February 28, 2026, when the 10-year Treasury yield was
+    about **3.95%**. By early October 2026 the 10-year yield had risen to about **5.3%** and the note traded at about
+    **$91.2** (L5 s.27).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'By what percentage did the note''s price change between the two dates? Answer in percent (negative for a fall), to two decimals.'
+      answer: -9.07
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \[ \frac{91.2 - 100.3}{100.3} = -0.0907 = -9.07\% \]
+    - type: mcq
+      difficulty: 1
+      prompt: 'Which explanation of the price fall is correct?'
+      choices:
+        - 'The Treasury reduced the coupon on the note'
+        - 'The market began to doubt that the U.S. Treasury would repay'
+        - 'Market interest rates rose, so the fixed future payments are now discounted at higher rates and are worth less today'
+        - 'The note is closer to maturity, and all bonds lose value as they approach maturity'
+      answer: 2
+      solution: |
+        The promised payments did not change (no coupon change, no default concern for Treasuries). The price is
+        the PV of fixed cash flows; when rates rise, that PV falls (L5 s.27, s.45). Ageing over a few months
+        cannot explain a 9% drop. (A bond's price moves toward its face value as maturity approaches, which
+        could mean either up or down.)
+    - type: open
+      difficulty: 2
+      prompt: |
+        A friend says: "Treasuries are risk-free, so someone who bought this note in February 2026 took no risk."
+        In what sense is the friend right, and in what sense wrong?
+      solution: |
+        - **Right**: Treasuries are (essentially) **default-free**. If held to 2035, every promised $4 coupon and the
+          $100 principal will be paid.
+        - **Wrong**: the **market value** is not fixed. An investor who had to sell in October 2026 would have lost
+          about 9% because rates rose. This is **interest-rate risk**, the topic of the next chapter
+          (duration). Inflation can also erode the real value of fixed nominal payments.
+        - So "risk-free" in this course means free of default risk, not free of price fluctuations.
+  source: 'L5 s.27; L5 s.40 ("what if I need my money back next year?")'
+  tags: [price-yield]
+
+- id: bonds-fixed-income-markets-11
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"In 2025, U.S. firms and governments raised more money by issuing new stock than by issuing bonds."**
+  answer: false
+  solution: |
+    False. Bond issuance was about **$11.4 trillion** versus about **$0.2 trillion** of new equity (L5 s.6), so
+    debt markets are the dominant source of new external financing.
+  source: 'L5 s.6'
+  tags: [market-size]
+
+- id: bonds-fixed-income-markets-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The lecture classifies bonds by asking three questions. A bond paid out of a pool of auto loans held by a
+    special-purpose vehicle differs from an unsecured bond of the same carmaker mainly in its answer to which
+    question?
+  choices:
+    - 'Who is borrowing?'
+    - 'For how long?'
+    - 'With what collateral?'
+    - 'How large is the coupon?'
+  answer: 2
+  solution: |
+    The auto-loan bond is an **asset-backed security**: its payments come from (and are secured by) a specific pool
+    of loans. The unsecured corporate bond relies only on the firm's general promise. The key difference is
+    **collateral** (L5 s.8). The borrowing entity also differs technically (an SPV), but the economic distinction the
+    classification captures is what backs the payments; maturity and coupon could be identical.
+  source: 'L5 s.8'
+  tags: [classification]
+
+- id: bonds-fixed-income-markets-13
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A 10-year bond has face value $100 and a 3% annual coupon. Which list gives its cash flows correctly?
+  choices:
+    - '$3 in each of years 1–10'
+    - '$3 in each of years 1–9 and $103 in year 10'
+    - '$3 in each of years 1–10 and $100 in year 11'
+    - '$100 in year 10 only'
+  answer: 1
+  solution: |
+    The final payment is the last coupon **plus** the principal (L5 s.14): $3 in years 1–9 and $3 + $100 = $103 in
+    year 10. The first choice forgets the principal; the third puts it one year too late; the last describes a
+    zero-coupon bond.
+  source: 'L5 s.14; L8 s.29'
+  tags: [cash-flows]
+
+- id: bonds-fixed-income-markets-14
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture builds bond pricing starting from **risk-free zero-coupon bonds**, then treats coupon bonds as
+    portfolios of them, and only later adds interest-rate, inflation and default risk. Why is that a sensible order?
+  solution: |
+    - A risk-free ZCB has **one** certain cash flow, so its price reveals one thing cleanly: the market's discount
+      rate (spot rate) for that horizon.
+    - Any other risk-free bond is a **bundle of single cash flows**, so by no-arbitrage it can be priced from ZCB
+      prices. The building blocks price everything else.
+    - Once the risk-free benchmark is clear, each risk (rates moving, inflation, default) can be studied as a
+      deviation from it: that is the next chapter.
+  source: 'L8 s.26'
+  tags: [concepts]
+
+- id: bonds-fixed-income-markets-15
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A zero-coupon bond with a face value of $1,000 maturing in 5 years promises exactly one cash flow."**
+  answer: true
+  solution: |
+    True. A zero-coupon (discount) bond pays no coupons; its only cash flow is the face value, $1,000, at maturity
+    (year 5). Because it pays nothing in between, it sells *at a discount* to face value whenever rates are
+    positive, hence the name "discount bond".
+  source: 'L5 s.11'
+  tags: [cash-flows, zero-coupon]

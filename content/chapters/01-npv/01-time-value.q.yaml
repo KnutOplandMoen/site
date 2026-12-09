@@ -1,0 +1,303 @@
+- id: npv-time-value-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You invest $2,500 today and receive $2,700 one year from now. What is your rate of return? (in %)
+  answer: 8
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \[ r = \frac{2{,}700 - 2{,}500}{2{,}500} = \frac{200}{2{,}500} = 8\%. \]
+  source: 'L1 s.18'
+  tags: [rate-of-return]
+
+- id: npv-time-value-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    What is the present value of $5,000 received one year from now if the discount rate is 4%? (in $, 2 decimals)
+  answer: 4807.69
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \[ \PV = \frac{5{,}000}{1.04} = \$4{,}807.69. \]
+  source: 'L1 s.20'
+  tags: [pv]
+
+- id: npv-time-value-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A riskless payment of $25,000 will be received in 6 years. The discount rate is 7% per year. What is it worth
+    today? (in $, 2 decimals)
+  answer: 16658.56
+  unit: '$'
+  tol: 0.5
+  solution: |
+    \[ \PV = \frac{25{,}000}{1.07^6} = \frac{25{,}000}{1.500730} = \$16{,}658.56. \]
+  tags: [pv]
+
+- id: npv-time-value-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An investment of $8,000 today is worth $10,000 in 4 years. What annual rate of return (compounded annually)
+    did it earn? (in %, 2 decimals)
+  answer: 5.74
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \(8{,}000(1+r)^4 = 10{,}000\), so
+    \[ r = \left(\frac{10{,}000}{8{,}000}\right)^{1/4} - 1 = 1.25^{0.25} - 1 = 5.74\%. \]
+    The tempting shortcut \(25\%/4 = 6.25\%\) ignores compounding and overstates the annual rate.
+  tags: [pv, implied-rate]
+
+- id: npv-time-value-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    At a discount rate of 6% per year (compounded annually), how many years does it take for money to double?
+    (in years, 2 decimals)
+  answer: 11.9
+  unit: 'years'
+  tol: 0.02
+  solution: |
+    \((1.06)^t = 2 \Rightarrow t = \ln 2/\ln 1.06 = 0.6931/0.05827 = 11.90\) years.
+  tags: [implied-horizon]
+
+- id: npv-time-value-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Holding the discount rate fixed (and positive), the present value of a $1,000 payment is higher the further in
+    the future it is received."**
+  answer: false
+  solution: |
+    False. \(\PV = 1{,}000/(1+r)^t\) **falls** as \(t\) rises when \(r > 0\). Later money is worth less (today >
+    tomorrow). Only with a negative discount rate would later be better.
+  tags: [pv]
+
+- id: npv-time-value-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If the discount rate is negative, the present value of a future cash flow is larger than the cash flow
+    itself."**
+  answer: true
+  solution: |
+    True. With \(r < 0\), \(1 + r < 1\), so \(1/(1+r)^t > 1\) and \(\PV > CF_t\). This happened: more than $17 trillion
+    of bonds traded at negative yields around 2020 (L1 s.22). The course generally assumes \(r > 0\), but this is
+    "not always true".
+  source: 'L1 s.22'
+  tags: [negative-rates]
+
+- id: npv-time-value-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A start-up's cash flow next year is uncertain: its expected value is $2 million. According to the lecture, what
+    is a good starting point for the discount rate?
+  choices:
+    - The risk-free rate, because we are already using the *expected* cash flow
+    - The average rate of return on traded assets of similar risk
+    - The interest rate the founder pays on her credit card
+    - Zero, since the cash flow might not materialise
+  answer: 1
+  solution: |
+    "A good place to start is the average rate of return for assets of similar risk" (L1 s.35). Using the expected
+    cash flow does **not** remove the need for a risk premium. Risk-averse investors value a risky $2M below a sure
+    $2M, so we discount at \(r_f\) + risk premium. The founder's credit-card rate is a borrowing cost unrelated to the
+    project's risk, and a zero rate ignores both time value and risk.
+  source: 'L1 s.34–35'
+  tags: [discount-rate, risk-premium]
+
+- id: npv-time-value-09
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The lecture's chart shows the PV of $1 received in year \(t\). What is the PV of $1 received in 30 years at a
+    discount rate of 8%? (in $, 3 decimals)
+  answer: 0.099
+  unit: '$'
+  tol: 0.001
+  solution: |
+    \(1/1.08^{30} = 1/10.0627 = \$0.099\). At 4% it would be $0.308 and at 12% only $0.033 (L1 s.36).
+  source: 'L1 s.36'
+  tags: [pv, discounting]
+
+- id: npv-time-value-10
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A pension payment of $1,000,000 is due in 20 years. By what percentage does its present value **fall** if the
+    discount rate rises from 5% to 6%? (in %, 1 decimal; enter a positive number)
+  answer: 17.3
+  unit: '%'
+  tol: 0.1
+  solution: |
+    At 5%: \(1{,}000{,}000/1.05^{20} = \$376{,}889\). At 6%: \(1{,}000{,}000/1.06^{20} = \$311{,}805\).
+    \[ \frac{311{,}805}{376{,}889} - 1 = -17.3\%. \]
+    One percentage point on the rate wipes out about 17% of the value. That is the lecture's "slight changes in
+    rates of return can significantly change the present value" (L1 s.35). Equivalently, the ratio is
+    \((1.05/1.06)^{20} = 0.827\).
+  source: 'L1 s.35–36'
+  tags: [pv, sensitivity]
+
+- id: npv-time-value-11
+  type: group
+  difficulty: 2
+  prompt: |
+    A cash flow of $50,000 is expected in 3 years. Use the historical averages from the lecture: T-bills 3.3%, large
+    stocks 11.2%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is its PV if the cash flow is as safe as T-bills (discount at 3.3%)? (in $, 2 decimals)'
+      answer: 45359.58
+      unit: '$'
+      tol: 0.5
+      solution: |
+        \(50{,}000/1.033^3 = 50{,}000/1.102303 = \$45{,}359.58\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is its PV if it is as risky as large stocks (discount at 11.2%)? (in $, 2 decimals)'
+      answer: 36362.66
+      unit: '$'
+      tol: 0.5
+      solution: |
+        \(50{,}000/1.112^3 = 50{,}000/1.375037 = \$36{,}362.66\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'By how many dollars does risk reduce the value of this cash flow today? (in $, 2 decimals)'
+      answer: 8996.92
+      unit: '$'
+      tol: 1
+      solution: |
+        \(45{,}359.58 - 36{,}362.66 = \$8{,}996.92\). This is the price of risk: investors require a 7.9-point risk
+        premium to hold stock-like risk, which shows up as a lower value today.
+  source: 'L1 s.34–35'
+  tags: [risk-premium, pv]
+
+- id: npv-time-value-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    What is the PV of $10,000 received 18 months from now, if the discount rate is 6% per year (annual compounding)?
+    (in $, 2 decimals)
+  answer: 9163.07
+  unit: '$'
+  tol: 0.5
+  solution: |
+    Measure time in years: \(t = 1.5\).
+    \[ \PV = \frac{10{,}000}{1.06^{1.5}} = \frac{10{,}000}{1.091337} = \$9{,}163.07. \]
+    Fractional periods are fine (L8 s.6 draws timelines at \(t = 0.5\)).
+  source: 'L8 s.6'
+  tags: [pv]
+
+- id: npv-time-value-13
+  type: mcq
+  difficulty: 1
+  prompt: |
+    You are exactly indifferent between receiving $1 today and receiving $1.07 one year from now. What is your
+    one-year discount rate?
+  choices:
+    - '0.07%'
+    - '7%'
+    - '93.5%'
+    - 'It cannot be determined without knowing the inflation rate'
+  answer: 1
+  solution: |
+    By definition, \(r\) is the number that makes you indifferent between $1 today and \((1+r)\) in one period
+    (L1 s.21): \(1 + r = 1.07\), so \(r = 7\%\). Inflation is not needed. The discount rate is the exchange rate
+    between dates, whatever its sources.
+  source: 'L1 s.21'
+  tags: [discount-rate]
+
+- id: npv-time-value-14
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"In this course, the terms discount rate, expected rate of return, required rate of return and cost of capital
+    refer to the same number."**
+  answer: true
+  solution: |
+    True. The lecture uses them interchangeably (L1 s.20). The rate at which investors discount a cash flow is the
+    return they require, which is the return they expect at a fair price, which is the firm's cost of raising money
+    for that risk.
+  source: 'L1 s.20'
+  tags: [discount-rate]
+
+- id: npv-time-value-15
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture warns that choosing the discount rate "is not an academic exercise: slight changes in rates of return
+    can significantly change the present value of future cash flows." Explain why the warning matters most for
+    long-lived assets, using a short numerical illustration.
+  solution: |
+    - PV is \(CF/(1+r)^t\). A change in \(r\) is compounded \(t\) times, so its effect grows with the horizon.
+    - Illustration: $1 in 1 year is worth $0.952 at 5% and $0.943 at 6%, about 1% less. $1 in 30 years is worth
+      $0.231 at 5% and $0.174 at 6%, about 25% less.
+    - So for long-lived assets (stocks, real estate, infrastructure, pensions, a firm's terminal value), getting the
+      risk premium right changes valuations, and therefore decisions, dramatically.
+  source: 'L1 s.35–36'
+  tags: [sensitivity]
+
+- id: npv-time-value-16
+  type: group
+  difficulty: 3
+  prompt: |
+    You won a prize and must choose one of three riskless payout options. The discount rate is 6% per year.
+
+    | Option | Payout |
+    |---|---|
+    | A | $40,000 today |
+    | B | $46,000 in 2 years |
+    | C | $25,000 in 1 year and $25,000 in 3 years |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the PV of option B? (in $, 2 decimals)'
+      answer: 40939.84
+      unit: '$'
+      tol: 0.5
+      solution: |
+        \(46{,}000/1.06^2 = 46{,}000/1.1236 = \$40{,}939.84\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the PV of option C? (in $, 2 decimals)'
+      answer: 44575.39
+      unit: '$'
+      tol: 0.5
+      solution: |
+        \(25{,}000/1.06 + 25{,}000/1.06^3 = 23{,}584.91 + 20{,}990.48 = \$44{,}575.39\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which option should you choose?'
+      choices:
+        - A, because money today is worth more than money tomorrow
+        - B, because it has the largest single payment
+        - C, because it has the highest present value
+        - B and C are equally good because both pay more than $40,000 in total
+      answer: 2
+      solution: |
+        Compare **present values**: A = $40,000, B = $40,939.84, C = $44,575.39. C is best. "Today > tomorrow" does
+        not mean that any amount today beats any amount later, and comparing undiscounted totals (B $46,000 vs C
+        $50,000) ignores timing.
+  tags: [pv, comparison]
+
+- id: npv-time-value-17
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Even if you are personally extremely patient, the market interest rate is the right rate for valuing a
+    riskless cash flow, because you can borrow and lend at that rate."**
+  answer: true
+  solution: |
+    True. The market rate is your **opportunity cost**: you can move money between dates at that rate by saving or
+    borrowing. If a riskless claim were priced using your own lower rate, you would pay more than the cost of
+    creating the same future cash flow in the bank. The lecture links the discount rate to the interest rate "to have
+    a consistent way of converting today ↔ tomorrow" and notes that personal rates may differ, a subtlety we usually
+    ignore (L1 s.21).
+  source: 'L1 s.21'
+  tags: [discount-rate]

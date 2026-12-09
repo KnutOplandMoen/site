@@ -1,0 +1,349 @@
+- id: forwards-futures-speculation-leverage-01
+  type: tf
+  difficulty: 1
+  prompt: |
+    A speculator with no position in wheat who expects wheat prices to fall should take a long forward position in
+    wheat.
+  answer: false
+  solution: |
+    False. A long forward pays \(S_T - F_{0,T}\) and gains when the price **rises**. To bet on a fall, take a
+    **short** forward, which pays \(F_{0,T} - S_T\).
+  source: 'L16 s.36'
+  tags: [speculation]
+
+- id: forwards-futures-speculation-leverage-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Apple trades at $200 and the one-year risk-free rate is 4%. You enter a one-year short forward on one share at
+    the no-arbitrage forward price. What is your profit if Apple ends the year at $180? (in $)
+  answer: 28
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \(F_{0,1} = 200 \times 1.04 = \$208\). Profit \(= F_{0,1} - S_T = 208 - 180 = \$28\).
+  source: 'Like L16 s.37'
+  tags: [shorting]
+
+- id: forwards-futures-speculation-leverage-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You short one share **directly**: you borrow it, sell it today at $150, and invest the proceeds at the risk-free
+    rate of 3% per year (annual compounding) for two years. At the end of year 2 you buy the share back at $140 and
+    return it. What is your profit at year 2? Answer in $, to 2 decimals.
+  answer: 19.14
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \[ \text{Profit} = S_0(1+r)^T - S_T = 150 \times 1.03^2 - 140 = 159.135 - 140 = \$19.14 \]
+    A short forward at the no-arbitrage price \(F_{0,2} = \$159.135\) would give exactly the same profit.
+  source: 'Like L16 s.37'
+  tags: [shorting]
+
+- id: forwards-futures-speculation-leverage-04
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $80. The risk-free rate is 6% per year (effective annual). You short the stock directly for six
+    months, investing the proceeds at the risk-free rate. Below what stock price in six months do you make money?
+    Answer in $, to 2 decimals.
+  answer: 82.37
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Your proceeds grow to \(80 \times 1.06^{0.5} = 80 \times 1.029563 = \$82.37\). You profit if \(S_T < \$82.37\).
+    This is also the no-arbitrage forward price, the break-even of a short forward.
+  tags: [shorting, break-even]
+
+- id: forwards-futures-speculation-leverage-05
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Why is the profit from a direct short sale \(S_0(1+r)^T - S_T\), rather than \(S_0 - S_T\), in the lecture's
+    comparison?
+  choices:
+    - 'Because the short seller must pay interest to the share lender'
+    - 'Because the short seller invests the sale proceeds at the risk-free rate until \(T\)'
+    - 'Because the stock is expected to grow at the risk-free rate'
+    - 'Because the forward price is a forecast of the future stock price'
+  answer: 1
+  solution: |
+    In the lecture's step 3, the short seller **parks the proceeds** \(S_0\) at the risk-free rate, so they grow to
+    \(S_0(1+r)^T\) by \(T\). Lending fees exist in practice, but they are the caveat, not the reason for the formula.
+    The stock's expected growth is irrelevant, and the forward price is not a forecast.
+  source: 'L16 s.37'
+  tags: [shorting]
+
+- id: forwards-futures-speculation-leverage-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    For a non-dividend-paying stock, a short forward at the no-arbitrage price and a direct short sale (with the
+    proceeds invested at the risk-free rate) have identical profits at \(T\), apart from practical frictions such as
+    fees and margin requirements.
+  answer: true
+  solution: |
+    True. Short forward: \(F_{0,T} - S_T\). Direct short: \(S_0(1+r)^T - S_T\). With \(F_{0,T} = S_0(1+r)^T\) these
+    are equal. The lecture notes that fees, margin requirements and short-selling constraints break the exact
+    equivalence in practice, and dividends require the appendix adjustment.
+  source: 'L16 s.37'
+  tags: [shorting]
+
+- id: forwards-futures-speculation-leverage-07
+  type: group
+  difficulty: 2
+  prompt: |
+    You have $100 and want $120 of exposure to a stock that trades at \(S_0 = \$1\). The one-year risk-free rate is 5%
+    and the one-year forward trades at the no-arbitrage price. You consider (1) borrowing $20 and buying 120 shares,
+    or (2) buying 100 shares and entering a long forward.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Approach (1): what is your net payoff at year 1 if \(S_T = \$1.25\)? (in $)'
+      answer: 129
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(120 \times 1.25 - 20 \times 1.05 = 150 - 21 = \$129\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Approach (2): on how many shares must the long forward be written to replicate approach (1)?'
+      answer: 20
+      unit: 'shares'
+      tol: 0.01
+      solution: |
+        The forward covers only the **extra** exposure: \((120 - 100)/1 = 20\) shares.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Approach (2): what is your net payoff at year 1 if \(S_T = \$1.25\)? (in $)'
+      answer: 129
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(F_{0,1} = 1 \times 1.05 = \$1.05\). Payoff \(= 100 \times 1.25 + 20 \times (1.25 - 1.05) = 125 + 4 = \$129\),
+        the same as approach (1).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the return on your own $100 in that scenario? (in %)'
+      answer: 29
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \((129 - 100)/100 = 29\%\), versus 25% if you had simply bought 100 shares. Leverage magnifies the gain.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the return on your own $100 if instead \(S_T = \$0.90\)? (in %, negative if a loss)'
+      answer: -13
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Payoff \(= 120 \times 0.90 - 21 = 108 - 21 = \$87\), a return of \(-13\%\). Unlevered, it would be \(-10\%\).
+        Leverage magnifies losses too.
+  source: 'L16 s.38 with numbers'
+  tags: [leverage]
+
+- id: forwards-futures-speculation-leverage-08
+  type: numeric
+  difficulty: 1
+  prompt: |
+    With no other position, you go long a one-year forward on 1,000 shares of a non-dividend-paying stock at the
+    no-arbitrage price. The stock trades at $50 and the risk-free rate is 4%. What is your payoff if the stock ends the
+    year at $57? (in $)
+  answer: 5000
+  unit: '$'
+  tol: 1
+  solution: |
+    \(F_{0,1} = 50 \times 1.04 = \$52\). Payoff \(= 1{,}000 \times (57 - 52) = \$5{,}000\).
+    Common mistake: using \(57 - 50\) (gives $7,000). The forward price includes the cost of carry.
+  tags: [speculation]
+
+- id: forwards-futures-speculation-leverage-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    For a non-dividend-paying stock, a long forward on \(N\) shares at the no-arbitrage price has the same payoff at
+    \(T\) as which position?
+  choices:
+    - 'Buying \(N\) shares today with your own money'
+    - 'Buying \(N\) shares today entirely with money borrowed at the risk-free rate'
+    - 'Short-selling \(N\) shares and lending the proceeds at the risk-free rate'
+    - 'Lending \(N \times S_0\) at the risk-free rate'
+  answer: 1
+  solution: |
+    Long forward: \(N(S_T - F_{0,T}) = N S_T - N S_0(1+r)^T\), which is "buy \(N\) shares and owe \(N S_0(1+r)^T\)",
+    i.e., a 100% debt-financed purchase. That is why forwards are "fully leveraged bets".
+    - Buying with your own money has payoff \(N S_T\) but requires \(N S_0\) upfront.
+    - Short spot + lend replicates a **short** forward.
+    - Lending is riskless and has no exposure to \(S_T\).
+  source: 'L16 s.27–29, 38; L20 s.34'
+  tags: [leverage, replication]
+
+- id: forwards-futures-speculation-leverage-10
+  type: tf
+  difficulty: 3
+  prompt: |
+    For a non-dividend-paying stock, a long forward combined with lending \(F_{0,T}/(1+r)^T\) at the risk-free rate
+    replicates owning one share, and it costs exactly \(S_0\) today.
+  answer: true
+  solution: |
+    True. At \(T\): \((S_T - F_{0,T}) + F_{0,T} = S_T\), one share. Cost today: \(0 + F_{0,T}/(1+r)^T = S_0\), using
+    \(F_{0,T} = S_0(1+r)^T\). Spot = forward + bond, a rearrangement of the replication argument.
+  tags: [replication]
+
+- id: forwards-futures-speculation-leverage-11
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A fund has $500,000 of capital and wants $800,000 of exposure to a stock index trading at 4,000 (index units, $1 per
+    point). It invests all its capital in the index spot and uses forwards for the rest. On how many index units should
+    the long forward be written?
+  answer: 75
+  unit: 'units'
+  tol: 0.01
+  solution: |
+    Spot holding: \(500{,}000/4{,}000 = 125\) units. Desired: \(800{,}000/4{,}000 = 200\) units. Forward on
+    \(200 - 125 = 75\) units, i.e., \((X - E)/S_0 = 300{,}000/4{,}000 = 75\).
+  source: 'Generalization of L16 s.38'
+  tags: [leverage]
+
+- id: forwards-futures-speculation-leverage-12
+  type: group
+  difficulty: 2
+  prompt: |
+    A stock trades at $60, pays no dividends, and the one-year risk-free rate is 5%. An investor who expects the stock
+    to fall compares (A) a direct short sale with the proceeds invested at the risk-free rate and (B) a short forward
+    at the no-arbitrage price.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'In strategy (A), how much are the invested short-sale proceeds worth after one year? (in $)'
+      answer: 63
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(60 \times 1.05 = \$63\), equal to the no-arbitrage forward price.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the stock instead **rises** to $70, what is the profit of strategy (A)? (in $, negative if a loss)'
+      answer: -7
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(63 - 70 = -\$7\): the short seller must buy back at $70 but has only $63.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the profit of strategy (B) in the same scenario? (in $)'
+      answer: -7
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(F - S_T = 63 - 70 = -\$7\), the same as (A).
+    - type: multi
+      difficulty: 2
+      prompt: 'Which practical factors can make (A) and (B) differ in reality? Select all that apply.'
+      choices:
+        - 'Fees for borrowing the shares'
+        - 'Margin requirements'
+        - 'Short-selling constraints (e.g., shares hard to borrow, bans)'
+        - 'Dividends paid by the stock during the period'
+        - 'The investors'' expectations about the future stock price'
+      answer: [0, 1, 2, 3]
+      solution: |
+        The lecture lists fees, margin requirements and short-selling constraints. Dividends must be reimbursed by
+        the short seller, and the forward price adjusts for them (appendix). Expectations affect neither the
+        forward price nor the equivalence.
+  source: 'L16 s.37'
+  tags: [shorting]
+
+- id: forwards-futures-speculation-leverage-13
+  type: open
+  difficulty: 2
+  prompt: |
+    The final-review slide says that "without any underlying exposure, futures allow you to take on fully leveraged
+    bets." Explain what this means and why it is true, using the replication of a forward.
+  solution: |
+    Model answer:
+    - A long forward costs nothing today but pays \(S_T - F_{0,T}\). It gives full exposure to the asset's price
+      with **zero own capital**.
+    - By replication, a long forward equals "borrow \(S_0\) and buy the asset": a purchase financed **100% with
+      debt**. A short forward equals a short sale with the proceeds invested at \(r\).
+    - So a speculator without an underlying position who enters forwards/futures holds the maximum possible
+      leverage. Gains and losses per dollar of own capital are unbounded, and losses can far exceed what was
+      invested (zero).
+    - Contrast: a hedger who already has the exposure uses the same contract to **remove** risk.
+  source: 'L20 s.34; L16 s.36'
+  tags: [leverage, concept]
+
+- id: forwards-futures-speculation-leverage-14
+  type: mcq
+  difficulty: 1
+  prompt: |
+    You have no position in copper. Which position profits if the copper price at \(T\) ends **below** the forward
+    price \(F_{0,T}\)?
+  choices:
+    - 'Long forward'
+    - 'Short forward'
+    - 'Both long and short forward'
+    - 'Neither: forwards only pay off when prices rise'
+  answer: 1
+  solution: |
+    The short forward pays \(F_{0,T} - S_T > 0\) when \(S_T < F_{0,T}\). The long loses the same amount (zero-sum).
+  tags: [speculation]
+
+- id: forwards-futures-speculation-leverage-15
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An investor with $200 buys 200 shares at \(S_0 = \$1\) and goes long a one-year forward on another 300 shares at
+    the no-arbitrage price. The risk-free rate is 5%. If \(S_T = \$1.10\), what is the return on her $200? Answer in %,
+    to 1 decimal.
+  answer: 17.5
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(F_{0,1} = 1.05\). Payoff \(= 200 \times 1.10 + 300 \times (1.10 - 1.05) = 220 + 15 = \$235\).
+    Return \(= (235 - 200)/200 = 17.5\%\).
+    Check via the borrow-and-buy equivalent: 500 shares worth $550, minus a loan repayment of
+    \(300 \times 1.05 = 315\), gives $235. ✓ (Unlevered, the return would be 10%.)
+  tags: [leverage]
+
+- id: forwards-futures-speculation-leverage-16
+  type: tf
+  difficulty: 1
+  prompt: |
+    Compared with buying only with your own funds, a levered position built from a spot purchase plus a long forward
+    magnifies both gains and losses.
+  answer: true
+  solution: |
+    True. The forward adds exposure without adding capital. Each $1 move in the price changes the payoff by more
+    than $1 per unit of own capital, in both directions (L16 s.38).
+  tags: [leverage]
+
+- id: forwards-futures-speculation-leverage-17
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A hedge fund with no natural gas business goes **short** a forward on 10,000 MMBtu of natural gas at $3.40 per
+    MMBtu. At maturity the spot price is $2.95. What is the fund's payoff, in $?
+  answer: 4500
+  unit: '$'
+  tol: 1
+  solution: |
+    \(10{,}000 \times (3.40 - 2.95) = 10{,}000 \times 0.45 = \$4{,}500\). The fund bet on a fall and won, with no
+    money down.
+  tags: [speculation]
+
+- id: forwards-futures-speculation-leverage-18
+  type: tf
+  difficulty: 3
+  prompt: |
+    Because a forward requires no initial investment, a speculator's losses on a forward position are limited to the
+    margin or collateral she posts.
+  answer: false
+  solution: |
+    False. A forward is an obligation. The long can lose up to \(F_{0,T}\) per unit and the short an unlimited
+    amount, regardless of any collateral posted. Collateral protects the **counterparty**, not the speculator. If
+    losses exceed it, she must pay the difference. Zero investment with full exposure is exactly what "fully
+    leveraged" means.
+  tags: [leverage, speculation]

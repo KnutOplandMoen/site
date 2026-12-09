@@ -1,0 +1,494 @@
+- id: capital-structure-levering-beta-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's equity beta is 1.5 and its leverage ratio is \(D/V = 40\%\). Its debt is essentially risk-free (\(\beta_D = 0\)).
+    What is its asset beta? Round to 2 decimals.
+  answer: 0.9
+  unit: ''
+  tol: 0.005
+  solution: |
+    \(\beta_A = \frac{D}{V}\beta_D + \frac{E}{V}\beta_E = 0.4 \times 0 + 0.6 \times 1.5 = 0.90\).
+  source: 'L20 s.32'
+  tags: [unlever]
+
+- id: capital-structure-levering-beta-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A business has an asset beta of 0.8. If it is financed with a debt-to-equity ratio \(D/E = 0.5\) of risk-free debt, what
+    is its equity beta? Round to 2 decimals.
+  answer: 1.2
+  unit: ''
+  tol: 0.005
+  solution: |
+    \(\beta_E = \beta_A(1 + D/E) = 0.8 \times 1.5 = 1.20\).
+  source: 'L20 s.32'
+  tags: [relever]
+
+- id: capital-structure-levering-beta-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm has an equity beta of 1.6 and \(D/V = 50\%\). Its debt is somewhat risky, with a beta of 0.2. What is the firm's
+    asset beta? Round to 2 decimals.
+  answer: 0.9
+  unit: ''
+  tol: 0.005
+  solution: |
+    \(\beta_A = 0.5 \times 0.2 + 0.5 \times 1.6 = 0.10 + 0.80 = 0.90\). Ignoring the debt beta would give 0.80 and
+    understate the business risk.
+  tags: [unlever, debt-beta]
+
+- id: capital-structure-levering-beta-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A business has an asset beta of 0.9. It will be financed with \(D/V = 50\%\), and at that leverage its debt beta is 0.2.
+    What is its equity beta? Round to 2 decimals.
+  answer: 1.6
+  unit: ''
+  tol: 0.005
+  solution: |
+    \(D/E = 1\). \(\beta_E = \beta_A + \frac{D}{E}(\beta_A - \beta_D) = 0.9 + 1 \times (0.9 - 0.2) = 1.60\).
+    Check: \(0.5 \times 0.2 + 0.5 \times 1.6 = 0.9\) ✓.
+  tags: [relever, debt-beta]
+
+- id: capital-structure-levering-beta-05
+  type: group
+  difficulty: 2
+  prompt: |
+    **The PSet 3-3 chain, new numbers.** Kestrel Corp. is all-equity financed. The covariance of its stock return with the market is
+    0.048, and the market's variance is 0.04. The risk-free rate is 4% and the expected market return is 10%. Kestrel plans to
+    recapitalize to \(D/V = 30\%\), borrowing at the risk-free rate. Its tax rate is 25%. Round answers to 2 decimals
+    (betas) or 2 decimals in % (returns).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Kestrel''s beta today?'
+      answer: 1.2
+      unit: ''
+      tol: 0.005
+      solution: |
+        \(\beta = \Cov(r_i, r_M)/\Var(r_M) = 0.048/0.04 = 1.20\). Kestrel is all-equity, so this is also its asset beta.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Kestrel''s cost of capital today (all-equity)? (%)'
+      answer: 11.2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_A = 4\% + 1.2 \times (10\% - 4\%) = 11.2\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What will Kestrel''s equity beta be after the recapitalization?'
+      answer: 1.71
+      unit: ''
+      tol: 0.006
+      solution: |
+        \(D/E = 0.3/0.7 = 0.4286\). \(\beta_E = 1.2 \times 1.4286 = 1.714\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What will its cost of equity be? (%)'
+      answer: 14.29
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(r_E = 4\% + 1.714 \times 6\% = 14.29\%\). MM II gives the same: \(11.2\% + 0.4286 \times (11.2\% - 4\%) = 14.29\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What will its after-tax WACC be? (%)'
+      answer: 10.9
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_{WACC} = 0.3 \times 4\% \times 0.75 + 0.7 \times 14.29\% = 0.90\% + 10.00\% = 10.90\%\). It is below 11.2% by
+        \(\tau r_D D/V = 0.25 \times 4\% \times 0.3 = 0.30\%\), the tax shield.
+  source: 'Variant of PSet 3-3 Q1, Q6–Q8'
+  tags: [capm-chain, wacc]
+
+- id: capital-structure-levering-beta-06
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Two pure-play comparables: Firm X has \(\beta_E = 1.6\) with \(D/V = 25\%\), and Firm Y has \(\beta_E = 0.9\) with no debt.
+    Assume their debt is risk-free. What is the average **asset** beta of the industry? Round to 3 decimals.
+  answer: 1.05
+  unit: ''
+  tol: 0.005
+  solution: |
+    Unlever each: X: \(0.75 \times 1.6 = 1.20\); Y: \(0.9\). Average \(= (1.20 + 0.90)/2 = 1.05\).
+    Averaging the equity betas (1.25) would mix in X's financing risk.
+  tags: [pure-play]
+
+- id: capital-structure-levering-beta-07
+  type: group
+  difficulty: 3
+  prompt: |
+    **Pure-play cost of capital.** Your firm is entering the specialty-coatings business and wants a cost of capital for the new
+    division, which will be financed with \(D/V = 35\%\) of risk-free debt. The risk-free rate is 3%, the market risk premium
+    is 6% and the tax rate is 21%. Three pure-play coatings firms (debt is risk-free):
+
+    | Comparable | \(\beta_E\) | \(D/V\) |
+    |---|---:|---:|
+    | X | 1.30 | 20% |
+    | Y | 1.80 | 45% |
+    | Z | 1.10 | 0% |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the asset beta of comparable Y? Round to 2 decimals.'
+      answer: 0.99
+      unit: ''
+      tol: 0.005
+      solution: |
+        \(0.55 \times 1.80 = 0.99\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the average asset beta of the three comparables? Round to 4 decimals.'
+      answer: 1.0433
+      unit: ''
+      tol: 0.002
+      solution: |
+        X: \(0.8 \times 1.30 = 1.04\); Y: 0.99; Z: 1.10. Average \(= 3.13/3 = 1.0433\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the division''s equity beta at its target leverage? Round to 3 decimals.'
+      answer: 1.605
+      unit: ''
+      tol: 0.004
+      solution: |
+        \(D/E = 0.35/0.65 = 0.5385\). \(\beta_E = 1.0433 \times 1.5385 = 1.605\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the division''s cost of equity? (%, 2 decimals)'
+      answer: 12.63
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(r_E = 3\% + 1.605 \times 6\% = 12.63\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the division''s WACC? (%, 2 decimals)'
+      answer: 9.04
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(0.35 \times 3\% \times 0.79 + 0.65 \times 12.63\% = 0.83\% + 8.21\% = 9.04\%\).
+        Check: \(r_A = 3\% + 1.0433 \times 6\% = 9.26\%\), and \(9.26\% - 0.21 \times 3\% \times 0.35 = 9.04\%\) ✓.
+  source: 'Pure-play method, L20 s.32 / Buffett case'
+  tags: [pure-play, capm-chain, wacc]
+
+- id: capital-structure-levering-beta-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"To estimate the beta of a new project, it is enough to average the equity betas of several firms in the same
+    industry."**
+  answer: false
+  solution: |
+    False. Equity betas reflect both business risk **and** each firm's financial leverage. You must first **unlever** each
+    comparable with its own \(D/V\) to get asset betas, average those, and then **relever** at the project's target capital
+    structure (L20 s.32).
+  tags: [pure-play]
+
+- id: capital-structure-levering-beta-09
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"If a firm can borrow at the risk-free rate, its debt beta is zero and its equity beta equals \(\beta_A(1 + D/E)\)."**
+  answer: true
+  solution: |
+    True. Risk-free debt has no systematic risk, so \(\beta_D = 0\), and \(\beta_E = \beta_A + \frac{D}{E}(\beta_A - 0) = \beta_A(1 + D/E)\).
+    This is the convention in PSet 3-3 Q7.
+  source: 'PSet 3-3 Q7'
+  tags: [relever]
+
+- id: capital-structure-levering-beta-10
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which formula gives the equity beta of a firm with asset beta \(\beta_A\), debt beta \(\beta_D\) and debt-to-equity ratio \(D/E\)?
+  choices:
+    - '\(\beta_E = \beta_A + \frac{D}{E}(\beta_A - \beta_D)\)'
+    - '\(\beta_E = \beta_A \times \frac{E}{D+E}\)'
+    - '\(\beta_E = \beta_A\left(1 + \frac{D}{D+E}\right)\)'
+    - '\(\beta_E = \frac{\beta_A}{1 + D/E}\)'
+  answer: 0
+  solution: |
+    Relevering (L20 s.32): \(\beta_E = \beta_A + \frac{D}{E}(\beta_A - \beta_D)\).
+    - The second and fourth choices *lower* the beta, which is the unlevering direction.
+    - The third uses \(D/V\) where \(D/E\) belongs.
+  tags: [relever]
+
+- id: capital-structure-levering-beta-11
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's equity beta is 1.25. The risk-free rate is 3% and the market risk premium is 6.5%. What is its cost of equity
+    according to the CAPM? Answer in percent, rounded to 3 decimals.
+  answer: 11.125
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(r_E = 3\% + 1.25 \times 6.5\% = 11.125\%\).
+  tags: [capm-chain]
+
+- id: capital-structure-levering-beta-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A business has an asset beta of 0.8 and can borrow at the risk-free rate. What leverage ratio \(D/V\) would give its
+    shareholders an equity beta of exactly 1.2? Answer in percent, rounded to 2 decimals.
+  answer: 33.33
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(1.2 = 0.8(1 + D/E) \Rightarrow D/E = 0.5 \Rightarrow D/V = 0.5/1.5 = 33.33\%\).
+  tags: [relever]
+
+- id: capital-structure-levering-beta-13
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"An all-equity firm holds a large pile of cash in T-bills alongside its operating business. If it pays out that cash
+    as a special dividend, its equity beta will rise."**
+  answer: true
+  solution: |
+    True. The firm's equity is a portfolio of the operating assets (beta \(> 0\)) and the cash (beta \(\approx 0\)), so
+    \(\beta_E\) is a value-weighted average of the two. For example, $800M of operations with beta 1.2 plus $200M of cash
+    gives \(\beta_E = 0.8 \times 1.2 = 0.96\). Paying out the cash leaves only the operating assets, so \(\beta_E = 1.2\).
+    Cash works like negative debt. The same weighted-average logic is behind unlevering.
+  tags: [unlever, portfolio-beta]
+
+- id: capital-structure-levering-beta-14
+  type: open
+  difficulty: 2
+  prompt: |
+    Your company wants a discount rate for a new division in an industry it has never operated in. Describe, step by step,
+    how you would use pure-play comparables to estimate the division's WACC, and explain why the unlevering step is
+    necessary.
+  solution: |
+    Steps (L20 s.32):
+    1. Find several pure-play firms in the division's industry. Collect their equity betas and **market** \(D/V\).
+    2. Unlever each: \(\beta_A = \frac{E}{V}\beta_E + \frac{D}{V}\beta_D\), with \(\beta_D \approx 0\) if their debt is safe.
+    3. Average the asset betas to get the industry asset beta (less estimation noise).
+    4. Relever at the **division's target** leverage: \(\beta_E = \beta_A + \frac{D}{E}(\beta_A - \beta_D)\).
+    5. CAPM: \(r_E = r_f + \beta_E(\E[r_M] - r_f)\). Get \(r_D\) from the division's borrowing rate.
+    6. WACC \(= (1-\tau)r_D\frac{D}{V} + r_E\frac{E}{V}\).
+
+    Why unlever: comparables' equity betas mix business risk with each firm's own financial risk. A heavily levered
+    comparable has a high equity beta even if its business is not riskier. Unlevering isolates the business risk, which
+    is what the division shares with the comparables. Its own financing risk is added back by relevering.
+  tags: [pure-play]
+
+- id: capital-structure-levering-beta-15
+  type: group
+  difficulty: 3
+  prompt: |
+    **A project in a different industry.** A diversified firm's WACC is 9%. It evaluates a project in an industry whose average
+    asset beta is 1.3. The risk-free rate is 3% and the market risk premium is 6%. The project will be financed with
+    \(D/V = 30\%\) of risk-free debt (\(r_D = 3\%\)), kept constant. The tax rate is 25%. Round to 2 decimals.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the project''s all-equity cost of capital \(r_A\)? (%)'
+      answer: 10.8
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_A = 3\% + 1.3 \times 6\% = 10.8\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the project''s cost of equity at 30% leverage? (%)'
+      answer: 14.14
+      unit: '%'
+      tol: 0.03
+      solution: |
+        MM II: \(10.8\% + \frac{0.3}{0.7}(10.8\% - 3\%) = 10.8\% + 3.343\% = 14.14\%\). Via beta:
+        \(\beta_E = 1.3 \times 1.4286 = 1.857\), so \(3\% + 1.857 \times 6\% = 14.14\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What WACC should be used to discount the project''s (all-equity) free cash flows? (%)'
+      answer: 10.58
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(0.3 \times 3\% \times 0.75 + 0.7 \times 14.14\% = 0.675\% + 9.90\% = 10.58\%\). Using the firm's 9% WACC would
+        overvalue this riskier project and could lead to accepting a negative-NPV investment.
+  source: 'L20 s.20, s.32'
+  tags: [project-risk, capm-chain, wacc]
+
+- id: capital-structure-levering-beta-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm's debt has an expected return of 5%. The risk-free rate is 3% and the market risk premium is 8%. If the CAPM holds,
+    what is the beta of this debt? Round to 2 decimals.
+  answer: 0.25
+  unit: ''
+  tol: 0.005
+  solution: |
+    \(5\% = 3\% + \beta_D \times 8\% \Rightarrow \beta_D = 2\%/8\% = 0.25\).
+  tags: [debt-beta, capm-chain]
+
+- id: capital-structure-levering-beta-17
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Under the MM assumptions, a firm's asset beta does not change when it issues debt to repurchase shares, although
+    its equity beta rises."**
+  answer: true
+  solution: |
+    True. The asset beta measures the systematic risk of the business, which the recapitalization does not change. The same
+    risk is now split between debt and a smaller amount of equity, so \(\beta_E = \beta_A + \frac{D}{E}(\beta_A - \beta_D)\) rises.
+  tags: [unlever, mm2]
+
+- id: capital-structure-levering-beta-18
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Three firms with risk-free debt:
+    - Firm A has \(\beta_E = 2.0\) with \(D/V = 60\%\).
+    - Firm B has \(\beta_E = 1.2\) with no debt.
+    - Firm C has \(\beta_E = 1.5\) with \(D/V = 30\%\).
+
+    Which firm's **business** has the most systematic risk?
+  choices:
+    - 'Firm A, because it has the highest equity beta'
+    - 'Firm B'
+    - 'Firm C'
+    - 'They all have the same business risk'
+  answer: 1
+  solution: |
+    Compare asset betas:
+    - A: \(0.4 \times 2.0 = 0.80\);
+    - B: \(1.20\);
+    - C: \(0.7 \times 1.5 = 1.05\).
+
+    B's business is the riskiest. A's high equity beta comes from leverage, not from its business.
+  tags: [unlever]
+
+- id: capital-structure-levering-beta-19
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A business has an asset beta of 0.9. The risk-free rate is 2.5% and the market risk premium is 7%. What is its all-equity
+    cost of capital \(r_A\)? Answer in percent.
+  answer: 8.8
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(r_A = 2.5\% + 0.9 \times 7\% = 8.8\%\).
+  tags: [capm-chain]
+
+- id: capital-structure-levering-beta-20
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the Buffett case, Media General's own equity beta was 2.29 at about 84% debt-to-value. Why is it a poor input for
+    estimating the newspaper business's asset beta?
+  choices:
+    - 'Because a beta above 2 is statistically impossible for a newspaper company'
+    - 'Because at such high leverage the firm is close to distress: its debt is far from risk-free and its equity behaves like an option, so unlevering with \(\beta_D = 0\) gives a distorted (very low) asset beta'
+    - 'Because Media General also owned TV stations, so it was not a pure play, and that is the only problem'
+    - 'Because equity betas can only be unlevered for firms with no debt'
+  answer: 1
+  solution: |
+    With \(\beta_D = 0\), \(\beta_A = 0.16 \times 2.29 = 0.37\), implausibly low next to pure newspaper comparables (Belo 1.49,
+    Gannett about 1.24). Near distress, the debt carries a lot of market risk (\(\beta_D \gg 0\)), so the simple formula breaks
+    down.
+    - Being a mixed business is a real issue too, but it is not the main problem here.
+    - Betas above 2 are perfectly possible.
+    - Unlevering works for any firm, as long as \(\beta_D\) is handled properly.
+  source: 'Buffett case Exhibit 12; L20 s.32'
+  tags: [pure-play, debt-beta]
+
+- id: capital-structure-levering-beta-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An all-equity firm is worth $1,000M: $800M of operating assets with a beta of 1.2, plus $200M of cash invested in T-bills
+    (beta 0). What is the beta of its equity? Round to 2 decimals.
+  answer: 0.96
+  unit: ''
+  tol: 0.005
+  solution: |
+    The equity is a portfolio of the operating business and the cash:
+    \(\beta_E = 0.8 \times 1.2 + 0.2 \times 0 = 0.96\). The cash dilutes the equity beta, just as debt amplifies it.
+  tags: [portfolio-beta, unlever]
+
+- id: capital-structure-levering-beta-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If a comparable firm's debt is actually risky but you unlever its equity beta assuming \(\beta_D = 0\), you will
+    overstate its asset beta."**
+  answer: false
+  solution: |
+    False, you will **understate** it. \(\beta_A = \frac{E}{V}\beta_E + \frac{D}{V}\beta_D\). Setting \(\beta_D = 0\) drops a
+    positive term. Example: \(\beta_E = 1.5\), \(D/V = 50\%\), \(\beta_D = 0.3\) gives a true \(\beta_A = 0.90\), but 0.75 if
+    \(\beta_D\) is ignored.
+  tags: [debt-beta, unlever]
+
+- id: capital-structure-levering-beta-23
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A firm has an equity beta of 1.5 at \(D/V = 20\%\), with risk-free debt. It announces a recapitalization to
+    \(D/V = 40\%\) (still risk-free debt). What will its equity beta be?
+  choices:
+    - '1.50: the business has not changed'
+    - '1.68'
+    - '2.00'
+    - '2.50'
+  answer: 2
+  solution: |
+    Unlever first: \(\beta_A = 0.8 \times 1.5 = 1.2\). Relever at \(D/E = 0.4/0.6 = 0.667\): \(\beta_E = 1.2 \times 1.667 = 2.00\).
+    - 1.50 confuses the (unchanged) asset beta with the equity beta.
+    - 1.68 relevers with \(D/V\) instead of \(D/E\): \(1.2 \times 1.4\).
+    - 2.50 relevers the *equity* beta without unlevering first: \(1.5 \times 1.667\).
+  tags: [unlever, relever]
+
+- id: capital-structure-levering-beta-24
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Two firms in the same industry with the same asset beta must have the same cost of equity."**
+  answer: false
+  solution: |
+    False. The same asset beta means the same **business** risk and the same \(r_A\). The cost of equity also depends on
+    leverage: \(\beta_E = \beta_A + \frac{D}{E}(\beta_A - \beta_D)\). The more levered firm has the higher equity beta and
+    the higher \(r_E\).
+  tags: [relever]
+
+- id: capital-structure-levering-beta-25
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"In this course, the relevering formula includes a \((1-\tau)\) factor on \(D/E\) to account for corporate taxes."**
+  answer: false
+  solution: |
+    False. The course uses \(\beta_E = \beta_A + \frac{D}{E}(\beta_A - \beta_D)\) with **no** tax term (L20 s.32, PSet 3-3),
+    consistent with a constant-\(D/V\) policy. Taxes enter through the after-tax cost of debt in the WACC.
+  source: 'L20 s.32; PSet 3-3'
+  tags: [relever]
+
+- id: capital-structure-levering-beta-26
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The final-review slide on "CAPM and WACC" shows a scatter of firms' perceived cost of capital against their CAPM betas
+    (Gormsen & Huber, 2022). What does it show?
+  choices:
+    - 'Firms ignore beta entirely when setting hurdle rates'
+    - 'Firms with higher betas tend to report higher costs of capital, so managers do (roughly) use systematic risk'
+    - 'Firms with higher betas report lower costs of capital'
+    - 'All firms use exactly the CAPM cost of equity as their hurdle rate'
+  answer: 1
+  solution: |
+    The scatter slopes up: higher-beta firms perceive higher costs of capital, in line with the CAPM, though with lots of
+    dispersion. Many firms use a single company-wide hurdle rate, which is why the pure-play method matters for divisions
+    with different risk.
+  source: 'L20 s.32'
+  tags: [evidence]

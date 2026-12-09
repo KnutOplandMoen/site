@@ -1,0 +1,390 @@
+- id: forwards-futures-hedging-with-forwards-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    An oil producer worries that a fall in oil prices could push it into financial distress. Which forward position
+    hedges this risk?
+  choices:
+    - 'A long forward on oil'
+    - 'A short forward on oil'
+    - 'A long forward on jet fuel'
+    - 'No position: a producer benefits from both rising and falling prices'
+  answer: 1
+  solution: |
+    The producer is **naturally long** oil: revenue \(= S_T\) per barrel. A **short** forward pays
+    \(F_{0,T} - S_T\), and the sum is \(F_{0,T}\), a flat, locked-in revenue (L16 s.50). A long forward would double
+    the exposure.
+  source: 'L16 s.50; L20 s.35'
+  tags: [hedge-direction]
+
+- id: forwards-futures-hedging-with-forwards-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    An airline wants to protect itself against rising jet fuel prices. Which position should it take, and what does
+    it lock in?
+  choices:
+    - 'Short forward; it locks in a minimum fuel cost of \(F_{0,T}\)'
+    - 'Long forward; it locks in a fuel cost of \(F_{0,T}\) per unit, whatever the price at \(T\)'
+    - 'Long forward; it locks in today''s spot price \(S_0\)'
+    - 'Short forward; it locks in a fuel cost of \(F_{0,T}\) per unit'
+  answer: 1
+  solution: |
+    The airline is **naturally short** fuel (cost \(-S_T\)). A **long** forward pays \(S_T - F_{0,T}\), so the net is
+    \(-F_{0,T}\): "guaranteed cost" at the forward price (L16 s.51). It locks in \(F_{0,T}\), not \(S_0\). A short
+    forward would add to the airline's losses when prices rise.
+  source: 'L16 s.51; L20 s.35'
+  tags: [hedge-direction]
+
+- id: forwards-futures-hedging-with-forwards-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    An oil producer will sell 100,000 barrels in six months and hedges fully with a short forward at $70 per barrel.
+    In six months the spot price is $55. What is the producer's total hedged revenue (oil sales plus forward
+    payoff), in $ millions?
+  answer: 7
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Hedged revenue \(= Q \times F_{0,T} = 100{,}000 \times 70 = \$7.0\text{M}\), regardless of \(S_T\).
+    Check: sales \(100{,}000 \times 55 = 5.5\text{M}\), forward \(100{,}000 \times (70 - 55) = 1.5\text{M}\), total
+    7.0M.
+  tags: [hedged-revenue]
+
+- id: forwards-futures-hedging-with-forwards-04
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Same producer (100,000 barrels, short forward at $70, spot at maturity $55). What is the payoff of the forward
+    contract alone, in $ millions?
+  answer: 1.5
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    \(100{,}000 \times (70 - 55) = \$1.5\text{M}\). The gain on the forward exactly offsets the lower revenue from
+    selling oil at $55 instead of $70.
+  tags: [hedged-revenue]
+
+- id: forwards-futures-hedging-with-forwards-05
+  type: group
+  difficulty: 2
+  prompt: |
+    An airline will buy 2 million gallons of jet fuel in three months and hedges fully with a long forward at $2.50 per
+    gallon. In three months, jet fuel trades at $1.80 per gallon.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the payoff on the forward, in $ millions (negative if a loss)?'
+      answer: -1.4
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(2{,}000{,}000 \times (1.80 - 2.50) = -\$1.4\text{M}\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the airline''s net fuel cost (spot purchase minus forward payoff), in $ millions (enter as a positive number)?'
+      answer: 5.0
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Spot purchase \(2\text{M} \times 1.80 = \$3.6\text{M}\), plus the forward loss of $1.4M, gives a net cost of
+        **$5.0M** \(= 2\text{M} \times 2.50\): the locked-in price. The forward "loss" is the upside (cheaper fuel)
+        the airline gave up for certainty.
+  tags: [hedged-cost]
+
+- id: forwards-futures-hedging-with-forwards-06
+  type: tf
+  difficulty: 3
+  prompt: |
+    Delta's large losses on its fuel hedges when oil prices collapsed in 2014–2015 show that hedging destroyed value
+    for Delta's shareholders.
+  answer: false
+  solution: |
+    False. The forward losses were offset by cheaper fuel, so Delta paid the cost it had locked in. A hedge is judged
+    *ex ante* by the risk it removes, not *ex post* by the forward's P&L. Had prices spiked, the same hedge would have
+    protected Delta. The lecture's annotation on the CEO's complaint: "Got it backwards!!" For an airline,
+    not hedging is the bet. What the hedge cost Delta was the **upside** of falling prices.
+  source: 'L16 s.52–53'
+  tags: [delta, concept]
+
+- id: forwards-futures-hedging-with-forwards-07
+  type: tf
+  difficulty: 1
+  prompt: |
+    A producer that fully hedges next year's output with short forwards has revenue that does not depend on next
+    year's spot price.
+  answer: true
+  solution: |
+    True. Revenue \(Q S_T\) plus forward \(Q(F_{0,T} - S_T)\) equals \(Q F_{0,T}\). The hedged line in L16 s.50 is
+    flat at $50. (This assumes the quantity \(Q\) is known. Only price risk is hedged.)
+  source: 'L16 s.50'
+  tags: [hedged-revenue]
+
+- id: forwards-futures-hedging-with-forwards-08
+  type: multi
+  difficulty: 3
+  prompt: |
+    Which of the following firms are **naturally short** the underlying named in parentheses, so that they would
+    hedge with a **long** forward? Select all that apply.
+  choices:
+    - 'An airline (jet fuel)'
+    - 'A US importer that must pay ¥500 million to a Japanese supplier in three months (yen)'
+    - 'A chocolate maker that buys cocoa beans (cocoa)'
+    - 'A gold-mining company (gold)'
+    - 'A US exporter that will receive €10 million from a customer (euro)'
+  answer: [0, 1, 2]
+  solution: |
+    Ask "am I hurt if the price rises?". Airlines, the yen-paying importer and the cocoa buyer are hurt by rising
+    prices: they are **short** and hedge with long forwards. The gold miner and the euro-receiving exporter are
+    hurt by *falling* prices: they are **long** and hedge with short forwards.
+  source: 'L16 s.49'
+  tags: [hedge-direction, exposure]
+
+- id: forwards-futures-hedging-with-forwards-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An oil producer will sell 1,000,000 barrels next year. It hedges **60%** of its production with short forwards at
+    $80 per barrel and leaves the rest unhedged. Next year the spot price is $60. What is its total revenue (oil
+    sales plus forward payoff), in $ millions?
+  answer: 72
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \[ Q[hF + (1-h)S_T] = 1{,}000{,}000 \times [0.6 \times 80 + 0.4 \times 60] = 48\text{M} + 24\text{M} = \$72\text{M} \]
+    Equivalently: sales \(1\text{M} \times 60 = 60\text{M}\) plus forward \(600{,}000 \times (80-60) = 12\text{M}\).
+    Unhedged it would be $60M, and fully hedged $80M.
+  source: 'L16 s.50 ("either fully or partially")'
+  tags: [partial-hedge]
+
+- id: forwards-futures-hedging-with-forwards-10
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A US exporter will receive €20 million in one year and hedges with a short euro forward at $1.12 per euro. How
+    many dollars does it lock in, in $ millions?
+  answer: 22.4
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    \(20\text{M} \times 1.12 = \$22.4\text{M}\), whatever the exchange rate is in a year.
+  tags: [fx-hedge]
+
+- id: forwards-futures-hedging-with-forwards-11
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A US retailer must pay ¥300 million to a Japanese supplier in three months. It fears the yen will strengthen
+    against the dollar. Which hedge is appropriate?
+  choices:
+    - 'A short forward on ¥300 million (agree to sell yen)'
+    - 'A long forward on ¥300 million (agree to buy yen at a fixed dollar price)'
+    - 'A long forward on $300 million worth of yen-denominated stocks'
+    - 'No hedge is possible for currency risk; only commodities can be hedged with forwards'
+  answer: 1
+  solution: |
+    The retailer will need yen, so it is **naturally short yen**: a stronger yen raises its dollar cost. A **long**
+    yen forward locks in the dollar price of the ¥300M. Selling yen forward would double the exposure.
+    Currency risk is one of the main natural exposures in L16 s.49 (multinationals), and FX is the risk firms most
+    often manage with derivatives.
+  source: 'L16 s.49'
+  tags: [fx-hedge, hedge-direction]
+
+- id: forwards-futures-hedging-with-forwards-12
+  type: group
+  difficulty: 3
+  prompt: |
+    A gold miner will produce 50,000 ounces in one year at a cost of $1,700 per ounce (known, paid at year-end). It
+    has a $12 million debt payment due at the same time. Gold trades at $1,900 today, the one-year risk-free rate is
+    5%, and there are no storage costs. The miner considers hedging its entire output with one-year forwards at the
+    no-arbitrage price.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage one-year forward price, in $ per ounce?'
+      answer: 1995
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(F_{0,1} = 1{,}900 \times 1.05 = \$1{,}995\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What revenue does the miner lock in with a full hedge, in $ millions?'
+      answer: 99.75
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Short forward on 50,000 oz: revenue \(= 50{,}000 \times 1{,}995 = \$99.75\text{M}\), regardless of the gold price.
+    - type: numeric
+      difficulty: 3
+      prompt: 'If gold ends the year at $1,600, what is the **hedged** operating profit (revenue minus production cost), in $ millions?'
+      answer: 14.75
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Production cost \(= 50{,}000 \times 1{,}700 = \$85\text{M}\). Hedged profit \(= 99.75 - 85 = \$14.75\text{M}\),
+        the same at any gold price. Unhedged at $1,600: revenue \(50{,}000 \times 1{,}600 = 80\text{M}\), profit
+        \(-\$5\text{M}\).
+    - type: tf
+      difficulty: 3
+      prompt: |
+        With the full hedge the miner's operating profit covers the $12 million debt payment at every gold price,
+        whereas unhedged it cannot cover the payment from operations if gold ends at $1,600.
+      answer: true
+      solution: |
+        True. Hedged profit is $14.75M in every state, above the $12M due. Unhedged at $1,600 the operating profit
+        is −$5M, which could mean financial distress. This is the lecture's rationale for hedging (lower the
+        probability of distress), and it is why hedging can create value when distress is costly.
+  source: 'Combines L16 s.29 and s.50'
+  tags: [hedged-revenue, distress]
+
+- id: forwards-futures-hedging-with-forwards-13
+  type: open
+  difficulty: 2
+  prompt: |
+    In 2016 Delta's CEO said about fuel hedging: "We've been burned [by hedging]… I don't get paid to make those types
+    of bets." The lecture annotates this as "Got it backwards!!". Explain why.
+  solution: |
+    Model answer:
+    - An airline is **naturally short fuel**: higher fuel prices directly cut its profits. **Not hedging is the
+      bet**, an implicit wager that fuel will not rise.
+    - A long forward offsets that exposure. Hedged fuel cost is fixed at \(F_{0,T}\). The derivative **removes**
+      speculation (L16 s.51: "using derivatives reduces speculation in this case!").
+    - The forward losses in 2014–2015 were offset by cheaper physical fuel. Delta paid what it locked in. Judging a
+      hedge by its ex-post P&L confuses the hedge with a bet.
+    - What Delta gave up was the **upside** of falling prices, an inherent feature of forwards (they cap both
+      sides). If keeping that upside matters, the tool is an **option**, not a forward.
+  source: 'L16 s.51–53'
+  tags: [delta, concept]
+
+- id: forwards-futures-hedging-with-forwards-14
+  type: tf
+  difficulty: 2
+  prompt: |
+    By the lecture's logic, an airline that chooses not to hedge its fuel purchases is effectively taking a bet on
+    future fuel prices.
+  answer: true
+  solution: |
+    True. "Not hedging = accepting exposure to the volatility of the underlying asset your firm is exposed to (on top
+    of all the other risks it faces!)" (L16 s.49). The unhedged airline is short fuel and wins only if prices fall.
+    That is the point behind "Got it backwards!!".
+  source: 'L16 s.49, 53'
+  tags: [delta, concept]
+
+- id: forwards-futures-hedging-with-forwards-15
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An oil producer selling 100,000 barrels mistakenly enters a **long** forward on 100,000 barrels at $70 instead of a
+    short one. If the spot price at maturity is $55, what is its total revenue (oil sales plus forward payoff), in
+    $ millions?
+  answer: 4.0
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Sales: \(100{,}000 \times 55 = 5.5\text{M}\). Long forward: \(100{,}000 \times (55 - 70) = -1.5\text{M}\).
+    Total **$4.0M**, versus $5.5M unhedged and $7.0M correctly hedged. The wrong-way position **doubles** the
+    exposure: revenue \(= Q(2S_T - F)\).
+  tags: [hedge-direction]
+
+- id: forwards-futures-hedging-with-forwards-16
+  type: tf
+  difficulty: 1
+  prompt: |
+    Hedging with a forward contract protects a firm against unfavorable price moves while letting it keep the benefit
+    of favorable price moves.
+  answer: false
+  solution: |
+    False. Forward and futures contracts "cap both the downside and the upside" (L16 s.54). The hedged position is
+    flat at \(F_{0,T}\). Keeping the upside while removing the downside requires an **option**, which comes at a
+    price (the premium).
+  source: 'L16 s.50, 54'
+  tags: [upside]
+
+- id: forwards-futures-hedging-with-forwards-17
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An airline wants protection against **high** fuel prices but still wants to benefit if fuel prices **fall**. Which
+    kind of contract, previewed at the end of the lecture, does this?
+  choices:
+    - 'A long forward'
+    - 'A short forward'
+    - 'An option giving the right, but not the obligation, to buy fuel at a set price'
+    - 'A futures contract instead of a forward, because futures are marked to market'
+  answer: 2
+  solution: |
+    A long forward fixes the cost (removing the benefit of falling prices). A short forward increases the exposure.
+    A futures contract is economically a forward, and marking to market does not change the payoff profile.
+    The **option to buy** (a call option) caps the cost but can be left unused if prices fall (L16 s.53). The next
+    chapter covers it.
+  source: 'L16 s.53'
+  tags: [upside, options-preview]
+
+- id: forwards-futures-hedging-with-forwards-18
+  type: group
+  difficulty: 2
+  prompt: |
+    An airline will buy 1 million barrels of oil (equivalent) in one year and hedges fully with a long forward at
+    \(F_{0,T} = \$50\) per barrel, as in the lecture's example. Answer in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'If oil ends at $65, what is the forward payoff? (in $M)'
+      answer: 15
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(1\text{M} \times (65 - 50) = \$15\text{M}\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If oil ends at $65, what is the airline''s net fuel cost (enter as a positive number)? (in $M)'
+      answer: 50
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Spot purchase $65M minus the forward gain of $15M gives **$50M**: "guaranteed cost of $50 per barrel"
+        (L16 s.51).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If oil ends at $42, what is the forward payoff? (in $M, negative if a loss)'
+      answer: -8
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(1\text{M} \times (42 - 50) = -\$8\text{M}\). Net fuel cost is still \(42 + 8 = \$50\text{M}\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'In which scenario would the airline''s CEO be tempted to say "hedging burned us", and is that a fair judgment?'
+      choices:
+        - 'At $65; fair, because the forward paid off'
+        - 'At $42; fair, because the airline lost $8M'
+        - 'At $42; not fair, because the $8M forward loss is offset by $8M of cheaper fuel and the cost was locked as intended'
+        - 'At $65; not fair, because the forward should have been short'
+      answer: 2
+      solution: |
+        At $42 the forward shows an $8M loss, the Delta situation. But the airline's **net** cost is the $50M it
+        chose to lock in. It gave up the upside of cheap fuel in exchange for protection against expensive fuel. The
+        hedge did its job.
+  source: 'L16 s.51–53; L20 s.35'
+  tags: [hedged-cost, delta]
+
+- id: forwards-futures-hedging-with-forwards-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    *(Optional appendix material.)* Which statement about swaps matches the lecture's brief primer?
+  choices:
+    - 'A swap is a single forward contract on an interest rate'
+    - 'A swap is equivalent to a series of forward contracts; in an interest-rate swap the buyer pays a fixed rate times the notional and receives a floating rate times the notional each period'
+    - 'In an interest-rate swap the full notional amount is exchanged every period'
+    - 'Swaps are exchange-traded futures with daily marking to market'
+  answer: 1
+  solution: |
+    L16 s.56: a swap exchanges a **series** of cash flows at prespecified prices and times (a series of forwards).
+    Interest-rate swap: pay \(r_{\text{fixed}} \times N\), receive \(r_{\text{floating}} \times N\) per period. Only
+    the interest amounts are exchanged, not the notional. A holder of a fixed-rate bond can use one to swap fixed
+    for floating.
+  source: 'L16 s.56 (optional)'
+  tags: [optional, swaps]

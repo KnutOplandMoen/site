@@ -1,0 +1,367 @@
+- id: option-pricing-binomial-one-period-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock will be worth either $60 or $40 next period. A call on the stock has strike $45. How many shares
+    (\(a\), the delta) are in the portfolio that replicates **one** call? Answer to 2 decimals.
+  answer: 0.75
+  tol: 0.005
+  solution: |
+    \(C_u = 60 - 45 = 15\), \(C_d = \max(40 - 45, 0) = 0\).
+    \[ a = \Delta = \frac{C_u - C_d}{S_u - S_d} = \frac{15 - 0}{60 - 40} = 0.75. \]
+  tags: [binomial, delta]
+
+- id: option-pricing-binomial-one-period-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A market maker has just **written** (sold) a call and wants to hedge it in a one-period binomial model in which the
+    call's delta is \(\Delta = 0.6\) and the replicating bond position is \(b = -40\). What should she do?
+  choices:
+    - 'Short 0.6 shares and lend $40'
+    - 'Buy 0.6 shares, financed by the premium plus $40 of borrowing'
+    - 'Buy 1 share and borrow $40'
+    - 'Buy a put with the same strike'
+  answer: 1
+  solution: |
+    Having sold the call, she must hold the call's **replicating portfolio**: \(a = 0.6\) shares and \(b = -40\)
+    (borrow \$40). The premium she received plus the borrowed \$40 pays exactly for the 0.6 shares, since
+    \(C_0 = 0.6\,S_0 - 40\). Shorting shares would double her exposure; buying a put does not offset a short call
+    (it is a different payoff).
+  source: 'L18 s.28–29'
+  tags: [binomial, delta-hedging]
+
+- id: option-pricing-binomial-one-period-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stock trades at $25. Next period it will be $35 or $20. The risk-free rate is 4% per period. Using replication,
+    price a European call with strike $30 expiring next period. Answer in dollars.
+  answer: 1.9231
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \(C_u = 5\), \(C_d = 0\). \(a = 5/(35 - 20) = 0.3333\).
+    \(b = (0 - 0.3333 \times 20)/1.04 = -6.410\).
+    \(C_0 = 0.3333 \times 25 - 6.410 = 8.333 - 6.410 = \$1.92\).
+  tags: [binomial, replication]
+
+- id: option-pricing-binomial-one-period-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Same tree as before: \(S_0 = \$25\), \(S_u = \$35\), \(S_d = \$20\), \(r = 4\%\). Price the European **put** with strike
+    $30 by replication. Answer in dollars.
+  answer: 5.7692
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \(P_u = 0\), \(P_d = 10\). \(a = (0 - 10)/(35 - 20) = -0.6667\).
+    \(b = (0 + 0.6667 \times 35)/1.04 = 22.436\).
+    \(P_0 = -0.6667 \times 25 + 22.436 = -16.667 + 22.436 = \$5.77\).
+    Parity check: \(1.923 + 30/1.04 - 25 = 1.923 + 28.846 - 25 = 5.769\) ✓.
+  tags: [binomial, put]
+
+- id: option-pricing-binomial-one-period-05
+  type: group
+  difficulty: 2
+  prompt: |
+    You are a market maker. A client buys **100** one-period European calls from you. The stock trades at $100 and
+    will be worth $120 or $90 next period; the strike is $100 and the risk-free rate is 5% per period.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the fair price of **one** call? Answer in dollars.'
+      answer: 9.5238
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(C_u = 20\), \(C_d = 0\); \(a = 20/30 = 0.6667\); \(b = (0 - 0.6667 \times 90)/1.05 = -57.14\).
+        \(C_0 = 66.67 - 57.14 = \$9.52\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'How many shares must you buy to hedge the 100 calls?'
+      answer: 66.6667
+      unit: 'shares'
+      tol: 0.05
+      solution: |
+        \(100 \times \Delta = 100 \times 0.6667 = 66.67\) shares.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much must you borrow today (in total, for the 100 calls)? Answer in dollars.'
+      answer: 5714.29
+      unit: '$'
+      tol: 1
+      solution: |
+        \(100 \times 57.14 = \$5{,}714.29\). The shares cost \(66.67 \times 100 = \$6{,}666.67\), financed by the
+        \$952.38 premium plus the \$5,714.29 loan.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If you charge the client $10.50 per call and hedge as above, what is your riskless profit today (total)? Answer in dollars.'
+      answer: 97.619
+      unit: '$'
+      tol: 0.5
+      solution: |
+        The hedge costs \$9.5238 per call; you receive \$10.50. Profit \(= 100 \times (10.50 - 9.5238) = \$97.62\),
+        locked in whatever the stock does, because the hedge pays exactly what you owe in both states.
+  source: 'Market-maker logic of L18 s.28–29'
+  tags: [binomial, delta-hedging]
+
+- id: option-pricing-binomial-one-period-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    In the one-period binomial model, if analysts revise the probability of an up move from 50% to 80% while the
+    stock price today, \(S_u\), \(S_d\), \(r\) and \(K\) stay the same, the call price rises.
+  answer: false
+  solution: |
+    False. The call is priced by replication: \(a\) and \(b\) depend only on \(S_u, S_d, C_u, C_d\) and \(r\), and
+    \(C_0 = aS_0 + b\). Probabilities never enter; whatever investors believe is already reflected in \(S_0\). If
+    \(S_0\) is held fixed, the call price cannot change.
+  source: 'L18 s.21, s.38'
+  tags: [binomial, inputs]
+
+- id: option-pricing-binomial-one-period-07
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the Intel example the replicating portfolio of the call is \(a = 0.5\), \(b = -11.36\) (with \(B_0 = \$1\)).
+    What does \(b = -11.36\) mean?
+  choices:
+    - 'Sell 11.36 shares of Intel'
+    - 'Borrow $11.36 at the risk-free rate today and repay $12.50 next period'
+    - 'Lend $11.36 at the risk-free rate today'
+    - 'The call is worth $11.36 less than the stock'
+  answer: 1
+  solution: |
+    \(b\) is the number of \$1 bonds. A negative number means you are short bonds, i.e. you borrow \$11.36 today and repay
+    \(11.36 \times 1.1 = \$12.50\) in either state. Lending would be \(b > 0\) (as for a put).
+  source: 'L18 s.25–27'
+  tags: [binomial, replication]
+
+- id: option-pricing-binomial-one-period-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A one-period binomial model has \(S_0 = \$100\), \(u = 1.2\), \(d = 0.9\), but the risk-free rate is 25% per period.
+    Which statement is correct?
+  choices:
+    - 'The model is fine; just use the replication formulas.'
+    - 'There is an arbitrage: short the stock and invest the proceeds in the risk-free bond.'
+    - 'There is an arbitrage: borrow at 25% and buy the stock.'
+    - 'Calls are worth zero, but there is no arbitrage.'
+  answer: 1
+  solution: |
+    No arbitrage requires \(d < 1 + r < u\); here \(1 + r = 1.25 > u = 1.2\). Shorting one share (+\$100) and investing
+    in the bond gives \$125 next period, enough to buy back the share at \$120 or \$90: a riskless profit of at least \$5
+    with zero initial investment. Borrowing to buy the stock is the arbitrage when \(1 + r < d\).
+  source: 'L18 s.20'
+  tags: [binomial, no-arbitrage]
+
+- id: option-pricing-binomial-one-period-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    In a one-period binomial model, the delta of a European call is always between 0 and 1.
+  answer: true
+  solution: |
+    True. \(\Delta = (C_u - C_d)/(S_u - S_d)\). Because the call payoff \(\max(S - K, 0)\) never rises by more than the
+    stock and never falls when the stock rises, \(0 \le C_u - C_d \le S_u - S_d\). Delta is 0 if the call is out of the
+    money in both states and 1 if it is in the money in both states.
+  tags: [binomial, delta]
+
+- id: option-pricing-binomial-one-period-10
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $50 and will be worth $60 or $45 next period. The risk-free rate is 4% per period. Price a
+    one-period European call with strike $40. Answer in dollars.
+  answer: 11.5385
+  unit: '$'
+  tol: 0.01
+  solution: |
+    The call is in the money in **both** states: \(C_u = 20\), \(C_d = 5\).
+    \(a = (20 - 5)/(60 - 45) = 1\), \(b = (5 - 1 \times 45)/1.04 = -38.46\).
+    \(C_0 = 50 - 38.46 = \$11.54\). With \(\Delta = 1\) the call is just "stock minus a bond paying \(K\)":
+    \(C_0 = S_0 - K/(1+r) = 50 - 40/1.04\).
+  tags: [binomial, replication]
+
+- id: option-pricing-binomial-one-period-11
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which inputs do you need to price a European call in the one-period binomial model? Select all that apply.
+  choices:
+    - 'The current stock price \(S_0\)'
+    - 'The two possible stock prices next period, \(S_u\) and \(S_d\)'
+    - 'The risk-free rate \(r\)'
+    - 'The strike \(K\)'
+    - 'The probability of an up move'
+    - 'The expected return on the stock'
+    - 'Investors'' risk aversion'
+  answer: [0, 1, 2, 3]
+  solution: |
+    Replication uses only \(S_0\), \(S_u\), \(S_d\) (which reflect volatility), \(r\) and \(K\) (plus the maturity,
+    which is one period here). The lecture's slide "What is (not) needed" lists probabilities, expected returns and
+    attitudes toward risk as **not** needed.
+  source: 'L18 s.21, s.38'
+  tags: [binomial, inputs]
+
+- id: option-pricing-binomial-one-period-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In a one-period binomial tree, a European call with strike $55 has delta 0.6. What is the delta of the European
+    put with the same strike and maturity, in the same tree? Answer to 2 decimals (include the sign).
+  answer: -0.4
+  tol: 0.005
+  solution: |
+    \(C_u - P_u = S_u - K\) and \(C_d - P_d = S_d - K\) (parity at maturity), so
+    \((C_u - C_d) - (P_u - P_d) = S_u - S_d\), i.e. \(\Delta_{\text{call}} - \Delta_{\text{put}} = 1\).
+    \(\Delta_{\text{put}} = 0.6 - 1 = -0.4\).
+  tags: [binomial, delta, put-call-parity]
+
+- id: option-pricing-binomial-one-period-13
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $80 and will be worth $100 or $64 next period; the risk-free rate is 5% per period. A "digital"
+    contract pays **$10 if the stock goes up and nothing if it goes down**. What is it worth today? Answer in dollars.
+  answer: 5.291
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Replication works for **any** payoff. \(a = (10 - 0)/(100 - 64) = 0.2778\);
+    \(b = (0 - 0.2778 \times 64)/1.05 = -16.93\).
+    Value \(= 0.2778 \times 80 - 16.93 = 22.22 - 16.93 = \$5.29\).
+  tags: [binomial, replication]
+
+- id: option-pricing-binomial-one-period-14
+  type: open
+  difficulty: 2
+  prompt: |
+    Two analysts agree on Intel's price today (\$50), on the two possible prices next period (\$75 or \$25) and on the
+    interest rate, but one thinks an up move has probability 90% and the other 20%. Explain why they must nevertheless
+    agree on the price of the call, and why this is not a contradiction.
+  solution: |
+    - The call can be replicated by \(a = 0.5\) shares and \(b = -11.36\) bonds, which pay exactly \(C_u\) and \(C_d\)
+      in each state. By no arbitrage the call costs \(0.5 \times 50 - 11.36 = \$13.64\), whatever the probabilities.
+    - If either analyst quoted another price, the other could arbitrage (buy the cheaper of call and replicating
+      portfolio, sell the dearer) and earn a riskless profit.
+    - No contradiction: probabilities and risk preferences matter for the *stock* price \(S_0\), which is taken as given.
+      The option is priced **relative** to the stock and the bond; beliefs enter only through \(S_0\).
+  source: 'L18 s.21, s.38'
+  tags: [binomial, inputs]
+
+- id: option-pricing-binomial-one-period-15
+  type: group
+  difficulty: 3
+  prompt: |
+    A stock trades at $80 and will be worth $100 or $68 next period. The risk-free rate is 4% per period. A one-period
+    European call with strike $85 is quoted in the market at **$6.00**.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the call''s value according to the binomial model? Answer in dollars.'
+      answer: 6.851
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(C_u = 15\), \(C_d = 0\); \(a = 15/32 = 0.46875\); \(b = (0 - 0.46875 \times 68)/1.04 = -30.649\).
+        \(C_0 = 0.46875 \times 80 - 30.649 = 37.50 - 30.649 = \$6.85\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which strategy earns an arbitrage profit?'
+      choices:
+        - 'Write the call, buy 0.469 shares and borrow $30.65'
+        - 'Buy the call, short-sell 0.469 shares and lend $30.65'
+        - 'Buy the call and borrow $30.65'
+        - 'Buy the call only, because it is cheap'
+      answer: 1
+      solution: |
+        The call is cheap (\$6.00 < \$6.85). Buy it and **sell** its replicating portfolio: short 0.469 shares
+        (+\$37.50) and lend \$30.65 (−\$30.65). Next period the short replicating portfolio exactly offsets the call's
+        payoff. Buying the call alone is a bet, not an arbitrage.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the arbitrage profit today, per call? Answer in dollars.'
+      answer: 0.851
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Cash today: \(-6.00 + 37.50 - 30.65 = +\$0.85\) (= \(6.851 - 6.00\)). Next period the net payoff is 0 in
+        both states: up \(15 - 0.46875 \times 100 + 30.649 \times 1.04 = 15 - 46.875 + 31.875 = 0\); down
+        \(0 - 31.875 + 31.875 = 0\).
+  tags: [binomial, arbitrage]
+
+- id: option-pricing-binomial-one-period-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    The replicating portfolio of a European put in the binomial model consists of a short position in the stock and
+    lending at the risk-free rate.
+  answer: true
+  solution: |
+    True. The put pays more in the down state than in the up state, so \(a = (P_u - P_d)/(S_u - S_d) \le 0\) (short
+    stock). To give a non-negative payoff despite the short stock, the portfolio must hold bonds: \(b > 0\) (lend). In
+    the Intel example: \(a = -0.5\), \(b = +34.09\).
+  tags: [binomial, put]
+
+- id: option-pricing-binomial-one-period-17
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Redo the lecture's Intel example (\(S_0 = 50\), \(S_u = 75\), \(S_d = 25\), \(K = 50\)) but with a risk-free rate of
+    **0%** instead of 10%. What is the call price? Answer in dollars.
+  answer: 12.5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \(a = 25/50 = 0.5\) (unchanged); \(b = (0 - 0.5 \times 25)/1.0 = -12.5\).
+    \(C_0 = 25 - 12.5 = \$12.50\), lower than \$13.64 at 10%. A higher interest rate makes the borrowing in the
+    replicating portfolio cheaper in present-value terms, so the call is worth more.
+  tags: [binomial, inputs]
+
+- id: option-pricing-binomial-one-period-18
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Keep Intel at \(S_0 = 50\), \(K = 50\), \(r = 10\%\), but suppose the stock is **less volatile**: next period it is
+    worth $60 or $40. What is the call price now? Answer in dollars.
+  answer: 6.8182
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \(C_u = 10\), \(C_d = 0\); \(a = 10/20 = 0.5\); \(b = (0 - 0.5 \times 40)/1.1 = -18.18\).
+    \(C_0 = 25 - 18.18 = \$6.82\), roughly half of the \$13.64 with the \$75/\$25 tree. Less volatility means a
+    smaller upside for the call, while the downside is still capped at zero.
+  tags: [binomial, volatility]
+
+- id: option-pricing-binomial-one-period-19
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stock trades at $60 and will be worth $72 or $48 next period; \(r = 3\%\) per period. For a European put with
+    strike $66, how much must the replicating portfolio **lend** today (the value of \(b\))? Answer in dollars.
+  answer: 52.4272
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \(P_u = 0\), \(P_d = 18\); \(a = (0 - 18)/(72 - 48) = -0.75\).
+    \(b = (P_u - a S_u)/1.03 = (0 + 0.75 \times 72)/1.03 = 54/1.03 = \$52.43\) (lend).
+    Put value: \(-0.75 \times 60 + 52.43 = \$7.43\).
+  tags: [binomial, put]
+
+- id: option-pricing-binomial-one-period-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    A market maker who writes a call and delta-hedges it in the one-period binomial model must put up some of her own
+    capital in addition to the option premium, because the hedge requires buying shares.
+  answer: false
+  solution: |
+    False. The replicating portfolio costs exactly \(aS_0 + b = C_0\): the premium plus the borrowing \(|b|\) pays for the
+    \(a\) shares. In the Intel case, \$13.64 premium + \$11.36 borrowed = \$25 = ½ share. The lecture stresses that the
+    hedge needs no additional capital — it is the market maker's "production process".
+  source: 'L18 s.29'
+  tags: [binomial, delta-hedging]

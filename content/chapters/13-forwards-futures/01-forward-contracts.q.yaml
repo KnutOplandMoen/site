@@ -1,0 +1,359 @@
+- id: forwards-futures-forward-contracts-01
+  type: tf
+  difficulty: 1
+  prompt: |
+    When a forward contract is signed, the long side pays the forward price \(F_{0,T}\) to the short side.
+  answer: false
+  solution: |
+    False. No money changes hands at initiation, because a forward has zero value when it is signed. The forward
+    price \(F_{0,T}\) is the delivery price paid **at maturity \(T\)**, in exchange for the asset (or settled in cash
+    as the difference \(S_T - F_{0,T}\)).
+  source: 'L16 s.24'
+  tags: [definition]
+
+- id: forwards-futures-forward-contracts-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You are **short** a forward on one barrel of oil with forward price \(F_{0,T} = \$50\). At maturity the spot
+    price is \(S_T = \$58\). What is your payoff (in $, negative if a loss)?
+  answer: -8
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Short payoff \(= F_{0,T} - S_T = 50 - 58 = -\$8\). You must deliver a barrel worth $58 and receive only $50.
+    The long on the other side gains +$8.
+  source: 'Like L16 s.26'
+  tags: [payoff]
+
+- id: forwards-futures-forward-contracts-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A wheat farmer is short a forward on 5,000 bushels at \(F_{0,T} = \$6.20\) per bushel. At delivery the spot price
+    is $5.75 per bushel. What is the farmer's payoff on the forward, in $?
+  answer: 2250
+  unit: '$'
+  tol: 1
+  solution: |
+    \[ N(F_{0,T} - S_T) = 5{,}000 \times (6.20 - 5.75) = 5{,}000 \times 0.45 = \$2{,}250 \]
+    The price fell below the agreed price, so the short (seller) gains.
+  tags: [payoff]
+
+- id: forwards-futures-forward-contracts-04
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which description fits the payoff diagram of a **long** forward (payoff at \(T\) on the vertical axis, underlying
+    price at \(T\) on the horizontal axis)?
+  choices:
+    - 'A horizontal line at zero up to \(F_{0,T}\), then a line rising with slope +1'
+    - 'A straight line with slope −1 that crosses zero at \(F_{0,T}\)'
+    - 'A straight line with slope +1 that crosses zero at \(F_{0,T}\)'
+    - 'A straight line with slope +1 that crosses zero at \(S_0\), today''s spot price'
+  answer: 2
+  solution: |
+    The long payoff is \(S_T - F_{0,T}\): slope +1, equal to zero where \(S_T = F_{0,T}\), and negative below it.
+    - The "flat then rising" shape is a **call option** (a right, not an obligation). A forward has no floor.
+    - Slope −1 is the **short** forward.
+    - The break-even is the forward price, not today's spot price \(S_0\). The two differ (see
+      [Forward pricing](../forward-pricing/)).
+  source: 'L16 s.25; L20 s.34'
+  tags: [payoff, diagram]
+
+- id: forwards-futures-forward-contracts-05
+  type: tf
+  difficulty: 1
+  prompt: |
+    A long forward gives its holder the right, but not the obligation, to buy the underlying at \(F_{0,T}\).
+  answer: false
+  solution: |
+    False. A forward is an **obligation** for both sides (L16 s.24 circles the word). The long must buy at
+    \(F_{0,T}\) even when \(S_T < F_{0,T}\), so the payoff can be negative. A *right* without obligation is an
+    option, the subject of the next chapter.
+  source: 'L16 s.24, 53'
+  tags: [definition]
+
+- id: forwards-futures-forward-contracts-06
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An airline and an oil producer sign an OTC forward on 1 million barrels at $70. Over the next months the oil
+    price shoots up to $110. Which statement about counterparty risk is correct?
+  choices:
+    - 'The airline (long) now bears most of the counterparty risk, because the producer owes it about $40 million at maturity.'
+    - 'The producer (short) now bears most of the counterparty risk, because it is losing money on the contract.'
+    - 'Neither side bears counterparty risk, because no money was paid when the forward was signed.'
+    - 'Both sides bear equal counterparty risk regardless of how the price moves.'
+  answer: 0
+  solution: |
+    The side that is **owed** money bears the risk that the other side fails to pay. At $110 the short owes
+    \(1\text{M} \times (110 - 70) = \$40\text{M}\) to the long, so the **airline (long)** is exposed to the
+    producer's default.
+    - The losing side does not bear the risk. It *is* the risk.
+    - "No money paid upfront" is precisely why exposure builds up: the whole gain is still an unpaid promise.
+    - The risk is not symmetric: it shifts to whichever side the price moves in favor of.
+  source: 'L16 s.24, 45'
+  tags: [counterparty-risk]
+
+- id: forwards-futures-forward-contracts-07
+  type: tf
+  difficulty: 1
+  prompt: |
+    For a forward contract, the long's payoff plus the short's payoff equals zero for every possible spot price at
+    maturity.
+  answer: true
+  solution: |
+    True. \((S_T - F_{0,T}) + (F_{0,T} - S_T) = 0\). A forward is a **zero-sum** contract. It transfers price risk
+    from one party to the other and creates no value by itself.
+  tags: [payoff]
+
+- id: forwards-futures-forward-contracts-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A wire manufacturer goes long a forward on 25,000 pounds of copper at $4.10 per pound. At maturity, copper trades
+    at $3.86 per pound. What is the manufacturer's payoff on the forward, in $ (negative if a loss)?
+  answer: -6000
+  unit: '$'
+  tol: 1
+  solution: |
+    \[ N(S_T - F_{0,T}) = 25{,}000 \times (3.86 - 4.10) = 25{,}000 \times (-0.24) = -\$6{,}000 \]
+    The long must pay $4.10 for copper that is worth $3.86. (If the manufacturer needs the copper anyway, its all-in
+    cost is still $4.10/lb, the locked-in price.)
+  tags: [payoff]
+
+- id: forwards-futures-forward-contracts-09
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following are features of a **forward** contract as described in the lecture? Select all that apply.
+  choices:
+    - 'No premium is paid when the contract is signed'
+    - 'It is a customized bilateral contract traded over the counter'
+    - 'It obliges both parties to trade at the agreed price on the agreed date'
+    - 'It is guaranteed by a clearing house'
+    - 'Gains and losses are settled every day (marked to market)'
+  answer: [0, 1, 2]
+  solution: |
+    Forwards: no upfront payment, customized OTC contract, obligation for both sides (L16 s.24). That is why they are
+    **illiquid** and carry **counterparty risk**.
+    The clearing-house guarantee and daily marking to market are features of **futures** (L16 s.46). They are the
+    reason futures have almost no counterparty risk.
+  source: 'L16 s.24, 46'
+  tags: [definition, futures-vs-forwards]
+
+- id: forwards-futures-forward-contracts-10
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The short side of a cash-settled forward on 1,000 barrels with \(F_{0,T} = \$75\) **receives** $6,500 at
+    maturity. What was the spot price \(S_T\) at maturity, in $ per barrel?
+  answer: 68.5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Short payoff \(= 1{,}000 \times (75 - S_T) = 6{,}500 \Rightarrow 75 - S_T = 6.5 \Rightarrow S_T = \$68.50\).
+    The short gains only if the price ends **below** the forward price.
+  tags: [payoff]
+
+- id: forwards-futures-forward-contracts-11
+  type: tf
+  difficulty: 1
+  prompt: |
+    Because a forward contract requires no money down, it exposes its holder to no risk until the delivery date.
+  answer: false
+  solution: |
+    False. The holder is exposed from day one: each $1 move in the underlying changes what the long will gain or
+    lose at \(T\) by $1 per unit. The lecture: "With a handshake I created massive exposure to the underlying
+    asset!" No money down means the exposure is **fully leveraged**, not that it is riskless.
+  source: 'L16 s.25; L20 s.34'
+  tags: [definition, leverage]
+
+- id: forwards-futures-forward-contracts-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Consider forwards on one share of a stock with \(F_{0,T} = \$50\). What is the maximum possible **loss** at
+    maturity for the long, and for the short?
+  choices:
+    - 'Long: $50; short: $50'
+    - 'Long: $50; short: unlimited'
+    - 'Long: unlimited; short: $50'
+    - 'Long: $0, since the long can refuse to buy; short: unlimited'
+  answer: 1
+  solution: |
+    - Long payoff \(S_T - 50\): the worst case is \(S_T = 0\), a loss of **$50**.
+    - Short payoff \(50 - S_T\): \(S_T\) has no upper bound, so the short's loss is **unlimited**.
+
+    The long cannot refuse to buy, because a forward is an obligation and not an option. So the last choice is
+    wrong. The diagrams are symmetric in slope, but prices are bounded below by zero and not bounded above.
+  tags: [payoff]
+
+- id: forwards-futures-forward-contracts-13
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An investor is long forwards on 200 shares of a stock with forward price $40 per share. What is the largest
+    possible loss on this position at maturity, in $?
+  answer: 8000
+  unit: '$'
+  tol: 1
+  solution: |
+    The worst case is \(S_T = 0\): \(200 \times (0 - 40) = -\$8{,}000\), so the maximum loss is **$8,000**.
+  tags: [payoff]
+
+- id: forwards-futures-forward-contracts-14
+  type: group
+  difficulty: 3
+  prompt: |
+    A trader holds several forwards on the same stock, all maturing on the same date:
+
+    - **long** 3 forwards (one share each) with forward price $100, and
+    - **short** 1 forward (one share) with forward price $110.
+
+    All payoffs are at maturity, in $.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the total payoff if \(S_T = \$90\)?'
+      answer: -10
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(3(90 - 100) + (110 - 90) = -30 + 20 = -\$10\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the total payoff if \(S_T = \$130\)?'
+      answer: 70
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(3(130 - 100) + (110 - 130) = 90 - 20 = \$70\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'By how many dollars does the total payoff change when \(S_T\) rises by $1 (the slope of the payoff line)?'
+      answer: 2
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Each long contributes slope +1 and each short −1: \(3 \times (+1) + 1 \times (-1) = +2\). The trader is
+        effectively long 2 units of the stock.
+    - type: numeric
+      difficulty: 3
+      prompt: 'At what spot price \(S_T\) is the total payoff exactly zero? (in $)'
+      answer: 95
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(3(S_T - 100) + (110 - S_T) = 2S_T - 190 = 0 \Rightarrow S_T = \$95\).
+        Check: \(3(-5) + 15 = 0\). ✓
+  tags: [payoff, portfolio]
+
+- id: forwards-futures-forward-contracts-15
+  type: group
+  difficulty: 2
+  prompt: |
+    A flour miller is long and a farmer is short a forward on 10,000 bushels of wheat at \(F_{0,T} = \$6.00\) per
+    bushel. At maturity the spot price is $6.80 per bushel.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'With physical delivery, what is the value of the miller''s gain on the contract (wheat received minus price paid), in $?'
+      answer: 8000
+      unit: '$'
+      tol: 1
+      solution: |
+        The miller pays \(10{,}000 \times 6.00 = \$60{,}000\) for wheat worth \(10{,}000 \times 6.80 = \$68{,}000\):
+        a gain of \(10{,}000 \times (6.80 - 6.00) = \$8{,}000\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'If the contract is instead **cash-settled**, which payment is made at maturity?'
+      choices:
+        - 'The miller pays the farmer $8,000'
+        - 'The farmer pays the miller $8,000'
+        - 'The farmer pays the miller $68,000'
+        - 'No payment: cash settlement only applies if the price falls'
+      answer: 1
+      solution: |
+        In cash settlement the losing side pays the difference. The short (farmer) owes
+        \(10{,}000 \times (6.80 - 6.00) = \$8{,}000\) to the long (miller). Each side then trades the physical wheat
+        in the spot market if it wants to.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        Under cash settlement, a miller who still buys her wheat in the spot market at maturity ends up paying a net
+        $60,000 for 10,000 bushels, exactly as with physical delivery.
+      answer: true
+      solution: |
+        True. She pays $68,000 in the spot market and receives $8,000 from the forward. The net is $60,000, i.e.
+        the locked-in $6.00 per bushel. Cash and physical settlement have the same economics. Only the logistics
+        differ.
+  tags: [payoff, settlement]
+
+- id: forwards-futures-forward-contracts-16
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain in your own words why the payoff of a long forward at maturity is \(S_T - F_{0,T}\), and what the
+    lecture means when it calls this payoff "symmetric".
+  solution: |
+    Model answer:
+    - At \(T\) the long is **obliged** to pay \(F_{0,T}\) for an asset that is then worth \(S_T\). She could resell
+      it immediately at \(S_T\), so her gain is \(S_T - F_{0,T}\) (negative if \(S_T < F_{0,T}\)). Nothing was
+      paid at time 0, so this is also her profit.
+    - **Symmetric**: the payoff is a straight line with slope +1 through \(F_{0,T}\). A price $x above \(F_{0,T}\)
+      gives a gain of $x and a price $x below gives a loss of $x. There is no floor or cap, unlike an option, whose
+      payoff is "kinked".
+    - The short's payoff is the mirror image, \(F_{0,T} - S_T\). The contract is zero-sum.
+  source: 'L16 s.25–26; L20 s.34'
+  tags: [payoff, concept]
+
+- id: forwards-futures-forward-contracts-17
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A forward contract with forward price \(F_{0,T}\) is signed today, at fair market terms, when the spot price is
+    \(S_0\). What is the **value** of the contract to the long at the moment it is signed?
+  choices:
+    - '\(F_{0,T}\)'
+    - '\(S_0\)'
+    - '\(F_{0,T} - S_0\)'
+    - 'Zero'
+  answer: 3
+  solution: |
+    **Zero.** That is why no premium changes hands: neither side would sign if it had to give something of
+    positive value away for free. \(F_{0,T}\) is the price written into the contract for payment at \(T\), not a
+    value today. \(F_{0,T} - S_0\) is just the cost of carry, the interest on \(S_0\) (see
+    [Forward pricing](../forward-pricing/)), and not a gain to anyone.
+  source: 'L16 s.24'
+  tags: [definition]
+
+- id: forwards-futures-forward-contracts-18
+  type: tf
+  difficulty: 1
+  prompt: |
+    For a forward contract, the payoff at maturity is also the investor's profit, because no premium is paid when the
+    contract is signed.
+  answer: true
+  solution: |
+    True. Profit = payoff − cost of entering. A forward costs nothing to enter, so payoff = profit. For an option
+    you must subtract the premium paid at time 0. That is the key difference you will see in the next chapter.
+  tags: [payoff]
+
+- id: forwards-futures-forward-contracts-19
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A bank's commodity desk signs two forwards on gold with the same maturity: it goes **long** 500 ounces at
+    $1,950/oz with a mining company and **short** 500 ounces at $2,010/oz with a jewelry maker. What is the desk's
+    total payoff at maturity, in $? (Ignore any default.)
+  answer: 30000
+  unit: '$'
+  tol: 1
+  solution: |
+    \[ 500(S_T - 1{,}950) + 500(2{,}010 - S_T) = 500 \times (2{,}010 - 1{,}950) = 500 \times 60 = \$30{,}000 \]
+    The \(S_T\) terms cancel. The desk has no exposure to the gold price and earns the $60 spread, whatever gold
+    does. This is why dealers like matched positions. The desk still bears **counterparty risk**: if gold soars and
+    the miner (short to the desk) defaults, the desk keeps its obligation to the jeweler.
+  tags: [payoff, counterparty-risk]

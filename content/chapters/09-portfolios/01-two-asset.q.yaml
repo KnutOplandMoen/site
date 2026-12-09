@@ -1,0 +1,404 @@
+- id: portfolios-two-asset-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You own 150 shares of A trading at $40 and 50 shares of B trading at $80. What is the portfolio weight of A?
+    Answer in percent.
+  answer: 60
+  unit: '%'
+  tol: 0.1
+  solution: |
+    Dollar values: A = 150 × $40 = $6,000; B = 50 × $80 = $4,000; \(V_p = \$10{,}000\).
+    \[ w_A = \frac{6{,}000}{10{,}000} = 60\% \]
+    Weights use market values, not share counts. A has 3× as many shares as B but only 1.5× the dollar value.
+  source: 'Like L11 s.63'
+  tags: [weights]
+
+- id: portfolios-two-asset-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A portfolio has 30% in a stock fund with expected return 12% and 70% in a bond fund with expected return 6%.
+    What is the portfolio's expected return? Answer in percent.
+  answer: 7.8
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ E[r_p] = 0.3(12\%) + 0.7(6\%) = 3.6\% + 4.2\% = 7.8\% \]
+    The expected return is always the weighted average of the assets' expected returns, whatever the correlation.
+  tags: [expected-return]
+
+- id: portfolios-two-asset-03
+  type: mcq
+  difficulty: 2
+  prompt: |
+    At the start of the year you hold $30,000 of stock X and $20,000 of stock Y. During the year X returns +12% and Y
+    returns −8%. What was your portfolio's return for the year?
+  choices:
+    - '2.0%'
+    - '4.0%'
+    - '0.0%'
+    - '7.2%'
+  answer: 1
+  solution: |
+    Weights: \(w_X = 30/50 = 0.6\), \(w_Y = 0.4\).
+    \[ r_p = 0.6(12\%) + 0.4(-8\%) = 7.2\% - 3.2\% = 4.0\% \]
+    Check in dollars: X grows to $33,600, Y falls to $18,400, total $52,000 = +4% on $50,000.
+    - 2.0% is the simple (unweighted) average of +12% and −8%. It ignores that more money was in X.
+    - 0.0% puts the weights on the wrong stocks: \(0.4(12\%) + 0.6(-8\%)\).
+    - 7.2% counts only X's contribution and forgets Y's loss.
+  tags: [weights, realized-return]
+
+- id: portfolios-two-asset-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Stock 1 has \(\sigma_1 = 30\%\), stock 2 has \(\sigma_2 = 20\%\), and their correlation is 0.4. What is the
+    standard deviation of a 50/50 portfolio? Answer in percent, two decimals.
+  answer: 21.10
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Covariance: \(\sigma_{12} = 0.4 \times 0.30 \times 0.20 = 0.024\).
+    \[ \sigma_p^2 = 0.5^2(0.09) + 0.5^2(0.04) + 2(0.5)(0.5)(0.024) = 0.0225 + 0.0100 + 0.0120 = 0.0445 \]
+    \[ \sigma_p = \sqrt{0.0445} = 21.10\% \]
+    The weighted average of the SDs would be 25%. Because \(\rho = 0.4 < 1\), the portfolio is less risky than that.
+  tags: [variance]
+
+- id: portfolios-two-asset-05
+  type: tf
+  difficulty: 1
+  prompt: |
+    The standard deviation of a two-stock portfolio equals the weighted average of the two stocks' standard deviations.
+  answer: false
+  solution: |
+    False in general. The **expected return** is a weighted average, but the SD is a weighted average **only if
+    \(\rho = 1\)**, when \(\sigma_p^2 = (w_1\sigma_1 + w_2\sigma_2)^2\). For \(\rho < 1\) and positive weights,
+    \(\sigma_p < w_1\sigma_1 + w_2\sigma_2\). That gap is the diversification benefit.
+  tags: [variance, correlation]
+
+- id: portfolios-two-asset-06
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Two stocks both have a standard deviation of 25%. An equally weighted portfolio of the two has a standard
+    deviation of 20%. What is the correlation between the two stocks? Answer as a decimal (e.g. 0.35).
+  answer: 0.28
+  tol: 0.01
+  solution: |
+    With equal weights and equal SDs:
+    \[ \sigma_p^2 = 0.25\sigma^2 + 0.25\sigma^2 + 2(0.25)\rho\sigma^2 = 0.5\sigma^2(1+\rho) \]
+    \[ 0.04 = 0.5(0.0625)(1+\rho) = 0.03125(1+\rho) \;\Rightarrow\; 1+\rho = 1.28 \;\Rightarrow\; \rho = 0.28 \]
+  tags: [variance, correlation]
+
+- id: portfolios-two-asset-07
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You are given the following (annual) covariance table for two assets:
+
+    | | Asset 1 | Asset 2 |
+    |---|---:|---:|
+    | Asset 1 | 0.0400 | −0.0060 |
+    | Asset 2 | −0.0060 | 0.0900 |
+
+    What is the standard deviation of a portfolio with 70% in asset 1 and 30% in asset 2? Answer in percent, two
+    decimals.
+  answer: 15.87
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The diagonal holds variances; the off-diagonal is the covariance (already a covariance, so **don't** multiply by
+    SDs again).
+    \[ \sigma_p^2 = 0.7^2(0.04) + 0.3^2(0.09) + 2(0.7)(0.3)(-0.006) = 0.0196 + 0.0081 - 0.00252 = 0.02518 \]
+    \[ \sigma_p = \sqrt{0.02518} = 15.87\% \]
+    Asset 1 alone has \(\sigma = 20\%\). The negative covariance pulls the portfolio's risk well below that.
+  tags: [variance, covariance-table]
+
+- id: portfolios-two-asset-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    If two stocks are uncorrelated (\(\rho = 0\)), a 50/50 portfolio of the two has zero risk.
+  answer: false
+  solution: |
+    False. With \(\rho = 0\) the covariance term vanishes, but the variance terms remain:
+    \(\sigma_p^2 = 0.25\sigma_1^2 + 0.25\sigma_2^2 > 0\). E.g. with \(\sigma_1 = \sigma_2 = 15\%\),
+    \(\sigma_p = 10.61\%\) (L11 s.67). Risk can be eliminated completely with two assets only when \(\rho = -1\).
+  source: 'L11 s.67'
+  tags: [correlation]
+
+- id: portfolios-two-asset-09
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Asset 1 has an expected return of 14% and asset 2 of 8%. What weight in asset 1 gives a portfolio expected return
+    of 12%? Answer in percent, two decimals.
+  answer: 66.67
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \[ 12\% = w(14\%) + (1-w)(8\%) \;\Rightarrow\; w = \frac{12 - 8}{14 - 8} = \frac{4}{6} = 66.67\% \]
+    The remaining 33.33% goes into asset 2.
+  tags: [target-return]
+
+- id: portfolios-two-asset-10
+  type: group
+  difficulty: 2
+  prompt: |
+    **Investing in ABC and XYZ.** ABC has an expected return of 20% and a standard deviation of 20%. XYZ has an
+    expected return of 15% and a standard deviation of 25%. The correlation between them is 0.2.
+  source: 'PSet 3-1 Q2–Q6 (faithful re-statement)'
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return of a portfolio with 60% in ABC and 40% in XYZ? Answer in percent.'
+      answer: 18
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(E[r_p] = 0.6(20\%) + 0.4(15\%) = 18\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of that 60/40 portfolio? Answer in percent, two decimals.'
+      answer: 17.09
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma_{12} = 0.2(0.20)(0.25) = 0.01\).
+        \[ \sigma_p^2 = 0.36(0.04) + 0.16(0.0625) + 2(0.6)(0.4)(0.01) = 0.0144 + 0.0100 + 0.0048 = 0.0292 \]
+        \(\sigma_p = \sqrt{0.0292} = 17.09\%\). This is below both 20% and 25%.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What weight in ABC gives an expected return of 19.5%? Answer in percent.'
+      answer: 90
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(19.5 = 20w + 15(1-w) \Rightarrow 5w = 4.5 \Rightarrow w_{ABC} = 90\%\), so \(w_{XYZ} = 10\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of the 19.5%-expected-return portfolio? Answer in percent, two decimals.'
+      answer: 18.66
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \[ \sigma_p^2 = 0.81(0.04) + 0.01(0.0625) + 2(0.9)(0.1)(0.01) = 0.0324 + 0.000625 + 0.0018 = 0.034825 \]
+        \(\sigma_p = 18.66\%\). Less risky than ABC alone (20%), even though 10% is in the "worse" stock.
+  tags: [two-asset, target-return, pset]
+
+- id: portfolios-two-asset-11
+  type: group
+  difficulty: 2
+  prompt: |
+    Stock P has \(E[r] = 16\%\), \(\sigma = 18\%\). Stock Q has \(E[r] = 10\%\), \(\sigma = 24\%\).
+    Their correlation is 0.3.
+  source: 'Variant of PSet 3-1'
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return of a portfolio with 70% in P and 30% in Q? Answer in percent.'
+      answer: 14.2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(0.7(16\%) + 0.3(10\%) = 11.2\% + 3.0\% = 14.2\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of the 70/30 portfolio? Answer in percent, two decimals.'
+      answer: 16.28
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma_{PQ} = 0.3(0.18)(0.24) = 0.01296\).
+        \[ \sigma_p^2 = 0.49(0.0324) + 0.09(0.0576) + 2(0.7)(0.3)(0.01296) = 0.015876 + 0.005184 + 0.005443 = 0.026503 \]
+        \(\sigma_p = 16.28\%\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which weight in P gives an expected return of 15%?'
+      choices:
+        - '83.33%'
+        - '62.50%'
+        - '93.75%'
+        - '16.67%'
+      answer: 0
+      solution: |
+        \(w_P = (15 - 10)/(16 - 10) = 5/6 = 83.33\%\).
+        - 16.67% is the weight left for **Q**, not P.
+        - 93.75% (= 15/16) ignores that the rest of the money earns Q's 10%.
+        - 62.50% (= 10/16) is not the solution of any sensible equation here.
+    - type: tf
+      difficulty: 2
+      prompt: |
+        The 15%-target portfolio (83.33% P / 16.67% Q) has a lower standard deviation than holding P alone.
+      answer: true
+      solution: |
+        True. \(\sigma_p^2 = 0.6944(0.0324) + 0.0278(0.0576) + 2(0.8333)(0.1667)(0.01296) = 0.02250 + 0.00160 + 0.00360 = 0.02770\),
+        so \(\sigma_p = 16.64\% < 18\%\). Adding a little of the higher-risk, lower-return Q reduces risk because
+        \(\rho = 0.3 < 1\).
+  tags: [two-asset, target-return]
+
+- id: portfolios-two-asset-12
+  type: group
+  difficulty: 2
+  prompt: |
+    **IBM and Merck (L11 s.69–70).** Monthly statistics: \(\Var(r_{IBM}) = 0.0059\) (SD 7.69%),
+    \(\Var(r_{Merck}) = 0.0048\) (SD 6.98%), \(\Cov(r_{IBM}, r_{Merck}) = 0.000848\). Mean monthly returns: IBM 0.96%,
+    Merck 0.90%.
+  source: 'L11 s.69–70 "test yourself"'
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Compute the correlation between IBM and Merck from the covariance and the SDs. Answer in percent, one decimal.'
+      answer: 15.8
+      unit: '%'
+      tol: 0.2
+      solution: |
+        \[ \rho = \frac{0.000848}{0.0769 \times 0.0698} = 0.158 = 15.8\% \]
+        (The slide prints 11.97%, which is inconsistent with its own inputs; see the note in the lesson.)
+    - type: tf
+      difficulty: 2
+      prompt: |
+        The 50/50 IBM–Merck portfolio is less volatile than either stock alone, even though its expected return is higher
+        than Merck's.
+      answer: true
+      solution: |
+        True. Its SD is about 5.58% per month (below 6.98% and 7.69%), and its mean is 0.93% > 0.90%. Low correlation
+        (≈ 0.16) makes this possible. Compared with holding only Merck, the 50/50 mix has more return **and** less
+        risk.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of a portfolio with 30% IBM and 70% Merck (use the SDs 7.69% and 6.98%)? Answer in percent, two decimals.'
+      answer: 5.72
+      unit: '%'
+      tol: 0.04
+      solution: |
+        \[ \sigma_p^2 = 0.09(0.0769^2) + 0.49(0.0698^2) + 2(0.3)(0.7)(0.000848) = 0.000532 + 0.002387 + 0.000356 = 0.003276 \]
+        \(\sigma_p = 5.72\%\), matching the slide's table. (Using the rounded variances 0.0059 and 0.0048 gives 5.69%.)
+  tags: [two-asset, correlation, lecture-example]
+
+- id: portfolios-two-asset-13
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Two stocks have \(\sigma_1 = 10\%\) and \(\sigma_2 = 30\%\) and a correlation of exactly +1. What is the standard
+    deviation of a portfolio with 50% in each?
+  choices:
+    - '15.81%'
+    - '20.00%'
+    - '14.14%'
+    - '10.00%'
+  answer: 1
+  solution: |
+    With \(\rho = 1\) the variance is a perfect square: \(\sigma_p = w_1\sigma_1 + w_2\sigma_2 = 0.5(10\%) + 0.5(30\%) = 20\%\).
+    - 15.81% \(= \sqrt{0.25(0.01) + 0.25(0.09)}\) is the answer for \(\rho = 0\). It drops the covariance term.
+    - 14.14% and 10.00% would require a negative correlation.
+    With perfect correlation there is no diversification benefit.
+  tags: [correlation]
+
+- id: portfolios-two-asset-14
+  type: multi
+  difficulty: 2
+  prompt: |
+    Consider a long-only two-asset portfolio (\(0 < w_1 < 1\)) of assets with different expected returns.
+    Select **all** statements that are always true.
+  choices:
+    - 'The portfolio expected return lies between the two assets'' expected returns.'
+    - 'The portfolio SD is at most the weighted average of the two SDs.'
+    - 'The portfolio SD is below the smaller of the two SDs.'
+    - 'If \(\rho = -1\), some weight makes the portfolio riskless.'
+    - 'The portfolio variance equals \(w_1^2\sigma_1^2 + w_2^2\sigma_2^2\) regardless of the correlation.'
+  answer: [0, 1, 3]
+  solution: |
+    - (A) True: a weighted average with positive weights lies between its inputs.
+    - (B) True: \(\sigma_p \le w_1\sigma_1 + w_2\sigma_2\), with equality only when \(\rho = 1\).
+    - (C) False: it *can* be lower than both (e.g. IBM–Merck 50/50), but not always. With \(\rho = 1\), or with
+      a weight close to the riskier asset, it is not.
+    - (D) True: \(w_1 = \sigma_2/(\sigma_1+\sigma_2)\) gives \(\sigma_p = 0\).
+    - (E) False: that formula only holds when \(\rho = 0\). Generally there is a \(2w_1w_2\sigma_{12}\) term.
+  tags: [variance, correlation]
+
+- id: portfolios-two-asset-15
+  type: open
+  difficulty: 2
+  prompt: |
+    Using the two-asset variance formula, explain why combining two risky assets reduces risk only when their
+    correlation is below one, and why this "free lunch" does not cost any expected return.
+  solution: |
+    A good answer covers:
+    - \(\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2\). With \(\rho = 1\) this equals
+      \((w_1\sigma_1 + w_2\sigma_2)^2\), so the SD is just the weighted average of SDs and nothing is gained.
+    - For \(\rho < 1\) (positive weights), the cross term is smaller, so \(\sigma_p < w_1\sigma_1 + w_2\sigma_2\).
+      Part of each asset's swings is offset by the other's.
+    - The expected return \(w_1E[r_1] + w_2E[r_2]\) does not depend on \(\rho\). Diversification lowers risk while
+      leaving the expected return a weighted average, so it is a "free lunch".
+    - Extreme case: \(\rho = -1\) allows a riskless mix (sunglasses/umbrellas).
+  tags: [correlation, intuition]
+
+- id: portfolios-two-asset-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    The classic 60/40 stock–bond portfolio always diversifies well, because the correlation between stock and bond
+    returns has been stably negative over the past 60 years.
+  answer: false
+  solution: |
+    False. L11 s.68 (Antolin-Diaz 2025) shows that the stock–bond correlation is **not stable**. It was mostly
+    positive from the late 1960s through the 1990s, negative from roughly 2000 to 2020, and positive again recently.
+    The diversification benefit of the 60/40 mix depends on that correlation, so it varies over time.
+  source: 'L11 s.68'
+  tags: [correlation, stock-bond]
+
+- id: portfolios-two-asset-17
+  type: group
+  difficulty: 3
+  prompt: |
+    Stock S has \(E[r] = 8\%\), \(\sigma = 20\%\). Stock U has \(E[r] = 13\%\), \(\sigma = 30\%\). Their returns are
+    perfectly negatively correlated (\(\rho = -1\)). The risk-free rate is 4%.
+  source: 'Extends the SGS/URU logic of L10 s.18–22 and L11 s.67'
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What weight in S makes the portfolio riskless? Answer in percent.'
+      answer: 60
+      unit: '%'
+      tol: 0.1
+      solution: |
+        With \(\rho = -1\): \(\sigma_p = |w\sigma_S - (1-w)\sigma_U|\). Set \(0.20w = 0.30(1-w)\):
+        \[ w_S = \frac{\sigma_U}{\sigma_S + \sigma_U} = \frac{0.30}{0.50} = 60\% \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected return of that riskless portfolio? Answer in percent.'
+      answer: 10
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(0.6(8\%) + 0.4(13\%) = 4.8\% + 5.2\% = 10\%\).
+    - type: tf
+      difficulty: 3
+      prompt: 'These prices are consistent with the absence of arbitrage.'
+      answer: false
+      solution: |
+        False. The 60/40 portfolio is riskless yet returns 10% > \(r_f = 4\%\). Borrow at 4%, invest in the
+        portfolio, and earn 6% per dollar for sure: an arbitrage. In equilibrium, the prices of S and U must adjust
+        until the riskless combination earns exactly \(r_f\).
+  tags: [correlation, riskless-portfolio, arbitrage]
+
+- id: portfolios-two-asset-18
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the weighted covariance table of a two-asset portfolio, how often does the term \(w_1w_2\sigma_{12}\) appear,
+    and what do you do with the cells to get the portfolio variance?
+  choices:
+    - 'Once; sum the diagonal cells only.'
+    - 'Twice; sum all four cells.'
+    - 'Twice; sum the off-diagonal cells only.'
+    - 'Once; multiply all cells together.'
+  answer: 1
+  solution: |
+    The table has rows and columns \(w_1r_1, w_2r_2\). Cell (1,2) and cell (2,1) both equal \(w_1w_2\sigma_{12}\),
+    so the covariance term appears twice. **Summing all cells** gives
+    \(w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\sigma_{12}\). Summing only the diagonal would assume zero covariance.
+  source: 'L11 s.66'
+  tags: [covariance-table]

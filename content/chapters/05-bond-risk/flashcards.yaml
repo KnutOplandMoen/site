@@ -1,0 +1,131 @@
+- front: 'Hold-to-maturity return on an \(n\)-year zero-coupon bond'
+  back: |
+    \(R_{t,t+n} = 1/P_{t,n} - 1 = (1+r_{t,n})^n - 1 \approx n\,r_{t,n}\). Locked in at purchase (absent default):
+    you earn \(r_{t,n}\) per year whatever rates do.
+
+- front: 'One-period (holding-period) return on an \(n\)-year ZCB'
+  back: |
+    \(R_{t,t+1} = (P_{t+1,n-1} - P_{t,n})/P_{t,n}\), where \(P_{t+1,n-1} = 1/(1+r_{t+1,n-1})^{n-1}\) uses **next
+    year's** rate. Negative if rates rise enough.
+
+- front: 'Why can a default-free long-term bond lose money?'
+  back: |
+    If you sell before maturity, the price is the PV of the remaining payments at the **new** rate. Rates up ⇒ price
+    down. Long bonds are subject to interest-rate risk even though the final payoff is risk-free.
+
+- front: 'Why are long bonds more sensitive to rate changes than short bonds?'
+  back: |
+    Compounding: a rate change affects the discount factor once per year of waiting. 4% → 5% costs a 1-year zero
+    0.95% but a 30-year zero about 25%.
+
+- front: 'Price risk vs. reinvestment risk'
+  back: |
+    Long bonds: big price risk (lose when rates rise), little reinvestment risk. T-bills: little price risk, big
+    reinvestment risk (income falls when rates fall). The "safe" maturity depends on when you need the money.
+
+- front: 'Duration (Macaulay): definition and formula'
+  back: |
+    The PV-weighted average time until you receive the bond's cash flows, in years:
+    \(D = \frac{1}{P}\sum_t t\,\frac{CF_t}{(1+y)^t}\).
+
+- front: 'Modified duration and the price-change approximation'
+  back: |
+    \(MD = D/(1+y)\); \(\Delta P/P \approx -MD\,\Delta y\); \(\Delta P \approx -MD\,\Delta y\,P\). Valid for small,
+    parallel shifts; \(\Delta y\) in decimals.
+
+- front: 'Lecture example: 8-year 3.5% bond at YTM 3% (L6 s.18–21)'
+  back: |
+    \(P = 103.51\), \(D = 7.13\), \(MD = 6.92\). Yield +10 bp ⇒ \(-0.692\%\), about −$0.72, new price ≈ $102.79.
+
+- front: 'Duration of a zero-coupon bond'
+  back: 'Equal to its maturity: all PV weight sits at \(t = T\).'
+
+- front: 'Coupon bond vs. zero of the same maturity: which has the longer duration?'
+  back: |
+    The zero. A coupon bond pays part of its value early, so \(D < T\). Higher coupon ⇒ lower duration ⇒ less
+    interest-rate risk (Midterm S26 Q1d: True).
+
+- front: 'Duration of a perpetuity'
+  back: '\(D = (1+y)/y\). Finite, e.g. 21 years at 5% and 26 years at 4%: distant payments have little PV weight.'
+
+- front: 'Effect of a higher yield on duration'
+  back: 'Higher yield ⇒ distant cash flows lose more PV ⇒ weights shift earlier ⇒ **lower** duration (for any bond with interim payments).'
+
+- front: 'Portfolio duration'
+  back: |
+    Market-value-weighted average: \(D_p = \sum_i w_i D_i\). E.g. 30% in a 5-year ZCB + 70% in a 15-year ZCB ⇒
+    \(D = 12\) years (recitation).
+
+- front: 'How accurate is the MD approximation? (convexity, qualitatively)'
+  back: |
+    Excellent for small \(\Delta y\); poor for large moves. The true price–yield curve lies **above** the MD tangent, so
+    MD overstates losses and understates gains. No convexity formula in this course.
+
+- front: 'Spring 2025 Q2 numbers (2-year 5% coupon, $1,000 face, YTM 4%)'
+  back: |
+    \(P = \$1{,}018.86\); \(D = 1.95\); \(MD = 1.875\) (exact 1.878); +2 points ⇒ \(\Delta P/P \approx -3.75\%\)
+    (exact −3.65%).
+
+- front: 'Immunization (duration matching) condition'
+  back: |
+    \(D^{A}P^{A} = D^{L}P^{L}\) ⇒ \(\Delta P^{A} \approx \Delta P^{L}\). If \(P^{A} = P^{L}\): \(D^{A} = D^{L}\). The
+    manager usually controls only \(D^{A}\).
+
+- front: 'Surplus sensitivity to rates'
+  back: '\(\Delta S \approx -\frac{\Delta y}{1+y}(D^{A}P^{A} - D^{L}P^{L})\). Positive gap ⇒ lose when rates rise; negative gap ⇒ lose when rates fall.'
+
+- front: 'Two-bond target-duration weight'
+  back: '\(w_{long} = (D^{*} - D_{short})/(D_{long} - D_{short})\). A target outside \([D_{short}, D_{long}]\) requires a short position.'
+
+- front: 'GM pension "Your turn" answer (L6 s.33–34)'
+  back: |
+    $100M due in 15 years at 6% ⇒ \(P^{L} = \$41.73\)M, \(D^{L} = 15\). 1-yr ZCB $94.34, 30-yr ZCB $17.41.
+    \(w_{30} = 14/29 = 48.3\%\): $20.14M in 30-year, $21.58M in 1-year zeros.
+
+- front: 'PS2 P3: $1M a year for 20 years at 4%, hedged with 5- and 20-year zeros'
+  back: |
+    PV $13.59M, \(D^{L} = 9.21\) years, \(w_{20} = 28.06\%\) ($3.81M), $9.78M in 5-year zeros. If rates rise,
+    \(D^{L}\) falls ⇒ shift toward the **5-year** zero.
+
+- front: 'SVB (2023) in one sentence'
+  back: 'Short-duration deposits funded long-duration securities (\(D^{A} \gg D^{L}\)); rates rose, assets lost far more than liabilities, equity vanished, depositors ran.'
+
+- front: 'S&L crisis (1980s)'
+  back: '"3-6-3": borrow at 3% (short deposits), lend at 6% (long fixed-rate mortgages). Rates rose to about 10% on deposits while mortgages still paid 6% ⇒ 747 S&Ls failed.'
+
+- front: 'Why must an immunized portfolio be rebalanced?'
+  back: 'Matching is local: durations change when rates change and as time passes (bonds mature, cash is reinvested), and MD breaks down for big moves.'
+
+- front: 'Real return (exact and approximate)'
+  back: '\(1+r_{real} = (1+r_{nom})/(1+i)\), \(i = CPI_{t+1}/CPI_t - 1\); \(r_{real} \approx r_{nom} - i\) only when \(i\) is small.'
+
+- front: 'Inflation risk'
+  back: 'Bonds promise nominal payoffs. With uncertain inflation, real payoffs are risky even when nominal payoffs are safe (L6 s.39: 10% nominal ⇒ real 0%, 1.85% or 3.77%).'
+
+- front: 'TIPS'
+  back: 'Treasury Inflation-Protected Securities: principal and coupons are indexed to the CPI ⇒ risk-free in real terms. Their yield is a real yield.'
+
+- front: 'Breakeven inflation and the trade'
+  back: |
+    Breakeven ≈ nominal yield − TIPS yield ≈ expected inflation. If you expect inflation **above** breakeven, buy TIPS
+    and sell nominal Treasuries; below, the reverse.
+
+- front: 'Why are long nominal yields usually above short yields?'
+  back: 'Compensation for interest-rate (duration) risk and inflation risk (and default risk for corporates). The expectations hypothesis is only a starting point.'
+
+- front: 'Default (credit) risk'
+  back: 'The risk that a debt issuer fails to make promised interest or principal payments.'
+
+- front: 'Price of a defaultable 1-year zero (lecture model)'
+  back: '\(P = [p \times \$1 + (1-p)\times 0]/(1+r) = p/(1+r)\): the PV of the **expected** payoff.'
+
+- front: 'Promised yield vs. expected return'
+  back: |
+    Promised yield \(= 1/P - 1 = (1+r)/p - 1 > r\). The spread pays for expected default; expected return is only \(r\)
+    in the lecture model. E.g. \(p = 0.95\), \(r = 5\%\): \(P = 0.9048\), promised 10.53%.
+
+- front: 'Investment grade vs. junk'
+  back: 'Investment grade: Aaa–Baa (Moody''s), AAA–BBB (S&P, Fitch). Speculative ("junk"): Ba / BB and below.'
+
+- front: 'Default rates over the cycle (L6 s.47)'
+  back: 'Investment grade ≈ 0 every year (≤ 0.4%). Junk spikes in recessions: about 11% (1991), 9.7% (2001), 9.9% (2009), 5.5% (2020).'

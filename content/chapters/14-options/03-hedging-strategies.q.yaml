@@ -1,0 +1,414 @@
+- id: options-hedging-strategies-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You hold a share and buy a put on it with strike \$40 for \$3. What is the floor on your position **net of the
+    put premium**? Answer in dollars.
+  answer: 37
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Protective put payoff \(\max(S_T, 40)\): at least 40. Net of the premium: \(40 - 3 = \$37\). (Slide version:
+    \(K = 100\), premium 10, net floor 90.)
+  source: 'Like L17 s.27; L20 s.38'
+  tags: [protective-put]
+
+- id: options-hedging-strategies-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An oil producer holds oil and sets up a collar: it buys a put with strike \$45 for \$4.00 and writes a call with
+    strike \$55 for \$2.50. What is its **net ceiling** (the maximum revenue per barrel net of the option premiums)?
+    Answer in dollars.
+  answer: 53.5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Net cost of the options \(= 4.00 - 2.50 = 1.50\). The payoff is capped at the call strike 55, so the net
+    ceiling is \(55 - 1.50 = \$53.50\). (The net floor is \(45 - 1.50 = \$43.50\).)
+  source: 'Like L17 s.30'
+  tags: [collar]
+
+- id: options-hedging-strategies-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A wire manufacturer must buy copper in 3 months. It buys calls with strike \$4.00 per lb at a premium of \$0.30
+    per lb. Ignoring interest, what is the **maximum** all-in cost per lb it can pay? Answer in dollars.
+  answer: 4.3
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Above the strike the call pays \(S_T - 4.00\), which offsets the higher market price, so the cost is capped at
+    \(K + C = 4.00 + 0.30 = \$4.30\) (like the −100 / −110 cap in L20 s.39).
+  source: 'Like L17 s.32; L20 s.39'
+  tags: [cap, short-exposure]
+
+- id: options-hedging-strategies-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    A protective put eliminates all the risk of holding the underlying asset.
+  answer: false
+  solution: |
+    False. It removes only the **downside** below the strike (net floor \(K - P\)). The position still moves
+    one-for-one with the price above \(K\), which is the point, since the holder wants to keep the upside. And the
+    premium is a certain cost.
+  source: 'L17 s.27'
+  tags: [protective-put]
+
+- id: options-hedging-strategies-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    When jet-fuel prices collapsed, Delta Air Lines would have been better off had it hedged with call options
+    instead of forward contracts (ignoring the cost of the premium).
+  answer: true
+  solution: |
+    True. With calls, Delta would have capped its fuel cost and, when prices fell, simply **not exercised**: it would
+    have bought cheap fuel in the market and lost only the premium. With forwards it was obliged to pay the high
+    locked-in price. Slide answer: "Yes, Delta could have simply not exercised their options!" The caveat is that the
+    calls cost a premium upfront, while forwards are free to enter.
+  source: 'L17 s.32'
+  tags: [cap, delta]
+
+- id: options-hedging-strategies-06
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A gold miner wants a minimum selling price for next year's output but wants to keep the benefit if gold prices
+    rise. What should it do?
+  choices:
+    - 'Sell gold forward'
+    - 'Buy call options on gold'
+    - 'Buy put options on gold'
+    - 'Write put options on gold'
+  answer: 2
+  solution: |
+    The miner is naturally **long** gold. A **put** gives a floor and keeps the upside (protective put, like
+    Mexico's Hacienda hedge). A forward gives a fixed price but no upside. Calls would *add* to its gold exposure.
+    Writing puts would add downside risk in exchange for a premium.
+  source: 'L17 s.26–29'
+  tags: [protective-put, hedge-choice]
+
+- id: options-hedging-strategies-07
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A chocolate maker buys cocoa as its main input and fears a price spike, but would like to benefit if cocoa
+    becomes cheaper. Which hedge fits?
+  choices:
+    - 'Buy calls on cocoa'
+    - 'Buy puts on cocoa'
+    - 'Write calls on cocoa'
+    - 'Buy cocoa forward'
+  answer: 0
+  solution: |
+    The firm is naturally **short** cocoa (payoff \(-S_T\)). **Calls** cap its cost at \(K + C\) and let it keep
+    the savings if prices fall (L20 s.39, "Cap (protective call)"). A forward caps the cost too but gives away the
+    savings. Puts pay off when prices fall, which is when the firm is already doing well, so they would *add* risk.
+  source: 'L17 s.31–32'
+  tags: [cap, hedge-choice]
+
+- id: options-hedging-strategies-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The diagram shows the payoff at expiry of a firm's position (no premiums included).
+
+    <!--FIG q-collar-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Payoff at expiry of a hedged position."><clipPath id="clip-q-collar-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="180" text-anchor="end">0</text><line class="grid" x1="46" x2="428" y1="94" y2="94"/><text x="41" y="98" text-anchor="end">40</text><line class="grid" x1="46" x2="428" y1="53" y2="53"/><text x="41" y="57" text-anchor="end">60</text><line class="axis" x1="46" x2="428" y1="176" y2="176"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="198.8" x2="198.8" y1="173" y2="179"/><text x="198.8" y="191" text-anchor="middle">40</text><line class="axis" x1="275.2" x2="275.2" y1="173" y2="179"/><text x="275.2" y="191" text-anchor="middle">60</text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-collar-0)" class="s1" d="M46 94 L198.8 94 L275.2 53 L428 53"/></svg><figcaption>Payoff at expiry of a hedged position.</figcaption></figure>
+    <!--/FIG-->
+
+    Which combination produces it?
+  choices:
+    - 'Hold the asset + buy a put at 40 + buy a call at 60'
+    - 'Hold the asset + buy a put at 40 + write a call at 60'
+    - 'Hold the asset + write a put at 40 + write a call at 60'
+    - 'Buy a call at 40 + write a call at 60'
+  answer: 1
+  solution: |
+    Flat at 40, up between 40 and 60, flat at 60: a **collar**. Left of 40: asset (up) + long put (down) = flat.
+    Between: asset only = up. Right of 60: asset (up) + short call (down) = flat. A long call at 60 would make it
+    slope +2 on the right. The bull spread (d) has the same *shape* but sits at 0 to 20, not 40 to 60: you would
+    need to add a bond with face 40.
+  source: 'L17 s.30'
+  tags: [collar, diagram]
+
+- id: options-hedging-strategies-09
+  type: multi
+  difficulty: 3
+  prompt: |
+    Which portfolios have a payoff at expiry of \(\max(S_T, K)\)? Select all that apply. (All options are European,
+    on the same asset, with strike \(K\) and the same expiry; the bond is a zero-coupon bond maturing at that date.)
+  choices:
+    - 'One unit of the asset + a long put'
+    - 'A bond with face value \(K\) + a long call'
+    - 'One unit of the asset + a short call'
+    - 'A bond with face value \(K\) + a long put'
+  answer: [0, 1]
+  solution: |
+    Stack the diagrams. (a) Asset + put: up + down = flat at \(K\) on the left, up + flat = up on the right:
+    \(\max(S_T, K)\). (b) Bond + call: flat at \(K\) + (flat, then up): flat at \(K\), then \(K + (S_T - K) = S_T\).
+    Same payoff. (c​) gives \(\min(S_T, K)\) (a capped asset). (d) gives \(K + \max(K - S_T, 0)\), which is above
+    \(K\) on the left and flat at \(K\) on the right. That two portfolios with identical payoffs must cost the same
+    is put–call parity ([next chapter](/ch/option-pricing/put-call-parity/)).
+  tags: [stacking, protective-put]
+
+- id: options-hedging-strategies-10
+  type: tf
+  difficulty: 1
+  prompt: |
+    In a collar, the written call increases the cost of the hedge compared with buying the put alone.
+  answer: false
+  solution: |
+    False. Writing the call **brings in** a premium that finances part of the put ("to finance a portion of the
+    hedge, collect upfront", L17 s.30). The price you pay is giving up the upside above the call strike.
+  source: 'L17 s.30'
+  tags: [collar]
+
+- id: options-hedging-strategies-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A producer holds the asset and buys a put with strike \$50 for \$3.20. It wants a **zero-cost collar**. Calls
+    with the same expiry are quoted as follows: strike \$56 at \$3.20, strike \$58 at \$2.60, strike \$60 at \$1.90.
+    Which call strike should it write? Answer the strike in dollars.
+  answer: 56
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Zero cost requires call premium = put premium = \$3.20, so write the **56-call**. The collar then has floor 50
+    and ceiling 56 with no upfront cost. A higher ceiling (58 or 60) would leave a net cost of \$0.60 or \$1.30.
+  tags: [collar, zero-cost]
+
+- id: options-hedging-strategies-12
+  type: group
+  difficulty: 2
+  prompt: |
+    A country expects to export 100 million barrels of oil next year. To protect its budget it buys puts on 100
+    million barrels with strike \$49 per barrel, at a premium of \$2 per barrel (ignore interest). Answer in
+    **\$ millions**.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the total premium paid?'
+      answer: 200
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        \(100\text{M} \times \$2 = \$200\)M.
+    - type: numeric
+      difficulty: 1
+      prompt: 'If the oil price next year is \$30, what do the puts pay in total?'
+      answer: 1900
+      unit: '$M'
+      tol: 1
+      solution: |
+        \((49 - 30) \times 100\text{M} = \$1{,}900\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'At \$30, what is total oil revenue plus put payoff, net of the premium?'
+      answer: 4700
+      unit: '$M'
+      tol: 1
+      solution: |
+        Sales \(30 \times 100 = 3{,}000\); plus puts \(1{,}900\); minus premium \(200\): \(\$4{,}700\)M, i.e.
+        \$47 per barrel, the floor \(K - P = 49 - 2\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'At \$70, what is total oil revenue plus put payoff, net of the premium?'
+      answer: 6800
+      unit: '$M'
+      tol: 1
+      solution: |
+        The puts expire worthless: \(70 \times 100 - 200 = \$6{,}800\)M. The country keeps the upside, minus the
+        insurance premium.
+  source: 'Like the Hacienda hedge, L17 s.28–29'
+  tags: [protective-put, hacienda]
+
+- id: options-hedging-strategies-13
+  type: group
+  difficulty: 2
+  prompt: |
+    An airline will buy 2 million gallons of jet fuel in 6 months. It buys calls on 2 million gallons with strike
+    \$2.20/gal at a premium of \$0.15/gal. Ignore interest.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the maximum all-in cost per gallon? Answer in dollars.'
+      answer: 2.35
+      unit: '$'
+      tol: 0.005
+      solution: |
+        \(K + C = 2.20 + 0.15 = \$2.35\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If fuel costs \$1.80/gal in 6 months, what is the total all-in fuel cost? Answer in $ millions.'
+      answer: 3.9
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        The calls are not exercised; the airline buys at market: \((1.80 + 0.15) \times 2\text{M} = \$3.9\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If fuel costs \$2.90/gal, what is the total all-in fuel cost? Answer in $ millions.'
+      answer: 4.7
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        Cost \(2.90\), call payoff \(0.70\), premium \(0.15\): \(2.90 - 0.70 + 0.15 = 2.35\) per gallon;
+        \(\times 2\text{M} = \$4.7\)M, the cap.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Alternatively the airline could have bought fuel forward at \$2.25/gal. If fuel ends at \$1.80, how much
+        **more** would the forward hedge have cost than the call hedge? Answer in $ millions.
+      answer: 0.6
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        Forward: \(2.25 \times 2\text{M} = 4.5\)M. Calls: 3.9M. Difference \(= \$0.6\)M. This is the "Delta problem":
+        a forward forces you to pay the locked-in price when the market falls, while an option lets you walk away.
+        (If fuel had ended at \$2.90, the forward would have been cheaper by \((2.35 - 2.25) \times 2 = 0.2\)M, the
+        premium having bought flexibility.)
+  source: 'Like L17 s.31–32 (Delta question)'
+  tags: [cap, forwards, delta]
+
+- id: options-hedging-strategies-14
+  type: group
+  difficulty: 2
+  prompt: |
+    You hold one share. You buy a put with strike \$90 for \$6 and write a call with strike \$110 for \$4. Answer in
+    dollars.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Net cost of the two options?'
+      answer: 2
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(6 - 4 = \$2\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Net floor (minimum net payoff)?'
+      answer: 88
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(90 - 2 = \$88\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Net ceiling (maximum net payoff)?'
+      answer: 108
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(110 - 2 = \$108\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Net payoff if \(S_T = 100\)?'
+      answer: 98
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Both options expire worthless (\(90 < 100 < 110\)); share worth 100; net \(100 - 2 = \$98\).
+  source: 'Like L17 s.30 collar'
+  tags: [collar]
+
+- id: options-hedging-strategies-15
+  type: mcq
+  difficulty: 1
+  prompt: |
+    For a protective put (asset + long put with strike \(K\)), what is the slope of the payoff for \(S_T < K\)?
+  choices:
+    - '+1 (up + flat)'
+    - '0 (up + down = flat)'
+    - '−1 (down + flat)'
+    - '+2 (up + up)'
+  answer: 1
+  solution: |
+    Below \(K\) the asset has slope +1 and the long put slope −1: **up + down = flat**. That flat segment is the
+    floor. Above \(K\) the put is flat, so the slope is +1 (up + flat = up).
+  source: 'L17 s.26 stacking rules'
+  tags: [stacking]
+
+- id: options-hedging-strategies-16
+  type: open
+  difficulty: 2
+  prompt: |
+    An oil producer is choosing between (i) buying puts with strike \$50 and (ii) a collar: puts at \$50 plus written
+    calls at \$60. Explain the trade-off, and say when the collar is the better choice.
+  solution: |
+    - Both give a floor at \$50 (before premiums), so both are effective hedges against low prices.
+    - The puts keep **all** the upside but cost the full put premium (e.g. \$10: net floor 40).
+    - The collar's written call brings in a premium (e.g. \$5) that finances part of the put, so the net cost is
+      lower (net floor 45 instead of 40). In exchange the producer gives up all gains above \$60 (net ceiling 55).
+    - The collar is better if the producer is cost-conscious and puts little value on very high prices, e.g. its
+      goal is only to avoid financial distress, or it considers prices above 60 unlikely. If upside matters (say, to
+      fund growth investments in good states), the pure put is better.
+  source: 'L17 s.30 concept check'
+  tags: [collar, protective-put]
+
+- id: options-hedging-strategies-17
+  type: tf
+  difficulty: 2
+  prompt: |
+    A firm that buys oil as an input (natural short exposure) can hedge its oil-price risk by buying put options on
+    oil.
+  answer: false
+  solution: |
+    False. Short exposure loses when prices **rise**. A put pays off when prices **fall**, which is exactly when the
+    firm is already doing well, so it would add risk (stacking: down + down on the left). The correct hedge is a
+    **call** (cap on costs) or a long forward.
+  source: 'L17 s.31'
+  tags: [hedge-choice]
+
+- id: options-hedging-strategies-18
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In the lecture's protective put (asset + put with \(K = 100\), premium \$10), what is the net payoff (net of the
+    put premium) if \(S_T = 130\)? Answer in dollars.
+  answer: 120
+  unit: '$'
+  tol: 0.01
+  solution: |
+    The put expires worthless; the asset is worth 130; net \(130 - 10 = \$120\). In good states the hedger is
+    exactly the premium worse off than if unhedged.
+  source: 'L17 s.27'
+  tags: [protective-put]
+
+- id: options-hedging-strategies-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which combination produces the payoff \(-\min(S_T, K)\), i.e. a "cap" on the cost of an input?
+  choices:
+    - 'Short exposure to the asset + long call with strike \(K\)'
+    - 'Short exposure to the asset + long put with strike \(K\)'
+    - 'Short exposure to the asset + short call with strike \(K\)'
+    - 'Long the asset + long call with strike \(K\)'
+  answer: 0
+  solution: |
+    Left of \(K\): down + flat = down (\(-S_T\)). Right of \(K\): down + up = flat at \(-K\). So \(-\min(S_T, K)\),
+    the "protective call" of L20 s.39. Adding a put makes the left side *steeper* (more downside in a region
+    that was already good). A short call makes the right side steeper. (d) is long exposure, not a hedge.
+  source: 'L20 s.39'
+  tags: [cap, stacking]
+
+- id: options-hedging-strategies-20
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In the collar example of L17 s.30 (asset + put \(K = 50\) at \$10 + written call \(K = 60\) at \$5), the slide asks:
+    what would the floor be, **net of premium**, if the producer bought only the put? Answer in dollars.
+  answer: 40
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Put alone: floor 50 minus the \$10 premium \(= \$40\). With the collar the net cost falls to \$5, so the net
+    floor rises to \$45 (at the price of a \$55 net ceiling).
+  source: 'L17 s.30 concept check'
+  tags: [collar, protective-put]

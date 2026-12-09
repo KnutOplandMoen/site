@@ -1,0 +1,392 @@
+- id: capm-evidence-evaluating-managers-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    According to the CAPM, what should the alpha of a mutual fund be?
+  choices:
+    - 'Zero'
+    - 'The risk-free rate'
+    - 'The market risk premium times the fund''s beta'
+    - 'Positive for funds with skilled managers and negative for the others'
+  answer: 0
+  solution: |
+    Under the CAPM every asset and every portfolio lies **on** the SML, so \(\alpha = 0\): there is no expected return beyond what the beta justifies ("no free lunch").
+    \(\beta \times \text{MRP}\) is the fund's *risk premium*, not its alpha, and \(r_f\) is the intercept of the SML.
+    The last option describes what we *hope* to find when we look for skill. The CAPM itself predicts that no fund has an expected alpha.
+  source: 'L13–14 s.51 annotation ("α = 0 — CAPM prediction")'
+  tags: [alpha, sml]
+
+- id: capm-evidence-evaluating-managers-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The risk-free rate is 3% and the expected market return is 9%. A fund with a beta of 0.8 earned an average return of 9.5% a year.
+    What is the fund's alpha? Answer in percent, to two decimals.
+  answer: 1.7
+  unit: '%'
+  tol: 0.02
+  solution: |
+    CAPM benchmark: \(r_f + \beta(E[r_m]-r_f) = 3\% + 0.8 \times (9\% - 3\%) = 3\% + 4.8\% = 7.8\%\).
+    \[ \alpha = 9.5\% - 7.8\% = 1.70\% \]
+    The fund sits 1.7 percentage points **above** the SML.
+  tags: [alpha]
+
+- id: capm-evidence-evaluating-managers-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An aggressive growth fund has a beta of 1.4 and an average return of 9.5% a year. Over the same period the T-bill rate averaged 2.5% and the market returned 8% a year on average.
+    What is the fund's alpha? Answer in percent (negative if below the SML).
+  answer: -0.7
+  unit: '%'
+  tol: 0.02
+  solution: |
+    MRP \(= 8\% - 2.5\% = 5.5\%\). Benchmark: \(2.5\% + 1.4 \times 5.5\% = 2.5\% + 7.7\% = 10.2\%\).
+    \[ \alpha = 9.5\% - 10.2\% = -0.70\% \]
+    The fund beat the market (9.5% > 8%), yet it has a **negative** alpha. With a beta of 1.4 it should have earned 10.2%, and a 140% index / −40% T-bill portfolio would have done better. Beating the market is not the same as positive alpha.
+  tags: [alpha, pitfall]
+
+- id: capm-evidence-evaluating-managers-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: If two mutual funds have the same average return and the same volatility, they must have the same CAPM alpha.
+  answer: false
+  solution: |
+    **False.** Alpha depends on **beta**, not on total volatility. Two funds with equal mean and standard deviation can split that volatility very differently between systematic risk (\(\beta\)) and idiosyncratic risk. In the lecture example, funds A, B and C all had 10% mean and 20% volatility, yet their alphas were about +4.5%, 0 and −1.5% because their betas were 0.6, 1.45 and 1.75.
+  source: 'L13–14 s.51'
+  tags: [alpha, sharpe]
+
+- id: capm-evidence-evaluating-managers-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: An investor who already holds a well-diversified portfolio and wants to add one more fund should be indifferent between two funds with identical Sharpe ratios.
+  answer: false
+  solution: |
+    **False.** The Sharpe ratio measures return per unit of **total** risk, which is what matters only if the fund is the investor's whole portfolio. Inside a diversified portfolio a fund's idiosyncratic risk mostly diversifies away, and what counts is its contribution of **systematic** risk (beta) and its return beyond the SML (alpha). Funds with equal Sharpe ratios can have very different alphas (lecture funds A vs C).
+  tags: [sharpe, alpha]
+
+- id: capm-evidence-evaluating-managers-06
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the lecture example, funds A, B and C all earn 10% with 20% volatility, with betas of about 0.6, 1.45 and 1.75, and fund B lies exactly on the SML. Which statement is correct?
+  choices:
+    - 'All three managers are equally talented because their Sharpe ratios are equal.'
+    - 'C is the best manager because it has the highest beta and therefore the highest required return.'
+    - 'A is the best manager: its alpha is the vertical distance between A and the SML, about +4.5%.'
+    - 'B is the best manager because it lies exactly on the SML.'
+  answer: 2
+  solution: |
+    Alpha is the **vertical** gap between a fund and the SML in the return–beta chart. A earns 10% while its beta of 0.6 only requires about 5.5%, so \(\alpha_A \approx +4.5\%\). **A is best.**
+    - Equal Sharpe ratios do not imply equal skill: the Sharpe ratio uses total volatility, not beta.
+    - C has the highest *required* return (≈ 11.6%) but earns only 10%, so its alpha is negative (≈ −1.5%). A high required return is a hurdle, not an achievement.
+    - B is fairly compensated (\(\alpha = 0\)). Its 10% could be copied by holding 145% in the index and borrowing 45%. B adds no value, but it does not destroy any either.
+  source: 'L13–14 s.51'
+  tags: [alpha, sml]
+
+- id: capm-evidence-evaluating-managers-07
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In a chart like the lecture's, the T-bill rate is 2.4% and a fund with beta 1.45 and an average return of 10% lies exactly on the SML.
+    What market risk premium does this SML imply? Answer in percent, to two decimals.
+  answer: 5.24
+  unit: '%'
+  tol: 0.02
+  solution: |
+    On the SML, \(10\% = 2.4\% + 1.45 \times \text{MRP}\), so
+    \[ \text{MRP} = \frac{10 - 2.4}{1.45} = 5.24\%. \]
+    The slope of the SML **is** the market risk premium.
+  source: 'Reconstruction of L13–14 s.51'
+  tags: [sml]
+
+- id: capm-evidence-evaluating-managers-08
+  type: group
+  prompt: |
+    The risk-free rate is 3% and the expected market return is 8%. Three funds each delivered an **average return of 11%** with a **volatility of 18%** over the last ten years:
+
+    | Fund | Beta |
+    |---|---:|
+    | X | 0.7 |
+    | Y | 1.6 |
+    | Z | 2.0 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the Sharpe ratio of each fund (they are equal)? Answer to three decimals.'
+      answer: 0.444
+      tol: 0.003
+      solution: |
+        \(SR = (11\% - 3\%)/18\% = 0.444\) for all three funds. The Sharpe ratio cannot rank them.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the alpha of fund X? Answer in percent.'
+      answer: 4.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        MRP \(= 8\% - 3\% = 5\%\). Benchmark for X: \(3\% + 0.7 \times 5\% = 6.5\%\).
+        \(\alpha_X = 11\% - 6.5\% = 4.5\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the alpha of fund Z? Answer in percent.'
+      answer: -2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Benchmark for Z: \(3\% + 2.0 \times 5\% = 13\%\). \(\alpha_Z = 11\% - 13\% = -2.0\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        Fund Y has an alpha of exactly zero. An investor wants to copy Y's beta using only an S&P 500 index fund and T-bills (borrowing allowed). What percentage of her money goes into the index fund?
+      answer: 160
+      unit: '%'
+      tol: 0.5
+      solution: |
+        Index weight \(w\) with \(w \times 1 + (1-w)\times 0 = 1.6\), so \(w = 160\%\): she invests 160% in the index and borrows 60% at \(r_f\).
+        Expected return: \(1.6 \times 8\% - 0.6 \times 3\% = 12.8\% - 1.8\% = 11\%\), exactly Y's return, which confirms \(\alpha_Y = 0\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'How should the investment committee rank the three managers on skill?'
+      choices:
+        - 'X > Y > Z'
+        - 'Z > Y > X'
+        - 'All equal'
+        - 'Y > X > Z'
+      answer: 0
+      solution: |
+        Rank by alpha: X (+4.5%) > Y (0) > Z (−2.0%). Ranking by beta (Z > Y > X) ranks by risk taken, not skill. "All equal" is the Sharpe-ratio view, which ignores how much of the risk is diversifiable.
+  source: 'Variant of L13–14 s.51'
+  tags: [alpha, sharpe, replication]
+
+- id: capm-evidence-evaluating-managers-09
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A fund's gross-of-fee alpha is 0.8% a year and its expense ratio is 1.2% a year. What is its alpha net of fees? Answer in percent.
+  answer: -0.4
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(\alpha^{\text{net}} = 0.8\% - 1.2\% = -0.4\%\). The manager's stock-picking does add value, but less than he charges for it. Investors are better off in a cheap index-plus-T-bill portfolio with the same beta.
+  tags: [alpha, fees]
+
+- id: capm-evidence-evaluating-managers-10
+  type: tf
+  difficulty: 3
+  prompt: |
+    True or false: If a fund has a beta of 1.45 and an alpha of exactly zero, an investor can obtain the same expected return without the fund by borrowing 45 cents at the risk-free rate for every dollar of her own money and investing $1.45 in a market index fund.
+  answer: true
+  solution: |
+    **True.** That portfolio has beta \(1.45 \times 1 + (-0.45)\times 0 = 1.45\) and expected return \(1.45\,E[r_m] - 0.45\,r_f = r_f + 1.45(E[r_m]-r_f)\), which is exactly the SML value. A zero-alpha fund earns exactly that, so the copycat matches it, typically at much lower cost. This is why alpha, not raw return, measures what the manager adds.
+  source: 'L13–14 s.51, fund B'
+  tags: [replication, alpha]
+
+- id: capm-evidence-evaluating-managers-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A regression of a fund's monthly excess returns on the market's monthly excess returns gives an intercept of 0.12% and a slope of 0.85.
+    What is the fund's approximate **annual** alpha? Answer in percent.
+  answer: 1.44
+  unit: '%'
+  tol: 0.02
+  solution: |
+    The intercept is a **monthly** alpha. A simple annualization multiplies by 12: \(0.12\% \times 12 = 1.44\%\) per year.
+    (The slope of 0.85 is the beta. It is not needed to read off the alpha, because the regression has already subtracted the beta-times-market part.)
+  tags: [alpha, regression]
+
+- id: capm-evidence-evaluating-managers-12
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: Jensen's study of 115 actively managed mutual funds found that the typical fund had a clearly positive alpha before fees, but that fees ate up this outperformance.
+  answer: false
+  solution: |
+    **False.** Jensen's alphas were close to **zero for most funds even before fees** (his returns were gross of expenses). After fees the average alpha was negative, about −1.1% a year. Fees turn a zero alpha into a negative one. They did not consume a positive one.
+  source: 'L13–14 s.52'
+  tags: [jensen, evidence]
+
+- id: capm-evidence-evaluating-managers-13
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Carhart (1997) sorts mutual funds each year into deciles by their return over the previous year and tracks each decile afterwards. What does he find?
+  choices:
+    - 'The top decile keeps outperforming by roughly the same margin for the next five years.'
+    - 'The top decile''s outperformance largely disappears after the ranking year: winners revert toward the mean.'
+    - 'The bottom decile keeps underperforming by more and more each year.'
+    - 'All deciles have the same return even in the ranking year.'
+  answer: 1
+  solution: |
+    The final-review slide sums it up: "mutual funds sometimes outperform the market… but **outperformers tend to revert back to the mean**." Decile 1's excess return falls sharply after the formation year, and decile 10's improves. This is the same message as "past alpha ≠ future alpha".
+    Option 1 describes persistence, which is not found. Option 3 is the opposite of what happens to the losers. Option 4 is wrong by construction: the deciles are formed on *different* past returns.
+  source: 'L20 s.29'
+  tags: [carhart, persistence]
+
+- id: capm-evidence-evaluating-managers-14
+  type: open
+  difficulty: 2
+  prompt: |
+    Over the last 15 years, money has moved massively from actively managed funds into index funds and ETFs. Using the CAPM and the evidence from the lecture, explain why this shift makes sense for a typical investor.
+  solution: |
+    A good answer covers:
+    - **Benchmark logic:** an index fund delivers \(\beta \approx 1\), \(\alpha \approx 0\) at very low cost. Combined with T-bills it can replicate any beta. An active fund adds value only if its **alpha after fees** is positive.
+    - **Evidence:** Jensen found alphas close to zero for most funds even before fees and about −1.1% after fees. Carhart found that past winners revert to the mean, so even good past performance is a weak signal.
+    - **Conclusion:** for the typical investor the expected net alpha of an active fund is negative, so the cheap passive portfolio dominates. U.S. equity index funds overtook active funds around 2019, and passive overtook active overall in 2023 (L20 s.30–31).
+    - (Bonus) As a group, active investors hold the market, so their average gross alpha must be about zero and their average net alpha negative.
+  source: 'L13–14 s.52; L20 s.29–31'
+  tags: [passive, evidence]
+
+- id: capm-evidence-evaluating-managers-15
+  type: multi
+  difficulty: 2
+  prompt: |
+    A fund's 3-year regression on the S&P 500 shows an estimated alpha of +2% a year. Which of the following could explain this **without** the manager having any skill? Select all that apply.
+  choices:
+    - 'Small-sample noise: over a short window, luck alone can produce an alpha of this size.'
+    - 'The S&P 500 is a poor proxy for the market portfolio relevant to the fund''s holdings.'
+    - 'The fund is exposed to other systematic risks (e.g. small or value stocks) that the CAPM does not capture.'
+    - 'The fund''s beta is less than one.'
+  answer: [0, 1, 2]
+  solution: |
+    The lecture lists four interpretations of a positive alpha: (1) small-sample noise or a poor market proxy, (2) past alpha may not predict future alpha, (3) compensation for **other risks**, and (4) mispricing (actual skill or opportunity). Options 1–3 are explanations without skill.
+    A beta below one is **not** an explanation: alpha is already measured relative to the fund's own beta, so a low beta lowers the benchmark but does not create alpha mechanically.
+  source: 'L13–14 s.39; s.71'
+  tags: [alpha, interpretation]
+
+- id: capm-evidence-evaluating-managers-16
+  type: numeric
+  difficulty: 3
+  prompt: |
+    The risk-free rate is 2%. Fund P has an average return of 12% with a beta of 1.2. Fund Q has an average return of 9% with a beta of 0.5.
+    For what market risk premium would the two funds have **exactly the same alpha**? Answer in percent, to two decimals.
+  answer: 4.29
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(\alpha_P = 12 - 2 - 1.2\,M = 10 - 1.2M\) and \(\alpha_Q = 9 - 2 - 0.5\,M = 7 - 0.5M\).
+    Setting them equal: \(10 - 1.2M = 7 - 0.5M \Rightarrow 3 = 0.7M \Rightarrow M = 4.29\%\).
+    With a higher MRP, the high-beta fund P is penalized more and Q looks better. With a lower MRP, P looks better. Rankings by alpha depend on the MRP you assume.
+  tags: [alpha, sml]
+
+- id: capm-evidence-evaluating-managers-17
+  type: numeric
+  difficulty: 3
+  prompt: |
+    You don't know \(r_f\) or the MRP, but you know that two index-like portfolios have zero alpha: one with beta 0.5 earned 6% and one with beta 1.5 earned 12%.
+    A third fund with beta 1.0 earned 9.5%. What is its alpha? Answer in percent.
+  answer: 0.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Both zero-alpha portfolios lie on the SML. Slope (MRP) \(= (12 - 6)/(1.5 - 0.5) = 6\%\). Intercept: \(r_f = 6\% - 0.5 \times 6\% = 3\%\).
+    Benchmark for \(\beta = 1\): \(3\% + 6\% = 9\%\). \(\alpha = 9.5\% - 9\% = 0.5\%\).
+  source: 'Like Recitation R&R Example 3 (implied r_f)'
+  tags: [sml, alpha]
+
+- id: capm-evidence-evaluating-managers-18
+  type: group
+  prompt: |
+    A pension fund is reviewing an equity manager. A 5-year regression of the manager's **monthly** excess returns (gross of fees) on the market's excess returns gives:
+
+    | | Estimate | Standard error |
+    |---|---:|---:|
+    | Intercept (alpha, per month) | 0.25% | 0.20% |
+    | Slope (beta) | 0.90 | 0.05 |
+
+    The manager charges 1.5% a year. Looking forward, use \(r_f = 3\%\) and a market risk premium of 6%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the manager''s approximate annual gross alpha? Answer in percent.'
+      answer: 3
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(0.25\% \times 12 = 3.0\%\) per year (gross of fees).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What was the manager''s annual alpha net of fees? Answer in percent.'
+      answer: 1.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(3.0\% - 1.5\% = 1.5\%\) per year.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Suppose the CAPM holds going forward, so the manager's future gross alpha is zero. What annual return, **net of fees**, should the pension fund expect from this manager? Answer in percent.
+      answer: 6.9
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Gross expected return = SML value \(= 3\% + 0.9 \times 6\% = 8.4\%\). The fee is paid regardless: \(8.4\% - 1.5\% = 6.9\%\).
+        The same beta can be bought with 90% in an index fund and 10% in T-bills for about 8.4%, so under the CAPM hiring the manager costs 1.5% a year.
+    - type: tf
+      difficulty: 2
+      prompt: |
+        True or false: The estimated monthly alpha of 0.25% is strong evidence that the manager has stock-picking skill.
+      answer: false
+      solution: |
+        **False.** The alpha estimate is only 1.25 standard errors from zero (0.25/0.20), so it is statistically indistinguishable from zero, much like Cramer's alphas in the lecture. Even a genuinely positive past alpha need not persist (Carhart; manager-hiring evidence). It might also reflect exposure to other risk factors rather than skill.
+  source: 'Style of L13–14 s.52 and s.59 (reading regression output)'
+  tags: [alpha, fees, regression]
+
+- id: capm-evidence-evaluating-managers-19
+  type: group
+  prompt: |
+    A stock has a beta of 0.7, an expected return of 5.5% and a volatility of 30%. The risk-free rate is 1.5%, the expected market return is 8%, and the market's volatility is 25%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the stock''s CAPM alpha? Answer in percent.'
+      answer: -0.55
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Benchmark: \(1.5\% + 0.7 \times (8\% - 1.5\%) = 1.5\% + 4.55\% = 6.05\%\). \(\alpha = 5.5\% - 6.05\% = -0.55\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        What is the stock's idiosyncratic volatility (the standard deviation of the regression residual)? Answer in percent.
+      answer: 24.37
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Variance decomposition: \(\sigma_i^2 = \beta_i^2 \sigma_m^2 + \sigma_\varepsilon^2\).
+        \[ \sigma_\varepsilon = \sqrt{0.30^2 - 0.7^2 \times 0.25^2} = \sqrt{0.09 - 0.030625} = \sqrt{0.059375} = 24.37\%. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What fraction of the stock''s variance is systematic (the regression \(R^2\))? Answer in percent.'
+      answer: 34.03
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(R^2 = \beta^2\sigma_m^2/\sigma_i^2 = 0.030625/0.09 = 34.03\%\). About two-thirds of the variance is idiosyncratic.
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which statement best describes this stock for a diversified investor?'
+      choices:
+        - 'It is very risky (30% volatility), so it deserves a high expected return; its negative alpha is a CAPM error.'
+        - 'Most of its risk is idiosyncratic and diversifiable, so only its beta of 0.7 is priced; at 5.5% it offers slightly less than the 6.05% its beta requires.'
+        - 'Its alpha is negative because its idiosyncratic volatility is high.'
+      answer: 1
+      solution: |
+        In a diversified portfolio the 24% idiosyncratic volatility washes out, and the CAPM prices only the beta. The required return is 6.05%, and an expected 5.5% means a slightly negative alpha (overpriced).
+        Total volatility does not determine the required return (option 1). Alpha is not caused by idiosyncratic volatility (option 3): \(E[\varepsilon] = 0\).
+  source: 'Variant of PSet 3-4 (alpha, idiosyncratic volatility)'
+  tags: [alpha, idiosyncratic]
+
+- id: capm-evidence-evaluating-managers-20
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A fund has an average return of 12% and a volatility of 25%. The risk-free rate is 2%. What is its Sharpe ratio? Answer to two decimals.
+  answer: 0.4
+  tol: 0.005
+  solution: |
+    \(SR = (12\% - 2\%)/25\% = 0.40\). (A Sharpe ratio is a pure number: excess return per unit of total volatility.)
+  tags: [sharpe]

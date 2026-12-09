@@ -1,0 +1,459 @@
+- id: risk-statistics-historical-returns-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock returned 12%, −4%, 20% and 8% over the last four years. What is its sample mean return? Answer in percent.
+  answer: 9
+  unit: '%'
+  tol: 0.02
+  solution: '\(\bar r = (12 - 4 + 20 + 8)/4 = 36/4 = 9\%\) (Excel AVERAGE).'
+  source: 'L10 s.31'
+  tags: [sample-mean]
+
+- id: risk-statistics-historical-returns-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A fund returned 10%, −5%, 15% and 20% in four consecutive years. Estimate its volatility using the sample standard deviation
+    (the course convention, Excel STDEV.S). Answer in percent, 2 decimals.
+  answer: 10.8
+  unit: '%'
+  tol: 0.03
+  solution: |
+    Mean \(= (10 - 5 + 15 + 20)/4 = 10\%\). Deviations: 0, −15%, 5%, 10%. Squares (decimals): 0, 0.0225, 0.0025, 0.01; sum 0.035.
+    \[ \hat\sigma^2 = \frac{0.035}{4 - 1} = 0.011667, \qquad \hat\sigma = \sqrt{0.011667} = 10.80\%. \]
+    (Dividing by 4 would give 9.35%, an underestimate.)
+  source: 'L10 s.31'
+  tags: [sample-variance]
+
+- id: risk-statistics-historical-returns-03
+  type: group
+  difficulty: 2
+  prompt: |
+    A stock's monthly returns over six months were: 2%, −3%, 5%, 1%, −1%, 2%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Sample mean monthly return? Answer in percent.'
+      answer: 1
+      unit: '%'
+      tol: 0.01
+      solution: '\((2 - 3 + 5 + 1 - 1 + 2)/6 = 6/6 = 1\%\) per month.'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Sample standard deviation (divide by \(T-1\))? Answer in percent, 2 decimals.'
+      answer: 2.76
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Deviations: 1, −4, 4, 0, −2, 1 (in %). Squares: 1, 16, 16, 0, 4, 1 = 38 (in \(\%^2\)) = 0.0038 in decimals.
+        \[ \hat\sigma^2 = 0.0038/5 = 0.00076, \qquad \hat\sigma = \sqrt{0.00076} = 2.76\% \text{ per month.} \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What would Excel''s STDEV.P (divide by \(T\)) report instead? Answer in percent, 2 decimals.'
+      answer: 2.52
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(\sqrt{0.0038/6} = \sqrt{0.000633} = 2.52\%\). Dividing by \(T\) understates dispersion because deviations are measured
+        from the sample mean, which is fitted to the same data. The course uses \(T - 1\) (STDEV.S).
+  source: 'L10 s.31'
+  tags: [sample-variance, excel]
+
+- id: risk-statistics-historical-returns-04
+  type: mcq
+  difficulty: 1
+  prompt: |
+    You have 60 monthly returns in an Excel column and want the sample variance as defined in the lecture. Which function do you use?
+  choices:
+    - 'VAR.P'
+    - 'VAR.S'
+    - 'STDEV.P'
+    - 'AVERAGE'
+  answer: 1
+  solution: |
+    The lecture's estimator divides by \(T - 1\): \(\hat\sigma^2 = \frac{1}{T-1}\sum (r_t - \bar r)^2\), which is **VAR.S**
+    (L10 s.31). VAR.P divides by \(T\); STDEV.P is a standard deviation (and also divides by \(T\)); AVERAGE gives the mean.
+  source: 'L10 s.31'
+  tags: [excel, sample-variance]
+
+- id: risk-statistics-historical-returns-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In the lecture's table of annual US returns since 1926, long-term corporate bonds averaged 6.6% and T-bills 3.3%. What is the
+    excess return of corporate bonds over T-bills? Answer in percent.
+  answer: 3.3
+  unit: '%'
+  tol: 0.02
+  solution: '\(6.6\% - 3.3\% = 3.3\%\) per year (L10 s.33).'
+  source: 'L10 s.33'
+  tags: [asset-classes, excess-return]
+
+- id: risk-statistics-historical-returns-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** In the lecture's table of US asset classes since 1926, every asset class with a higher standard deviation also
+    had a higher average return.
+  answer: false
+  solution: |
+    **False.** Long-term government bonds (SD 12.9%) were more volatile than long-term corporate bonds (SD 8.5%) yet earned less
+    (5.7% vs 6.6%). The broad pattern (bills → bonds → stocks → small stocks) shows a risk–return tradeoff, but total volatility is
+    not exactly what is rewarded; what matters is risk that cannot be diversified away.
+  source: 'L10 s.33'
+  tags: [asset-classes, tf]
+
+- id: risk-statistics-historical-returns-07
+  type: group
+  difficulty: 1
+  prompt: |
+    Annual S&P 500 returns since 1926 have a mean of 11.7% and a standard deviation of 19.7% (L10 s.33). Assume they are normally
+    distributed.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Lower end of the range that contains about 68% of annual returns? Answer in percent.'
+      answer: -8
+      unit: '%'
+      tol: 0.05
+      solution: '\(11.7\% - 19.7\% = -8.0\%\).'
+    - type: numeric
+      difficulty: 1
+      prompt: 'Upper end of that 68% range? Answer in percent.'
+      answer: 31.4
+      unit: '%'
+      tol: 0.05
+      solution: '\(11.7\% + 19.7\% = 31.4\%\).'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Lower end of the range that contains about 95% of annual returns? Answer in percent.'
+      answer: -27.7
+      unit: '%'
+      tol: 0.05
+      solution: '\(11.7\% - 2 \times 19.7\% = -27.7\%\). Only about 2.5% of years should fall below this.'
+  source: 'L10 s.33, s.40'
+  tags: [normal-rule]
+
+- id: risk-statistics-historical-returns-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Small stocks have averaged 17.4% per year with a standard deviation of 38.2% (L10 s.33). Under a normal approximation, what is
+    the lower bound of the range that contains 95% of annual returns? Answer in percent.
+  answer: -59
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(17.4\% - 2 \times 38.2\% = -59.0\%\). The highest-returning asset class also has the widest range of outcomes: in a bad
+    year (1 in 40) a small-stock portfolio could lose more than half its value.
+  source: 'L10 s.33, s.40'
+  tags: [normal-rule, asset-classes]
+
+- id: risk-statistics-historical-returns-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A stock's annual return is normally distributed with mean 10% and standard deviation 25%. What is the probability that next
+    year's return is **below −15%**?
+  choices:
+    - 'About 32%'
+    - 'About 16%'
+    - 'About 5%'
+    - 'About 2.5%'
+  answer: 1
+  solution: |
+    \(-15\% = 10\% - 1 \times 25\%\), i.e. one standard deviation below the mean. About 68% of outcomes lie within \(\pm 1\sigma\),
+    so 32% lie outside, split equally: **16%** below and 16% above. 32% forgets that only one tail counts; 5% and 2.5% belong to
+    \(\pm 2\sigma\).
+  source: 'L10 s.40'
+  tags: [normal-rule]
+
+- id: risk-statistics-historical-returns-10
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A bond fund's annual return is normally distributed with mean 5% and standard deviation 6%. What is the probability that it
+    returns **more than 17%** next year? Answer in percent.
+  answer: 2.5
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(17\% = 5\% + 2 \times 6\%\), two standard deviations above the mean. About 95% of outcomes lie within \(\pm 2\sigma\); the
+    remaining 5% is split between the two tails, so 2.5% lies above.
+  source: 'L10 s.40'
+  tags: [normal-rule]
+
+- id: risk-statistics-historical-returns-11
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** For monthly S&P 500 returns (1988–2024), 72.3% of months fell within one standard deviation of the mean and
+    0.7% fell beyond three standard deviations. Both facts are consistent with a distribution that has fatter tails than the normal.
+  answer: true
+  solution: |
+    **True.** A normal distribution puts 68% within \(1\sigma\) and only 0.3% beyond \(3\sigma\). The data have **more** mass near the
+    center **and** more than twice as many extreme months: a tall, narrow middle with fat tails (high kurtosis), L10 s.42. A normal
+    model would understate the chance of crashes.
+  source: 'L10 s.42'
+  tags: [fat-tails, tf]
+
+- id: risk-statistics-historical-returns-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A hedge-fund strategy earns small gains most months but occasionally suffers a very large loss. How would you describe the
+    distribution of its returns?
+  choices:
+    - 'Positively skewed: big gains are more likely than big losses'
+    - 'Negatively skewed: big losses are more likely than big gains'
+    - 'Zero skewness, because the small gains and big losses cancel out on average'
+    - 'Normal, as long as the mean is positive'
+  answer: 1
+  solution: |
+    Many small gains plus rare large losses is the textbook **negative skew**: the long tail is on the loss side (L10 s.32). Skewness
+    is about the shape (asymmetry), not about whether the mean is zero; a normal distribution is symmetric and has zero skewness.
+  source: 'L10 s.32'
+  tags: [skewness]
+
+- id: risk-statistics-historical-returns-13
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following statements about the statistics on L10 s.32 are correct? Select all that apply.
+  choices:
+    - 'High kurtosis means extreme outcomes are more likely than under a normal distribution.'
+    - 'The median is the value with 50% of observations below it.'
+    - 'If a few huge outliers pull the mean far above the median, the distribution is positively skewed.'
+    - 'Kurtosis measures whether the distribution is symmetric.'
+    - 'A normal distribution has fat tails.'
+  answer: [0, 1, 2]
+  solution: |
+    A, B, C are correct. Symmetry is measured by **skewness**, not kurtosis (D is wrong). The normal distribution is the benchmark
+    *without* fat tails (E is wrong); "fat tails" means more extreme outcomes than the normal predicts.
+  source: 'L10 s.32'
+  tags: [skewness, kurtosis]
+
+- id: risk-statistics-historical-returns-14
+  type: group
+  difficulty: 2
+  prompt: |
+    An economist describes next year's inflation with three scenarios:
+
+    | Scenario | Probability | Inflation |
+    |---|---:|---:|
+    | Disinflation | 20% | 0% |
+    | On target | 50% | 2% |
+    | Overheating | 30% | 6% |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected inflation? Answer in percent.'
+      answer: 2.8
+      unit: '%'
+      tol: 0.02
+      solution: '\(0.2(0) + 0.5(2) + 0.3(6) = 0 + 1 + 1.8 = 2.8\%\).'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of inflation? Answer in percent, 2 decimals.'
+      answer: 2.23
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Deviations: −2.8%, −0.8%, 3.2%.
+        \[ \sigma^2 = 0.2(0.028)^2 + 0.5(0.008)^2 + 0.3(0.032)^2 = 0.0001568 + 0.000032 + 0.0003072 = 0.000496 \]
+        \(\sigma = \sqrt{0.000496} = 2.23\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        Using the normal distribution as an approximation (as on L10 s.45), what is the lower end of the 95% range? Answer in
+        percent, 2 decimals.
+      answer: -1.65
+      unit: '%'
+      tol: 0.03
+      solution: '\(2.8\% - 2 \times 2.23\% = -1.65\%\) (upper end: \(2.8\% + 4.45\% = 7.25\%\)).'
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **True or false?** In the economist's scenario model, the probability that inflation comes in below that lower bound is about 2.5%.
+      answer: false
+      solution: |
+        **False.** In the three-scenario model the lowest possible outcome is 0%, so the probability of inflation below −1.65% is
+        **zero**. The normal ranges are only an approximation; as the slide warns, a three-point distribution is not normal
+        (L10 s.45).
+  source: 'Variant of the "Your turn" on L10 s.43–45'
+  tags: [scenario, normal-rule]
+
+- id: risk-statistics-historical-returns-15
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture says that for individual stocks "average annualized return is swamped by noise." Explain what this means and one
+    consequence for a manager who wants to estimate a cost of equity from a firm's own past returns (3–5 sentences).
+  solution: |
+    Points that earn credit:
+    - Realized returns = expected return + large surprises; the surprises (measured by the standard deviation, often 30%+ per year
+      for a single stock) are much larger than the expected return (around 10%).
+    - So a sample average over a few years is a very imprecise estimate of the expected return: a lucky or unlucky stretch moves it
+      by many percentage points.
+    - Consequence: a firm's own historical average return is an unreliable cost of equity. Managers instead estimate *risk* (e.g. beta,
+      which can be measured more precisely) and use a model of expected returns such as the CAPM, or use long histories of broad
+      portfolios.
+  source: 'L10 s.28–31'
+  tags: [noise, open]
+
+- id: risk-statistics-historical-returns-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** If a stock's historical mean return is far above its median return, the distribution of its returns is likely
+    positively skewed.
+  answer: true
+  solution: |
+    **True.** A few very large positive returns pull the mean up but barely move the median. A mean above the median signals a long
+    right tail (positive skew); the median is useful exactly because it is robust to such outliers (L10 s.32).
+  source: 'L10 s.32'
+  tags: [skewness, tf]
+
+- id: risk-statistics-historical-returns-17
+  type: group
+  difficulty: 2
+  prompt: |
+    Use the normal distribution's 68–95–99.7 rule.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: |
+        Over 120 months, how many months would you expect to fall **outside** \(\pm 2\sigma\) of the mean if returns were normal?
+      answer: 6
+      unit: 'months'
+      tol: 0.1
+      solution: '5% of 120 = 6 months.'
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        The lecture's S&P 500 sample has 444 monthly returns (1988–2024). How many months would a normal distribution predict
+        **beyond** \(\pm 3\sigma\)? Answer to 1 decimal.
+      answer: 1.3
+      unit: 'months'
+      tol: 0.15
+      solution: |
+        \(0.3\% \times 444 = 1.3\) months (with the exact 0.27%, 1.2 months).
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        The data show 0.7% of months beyond \(\pm 3\sigma\). How many months is that? Answer to 1 decimal.
+      answer: 3.1
+      unit: 'months'
+      tol: 0.1
+      solution: |
+        \(0.7\% \times 444 = 3.1\) months, more than twice the normal prediction. These are the crash months on the left of the
+        histogram (L10 s.42): fat tails.
+  source: 'L10 s.40–42'
+  tags: [fat-tails, normal-rule]
+
+- id: risk-statistics-historical-returns-18
+  type: group
+  difficulty: 3
+  prompt: |
+    Annual returns of a fund and of T-bills over five years:
+
+    | Year | Fund | T-bills |
+    |---|---:|---:|
+    | 1 | 15% | 2% |
+    | 2 | −8% | 3% |
+    | 3 | 22% | 1% |
+    | 4 | 6% | 4% |
+    | 5 | 10% | 5% |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Average excess return of the fund over T-bills? Answer in percent.'
+      answer: 6
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Fund mean \(= 45/5 = 9\%\); T-bill mean \(= 15/5 = 3\%\). Average excess return \(= 9\% - 3\% = 6\%\) (equivalently,
+        average the yearly differences 13, −11, 21, 2, 5 → 30/5 = 6%).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Sample standard deviation of the fund''s return? Answer in percent, 2 decimals.'
+      answer: 11.22
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Deviations from 9%: 6, −17, 13, −3, 1 (in %). Squares: 36 + 289 + 169 + 9 + 1 = 504 (\(\%^2\)) = 0.0504.
+        \(\hat\sigma^2 = 0.0504/4 = 0.0126\), \(\hat\sigma = 11.22\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Treating these estimates as the true mean and SD and returns as normal, what is the return threshold below which the fund
+        should fall in only about 1 year out of 6? Answer in percent, 2 decimals.
+      answer: -2.22
+      unit: '%'
+      tol: 0.03
+      solution: |
+        "1 year in 6" ≈ 16% = the lower tail beyond \(1\sigma\). Threshold \(= 9\% - 11.22\% = -2.22\%\). (With only five years of
+        data, both estimates are very imprecise.)
+  tags: [sample-variance, excess-return, normal-rule]
+
+- id: risk-statistics-historical-returns-19
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** For the same data, Excel's VAR.P (divide by \(T\)) gives a **larger** variance estimate than VAR.S (divide by \(T-1\)).
+  answer: false
+  solution: |
+    **False.** Same numerator, larger denominator: VAR.P \(= \frac{T-1}{T}\) × VAR.S, which is **smaller**. The course uses VAR.S.
+  source: 'L10 s.31'
+  tags: [excel, tf]
+
+- id: risk-statistics-historical-returns-20
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A colleague computed the variance of 10 annual returns by dividing by \(T = 10\) and got 0.036. Convert this to the sample
+    standard deviation used in the course (divide by \(T - 1\)). Answer in percent.
+  answer: 20
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Sum of squared deviations \(= 0.036 \times 10 = 0.36\). Sample variance \(= 0.36/9 = 0.04\). Sample SD \(= \sqrt{0.04} = 20\%\).
+    (Using 0.036 directly would give 18.97%.)
+  tags: [sample-variance]
+
+- id: risk-statistics-historical-returns-21
+  type: mcq
+  difficulty: 1
+  prompt: |
+    According to the lecture's 1926–present table, which asset class had the highest annual standard deviation?
+  choices:
+    - 'Long-term government bonds'
+    - 'S&P 500'
+    - 'Small stocks'
+    - 'Large stocks'
+  answer: 2
+  solution: |
+    Small stocks: 38.2%, about twice the S&P 500's 19.7%. They also had the highest mean (17.4%). Long-term government bonds had
+    12.9%, large stocks 18.9%.
+  source: 'L10 s.33'
+  tags: [asset-classes]
+
+- id: risk-statistics-historical-returns-22
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the lecture's GDP example, expected growth is 1.1% and the standard deviation is 4.1%. Using the normal distribution as an
+    approximation, which range has about a 68% chance of containing next year's GDP growth?
+  choices:
+    - '−7.1% to 9.3%'
+    - '−3.0% to 5.2%'
+    - '1.1% to 5.2%'
+    - '−10% to 5%'
+  answer: 1
+  solution: |
+    \(1.1\% \pm 4.1\% = [-3.0\%, 5.2\%]\) (L10 s.45). −7.1% to 9.3% is the 95% range (\(\pm 2\sigma\)). 1.1% to 5.2% covers only the upper
+    half. −10% to 5% is the range of the scenarios themselves. The slide also warns that the ranges are only approximate, since a
+    three-scenario distribution is not normal.
+  source: 'L10 s.45'
+  tags: [normal-rule]

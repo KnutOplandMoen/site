@@ -1,0 +1,328 @@
+- id: capital-budgeting-irr-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A project costs $250k today and pays $290k in one year, nothing else. What is its IRR? Answer in percent.
+  answer: 16
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ -250 + \frac{290}{1+\IRR} = 0 \;\Rightarrow\; \IRR = \frac{290}{250} - 1 = 16\%. \]
+  tags: [irr]
+
+- id: capital-budgeting-irr-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A project costs $120M today and generates $15M a year forever, starting next year. What is its IRR? Answer in percent.
+  answer: 12.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    For a perpetuity, \(\NPV = -120 + 15/\IRR = 0\), so \(\IRR = 15/120 = 12.5\%\).
+  source: 'Like L3 s.35 (perpetuity project)'
+  tags: [irr, perpetuity]
+
+- id: capital-budgeting-irr-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project costs $200M today. Its cash flow next year is $12M and grows at 3% a year forever. What is its IRR?
+    Answer in percent.
+  answer: 9
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Growing perpetuity: \(-200 + \frac{12}{\IRR - 0.03} = 0 \Rightarrow \IRR - 0.03 = 0.06 \Rightarrow \IRR = 9\%\).
+  tags: [irr, perpetuity]
+
+- id: capital-budgeting-irr-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Find the IRR of a project with cash flows \(-1{,}000\) today, \(+600\) in year 1 and \(+700\) in year 2.
+    Answer in percent, to two decimals.
+  answer: 18.88
+  unit: '%'
+  tol: 0.03
+  solution: |
+    With \(x = 1/(1+\IRR)\): \(700x^2 + 600x - 1{,}000 = 0\).
+    \[ x = \frac{-600 + \sqrt{600^2 + 4 \times 700 \times 1{,}000}}{2 \times 700} = \frac{-600 + 1{,}777.6}{1{,}400} = 0.84117 \]
+    \[ \IRR = 1/0.84117 - 1 = 18.88\%. \]
+    Check: \(-1{,}000 + 600/1.1888 + 700/1.1888^2 = -1{,}000 + 504.7 + 495.3 \approx 0\). ✓
+  tags: [irr]
+
+- id: capital-budgeting-irr-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    A mining project has cash flows \(-1{,}100,\ +1{,}000,\ +1{,}000,\ +1{,}000,\ -2{,}000\) (a large clean-up cost at the
+    end). Its IRRs are 7.2% and 33.7%. **"Since both IRRs exceed the firm's 5% cost of capital, the project should be
+    accepted."**
+  answer: false
+  solution: |
+    False. With cash flows that change sign twice there are two IRRs, and the IRR rule breaks down. The NPV is positive
+    only for discount rates *between* 7.2% and 33.7%. At 5%:
+    \[ \NPV = -1{,}100 + \frac{1{,}000}{1.05} + \frac{1{,}000}{1.05^2} + \frac{1{,}000}{1.05^3} - \frac{2{,}000}{1.05^4} = -22.2 < 0. \]
+    Reject. This is the lecture's warning: the IRR rule "would lead to an incorrect decision if our cost of capital is below 7.2%".
+  source: 'L3 s.33'
+  tags: [irr, multiple-irr]
+
+- id: capital-budgeting-irr-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    A supplier offers you $1,000 today if you pay it $1,150 in one year. Your cost of capital is 10%.
+    **"The deal's IRR is 15%, which exceeds 10%, so you should accept it."**
+  answer: false
+  solution: |
+    False. The cash flows are \(+1{,}000, -1{,}150\): you receive first and pay later, like **borrowing** at 15%.
+    \(\NPV = 1{,}000 - 1{,}150/1.1 = -45.5 < 0\). For borrowing-type cash flows a *high* IRR is bad, and the rule
+    reverses (accept only if IRR < r). The NPV rule needs no such adjustment.
+  source: 'Related to L3 s.32 (Project 2)'
+  tags: [irr]
+
+- id: capital-budgeting-irr-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    Projects X and Y are mutually exclusive and of comparable risk, with a 9% cost of capital. Each requires a single
+    investment at \(t=0\) followed by positive cash flows in years 1–8. \(\IRR_X = 18\%\) and \(\IRR_Y = 14\%\).
+    **"The firm should choose X."**
+  answer: false
+  solution: |
+    False (not necessarily). The IRR ignores **scale**. If Y is a much larger project, it can have the higher NPV even
+    with a lower IRR, and NPV is what measures value created. Both would be accepted if they were independent (both
+    IRRs exceed 9%). With mutually exclusive projects, compare NPVs (or check the IRR of the incremental cash flows
+    Y − X against 9%).
+  source: 'Style of Midterm S26 Q1b'
+  tags: [irr, scale, mutually-exclusive]
+
+- id: capital-budgeting-irr-08
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Projects 1 and 2 from L3 s.30 have IRRs of 21% and 7.3%, and NPVs at 10% of +39.3 and −7.3. Each has a single
+    outflow at \(t=0\). If they are **independent** and the hurdle rate equals the 10% discount rate, what does each
+    rule recommend?
+  choices:
+    - IRR accepts both; NPV accepts only Project 1
+    - Both rules accept Project 1 and reject Project 2
+    - Both rules accept both projects
+    - IRR accepts only Project 2; NPV accepts only Project 1
+  answer: 1
+  solution: |
+    IRR: 21% > 10% accept, 7.3% < 10% reject. NPV: +39.3 accept, −7.3 reject. They agree because each project has a
+    single outflow at \(t=0\), the discount rate is constant, and the hurdle equals the discount rate.
+  source: 'L3 s.30'
+  tags: [irr]
+
+- id: capital-budgeting-irr-09
+  type: group
+  difficulty: 2
+  prompt: |
+    Two **mutually exclusive** one-year projects; the discount rate is 12%.
+
+    | | CF0 | CF1 |
+    |---|---:|---:|
+    | Project 1 | −5,000 | +8,000 |
+    | Project 2 | −15,000 | +21,000 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the IRR of Project 1? Answer in percent.'
+      answer: 60
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(8{,}000/5{,}000 - 1 = 60\%\). (Project 2: \(21{,}000/15{,}000 - 1 = 40\%\).)
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV of Project 2 at 12%? Answer in dollars.'
+      answer: 3750
+      unit: '$'
+      tol: 1
+      solution: |
+        \(-15{,}000 + 21{,}000/1.12 = -15{,}000 + 18{,}750 = 3{,}750\). (Project 1: \(-5{,}000 + 8{,}000/1.12 = 2{,}142.86\).)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the IRR of the incremental cash flows (Project 2 minus Project 1)? Answer in percent.'
+      answer: 30
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Incremental flows: \(-10{,}000\) today, \(+13{,}000\) next year, so the IRR is \(13{,}000/10{,}000 - 1 = 30\%\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which project should the firm choose?'
+      choices:
+        - 'Project 1: it has the higher IRR (60% vs 40%)'
+        - 'Project 2: it has the higher NPV, and the extra investment earns 30% > 12%'
+        - 'Neither: the IRRs disagree'
+        - 'Project 1: it requires less capital'
+      answer: 1
+      solution: |
+        NPV: 3,750 vs 2,142.86, so take Project 2. The incremental check agrees: the extra 10,000 earns 30%, well above
+        12% (incremental NPV \(= -10{,}000 + 13{,}000/1.12 = +1{,}607\)). The IRR ranking misleads because it ignores
+        scale (L3 s.34). Project 1 would win only if it could be scaled up (doing it three times would give NPV 6,429).
+  source: 'Variant of L3 s.34 (scale)'
+  tags: [irr, scale, mutually-exclusive]
+
+- id: capital-budgeting-irr-10
+  type: group
+  difficulty: 3
+  prompt: |
+    Two **mutually exclusive** projects; the discount rate is 9%. Project 1 has cash flows \(-100, 70, 50, 20\) (then
+    nothing). Project 2 costs 100 today and pays **16 a year forever**, starting next year.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the IRR of Project 2? Answer in percent.'
+      answer: 16
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Perpetuity: \(16/100 = 16\%\). (Project 1's IRR is about 23.6%, found by trial and error.)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of Project 1 at 9%?'
+      answer: 21.75
+      tol: 0.05
+      solution: |
+        \[ -100 + \frac{70}{1.09} + \frac{50}{1.09^2} + \frac{20}{1.09^3} = -100 + 64.22 + 42.08 + 15.44 = 21.75. \]
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV of Project 2 at 9%?'
+      answer: 77.78
+      tol: 0.05
+      solution: |
+        \(-100 + 16/0.09 = -100 + 177.78 = 77.78\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which statement is correct?'
+      choices:
+        - 'Choose Project 1, because its IRR (23.6%) is higher'
+        - 'Choose Project 2, because its NPV is higher; IRR ignores how long each project earns its return'
+        - 'The two projects are equally good because both IRRs exceed 9%'
+        - 'Choose Project 1, because it pays back faster'
+      answer: 1
+      solution: |
+        NPV: 77.78 vs 21.75, so choose Project 2. Project 1 earns a higher rate, but only for three years; Project 2
+        earns 16% forever. IRR "does not fully account for different horizons" (L3 s.35). Faster payback is not a value
+        criterion (Section 2.6).
+  source: 'Variant of L3 s.35 (horizon)'
+  tags: [irr, horizon, mutually-exclusive]
+
+- id: capital-budgeting-irr-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The lecture's "no IRR" example has cash flows \(-105, +250, -150\). Compute its NPV at a discount rate of 20% (the rate
+    at which this NPV is highest). Answer to two decimals.
+  answer: -0.83
+  tol: 0.01
+  solution: |
+    \[ -105 + \frac{250}{1.2} - \frac{150}{1.44} = -105 + 208.33 - 104.17 = -0.83. \]
+    Even at its best the NPV is negative, so it is negative at every rate and no IRR exists. (The slide prints −21, which
+    would correspond to an initial cash flow of −125; the conclusion is the same.)
+  source: 'L3 s.32 (corrected)'
+  tags: [irr, no-irr]
+
+- id: capital-budgeting-irr-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    For the LQ 2.2 vans project (cash flows \(-160, 47.9, 47.9, 87.9\)), the NPV is \(+1.62\) at 6% and \(-1.64\) at 7%.
+    What can you conclude?
+  choices:
+    - The IRR is between 6% and 7%, so at the 9% cost of capital the project should be rejected
+    - The IRR is between 6% and 7%, so the project should be accepted because the IRR is positive
+    - There are two IRRs, 6% and 7%
+    - The IRR cannot be determined without a financial calculator, so no conclusion is possible
+  answer: 0
+  solution: |
+    NPV changes sign between 6% and 7%, so the IRR (≈6.5%) lies between them. It is below the 9% cost of capital, which
+    agrees with the negative NPV at 9% (−7.86). Bracketing is all you need for a decision: a positive IRR alone means
+    nothing without the hurdle, and a single sign change means a single IRR here.
+  source: 'LQ 2.2'
+  tags: [irr]
+
+- id: capital-budgeting-irr-13
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"A project's IRR changes when the firm's cost of capital changes."**
+  answer: false
+  solution: |
+    False. The IRR depends only on the project's own cash flows (hence "internal"). What changes with the cost of capital
+    is the **decision**: whether the IRR clears the hurdle, i.e. whether NPV at the new \(r\) is positive.
+  tags: [irr]
+
+- id: capital-budgeting-irr-14
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture says the IRR is useful as a "breakeven" discount rate and as a sanity check on NPV. Explain what this
+    means, using Turbo-Widgets (IRR 9.30%, \(r = 10\%\)) and the AI strategies (IRR 10.6% for A, 22.5% for B, \(r = 5\%\))
+    as examples.
+  solution: |
+    - The IRR is the highest discount rate at which the project still has a non-negative NPV. For a conventional project,
+      NPV > 0 exactly when \(r <\) IRR.
+    - The **gap** between IRR and \(r\) measures how sensitive the decision is to the discount rate, which is usually the most
+      uncertain input.
+    - Turbo-Widgets: IRR 9.30% vs \(r = 10\%\). The gap is under one percentage point, so the reject decision is fragile; a
+      slightly lower cost of capital would flip it.
+    - AI strategies at \(r = 5\%\): B's IRR (22.5%) is far above 5%, so B remains positive-NPV even if \(r\) were badly
+      underestimated. A's (10.6%) leaves a much thinner margin.
+    - The IRR does **not** replace NPV for ranking, because of scale and horizon problems.
+  source: 'L3 s.36–37'
+  tags: [irr, sensitivity]
+
+- id: capital-budgeting-irr-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project costs $500M today and produces a cash flow of $40M next year, growing at a constant rate \(g\) forever.
+    What growth rate \(g\) gives the project an IRR of exactly 11%? Answer in percent.
+  answer: 3
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(-500 + \frac{40}{0.11 - g} = 0 \Rightarrow 0.11 - g = 0.08 \Rightarrow g = 3\%\).
+  tags: [irr, perpetuity]
+
+- id: capital-budgeting-irr-16
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A government agency offers your firm a deal: it pays you $100M today, and you pay it $60M in each of the next two
+    years. The deal's IRR is 13.07%. Your cost of capital is 10%. Should you accept?
+  choices:
+    - Yes, because the IRR (13.07%) exceeds the cost of capital
+    - No, because the NPV at 10% is about −$4.1M; for cash flows that start with an inflow, a high IRR is bad
+    - Yes, because the cash inflow comes first
+    - It cannot be decided, because the IRR rule does not apply
+  answer: 1
+  solution: |
+    \[ \NPV = 100 - \frac{60}{1.1} - \frac{60}{1.1^2} = 100 - 54.55 - 49.59 = -4.13. \]
+    This is borrowing at 13.07% when your money costs only 10%, so decline. For borrowing-type cash flows, accept only
+    if IRR < r. "It cannot be decided" is wrong because the NPV rule always decides.
+  tags: [irr]
+
+- id: capital-budgeting-irr-17
+  type: multi
+  difficulty: 2
+  prompt: |
+    According to the lecture, the IRR rule gives the same decision as the NPV rule when… (select **all** that apply)
+  choices:
+    - the project has a cash outflow only at time 0, followed by inflows
+    - only one project is under consideration
+    - the opportunity cost of capital is the same for all periods
+    - the threshold (hurdle) rate equals the discount rate
+    - the project lasts no more than five years
+  answer: [0, 1, 2, 3]
+  solution: |
+    These are the four conditions of L3 s.30. Under them the NPV profile slopes down and crosses zero once, so
+    "IRR > r" ⇔ "NPV(r) > 0". The project's length is irrelevant.
+  source: 'L3 s.30'
+  tags: [irr]

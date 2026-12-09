@@ -1,0 +1,394 @@
+- id: risk-statistics-return-moments-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You buy a share for $50. One year later it pays a $1.50 dividend and trades at $54. What was your realized return?
+    Answer in percent.
+  answer: 11
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ r_1 = \frac{D_1 + P_1}{P_0} - 1 = \frac{1.50 + 54}{50} - 1 = 1.11 - 1 = 11\%. \]
+    Dividend yield \(1.5/50 = 3\%\) plus capital gain \(4/50 = 8\%\).
+  source: 'Like the annotation on L10 s.24'
+  tags: [realized-return]
+
+- id: risk-statistics-return-moments-02
+  type: group
+  difficulty: 1
+  prompt: |
+    A share bought at \(P_0 = \$80\) pays a dividend of \(D_1 = \$2\) and ends the year at \(P_1 = \$76\). The one-year risk-free
+    rate was 3%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Dividend yield? Answer in percent.'
+      answer: 2.5
+      unit: '%'
+      tol: 0.02
+      solution: '\(D_1/P_0 = 2/80 = 2.5\%\).'
+    - type: numeric
+      difficulty: 1
+      prompt: 'Capital gain (negative if a loss)? Answer in percent.'
+      answer: -5
+      unit: '%'
+      tol: 0.02
+      solution: '\((P_1 - P_0)/P_0 = (76 - 80)/80 = -5\%\).'
+    - type: numeric
+      difficulty: 1
+      prompt: 'Realized return? Answer in percent.'
+      answer: -2.5
+      unit: '%'
+      tol: 0.02
+      solution: '\(r_1 = (2 + 76)/80 - 1 = -2.5\%\) = 2.5% dividend yield − 5% capital loss.'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Realized excess return over the risk-free rate? Answer in percent.'
+      answer: -5.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_1 - r_f = -2.5\% - 3\% = -5.5\%\). This is a realized (backward-looking) number; it says nothing definite about
+        the stock's risk premium \(\E[r] - r_f\).
+  source: 'Variant of L10 s.24'
+  tags: [realized-return, excess-return]
+
+- id: risk-statistics-return-moments-03
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A fund's annual report says: "Last year our fund returned 4 percentage points more than Treasury bills." Which concept from
+    the lecture is this?
+  choices:
+    - 'The fund''s risk premium'
+    - 'The fund''s realized excess return'
+    - 'The fund''s expected return'
+    - 'The fund''s dividend yield'
+  answer: 1
+  solution: |
+    A return **earned last year** minus the risk-free rate is a realized **excess return**, \(r_1 - r_f\). The **risk premium**
+    is the *expected* excess return \(\E[r] - r_f\), a forward-looking quantity that one year of data cannot reveal. Expected
+    return and dividend yield are different objects entirely.
+  source: 'L10 s.24'
+  tags: [excess-return, risk-premium]
+
+- id: risk-statistics-return-moments-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** A stock's realized excess return last year was −12%, so investors must require a negative risk premium on it.
+  answer: false
+  solution: |
+    **False.** The excess return is **realized**; the risk premium is **expected**. "Actual (realized) returns generally differ
+    from expected returns" (L10 s.24). A stock with a positive risk premium can, and often will, have bad years.
+  source: 'L10 s.24'
+  tags: [risk-premium, tf]
+
+- id: risk-statistics-return-moments-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock's return next year depends on the economy: recession (probability 20%): −10%; normal (50%): 8%; boom (30%): 25%.
+    What is its expected return? Answer in percent.
+  answer: 9.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ \E[r] = 0.2(-10\%) + 0.5(8\%) + 0.3(25\%) = -2\% + 4\% + 7.5\% = 9.5\%. \]
+  source: 'Like L10 s.27'
+  tags: [expected-return, scenario]
+
+- id: risk-statistics-return-moments-06
+  type: group
+  difficulty: 2
+  prompt: |
+    Same stock as before: recession (probability 20%): −10%; normal (50%): 8%; boom (30%): 25%. Its expected return is 9.5%.
+    The risk-free rate is 3%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the standard deviation of its return? Answer in percent, 2 decimals.'
+      answer: 12.22
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Deviations from 9.5%: −19.5%, −1.5%, 15.5%.
+        \[ \sigma^2 = 0.2(-0.195)^2 + 0.5(-0.015)^2 + 0.3(0.155)^2 = 0.007605 + 0.0001125 + 0.0072075 = 0.014925 \]
+        \(\sigma = \sqrt{0.014925} = 12.22\%\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is its risk premium? Answer in percent.'
+      answer: 6.5
+      unit: '%'
+      tol: 0.02
+      solution: '\(\E[r] - r_f = 9.5\% - 3\% = 6.5\%\).'
+  source: 'Like L10 s.27'
+  tags: [variance, risk-premium]
+
+- id: risk-statistics-return-moments-07
+  type: group
+  difficulty: 2
+  prompt: |
+    Analysts give three scenarios for a retailer's stock next year:
+
+    | Scenario | Probability | Return |
+    |---|---:|---:|
+    | Weak holiday season | 25% | −5% |
+    | Normal | 50% | 10% |
+    | Strong | 25% | 30% |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return? Answer in percent, 2 decimals.'
+      answer: 11.25
+      unit: '%'
+      tol: 0.02
+      solution: '\(0.25(-5) + 0.5(10) + 0.25(30) = -1.25 + 5 + 7.5 = 11.25\%\).'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Variance of the return (in decimal units, e.g. 0.0041)? Give 5 decimals.'
+      answer: 0.01547
+      tol: 0.00005
+      solution: |
+        Deviations: −16.25%, −1.25%, 18.75%.
+        \[ \sigma^2 = 0.25(0.1625)^2 + 0.5(0.0125)^2 + 0.25(0.1875)^2 = 0.0066016 + 0.0000781 + 0.0087891 = 0.0154688 \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation? Answer in percent, 2 decimals.'
+      answer: 12.44
+      unit: '%'
+      tol: 0.03
+      solution: '\(\sigma = \sqrt{0.0154688} = 12.44\%\).'
+  source: 'Like L10 s.26–27'
+  tags: [scenario, variance]
+
+- id: risk-statistics-return-moments-08
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** A stock whose return has a variance of 0.04 typically deviates about 4 percentage points from its expected
+    return.
+  answer: false
+  solution: |
+    **False.** The typical deviation is the **standard deviation**, \(\sqrt{0.04} = 0.20 = 20\%\). Variance is in squared units
+    and cannot be read as a percentage.
+  source: 'L10 s.31'
+  tags: [variance, units, tf]
+
+- id: risk-statistics-return-moments-09
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A return has variance 0.0225. What is its volatility (standard deviation)?
+  choices:
+    - '2.25%'
+    - '15%'
+    - '0.15%'
+    - '22.5%'
+  answer: 1
+  solution: |
+    \(\sigma = \sqrt{0.0225} = 0.15 = 15\%\). 2.25% reads the variance as a percent (no square root); 0.15% forgets to convert
+    0.15 to percent; 22.5% shifts the decimal.
+  tags: [units]
+
+- id: risk-statistics-return-moments-10
+  type: group
+  difficulty: 2
+  prompt: |
+    An analyst's scenario table for a stock is incomplete:
+
+    | Scenario | Probability | Return |
+    |---|---:|---:|
+    | Bear | 30% | −6% |
+    | Base | 45% | 9% |
+    | Bull | ? | 20% |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Probability of the bull scenario? Answer in percent.'
+      answer: 25
+      unit: '%'
+      tol: 0.01
+      solution: 'Probabilities must sum to 100%: \(100 - 30 - 45 = 25\%\).'
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return? Answer in percent, 2 decimals.'
+      answer: 7.25
+      unit: '%'
+      tol: 0.02
+      solution: '\(0.30(-6) + 0.45(9) + 0.25(20) = -1.8 + 4.05 + 5 = 7.25\%\).'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation? Answer in percent, 2 decimals.'
+      answer: 9.73
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Deviations: −13.25%, 1.75%, 12.75%.
+        \[ \sigma^2 = 0.30(0.1325)^2 + 0.45(0.0175)^2 + 0.25(0.1275)^2 = 0.0052669 + 0.0001378 + 0.0040641 = 0.0094688 \]
+        \(\sigma = \sqrt{0.0094688} = 9.73\%\).
+  tags: [scenario, variance]
+
+- id: risk-statistics-return-moments-11
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock has three scenarios: probability 20% with return −8%, probability 50% with return 12%, and probability 30% with an
+    unknown return \(x\). Its expected return is 12%. Find \(x\). Answer in percent, 2 decimals.
+  answer: 25.33
+  unit: '%'
+  tol: 0.03
+  solution: |
+    \[ 0.2(-8) + 0.5(12) + 0.3x = 12 \;\Rightarrow\; -1.6 + 6 + 0.3x = 12 \;\Rightarrow\; x = \frac{7.6}{0.3} = 25.33\%. \]
+  tags: [expected-return]
+
+- id: risk-statistics-return-moments-12
+  type: group
+  difficulty: 2
+  prompt: |
+    A stock trades at $20 and will pay a $0.50 dividend in one year. Next year's price will be $15 (probability 25%), $21
+    (probability 50%) or $27 (probability 25%).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Expected return over the year? Answer in percent.'
+      answer: 7.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Returns: \((0.5 + 15)/20 - 1 = -22.5\%\); \((0.5 + 21)/20 - 1 = 7.5\%\); \((0.5 + 27)/20 - 1 = 37.5\%\).
+        \(\E[r] = 0.25(-22.5) + 0.5(7.5) + 0.25(37.5) = 7.5\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of the return? Answer in percent, 2 decimals.'
+      answer: 21.21
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Deviations: −30%, 0%, +30%. \(\sigma^2 = 0.25(0.09) + 0.5(0) + 0.25(0.09) = 0.045\), \(\sigma = \sqrt{0.045} = 21.21\%\).
+  source: 'Variant of the lesson''s biotech example'
+  tags: [realized-return, scenario]
+
+- id: risk-statistics-return-moments-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** Two stocks with the same expected return and the same standard deviation are equally attractive additions
+    to an investor's existing portfolio.
+  answer: false
+  solution: |
+    **False.** Mean and standard deviation describe each stock **on its own**. What a stock adds to a portfolio also depends on how
+    it moves with the rest of the portfolio (covariance/correlation). A stock that tends to rise when the portfolio falls reduces
+    risk far more (recall SGS/URU).
+  source: 'L10 s.46'
+  tags: [covariance, tf]
+
+- id: risk-statistics-return-moments-14
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** The variance of a return is measured in the same units as the return itself, so a variance of 0.01 can be
+    quoted as "1% volatility."
+  answer: false
+  solution: |
+    **False.** Variance is in squared units. The **standard deviation** is in the same units as the return: \(\sqrt{0.01} = 10\%\)
+    volatility.
+  source: 'L10 s.31'
+  tags: [units, tf]
+
+- id: risk-statistics-return-moments-15
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Asset X returns 0% or 20% with probability 50% each. Asset Y returns 5% or 15% with probability 50% each. Which statement is correct?
+  choices:
+    - 'X has the higher expected return because its best outcome is higher.'
+    - 'Both have an expected return of 10%; X has a standard deviation of 10% and Y of 5%.'
+    - 'Both have an expected return of 10% and the same standard deviation, because the outcomes are symmetric.'
+    - 'Y has twice the standard deviation of X.'
+  answer: 1
+  solution: |
+    \(\E[X] = 0.5(0) + 0.5(20) = 10\%\); \(\E[Y] = 0.5(5) + 0.5(15) = 10\%\).
+    \(\sigma_X = \sqrt{0.5(0.1)^2 + 0.5(0.1)^2} = 10\%\); \(\sigma_Y = \sqrt{0.5(0.05)^2 + 0.5(0.05)^2} = 5\%\).
+    Symmetry tells you the mean is in the middle, not that the spreads are equal.
+  tags: [variance]
+
+- id: risk-statistics-return-moments-16
+  type: open
+  difficulty: 2
+  prompt: |
+    A fund manager earned 28% last year while the market earned 12%. A journalist writes that the fund "has an expected return of
+    28%." Explain in 3–4 sentences what is wrong with this reasoning, using the lecture's definitions.
+  solution: |
+    Points that earn credit:
+    - 28% is a **realized** return (past); the expected return is a forward-looking probability-weighted average (L10 s.24).
+    - Realized returns are expected return plus a surprise; with volatility of about 20% per year for stocks, one year's outcome is
+      mostly noise ("average return is swamped by noise", L10 s.29).
+    - One good year does not reveal the expected return or the risk premium; you would need many years of data (and even then the
+      estimate is imprecise) or a model of expected returns (CAPM, later).
+  source: 'L10 s.24, s.29'
+  tags: [realized-return, open]
+
+- id: risk-statistics-return-moments-17
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which statements are **always** true for a return described by a scenario table? Select all that apply.
+  choices:
+    - 'The standard deviation is never negative.'
+    - 'The expected return must be equal to one of the scenario returns.'
+    - 'If every scenario has the same return, the variance is zero.'
+    - 'The variance equals the square of the standard deviation.'
+    - 'Doubling every scenario probability doubles the expected return.'
+  answer: [0, 2, 3]
+  solution: |
+    - A: \(\sigma = \sqrt{\Var} \ge 0\). True.
+    - B: False: in the lecture example \(\E[r] = 13\%\) is not one of 0%, 10%, 20%.
+    - C: True: every deviation from the mean is zero.
+    - D: True by definition.
+    - E: False: probabilities must add up to 1, so you cannot double all of them.
+  tags: [variance, expected-return]
+
+- id: risk-statistics-return-moments-18
+  type: group
+  difficulty: 3
+  prompt: |
+    A stock returns either +30% or −10%. Analysts agree that its expected return is 14%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What probability do they assign to the +30% outcome? Answer in percent.'
+      answer: 60
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(30p - 10(1-p) = 14 \Rightarrow 40p = 24 \Rightarrow p = 0.6 = 60\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the standard deviation of the return? Answer in percent, 2 decimals.'
+      answer: 19.6
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Deviations: \(+16\%\) (prob. 0.6) and \(-24\%\) (prob. 0.4).
+        \[ \sigma^2 = 0.6(0.16)^2 + 0.4(0.24)^2 = 0.01536 + 0.02304 = 0.0384, \qquad \sigma = \sqrt{0.0384} = 19.60\%. \]
+  tags: [expected-return, variance]
+
+- id: risk-statistics-return-moments-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    For the lecture example (returns 0%, 10%, 20% with probabilities 10%, 50%, 40%), a classmate plugs the returns in as 0, 10, 20
+    (percent units) and gets a "variance" of 41. What standard deviation should she report?
+  choices:
+    - '41%'
+    - '6.4%'
+    - '0.64%'
+    - '4.1%'
+  answer: 1
+  solution: |
+    Working in percent units gives the variance in "percent squared": \(41\,\%^2 = 0.0041\) in decimals. Either way
+    \(\sigma = \sqrt{41}\,\% = 6.4\%\) \(= \sqrt{0.0041}\). The tempting 4.1% confuses the variance's digits with the SD; 41% forgets
+    the square root.
+  source: 'L10 s.27'
+  tags: [units]

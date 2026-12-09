@@ -1,0 +1,442 @@
+- id: bonds-coupon-bonds-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Using the lecture's zero-coupon prices (\(P_1 = 0.956\), \(P_2 = 0.908\), \(P_3 = 0.864\) per $1 face), what is the
+    price of a 3-year Treasury with face value $100 and a 4% annual coupon? Answer in dollars, two decimals.
+  answer: 97.31
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Cash flows are $4, $4 and $104 (L8 s.29). Multiply each by its discount factor:
+    \[ P = 4(0.956) + 4(0.908) + 104(0.864) = 3.824 + 3.632 + 89.856 = \$97.31 \]
+    The bond trades below par: its 4% coupon is less than the 4.6%–5.0% spot rates.
+  source: 'L8 s.29 bond with L5 s.20 prices'
+  tags: [pricing, replication]
+
+- id: bonds-coupon-bonds-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Spot rates are \(r_1 = 3\%\), \(r_2 = 3.5\%\) and \(r_3 = 4\%\). What is the price of a 3-year Treasury with face value
+    $100 and a 7% annual coupon? Answer in dollars, two decimals.
+  answer: 108.45
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Discount each cash flow at the spot rate of its own date:
+    \[ P = \frac{7}{1.03} + \frac{7}{1.035^2} + \frac{107}{1.04^3} = 6.796 + 6.535 + 95.123 = \$108.45 \]
+  tags: [pricing, spot-rates]
+
+- id: bonds-coupon-bonds-03
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which portfolio of zero-coupon bonds (each paying $1 at its maturity) replicates a 4-year Treasury with face value
+    $1,000 and a 5% annual coupon?
+  choices:
+    - '50 one-year, 50 two-year, 50 three-year and 50 four-year zeros'
+    - '50 one-year, 50 two-year, 50 three-year and 1,050 four-year zeros'
+    - '1,000 four-year zeros'
+    - '50 one-year, 50 two-year, 50 three-year and 1,000 four-year zeros'
+  answer: 1
+  solution: |
+    Match each cash flow: $50 in years 1–3 and $50 + $1,000 = $1,050 in year 4 (L5 s.18). The first choice forgets
+    the principal; the last forgets the final coupon; the third ignores the coupons altogether.
+  source: 'L5 s.17–18'
+  tags: [replication]
+
+- id: bonds-coupon-bonds-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"If you know the prices of 1-, 2- and 3-year zero-coupon Treasuries, you can price any risk-free bond with
+    annual cash flows and a maturity of 3 years or less, without knowing its yield to maturity."**
+  answer: true
+  solution: |
+    True. Any such bond is a bundle of 1-, 2- and 3-year zeros, so its no-arbitrage price is
+    \(\sum_t CF_t \times P_t^{ZC}\) (L5 s.19). The YTM is an *output* you can compute afterwards, not an input.
+  source: 'L5 s.19; L8 s.30'
+  tags: [replication]
+
+- id: bonds-coupon-bonds-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If a 3-year coupon Treasury trades below the cost of the zero-coupon portfolio that replicates it, an
+    arbitrageur should buy the coupon bond and sell the replicating zeros."**
+  answer: true
+  solution: |
+    True. Buying the cheap bond and selling the expensive (but identical) zero portfolio brings in the price gap
+    today. In every later year the bond's coupons and principal exactly cover what is owed on the zeros sold, so
+    the future net cash flows are zero: a riskless profit.
+  source: 'L5 s.17–19; PS2 bonus logic'
+  tags: [arbitrage]
+
+- id: bonds-coupon-bonds-06
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 1-year zero-coupon Treasury ($100 face) trades at $97.80. A 2-year Treasury with a 4% annual coupon ($100 face)
+    trades at $100.50. Bootstrap the 2-year spot rate \(r_2\). Answer in percent, two decimals.
+  answer: 3.77
+  unit: '%'
+  tol: 0.02
+  solution: |
+    **Step 1:** \(r_1 = 100/97.80 - 1 = 2.249\%\).
+
+    **Step 2:** the year-1 coupon is worth \(4/1.02249 = 3.912\). The rest of the price is the value of the $104
+    paid at \(t = 2\):
+    \[ \frac{104}{(1+r_2)^2} = 100.50 - 3.912 = 96.588 \;\Rightarrow\; (1+r_2)^2 = 1.07674 \;\Rightarrow\; r_2 = 3.77\% \]
+  source: 'Variant of L5 s.23'
+  tags: [bootstrapping]
+
+- id: bonds-coupon-bonds-07
+  type: group
+  prompt: |
+    The following risk-free Treasuries trade today (annual coupons):
+
+    | Bond | Maturity | Face | Coupon | Price |
+    |---|---:|---:|---:|---:|
+    | A | 1 year | $100 | 0% | $98.50 |
+    | B | 2 years | $100 | 0% | $94.00 |
+    | C | 3 years | $100 | 0% | $89.00 |
+    | D | 3 years | $5,000 | 6% | not traded |
+
+    Fractional units can be traded and there is no arbitrage.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 1-year spot rate \(s_1\)? Percent, two decimals.'
+      answer: 1.52
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( s_1 = 100/98.50 - 1 = 1.52\% \)
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 2-year spot rate \(s_2\)? Percent, two decimals.'
+      answer: 3.14
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( s_2 = (100/94.00)^{1/2} - 1 = 1.06383^{0.5} - 1 = 3.14\% \)
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 3-year spot rate \(s_3\)? Percent, two decimals.'
+      answer: 3.96
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( s_3 = (100/89.00)^{1/3} - 1 = 1.12360^{1/3} - 1 = 3.96\% \)
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which portfolio of bonds A, B and C replicates bond D?'
+      choices:
+        - '3 A, 3 B and 50 C'
+        - '300 A, 300 B and 5,300 C'
+        - '3 A, 3 B and 53 C'
+        - '0.06 A, 0.06 B and 1.06 C'
+      answer: 2
+      solution: |
+        D pays a coupon of \(6\% \times 5{,}000 = \$300\) in years 1 and 2 and \(300 + 5{,}000 = \$5{,}300\) in year 3.
+        Each of A, B, C pays **$100** at maturity, so you need \(300/100 = 3\) A, \(3\) B and \(5{,}300/100 = 53\) C.
+        "300, 300, 5,300" would be right for $1-face zeros, but these have $100 face. "50 C" forgets the last coupon.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the arbitrage-free price of bond D? Answer in dollars, two decimals.'
+      answer: 5294.50
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Price of the replicating portfolio:
+        \[ 3(98.50) + 3(94.00) + 53(89.00) = 295.50 + 282.00 + 4{,}717.00 = \$5{,}294.50 \]
+    - type: tf
+      difficulty: 2
+      prompt: |
+        **"Bond D trades above its face value because its coupon rate is higher than all three spot rates."**
+      answer: true
+      solution: |
+        True. $5,294.50 > $5,000. The 6% coupon exceeds the 1.52%–3.96% the market requires at each horizon, so the
+        bond pays more than a "fair" coupon and investors pay a premium for it.
+  source: 'Style of Spring 2026 midterm Q4a–b'
+  tags: [spot-rates, replication]
+
+- id: bonds-coupon-bonds-08
+  type: group
+  prompt: |
+    Three Treasuries with $100 face value and annual coupons trade at the following prices:
+
+    | Bond | Maturity | Coupon | Price |
+    |---|---:|---:|---:|
+    | X | 1 year | 2% | $99.03 |
+    | Y | 2 years | 3% | $98.88 |
+    | Z | 3 years | 4% | $100.07 |
+
+    Bootstrap the term structure of spot rates.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 1-year spot rate \(r_1\)? Percent, two decimals.'
+      answer: 3.00
+      unit: '%'
+      tol: 0.02
+      solution: |
+        X pays only $102 at \(t = 1\): \(P_1 = 99.03/102 = 0.97088\), so \(r_1 = 102/99.03 - 1 = 3.00\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the 2-year spot rate \(r_2\)? Percent, two decimals.'
+      answer: 3.60
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Y pays $3 at \(t = 1\) and $103 at \(t = 2\):
+        \[ 98.88 = 3(0.97088) + 103P_2 \Rightarrow P_2 = \frac{98.88 - 2.9126}{103} = 0.93172 \Rightarrow r_2 = (1/0.93172)^{1/2} - 1 = 3.60\% \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the 3-year spot rate \(r_3\)? Percent, two decimals.'
+      answer: 4.00
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Z pays $4, $4 and $104:
+        \[ 100.07 = 4(0.97088) + 4(0.93172) + 104P_3 \Rightarrow P_3 = \frac{100.07 - 7.6104}{104} = 0.88903 \]
+        \[ r_3 = (1/0.88903)^{1/3} - 1 = 4.00\% \]
+        Z trades slightly above par: its 4% coupon is at or above every spot rate (3.0%, 3.6%, 4.0%).
+  source: 'Like L5 s.23 and PS2 P2 (bootstrapping)'
+  tags: [bootstrapping]
+
+- id: bonds-coupon-bonds-09
+  type: group
+  prompt: |
+    The following Treasuries trade (face $100, annual coupons). All can be bought or sold short.
+
+    | Bond | Maturity | Coupon | Price |
+    |---|---:|---:|---:|
+    | A | 2 years | 0% | $91.00 |
+    | B | 2 years | 6% | $102.22 |
+    | C | 3 years | 5% | $99.65 |
+
+    A risk-free annuity that pays **$100** at the end of each of the next 3 years trades for **$268**.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage price of a 1-year zero-coupon bond with $100 face? Dollars, two decimals.'
+      answer: 96.00
+      unit: '$'
+      tol: 0.02
+      solution: |
+        From A, \(P_2 = 0.91\). Bond B pays 6 and 106:
+        \[ 102.22 = 6P_1 + 106(0.91) \Rightarrow P_1 = \frac{102.22 - 96.46}{6} = 0.96 \]
+        A 1-year zero with $100 face is worth $96.00.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage price of a 3-year zero-coupon bond with $100 face? Dollars, two decimals.'
+      answer: 86.00
+      unit: '$'
+      tol: 0.02
+      solution: |
+        Bond C pays 5, 5 and 105:
+        \[ 99.65 = 5(0.96) + 5(0.91) + 105P_3 \Rightarrow P_3 = \frac{99.65 - 9.35}{105} = 0.86 \]
+        So $86.00 per $100 face.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage price of the annuity? Dollars, two decimals.'
+      answer: 273.00
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \( 100 \times (0.96 + 0.91 + 0.86) = 100 \times 2.73 = \$273.00 \)
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which strategy earns an arbitrage profit?'
+      choices:
+        - 'Sell the annuity and buy its replicating portfolio of bonds'
+        - 'Buy the annuity and sell its replicating portfolio of bonds'
+        - 'Buy the annuity and hold it to maturity'
+        - 'There is no arbitrage: the annuity is fairly priced'
+      answer: 1
+      solution: |
+        The annuity is **cheap** ($268 < $273), so **buy** it and **sell** (short) the portfolio of bonds that
+        replicates its cash flows. You collect $273 − $268 today, and the annuity's $100 payments exactly cover what
+        you owe on the bond positions. Simply holding the annuity earns a good return, but it is not riskless
+        profit with zero net investment.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        The replicating portfolio uses 0.9524 units of C. How many units of bond **B** does it contain? (Give the
+        absolute number, two decimals; your trade is the opposite sign of the replica.)
+      answer: 15.87
+      unit: 'units'
+      tol: 0.02
+      solution: |
+        Work back from year 3: only C pays, so \(105q_C = 100 \Rightarrow q_C = 0.9524\).
+        Year 1: only B and C pay: \(6q_B + 5(0.9524) = 100 \Rightarrow q_B = (100 - 4.762)/6 = 15.873\).
+        Year 2: \(100q_A + 106(15.873) + 5(0.9524) = 100 \Rightarrow q_A = -15.873\).
+        So the replica is **long** 15.87 B, **short** 15.87 A, **long** 0.9524 C (cost \(-15.873 \times 91 + 15.873 \times 102.22 + 0.9524 \times 99.65 = \$273\)).
+        Since you **sell** the replica: sell 15.87 B, buy 15.87 A, sell 0.9524 C, and buy the annuity.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the arbitrage profit per annuity, received today? Dollars, two decimals.'
+      answer: 5.00
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \( 273.00 - 268.00 = \$5.00 \) today, with zero net cash flows in years 1–3.
+  source: 'Variant of Problem Set 2, Bonus problem'
+  tags: [arbitrage, bootstrapping, replication]
+
+- id: bonds-coupon-bonds-10
+  type: group
+  prompt: |
+    Your firm has outstanding a 2-year bond with a 4% annual coupon and a 1-year zero-coupon bond, both with face
+    value $1,000, and both trade in the market. You want to create the cash flows of a **2-year zero-coupon bond**
+    with face $1,000 using only these two bonds.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'How many units of the 2-year coupon bond do you need? Four decimals.'
+      answer: 0.9615
+      unit: 'units'
+      tol: 0.0005
+      solution: |
+        Year 2: only the coupon bond pays, $1,040 per unit. \(1{,}040x = 1{,}000 \Rightarrow x = 0.9615\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'What position in the 1-year zero-coupon bond completes the replication?'
+      choices:
+        - 'Buy 0.0385 units'
+        - 'Sell (short) 0.0385 units'
+        - 'Sell (short) 0.04 units'
+        - 'No position: the coupon bond alone replicates the zero'
+      answer: 1
+      solution: |
+        Year 1: the coupon bonds pay \(40 \times 0.9615 = \$38.46\), but the target pays 0. Offset with
+        \(1{,}000y = -38.46 \Rightarrow y = -0.0385\): **short** 0.0385 one-year zeros. "0.04" uses \(x = 1\) instead of
+        0.9615. Recitation W5 Q2 has the same structure with a 5% coupon (\(x = 0.9524\), \(y = -0.0476\)).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        The 1-year zero trades at $970 and the 2-year coupon bond at $1,005. What must a 2-year zero with face $1,000
+        cost to rule out arbitrage? Dollars, two decimals.
+      answer: 929.04
+      unit: '$'
+      tol: 0.05
+      solution: |
+        Price of the replica:
+        \[ 0.961538 \times 1{,}005 - 0.038462 \times 970 = 966.35 - 37.31 = \$929.04 \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What 2-year spot rate does this imply? Percent, two decimals.'
+      answer: 3.75
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( r_2 = (1{,}000/929.04)^{1/2} - 1 = 3.75\% \). This is bootstrapping in disguise: the synthetic zero reveals
+        the 2-year discount factor 0.92904.
+  source: 'Variant of Recitation W5 (Bonds) Q2'
+  tags: [replication, bootstrapping]
+
+- id: bonds-coupon-bonds-11
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which statements about replication and no-arbitrage pricing of default-free bonds are correct? Select all that
+    apply.
+  choices:
+    - 'A coupon bond''s price equals the sum of its cash flows, each multiplied by the price of a $1 zero of the same maturity.'
+    - 'To replicate a cash-flow pattern with several bonds, it is usually easiest to match the last date first.'
+    - 'A negative quantity in a replicating portfolio means you short-sell that bond, receiving its price today.'
+    - 'If two portfolios have identical cash flows on every date, the one with the higher coupon rate must be worth more.'
+    - 'Bootstrapping requires knowing each coupon bond''s yield to maturity.'
+  answer: [0, 1, 2]
+  solution: |
+    - (1) is the pricing formula (L5 s.19). (2) At the last date only the longest bond pays, so it pins down one
+      quantity immediately; then work backward. (3) Short = sell = negative position (recitation appendix).
+    - (4) is false: identical cash flows means identical value, whatever the instruments are called.
+    - (5) is false: bootstrapping uses **prices** and cash flows; YTMs are not needed (if you are given YTMs
+      instead, first convert them to prices, as in PS2 P2).
+  tags: [replication, no-arbitrage]
+
+- id: bonds-coupon-bonds-12
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture says a coupon bond "is a bundle of different zero-coupon bonds." Explain why this implies a unique
+    price for the coupon bond, and describe the trade that would profit if the coupon bond traded **above** that
+    price.
+  solution: |
+    - The coupon bond's cash flows (coupons, then coupon + face) can be reproduced exactly by holding the right
+      number of zeros for each date. Same cash flows ⇒ same price (law of one price / no arbitrage), so
+      \(P = \sum_t CF_t P_t^{ZC}\).
+    - If the coupon bond is **too expensive**: **sell (short) the coupon bond**, and **buy** the replicating zeros
+      (e.g. STRIPS). You receive more than you pay today; at each date the zeros pay exactly what you owe on the short
+      bond. Riskless profit, zero net future cash flows.
+    - Competition among arbitrageurs pushes the price back to the replication value.
+  source: 'L5 s.17–19, s.22'
+  tags: [no-arbitrage]
+
+- id: bonds-coupon-bonds-13
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Zero-coupon prices are \(P_1 = 0.97\) and \(P_2 = 0.93\) (per $1 face). A 2-year Treasury with a 5% annual coupon and
+    $100 face trades at $101.90. Ignoring transaction costs, how much riskless profit per bond can you make today?
+    Dollars, two decimals.
+  answer: 0.60
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Fair value: \(5(0.97) + 105(0.93) = 4.85 + 97.65 = \$102.50\). The bond is **cheap** at $101.90.
+    Buy the bond, and sell 5 one-year and 105 two-year zeros ($1 face) for $102.50. Profit today:
+    \(102.50 - 101.90 = \$0.60\) per bond, with zero net cash flows afterwards.
+  tags: [arbitrage]
+
+- id: bonds-coupon-bonds-14
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"When bootstrapping the 3-year spot rate from a 3-year coupon bond, you should discount the bond's year-1 and
+    year-2 coupons at the bond's own yield to maturity, then solve for the 3-year rate."**
+  answer: false
+  solution: |
+    False. The early coupons are risk-free cash flows at \(t = 1\) and \(t = 2\), so they must be discounted at the
+    **spot rates** \(r_1\) and \(r_2\) (already bootstrapped from shorter bonds). Using the bond's own YTM mixes up
+    horizons and gives the wrong 3-year rate. The YTM is a summary of the spot rates, not a building block.
+  source: 'L5 s.23; PS2 P2'
+  tags: [bootstrapping]
+
+- id: bonds-coupon-bonds-15
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A risk-free annuity pays $1,000 at the end of each of the next 3 years. Which portfolio of zero-coupon bonds
+    (each paying $1 at maturity) replicates it?
+  choices:
+    - '3,000 three-year zeros'
+    - '1,000 one-year, 1,000 two-year and 1,000 three-year zeros'
+    - '1,000 one-year zeros, rolled over each year'
+    - '1,000 three-year zeros'
+  answer: 1
+  solution: |
+    Match each date's $1,000 with 1,000 zeros maturing on that date. The annuity is then worth
+    \(1{,}000 (P_1 + P_2 + P_3)\). Rolling over one-year zeros would expose you to future (unknown) rates, so it is not
+    a replication today.
+  source: 'PS2 bonus (annuity)'
+  tags: [replication]
+
+- id: bonds-coupon-bonds-16
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Using \(P_1 = 0.956\), \(P_2 = 0.908\), \(P_3 = 0.864\), what is the price of a 3-year Treasury with face value $1,000 and
+    an **8%** annual coupon? Dollars, two decimals.
+  answer: 1082.24
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \( 80(0.956) + 80(0.908) + 1{,}080(0.864) = 76.48 + 72.64 + 933.12 = \$1{,}082.24 \).
+    Compare with the 6% bond in the lecture ($1,027.68): an extra $20 of coupon per year adds
+    \(20 \times (0.956 + 0.908 + 0.864) = \$54.56\) of value.
+  source: 'Variant of L5 s.20'
+  tags: [pricing]

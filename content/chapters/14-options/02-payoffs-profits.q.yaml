@@ -1,0 +1,397 @@
+- id: options-payoffs-profits-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A put has strike \(K = \$60\) and the underlying trades at \$52. The put is:
+  choices:
+    - 'in the money'
+    - 'at the money'
+    - 'out of the money'
+    - 'in the money only if its premium is below $8'
+  answer: 0
+  solution: |
+    A put is in the money when \(S < K\): exercising now (selling at 60 something worth 52) would pay \$8.
+    Moneyness compares \(S\) with \(K\) only; the premium plays no role. (A **call** with the same strike would be
+    out of the money.)
+  source: 'L17 s.15, 17 annotations'
+  tags: [moneyness]
+
+- id: options-payoffs-profits-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A call with strike \$80 costs \$6.50. Ignoring the time value of the premium, what price of the underlying at
+    expiry makes the buyer break even? Answer in dollars.
+  answer: 86.5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Break-even for a call: \(S_T = K + C = 80 + 6.50 = \$86.50\). Above it the payoff \(S_T - 80\) exceeds the
+    premium.
+  source: 'Like L17 s.20'
+  tags: [break-even, call]
+
+- id: options-payoffs-profits-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A put with strike \$50 costs \$4. What is the **maximum profit** of the put buyer? Answer in dollars.
+  answer: 46
+  unit: '$'
+  tol: 0.01
+  solution: |
+    The put pays most when the stock becomes worthless: payoff \(K - 0 = 50\). Profit \(= 50 - 4 = \$46\).
+    (Unlike a call, a put's gain is bounded because prices cannot fall below zero.)
+  tags: [put, max-profit]
+
+- id: options-payoffs-profits-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 6-month call with strike \$60 costs \$5 today. The 6-month interest rate is 2% (for the 6 months, not
+    annualized). What is the **exact** break-even stock price at expiry when you account for the time value of the
+    premium? Answer in dollars.
+  answer: 65.1
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Carry the premium to expiry: \(5 \times 1.02 = 5.10\). Break-even \(S_T = 60 + 5.10 = \$65.10\) (vs \$65 with
+    the lecture's simplifying convention).
+  source: 'Like L17 s.18–19 (110.05 vs 110)'
+  tags: [break-even, time-value]
+
+- id: options-payoffs-profits-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You bought the Apple call from the lecture (\(K = \$100\), premium \$10). At expiry Apple trades at \$105.
+    What is your profit (ignore interest)? Answer in dollars.
+  answer: -5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Exercise (\(105 > 100\)): payoff 5. Profit \(= 5 - 10 = -\$5\). In the money but not profitable: you still
+    exercise, because \(-5\) beats \(-10\).
+  source: 'L17 s.20'
+  tags: [profit, call]
+
+- id: options-payoffs-profits-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    The payoff at expiry of a long call can be negative if the stock price falls far enough.
+  answer: false
+  solution: |
+    False. The **payoff** \(\max(S_T - K, 0)\) is never negative, because the holder simply does not exercise. The
+    **profit** (payoff − premium) can be negative, down to \(-C\).
+  source: 'L17 s.15'
+  tags: [payoff-vs-profit]
+
+- id: options-payoffs-profits-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    If a call finishes in the money but below its break-even price, the holder is better off not exercising it.
+  answer: false
+  solution: |
+    False. The premium is already paid (sunk). Exercising adds \(S_T - K > 0\) to the holder's wealth; not
+    exercising adds nothing. Exercising reduces the loss even though the overall profit is negative.
+  tags: [exercise, break-even]
+
+- id: options-payoffs-profits-08
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The diagram shows the **payoff at expiry** of a single option position.
+
+    <!--FIG q-short-put-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Mystery position A (payoff at expiry)."><clipPath id="clip-q-short-put-0"><rect x="46" y="10" width="384" height="168"/></clipPath><line class="grid" x1="46" x2="428" y1="162.3" y2="162.3"/><text x="41" y="166.3" text-anchor="end">-50</text><text x="41" y="98" text-anchor="end">0</text><line class="grid" x1="46" x2="428" y1="25.7" y2="25.7"/><text x="41" y="29.7" text-anchor="end">50</text><line class="axis" x1="46" x2="428" y1="94" y2="94"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="237" x2="237" y1="91" y2="97"/><text x="237" y="191" text-anchor="middle">K = 50</text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-short-put-0)" class="s1" d="M46 162.3 L237 94 L428 94"/></svg><figcaption>Mystery position A (payoff at expiry).</figcaption></figure>
+    <!--/FIG-->
+
+    Which position is it?
+  choices:
+    - 'Long call, K = 50'
+    - 'Short call, K = 50'
+    - 'Long put, K = 50'
+    - 'Short put, K = 50'
+  answer: 3
+  solution: |
+    The payoff is \(-50\) at \(S_T = 0\), rises with slope +1 to 0 at \(K = 50\), and is flat at 0 afterwards:
+    \(-\max(50 - S_T, 0)\). That is a **written put**: below the strike you must buy at 50 an asset worth less. A
+    long put is the mirror image (positive, slope −1). A short call is 0 on the left and falls to the right.
+  source: 'L17 s.17'
+  tags: [diagram, put]
+
+- id: options-payoffs-profits-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The diagram shows the **profit** (net of the premium) of a single option position as a function of \(S_T\).
+
+    <!--FIG q-short-call-profit-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Mystery position B (profit, net of premium)."><clipPath id="clip-q-short-call-profit-0"><rect x="46" y="10" width="384" height="168"/></clipPath><line class="grid" x1="46" x2="428" y1="42.1" y2="42.1"/><text x="41" y="46.1" text-anchor="end">+4</text><text x="41" y="57" text-anchor="end">0</text><line class="grid" x1="46" x2="428" y1="162.3" y2="162.3"/><text x="41" y="166.3" text-anchor="end">-40</text><line class="axis" x1="46" x2="428" y1="53" y2="53"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="237" x2="237" y1="50" y2="56"/><text x="237" y="191" text-anchor="middle">50</text><line class="axis" x1="252.3" x2="252.3" y1="50" y2="56"/><text x="252.3" y="191" text-anchor="middle">54</text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-short-call-profit-0)" class="s2 dash" d="M46 42.1 L237 42.1 L428 178.7"/></svg><figcaption>Mystery position B (profit, net of premium).</figcaption></figure>
+    <!--/FIG-->
+
+    Which position and premium produce it?
+  choices:
+    - 'Long put, K = 54, premium 4'
+    - 'Short call, K = 50, premium 4'
+    - 'Short call, K = 54, premium 4'
+    - 'Short put, K = 50, premium 4'
+  answer: 1
+  solution: |
+    Flat at +4 to the left, then slope −1 from the kink at 50: a **written call** with \(K = 50\) whose premium
+    (+4) shifts the payoff up. Profit crosses zero at \(K + C = 54\), the break-even, which is **not** the strike.
+    A long put would slope down to the left, not the right. A short put loses on the left.
+  tags: [diagram, call, profit]
+
+- id: options-payoffs-profits-10
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You wrote a call with strike \$40 for a premium of \$3. At expiry the stock trades at \$55. What is your profit?
+    Answer in dollars (negative for a loss).
+  answer: -12
+  unit: '$'
+  tol: 0.01
+  solution: |
+    The holder exercises: you deliver a \$55 share for \$40, payoff \(-15\). Profit \(= -15 + 3 = -\$12\).
+  tags: [short-call, profit]
+
+- id: options-payoffs-profits-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You wrote a put with strike \$40 for a premium of \$3. What is your **maximum possible loss**? Answer in dollars
+    (as a positive number).
+  answer: 37
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Worst case \(S_T = 0\): you must buy a worthless asset for \$40, payoff \(-40\). Net of the \$3 premium the loss
+    is \(40 - 3 = \$37\). (A put writer's loss is large but bounded; a call writer's is unlimited.)
+  source: 'L17 s.21'
+  tags: [short-put, max-loss]
+
+- id: options-payoffs-profits-12
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following positions have a **potentially unlimited loss**? Select all that apply.
+  choices:
+    - 'Long call'
+    - 'Short call'
+    - 'Long put'
+    - 'Short put'
+    - 'Short position in the underlying stock'
+  answer: [1, 4]
+  solution: |
+    Losses are unlimited only if they grow without bound as \(S_T \to \infty\): the **short call** (must deliver at
+    \(K\) an asset worth \(S_T\)) and the **short stock**. A long option's loss is the premium. A short put's loss is
+    bounded by \(K - P\), because the price cannot fall below zero. "When you sell, you can lose your shirt."
+  source: 'L17 s.21'
+  tags: [max-loss]
+
+- id: options-payoffs-profits-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    A call and a put with the same strike \(K\) and the same premium have the same break-even price.
+  answer: false
+  solution: |
+    False. The call breaks even at \(K + C\) (above the strike) and the put at \(K - P\) (below the strike). With
+    \(C = P\) the break-evens are symmetric around \(K\), not equal.
+  source: 'L17 s.22'
+  tags: [break-even]
+
+- id: options-payoffs-profits-14
+  type: group
+  difficulty: 2
+  prompt: |
+    On a stock, a call with strike \$25 costs \$2.00 and a put with strike \$25 costs \$1.50 (same expiry). Ignore
+    interest. Answer in dollars (negative for a loss).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Profit of the call buyer if \(S_T = 32\)?'
+      answer: 5
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(\max(32 - 25, 0) - 2 = 7 - 2 = \$5\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Profit of the put buyer if \(S_T = 18\)?'
+      answer: 5.5
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(\max(25 - 18, 0) - 1.50 = 7 - 1.50 = \$5.50\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Profit of the put **writer** if \(S_T = 32\)?'
+      answer: 1.5
+      unit: '$'
+      tol: 0.01
+      solution: |
+        The put expires worthless (\(32 > 25\)); the writer keeps the premium: \(+\$1.50\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Break-even \(S_T\) of the put (for buyer and writer)?'
+      answer: 23.5
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(K - P = 25 - 1.50 = \$23.50\).
+  source: 'Like L17 s.22 formula table'
+  tags: [profit, break-even]
+
+- id: options-payoffs-profits-15
+  type: group
+  difficulty: 3
+  prompt: |
+    A 3-month European put on a stock has strike \$120 and costs \$7.80 today. The 3-month interest rate is 1.5%
+    (for the 3 months, not annualized).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the future value at expiry of the premium paid? Answer in dollars, to 3 decimals.'
+      answer: 7.917
+      unit: '$'
+      tol: 0.002
+      solution: |
+        \(7.80 \times 1.015 = \$7.917\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the exact (future-value) break-even stock price? Answer in dollars.'
+      answer: 112.083
+      unit: '$'
+      tol: 0.005
+      solution: |
+        The put buyer breaks even when \(120 - S_T = 7.917\), i.e. \(S_T = 120 - 7.917 = \$112.083\). Note the
+        direction: for a put, more premium means a **lower** break-even.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the break-even under the lecture''s convention (time value of the premium ignored)?'
+      answer: 112.2
+      unit: '$'
+      tol: 0.005
+      solution: |
+        \(K - P = 120 - 7.80 = \$112.20\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If \(S_T = \$100\), what is the buyer''s net payoff in future-value terms? Answer in dollars.'
+      answer: 12.083
+      unit: '$'
+      tol: 0.005
+      solution: |
+        Payoff \(120 - 100 = 20\); minus the FV of the premium: \(20 - 7.917 = \$12.083\).
+  source: 'Like L17 s.18–19 (put version)'
+  tags: [break-even, time-value, put]
+
+- id: options-payoffs-profits-16
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A call has strike \$95. Today the stock trades at \$95. The call is:
+  choices:
+    - 'in the money'
+    - 'at the money'
+    - 'out of the money'
+    - 'worthless'
+  answer: 1
+  solution: |
+    \(S = K\): **at the money**. It is not worthless before expiry: there is still a chance that \(S_T\) ends above
+    95, and that chance is what its premium reflects.
+  tags: [moneyness]
+
+- id: options-payoffs-profits-17
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You buy 3 calls, each with strike \$70, at \$4.20 each (one option = one share). At expiry the stock is at \$81.
+    What is your total profit? Answer in dollars.
+  answer: 20.4
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Per call: payoff \(81 - 70 = 11\), profit \(11 - 4.20 = 6.80\). Three calls: \(3 \times 6.80 = \$20.40\).
+  tags: [profit, call]
+
+- id: options-payoffs-profits-18
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture says "option prices (premiums) ensure there is no free lunch." Explain what this means using the
+    payoff diagram of a long call, and say what the premium implies for the most a buyer and a writer can lose.
+  solution: |
+    - A long call's payoff \(\max(S_T - K, 0)\) is never negative and is sometimes positive. If the call were free,
+      it would be a free lottery ticket, i.e. an arbitrage.
+    - Hence the buyer must pay a positive premium upfront. It shifts the payoff down to the profit line
+      \(\max(S_T - K, 0) - C\), which is negative when the option ends out of the money (or only slightly in).
+    - The premium is the most a **buyer** can lose ("that's the most you can lose when you buy"). The **writer**
+      collects it but can lose much more: without limit for a call, up to \(K - P\) for a put ("when you sell, you
+      can lose your shirt").
+  source: 'L17 s.21'
+  tags: [premium, no-arbitrage]
+
+- id: options-payoffs-profits-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A position's **profit** at expiry is \$37 when \(S_T = 0\), falls one-for-one as \(S_T\) rises, crosses zero at
+    \(S_T = 37\), and stays at \(-\$3\) for all \(S_T \ge 40\). What is the position?
+  choices:
+    - 'Long put, strike 37, premium 3'
+    - 'Long put, strike 40, premium 3'
+    - 'Short call, strike 40, premium 3'
+    - 'Short put, strike 40, premium 3'
+  answer: 1
+  solution: |
+    Flat for \(S_T \ge 40\) and slope −1 below: a **long put** with \(K = 40\). The flat level \(-3\) is the premium.
+    Check: at \(S_T = 0\), \(40 - 3 = 37\); break-even \(K - P = 37\). The zero crossing (37) is the break-even, not
+    the strike.
+  tags: [diagram, put, profit]
+
+- id: options-payoffs-profits-20
+  type: tf
+  difficulty: 1
+  prompt: |
+    The payoff at expiry of a European call depends on the stock price on the day the call was bought.
+  answer: false
+  solution: |
+    False. The payoff at expiry is \(\max(S_T - K, 0)\): only \(S_T\) and \(K\) matter. Today's price (e.g.
+    \(S_0 = 120\) for Apple in L17 s.14) affects what the call **costs**, not what it pays.
+  source: 'L17 s.14'
+  tags: [payoff]
+
+- id: options-payoffs-profits-21
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A call with strike \$90 has a break-even (ignoring the time value of the premium) of \$97.25. What premium was
+    paid? Answer in dollars.
+  answer: 7.25
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Break-even \(= K + C\Rightarrow C = 97.25 - 90 = \$7.25\).
+  tags: [break-even]
+
+- id: options-payoffs-profits-22
+  type: mcq
+  difficulty: 2
+  prompt: |
+    For a **written put** (short put) with strike \(K\) and premium \(P\), what is the profit when \(S_T < K\)?
+  choices:
+    - '\(K - S_T - P\)'
+    - '\(P - (K - S_T)\)'
+    - '\(-P\)'
+    - '\(S_T - K - P\)'
+  answer: 1
+  solution: |
+    The writer keeps the premium \(+P\) and pays \(K - S_T\) to the exercising holder: \(P - (K - S_T)\). Option (a)
+    is the **buyer's** profit. (c​) is the buyer's profit when the put expires worthless. (d) has the premium's sign
+    wrong.
+  source: 'L17 s.22 (writer = sign flip)'
+  tags: [short-put, formulas]

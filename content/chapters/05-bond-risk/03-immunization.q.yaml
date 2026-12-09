@@ -1,0 +1,428 @@
+- id: bond-risk-immunization-01
+  type: group
+  difficulty: 2
+  prompt: |
+    A company's pension plan must pay a lump sum of **$50 million in 12 years**. The term structure is flat at **5%**
+    (annual compounding). The plan's assets are worth exactly the PV of this liability. To minimise interest-rate
+    risk, it will invest in **2-year and 25-year zero-coupon bonds** (face value $100 each).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the PV of the liability? In $ millions, two decimals.'
+      answer: 27.84
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        \(P^{L} = 50/1.05^{12} = \$27.84\)M.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the price of one 25-year zero-coupon bond? Round to the cent.'
+      answer: 29.53
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(100/1.05^{25} = \$29.53\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What fraction of the assets should be invested in the 25-year bond? Percent, two decimals.'
+      answer: 43.48
+      unit: '%'
+      tol: 0.05
+      solution: |
+        The liability is a single payment, so \(D^{L} = 12\). With \(P^{A} = P^{L}\), target \(D^{A} = 12\):
+        \(25w + 2(1-w) = 12 \Rightarrow w = 10/23 = 43.48\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'How many dollars go into the 25-year bonds? In $ millions, two decimals.'
+      answer: 12.11
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        \(0.4348 \times 27.84 = \$12.11\)M (and \(\$15.74\)M in the 2-year bonds).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What total **face value** of 25-year bonds does the plan buy? In $ millions, two decimals.'
+      answer: 40.99
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Number of bonds \(= 12.105\text{M}/29.53 \approx 409{,}924\); face value \(= 409{,}924 \times \$100 \approx \$40.99\)M.
+        Equivalently, \(12.105 \times 1.05^{25} = 40.99\).
+  source: 'Variant of the GM mini-case, L6 s.33–34'
+  tags: [immunization, two-bond-weights]
+
+- id: bond-risk-immunization-02
+  type: group
+  difficulty: 3
+  prompt: |
+    A pension fund must pay **$2 million per year for 15 years** (first payment in one year). The term structure is flat
+    at **5%**. The fund will cover the obligation with **3-year and 15-year zero-coupon Treasuries**, and wants to
+    minimise its exposure to interest-rate changes.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the PV of the obligation? In $ millions, two decimals.'
+      answer: 20.76
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        Annuity: \(\frac{2}{0.05}\left(1 - 1.05^{-15}\right) = \$20.76\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the duration of the obligation? Years, two decimals.'
+      answer: 7.10
+      unit: 'years'
+      tol: 0.02
+      solution: |
+        \(D^{L} = \dfrac{1}{20.759}\sum_{t=1}^{15} \dfrac{2t}{1.05^{t}} = \dfrac{147.34}{20.759} = 7.10\) years. Much
+        shorter than the 15-year final payment, because the early payments carry most of the PV.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much should be invested in the 3-year zeros? In $ millions, two decimals.'
+      answer: 13.67
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        \(w_{15} = (7.097 - 3)/(15 - 3) = 34.14\%\), so \(w_{3} = 65.86\%\): \(0.6586 \times 20.759 = \$13.67\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much should be invested in the 15-year zeros? In $ millions, two decimals.'
+      answer: 7.09
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        \(0.3414 \times 20.759 = \$7.09\)M.
+    - type: mcq
+      difficulty: 2
+      prompt: 'A few months later, interest rates have risen. To stay immunized, the fund should:'
+      choices:
+        - 'Shift money toward the 15-year zeros, because higher rates mean the liability is worth less.'
+        - 'Shift money toward the 3-year zeros, because higher rates shorten the duration of the liability.'
+        - 'Do nothing; immunization holds for any rate change.'
+        - 'Sell everything and hold cash until rates stabilise.'
+      answer: 1
+      solution: |
+        Higher rates shrink the PVs of distant payments more, so the liability's weights shift to early dates and \(D^{L}\)
+        falls (to 6.93 years at 6%). The asset duration must fall too, so the fund moves toward the **shorter** bond
+        (PS2 P3, optional part 2: answer "No" to "more in 20-year STRIPS"). Doing nothing ignores that immunization is
+        local. Cash has duration 0, a large mismatch.
+  source: 'Variant of PS2 Problem 3'
+  tags: [immunization, annuity-duration, rebalancing]
+
+- id: bond-risk-immunization-03
+  type: group
+  difficulty: 3
+  prompt: |
+    A construction company has committed to pay a contractor **$4M, $6M and $10M** at the end of years 1, 2 and 3.
+    Spot rates are **3%, 3.5% and 4%** for 1, 2 and 3 years. It can invest only in 1-year and 3-year risk-free
+    zero-coupon bonds.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the PV of the payments? In $ millions, two decimals.'
+      answer: 18.37
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        \(4/1.03 + 6/1.035^2 + 10/1.04^3 = 3.883 + 5.601 + 8.890 = \$18.37\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the duration of the payments (weights from spot-rate PVs)? Years, three decimals.'
+      answer: 2.272
+      unit: 'years'
+      tol: 0.005
+      solution: |
+        \(D^{L} = (1 \times 3.883 + 2 \times 5.601 + 3 \times 8.890)/18.375 = 41.756/18.375 = 2.272\) years.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the company sets aside exactly the PV of the payments, what fraction should go into the 1-year ZCB? Percent, two decimals.'
+      answer: 36.38
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(P^{A} = P^{L}\), so target \(D^{A} = 2.272\): \(1\cdot w + 3(1-w) = 2.272 \Rightarrow w = (3 - 2.272)/2 = 36.38\%\)
+        in the 1-year ZCB (63.62% in the 3-year).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Suppose instead the company has only **$16M** available. Using the dollar-duration condition
+        \(D^{A}P^{A} = D^{L}P^{L}\), what asset duration must it target? Years, three decimals.
+      answer: 2.610
+      unit: 'years'
+      tol: 0.005
+      solution: |
+        \(D^{A} = D^{L}P^{L}/P^{A} = 2.272 \times 18.375/16 = 2.610\) years, giving \(w_{1} = (3 - 2.610)/2 = 19.5\%\)
+        ($3.12M in 1-year, $12.88M in 3-year). The smaller asset base needs a longer duration to move by as many
+        dollars as the liability. This hedges value **changes**; it does not close the $2.37M funding gap.
+  source: 'Variant of Recitation W5 Bonds Q1'
+  tags: [immunization, spot-rates, dollar-duration]
+
+- id: bond-risk-immunization-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If a fund's assets and liabilities have the same market value and the same duration, a small parallel fall in
+    interest rates raises both by approximately the same dollar amount, so the fund's surplus is approximately
+    unchanged."**
+  answer: true
+  solution: |
+    True. \(\Delta P^{A} \approx -\frac{D^{A}}{1+y}\Delta y\,P^{A}\) and \(\Delta P^{L} \approx -\frac{D^{L}}{1+y}\Delta y\,P^{L}\)
+    are equal when \(D^{A}P^{A} = D^{L}P^{L}\). That is what immunization means. It holds only for small, parallel
+    shifts and must be maintained by rebalancing.
+  tags: [immunization, tf]
+
+- id: bond-risk-immunization-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A bank whose assets have a longer duration than its liabilities (and equal value) benefits when interest rates
+    rise."**
+  answer: false
+  solution: |
+    False. With \(D^{A} > D^{L}\), assets lose more value than liabilities when rates rise, so equity falls. This is
+    exactly SVB's (and the S&Ls') position: a bet that rates stay constant or fall (L8 s.37).
+  tags: [duration-gap, svb, tf]
+
+- id: bond-risk-immunization-06
+  type: tf
+  difficulty: 2
+  prompt: '**"Once a portfolio has been immunized, it stays immunized until the liability is paid, so no further trading is needed."**'
+  answer: false
+  solution: |
+    False. Immunization is a **local** approximation (L8 s.37). Durations change when rates change, and as time passes
+    (bonds mature, cash must be reinvested). Large moves also break the linear approximation. You must rebalance.
+  tags: [rebalancing, tf]
+
+- id: bond-risk-immunization-07
+  type: mcq
+  difficulty: 2
+  prompt: 'Which description best captures why Silicon Valley Bank failed in 2023 (L6 s.27–28)?'
+  choices:
+    - 'Its borrowers defaulted on a large share of its loans.'
+    - 'It funded long-duration securities (e.g., 10-year notes) with short-duration deposits; when rates rose, its assets lost far more value than its liabilities.'
+    - 'It held too many short-term T-bills, whose prices collapsed when rates rose.'
+    - 'Its deposits had a longer duration than its assets, so falling rates hurt it.'
+  answer: 1
+  solution: |
+    A duration mismatch, not credit losses: \(D^{A} \gg D^{L}\). Rising rates in 2022 created large unrealised losses on
+    long bonds (roughly $18bn on SVB's portfolio in the slide's chart), equity evaporated, and depositors ran. T-bills
+    barely move when rates rise. The last option reverses the mismatch.
+  tags: [svb, duration-gap]
+
+- id: bond-risk-immunization-08
+  type: mcq
+  difficulty: 2
+  prompt: 'U.S. savings & loans in the early 1980s ran a "3-6-3" model. What happened when interest rates rose sharply?'
+  choices:
+    - 'Their mortgage income rose to 10%, so profits increased.'
+    - 'Nothing, because mortgages and deposits are both fixed-income instruments.'
+    - 'They kept earning about 6% on existing fixed-rate mortgages but had to pay about 10% on deposits; hundreds failed.'
+    - 'Borrowers prepaid their mortgages, which gave the S&Ls extra cash.'
+  answer: 2
+  solution: |
+    Long fixed-rate assets, short liabilities that reprice quickly: the net interest margin turned negative and the
+    market value of the mortgages fell. 747 S&Ls failed in the 1980s and early 1990s (L6 s.29). Mortgage income
+    was fixed at the old rates, so it did not rise to 10%.
+  tags: [sl-crisis, duration-gap]
+
+- id: bond-risk-immunization-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In 2005 GM's pension liabilities had a duration of about 15 years and its bond assets about 5 years (L6 s.32).
+    Assume assets equal liabilities in value. If interest rates **fall**, what happens?
+  choices:
+    - 'Assets rise in value, liabilities rise by more, and the plan becomes underfunded.'
+    - 'Assets fall and liabilities rise, a double hit.'
+    - 'Both rise by the same amount; nothing changes.'
+    - 'Assets rise more than liabilities, so the plan becomes overfunded.'
+  answer: 0
+  solution: |
+    Lower rates raise all PVs, but the longer-duration liabilities rise about three times as much in percentage terms.
+    Mechanically, the assets can no longer be reinvested at a rate high enough to fund the future payments
+    (reinvestment risk).
+  tags: [gm-pension, duration-gap]
+
+- id: bond-risk-immunization-10
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You need a portfolio duration of 8 years using a 2-year zero and a 20-year zero. What fraction of your money goes
+    into the 20-year zero? Percent, two decimals.
+  answer: 33.33
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(w = (8 - 2)/(20 - 2) = 6/18 = 33.33\%\). Check: \(0.3333 \times 20 + 0.6667 \times 2 = 8\).
+  tags: [two-bond-weights]
+
+- id: bond-risk-immunization-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A pension plan has assets and liabilities each worth $500M. Asset duration 4 years, liability duration 14 years;
+    flat yield 5%. Rates fall by 1 percentage point. Using modified durations, estimate the change in the plan's
+    surplus (assets − liabilities). In $ millions, two decimals, with sign.
+  answer: -47.62
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \(\Delta P^{A} \approx -\frac{4}{1.05}(-0.01)(500) = +19.05\); \(\Delta P^{L} \approx -\frac{14}{1.05}(-0.01)(500) = +66.67\).
+    \(\Delta S \approx 19.05 - 66.67 = -\$47.62\)M. The "safe" short assets leave the plan $48M underfunded.
+  tags: [surplus, duration-gap]
+
+- id: bond-risk-immunization-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A fund has assets worth $120M and liabilities worth $100M with a duration of 9 years. What asset duration makes
+    the dollar changes of assets and liabilities equal for small parallel shifts? Years, two decimals.
+  answer: 7.5
+  unit: 'years'
+  tol: 0.01
+  solution: |
+    \(D^{A}P^{A} = D^{L}P^{L} \Rightarrow D^{A} = 9 \times 100/120 = 7.50\) years. With more assets than liabilities,
+    a shorter asset duration already moves as many dollars.
+  tags: [dollar-duration]
+
+- id: bond-risk-immunization-13
+  type: open
+  difficulty: 2
+  prompt: |
+    A pension manager says: "We matched the duration of our assets to our liabilities last year, so our
+    interest-rate risk is taken care of." Give two reasons why she may be wrong.
+  solution: |
+    - Immunization is a **local** (first-order) approximation. For large rate moves the MD approximation breaks down.
+    - **Rates have moved:** durations depend on yields. E.g. higher rates shorten an annuity liability's duration by a
+      different amount than the assets'.
+    - **Time has passed:** bonds have matured or rolled down, cash must be reinvested, and liabilities have one year
+      less to run. The weights that matched last year no longer match.
+    - Duration matching protects against **parallel** shifts only; if short and long rates move differently, a gap
+      can open. Rebalancing is required (L8 s.37).
+  tags: [rebalancing, open]
+
+- id: bond-risk-immunization-14
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A fund immunizes a 20-year annuity liability with 5-year and 20-year zeros. If rates then rise, it should move
+    money into the 20-year zeros to stay immunized."**
+  answer: false
+  solution: |
+    False. A rate rise lowers the annuity's duration, because distant payments lose more PV weight. The fund needs a
+    **shorter** asset duration, so it moves toward the 5-year zeros (PS2 P3, optional part 2).
+  source: 'PS2 Problem 3, optional part 2'
+  tags: [rebalancing, annuity-duration, tf]
+
+- id: bond-risk-immunization-15
+  type: multi
+  difficulty: 2
+  prompt: |
+    A bank funds 15-year fixed-rate mortgages with demand deposits (assets and liabilities of equal value). Which of
+    the following would **reduce** its exposure to rising rates? Select all that apply.
+  choices:
+    - 'Sell some mortgages and buy short-term T-bills.'
+    - 'Replace some demand deposits with 10-year fixed-rate bonds issued by the bank.'
+    - 'Buy additional 30-year Treasury bonds with the deposits.'
+    - 'Make new loans at floating rates that reset every year instead of fixed-rate mortgages.'
+  answer: [0, 1, 3]
+  solution: |
+    The bank has \(D^{A} > D^{L}\). Shortening assets (T-bills, floating-rate loans) or lengthening liabilities
+    (long-term fixed-rate debt) closes the gap. Buying 30-year bonds **lengthens** the assets and widens the gap, the
+    SVB mistake.
+  tags: [duration-gap, svb]
+
+- id: bond-risk-immunization-16
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A bank has $500M of assets with duration 5 years, funded by $460M of deposits with duration 0.5 years and $40M of
+    equity. The flat yield is 5%. Estimate the change in the bank's equity if rates rise by 1.5 percentage points. In
+    $ millions, two decimals, with sign.
+  answer: -32.43
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \(\Delta A \approx -\frac{5}{1.05}(0.015)(500) = -35.71\); \(\Delta L \approx -\frac{0.5}{1.05}(0.015)(460) = -3.29\).
+    \(\Delta E \approx -35.71 - (-3.29) = -\$32.43\)M, about 81% of the bank's equity.
+  tags: [duration-gap, svb]
+
+- id: bond-risk-immunization-17
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A fully funded insurer must immunize a liability with duration **25 years**, but can only buy 2-year and 20-year
+    zero-coupon bonds. What weight on the 20-year bond solves the duration-matching equation? Percent, one decimal.
+    (Think about what a weight above 100% means.)
+  answer: 127.8
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(w = (25 - 2)/(20 - 2) = 23/18 = 127.8\%\), so −27.8% in the 2-year bond. The target lies outside the range of
+    available durations, so the insurer must **short** (borrow via) the 2-year bond and invest more than 100% in the
+    20-year bond. A long-only mix of these two bonds can never exceed a duration of 20.
+  tags: [two-bond-weights, shorting]
+
+- id: bond-risk-immunization-18
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Back to the GM mini-case: one year later, rates are still 6%, the 1-year zeros have matured, and the liability now
+    has 14 years left. The fund can buy new 1-year zeros and keep its (now 29-year) long zeros. What weight on the
+    29-year zeros restores the duration match? Percent, two decimals.
+  answer: 46.43
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Target \(D^{A} = 14\) (fully funded): \(29w + 1(1-w) = 14 \Rightarrow w = 13/28 = 46.43\%\). Before rebalancing,
+    the long bonds are still 48.28% of the assets (both positions grew at 6%). Rolling the cash into 1-year zeros would
+    give \(0.4828\times 29 + 0.5172 \times 1 = 14.52\) years, too long, so the fund must sell some long bonds. Even
+    with no rate change, the passage of time forces rebalancing.
+  tags: [rebalancing, gm-pension]
+
+- id: bond-risk-immunization-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A fully funded pension plan with \(D^{A} = D^{L}\) is protected against any change in the shape of the yield
+    curve, for example short rates falling while long rates rise."**
+  answer: false
+  solution: |
+    False. Duration matching protects against small **parallel** shifts (all rates moving by the same \(\Delta y\)),
+    which is the assumption behind \(\Delta P/P \approx -MD\,\Delta y\) (L6 s.16). If short and long rates move
+    differently, assets and liabilities with the same duration but different cash-flow timing can change by different
+    amounts.
+  tags: [parallel-shift, tf]
+
+- id: bond-risk-immunization-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"When a fund's assets are worth more than its liabilities, immunization requires an asset duration longer than
+    the liability duration."**
+  answer: false
+  solution: |
+    False. From \(D^{A}P^{A} = D^{L}P^{L}\): \(D^{A} = D^{L}\,P^{L}/P^{A} < D^{L}\) when \(P^{A} > P^{L}\). More dollars of
+    assets need less sensitivity per dollar to move by the same dollar amount. A longer asset duration is needed when
+    the fund is **under**funded (the recitation's biotech case: $8M of assets vs. $9.23M of liabilities ⇒ \(D^{A} = 2.62 > D^{L} = 2.27\)).
+  tags: [dollar-duration, tf]
+
+- id: bond-risk-immunization-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    In the GM mini-case (pay $100M in 15 years, flat 6%), suppose a 15-year zero-coupon Treasury were also available.
+    How would buying $41.73M of 15-year zeros compare with the 1-year/30-year mix?
+  choices:
+    - 'It is worse: a single bond is less diversified than two bonds.'
+    - 'It is better: its payoff ($100M in 15 years) matches the liability exactly, so it hedges any rate change (parallel or not, large or small) and needs no rebalancing.'
+    - 'It is identical: both have duration 15, so they behave the same in every scenario.'
+    - 'It is impossible: a 15-year zero costs more than $41.73M per $100M of face.'
+  answer: 1
+  solution: |
+    Buying the 15-year zero is **cash-flow matching**: the asset pays exactly $100M when the liability is due, whatever
+    happens to rates. The 1-year/30-year mix only matches **duration**, a local, parallel-shift hedge that must be
+    rebalanced. Equal durations do not mean identical behaviour for large or non-parallel moves. "Diversification"
+    is irrelevant for default-free bonds. The price per $100 face is \(100/1.06^{15} = \$41.73\), so the cost is exactly
+    the assets available.
+  tags: [gm-pension, immunization]

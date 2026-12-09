@@ -1,0 +1,306 @@
+title: 'Chapter 13 exam: Forwards and Futures'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed. Show your reasoning: for the true/false items the explanation earns most of the
+  credit, and for the problems write out the positions and their payoffs at maturity. Unless stated otherwise,
+  assets pay no income and have no storage cost.
+questions:
+  - id: forwards-futures-exam-01
+    type: group
+    prompt: |
+      **True or false? Explain briefly** (4 points each).
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          If the risk-free interest rate is zero, the no-arbitrage forward price of a non-dividend-paying stock equals
+          its current spot price.
+        answer: true
+        solution: |
+          True. \(F_{0,T} = S_0(1+r)^T = S_0\) when \(r = 0\). With no interest cost there is no cost of carry: borrowing
+          \(S_0\) to buy the stock costs exactly \(S_0\) at \(T\).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          Because futures are marked to market daily, the total gain on a long futures position held to expiry is
+          larger than the gain on an otherwise identical forward (ignoring interest on the daily cash flows).
+        answer: false
+        solution: |
+          False. Daily settlement changes the **timing** of the cash flows, not their sum: the daily changes add up to
+          \(S_T - F_{0,T}\), the same as the forward. Marking to market (with margin and the clearing house) exists to
+          remove counterparty risk.
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          An investor who is bullish on gold and wants as much leverage as possible can go long gold futures without
+          owning any gold and without investing any money upfront (apart from margin).
+        answer: true
+        solution: |
+          True. A long forward/futures position equals buying the asset with 100% borrowed money. With no underlying
+          exposure, "futures allow you to take on fully leveraged bets" (L20 s.34). Margin is collateral, not a
+          purchase price.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          If a stock's beta (and hence its expected return) rises while its current price stays the same, its
+          no-arbitrage one-year forward price rises.
+        answer: false
+        solution: |
+          False. \(F_{0,T} = S_0(1+r)^T\) depends only on the spot price, the **risk-free** rate and the maturity. The
+          expected return and beta affect the forward price only through \(S_0\), which by assumption has not
+          changed. The forward price is set by arbitrage, not by expectations.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          An oil refinery that hedges its future crude purchases with long forwards has eliminated the possibility of
+          losing money on its forward contracts.
+        answer: false
+        solution: |
+          False. The forward loses money whenever \(S_T < F_{0,T}\). What is eliminated is the variability of the
+          **combined** position: cheaper crude offsets the forward loss, so the net cost is fixed at \(F_{0,T}\).
+          This is the Delta lesson: judge the hedge by the combined position.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          When the market forward price is below \(S_0(1+r)^T\), an arbitrageur should take a long forward position,
+          short-sell the asset and lend the proceeds at the risk-free rate.
+        answer: true
+        solution: |
+          True. The forward is too cheap, so buy it, and sell the replicating portfolio (short spot, lend \(S_0\)).
+          Cost today zero. At \(T\) the loan returns \(S_0(1+r)^T\), the forward delivers the asset for \(F^{mkt}\)
+          to close the short, and the profit is \(S_0(1+r)^T - F^{mkt} > 0\) (L16 s.33–34).
+
+  - id: forwards-futures-exam-02
+    type: group
+    prompt: |
+      **Arbitrage in the copper market (28 points).** Copper trades at $4.00 per pound today. Assume no storage
+      costs. The risk-free rate is 6% APR **compounded quarterly**. A dealer quotes a **nine-month** forward price of
+      $4.25 per pound. One contract covers 25,000 pounds.
+    parts:
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is the no-arbitrage nine-month forward price per pound? (in $, 4 decimals)'
+        answer: 4.1827
+        unit: '$'
+        tol: 0.001
+        solution: |
+          Per-quarter rate \(= 6\%/4 = 1.5\%\), and nine months = 3 quarters:
+          \[ F = 4.00 \times 1.015^3 = 4.00 \times 1.045678 = \$4.1827 \text{ per lb.} \]
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: 'Which strategy exploits the dealer''s quote?'
+        choices:
+          - 'Long the forward, short-sell copper, lend the proceeds'
+          - 'Short the forward, borrow at the risk-free rate, buy copper today and hold it'
+          - 'Short the forward and short-sell copper'
+          - 'Long the forward and buy copper today with borrowed money'
+        answer: 1
+        solution: |
+          The quote ($4.25) exceeds the fair price ($4.1827): the forward is too expensive. **Sell it** and buy the
+          replicating portfolio (borrow, buy copper and carry it). This is cash-and-carry. The other choices are
+          the reverse trade or doubled directional bets.
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is the riskless profit at maturity on one contract (25,000 lb)? (in $)'
+        answer: 1682.16
+        unit: '$'
+        tol: 2
+        solution: |
+          Per pound: \(4.25 - 4.1827 = \$0.0673\). Per contract:
+          \(25{,}000 \times (4.25 - 4.182714) = \$1{,}682.16\) (≈ $1,682.50 if you round \(F\) to $4.1827 first). The
+          cash flow today is \(0\) (short forward 0, buy copper \(-100{,}000\), borrow \(+100{,}000\)).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'How much must be repaid on the loan at maturity for one contract? (in $)'
+        answer: 104567.84
+        unit: '$'
+        tol: 3
+        solution: |
+          Borrow \(25{,}000 \times 4.00 = \$100{,}000\) for three quarters at 1.5% per quarter:
+          \(100{,}000 \times 1.015^3 = \$104{,}567.84\). At maturity the arbitrageur delivers the copper for
+          \(25{,}000 \times 4.25 = \$106{,}250\) and keeps \(106{,}250 - 104{,}567.84 = \$1{,}682.16\).
+      - type: open
+        points: 4
+        difficulty: 2
+        prompt: |
+          Explain why the profit does not depend on the copper price in nine months, and what will happen to the
+          forward and spot prices if many traders pursue this strategy.
+        solution: |
+          - The short forward pays \(4.25 - S_T\) per lb and the carried copper is worth \(S_T\). The \(S_T\) terms
+            cancel, leaving \(4.25 - 4.1827\) per lb. There is no risk and no capital outlay, so this is an arbitrage.
+          - Arbitrageurs **sell forwards** (pushing the forward price down) and **buy spot copper** (pushing \(S_0\)
+            up) until \(F = S_0(1.015)^3\) and the opportunity disappears.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          Suppose instead the dealer quoted $4.10 per pound. Using the appropriate strategy, what would the riskless
+          profit per **pound** be at maturity? (in $, 4 decimals)
+        answer: 0.0827
+        unit: '$'
+        tol: 0.0006
+        solution: |
+          Now the forward is too cheap: long forward, short-sell copper, lend $4.00 for three quarters. At maturity
+          the loan pays $4.1827, the forward delivers copper for $4.10 to close the short, and the profit is
+          \(4.1827 - 4.10 = \$0.0827\) per lb (about $2,068 per contract).
+
+  - id: forwards-futures-exam-03
+    type: group
+    prompt: |
+      **Leverage and shorting with forwards (20 points).** An investor has $50,000 and wants $80,000 of exposure to a
+      non-dividend-paying stock that trades at $100. The one-year risk-free rate is 4%, and one-year forwards trade at
+      the no-arbitrage price. She buys 500 shares with her own money and uses a long forward for the rest.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'On how many shares should the long forward be written?'
+        answer: 300
+        unit: 'shares'
+        tol: 0.01
+        solution: |
+          Desired exposure \(80{,}000/100 = 800\) shares. She owns 500, so the forward covers **300** shares.
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the one-year forward price? (in $)'
+        answer: 104
+        unit: '$'
+        tol: 0.01
+        solution: |
+          \(F_{0,1} = 100 \times 1.04 = \$104\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the value of her total position at year 1 if the stock ends at $90? (in $)'
+        answer: 40800
+        unit: '$'
+        tol: 2
+        solution: |
+          Shares: \(500 \times 90 = 45{,}000\). Forward: \(300 \times (90 - 104) = -4{,}200\). Total **$40,800**.
+          Check with borrow-and-buy: \(800 \times 90 - 30{,}000 \times 1.04 = 72{,}000 - 31{,}200 = 40{,}800\). ✓
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is her return on the $50,000? (in %, negative if a loss)'
+        answer: -18.4
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \((40{,}800 - 50{,}000)/50{,}000 = -18.4\%\), versus \(-10\%\) for the stock itself. The forward magnifies
+          the loss, just as a margin loan would.
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: |
+          A different, bearish investor wants the same payoff as borrowing 500 shares, selling them today and
+          investing the proceeds at the risk-free rate for one year. Which position replicates this?
+        choices:
+          - 'A long forward on 500 shares at $104'
+          - 'A short forward on 500 shares at $104'
+          - 'A short forward on 500 shares at $100'
+          - 'Lending $50,000 at 4%'
+        answer: 1
+        solution: |
+          Direct short: \(500 \times (100 \times 1.04 - S_T) = 500 \times (104 - S_T)\). A short forward at the
+          no-arbitrage price $104 pays exactly that (L16 s.37). A forward at $100 is not available at fair terms,
+          because it would ignore the interest the short seller earns on the proceeds.
+
+  - id: forwards-futures-exam-04
+    type: group
+    prompt: |
+      **Hedging a harvest (28 points).** A corn farmer expects to harvest 400,000 bushels in six months. A large drop
+      in corn prices would leave her unable to repay her equipment loan. December corn **futures** (exchange-traded,
+      standard 5,000-bushel contracts) trade at $4.80 per bushel. A local grain elevator also offers a **forward**
+      contract at the same price.
+    parts:
+      - type: mcq
+        points: 4
+        difficulty: 1
+        prompt: 'What position hedges the farmer''s price risk?'
+        choices:
+          - 'Long corn futures (agree to buy corn)'
+          - 'Short corn futures (agree to sell corn)'
+          - 'No position: the farmer is naturally short corn'
+          - 'Long futures on half the crop and short futures on the other half'
+        answer: 1
+        solution: |
+          The farmer will sell corn, so she is **naturally long**: her revenue falls when the price falls. A **short**
+          position (agreeing to sell at $4.80) offsets it. Long + short on halves cancels out and hedges nothing.
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'With a full hedge, what revenue does she lock in? (in $ millions)'
+        answer: 1.92
+        unit: '$M'
+        tol: 0.005
+        solution: |
+          \(400{,}000 \times 4.80 = \$1.92\text{M}\) (80 contracts of 5,000 bushels), whatever the price at harvest.
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: |
+          Suppose she hedges only **75%** of her expected crop and the price at harvest is $3.90. What is her total
+          revenue (sales plus futures payoff)? (in $ millions)
+        answer: 1.83
+        unit: '$M'
+        tol: 0.005
+        solution: |
+          \[ 400{,}000 \times [0.75 \times 4.80 + 0.25 \times 3.90] = 400{,}000 \times 4.575 = \$1.83\text{M} \]
+          Equivalently: sales \(400{,}000 \times 3.90 = 1.56\text{M}\) plus futures gain
+          \(300{,}000 \times (4.80 - 3.90) = 0.27\text{M}\). (Unhedged: $1.56M. Fully hedged: $1.92M.)
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          By using exchange-traded futures instead of the elevator's forward, the farmer essentially eliminates
+          counterparty risk, but she may have to pay cash before the harvest if corn prices rise.
+        answer: true
+        solution: |
+          True. Futures are guaranteed by the clearing house and marked to market daily. If prices rise, her short
+          position loses value each day, and she must pay those losses from her margin account (topping it up) before
+          she has sold any corn. That is the "costly to set aside cash in margin" drawback (L16 s.46). The forward
+          settles only at maturity but carries counterparty risk.
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: |
+          A neighbor notices that the corn futures curve is downward sloping (later contracts cheaper than nearby ones)
+          and says: "The market is predicting a price fall, so the December price is a forecast and you should wait to
+          see." Which response is best?
+        choices:
+          - 'He is right: futures prices are the market''s forecast of future spot prices.'
+          - 'Futures prices are what she can lock in today, not reliable forecasts; a downward slope (backwardation) reflects things like a high convenience yield of holding corn now.'
+          - 'A downward-sloping curve is impossible without an arbitrage opportunity.'
+          - 'She should go long futures, since backwardation guarantees that futures prices will rise.'
+        answer: 1
+        solution: |
+          L16 s.48: the futures price is "what you can lock in today, not a reliable forecast". Backwardation occurs
+          when holding the physical commodity is valuable (convenience yield). It is not an arbitrage, and nothing
+          guarantees the direction of future prices.
+      - type: open
+        points: 6
+        difficulty: 3
+        prompt: |
+          The farmer's banker argues: "Hedging is a waste. If corn goes to $6 you'll regret it, and in an efficient
+          market hedging can't create value anyway." Evaluate both claims.
+        solution: |
+          Model answer:
+          - **"You'll regret it at $6":** true ex post. A short hedge gives up the upside (forwards/futures cap both
+            the downside and the upside), and she earns $4.80 instead of $6. But a hedge is judged ex ante by the risk
+            it removes. Unhedged, she is making a bet on corn prices.
+          - **"Can't create value":** under perfect markets (MM) hedging only redistributes risk and adds no value.
+            Here, however, there is a **friction**: a price drop would leave her unable to repay the loan, so
+            financial distress is costly. Hedging lowers the probability of distress and can create value.
+          - If she wants protection but also the upside, she could use an **option** (right to sell at a set price),
+            at the cost of a premium.

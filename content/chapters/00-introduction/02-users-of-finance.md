@@ -1,0 +1,197 @@
+---
+title: 'Who Uses Finance, and for What'
+summary: 'Households, businesses, and financial markets and institutions: the problems each one solves with finance, how markets crowdsource information, and a map of the whole course.'
+slides: 'Syllabus "Introduction" bullets (no slides for this part); L1 s.21; L8 s.8, s.38'
+minutes: 12
+---
+
+::: motivation
+Finance is not only about Wall Street. A 30-year-old deciding how much to save for retirement, a founder deciding
+whether to accept a VC's term sheet, and a manufacturer deciding whether to build a plant all use the same tools. The
+syllabus opens the course with "the big picture: finance from the user's perspective (households, businesses,
+financial markets and institutions)". This page gives that big picture. It is a map of the problems the rest of the
+course solves.
+:::
+
+::: note What this page is based on
+The lecture slides for this part of the 9/9 introduction were not distributed (the L1 deck jumps from slide 4 to
+slide 15). This page is a concise overview built on the syllabus bullets and on remarks made elsewhere in the
+lectures. It introduces no new formulas. Everything testable here is taught in detail in the linked chapters.
+:::
+
+## What finance does: moving value across time and across risk
+
+Every user of finance is trying to do one or both of two things:
+
+1. **Move money across time.** Spend now and pay later (borrowing), or give up spending now to spend later (saving and
+   investing). The price of moving money through time is the **interest rate / discount rate**, which is principle 2,
+   today > tomorrow.
+2. **Move risk to whoever is most willing to bear it.** Insurance, diversification and hedging let someone who
+   dislikes a risk pay someone else to carry it. The price of risk is the **risk premium**, which is principle 3,
+   safe > risky.
+
+Markets make both possible at fair, consistent prices because competition removes arbitrage (principle 4).
+
+<figure class="fig">
+<svg viewBox="0 0 660 230" width="100%" role="img" aria-label="Flows between households, financial markets and institutions, and businesses">
+  <rect x="10" y="70" width="170" height="80" rx="10" class="soft1"/>
+  <rect x="245" y="70" width="170" height="80" rx="10" class="soft2"/>
+  <rect x="480" y="70" width="170" height="80" rx="10" class="soft1"/>
+  <text x="95" y="105" text-anchor="middle" font-weight="700">Households</text>
+  <text x="95" y="125" text-anchor="middle">save, borrow, insure</text>
+  <text x="330" y="100" text-anchor="middle" font-weight="700">Financial markets</text>
+  <text x="330" y="118" text-anchor="middle" font-weight="700">and institutions</text>
+  <text x="330" y="137" text-anchor="middle">banks, exchanges, funds</text>
+  <text x="565" y="105" text-anchor="middle" font-weight="700">Businesses</text>
+  <text x="565" y="125" text-anchor="middle">invest, finance, hedge</text>
+  <line x1="180" y1="90" x2="237" y2="90" class="s1"/><polygon points="237,85 245,90 237,95" class="f1"/>
+  <line x1="415" y1="90" x2="472" y2="90" class="s1"/><polygon points="472,85 480,90 472,95" class="f1"/>
+  <line x1="480" y1="130" x2="423" y2="130" class="s2"/><polygon points="423,125 415,130 423,135" class="f2"/>
+  <line x1="245" y1="130" x2="188" y2="130" class="s2"/><polygon points="188,125 180,130 188,135" class="f2"/>
+  <text x="210" y="55" text-anchor="middle">savings</text>
+  <text x="445" y="55" text-anchor="middle">capital (debt, equity)</text>
+  <text x="445" y="175" text-anchor="middle">interest, dividends</text>
+  <text x="210" y="175" text-anchor="middle">returns, loans</text>
+  <text x="330" y="215" text-anchor="middle">prices (interest rates, stock and bond prices) aggregate everyone's information</text>
+</svg>
+<figcaption>Savings flow from households through markets and institutions to businesses, which invest them. Cash
+flows from the investments come back as interest and dividends. Prices set along the way summarize the information
+and preferences of all participants.</figcaption>
+</figure>
+
+## Households
+
+Households face finance problems throughout their lives. Most of them are NPV problems in disguise:
+
+| Household question | Tool | Where in the course |
+|---|---|---|
+| How much should I save each year to retire with $2M? | Growing annuity | [Annuities](/ch/npv/annuities/) |
+| Which mortgage, and should I refinance? | Annuity, amortization | [Mortgages](/ch/npv/mortgages/) |
+| Is an MBA worth it? | NPV of two salary streams | [Annuities](/ch/npv/annuities/) |
+| Will inflation eat my savings? | Real vs nominal rates | [Real vs nominal](/ch/npv/real-nominal/) |
+| How should I invest: stocks, bonds, T-bills? | Diversification, efficient portfolios | [Portfolios](/ch/portfolios/), [CAPM](/ch/capm/) |
+| Should I insure or hedge a risk? | Forwards, options | [Risk management](/ch/risk-management/), [Options](/ch/options/) |
+
+The key insight: borrowing and lending let a household **separate when it earns from when it spends**. The present
+value of its future income is its budget today.
+
+:::: example Smoothing consumption with a loan
+Maya earns $30,000 this year and $52,500 next year, with certainty. She can borrow or lend at 5%. She wants to spend
+the same amount \(C\) in both years. What is \(C\), and how much does she borrow today?
+
+::: solution
+Her lifetime budget in today's dollars is the PV of her income:
+\[ \PV = 30{,}000 + \frac{52{,}500}{1.05} = 30{,}000 + 50{,}000 = \$80{,}000. \]
+Equal spending must have the same PV:
+\[ C + \frac{C}{1.05} = 80{,}000 \;\Rightarrow\; C = \frac{80{,}000}{1 + 1/1.05} = \$40{,}975.61. \]
+She spends $40,975.61 today while earning only $30,000, so she **borrows $10,975.61**. Next year she repays
+\(10{,}975.61 \times 1.05 = \$11{,}524.39\) and spends \(52{,}500 - 11{,}524.39 = \$40{,}975.61\). The market let
+her move money from next year to this year at the 5% exchange rate.
+:::
+::::
+
+<div data-q="introduction-users-of-finance-04"></div>
+
+## Businesses
+
+A business faces three families of decisions. They give the course its structure (L8 s.38):
+
+1. **Investment (capital budgeting): which projects should we undertake?** Build the plant, launch the product, buy
+   the competitor? The answer is the **NPV rule**: take projects whose cash flows are worth more than they cost
+   (Part A: [NPV](/ch/npv/), [Capital budgeting](/ch/capital-budgeting/)).
+2. **Financing: how do we pay for them?** Issue stock, borrow, raise venture capital, and in what mix? (Part B:
+   [Stocks](/ch/stocks/), [Bonds](/ch/bonds/), [Startups](/ch/startups/), [Capital structure](/ch/capital-structure/)).
+3. **Risk management: which risks do we keep, and which do we hedge?** Fuel prices, exchange rates, interest rates
+   (Part C: [Risk management](/ch/risk-management/), [Forwards and futures](/ch/forwards-futures/),
+   [Options](/ch/options/)). The discount rate for each project also comes from Part C ([CAPM](/ch/capm/)).
+
+:::: example An investment decision and a financing decision
+A firm can build a plant for $5 million today. It will generate $600,000 a year forever, starting next year. The
+appropriate discount rate is 10%. Should it build? Does it matter whether the plant is paid for with new shares or
+with a bank loan?
+
+::: solution
+The plant's cash flows are a perpetuity (see [Perpetuities](/ch/npv/perpetuities/)):
+\[ \PV = \frac{600{,}000}{0.10} = \$6{,}000{,}000, \qquad \NPV = -5{,}000{,}000 + 6{,}000{,}000 = +\$1{,}000{,}000. \]
+Build: the owners' wealth rises by $1 million today. This is the **investment** decision.
+
+How to pay for it is the **financing** decision. In Part B you will see a striking result (Modigliani–Miller). In a
+world without taxes or other frictions, the financing mix does **not** change the value created by the project.
+Value comes from the plant's cash flows, not from how they are split among investors. Taxes and the costs of
+financial distress are what make financing matter in practice.
+:::
+::::
+
+<div data-q="introduction-users-of-finance-08"></div>
+
+## Financial markets and institutions
+
+Between savers and businesses sit **financial markets** (stock exchanges, bond markets, derivatives markets) and
+**financial institutions** (banks, pension funds, insurers, mutual funds, venture capital funds). Their jobs:
+
+- **Intermediation across time.** Banks turn short-term deposits into mortgages and business loans. Bond and stock
+  markets let firms raise money directly from investors (primary market), and let investors trade with each other
+  later (secondary market) ([Equity markets](/ch/stocks/equity-markets/),
+  [Fixed-income markets](/ch/bonds/fixed-income-markets/)).
+- **Pooling and sharing risk.** A mutual fund diversifies across hundreds of stocks. An insurer pools many
+  independent risks. Futures exchanges let a farmer and a food company trade price risk.
+- **Price discovery.** Market prices summarize what many participants know and want (next section).
+- **Screening, monitoring and incentives.** A VC fund evaluates hundreds of startups, funds a few, sits on their
+  boards and releases money in stages ([Startups](/ch/startups/)).
+
+## Crowdsourcing and incentives: why markets work
+
+The syllabus lists a fourth principle in slightly different words from the slides: "**incentives for crowdsourcing and
+collaboration**". Two ideas sit behind it.
+
+**1. Prices crowdsource information.** No single person knows the right discount rate or the right value of Apple.
+Each participant trades on what *they* know and how patient or risk averse *they* are. The market price summarizes
+all of it. The lecture makes the point for interest rates: they "should reflect the 'consensus' average discount
+rate of individuals" (L1 s.21). Competition among many traders is also what makes arbitrage "close to nonexistent in
+the data" (L8 s.8). Whoever spots a mispricing has an incentive to trade on it, and trading on it corrects it. That
+is why, for most decisions in this course, we can take market rates and prices as given and use them to discount.
+
+**2. Collaboration needs aligned incentives.** Finance lets people who have money work with people who have ideas,
+but the two sides do not share the same information or the same interests. A founder knows more about the startup
+than the VC does. A manager spends shareholders' money. A borrower may take risks that hurt the lender. Financial
+contracts are built to align these incentives:
+
+| Collaboration | Incentive problem | Contractual answer | Course chapter |
+|---|---|---|---|
+| Founder and VC | Founder knows more; may waste money | Staged financing, convertible preferred stock, covenants | [Term sheets and staging](/ch/startups/term-sheet-staging/), [Convertibles and covenants](/ch/startups/convertibles-covenants/) |
+| Shareholders and lenders | Risk shifting near default | Covenants, conservative leverage | [Distress and the trade-off theory](/ch/capital-structure/distress-tradeoff/) |
+| Many small investors and one firm | No single investor can run the firm | Equity shares, voting rights, listed markets | [Equity markets](/ch/stocks/equity-markets/) |
+
+::: pitfall Two tempting oversimplifications
+- **"Finance is about making money from trading."** Most of finance is about *allocating* resources. It decides which
+  projects get funded and who bears which risk. Trading profits from mispricing are rare in competitive markets.
+- **"A project should only be done if the firm has the cash."** A positive-NPV project can be financed in the market:
+  investors will fund it because it is worth more than it costs. The investment decision (NPV) comes first, and the
+  financing decision is separate.
+:::
+
+## The course from the user's point of view
+
+| Part | Big question | Main users | Chapters |
+|---|---|---|---|
+| Part A: Valuing an asset, a project or a company | What is it worth, and should we do it? | Households, firms | [NPV](/ch/npv/), [Capital budgeting](/ch/capital-budgeting/) |
+| Part B: Raising capital | How do we pay for it, and what are the securities worth? | Firms, investors | [Stocks](/ch/stocks/), [Bonds](/ch/bonds/), [Bond risk](/ch/bond-risk/), [Startups](/ch/startups/), [Capital structure](/ch/capital-structure/) |
+| Part C: Managing risk | How is risk priced, diversified and hedged? | Investors, firms | [Risk statistics](/ch/risk-statistics/), [Portfolios](/ch/portfolios/), [CAPM](/ch/capm/), [CAPM in the data](/ch/capm-evidence/), [Risk management](/ch/risk-management/), [Forwards and futures](/ch/forwards-futures/), [Options](/ch/options/), [Option pricing](/ch/option-pricing/) |
+| Cases | Apply everything to a real decision | Firms, investors | [Tottenham, Strava, Buffett](/ch/cases/) |
+
+::: exam
+This page is context, not computation. Expect at most a T/F whose explanation uses one of these ideas: "the project
+should be taken if NPV > 0, regardless of whether the firm has cash on hand", "market rates reflect a consensus
+discount rate", "staging gives the VC the option to abandon and keeps the founder's incentives aligned". The
+calculations behind each user's problem are tested in the linked chapters.
+:::
+
+::: recap
+- Finance moves value **across time** (borrowing, saving, investing) and **across risk** (insurance, diversification,
+  hedging).
+- **Households** save, borrow, invest and insure. Their problems are annuities, mortgages, inflation and portfolios.
+- **Businesses** make investment (NPV), financing (debt and equity) and risk-management decisions.
+- **Markets and institutions** intermediate, pool risk, discover prices and monitor.
+- Market prices **crowdsource** information and preferences. Contracts (equity, staging, covenants) align the
+  **incentives** of people who collaborate through finance.
+:::

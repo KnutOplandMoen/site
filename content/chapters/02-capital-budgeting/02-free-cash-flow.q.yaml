@@ -1,0 +1,417 @@
+- id: capital-budgeting-free-cash-flow-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's income statement shows (in $ thousands): revenues 5,000; cost of goods sold 2,800; SG&A 700;
+    R&D 300; depreciation 400; interest expense 150. What is its **EBITDA**? Answer in $ thousands.
+  answer: 1200
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    EBITDA = revenues minus operating expenses, **excluding** depreciation (and interest, taxes):
+    \[ 5{,}000 - 2{,}800 - 700 - 300 = 1{,}200. \]
+    Depreciation (400) and interest (150) are not subtracted. (EBIT would be \(1{,}200 - 400 = 800\).)
+  tags: [ebitda, accounting]
+
+- id: capital-budgeting-free-cash-flow-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A machine costs $1.2 million and is depreciated straight-line over 5 years down to a salvage value of
+    $200,000. What is the annual depreciation charge? Answer in $ thousands.
+  answer: 200
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    \[ \frac{\text{Cost} - \text{Salvage}}{n} = \frac{1{,}200 - 200}{5} = \$200\text{k per year}. \]
+  source: 'L2 s.28; accounting glossary'
+  tags: [depreciation]
+
+- id: capital-budgeting-free-cash-flow-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The machine in the previous question ($200k of depreciation a year) belongs to a firm with a 25% tax rate and
+    enough taxable income to use all deductions. What is the annual **depreciation tax shield**? Answer in $ thousands.
+  answer: 50
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    \[ \tau \times Dep = 0.25 \times 200 = \$50\text{k per year}. \]
+    Depreciation itself is not a cash flow. It lowers taxable income by 200, so taxes fall by 50.
+  tags: [tax-shield]
+
+- id: capital-budgeting-free-cash-flow-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project has EBITDA of $1,200k, depreciation of $400k and capital expenditures of $500k this year. Working capital
+    does not change, there is no interest, and the tax rate is 25%. What is the project's free cash flow this year?
+    Answer in $ thousands.
+  answer: 500
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    \[ CF = (1-\tau)EBITDA + \tau\,Dep - CapEx = 0.75\times 1{,}200 + 0.25 \times 400 - 500 = 900 + 100 - 500 = 500. \]
+    Check with the EBIT form: \(EBIT = 800\); \(0.75 \times 800 + 400 - 500 = 600 + 400 - 500 = 500\). ✓
+  source: 'L2 s.30; L8 s.15'
+  tags: [fcf-formula]
+
+- id: capital-budgeting-free-cash-flow-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A project's EBITDA is $500k and its depreciation $120k. There is no interest and the tax rate is 30%. How much
+    tax does the project pay? Answer in $ thousands.
+  answer: 114
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    \[ \text{Taxes} = \tau\,(EBITDA - Dep) = 0.30 \times (500 - 120) = 0.30 \times 380 = 114. \]
+  tags: [taxes]
+
+- id: capital-budgeting-free-cash-flow-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Depreciation should be subtracted from a project's cash flows each year, because it reflects the cost of using
+    up the machine."**
+  answer: false
+  solution: |
+    False. Depreciation is an accounting allocation, not a payment. The cash cost of the machine is the **CapEx**,
+    subtracted once when it is paid. Depreciation affects cash flow only through taxes. It saves \(\tau \times Dep\)
+    (the depreciation tax shield), which is why the formula *adds* \(\tau \times Dep\) (or adds back \(Dep\) to
+    after-tax EBIT).
+  tags: [depreciation, fcf-formula]
+
+- id: capital-budgeting-free-cash-flow-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"For a firm with no debt and constant working capital, free cash flow equals net income in any year in which
+    capital expenditures equal depreciation."**
+  answer: true
+  solution: |
+    True. With no interest, net income \(= (1-\tau)EBIT\). Free cash flow \(= (1-\tau)EBIT + Dep - CapEx - \Delta WC\).
+    With \(CapEx = Dep\) and \(\Delta WC = 0\), the last three terms cancel, so FCF equals net income. When CapEx is
+    above depreciation (a firm investing heavily, like the big-tech firms in L3 s.10), FCF is below earnings.
+  tags: [fcf-formula, accounting]
+
+- id: capital-budgeting-free-cash-flow-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    A profitable firm buys a $9M machine. **"If the tax authority allowed straight-line depreciation over 3 years instead
+    of 5 years, the project's NPV would be higher, even though total depreciation is $9M either way."**
+  answer: true
+  solution: |
+    True. Total tax shields are the same (\(\tau \times 9\)M), but with a 3-year schedule they arrive **sooner**, so
+    their present value is higher (for any positive discount rate). Operating cash flows are unchanged, so NPV rises.
+    This is why tax-depreciation rules matter for investment, as in the 2025 midterm's data center, depreciated over
+    3 years although it lasts forever.
+  tags: [tax-shield, depreciation]
+
+- id: capital-budgeting-free-cash-flow-09
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which expression correctly gives a project's free cash flow (no working capital, no interest)?
+  choices:
+    - '\((1-\tau)\,EBITDA + Dep - CapEx\)'
+    - '\((1-\tau)\,EBIT + \tau \times Dep - CapEx\)'
+    - '\((1-\tau)\,EBITDA + \tau \times Dep - CapEx\)'
+    - '\((1-\tau)\,(EBITDA - Dep) - CapEx\)'
+  answer: 2
+  solution: |
+    \((1-\tau)EBITDA + \tau\,Dep - CapEx\) is the lecture's first formula. Its twin is \((1-\tau)EBIT + Dep - CapEx\).
+    - The first choice adds the full depreciation to after-tax *EBITDA*, which counts depreciation as if it were cash income.
+    - The second adds only the tax shield to after-tax *EBIT*. Depreciation was subtracted to get EBIT but never left
+      the firm, so it must be added back in full.
+    - The fourth is net income minus CapEx: it forgets to add depreciation back.
+  source: 'L2 s.30; L8 s.15'
+  tags: [fcf-formula]
+
+- id: capital-budgeting-free-cash-flow-10
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An all-equity firm reports net income of $300M. Depreciation was $120M, capital expenditures $200M, and working
+    capital was unchanged. What was its free cash flow? Answer in $ millions.
+  answer: 220
+  unit: '$M'
+  tol: 0.5
+  solution: |
+    With no interest, net income \(= (1-\tau)EBIT\), so
+    \[ CF = (1-\tau)EBIT + Dep - CapEx = 300 + 120 - 200 = \$220\text{M}. \]
+  tags: [fcf-formula]
+
+- id: capital-budgeting-free-cash-flow-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Using the lecture's "simplified cash flow" \(= (1-20\%)\times EBITDA + 20\% \times D\&A - CapEx\), compute the
+    quarterly cash flow of a tech giant with EBITDA of $52bn, depreciation and amortization of $18bn, and CapEx
+    of $63bn. Answer in $ billions.
+  answer: -17.8
+  unit: '$bn'
+  tol: 0.05
+  solution: |
+    \[ 0.8 \times 52 + 0.2 \times 18 - 63 = 41.6 + 3.6 - 63 = -\$17.8\text{bn}. \]
+    Record EBITDA, yet a large negative cash flow: heavy capex (the AI build-out in the lecture's chart) makes cash
+    flow diverge from earnings.
+  source: 'L3 s.10 (big-tech chart)'
+  tags: [fcf-formula, earnings-vs-cash]
+
+- id: capital-budgeting-free-cash-flow-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A $90M piece of equipment is depreciated straight-line to zero over 3 years. The tax rate is 20% and the discount
+    rate 8%. What is the **present value of the depreciation tax shields**? Answer in $ millions.
+  answer: 15.46
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    Depreciation \(= 90/3 = 30\) a year, so the tax shield is \(0.20 \times 30 = 6\) a year for 3 years:
+    \[ PV = 6 \times \frac{1}{0.08}\left[1 - \frac{1}{1.08^{3}}\right] = 6 \times 2.5771 = \$15.46\text{M}. \]
+    Total shields are \(0.2 \times 90 = 18\), but they are received over time, so they are worth less today.
+  source: 'Style of Midterm S25 Q4 (tax-shield annuity)'
+  tags: [tax-shield]
+
+- id: capital-budgeting-free-cash-flow-13
+  type: group
+  difficulty: 2
+  prompt: |
+    A firm can buy a machine for **$300M** today. It is depreciated straight-line to zero over **3 years** and
+    produces EBITDA of $90M in year 1 and $150M in each of years 2 and 3, after which it is worthless. The tax rate is
+    **25%** and the discount rate **8%**. (No working capital.)
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the free cash flow in year 1? Answer in $ millions.'
+      answer: 92.5
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Depreciation \(= 300/3 = 100\).
+        \[ CF_1 = 0.75 \times 90 + 0.25 \times 100 = 67.5 + 25 = 92.5. \]
+        Note that taxable income is \(90 - 100 = -10\) in year 1. We assume, as the course does, that the firm can use
+        the loss against its other profits, so the project's taxes are \(-2.5\) (a saving).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the free cash flow in year 3? Answer in $ millions.'
+      answer: 137.5
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \[ CF_3 = 0.75 \times 150 + 0.25 \times 100 = 112.5 + 25 = 137.5. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of buying the machine? Answer in $ millions.'
+      answer: 12.68
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        \[ \NPV = -300 + \frac{92.5}{1.08} + \frac{137.5}{1.08^2} + \frac{137.5}{1.08^3} = -300 + 85.65 + 117.88 + 109.15 = +\$12.68\text{M}. \]
+        Positive, so buy the machine.
+  source: 'Variant of L2 s.32 ($500M machine)'
+  tags: [fcf-formula, npv]
+
+- id: capital-budgeting-free-cash-flow-14
+  type: group
+  difficulty: 2
+  prompt: |
+    A firm buys a machine for **$600,000** that lasts 6 years with no salvage value. It generates revenue of
+    $250,000 a year with operating expenses (excluding depreciation) of $90,000 a year. Depreciation is straight-line
+    over 6 years. The tax rate is **25%** and the discount rate **8%**.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What are the accounting earnings **after taxes** in each of years 1–6? Answer in $ thousands.'
+      answer: 45
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        Depreciation \(= 600/6 = 100\). Earnings before taxes \(= 250 - 90 - 100 = 60\). After taxes:
+        \(0.75 \times 60 = 45\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the after-tax cash flow in each of years 1–6? Answer in $ thousands.'
+      answer: 145
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        \[ CF = 0.75 \times (250 - 90) + 0.25 \times 100 = 120 + 25 = 145. \]
+        Equivalently, earnings after tax plus depreciation: \(45 + 100 = 145\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the machine? Answer in $ thousands.'
+      answer: 70.32
+      unit: '$k'
+      tol: 0.1
+      solution: |
+        \[ \NPV = -600 + 145 \times \frac{1}{0.08}\left[1 - \frac{1}{1.08^6}\right] = -600 + 145 \times 4.6229 = +\$70.32\text{k}. \]
+    - type: tf
+      difficulty: 2
+      prompt: '**"Any machine that shows positive accounting earnings in every year of its life must have a positive NPV."**'
+      answer: false
+      solution: |
+        False. Accounting earnings spread the purchase price over time and ignore the time value of money. If the
+        discount rate were high enough (here above the IRR of about 11.8%), the same machine with the same +$45k of
+        annual earnings would have a negative NPV. Earnings do not tell you when the cash goes out and comes in.
+  source: 'Variant of L2 s.31 ($1M machine)'
+  tags: [earnings-vs-cash, fcf-formula]
+
+- id: capital-budgeting-free-cash-flow-15
+  type: group
+  difficulty: 3
+  prompt: |
+    **Fresh-Press juice line (exam style).** A beverage company can install a new juice line for **$240M** at
+    \(t=0\). For tax purposes the line is depreciated straight-line to zero over **4 years**, and it operates for
+    exactly 4 years with no salvage value. Forecast EBITDA ($M):
+
+    | Year | 1 | 2 | 3 | 4 |
+    |---|---:|---:|---:|---:|
+    | EBITDA | 70 | 90 | 110 | 110 |
+
+    The tax rate is **21%** and the discount rate **9%**. Ignore working capital.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the annual depreciation tax shield? Answer in $ millions.'
+      answer: 12.6
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        Depreciation \(= 240/4 = 60\). Tax shield \(= 0.21 \times 60 = 12.6\) a year, years 1–4.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the free cash flow in year 1? Answer in $ millions.'
+      answer: 67.9
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \[ CF_1 = 0.79 \times 70 + 12.6 = 55.3 + 12.6 = 67.9. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the free cash flow in year 4? Answer in $ millions.'
+      answer: 99.5
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \[ CF_4 = 0.79 \times 110 + 12.6 = 86.9 + 12.6 = 99.5. \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the NPV of the juice line? Answer in $ millions.'
+      answer: 40.06
+      unit: '$M'
+      tol: 0.15
+      solution: |
+        Cash flows: \(-240,\ 67.9,\ 83.7\ (=0.79\times 90+12.6),\ 99.5,\ 99.5\).
+        \[ \NPV = -240 + \frac{67.9}{1.09} + \frac{83.7}{1.09^2} + \frac{99.5}{1.09^3} + \frac{99.5}{1.09^4} = -240 + 62.29 + 70.45 + 76.83 + 70.49 = +\$40.06\text{M}. \]
+        Install the line.
+  tags: [fcf-formula, npv, tax-shield]
+
+- id: capital-budgeting-free-cash-flow-16
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A $400M machine lasts 4 years, is depreciated straight-line to zero over those 4 years, and generates the same
+    EBITDA every year. The tax rate is 25% and the discount rate 10%. What is the **minimum annual EBITDA** at which
+    the machine has a non-negative NPV? Answer in $ millions.
+  answer: 134.92
+  unit: '$M'
+  tol: 0.2
+  solution: |
+    Annual CF \(= 0.75\,E + 0.25 \times 100 = 0.75\,E + 25\). The 4-year annuity factor at 10% is
+    \(\frac{1}{0.1}\left[1 - 1.1^{-4}\right] = 3.1699\). Set NPV to zero:
+    \[ (0.75\,E + 25) \times 3.1699 = 400 \;\Rightarrow\; 0.75\,E + 25 = 126.19 \;\Rightarrow\; E = \frac{101.19}{0.75} = \$134.92\text{M}. \]
+  tags: [fcf-formula, breakeven]
+
+- id: capital-budgeting-free-cash-flow-17
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Why does the free-cash-flow formula used in capital budgeting **not** subtract interest expense?
+  choices:
+    - Because interest is not tax-deductible
+    - Because the cost of financing is reflected in the discount rate; subtracting interest too would double-count it
+    - Because interest is a sunk cost
+    - Because projects are always financed entirely with equity
+  answer: 1
+  solution: |
+    Free cash flows are **unlevered**: they measure the cash the project produces for *all* investors. What those
+    investors require, the cost of capital, enters through the discount rate. The lecture: "supposing there are no
+    interest expenses, as we'll discuss these later", and the interest tax shield "can be forgotten as long as we
+    discount using WACC".
+    - Interest *is* tax-deductible; that benefit is handled in the WACC.
+    - Future interest is not sunk.
+    - Projects need not be equity-financed. The point is that financing is kept out of the cash flows.
+  source: 'L2 s.30; L8 s.15'
+  tags: [financing, fcf-formula]
+
+- id: capital-budgeting-free-cash-flow-18
+  type: numeric
+  difficulty: 1
+  prompt: |
+    XYZ Company's income statement (L2 s.27) shows earnings before taxes of $22,875k and taxes of $9,150k. What is
+    its effective tax rate? Answer in percent.
+  answer: 40
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \[ \tau = \frac{9{,}150}{22{,}875} = 0.40 = 40\%. \]
+    Its EBITDA is \(24{,}000 + 4{,}000 = 28{,}000\) (operating income plus depreciation).
+  source: 'L2 s.27'
+  tags: [accounting, taxes]
+
+- id: capital-budgeting-free-cash-flow-19
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain (a) why accountants depreciate capital expenditures instead of expensing them when paid, and (b) the
+    **two** reasons a financial analyst must still pay attention to depreciation when computing cash flows.
+  solution: |
+    - (a) Earnings aim to measure the profitability or health of the business period by period. Expensing a large
+      investment at once would make a healthy, investing firm look terrible in the investment year and too good
+      later. Depreciation spreads the cost over the asset's useful life ("only 'lose' money when capital loses
+      value").
+    - (b1) Depreciation is **not a cash flow**, so the analyst must *undo* it. Subtract the CapEx when paid, and add
+      depreciation back to after-tax EBIT (or use \((1-\tau)EBITDA\)).
+    - (b2) **Taxes are based on accounting earnings**, so depreciation lowers taxes. Its cash value is the
+      **tax shield** \(\tau \times Dep\) each year of the depreciation schedule.
+  source: 'L2 s.28'
+  tags: [depreciation, accounting]
+
+- id: capital-budgeting-free-cash-flow-20
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Holding revenues, operating costs and capital expenditures fixed, a firm that records more depreciation this year
+    has a higher free cash flow this year."**
+  answer: true
+  solution: |
+    True (for a firm that pays taxes). More depreciation lowers taxable income and hence the tax bill by
+    \(\tau \times \Delta Dep\), while depreciation itself costs no cash. FCF \(= (1-\tau)EBITDA + \tau\,Dep - CapEx\)
+    rises by \(\tau \times \Delta Dep\). Accounting **earnings**, on the other hand, fall.
+  tags: [tax-shield]
+
+- id: capital-budgeting-free-cash-flow-21
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the lecture's $1M machine example (10-year life, revenues $300k, operating expenses $100k, straight-line
+    depreciation, tax 20%), which statement is correct?
+  choices:
+    - 'Accounting earnings after tax are $80k a year and cash flows are $80k a year from year 1, plus −$1M at year 0'
+    - 'Accounting earnings after tax are $80k a year, while cash flows are −$1M at year 0 and $180k a year after'
+    - 'Accounting earnings after tax are $160k a year, matching the cash flows of $160k a year'
+    - 'Accounting earnings after tax and cash flows are both −$1M at year 0 and $180k a year after'
+  answer: 1
+  solution: |
+    Earnings: \(0.8 \times (300 - 100 - 100) = 80\) a year. No −$1M ever appears in earnings, because depreciation spreads it.
+    Cash flow: \(-1{,}000\) at \(t=0\), then \(0.8 \times 200 + 0.2 \times 100 = 180\) a year.
+    The first choice forgets to add depreciation back. The third (\(0.8\times 200 = 160\)) forgets the tax shield.
+    Earnings never show the −$1M.
+  source: 'L2 s.31'
+  tags: [earnings-vs-cash]

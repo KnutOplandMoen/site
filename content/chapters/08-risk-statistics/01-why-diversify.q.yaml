@@ -1,0 +1,444 @@
+- id: risk-statistics-why-diversify-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Sunglass Shack pays a dividend of $2 million in every sunny period and $0 in every rainy period, forever (first dividend
+    at \(t=1\)). Each period is sunny with probability 50%. An analyst values the stock on its own, using the 8% expected
+    return of a "typical stock". What value does she get? Answer in $ millions.
+  answer: 12.5
+  unit: '$M'
+  tol: '0.5%'
+  solution: |
+    Expected dividend per period: \(\E[D] = 0.5 \times 2 + 0.5 \times 0 = \$1\)M. No growth, so it is a level perpetuity:
+    \[ V = \frac{\E[D]}{r} = \frac{1}{0.08} = \$12.5\text{M}. \]
+    (This is the "naive" valuation of L10 s.20. It ignores that the stock's risk may be diversifiable.)
+  source: 'Variant of L10 s.19–20'
+  tags: [sgs-uru, perpetuity]
+
+- id: risk-statistics-why-diversify-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    SGS pays $2M per period when sunny and $0 when rainy; URU pays $2M when rainy and $0 when sunny (50/50 each period, forever,
+    first dividend at \(t=1\)). The risk-free rate is 2%. What is the value of owning **100% of both** firms together?
+    Answer in $ millions.
+  answer: 100
+  unit: '$M'
+  tol: '0.5%'
+  solution: |
+    Together the two firms pay exactly $2M every period whatever the weather: a **risk-free** perpetuity. Discount at \(r_f\):
+    \[ V_{SGS} + V_{URU} = \frac{2}{0.02} = \$100\text{M}. \]
+    By no arbitrage, the pair must cost the same as any other riskless $2M-per-period perpetuity.
+  source: 'Variant of L10 s.22'
+  tags: [sgs-uru, no-arbitrage]
+
+- id: risk-statistics-why-diversify-03
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the lecture's example (SGS and URU each pay $1M in "their" weather state and $0 otherwise, 50/50, forever; typical stock
+    return 10%; \(r_f = 1\%\)), what is the value of **one** firm, say URU?
+  choices:
+    - '$5 million'
+    - '$10 million'
+    - '$50 million'
+    - '$100 million'
+  answer: 2
+  solution: |
+    Both firms together pay a riskless $1M per period, worth \(1/0.01 = \$100\)M. By symmetry each is worth half:
+    \(V_{URU} = 0.5/0.01 = \$50\)M.
+    - $5M is the naive value \(0.5/0.10\), which wrongly charges a 10% rate for risk that can be diversified away.
+    - $100M is the value of **both** firms together.
+    - $10M would be the naive value of both firms.
+  source: 'L10 s.22'
+  tags: [sgs-uru]
+
+- id: risk-statistics-why-diversify-04
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the SGS/URU example, which discount rate is appropriate for **each** firm's expected dividend?
+  choices:
+    - 'The 10% return on a typical stock, because each firm''s dividend is all-or-nothing'
+    - 'The risk-free rate, because the risk of each firm can be completely diversified away'
+    - 'A rate above 10%, because each firm''s dividend is more volatile than a typical stock''s'
+    - 'The average of 10% and 1%, i.e. 5.5%, because an investor holds half of each'
+  answer: 1
+  solution: |
+    Combining the two firms eliminates all risk, so the risk in each firm is fully diversifiable and earns no premium: the right
+    rate is \(r_f = 1\%\) (L10 s.22). The other choices all price each firm's **stand-alone** volatility, which investors do not need
+    to bear. Averaging rates has no economic basis.
+  source: 'L10 s.21–22'
+  tags: [sgs-uru, discount-rate]
+
+- id: risk-statistics-why-diversify-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** A firm whose dividend is either $0 or $1M with equal probability is riskier than a typical stock, so its
+    expected dividend must be discounted at a rate above the typical stock's expected return.
+  answer: false
+  solution: |
+    **False.** Stand-alone volatility is not what is priced. If the firm's risk can be diversified away (as for SGS combined with
+    URU), investors do not need to be compensated for it and the right rate can be as low as \(r_f\). What matters is the risk
+    that remains in a diversified portfolio.
+  source: 'L10 s.18–22'
+  tags: [diversifiable-risk, tf]
+
+- id: risk-statistics-why-diversify-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** According to Bessembinder (2018), if you pick a single US stock and hold it for its entire listed life,
+    the single most common outcome is losing roughly everything (about −100%).
+  answer: true
+  solution: |
+    **True.** The histogram of lifetime buy-and-hold returns peaks at about −100% (L10 s.17): most stocks are eventually wiped out
+    or delisted at a loss, while a few extreme winners make up the long right tail. Holding a single stock is very risky.
+  source: 'L10 s.17'
+  tags: [bessembinder, tf]
+
+- id: risk-statistics-why-diversify-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** Since most individual US stocks earn less than T-bills over their lifetime, a diversified portfolio of all
+    US stocks must also have earned less than T-bills historically.
+  answer: false
+  solution: |
+    **False.** The distribution of individual-stock returns is extremely right-skewed. A small number of huge winners
+    generate most of the market's gains, so the **average** (what a diversified holder earns) is far above the **typical** (median
+    or modal) stock. The market portfolio has beaten T-bills (about 11.7% vs 3.3% per year since 1926, L10 s.33). Diversification
+    guarantees that you own those few winners.
+  source: 'L10 s.17, s.33'
+  tags: [bessembinder, skewness, tf]
+
+- id: risk-statistics-why-diversify-08
+  type: group
+  difficulty: 3
+  prompt: |
+    Use the lecture's setup: SGS pays $1M in each sunny period and $0 otherwise; URU pays $1M in each rainy period and $0
+    otherwise. Each period is sunny or rainy with probability 50%, forever, first dividends at \(t = 1\). The risk-free rate is 1%.
+    There are no other frictions and you can buy or short-sell both stocks.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What must SGS and URU be worth **together**? Answer in $ millions.'
+      answer: 100
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        Together they pay $1M every period for sure: \(V_{SGS} + V_{URU} = 1/0.01 = \$100\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Suppose SGS trades at $40M. Under no arbitrage, what must URU trade at? Answer in $ millions.'
+      answer: 60
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        The pair must still cost $100M (any other total creates a riskless profit), so \(V_{URU} = 100 - 40 = \$60\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        At that price, what discount rate is implied for URU's expected dividend? Answer in percent, to 3 decimals.
+      answer: 0.833
+      unit: '%'
+      tol: 0.005
+      solution: |
+        \(V = \E[D]/r \Rightarrow r = \E[D]/V = 0.5/60 = 0.833\%\), below the risk-free rate. Combined with SGS's implied
+        \(0.5/40 = 1.25\%\), the pair still earns exactly 1% on $100M. A rate below \(r_f\) is possible for an asset that pays off
+        when the other asset does badly: it acts like insurance (this idea returns with negative betas in the CAPM chapter).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Now suppose instead that SGS trades at $40M **and** URU at $65M. You short-sell 100% of both firms and invest just enough
+        at the risk-free rate to pay all future dividends you owe. What riskless profit do you lock in today? Answer in $ millions.
+      answer: 5
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        Shorting both raises \(40 + 65 = \$105\)M. As a short seller you owe the dividends: exactly $1M every period whatever
+        the weather. A risk-free perpetuity paying $1M costs \(1/0.01 = \$100\)M. Profit today: \(105 - 100 = \$5\)M with no risk.
+        This is why the pair's price must equal $100M.
+  source: 'Extension of L10 s.22 (no-arbitrage argument)'
+  tags: [sgs-uru, no-arbitrage]
+
+- id: risk-statistics-why-diversify-09
+  type: group
+  difficulty: 2
+  prompt: |
+    Change the weather: each period is **sunny with probability 60%** and rainy with probability 40%. SGS pays $1M when sunny,
+    URU pays $1M when rainy, forever (first dividends at \(t=1\)). The typical stock's expected return is 10%; \(r_f = 2\%\).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is SGS''s expected dividend per period? Answer in $ millions.'
+      answer: 0.6
+      unit: '$M'
+      tol: '0.5%'
+      solution: '\(\E[D_{SGS}] = 0.6 \times 1 + 0.4 \times 0 = \$0.6\)M.'
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the naive value of SGS, discounting at the typical stock''s 10%? Answer in $ millions.'
+      answer: 6
+      unit: '$M'
+      tol: '0.5%'
+      solution: '\(V = 0.6/0.10 = \$6\)M.'
+    - type: numeric
+      difficulty: 2
+      prompt: 'What are both firms worth together? Answer in $ millions.'
+      answer: 50
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        Exactly one of the two pays $1M each period, so together they pay $1M for sure: \(1/0.02 = \$50\)M. The unequal
+        probabilities do not matter for this step.
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        If each firm's risk is fully diversifiable, so that each firm's expected dividend is discounted at \(r_f\), what is SGS
+        worth? Answer in $ millions.
+      answer: 30
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        \(V_{SGS} = 0.6/0.02 = \$30\)M and \(V_{URU} = 0.4/0.02 = \$20\)M. Check: \(30 + 20 = 50\), the value of the riskless pair,
+        so the prices are consistent with no arbitrage. The values are no longer equal because the expected dividends differ,
+        not because the discount rates differ.
+  source: 'Variant of L10 s.18–22'
+  tags: [sgs-uru]
+
+- id: risk-statistics-why-diversify-10
+  type: group
+  difficulty: 2
+  prompt: |
+    Now suppose the two firms are in **different cities** whose weather is unrelated: SGS (Phoenix) pays $1M if Phoenix is sunny,
+    URU (Seattle) pays $1M if Seattle is rainy. Each event has probability 50% and the two events are independent, so the four
+    combinations (SGS pays / URU pays) each have probability 25%. You own **50% of each firm**.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        What is the standard deviation of the per-period dividend from owning **100% of SGS alone**? Answer in $ millions.
+      answer: 0.5
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        Mean \(= 0.5\). Variance \(= 0.5(1 - 0.5)^2 + 0.5(0 - 0.5)^2 = 0.25\). SD \(= \sqrt{0.25} = \$0.5\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        What is the standard deviation of your per-period dividend from the 50/50 position? Answer in $ millions, 3 decimals.
+      answer: 0.354
+      unit: '$M'
+      tol: 0.003
+      solution: |
+        Your income in the four equally likely states: both pay → $1M; only one pays → $0.5M (two states); neither → $0.
+        Mean \(= 0.25(1) + 0.5(0.5) + 0.25(0) = 0.5\).
+        \[ \Var = 0.25(1-0.5)^2 + 0.5(0.5-0.5)^2 + 0.25(0-0.5)^2 = 0.125, \qquad SD = \sqrt{0.125} = \$0.354\text{M}. \]
+        Same expected income as holding one firm, but about 29% less volatility.
+    - type: tf
+      difficulty: 2
+      prompt: |
+        **True or false?** In this independent-weather case, the 50/50 position is risk-free, so it should be discounted at
+        \(r_f\) just like the lecture's SGS/URU pair.
+      answer: false
+      solution: |
+        **False.** With probability 25% you get nothing and with 25% you get $1M: risk is **reduced** (SD 0.354 vs 0.5) but not
+        eliminated. Only perfectly offsetting payoffs (correlation −1, as in the lecture) remove all risk. With many independent
+        firms the remaining risk keeps shrinking; that is the topic of the [portfolios chapter](/ch/portfolios/limits-of-diversification/).
+  source: 'Extension of L10 s.18 (independent instead of perfectly negatively related events)'
+  tags: [diversification, scenario-sd]
+
+- id: risk-statistics-why-diversify-11
+  type: group
+  difficulty: 2
+  prompt: |
+    You own 100% of URU, which pays $4M in every rainy period and $0 otherwise. SGS pays $5M in every sunny period and $0
+    otherwise. Every period is either sunny or rainy. The risk-free rate is 2.5%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What fraction of SGS must you buy so that your total income is the same in both states? Answer in percent.'
+      answer: 80
+      unit: '%'
+      tol: 0.5
+      solution: |
+        Rainy: income = $4M (from URU). Sunny: income \(= a \times 5\). Set equal: \(5a = 4 \Rightarrow a = 0.8 = 80\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the combined position (100% URU + that fraction of SGS) worth? Answer in $ millions.'
+      answer: 160
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        The position pays $4M every period with certainty: \(4/0.025 = \$160\)M.
+  source: 'Variant of the lesson''s ski/golf example'
+  tags: [sgs-uru, hedging]
+
+- id: risk-statistics-why-diversify-12
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The slide hint says "if it rains, it is not sunny, and vice versa." What is the correlation between SGS's and URU's dividends?
+  choices:
+    - '−1'
+    - '0'
+    - '+0.5'
+    - '+1'
+  answer: 0
+  solution: |
+    Whenever one pays $1M the other pays $0: they move in exactly opposite directions, a **perfect negative** correlation of −1
+    (L10 s.18). That is why a 50/50 mix removes all risk. A correlation of 0 would mean unrelated weather (risk only partly
+    removed); +1 would mean they pay in the same state (no diversification at all).
+  source: 'L10 s.18'
+  tags: [correlation, sgs-uru]
+
+- id: risk-statistics-why-diversify-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** A portfolio made of two very risky assets can be less risky than either asset on its own.
+  answer: true
+  solution: |
+    **True.** Risk depends on how the assets move together. If their returns are not perfectly positively related, losses on one
+    are partly offset by gains on the other. In the extreme SGS/URU case (perfectly opposite payoffs) the portfolio is riskless.
+  source: 'L10 s.21–22'
+  tags: [diversification, tf]
+
+- id: risk-statistics-why-diversify-14
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which question is **not** one of the questions Part C of the course (risk management and portfolio choice) sets out to answer?
+  choices:
+    - 'How do we measure (and hedge) the risks of our investments?'
+    - 'What is the best portfolio of investments overall?'
+    - 'Where does the discount rate \(r\) come from?'
+    - 'How should a firm split its financing between debt and equity?'
+  answer: 3
+  solution: |
+    The debt-versus-equity question is Part B (raising capital, capital structure). Part C asks how to measure and hedge risk,
+    what the best portfolio is, and where the discount rate comes from (L10 s.14).
+  source: 'L10 s.14'
+  tags: [course-map]
+
+- id: risk-statistics-why-diversify-15
+  type: open
+  difficulty: 2
+  prompt: |
+    Keynes argued that spreading money across many "baskets" you cannot study closely increases risk, while Ecclesiastes advises
+    dividing your investments among many places. In 3–5 sentences, explain which advice suits a typical investor and why, and
+    when Keynes's view could make sense.
+  solution: |
+    A good answer covers:
+    - For an investor **without an information advantage**, diversification removes firm-specific risk at no cost in expected
+      return. A single stock is lottery-like (Bessembinder: the modal lifetime return is about −100%), while the diversified
+      portfolio captures the few big winners.
+    - Since diversifiable risk is not rewarded (SGS/URU), bearing it is risk without compensation.
+    - Keynes's view can make sense for someone with **genuine superior information** or skill about a few firms (and the ability
+      to monitor them), where concentration is a bet on that edge. Even then, it accepts more risk.
+  source: 'L10 s.16–17'
+  tags: [diversification, open]
+
+- id: risk-statistics-why-diversify-16
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following are lessons of the SGS/URU example? Select all that apply.
+  choices:
+    - 'A stock''s stand-alone volatility does not by itself determine its discount rate.'
+    - 'Risk that can be eliminated by diversification should not earn a risk premium.'
+    - 'Every stock in the real world should be discounted at the risk-free rate.'
+    - 'Combining assets whose payoffs move in opposite directions reduces risk.'
+    - 'To understand the discount rate, we first need to understand how assets move together.'
+  answer: [0, 1, 3, 4]
+  solution: |
+    The example is deliberately **extreme**: the two payoffs offset perfectly, so all risk is diversifiable and each firm is
+    discounted at \(r_f\). Real stocks tend to move together (they share exposure to the economy), so some risk always remains and
+    is priced. Choice C over-generalizes; all the others are the slide's lessons (L10 s.22).
+  source: 'L10 s.22'
+  tags: [diversifiable-risk]
+
+- id: risk-statistics-why-diversify-17
+  type: numeric
+  difficulty: 2
+  prompt: |
+    SGS and URU each pay $2M in their weather state and $0 otherwise (exactly one of them pays each period, forever). The market
+    prices each at $16M. If you buy 100% of both, what riskless return per period do you earn? Answer in percent.
+  answer: 6.25
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Cost \(= 16 + 16 = \$32\)M. Income \(= \$2\)M every period for sure. Riskless return \(= 2/32 = 6.25\%\) per period.
+    If the risk-free rate is lower than this, the prices are too low: investors would buy both firms until the pair yields
+    exactly \(r_f\).
+  source: 'Variant of L10 s.20–22'
+  tags: [sgs-uru, no-arbitrage]
+
+- id: risk-statistics-why-diversify-18
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** In the lecture's example, SGS must sell for less than an otherwise identical firm that pays a certain $0.5M
+    every period, because SGS's dividend is risky.
+  answer: false
+  solution: |
+    **False.** Both are worth \(0.5/0.01 = \$50\)M. SGS's risk is fully diversifiable (combine it with URU), so investors do not
+    demand compensation for it; its expected dividend is discounted at \(r_f\), exactly like the certain $0.5M.
+  source: 'L10 s.22'
+  tags: [diversifiable-risk, tf]
+
+- id: risk-statistics-why-diversify-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The lecture concludes: "To understand the discount rate, we first need to understand diversification." Which statement best
+    explains why?
+  choices:
+    - 'Diversified portfolios always earn the risk-free rate.'
+    - 'The discount rate compensates investors only for the risk that remains after they diversify, so we must know which risk survives diversification.'
+    - 'Diversification raises expected returns, so the discount rate must be higher for diversified investors.'
+    - 'The discount rate equals the average return of all the stocks in the portfolio.'
+  answer: 1
+  solution: |
+    Investors can costlessly remove diversifiable risk, so they are paid only for the risk left in their portfolio. To price an
+    asset we must know how much of its risk survives diversification, which depends on how it moves with other assets. Choice A
+    is only true in the extreme SGS/URU case; diversification lowers risk, it does not raise expected returns (C); D confuses a
+    portfolio's average return with an asset's required return.
+  source: 'L10 s.22'
+  tags: [discount-rate]
+
+- id: risk-statistics-why-diversify-20
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Most individual US stocks underperform T-bills over their lifetime, yet the US stock market as a whole beat T-bills by about
+    8 percentage points per year since 1926. What reconciles these facts?
+  choices:
+    - 'Stocks that underperform are removed from the index before they lose money.'
+    - 'The distribution of individual-stock returns is extremely right-skewed: a few huge winners lift the average far above the typical stock.'
+    - 'T-bill returns were negative in most years.'
+    - 'Most stocks pay large dividends that are not counted in their returns.'
+  answer: 1
+  solution: |
+    Bessembinder's histogram has its peak near −100% and a very long right tail. The **mean** return is pulled up by the few
+    extreme winners, while the **median/modal** stock does poorly. A diversified investor earns the mean; a single-stock investor
+    most likely gets the mode. (Returns in the study are total buy-and-hold returns, dividends included; T-bills averaged about
+    +3.3% per year.)
+  source: 'L10 s.17, s.33'
+  tags: [bessembinder, skewness]
+
+- id: risk-statistics-why-diversify-21
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** For an investor who has no information advantage about individual companies, holding a few stocks instead
+    of a broad portfolio increases risk without increasing expected return.
+  answer: true
+  solution: |
+    **True.** Without an edge, a concentrated portfolio has roughly the same expected return as a diversified one but carries
+    extra firm-specific (diversifiable) risk, which is not rewarded. That is the case for Ecclesiastes over Keynes for a typical
+    investor.
+  source: 'L10 s.16–22'
+  tags: [diversification, tf]

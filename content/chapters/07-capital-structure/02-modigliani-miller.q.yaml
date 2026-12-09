@@ -1,0 +1,480 @@
+- id: capital-structure-modigliani-miller-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm is financed 40% with debt (\(D/V = 40\%\)). Its debt has an expected return of 6% and its equity an expected
+    return of 15%. There are no taxes. What is the expected return on its assets, \(r_A\)? Answer in percent.
+  answer: 11.4
+  unit: '%'
+  tol: 0.02
+  solution: |
+    The assets are a portfolio of the debt and the equity:
+    \[ r_A = \frac{D}{V}r_D + \frac{E}{V}r_E = 0.4 \times 6\% + 0.6 \times 15\% = 2.4\% + 9.0\% = 11.4\% \]
+  source: 'L9 s.24'
+  tags: [mm2, r-assets]
+
+- id: capital-structure-modigliani-miller-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's assets have a cost of capital \(r_A = 10\%\). It has a debt-to-equity ratio \(D/E = 0.5\) and its debt is
+    risk-free at \(r_D = 5\%\). There are no taxes. What is its cost of equity? Answer in percent.
+  answer: 12.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    MM II: \(r_E = r_A + \frac{D}{E}(r_A - r_D) = 10\% + 0.5 \times (10\% - 5\%) = 12.5\%\).
+  source: 'L9 s.24'
+  tags: [mm2]
+
+- id: capital-structure-modigliani-miller-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm has \(r_A = 12\%\) and keeps a leverage ratio \(D/V = 40\%\) with debt yielding \(r_D = 6\%\). Assuming MM
+    holds (no taxes), what is its cost of equity? Answer in percent, rounded to 2 decimals.
+  answer: 16
+  unit: '%'
+  tol: 0.03
+  solution: |
+    First convert to debt-to-equity: \(D/E = 0.4/0.6 = 0.667\). Then
+    \[ r_E = 12\% + 0.667 \times (12\% - 6\%) = 12\% + 4\% = 16\%. \]
+    A common mistake is to plug in \(D/V = 0.4\), which gives \(14.4\%\).
+  tags: [mm2]
+
+- id: capital-structure-modigliani-miller-04
+  type: group
+  difficulty: 2
+  prompt: |
+    **Recapitalization at Pelican Tools.** Pelican currently has \(D/V = 30\%\). Its debt yields 4% and its shares have an
+    expected return of 13%. Management plans to issue debt and use the proceeds to repurchase shares until \(D/V = 60\%\).
+    At that leverage the debt will yield 5%. Assume a world with no taxes and no costs of financial distress.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Pelican''s cost of assets \(r_A\)? Answer in percent, rounded to 2 decimals.'
+      answer: 10.3
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_A = 0.3 \times 4\% + 0.7 \times 13\% = 1.2\% + 9.1\% = 10.3\%\). It does not change with the recapitalization.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What will Pelican''s cost of equity be after the recapitalization? Answer in percent, rounded to 2 decimals.'
+      answer: 18.25
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(D/V = 60\%\) means \(D/E = 0.6/0.4 = 1.5\). With the new cost of debt:
+        \[ r_E = 10.3\% + 1.5 \times (10.3\% - 5\%) = 10.3\% + 7.95\% = 18.25\% \]
+        Check: \(0.6 \times 5\% + 0.4 \times 18.25\% = 3\% + 7.3\% = 10.3\%\).
+    - type: tf
+      difficulty: 2
+      prompt: '**"Since more of Pelican is now financed with debt costing only 5%, its overall cost of capital falls."**'
+      answer: false
+      solution: |
+        False. Without taxes, the weighted average stays at \(r_A = 10.3\%\). The cheaper debt is exactly offset by the
+        higher cost of equity (13% → 18.25%) on the remaining equity.
+  tags: [mm2, recap]
+
+- id: capital-structure-modigliani-miller-05
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"In a world without taxes or distress costs, a firm can lower its overall cost of capital by replacing equity with
+    debt, since debt is cheaper (\(r_D < r_E\))."**
+  answer: false
+  solution: |
+    False. MM: as the firm adds debt, equity becomes riskier and \(r_E\) rises (MM II) by exactly enough to keep the
+    weighted average \(r_A = \frac{D}{V}r_D + \frac{E}{V}r_E\) unchanged. Debt only *looks* cheap.
+  source: 'L9 s.24, s.31'
+  tags: [mm1, fallacy]
+
+- id: capital-structure-modigliani-miller-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Under the MM assumptions, increasing leverage makes a firm's equity riskier, but it does not change the value of
+    the firm."**
+  answer: true
+  solution: |
+    True. Equity's required return rises with \(D/E\) (MM II) because shareholders bear the same asset risk on a smaller
+    base. Firm value is set by the assets' cash flows and their risk, which financing does not change (MM I).
+  tags: [mm1, mm2]
+
+- id: capital-structure-modigliani-miller-07
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which of the following is **not** one of the five assumptions of the Modigliani–Miller (1958) theorem as listed in class?
+  choices:
+    - 'No taxes'
+    - 'No bankruptcy or financial distress costs'
+    - 'The firm''s debt is risk-free at every level of leverage'
+    - 'Investment decisions are fixed regardless of financing'
+    - 'Markets are efficient, with no information asymmetries'
+  answer: 2
+  solution: |
+    MM does not need debt to be risk-free. With risky debt \(r_D\) rises, but MM I and II still hold. The slides' example
+    uses safe debt only for simplicity. The five assumptions (L9 s.19) are:
+    1. no taxes;
+    2. no transaction or distress costs;
+    3. efficient markets;
+    4. complete markets;
+    5. fixed investment decisions.
+  source: 'L9 s.19'
+  tags: [mm1, assumptions]
+
+- id: capital-structure-modigliani-miller-08
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following real-world features **break** one of the MM assumptions, and so could make capital
+    structure matter? Select all that apply.
+  choices:
+    - 'Interest payments are deductible from taxable income'
+    - 'Firms in bankruptcy sell assets at fire-sale prices and pay large legal fees'
+    - 'Managers know more about the firm''s prospects than outside investors'
+    - 'The firm''s shareholders hold well-diversified portfolios'
+    - 'Highly levered firms pass up positive-NPV projects because the gains would mostly go to creditors'
+  answer: [0, 1, 2, 4]
+  solution: |
+    - Tax deductibility breaks **no taxes** (A1).
+    - Fire sales and legal fees are distress costs (A2).
+    - Managers knowing more is an **information asymmetry** (A3).
+    - Passing up good projects because of leverage means **investment depends on financing** (A5). This is the
+      underinvestment problem, an agency cost.
+
+    Diversified shareholders are perfectly consistent with MM, so the fourth choice does not break any assumption.
+    L9 s.32: "if capital structure creates value, it must be by breaking one of these assumptions; MM tells you where to look."
+  source: 'L9 s.19, s.32'
+  tags: [assumptions, frictions]
+
+- id: capital-structure-modigliani-miller-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Firms U and L have identical assets paying $150M or $50M next year. U is all-equity. L has bonds promising
+    $50M (risk-free) and equity. Today U's equity trades for $92M, L's equity for $45M and L's bonds for $49M.
+    Which strategy is an arbitrage?
+  choices:
+    - 'Short U''s equity; buy L''s equity and L''s bonds'
+    - 'Buy U''s equity; short L''s equity and L''s bonds'
+    - 'Buy U''s equity and L''s bonds; short L''s equity'
+    - 'There is no arbitrage, because L''s equity is riskier than U''s equity'
+  answer: 1
+  solution: |
+    \(V(L) = 45 + 49 = 94 > V(U) = 92\), so L's claims are overpriced. **Buy the cheap firm U** (+150/+50 next year) and
+    **short both of L's claims** (−100/0 and −50/−50). Net payoff next year is 0 in both states, and today you
+    collect \(94 - 92 = \$2\)M.
+    - The first choice is the trade for the opposite mispricing: it loses $2M today.
+    - The third leaves you exposed to risk.
+    - Differences in risk between the *individual* claims do not matter: the bundle of all of L's claims
+      replicates U exactly.
+  source: 'Like L9 s.22–23'
+  tags: [arbitrage]
+
+- id: capital-structure-modigliani-miller-10
+  type: group
+  difficulty: 3
+  prompt: |
+    **Arbitrage the other way.** Same two firms as in class: U pays $150M or $50M; L has risk-free bonds paying $50M and
+    equity paying $100M or $0. Today U's equity is worth $100M, L's equity $40M and L's bonds $49M.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the total market value of Firm L, in $M?'
+      answer: 89
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(V(L) = E(L) + B(L) = 40 + 49 = 89\). This is less than \(V(U) = 100\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which trades make up the arbitrage?'
+      choices:
+        - 'Buy U''s equity, short L''s equity, short L''s bonds'
+        - 'Short U''s equity, buy L''s equity, buy L''s bonds'
+        - 'Short U''s equity, buy L''s equity only'
+      answer: 1
+      solution: |
+        L is the cheap firm, so buy **all** of L's claims and short U. Buying only L's equity would not replicate U's
+        payoff: you would receive 100/0 against owing 150/50.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the arbitrage profit today, in $M?'
+      answer: 11
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Today: \(+100\) from shorting U, \(-40 - 49\) to buy L's claims. Net \(+\$11\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is your net cash flow next year in the **low-demand** state, in $M?'
+      answer: 0
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Short U: \(-50\). L's equity: \(0\). L's bonds: \(+50\). Net \(0\), and likewise \(-150 + 100 + 50 = 0\) in the
+        high state. The $11M is riskless, so prices must adjust until \(V(U) = V(L)\).
+  source: 'L9 s.23 (right panel)'
+  tags: [arbitrage]
+
+- id: capital-structure-modigliani-miller-11
+  type: numeric
+  difficulty: 3
+  prompt: |
+    **Homemade leverage.** U's shares are worth $86.2M in total and pay $150M or $50M next year. The risk-free rate is
+    2.04%. An investor wants the payoff of **10% of Firm L's equity** ($10M or $0 next year), but L does not exist. She
+    replicates it by buying shares of U and borrowing at the risk-free rate. How much of her own money (in $M) does
+    she need today? Round to 2 decimals.
+  answer: 3.72
+  unit: '$M'
+  tol: 0.02
+  solution: |
+    Buy 10% of U, which pays 15 or 5. To turn that into 10 or 0, borrow an amount that requires repaying 5 next year:
+    borrow \(5/1.0204 = 4.90\) today.
+    \[ \text{Own money} = 0.1 \times 86.2 - 4.90 = 8.62 - 4.90 = 3.72 \]
+    This equals 10% of the MM value of L's equity, \(0.1 \times (86.2 - 49) = 3.72\). If L's shares were priced higher than
+    this, no investor would buy them: she would make the leverage at home.
+  source: 'Homemade leverage, L9 s.21–23'
+  tags: [arbitrage, homemade-leverage]
+
+- id: capital-structure-modigliani-miller-12
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"In the L9 project example, the shareholders of the levered firm should discount their expected payoff at 16%,
+    because the project, and so its risk, is exactly the same as under all-equity financing."**
+  answer: false
+  solution: |
+    False. The *project's* risk is unchanged, so 16% is the right rate for the project's total cash flows. Levered
+    equity is a different claim: it invests $41M to get +144% or −100%, which is far riskier. Its required return is
+    \(r_E = 16\% + \frac{49}{37.2}(16\% - 2.04\%) = 34.4\%\). Discounting at 16% gives the bogus +$2.1M NPV. The correct
+    NPV is −$3.8M, the same as all-equity.
+  source: 'L9 s.29–31'
+  tags: [fallacy, mm2]
+
+- id: capital-structure-modigliani-miller-13
+  type: group
+  difficulty: 2
+  prompt: |
+    **The "cheap debt" fallacy, new numbers.** An all-equity firm can invest $120M today in a project paying $200M or
+    $70M next year (probability ½ each). The project's risk justifies a 15% discount rate. The risk-free rate is 3%.
+    Round all answers to 2 decimals ($M or %).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV of the project with all-equity financing, in $M?'
+      answer: -2.61
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        Expected payoff \(= 0.5(200) + 0.5(70) = 135\). \(\NPV = -120 + 135/1.15 = -120 + 117.39 = -2.61\). Reject.
+    - type: numeric
+      difficulty: 2
+      prompt: 'The CFO borrows as much as possible **risk-free**. How much debt (in $M) can be raised today?'
+      answer: 67.96
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        The project pays at least 70 in every state, so the firm can promise 70 risk-free: \(D = 70/1.03 = 67.96\).
+        Equity then contributes \(120 - 67.96 = 52.04\).
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        An analyst computes the NPV to shareholders by discounting their expected payoff at 15%. What (incorrect) NPV
+        does she get, in $M?
+      answer: 4.48
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        Equity receives \(200 - 70 = 130\) or \(0\), so its expected payoff is 65.
+        \(\text{"NPV"} = -52.04 + 65/1.15 = -52.04 + 56.52 = +4.48\). This looks positive, but it uses the wrong
+        discount rate.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the market value of the levered equity, in $M?'
+      answer: 49.43
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        By MM, the firm (project) is worth \(117.39\) however it is financed, so \(E = V - D = 117.39 - 67.96 = 49.43\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Using MM II, what is the correct cost of the levered equity, in %?'
+      answer: 31.5
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \[ r_E = 15\% + \frac{67.96}{49.43}\,(15\% - 3\%) = 15\% + 1.375 \times 12\% = 31.50\% \]
+        Check: \(65/49.43 - 1 = 31.5\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the correct NPV to the shareholders of the levered project, in $M?'
+      answer: -2.61
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        \(-52.04 + 65/1.315 = -52.04 + 49.43 = -2.61\). This is identical to the all-equity NPV. Financing does not change
+        the value of the project, so the decision (reject) is unchanged.
+  source: 'Variant of L9 s.27–31'
+  tags: [fallacy, mm2]
+
+- id: capital-structure-modigliani-miller-14
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Under MM with risk-free debt, how does the cost of equity \(r_E\) behave as a function of the debt-to-equity ratio \(D/E\)?
+  choices:
+    - 'It stays constant at \(r_A\)'
+    - 'It increases linearly in \(D/E\), with slope \(r_A - r_D\)'
+    - 'It decreases, because debt is cheaper than equity'
+    - 'It first falls, then rises (U-shaped)'
+  answer: 1
+  solution: |
+    \(r_E = r_A + \frac{D}{E}(r_A - r_D)\) is a straight line in \(D/E\), starting at \(r_A\) when \(D = 0\), with slope
+    \(r_A - r_D > 0\). The flat line is \(r_A\) (and the WACC without taxes), not \(r_E\). A U-shape belongs to
+    tradeoff-theory pictures of firm *value* or WACC with distress costs, not to MM II.
+  source: 'L9 s.24 graph'
+  tags: [mm2]
+
+- id: capital-structure-modigliani-miller-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm's assets have \(r_A = 10\%\) and it can borrow risk-free at 4%. Shareholders say they want an expected return of
+    16% on their equity. Under MM (no taxes), what leverage ratio \(D/V\) delivers \(r_E = 16\%\)? Answer in percent.
+  answer: 50
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(16\% = 10\% + \frac{D}{E}(10\% - 4\%) \Rightarrow \frac{D}{E} = 1 \Rightarrow \frac{D}{V} = \frac{1}{1+1} = 50\%\).
+    The shareholders' higher expected return is just compensation for higher risk, not value creation.
+  tags: [mm2]
+
+- id: capital-structure-modigliani-miller-16
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain the intuition behind MM Proposition I using (i) the pizza analogy and (ii) the idea of homemade leverage.
+    Why will investors not pay a premium for a levered firm in an MM world?
+  solution: |
+    A good answer covers:
+    - **Pizza:** the firm's value is the value of its assets' cash flows (the pizza). Capital structure only decides how
+      those cash flows are sliced between debt and equity holders. Slicing differently does not change the total
+      (Yogi Berra: eight slices are not more pizza than four).
+    - **No arbitrage:** owning all of the levered firm's debt and equity gives exactly the same cash flows as owning the
+      unlevered firm, so the two bundles must cost the same.
+    - **Homemade leverage:** under the MM assumptions investors can borrow and lend on the same terms as firms. Anyone
+      who wants levered exposure can buy the unlevered firm and borrow. Anyone who dislikes leverage can buy the levered
+      firm's debt and equity together. Since investors can create or undo leverage themselves for free, the firm's
+      leverage adds nothing they cannot get alone, and it commands no premium.
+  source: 'L9 s.18–23'
+  tags: [mm1, intuition]
+
+- id: capital-structure-modigliani-miller-17
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If a firm's debt becomes risky at high leverage (so that \(r_D\) rises), MM II implies that its cost of equity
+    rises even faster with leverage than it would with risk-free debt."**
+  answer: false
+  solution: |
+    False. In \(r_E = r_A + \frac{D}{E}(r_A - r_D)\), a higher \(r_D\) **shrinks** the spread \(r_A - r_D\). So at a given
+    \(D/E\), \(r_E\) is *lower* than with risk-free debt, and \(r_E\) bends below the straight line. The reason is that
+    debt holders now bear part of the asset risk, so less of it is concentrated on equity. \(r_A\) stays unchanged.
+  tags: [mm2, risky-debt]
+
+- id: capital-structure-modigliani-miller-18
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An all-equity firm has a cost of capital of 11%. It issues debt at 5% (assume the debt is safe) and uses the proceeds
+    to buy back shares, reaching \(D/V = 25\%\). Ignoring taxes, what is its new cost of equity? Answer in percent.
+  answer: 13
+  unit: '%'
+  tol: 0.02
+  solution: |
+    The all-equity cost of capital is \(r_A = 11\%\). \(D/E = 0.25/0.75 = 1/3\).
+    \[ r_E = 11\% + \tfrac13 (11\% - 5\%) = 13\% \]
+  tags: [mm2, recap]
+
+- id: capital-structure-modigliani-miller-19
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An all-equity firm has 10 million shares trading at $50. It borrows $100M and uses all of it to repurchase shares.
+    Assume MM holds (no taxes, no distress costs, the market already knew about the plan). How many shares (in millions)
+    remain outstanding after the buyback?
+  answer: 8
+  unit: 'M shares'
+  tol: 0.01
+  solution: |
+    Under MM the firm is still worth $500M, so the share price stays at $50. $100M buys \(100/50 = 2\) million shares,
+    leaving \(10 - 2 = 8\) million shares, worth \(8 \times 50 = \$400\)M. Check: \(D + E = 100 + 400 = 500\). The
+    shareholders who sold got a fair price, and those who stayed hold riskier shares with a higher \(r_E\).
+  tags: [mm1, recap]
+
+- id: capital-structure-modigliani-miller-20
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"The Modigliani–Miller theorem shows that, in practice, managers need not worry about how they finance the firm."**
+  answer: false
+  solution: |
+    False. MM holds only under strong assumptions that are "way too strong" to be literally true (L9 s.32). Its value is as
+    a benchmark. It tells you **where to look** for reasons capital structure matters: taxes, distress costs, information
+    asymmetries, transaction costs and agency costs. Real CFOs care a lot, and about 81% have target debt ratios.
+  source: 'L9 s.32'
+  tags: [mm1, frictions]
+
+- id: capital-structure-modigliani-miller-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Firm U (all-equity) will pay $200M or $80M next year. Firm L has the same assets but has issued risk-free bonds
+    promising $60M next year. The risk-free rate is 5%, and U's equity is worth $150M today. If MM holds, what is the
+    value of L's **equity** today, in $M? Round to 2 decimals.
+  answer: 92.86
+  unit: '$M'
+  tol: 0.02
+  solution: |
+    L's bonds are worth \(60/1.05 = 57.14\). By MM I, \(V(L) = V(U) = 150\), so \(E(L) = 150 - 57.14 = 92.86\).
+    Check the payoffs: L's equity gets \(200 - 60 = 140\) or \(80 - 60 = 20\). Together with the bonds, that is U's
+    payoff in each state.
+  tags: [mm1, arbitrage]
+
+- id: capital-structure-modigliani-miller-22
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In a world satisfying all MM assumptions, what happens to a firm's weighted average cost of capital as its leverage
+    ratio rises from 0% to 50%?
+  choices:
+    - 'It falls, because more of the firm is financed with cheaper debt'
+    - 'It rises, because equity becomes riskier'
+    - 'It stays constant at \(r_A\)'
+    - 'It falls at first, then rises'
+  answer: 2
+  solution: |
+    Without taxes, the WACC is \(r_A = \frac{D}{V}r_D + \frac{E}{V}r_E\). MM II makes \(r_E\) rise by exactly enough to
+    offset the larger weight on cheap debt, so the average stays at \(r_A\).
+    - "Falls" is the cheap-debt fallacy.
+    - "Rises" forgets that the weight on equity falls.
+    - "Falls then rises" is the tradeoff-theory picture with taxes and distress costs, which are absent here.
+  tags: [mm1, mm2]
+
+- id: capital-structure-modigliani-miller-23
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Under MM, if an all-equity firm borrows $100M and immediately pays it all out as a special dividend, its share price
+    falls, but its shareholders are no worse off."**
+  answer: true
+  solution: |
+    True. Firm value is unchanged (MM I), but $100M of it now belongs to debt holders, so equity falls by $100M and the
+    share price drops. Each shareholder receives the cash dividend, which exactly makes up the drop. Shareholders now hold
+    a levered, riskier claim with a higher \(r_E\), but their total wealth is the same. If they want, they can undo the
+    leverage themselves by buying the firm's bonds with the dividend (homemade leverage in reverse).
+  tags: [mm1, homemade-leverage]

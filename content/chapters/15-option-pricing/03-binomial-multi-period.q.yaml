@@ -1,0 +1,385 @@
+- id: option-pricing-binomial-multi-period-01
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Use the lecture's two-period Intel tree (\(S_0 = 50\), \(u = 1.5\), \(d = 0.5\), \(r = 10\%\) per period) but a
+    European call with strike **$40**. What is the call's value \(C_u\) at the up node at \(t = 1\) (\(S = 75\))?
+    Answer in dollars.
+  answer: 39.5455
+  unit: '$'
+  tol: 0.02
+  solution: |
+    Payoffs from node u: \(C_{uu} = 112.5 - 40 = 72.5\), \(C_{ud} = \max(37.5 - 40, 0) = 0\).
+    \(a = 72.5/(112.5 - 37.5) = 0.9667\); \(b = (0 - 0.9667 \times 37.5)/1.1 = -32.95\).
+    \(C_u = 0.9667 \times 75 - 32.95 = 72.50 - 32.95 = \$39.55\).
+  tags: [binomial, backward-induction]
+
+- id: option-pricing-binomial-multi-period-02
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A two-period tree has \(S_0 = 40\), \(u = 1.2\), \(d = 0.8\), \(r = 4\%\) per period. Consider an American put with
+    strike $42. At the down node at \(t = 1\) (\(S = 32\)), the replicating portfolio of the put's next-period payoffs
+    costs $8.38. What is the put worth at that node, and what should its holder do?
+  choices:
+    - '$8.38; keep the put, because an option is always worth more alive than dead'
+    - '$10.00; exercise immediately, because the exercise value exceeds the value of holding'
+    - '$18.38; exercise value plus holding value'
+    - '$8.38; American puts are never exercised before maturity on non-dividend stocks'
+  answer: 1
+  solution: |
+    The exercise value is \(42 - 32 = \$10 > \$8.38\). An American option is worth
+    \(\max(\text{hold}, \text{exercise}) = \$10\), so the holder exercises. "Never exercise early" is the rule for
+    **calls** on non-dividend stocks, not for puts. You cannot both exercise and hold, so values never add up.
+  tags: [binomial, american, early-exercise]
+
+- id: option-pricing-binomial-multi-period-03
+  type: numeric
+  difficulty: 3
+  prompt: |
+    **Three** periods: \(S_0 = \$100\), \(u = 1.1\), \(d = 0.9\), \(r = 2\%\) per period. Price a European call with strike
+    $100 maturing at \(t = 3\). Answer in dollars. (Work backwards node by node; you may check your work with the
+    tree widget.)
+  answer: 10.3603
+  unit: '$'
+  tol: 0.03
+  solution: |
+    Stock at \(t = 3\): 133.1, 108.9, 89.1, 72.9 → payoffs 33.1, 8.9, 0, 0.
+
+    \(t = 2\): node 121: \(a = (33.1 - 8.9)/24.2 = 1\), \(b = (8.9 - 108.9)/1.02 = -98.04\), value 22.96.
+    Node 99: \(a = 8.9/19.8 = 0.4495\), \(b = -0.4495 \times 89.1/1.02 = -39.26\), value 5.235. Node 81: 0.
+
+    \(t = 1\): node 110: \(a = (22.96 - 5.235)/22 = 0.8057\), \(b = (5.235 - 0.8057 \times 99)/1.02 = -73.07\), value 15.56.
+    Node 90: \(a = 5.235/18 = 0.2908\), \(b = -0.2908 \times 81/1.02 = -23.10\), value 3.080.
+
+    \(t = 0\): \(a = (15.56 - 3.080)/20 = 0.624\), \(b = (3.080 - 0.624 \times 90)/1.02 = -52.04\);
+    \(C_0 = 62.40 - 52.04 = \$10.36\).
+  tags: [binomial, backward-induction]
+
+- id: option-pricing-binomial-multi-period-04
+  type: group
+  difficulty: 2
+  prompt: |
+    A stock trades at $80. Each period it goes up by 25% (\(u = 1.25\)) or down by 20% (\(d = 0.8\)). The risk-free rate
+    is 5% per period. Consider a two-period European call with strike $80.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What are the payoffs at \(t = 2\)? Enter the payoff at the top node \(S_{uu}\). Answer in dollars.'
+      answer: 45
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(S_{uu} = 80 \times 1.25^2 = 125\) → payoff 45; \(S_{ud} = 80\) → 0; \(S_{dd} = 51.2\) → 0.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the call worth at the up node at \(t = 1\) (\(S = 100\))? Answer in dollars.'
+      answer: 23.8095
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(a = (45 - 0)/(125 - 80) = 1\); \(b = (0 - 1 \times 80)/1.05 = -76.19\).
+        \(C_u = 100 - 76.19 = \$23.81\). At the down node both payoffs are 0, so \(C_d = 0\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'How many shares are in the replicating portfolio at \(t = 0\)? Answer to 4 decimals.'
+      answer: 0.6614
+      tol: 0.002
+      solution: |
+        \(a_0 = (C_u - C_d)/(S_u - S_d) = (23.81 - 0)/(100 - 64) = 0.6614\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the call worth today? Answer in dollars.'
+      answer: 12.5976
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(b_0 = (0 - 0.6614 \times 64)/1.05 = -40.31\). \(C_0 = 0.6614 \times 80 - 40.31 = 52.91 - 40.31 = \$12.60\).
+  tags: [binomial, backward-induction]
+
+- id: option-pricing-binomial-multi-period-05
+  type: group
+  difficulty: 3
+  prompt: |
+    Same tree: \(S_0 = 80\), \(u = 1.25\), \(d = 0.8\), \(r = 5\%\) per period, two periods. Now consider a put with strike
+    $80. (The European call with the same strike is worth $12.5976.)
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the European put worth today? Use put-call parity. Answer in dollars.'
+      answer: 5.16
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(P_0 = C_0 + K/(1+r)^2 - S_0 = 12.5976 + 80/1.1025 - 80 = 12.5976 + 72.5624 - 80 = \$5.16\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'At the down node at \(t = 1\) (\(S = 64\)), what is the value of the put **if held** (replication value)? Answer in dollars.'
+      answer: 12.1905
+      unit: '$'
+      tol: 0.02
+      solution: |
+        Payoffs from node d: \(P_{du} = \max(80 - 80, 0) = 0\), \(P_{dd} = 80 - 51.2 = 28.8\).
+        \(a = (0 - 28.8)/(80 - 51.2) = -1\); \(b = (0 + 1 \times 80)/1.05 = 76.19\).
+        Value if held \(= -64 + 76.19 = \$12.19\).
+    - type: tf
+      difficulty: 2
+      prompt: 'If the put is American, its holder should exercise at the down node at \(t = 1\).'
+      answer: true
+      solution: |
+        True. Exercise value \(80 - 64 = \$16 > \$12.19\), so the American put is worth \$16 there and is exercised.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the American put worth today? Answer in dollars.'
+      answer: 6.7725
+      unit: '$'
+      tol: 0.02
+      solution: |
+        At \(t = 1\): \(P_u = 0\) (both children 0), \(P_d = 16\) (exercised).
+        \(a = (0 - 16)/(100 - 64) = -0.4444\); \(b = (0 + 0.4444 \times 100)/1.05 = 42.33\).
+        \(P_0 = -0.4444 \times 80 + 42.33 = -35.56 + 42.33 = \$6.77\). Exercising at \(t = 0\) gives 0, so hold.
+        The American put is worth \$1.61 more than the European.
+  tags: [binomial, american, put-call-parity]
+
+- id: option-pricing-binomial-multi-period-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    An American call on a stock that pays no dividends is worth exactly the same as the otherwise identical European call.
+  answer: true
+  solution: |
+    True. Early exercise of such a call is never optimal: an unexercised call is worth at least \(S - K/(1+r)^T\), which
+    exceeds the exercise value \(S - K\) when \(r > 0\). Since the early-exercise right is never used, it adds no value
+    (L18 s.33, s.37).
+  source: 'L18 s.33'
+  tags: [american, early-exercise]
+
+- id: option-pricing-binomial-multi-period-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    Because exercising early means giving up the option's remaining time value, an American put on a non-dividend-paying
+    stock is always worth the same as the corresponding European put.
+  answer: false
+  solution: |
+    False. Exercising a put early delivers \(K\) **now**, which earns interest. When the stock has fallen far, the
+    remaining upside of the put is small, and taking \(K\) immediately can beat holding. In the lecture's Intel tree the
+    American put is exercised at node d (\$25 > \$20.45) and is worth \$11.57 versus \$9.92 for the European put.
+  source: 'L18 s.55–56'
+  tags: [american, early-exercise, put]
+
+- id: option-pricing-binomial-multi-period-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A market maker sold a two-period call and holds the replicating portfolio. After the first period the stock has
+    gone **up**. What must she do to stay hedged?
+  choices:
+    - 'Nothing: the hedge was set at \(t = 0\) and remains valid until maturity.'
+    - 'Buy more shares, financed by borrowing more, because the call''s delta has increased.'
+    - 'Sell shares and lend the proceeds, because the call''s delta has decreased.'
+    - 'Inject new capital to cover the increased value of the call she owes.'
+  answer: 1
+  solution: |
+    In the Intel example delta rises from 0.68 to 0.83 after an up move: she buys about 0.15 more shares, financed by
+    borrowing an additional \$11.36. The rebalancing is self-financing: the old portfolio is worth exactly what the new
+    one costs (\$34.09), so no new capital is needed. In multi-period models the hedge is **dynamic** (L18 s.29, s.36).
+  source: 'L18 s.36'
+  tags: [binomial, delta-hedging, dynamic]
+
+- id: option-pricing-binomial-multi-period-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In the lecture's two-period Intel call (replicating portfolio \(a = 0.6818\), \(b = -15.50\) at \(t = 0\);
+    \(a = 0.8333\), \(b = -28.41\) at the up node), how much **additional** money must the hedger borrow at \(t = 1\)
+    after an up move to \(S = 75\)? Answer in dollars.
+  answer: 11.36
+  unit: '$'
+  tol: 0.03
+  solution: |
+    The old loan has grown to \(15.50 \times 1.1 = 17.05\). The new portfolio needs a loan of 28.41, so she borrows an
+    extra \(28.41 - 17.05 = \$11.36\). This pays for the extra \(0.8333 - 0.6818 = 0.1515\) shares at \$75
+    (\(0.1515 \times 75 = 11.36\)). (The slide prints \$12.91, which is inconsistent with its own total of \$28.41.)
+  source: 'L18 s.36'
+  tags: [binomial, dynamic]
+
+- id: option-pricing-binomial-multi-period-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Why is it never optimal to exercise an American call on a non-dividend-paying stock before maturity (with \(r > 0\))?
+  choices:
+    - 'Because the stock is expected to rise, so waiting increases the expected payoff.'
+    - 'Because the call is always worth at least \(S - K/(1+r)^T\), which is more than the exercise value \(S - K\); selling the call beats exercising it.'
+    - 'Because exercising early is not allowed for calls.'
+    - 'Because the call''s delta is less than one.'
+  answer: 1
+  solution: |
+    From parity (European call ≤ American call): \(C \ge P + S - K/(1+r)^T \ge S - K/(1+r)^T > S - K\). Exercising
+    pays the strike early (losing interest) and throws away the insurance value. The argument uses no expectations about
+    the stock, so the first choice is irrelevant; American calls *can* legally be exercised early.
+  tags: [american, early-exercise]
+
+- id: option-pricing-binomial-multi-period-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Two-period tree: \(S_0 = 40\), \(u = 1.2\), \(d = 0.8\), \(r = 4\%\) per period. Price a **European** put with strike
+    $42 by backward induction. Answer in dollars.
+  answer: 4.0237
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \(t = 2\): \(S = 57.6, 38.4, 25.6\) → payoffs 0, 3.6, 16.4.
+    Node u (48): \(a = (0 - 3.6)/19.2 = -0.1875\), \(b = (0 + 0.1875 \times 57.6)/1.04 = 10.385\), \(P_u = -9 + 10.385 = 1.385\).
+    Node d (32): \(a = (3.6 - 16.4)/12.8 = -1\), \(b = (3.6 + 38.4)/1.04 = 40.385\), \(P_d = -32 + 40.385 = 8.385\).
+    Node 0: \(a = (1.385 - 8.385)/16 = -0.4375\), \(b = (1.385 + 0.4375 \times 48)/1.04 = 21.52\),
+    \(P_0 = -17.50 + 21.52 = \$4.02\).
+  tags: [binomial, put]
+
+- id: option-pricing-binomial-multi-period-12
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Same tree and put as the previous question (\(S_0 = 40\), \(u = 1.2\), \(d = 0.8\), \(r = 4\%\), \(K = 42\), two periods),
+    but the put is **American**. What is it worth today? Answer in dollars.
+  answer: 4.645
+  unit: '$'
+  tol: 0.02
+  solution: |
+    Node u: hold value 1.385 vs exercise \(\max(42 - 48, 0) = 0\) → 1.385.
+    Node d: hold value 8.385 vs exercise \(42 - 32 = 10\) → **exercise**, \(P_d = 10\).
+    Node 0: \(a = (1.385 - 10)/16 = -0.5385\), \(b = (1.385 + 0.5385 \times 48)/1.04 = 26.18\),
+    \(P_0 = -21.54 + 26.18 = \$4.65\); exercise now gives only \$2, so hold.
+  tags: [binomial, american, put]
+
+- id: option-pricing-binomial-multi-period-13
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which statements about pricing a two-period European call by replication are correct? Select all that apply.
+  choices:
+    - 'The replicating portfolio generally differs from node to node.'
+    - 'After \(t = 0\), rebalancing the replicating portfolio requires no additional money (it is self-financing).'
+    - 'The call price equals the initial cost of the dynamic replicating strategy.'
+    - 'You need the probability of each path to compute the call price.'
+    - 'At \(t = 0\) you replicate the \(t = 2\) payoffs directly with one portfolio.'
+  answer: [0, 1, 2]
+  solution: |
+    The first three are the lecture's review points (L18 s.36–37). Probabilities are not needed (L18 s.38). At \(t = 0\)
+    you replicate the \(t = 1\) **values** \((C_u, C_d)\), not the \(t = 2\) payoffs — one static portfolio cannot match
+    three final payoffs with two assets.
+  source: 'L18 s.36–38'
+  tags: [binomial, dynamic]
+
+- id: option-pricing-binomial-multi-period-14
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain intuitively why an American **put** on a non-dividend-paying stock may be exercised early, while an American
+    **call** on the same stock never is. Use the lecture's Intel example (node d) in your answer.
+  solution: |
+    - Exercising a call early means *paying* \(K\) early (losing interest on it) and giving up protection if the stock
+      falls; an unexercised call is worth at least \(S - K/(1+r)^T > S - K\). So selling (or holding) beats exercising.
+    - Exercising a put early means *receiving* \(K\) early, which earns interest. When the stock has fallen a lot, the
+      put's further upside is limited (the stock cannot go below 0), so the interest on \(K\) can outweigh the value of
+      waiting.
+    - Intel node d (\(S = 25\), \(K = 50\)): holding is worth \$20.45 (the cost of replicating the next-period payoffs
+      \$12.50 / \$37.50), but exercising gives \$25 now, so the American put is exercised and is worth \$11.57 today vs
+      \$9.92 for the European.
+  source: 'L18 s.33, s.55–56'
+  tags: [american, early-exercise]
+
+- id: option-pricing-binomial-multi-period-15
+  type: tf
+  difficulty: 3
+  prompt: |
+    In a two-period binomial tree, a European call's value at \(t = 0\) can be found by computing the replicating
+    portfolio of the three \(t = 2\) payoffs and pricing it at \(t = 0\), without computing \(C_u\) and \(C_d\).
+  answer: false
+  solution: |
+    False. With two assets (stock and bond) a single static portfolio can match only **two** payoffs; at \(t = 2\) there
+    are three. Replication works only dynamically: first find \(C_u\) and \(C_d\) (each a one-period problem), then
+    replicate \((C_u, C_d)\) at \(t = 0\) (L18 s.31–32).
+  tags: [binomial, backward-induction]
+
+- id: option-pricing-binomial-multi-period-16
+  type: group
+  difficulty: 2
+  prompt: |
+    Use the lecture's Intel tree (\(S_0 = 50\), \(u = 1.5\), \(d = 0.5\), \(r = 10\%\) per period) and a two-period European
+    call with strike **$40**. At the up node, \(C_u = 39.55\); at the down node, \(C_d = 0\).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the delta (shares) of the replicating portfolio at \(t = 0\)? Answer to 4 decimals.'
+      answer: 0.7909
+      tol: 0.002
+      solution: |
+        \(a_0 = (39.55 - 0)/(75 - 25) = 0.7909\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the call worth today? Answer in dollars.'
+      answer: 21.5702
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(b_0 = (0 - 0.7909 \times 25)/1.1 = -17.98\). \(C_0 = 0.7909 \times 50 - 17.98 = 39.55 - 17.98 = \$21.57\).
+        A lower strike makes the call more valuable than the \$18.60 call with \(K = 50\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Use put-call parity to price the two-period European put with strike $40. Answer in dollars.'
+      answer: 4.6281
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(P_0 = 21.57 + 40/1.1^2 - 50 = 21.57 + 33.06 - 50 = \$4.63\).
+  tags: [binomial, put-call-parity]
+
+- id: option-pricing-binomial-multi-period-17
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In a recombining binomial tree with three periods, how many different stock prices are possible at maturity?
+  choices:
+    - '3'
+    - '4'
+    - '6'
+    - '8'
+  answer: 1
+  solution: |
+    After \(n\) periods a recombining tree has \(n + 1\) final prices: \(S_0u^3, S_0u^2d, S_0ud^2, S_0d^3\). There are
+    \(2^3 = 8\) paths, but paths with the same number of up moves end at the same price.
+  tags: [binomial]
+
+- id: option-pricing-binomial-multi-period-18
+  type: numeric
+  difficulty: 3
+  prompt: |
+    In the lecture's two-period Intel call, the hedger holds 0.6818 shares and owes \(15.50\) (borrowed at \(t = 0\) at 10%).
+    The stock moves **down** to $25 at \(t = 1\). What is the net value of her replicating portfolio at that node
+    (shares minus debt)? Answer in dollars.
+  answer: 0
+  unit: '$'
+  tol: 0.03
+  solution: |
+    Shares: \(0.6818 \times 25 = 17.05\). Debt: \(15.50 \times 1.1 = 17.05\). Net value \(= 0 = C_d\). She sells the
+    shares, repays the loan and holds nothing — the call is worthless at node d because it can no longer finish in the
+    money. (The slide's "0.68 × \$37.5" is a typo for 0.68 × \$25.)
+  source: 'L18 s.36'
+  tags: [binomial, dynamic]
+
+- id: option-pricing-binomial-multi-period-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    In the binomial model, a call's delta tends to rise after the stock goes up and fall after it goes down, so a
+    delta-hedging market maker who is short calls buys shares after price increases and sells after price decreases.
+  answer: true
+  solution: |
+    True. In the Intel example delta goes from 0.68 to 0.83 (up) or 0 (down). The hedger of a short call therefore
+    trades *with* the market: buy high, sell low. Aggregated across many hedgers (e.g. "portfolio insurance" in 1987),
+    this can amplify price moves.
+  source: 'L18 s.36, s.52'
+  tags: [delta-hedging, dynamic]

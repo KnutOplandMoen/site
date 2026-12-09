@@ -1,0 +1,78 @@
+- front: 'SGS/URU: what is each firm worth, and why?'
+  back: |
+    Each pays $1M in "its" weather (50/50), forever; \(r_f = 1\%\). Together they pay $1M every period for sure, worth
+    \(1/0.01 = \$100\)M, so each is worth \(0.5/0.01 = \$50\)M, not the naive \(0.5/0.10 = \$5\)M. Fully diversifiable risk is
+    discounted at \(r_f\).
+- front: 'The thesis of Part C in one sentence (L10 s.22)'
+  back: 'To understand the discount rate, we first need to understand diversification: only risk that survives diversification is priced.'
+- front: 'Bessembinder (2018): key finding'
+  back: |
+    Lifetime returns of individual US stocks are extremely right-skewed: the most common outcome is about −100%, most stocks
+    underperform T-bills, and a few huge winners drive the market's return. Holding one stock is very risky.
+- front: 'Diversifiable (idiosyncratic) vs systematic risk'
+  back: 'Diversifiable risk disappears in a portfolio and earns no premium; systematic (market) risk remains and is what investors are paid for.'
+- front: 'Realized return formula'
+  back: '\(r_1 = \dfrac{D_1 + P_1}{P_0} - 1\) = dividend yield \(D_1/P_0\) + capital gain \((P_1 - P_0)/P_0\). Example: 100 → 2 + 110 gives 12%.'
+- front: 'Excess return vs risk premium'
+  back: 'Excess return \(r_1 - r_f\) is realized (past). Risk premium \(\E[r_1] - r_f\) is expected (future). Realized returns generally differ from expected returns.'
+- front: 'Expected return from a scenario table'
+  back: '\(\E[r] = \sum_s p_s r_s\): the probability-weighted average. It need not be one of the possible outcomes.'
+- front: 'Variance and SD from a scenario table'
+  back: |
+    \(\sigma^2 = \sum_s p_s (r_s - \E[r])^2\) (in decimals), \(\sigma = \sqrt{\sigma^2}\) (in %). Weight by probabilities; no \(T-1\).
+- front: 'Lecture scenario example (L10 s.27): p = 10/50/40% on 0/10/20%'
+  back: '\(\E[r] = 13\%\), \(\Var = 0.0041\), \(\sigma = 6.4\%\).'
+- front: 'Trap: variance 0.0225 means volatility of...?'
+  back: '\(\sqrt{0.0225} = 15\%\), not 2.25%. Variance is in squared units; SD is in the units of the return.'
+- front: 'Sample variance from historical data'
+  back: |
+    \(\hat\sigma^2 = \frac{1}{T-1}\sum_t (r_t - \bar r)^2\) (Excel VAR.S; SD = STDEV.S). Divide by \(T-1\) because deviations are
+    measured from the sample mean, fitted to the same data.
+- front: 'VAR.S vs VAR.P'
+  back: 'VAR.S divides by \(T-1\) (course convention); VAR.P divides by \(T\) and is smaller by the factor \((T-1)/T\).'
+- front: '"Average annualized return is swamped by noise" means...'
+  back: 'Return volatility is so large relative to the mean that a few years of data say little about the expected return.'
+- front: 'Skewness'
+  back: 'Asymmetry of the distribution. Negative skew: big losses more likely than big gains. Positive skew: big gains more likely (mean above median).'
+- front: 'Kurtosis'
+  back: 'Fatness of the tails. High kurtosis: extreme outcomes (outliers) are more likely than under a normal distribution.'
+- front: 'S&P 500, large stocks, small stocks, T-bills since 1926 (mean / SD)'
+  back: 'S&P 500 11.7% / 19.7%; large stocks 11.2% / 18.9%; small stocks 17.4% / 38.2%; T-bills 3.3% / 3.1%. Excess return = mean − 3.3%.'
+- front: 'Exception in the asset-class table'
+  back: 'LT government bonds (SD 12.9%) earned less than LT corporate bonds (SD 8.5%): total volatility is not exactly what gets rewarded.'
+- front: 'Normal 68–95–99.7 rule'
+  back: 'About 68% of outcomes within \(\pm1\sigma\), 95% within \(\pm2\sigma\), 99.7% within \(\pm3\sigma\). One tail beyond 1σ: 16%; beyond 2σ: 2.5%.'
+- front: 'Evidence of fat tails in the S&P 500 (L10 s.42)'
+  back: 'Monthly 1988–2024: 72.3% within 1σ (vs 68%), 99.3% within 3σ, and 0.7% beyond 3σ (vs 0.3%): crashes are more frequent than the normal predicts.'
+- front: 'GDP "your turn" (L10 s.45)'
+  back: |
+    p = 10/60/30% on −10/1/5%: \(\E = 1.1\%\), \(\sigma^2 = 0.0017\), \(\sigma = 4.1\%\). 68% range −3.0% to 5.2%; 95% range −7.1% to
+    9.3% (only approximate: a 3-point distribution is not normal).
+- front: 'Covariance'
+  back: |
+    \(\sigma_{ij} = \E[(r_i - \bar r_i)(r_j - \bar r_j)]\); scenarios: \(\sum_s p_s (\cdot)(\cdot)\); data: divide by \(T-1\).
+    Positive = move together; negative = opposite. \(\Var(r) = \Cov(r, r)\).
+- front: 'Correlation'
+  back: '\(\rho_{ij} = \Cov(r_i, r_j)/(\sigma_i\sigma_j)\), between −1 and +1, unit-free. 0 = no linear relation.'
+- front: 'Beta (as a statistic)'
+  back: |
+    \(\beta_{ij} = \Cov(r_i, r_j)/\sigma_j^2 = \rho_{ij}\sigma_i/\sigma_j\): when \(r_j\) rises 1%, \(r_i\) rises \(\beta_{ij}\)% on
+    average. Slope of the scatter of \(r_i\) on \(r_j\).
+- front: 'Why is \(\beta_{ij} \neq \beta_{ji}\)?'
+  back: 'Each divides the same covariance by a different variance. \(\beta_{ij}\beta_{ji} = \rho^2\). GDP/S&P: 0.31 vs 2.97.'
+- front: 'Lecture GDP vs S&P 500 results (L10 s.51–52)'
+  back: |
+    \(\E[r_{S\&P}] = -2.5\%\), \(\sigma = 12.7\%\) (Var 0.016125), Cov \(= 0.005025\), \(\rho = 0.96\), \(\beta_{GDP,S\&P} = 0.31\)
+    (slide's denominator 0.0016125 is a typo for 0.016125). Historical correlation ≈ 0.14.
+- front: 'Same correlation, different beta: how?'
+  back: 'Beta = correlation × (σᵢ/σⱼ). A more volatile stock has a steeper slope for the same tightness of fit.'
+- front: 'Does \(T\) vs \(T-1\) matter for beta or correlation?'
+  back: 'No: numerator and denominator are divided by the same number, which cancels. It matters only for the covariance and variances themselves.'
+- front: 'Asset-class correlations to remember (L10 s.47)'
+  back: 'Gov. & corp. bonds 0.71; inflation & T-bills 0.42; corp. bonds & S&P 0.36; S&P with T-bills and gov. bonds −0.02 (≈ 0).'
+- front: 'Autocorrelation'
+  back: |
+    \(\Corr(r_t, r_{t+1})\): correlation with its own next value. T-bills 0.97 (very persistent), inflation 0.48, S&P 500 0.14
+    (slight momentum, essentially unpredictable).
+- front: 'Which statistics can be negative?'
+  back: 'Covariance, correlation and beta (always the same sign). Variance and standard deviation are never negative.'

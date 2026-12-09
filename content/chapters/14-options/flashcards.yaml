@@ -1,0 +1,125 @@
+- front: 'What is an option?'
+  back: |
+    A contract giving its owner the **right, but not the obligation**, to buy (call) or sell (put) an underlying asset
+    at a pre-specified price \(K\) on or before a pre-specified date \(T\).
+- front: 'Call vs put'
+  back: |
+    Call = right to **buy** at \(K\). Put = right to **sell** at \(K\).
+- front: 'European vs American option'
+  back: |
+    European: exercise only **on** the expiration date. American: **on or before**. Nothing to do with where it
+    trades. American ≥ European in value.
+- front: 'Buyer vs writer of an option'
+  back: |
+    Buyer (long, "take"): pays the premium upfront, holds the right. Writer (short, "write"): receives the premium,
+    must deliver/accept the asset if the buyer exercises.
+- front: 'When is the premium paid?'
+  back: |
+    **Upfront**, at \(t = 0\). At expiry it is sunk, so it does not affect the exercise decision.
+- front: 'Payoff of a long call and a long put at expiry'
+  back: |
+    Call: \(\max(S_T - K, 0)\). Put: \(\max(K - S_T, 0)\). Writers get the negatives.
+- front: 'Moneyness of a call and a put'
+  back: |
+    Call ITM if \(S > K\), OTM if \(S < K\). Put ITM if \(S < K\), OTM if \(S > K\). ATM if \(S = K\).
+- front: 'Payoff vs profit'
+  back: |
+    Payoff = cash flow at expiry. Profit (net payoff) = payoff − premium (buyer) or payoff + premium (writer). Time
+    value of the premium ignored by convention.
+- front: 'Break-even of a long call / long put'
+  back: |
+    Call: \(S_T = K + C\). Put: \(S_T = K - P\). Exact FV version uses \(C(1+r)\): Apple 110.05 vs 110.
+- front: 'Should you exercise a call with \(K < S_T < K + C\)?'
+  back: |
+    **Yes.** Exercising gives \(S_T - K > 0\); the premium is sunk. Your profit is negative either way, but less so.
+- front: 'Maximum loss of each basic position'
+  back: |
+    Long call: \(C\). Long put: \(P\). Short call: **unlimited**. Short put: \(K - P\). "When you sell, you can lose
+    your shirt."
+- front: 'Why must option premiums be positive?'
+  back: |
+    A long option's payoff is never negative and sometimes positive. A free option would be a free lunch (arbitrage),
+    so the buyer must pay upfront.
+- front: 'The two non-option building blocks'
+  back: |
+    The underlying asset (payoff \(S_T\), slope +1) and a zero-coupon bond (payoff = face value, flat).
+- front: 'Stacking rules'
+  back: |
+    Up + Down = Flat; Up + Flat = Up; Down + Flat = Down; Flat + Flat = Flat (slopes add). Then shift by premiums.
+- front: 'Protective put'
+  back: |
+    Asset + long put \(K\): payoff \(\max(S_T, K)\), a floor. Lecture: \(K = 100\), premium 10, net floor 90. Pro:
+    floor; con: high premium.
+- front: 'The Hacienda hedge'
+  back: |
+    Mexico (naturally long oil) buys put options each year: a price floor (\$49 for 2020) with all upside kept. Paid
+    \$5.1B (2009), \$6.4B (2015), \$2.7B (2016); costs ≈ \$1B a year.
+- front: 'Collar'
+  back: |
+    Asset + long put \(K_1\) + short call \(K_2\): floor \(K_1\), ceiling \(K_2\). The call premium finances the put.
+    Lecture: 50/60, put 10, call 5, net 45/55.
+- front: 'How does a firm with natural SHORT exposure hedge with options?'
+  back: |
+    **Buy calls**: payoff \(-\min(S_T, K)\), a cap on input costs. Lecture: cap −100, net −110 ("protective call").
+- front: 'Would Delta have benefited from calls instead of forwards?'
+  back: |
+    Yes: when fuel prices collapsed it could have simply **not exercised** and bought cheap fuel, losing only the
+    premium. Forwards forced it to pay the locked-in high price.
+- front: 'Bull spread'
+  back: |
+    Long call \(K_1\) + short call \(K_2\): payoff capped at \(K_2 - K_1\). Lecture 50/60 at 10/3: cost 7, break-even
+    57, max profit 3, max loss 7. A cheaper bullish bet.
+- front: 'Long straddle'
+  back: |
+    Long call + long put at the same \(K\): payoff \(|S_T - K|\), a **volatility bet**. Break-evens \(K \pm (C+P)\);
+    max loss \(C + P\) at \(S_T = K\).
+- front: 'Short straddle and Barings'
+  back: |
+    Writing a call and a put at \(K\): collect premiums, win if markets stay calm, **unlimited** loss on big moves.
+    Leeson's Nikkei position; the Kobe earthquake (Jan 1995) sank Barings.
+- front: 'Butterfly spread (LQ 9.2)'
+  back: |
+    +1 call \(K_1\), −2 calls \(K_2\), +1 call \(K_3\): tent peaking at \(K_2\). Limited-risk low-volatility bet.
+    DraftQueens 20/30/40 at 5/2/1: cost \$2, profitable between \$22 and \$38, max profit \$8.
+- front: 'Long strangle'
+  back: |
+    Long put \(K_1\) + long call \(K_2 > K_1\): flat-bottomed V. Cheaper than a straddle, but needs a larger move.
+- front: 'How do you read the positions off a payoff diagram?'
+  back: |
+    At each strike, the slope change \(+n\) = long \(n\) options, \(-n\) = short \(n\). A far-left slope of −1 needs a
+    put (or short asset). Then check the level (add a bond if needed).
+- front: 'You are short volatility. Which payoff hedges you?'
+  back: |
+    A **long straddle** (or strangle): it gains on big moves either way. A long butterfly would add to your short-vol
+    exposure.
+- front: 'Risky debt as options'
+  back: |
+    \(\min(V_T, F) = F - \max(F - V_T, 0)\): **safe bond minus a put** on firm assets with strike = face value.
+- front: 'Equity as an option'
+  back: |
+    \(\max(V_T - F, 0)\): a **call** on the firm's assets with strike = face value of debt. Limited liability = the put
+    shareholders hold against lenders.
+- front: 'Why may shareholders of a distressed firm like risk?'
+  back: |
+    Equity is a call: more volatility raises its value, while the extra downside falls on lenders (who wrote the put).
+    "Gambling for resurrection."
+- front: 'Prepayable mortgage as an option'
+  back: |
+    **American put on interest rates** (gain when rates fall); strike = initial rate net of refinancing costs; price =
+    higher mortgage rate. Equivalent to a callable loan.
+- front: 'Summer internship as an option'
+  back: |
+    **European call**: the right to accept a full-time offer at the end of the summer; strike = next-best job; price =
+    your summer.
+- front: 'Real options: the four types and the mapping'
+  back: |
+    Option to wait, to make follow-on investments, to abandon, to vary output/production. Project value → underlying;
+    investment/opportunity cost → strike. Flexibility has value.
+- front: 'Convertible vs callable bond'
+  back: |
+    Convertible: **bondholder** holds a call on the firm's shares. Callable: **issuer** holds the right to buy the bond
+    back (like prepaying a mortgage).
+- front: 'Notional vs market value of options'
+  back: |
+    Notional = value of underlying exposure (≈ \$99T in 2022, about world GDP); market value = value of the options
+    themselves (≈ \$2.5T).

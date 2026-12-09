@@ -1,0 +1,335 @@
+- id: capm-evidence-limits-of-capm-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In a plot of average **excess** returns against beta, the market risk premium is 6%. What excess return does the CAPM predict for a portfolio of low-beta stocks with \(\beta = 0.55\)? Answer in percent.
+  answer: 3.3
+  unit: '%'
+  tol: 0.02
+  solution: |
+    In excess-return form the SML goes through the origin: \(E[r] - r_f = \beta \times \text{MRP} = 0.55 \times 6\% = 3.3\%\).
+  tags: [sml, beta-sorted]
+
+- id: capm-evidence-limits-of-capm-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The low-beta portfolio from the previous question (\(\beta = 0.55\), MRP = 6%) actually earned an average excess return of 7.0% a year. What is its CAPM alpha? Answer in percent.
+  answer: 3.7
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(\alpha = 7.0\% - 0.55 \times 6\% = 7.0\% - 3.3\% = 3.7\%\). The low-beta portfolio plots **above** the SML, as in the lecture's beta-sorted data.
+  tags: [alpha, beta-sorted]
+
+- id: capm-evidence-limits-of-capm-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A high-beta portfolio (\(\beta = 1.65\)) earned an average excess return of 9.2% a year. With an MRP of 6%, what is its CAPM alpha? Answer in percent.
+  answer: -0.7
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Predicted: \(1.65 \times 6\% = 9.9\%\). \(\alpha = 9.2\% - 9.9\% = -0.7\%\). The high-beta portfolio plots **below** the SML.
+  tags: [alpha, beta-sorted]
+
+- id: capm-evidence-limits-of-capm-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Using the two portfolios above (\(\beta = 0.55\) with 7.0% excess return, \(\beta = 1.65\) with 9.2%), what is the slope of the straight line through them, in percent per unit of beta? Compare it with the SML's slope of 6%.
+  answer: 2
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Slope \(= (9.2 - 7.0)/(1.65 - 0.55) = 2.2/1.1 = 2.0\%\) per unit of beta, a third of the SML's 6%. This is the "flatter-than-predicted SML" the lecture documents (Black 1993; 1963–2024 beta sorts).
+  tags: [beta-sorted, flat-sml]
+
+- id: capm-evidence-limits-of-capm-05
+  type: tf
+  difficulty: 1
+  prompt: |
+    True or false: Historically, portfolios of high-beta U.S. stocks have earned about as much more than low-beta portfolios as the CAPM predicts.
+  answer: false
+  solution: |
+    **False.** Average returns rise with beta much **less** than predicted: the empirical SML is flatter than the CAPM line. Since 1963 the lowest- to highest-beta quintile return goes only from about 11.2% to 14.8%, and with ten portfolios realized excess returns are roughly flat at 7–10% across betas of 0.6–1.6.
+  source: 'L13–14 s.66–67'
+  tags: [flat-sml]
+
+- id: capm-evidence-limits-of-capm-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: Early tests of the CAPM, such as Fischer Black's study of beta-sorted portfolios over 1931–1991, found no relation at all between beta and average returns.
+  answer: false
+  solution: |
+    **False.** Black found that average returns were **significantly related** to beta: high-beta portfolios earned higher average returns. The relation was weaker than the CAPM predicts, however. High-beta portfolios fell below the SML and low-beta ones above it, so the fitted line was slightly **flatter** than the SML.
+  source: 'L13–14 s.66'
+  tags: [flat-sml, black]
+
+- id: capm-evidence-limits-of-capm-07
+  type: mcq
+  difficulty: 2
+  prompt: |
+    "The empirical SML is flatter than the CAPM predicts." Which statement correctly describes what this means?
+  choices:
+    - 'Low-beta portfolios have negative CAPM alphas and high-beta portfolios positive alphas.'
+    - 'Low-beta portfolios have positive CAPM alphas and high-beta portfolios negative alphas.'
+    - 'All portfolios have positive alphas, because the market risk premium was underestimated.'
+    - 'Beta-sorted portfolios all have the same beta.'
+  answer: 1
+  solution: |
+    A flatter line through the data starts **above** the SML at low betas and ends **below** it at high betas. Low-β portfolios earn more than the CAPM requires (\(\alpha > 0\)), high-β less (\(\alpha < 0\)). Option 1 describes a *steeper* line. Option 3 would shift the line up, not flatten it. Sorting on beta *creates* a spread in betas, so option 4 is wrong.
+  source: 'L13–14 s.66–67'
+  tags: [flat-sml, alpha]
+
+- id: capm-evidence-limits-of-capm-08
+  type: group
+  prompt: |
+    Inspired by "Buffett's Alpha", you consider a levered low-beta strategy. The risk-free rate is 2% and the market risk premium is 7% (so the market is expected to earn 9%). A diversified portfolio of low-beta stocks, L, has \(\beta_L = 0.6\) and, based on history, you expect it to return 8.5% a year.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What return does the CAPM require for L? Answer in percent.'
+      answer: 6.2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(2\% + 0.6 \times 7\% = 6.2\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is L''s CAPM alpha? Answer in percent.'
+      answer: 2.3
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(8.5\% - 6.2\% = 2.3\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'To bring the strategy''s beta up to 1, what percentage of your own capital do you invest in L (borrowing the rest at \(r_f\))? Answer in percent.'
+      answer: 166.67
+      unit: '%'
+      tol: 0.2
+      solution: |
+        \(w \times 0.6 = 1 \Rightarrow w = 1/0.6 = 166.67\%\). You borrow 66.67% of your capital at 2%.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the expected return of the levered strategy? Answer in percent, to two decimals.'
+      answer: 12.83
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(E[r] = r_f + w(E[r_L] - r_f) = 2\% + 1.6667 \times 6.5\% = 12.83\%\), versus 9% for the market at the same beta.
+        Its alpha is \(1.6667 \times 2.3\% = 3.83\%\): leverage scales the alpha with the beta.
+    - type: mcq
+      difficulty: 2
+      prompt: 'What is the main caveat to this strategy?'
+      choices:
+        - 'It cannot work even in principle, because leverage always lowers the Sharpe ratio.'
+        - 'It relies on the flat SML persisting and on being able to borrow at (close to) \(r_f\) — something many investors cannot do, and past alpha may not be future alpha.'
+        - 'Its beta is too low to be held by a diversified investor.'
+        - 'Under the CAPM it would earn even more than computed above.'
+      answer: 1
+      solution: |
+        The extra return comes from L's positive alpha, i.e. from the empirical failure of the CAPM (the flat SML), plus cheap, stable leverage. If the CAPM held, \(\alpha_L = 0\) and the levered portfolio would simply earn the market's 9% (option 4 is the reverse). Leverage does **not** change the Sharpe ratio of a portfolio combined with the risk-free asset (option 1). The levered beta is 1 by construction (option 3).
+  source: 'L13–14 s.64, s.67 ("Buffett: leverage + low-beta stocks")'
+  tags: [buffett, leverage, flat-sml]
+
+- id: capm-evidence-limits-of-capm-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: Value stocks (high book-to-market) have historically outperformed growth stocks because value stocks have higher CAPM betas.
+  answer: false
+  solution: |
+    **False.** Fama and French found that value stocks outperformed growth stocks **despite growth stocks having higher betas**. The CAPM predicts the opposite ranking, which is why the value premium is a CAPM **failure**. Value portfolios have large positive CAPM alphas.
+  source: 'L13–14 s.68–69'
+  tags: [value, fama-french]
+
+- id: capm-evidence-limits-of-capm-10
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: Fama and French (1992) found that small firms have historically underperformed large firms on average.
+  answer: false
+  solution: |
+    **False.** Small stocks **outperformed** large stocks, by more than the CAPM predicts. In the 1963–2025 data the smallest size decile earned about 9.2% excess a year vs about 7.1% for the largest, although the size portfolios lie fairly close to the CAPM line.
+  source: 'L13–14 s.68–69'
+  tags: [size, fama-french]
+
+- id: capm-evidence-limits-of-capm-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A low-beta portfolio has \(\beta = 0.5\) and a CAPM alpha of +2% a year. You lever it up to \(\beta = 1\) by borrowing at the risk-free rate. What is the alpha of the levered position? Answer in percent.
+  answer: 4
+  unit: '%'
+  tol: 0.02
+  solution: |
+    To double the beta you invest 200% in the portfolio and borrow 100%. Each dollar in the portfolio carries 2% of alpha, and borrowing at \(r_f\) has zero alpha, so \(\alpha = 2 \times 2\% = 4\%\).
+    In general, \(\alpha_{\text{levered}} = \alpha_L/\beta_L\) when levering to \(\beta = 1\).
+  tags: [leverage, alpha]
+
+- id: capm-evidence-limits-of-capm-12
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A growth portfolio (low B/M) has \(\beta = 1.2\) and an average excess return of 7.0%. A value portfolio (high B/M) has \(\beta = 1.0\) and an average excess return of 11.0%. The MRP is 6%.
+    By how much does the value portfolio's CAPM alpha exceed the growth portfolio's? Answer in percentage points.
+  answer: 5.2
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(\alpha_G = 7.0 - 1.2 \times 6 = -0.2\%\); \(\alpha_V = 11.0 - 1.0 \times 6 = 5.0\%\). Difference \(= 5.2\) points.
+    Equivalently: actual spread (+4.0) minus the CAPM-predicted spread \((1.0 - 1.2) \times 6 = -1.2\), giving \(4.0 + 1.2 = 5.2\). The CAPM predicts growth should earn *more*.
+  tags: [value, alpha]
+
+- id: capm-evidence-limits-of-capm-13
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In Fama and French's terminology, a "value" stock is one with…
+  choices:
+    - 'a high ratio of book value of equity to market value of equity (high B/M)'
+    - 'a low ratio of book value of equity to market value of equity (low B/M)'
+    - 'a high market capitalization'
+    - 'a low CAPM beta'
+  answer: 0
+  solution: |
+    Value = **high B/M**: the market values the firm cheaply relative to its accounting book equity. Growth = low B/M: the market price embeds a lot of expected growth. Size (market cap) and beta are different characteristics.
+  source: 'L13–14 s.68'
+  tags: [value]
+
+- id: capm-evidence-limits-of-capm-14
+  type: multi
+  difficulty: 2
+  prompt: |
+    Warren Buffett's Berkshire Hathaway earned far higher returns than the S&P 500 since 1976, with similar or lower volatility. Which of the following are explanations discussed in the lecture? Select all that apply.
+  choices:
+    - 'With millions of investors trying to beat the market, some will succeed spectacularly by luck.'
+    - 'Berkshire used leverage and bought low-beta stocks, which have historically earned positive CAPM alphas.'
+    - 'The CAPM is a good but not perfect approximation of reality.'
+    - 'Berkshire had a very high beta, so the CAPM correctly predicted its high returns.'
+  answer: [0, 1, 2]
+  solution: |
+    The slide lists luck, "good but not perfect approximation", and the mechanism (leverage + low-beta stocks; "Buffett's Alpha"). Option 4 is wrong: Berkshire bought **low**-beta stocks and had similar or lower volatility. Its outperformance is not explained by a high beta.
+  source: 'L13–14 s.64'
+  tags: [buffett]
+
+- id: capm-evidence-limits-of-capm-15
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture asks: "If you were a hedge fund manager, what would you do with [the size and value evidence]? Can you get return without risk… or is CAPM beta just not the full measure of risk?" Give a short, balanced answer.
+  solution: |
+    A good answer covers:
+    - **The trade:** tilt toward value (high B/M) and small stocks, possibly long value / short growth, which historically earned large CAPM alphas (value deciles about +3% to +4% a year).
+    - **Free lunch?** Only if the alphas reflect mispricing (investor mistakes or frictions) that will persist.
+    - **Or missing risk:** value and small firms may be exposed to systematic risks that market beta does not capture (e.g. distress, labor/entrepreneurial income risk). Then the extra return is fair compensation, not alpha, and the strategy is riskier than its beta suggests.
+    - **Caveats:** past alpha ≠ future alpha, and data issues (proxy, time-varying betas). You cannot tell these apart from the CAPM test alone: the **joint-test problem**. Conclusion: "CAPM is a good starting point… but not the end of the story."
+  source: 'L13–14 s.69; s.71, s.74'
+  tags: [value, size, interpretation]
+
+- id: capm-evidence-limits-of-capm-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The smallest size decile earned an average excess return of 9.2% and the largest 7.1%. Suppose their betas are 1.15 and 0.95 and the MRP is 6.5%.
+    How much of the 2.1-point return difference is **not** explained by beta (i.e. the difference in CAPM alphas)? Answer in percentage points.
+  answer: 0.8
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Beta explains \((1.15 - 0.95) \times 6.5\% = 1.3\) points. The unexplained part is \(2.1 - 1.3 = 0.8\) points.
+    This is consistent with the lecture's observation that size portfolios lie fairly close to the CAPM line, whereas B/M portfolios do not.
+  tags: [size, alpha]
+
+- id: capm-evidence-limits-of-capm-17
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: In U.S. data from 1963 to 2024, moving from the lowest-beta to the highest-beta quintile of stocks raised the average annual return by only about 3.6 percentage points.
+  answer: true
+  solution: |
+    **True.** The five beta-sorted portfolios returned about 11.2%, 12.8%, 13.0%, 13.7% and 14.8%, a spread of 3.6 points. With a beta spread of roughly one unit and an MRP of about 7%, the CAPM would predict roughly twice that. Hence "notice the y-axis scale!"
+  source: 'L13–14 s.67'
+  tags: [flat-sml]
+
+- id: capm-evidence-limits-of-capm-18
+  type: group
+  prompt: |
+    Consider two book-to-market deciles (numbers in the spirit of L13–14 s.69). The MRP is 6.6%.
+
+    | Decile | Beta | Average excess return |
+    |---|---:|---:|
+    | Lowest B/M (growth) | 1.08 | 7.2% |
+    | Highest B/M (value) | 1.05 | 11.5% |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the CAPM alpha of the growth decile? Answer in percent, to two decimals.'
+      answer: 0.07
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(7.2\% - 1.08 \times 6.6\% = 7.2\% - 7.128\% = 0.07\%\), essentially on the SML.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the CAPM alpha of the value decile? Answer in percent, to two decimals.'
+      answer: 4.57
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(11.5\% - 1.05 \times 6.6\% = 11.5\% - 6.93\% = 4.57\%\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'On the slide''s "CAPM expected vs actual" chart, where would the value decile plot?'
+      choices:
+        - 'On the 45° line'
+        - 'Far from the 45° line: actual return much higher than the CAPM prediction'
+        - 'Far from the 45° line: CAPM prediction much higher than the actual return'
+      answer: 1
+      solution: |
+        Its actual excess return (11.5%) far exceeds the CAPM prediction (6.93%), so it lies far off the 45° line on the "actual > predicted" side, like the B/M portfolios on s.69. Size portfolios, by contrast, sit close to the line.
+  source: 'L13–14 s.69'
+  tags: [value, alpha]
+
+- id: capm-evidence-limits-of-capm-19
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Suppose $1 invested in Berkshire Hathaway grew to $7,000 over 47 years. What compound annual return does this imply? Answer in percent, to one decimal.
+  answer: 20.7
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \((7{,}000)^{1/47} - 1 = 20.7\%\) a year. For comparison, $1 → $150 over 47 years is \(150^{1/47} - 1 \approx 11.2\%\). The difference in growth rates looks modest, but compounded over decades it produces the huge gap on the log-scale chart.
+  source: 'Illustration of L13–14 s.64'
+  tags: [buffett]
+
+- id: capm-evidence-limits-of-capm-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    True or false: If the CAPM held exactly, buying low-beta stocks and levering them up to a beta of 1 by borrowing at the risk-free rate would earn exactly the market's expected return, no more and no less.
+  answer: true
+  solution: |
+    **True.** Under the CAPM, the low-beta portfolio has \(\alpha = 0\). Levering it to \(\beta = 1\) gives \(E[r] = r_f + 1 \times \text{MRP} = E[r_m]\). The levered low-beta strategy beats the market only because low-beta stocks have had **positive** alphas (the flat SML). That is the empirical failure Buffett may have exploited.
+  tags: [leverage, flat-sml]
+
+- id: capm-evidence-limits-of-capm-21
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A regression of the ten beta-sorted portfolios' average **excess** returns on their betas has an intercept of about 5% and a slope of about 3.4% (1963–2024 data). The CAPM predicts…
+  choices:
+    - 'intercept 0 and slope equal to the MRP (≈ 7%): the data show a line that is too high at low betas and too flat'
+    - 'intercept equal to \(r_f\) and slope 0: the data match the CAPM'
+    - 'intercept equal to the MRP and slope equal to 1'
+    - 'intercept 5% and slope 3.4%: the data match the CAPM'
+  answer: 0
+  solution: |
+    For **excess** returns, the CAPM line is \(\beta \times \text{MRP}\): it goes through the origin with slope MRP. A 5% intercept means zero-beta stocks earned a sizable premium, and a slope of about half the MRP means the line is too flat. Option 2 confuses the excess-return form with the raw-return form (intercept \(r_f\)) and also gets the slope wrong.
+  source: 'L13–14 s.67'
+  tags: [flat-sml]

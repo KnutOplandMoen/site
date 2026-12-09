@@ -1,0 +1,274 @@
+title: 'Chapter 8 exam: Measuring Risk and Return'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed. Show your reasoning; explanations matter as much as numbers. Work with returns in decimals for
+  variances and covariances. For scenario tables weight by the probabilities; for historical data use the sample (\(T-1\))
+  convention unless told otherwise.
+questions:
+  - id: risk-statistics-exam-01
+    type: group
+    prompt: |
+      **Question 1 (24 points). True or false? Briefly explain or qualify (one or two sentences).**
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          A company whose cash flows swing wildly from year to year must be valued with a high discount rate.
+        answer: false
+        solution: |
+          **False.** Only risk that cannot be diversified away is priced. If the swings are firm-specific (or offset by other assets,
+          as SGS and URU offset each other), investors can eliminate them in a portfolio and need no compensation; the discount rate
+          can be as low as \(r_f\).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          Two stocks each have a volatility of 30%. A portfolio with half of your money in each must also have a volatility of 30%.
+        answer: false
+        solution: |
+          **False.** That is true only if the two returns are perfectly positively correlated. With any lower correlation, losses on
+          one are partly offset by gains on the other and the portfolio is less volatile; with perfectly opposite payoffs (SGS/URU)
+          the risk disappears entirely.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          When estimating a stock's beta from five years of data, it matters a great deal whether you divide the covariance and the
+          variance by \(T\) or by \(T-1\).
+        answer: false
+        solution: |
+          **False.** Beta is a ratio, \(\widehat{\Cov}/\hat\sigma_M^2\); both are divided by the same number, which cancels. (The same is
+          true for the correlation.) The choice matters only when you report the covariance or variance itself.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          If annual returns were normal with mean 8% and standard deviation 20%, a loss worse than −32% would occur about once every
+          40 years. Historical data suggest such extreme losses actually happen more often than that.
+        answer: true
+        solution: |
+          **True.** \(-32\% = 8\% - 2 \times 20\%\); under normality 2.5% of years lie below \(\bar r - 2\sigma\), i.e. 1 in 40. Real
+          returns have **fat tails** (S&P 500: 0.7% of months beyond \(3\sigma\) vs 0.3% predicted), so extreme losses are more
+          frequent than the normal suggests.
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          The monthly autocorrelation of T-bill returns is 0.97, so T-bills are highly correlated with the stock market.
+        answer: false
+        solution: |
+          **False.** Autocorrelation is the correlation of a series with **its own** next value: T-bill rates are very persistent.
+          The correlation between T-bills and the S&P 500 is about −0.02, essentially zero.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          A stock earned an average excess return of 15% per year over the last three years, so its risk premium is about 15%.
+        answer: false
+        solution: |
+          **False.** Average excess returns are realized; the risk premium is expected. With stock volatility of 30% or more per year,
+          a three-year average is "swamped by noise": the true expected excess return could be far lower (or higher).
+
+  - id: risk-statistics-exam-02
+    type: group
+    prompt: |
+      **Question 2 (16 points).** IceCo sells ice cream and pays a dividend of $3M in every hot summer and $0 otherwise. HeatCo
+      sells space heaters and pays $2M in every cool summer and $0 otherwise. Each summer is hot with probability 40% and cool with
+      probability 60%, forever (first dividends one year from now). A typical stock has an expected return of 9%; the risk-free rate
+      is 3%. There are no frictions; you can buy any fraction of either firm.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: |
+          An analyst values IceCo on its own using the typical 9% expected return. What value does she get? Answer in $ millions,
+          2 decimals.
+        answer: 13.33
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(\E[D] = 0.4 \times 3 + 0.6 \times 0 = \$1.2\)M per year; level perpetuity: \(1.2/0.09 = \$13.33\)M.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          You own 100% of HeatCo. What fraction of IceCo must you buy so that your total dividend income is the same every summer?
+          Answer in percent, 2 decimals.
+        answer: 66.67
+        unit: '%'
+        tol: 0.1
+        solution: |
+          Cool summer: income = $2M (HeatCo). Hot summer: income \(= a \times 3\). Set equal: \(3a = 2 \Rightarrow a = 66.67\%\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          What is that combined position (100% of HeatCo plus your stake in IceCo) worth? Answer in $ millions, 2 decimals.
+        answer: 66.67
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          It pays $2M every year with certainty: a risk-free perpetuity worth \(2/0.03 = \$66.67\)M.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          HeatCo trades at $30M. Under no arbitrage, what must 100% of IceCo be worth? Answer in $ millions.
+        answer: 55
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          \(V_{Heat} + \tfrac{2}{3}V_{Ice} = 66.67 \Rightarrow \tfrac{2}{3}V_{Ice} = 36.67 \Rightarrow V_{Ice} = \$55\)M.
+          (If each firm's risk were fully diversifiable and both were discounted at \(r_f\), each would be worth $40M:
+          \(1.2/0.03\) and \(0.6 \times 2/0.03\); the no-arbitrage relation holds in that case too.)
+
+  - id: risk-statistics-exam-03
+    type: group
+    prompt: |
+      **Question 3 (32 points).** An analyst models next year with three scenarios for the market and for a utility stock, Y:
+
+      | Scenario | Probability | Market return | Stock Y return |
+      |---|---:|---:|---:|
+      | Recession | 30% | −10% | −4% |
+      | Normal | 40% | 6% | 5% |
+      | Boom | 30% | 22% | 8% |
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Expected market return? Answer in percent.'
+        answer: 6
+        unit: '%'
+        tol: 0.02
+        solution: '\(0.3(-10) + 0.4(6) + 0.3(22) = -3 + 2.4 + 6.6 = 6\%\).'
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Standard deviation of the market return? Answer in percent, 2 decimals.'
+        answer: 12.39
+        unit: '%'
+        tol: 0.03
+        solution: |
+          Deviations: −16%, 0%, 16%. \(\sigma_M^2 = 0.3(0.0256) + 0.4(0) + 0.3(0.0256) = 0.01536\); \(\sigma_M = 12.39\%\).
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Expected return of stock Y? Answer in percent, 1 decimal.'
+        answer: 3.2
+        unit: '%'
+        tol: 0.02
+        solution: '\(0.3(-4) + 0.4(5) + 0.3(8) = -1.2 + 2 + 2.4 = 3.2\%\).'
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Standard deviation of stock Y? Answer in percent, 2 decimals.'
+        answer: 4.87
+        unit: '%'
+        tol: 0.03
+        solution: |
+          Deviations: −7.2%, 1.8%, 4.8%.
+          \(\sigma_Y^2 = 0.3(0.072)^2 + 0.4(0.018)^2 + 0.3(0.048)^2 = 0.0015552 + 0.0001296 + 0.0006912 = 0.002376\); \(\sigma_Y = 4.87\%\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Covariance between Y and the market (decimal units, 5 decimals)?'
+        answer: 0.00576
+        tol: 0.00003
+        solution: |
+          \(\Cov = 0.3(-0.16)(-0.072) + 0.4(0)(0.018) + 0.3(0.16)(0.048) = 0.003456 + 0 + 0.002304 = 0.00576\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Correlation between Y and the market? Give 2 decimals.'
+        answer: 0.95
+        tol: 0.006
+        solution: |
+          \(\rho = 0.00576/(0.1239 \times 0.0487) = 0.95\). Y moves closely with the market, but with much smaller swings.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Beta of Y with respect to the market? Give 3 decimals.'
+        answer: 0.375
+        tol: 0.004
+        solution: |
+          \(\beta_{Y,M} = \Cov/\sigma_M^2 = 0.00576/0.01536 = 0.375\). A high correlation (0.95) but a low beta: for each 1% market move,
+          Y moves only 0.375% on average because it is much less volatile (\(\beta = \rho\,\sigma_Y/\sigma_M = 0.953 \times 4.87/12.39\)).
+
+  - id: risk-statistics-exam-04
+    type: group
+    prompt: |
+      **Question 4 (28 points).** Five years of annual returns for a fund, the market and T-bills:
+
+      | Year | Fund | Market | T-bills |
+      |---|---:|---:|---:|
+      | 1 | 15% | 12% | 2% |
+      | 2 | −14% | −8% | 2% |
+      | 3 | 20% | 18% | 3% |
+      | 4 | 6% | 4% | 4% |
+      | 5 | 8% | 9% | 4% |
+
+      Use the sample (\(T-1\)) convention.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Sample mean return of the fund? Answer in percent.'
+        answer: 7
+        unit: '%'
+        tol: 0.02
+        solution: '\((15 - 14 + 20 + 6 + 8)/5 = 35/5 = 7\%\).'
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Average excess return of the fund over T-bills? Answer in percent.'
+        answer: 4
+        unit: '%'
+        tol: 0.02
+        solution: 'T-bill mean \(= 15/5 = 3\%\); average excess return \(= 7\% - 3\% = 4\%\).'
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Sample standard deviation of the fund''s return? Answer in percent.'
+        answer: 13
+        unit: '%'
+        tol: 0.03
+        solution: |
+          Deviations from 7%: 8, −21, 13, −1, 1 (in %). Squares: 0.0064 + 0.0441 + 0.0169 + 0.0001 + 0.0001 = 0.0676.
+          \(\hat\sigma^2 = 0.0676/4 = 0.0169\), \(\hat\sigma = 13\%\).
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: 'Beta of the fund with respect to the market? Give 2 decimals.'
+        answer: 1.31
+        tol: 0.01
+        solution: |
+          Market mean \(= 35/5 = 7\%\); deviations: 5, −15, 11, −3, 2 (in %).
+          Cross products: \(0.05 \times 0.08 + (-0.15)(-0.21) + 0.11 \times 0.13 + (-0.03)(-0.01) + 0.02 \times 0.01 = 0.004 + 0.0315 + 0.0143 + 0.0003 + 0.0002 = 0.0503\).
+          Market squared deviations: \(0.0025 + 0.0225 + 0.0121 + 0.0009 + 0.0004 = 0.0384\).
+          \(\hat\beta = (0.0503/4)/(0.0384/4) = 0.012575/0.0096 = 1.31\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: |
+          Treat the sample mean and SD of the fund as the true values and assume normal returns. Below what return should the fund
+          fall in only about 1 year out of 40? Answer in percent.
+        answer: -19
+        unit: '%'
+        tol: 0.05
+        solution: |
+          1 in 40 = 2.5% = the lower tail beyond \(2\sigma\): \(7\% - 2 \times 13\% = -19\%\).
+      - type: open
+        points: 5
+        difficulty: 2
+        prompt: |
+          Give two reasons why the answers to the previous parts could be misleading as a guide to the fund's future risk and
+          return.
+        solution: |
+          Any two of (2.5 points each):
+          - **Noise / tiny sample:** five observations with 13% volatility give a very imprecise mean (and excess return); the
+            average is "swamped by noise."
+          - **Fat tails:** real returns are not normal; extreme losses happen more often than the 2.5% the normal predicts (S&P 500:
+            0.7% beyond \(3\sigma\) vs 0.3%).
+          - **Skewness:** a negatively skewed strategy can look calm for years and then lose a lot.
+          - **Changing risk:** the fund's beta and volatility may change over time (new manager, new strategy).

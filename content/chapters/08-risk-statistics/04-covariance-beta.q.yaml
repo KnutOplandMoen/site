@@ -1,0 +1,477 @@
+- id: risk-statistics-covariance-beta-01
+  type: group
+  difficulty: 2
+  prompt: |
+    An analyst models next year with three scenarios for the market and for stock X:
+
+    | Scenario | Probability | Market return | Stock X return |
+    |---|---:|---:|---:|
+    | Recession | 20% | −20% | −25% |
+    | Normal | 50% | 8% | 15% |
+    | Boom | 30% | 18% | 20% |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected market return? Answer in percent.'
+      answer: 5.4
+      unit: '%'
+      tol: 0.02
+      solution: '\(0.2(-20) + 0.5(8) + 0.3(18) = -4 + 4 + 5.4 = 5.4\%\).'
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return of stock X? Answer in percent.'
+      answer: 8.5
+      unit: '%'
+      tol: 0.02
+      solution: '\(0.2(-25) + 0.5(15) + 0.3(20) = -5 + 7.5 + 6 = 8.5\%\).'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of the market return? Answer in percent, 2 decimals.'
+      answer: 13.42
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Deviations: −25.4%, 2.6%, 12.6%.
+        \(\sigma_M^2 = 0.2(0.254)^2 + 0.5(0.026)^2 + 0.3(0.126)^2 = 0.0129032 + 0.000338 + 0.0047628 = 0.018004\);
+        \(\sigma_M = 13.42\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of stock X? Answer in percent, 2 decimals.'
+      answer: 16.89
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Deviations: −33.5%, 6.5%, 11.5%.
+        \(\sigma_X^2 = 0.2(0.335)^2 + 0.5(0.065)^2 + 0.3(0.115)^2 = 0.022445 + 0.0021125 + 0.0039675 = 0.028525\);
+        \(\sigma_X = 16.89\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Covariance between stock X and the market (decimal units, 5 decimals)?'
+      answer: 0.02221
+      tol: 0.00005
+      solution: |
+        \[ \Cov = 0.2(-0.254)(-0.335) + 0.5(0.026)(0.065) + 0.3(0.126)(0.115) = 0.017018 + 0.000845 + 0.004347 = 0.02221. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'Correlation between stock X and the market? Give 3 decimals.'
+      answer: 0.98
+      tol: 0.005
+      solution: |
+        \(\rho = 0.02221/(0.1342 \times 0.1689) = 0.980\). Very high: in this three-state model, X and the market move almost in lockstep.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Beta of stock X with respect to the market? Give 3 decimals.'
+      answer: 1.234
+      tol: 0.006
+      solution: |
+        \(\beta_{X,M} = \Cov/\sigma_M^2 = 0.02221/0.018004 = 1.234\). On average X moves 1.23% for each 1% move in the market.
+        (Check: \(\rho\,\sigma_X/\sigma_M = 0.980 \times 16.89/13.42 = 1.234\).)
+  source: 'Style of L10 s.49–52 and L20 s.24'
+  tags: [scenario, covariance, correlation, beta]
+
+- id: risk-statistics-covariance-beta-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock has volatility 30% and the market 20%. Their correlation is 0.4. What is the covariance between the stock and the market?
+    Give 4 decimals.
+  answer: 0.024
+  tol: 0.0002
+  solution: '\(\Cov = \rho\,\sigma_i\,\sigma_M = 0.4 \times 0.30 \times 0.20 = 0.024\).'
+  tags: [covariance]
+
+- id: risk-statistics-covariance-beta-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Same stock: volatility 30%, market volatility 20%, correlation 0.4. What is the stock's beta with respect to the market?
+  answer: 0.6
+  tol: 0.005
+  solution: |
+    \(\beta = \Cov/\sigma_M^2 = 0.024/0.04 = 0.6\), or directly \(\rho\,\sigma_i/\sigma_M = 0.4 \times 0.30/0.20 = 0.6\).
+  tags: [beta]
+
+- id: risk-statistics-covariance-beta-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Stock ABC has a beta of 0.4 with respect to the market and a correlation of 0.3 with the market. The market's standard
+    deviation is 15%. What is ABC's standard deviation? Answer in percent.
+  answer: 20
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(\beta = \rho\,\sigma_{ABC}/\sigma_M \Rightarrow \sigma_{ABC} = \beta\,\sigma_M/\rho = 0.4 \times 15\%/0.3 = 20\%\).
+    A low beta does not mean low volatility: ABC is more volatile than the market but only weakly correlated with it.
+  source: 'Recitation "Risks & Returns", Example 1 (part 2)'
+  tags: [beta, correlation]
+
+- id: risk-statistics-covariance-beta-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock has volatility 25%, the market 15%, and their correlation is 0.6. What is the stock's beta? Give 2 decimals.
+  answer: 1
+  tol: 0.005
+  solution: '\(\beta = \rho\,\sigma_i/\sigma_M = 0.6 \times 0.25/0.15 = 1.00\).'
+  tags: [beta]
+
+- id: risk-statistics-covariance-beta-06
+  type: group
+  difficulty: 2
+  prompt: |
+    You are given the following variances and covariances of annual returns for stocks A, B and the market M:
+
+    | | A | B | M |
+    |---|---:|---:|---:|
+    | A | 0.0900 | 0.0300 | 0.0360 |
+    | B | | 0.0625 | 0.0150 |
+    | M | | | 0.0400 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Beta of A with respect to the market?'
+      answer: 0.9
+      tol: 0.005
+      solution: '\(\beta_A = \Cov_{A,M}/\Var_M = 0.036/0.04 = 0.90\).'
+    - type: numeric
+      difficulty: 1
+      prompt: 'Beta of B with respect to the market? Give 3 decimals.'
+      answer: 0.375
+      tol: 0.003
+      solution: '\(\beta_B = 0.015/0.04 = 0.375\).'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Correlation of A with the market?'
+      answer: 0.6
+      tol: 0.005
+      solution: '\(\sigma_A = \sqrt{0.09} = 0.30\), \(\sigma_M = \sqrt{0.04} = 0.20\): \(\rho_{A,M} = 0.036/(0.30 \times 0.20) = 0.60\).'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Correlation between A and B?'
+      answer: 0.4
+      tol: 0.005
+      solution: |
+        \(\sigma_B = \sqrt{0.0625} = 0.25\): \(\rho_{A,B} = 0.03/(0.30 \times 0.25) = 0.40\). The diagonal of a covariance matrix holds
+        the variances (\(\Var = \Cov(r, r)\)).
+  source: 'Style of Problem Set 3-3, Q1–2'
+  tags: [covariance-matrix, beta, correlation]
+
+- id: risk-statistics-covariance-beta-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** Stock A has a covariance of 0.02 with the market and stock B a covariance of 0.01. Therefore A is more
+    strongly correlated with the market than B.
+  answer: false
+  solution: |
+    **False.** Covariance mixes the strength of the relation with the volatilities: \(\Cov = \rho\,\sigma_i\,\sigma_M\). If A is
+    much more volatile than B, A can have the larger covariance with a lower correlation. To compare strength, compute
+    \(\rho = \Cov/(\sigma_i\sigma_M)\); that is why the lecture calls correlation covariance "with helpful scaling."
+  source: 'L10 s.46'
+  tags: [covariance, correlation, tf]
+
+- id: risk-statistics-covariance-beta-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** In the lecture's GDP/S&P 500 example, \(\beta_{GDP,\,S\&P} = 0.31\) means that when GDP growth rises by 1
+    percentage point, the S&P 500 return rises by 0.31 percentage points on average.
+  answer: false
+  solution: |
+    **False**: it is the other way round. \(\beta_{ij} = \Cov(r_i, r_j)/\sigma_j^2\) measures how much \(i\) moves per 1% move in \(j\).
+    With \(i\) = GDP and \(j\) = S&P 500, GDP growth rises 0.31 points per 1 point of S&P return. The S&P's sensitivity to GDP is
+    \(\Cov/\sigma^2_{GDP} = 0.005025/0.00169 = 2.97\).
+  source: 'L10 s.46, s.52'
+  tags: [beta, tf]
+
+- id: risk-statistics-covariance-beta-09
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Using the lecture's numbers (\(\Cov(GDP, S\&P) = 0.005025\), \(\sigma^2_{GDP} = 0.00169\), \(\sigma^2_{S\&P} = 0.016125\)),
+    what is the beta of the S&P 500 return **on** GDP growth, \(\beta_{S\&P,\,GDP}\)? Give 2 decimals.
+  answer: 2.97
+  tol: 0.03
+  solution: |
+    \(\beta_{S\&P,\,GDP} = \Cov/\sigma^2_{GDP} = 0.005025/0.00169 = 2.97\) (2.96 if you use the rounded 0.0017).
+    In this model, stocks move about three times as much as GDP growth. Note \(\beta_{GDP,S\&P}\,\beta_{S\&P,GDP} = 0.31 \times 2.97
+    \approx 0.93 = \rho^2\).
+  source: 'Extension of L10 s.52'
+  tags: [beta]
+
+- id: risk-statistics-covariance-beta-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The three-scenario model on L10 s.49–52 implies a correlation of 0.96 between GDP growth and S&P 500 returns, while the
+    historically observed correlation (annual data, about 100 years) is only about 0.14. Which is the best explanation?
+  choices:
+    - 'The model''s correlation must be miscalculated; correlations above 0.9 are impossible for real variables.'
+    - 'A three-scenario model forces stocks and GDP to move together in every state; in reality stock prices react to news before GDP changes and many other factors drive each, so co-movement in the same year is much weaker.'
+    - 'Historical correlations are always lower because they divide by \(T-1\) instead of \(T\).'
+    - 'The two numbers measure different things: the model gives a beta, the history gives a correlation.'
+  answer: 1
+  solution: |
+    With only three states, each a combination of a GDP outcome and a stock outcome that move in the same direction, the model
+    builds in near-perfect co-movement. Real data are noisier: markets are forward-looking (they move on expectations before GDP is
+    measured) and react to many other shocks. The \(T-1\) convention cancels in a correlation (C is wrong), and both numbers are
+    correlations (D is wrong). Correlations near 1 are perfectly possible (A is wrong).
+  source: 'L10 s.49–52 (aside question)'
+  tags: [correlation, model-vs-data]
+
+- id: risk-statistics-covariance-beta-11
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** If two returns have a correlation of exactly zero, there is no relation of any kind between them.
+  answer: false
+  solution: |
+    **False.** Correlation measures only **linear** co-movement. Two variables can be strongly related in a non-linear way (for
+    example, one return being large whenever the other is far from its mean in **either** direction) and still have zero
+    correlation. Zero correlation means "no linear relation."
+  source: 'L10 s.46–47'
+  tags: [correlation, tf]
+
+- id: risk-statistics-covariance-beta-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The monthly autocorrelation of T-bill returns is 0.97 (L10 s.48). What does this mean?
+  choices:
+    - 'T-bills are 97% correlated with the stock market.'
+    - 'This month''s T-bill rate is an excellent predictor of next month''s: T-bill rates are very persistent.'
+    - 'T-bill returns are almost perfectly unpredictable.'
+    - 'T-bills earn 97% of the market''s return.'
+  answer: 1
+  solution: |
+    Autocorrelation is \(\Corr(r_t, r_{t+1})\), the correlation of a series with **its own** next value. 0.97 means T-bill rates
+    change slowly, so the current rate predicts the next one very well. It says nothing about correlation with stocks (T-bills and
+    the S&P 500 have a correlation of about −0.02).
+  source: 'L10 s.48'
+  tags: [autocorrelation]
+
+- id: risk-statistics-covariance-beta-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** The S&P 500's monthly autocorrelation of 0.14 means that buying the index after up-months and selling after
+    down-months is a reliable way to beat the market.
+  answer: false
+  solution: |
+    **False.** 0.14 is slightly positive (a hint of momentum) but essentially zero: the scatter of this month vs next month is a
+    round cloud, and the professor's conclusion is that it is "hard to use today's return to predict future returns" (L10 s.48).
+    A correlation of 0.14 explains only about 2% (\(0.14^2\)) of the variation in next month's return.
+  source: 'L10 s.48'
+  tags: [autocorrelation, tf]
+
+- id: risk-statistics-covariance-beta-14
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the lecture's correlation table of US asset classes (L10 s.47), which pair is the **most strongly** correlated?
+  choices:
+    - 'Inflation and T-bills'
+    - 'US government bonds and US corporate bonds'
+    - 'US corporate bonds and the S&P 500'
+    - 'T-bills and the S&P 500'
+  answer: 1
+  solution: |
+    Government and corporate bonds: 0.71, since both lose value when interest rates rise. Inflation and T-bills: 0.42; corporate bonds
+    and the S&P 500: 0.36; T-bills and the S&P 500: −0.02 (essentially unrelated).
+  source: 'L10 s.47'
+  tags: [correlation, asset-classes]
+
+- id: risk-statistics-covariance-beta-15
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which identity is correct?
+  choices:
+    - '\(\Var(r_i) = \Cov(r_i, r_i)\)'
+    - '\(\Var(r_i) = \Corr(r_i, r_i)\)'
+    - '\(\Cov(r_i, r_j) = \beta_{ij}\,\sigma_i\,\sigma_j\)'
+    - '\(\Corr(r_i, r_j) = \Cov(r_i, r_j)/\sigma_j^2\)'
+  answer: 0
+  solution: |
+    Variance is the covariance of a return with itself (L10 s.46). \(\Corr(r_i, r_i) = 1\), not the variance. The covariance equals
+    \(\rho_{ij}\sigma_i\sigma_j\) (not \(\beta\)). \(\Cov/\sigma_j^2\) is the beta, not the correlation.
+  source: 'L10 s.46'
+  tags: [covariance]
+
+- id: risk-statistics-covariance-beta-16
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of these statistics **can** take a negative value? Select all that apply.
+  choices:
+    - 'Covariance'
+    - 'Correlation'
+    - 'Beta'
+    - 'Variance'
+    - 'Standard deviation'
+  answer: [0, 1, 2]
+  solution: |
+    Covariance, correlation and beta share the same sign: negative when the returns tend to move in opposite directions (e.g. URU vs
+    SGS, or gold vs stocks in a crash). Variance is an average of squares and the standard deviation is its square root, so both are
+    always \(\ge 0\).
+  tags: [covariance, correlation, beta]
+
+- id: risk-statistics-covariance-beta-17
+  type: group
+  difficulty: 2
+  prompt: |
+    Four years of annual returns:
+
+    | Year | Market | Stock |
+    |---|---:|---:|
+    | 1 | 5% | 8% |
+    | 2 | −10% | −16% |
+    | 3 | 15% | 25% |
+    | 4 | 10% | 7% |
+
+    Use the sample (\(T-1\)) convention.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Sample covariance between the stock and the market? Give 4 decimals.'
+      answer: 0.0175
+      tol: 0.0002
+      solution: |
+        Means: market 5%, stock 6%. Deviations (market, stock): (0, 0.02), (−0.15, −0.22), (0.10, 0.19), (0.05, 0.01).
+        Products: 0, 0.033, 0.019, 0.0005; sum 0.0525. \(\widehat{\Cov} = 0.0525/3 = 0.0175\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Stock''s beta with respect to the market? Give 2 decimals.'
+      answer: 1.5
+      tol: 0.01
+      solution: |
+        Market squared deviations: 0, 0.0225, 0.01, 0.0025; sum 0.035; \(\hat\sigma_M^2 = 0.035/3 = 0.011667\).
+        \(\hat\beta = 0.0175/0.011667 = 1.50\) (equivalently \(0.0525/0.035\): the \(T-1\) cancels).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Correlation between the stock and the market? Give 2 decimals.'
+      answer: 0.96
+      tol: 0.006
+      solution: |
+        Stock squared deviations: 0.0004, 0.0484, 0.0361, 0.0001; sum 0.085; \(\hat\sigma_i^2 = 0.085/3 = 0.028333\),
+        \(\hat\sigma_i = 16.83\%\); \(\hat\sigma_M = \sqrt{0.011667} = 10.80\%\).
+        \(\hat\rho = 0.0175/(0.1683 \times 0.1080) = 0.96\).
+  source: 'Like the lesson''s five-year example'
+  tags: [sample-covariance, beta, correlation]
+
+- id: risk-statistics-covariance-beta-18
+  type: group
+  difficulty: 3
+  prompt: |
+    Gold tends to do well in market crashes. An analyst's scenarios:
+
+    | Scenario | Probability | Market | Gold |
+    |---|---:|---:|---:|
+    | Crash | 25% | −15% | 15% |
+    | Normal | 50% | 10% | 8% |
+    | Boom | 25% | 25% | −5% |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return on gold? Answer in percent.'
+      answer: 6.5
+      unit: '%'
+      tol: 0.02
+      solution: '\(0.25(15) + 0.5(8) + 0.25(-5) = 3.75 + 4 - 1.25 = 6.5\%\). (Market: \(-3.75 + 5 + 6.25 = 7.5\%\).)'
+    - type: numeric
+      difficulty: 2
+      prompt: 'Covariance between gold and the market? Give 6 decimals.'
+      answer: -0.009625
+      tol: 0.00005
+      solution: |
+        Deviations (market, gold): (−0.225, 0.085), (0.025, 0.015), (0.175, −0.115).
+        \[ \Cov = 0.25(-0.225)(0.085) + 0.5(0.025)(0.015) + 0.25(0.175)(-0.115) = -0.0047813 + 0.0001875 - 0.0050313 = -0.009625. \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'Correlation between gold and the market? Give 3 decimals.'
+      answer: -0.927
+      tol: 0.005
+      solution: |
+        \(\sigma_M^2 = 0.25(0.225)^2 + 0.5(0.025)^2 + 0.25(0.175)^2 = 0.020625\), \(\sigma_M = 14.36\%\).
+        \(\sigma_G^2 = 0.25(0.085)^2 + 0.5(0.015)^2 + 0.25(0.115)^2 = 0.005225\), \(\sigma_G = 7.23\%\).
+        \(\rho = -0.009625/(0.1436 \times 0.0723) = -0.927\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Beta of gold with respect to the market? Give 3 decimals.'
+      answer: -0.467
+      tol: 0.004
+      solution: |
+        \(\beta_{G,M} = -0.009625/0.020625 = -0.467\). Negative: gold tends to rise when the market falls, so adding it to a stock
+        portfolio reduces risk, much like URU paired with SGS. (In the CAPM chapter, negative-beta assets act as insurance.)
+  tags: [scenario, covariance, beta]
+
+- id: risk-statistics-covariance-beta-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Stocks P and Q both have a correlation of 0.7 with the market. P's volatility is 45%, Q's is 15%, and the market's is 20%.
+    Which statement is correct?
+  choices:
+    - 'P and Q have the same beta because they have the same correlation with the market.'
+    - 'P''s beta is 1.575 and Q''s is 0.525: the scatter of P against the market is steeper.'
+    - 'P''s beta is 0.311 and Q''s is 0.933.'
+    - 'Both have a beta of 0.7.'
+  answer: 1
+  solution: |
+    \(\beta = \rho\,\sigma_i/\sigma_M\): \(\beta_P = 0.7 \times 45/20 = 1.575\); \(\beta_Q = 0.7 \times 15/20 = 0.525\). Equal correlation
+    means the points hug their lines equally tightly; beta (the slope) also scales with relative volatility. Choice C inverts the
+    volatility ratio.
+  tags: [beta, correlation]
+
+- id: risk-statistics-covariance-beta-20
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture says correlation and beta "measure the same thing as covariance but with helpful scaling." Explain what each scaling
+    does and give one situation in which you would report the correlation and one in which you would report the beta.
+  solution: |
+    Points that earn credit:
+    - Covariance has awkward squared units and depends on both volatilities, so its size is hard to interpret.
+    - **Correlation** divides by both SDs: unit-free, between −1 and 1, measures how **tightly** two returns move together. Use it to
+      compare co-movement across pairs, e.g. which asset class diversifies a stock portfolio best (S&P vs gov. bonds −0.02).
+    - **Beta** divides by the variance of the reference variable: the **slope**, i.e. how many % \(i\) moves per 1% move in \(j\). Use it
+      to measure sensitivity/exposure, e.g. a stock's exposure to the market (the CAPM's beta), or how much of a hedge to hold.
+    - All three share the same sign.
+  source: 'L10 s.46'
+  tags: [correlation, beta, open]
+
+- id: risk-statistics-covariance-beta-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** If stock A has a beta of 2 with respect to stock B, then B must have a beta of 0.5 with respect to A.
+  answer: false
+  solution: |
+    **False.** \(\beta_{AB} = \Cov/\sigma_B^2\) and \(\beta_{BA} = \Cov/\sigma_A^2\), so \(\beta_{AB}\,\beta_{BA} = \Cov^2/(\sigma_A^2\sigma_B^2) = \rho^2\).
+    \(\beta_{BA} = \rho^2/\beta_{AB}\), which equals \(1/2\) only if \(\rho = \pm 1\). For example, with \(\rho = 0.5\), \(\beta_{BA} = 0.25/2 = 0.125\).
+  tags: [beta, tf]
+
+- id: risk-statistics-covariance-beta-22
+  type: numeric
+  difficulty: 3
+  prompt: |
+    The beta of stock A on stock B is 1.2, and the beta of B on A is 0.3. What is the correlation between A and B?
+  answer: 0.6
+  tol: 0.005
+  solution: |
+    \(\beta_{AB}\,\beta_{BA} = \rho^2 \Rightarrow \rho^2 = 1.2 \times 0.3 = 0.36\), so \(|\rho| = 0.6\). Both betas are positive, so the
+    covariance is positive and \(\rho = +0.6\). (Also \(\sigma_A/\sigma_B = \beta_{AB}/\rho = 2\).)
+  tags: [beta, correlation]
+
+- id: risk-statistics-covariance-beta-23
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** For any two assets, the covariance, the correlation and the beta of one on the other always have the same sign.
+  answer: true
+  solution: |
+    **True.** Correlation divides the covariance by \(\sigma_i\sigma_j > 0\), and beta divides it by \(\sigma_j^2 > 0\); dividing by a
+    positive number never changes the sign. All three say whether the returns tend to move in the same or opposite directions.
+  source: 'L10 s.46'
+  tags: [covariance, tf]

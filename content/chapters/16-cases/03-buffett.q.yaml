@@ -1,0 +1,456 @@
+- id: cases-buffett-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Media General's newspaper division, 2012 forecast (\$M): EBIT 14.2, D&A 20.0, CapEx 5.0. Net working capital
+    falls from 15.0 (end of 2011) to 14.4 (end of 2012). The tax rate is 35%. What is the 2012 free cash flow, in
+    \$ millions?
+  answer: 24.83
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \(\Delta NWC = 14.4 - 15.0 = -0.6\), which releases cash.
+    \[ FCF = (1-0.35)(14.2) + 20.0 - 5.0 - (-0.6) = 9.23 + 20.0 - 5.0 + 0.6 = 24.83. \]
+    Getting the sign of \(\Delta NWC\) wrong gives 23.63.
+  source: 'Buffett case Exhibit 10'
+  tags: [free-cash-flow, buffett]
+
+- id: cases-buffett-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    2016 forecast (\$M): EBIT 30.0, D&A 6.0, CapEx 6.0; NWC rises from 14.7 to 15.0; tax 35%. Compute the 2016 FCF,
+    in \$ millions.
+  answer: 19.2
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \[ FCF = 0.65 \times 30 + 6 - 6 - 0.3 = 19.5 - 0.3 = 19.20. \]
+    By 2016, D&A = CapEx, so FCF ≈ after-tax EBIT minus the small working-capital investment. That steady-state
+    structure is what you want in the terminal year.
+  tags: [free-cash-flow, buffett]
+
+- id: cases-buffett-03
+  type: tf
+  difficulty: 2
+  prompt: |
+    Because the newspaper industry is shrinking, the growing-perpetuity formula cannot be used for the terminal value;
+    a declining business needs a different method.
+  answer: false
+  solution: |
+    **False.** \(TV = FCF_{T+1}/(r-g)\) holds for any constant \(g < r\), including \(g < 0\). With \(g = -2\%\) the
+    denominator is \(r + 2\%\), and the value is lower, as it should be. The hard part is *choosing* \(g\), not the
+    formula.
+  tags: [terminal-value, negative-growth, buffett]
+
+- id: cases-buffett-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    At a target D/V of 20%, the newspaper subsidiary would be rated AA (10-year yield 2.66%). Its cost of equity at
+    this leverage is 13.2%, and the tax rate is 35%. What is its WACC, in percent?
+  answer: 10.906
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \[ WACC = 0.2 \times (1-0.35) \times 2.66\% + 0.8 \times 13.2\% = 0.346\% + 10.560\% = 10.906\%. \]
+    Forgetting the tax shield gives \(0.532\% + 10.56\% = 11.09\%\).
+  tags: [wacc, buffett]
+
+- id: cases-buffett-05
+  type: group
+  difficulty: 3
+  prompt: |
+    **Rating consistency at 30% leverage.** Your DCF at a WACC of 10.708% values the newspaper business at
+    \(V = \$186.31\)M. The target is \(D/V = 30\%\). Coverage is measured with 2012 EBIT of \$14.2M. Ratings by
+    EBIT/interest: AAA > 16; AA 10.5–16; A 7.5–10.5; BBB 5.25–7.5; BB 3.5–5.25. Yields: AAA 2.51%, AA 2.66%,
+    A 2.86%, BBB 3.71%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much debt does the subsidiary carry, in \$ millions?'
+      answer: 55.89
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        \(D = 0.30 \times 186.31 = 55.89\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the debt is rated A, what is the annual interest expense, in \$ millions?'
+      answer: 1.599
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        \(0.0286 \times 55.89 = 1.599\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the interest coverage ratio (EBIT / interest)?'
+      answer: 8.88
+      unit: 'x'
+      tol: '1%'
+      solution: |
+        \(14.2 / 1.599 = 8.88\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which rating does this coverage imply, and is the assumed A rating consistent?'
+      choices:
+        - 'AAA: the A assumption is too pessimistic'
+        - 'AA: the A assumption is too pessimistic'
+        - 'A: the assumption is consistent'
+        - 'BBB: the A assumption is too optimistic'
+      answer: 2
+      solution: |
+        8.88 lies in the A band (7.5–10.5), so the assumed rating reproduces itself: the loop has converged. The WACC
+        of 10.708% (\(0.3 \times 0.65 \times 2.86\% + 0.7 \times 14.5\%\)) is consistent.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        Had you started from an AAA guess (2.51%), the interest bill would have been low enough to confirm AAA, so the
+        loop would have stopped at AAA.
+      answer: false
+      solution: |
+        **False.** With AAA, interest is about \(0.0251 \times 56.2 = 1.41\) and coverage is about 10.1, which is
+        an **A** rating, not AAA. The AAA guess contradicts itself, so you update to A and repeat. That is the
+        circularity the guidance warns about: the rating sets the rate, and the rate (through interest) sets the
+        rating.
+  source: 'Buffett case Q1a, d'
+  tags: [credit-rating, wacc, circularity, buffett]
+
+- id: cases-buffett-06
+  type: mcq
+  difficulty: 2
+  prompt: |
+    With rating-consistent debt costs, the newspaper business is worth \$179M at 10% D/V, \$183M at 20% and \$186M at
+    30%. What drives this pattern?
+  choices:
+    - 'Equity becomes cheaper as leverage rises.'
+    - 'The interest tax shield on cheap, still investment-grade debt lowers the WACC by more than the rising cost of equity raises it.'
+    - 'Higher leverage raises the forecast free cash flows.'
+    - 'Modigliani–Miller says value always rises with leverage.'
+  answer: 1
+  solution: |
+    \(r_E\) **rises** (12.2% → 14.5%), and the FCFs (unlevered) do not change. But after-tax \(r_D\) is only about
+    1.6–1.9%, and the rating stays A or better, so replacing equity with debt lowers the WACC (11.14% → 10.71%).
+    That is the tax shield. MM *without* taxes says value is independent of leverage. With taxes and distress costs
+    (the trade-off theory), value rises only until the rating, and with it \(r_D\) and distress risk, deteriorates.
+  tags: [wacc, tax-shield, tradeoff, buffett]
+
+- id: cases-buffett-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    Because debt is always cheaper than equity, Berkshire should push the newspaper subsidiary's leverage well beyond
+    30% to minimise its WACC.
+  answer: false
+  solution: |
+    **False.** As leverage rises, coverage falls and the rating drops. At BB or B, \(r_D\) jumps to 6–7%, \(r_E\)
+    keeps rising, and expected distress costs grow, a serious concern in a declining industry where many newspaper
+    companies went bankrupt in 2008–2010. Among the three options, 30% is best. Beyond some point the WACC rises
+    again (trade-off theory).
+  tags: [tradeoff, credit-rating, buffett]
+
+- id: cases-buffett-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The 2016 FCF is \$19.20M. At a WACC of 10.708% and \(g = 0\), what is the present value (at the start of 2012) of
+    the terminal value set at the end of 2016, in \$ millions?
+  answer: 107.82
+  unit: '$M'
+  tol: '0.5%'
+  solution: |
+    \(TV_{2016} = 19.20/0.10708 = 179.31\) (with \(g = 0\), \(FCF_{2017} = FCF_{2016}\)). Discounted 5 years:
+    \(179.31/1.10708^5 = 179.31/1.6630 = 107.82\). That is 58% of the total value of \$186.3M.
+  tags: [terminal-value, buffett]
+
+- id: cases-buffett-09
+  type: group
+  difficulty: 3
+  prompt: |
+    **Growth sensitivity.** At 30% leverage (WACC = 10.708%), the PV of the 2012–2016 FCFs is \$78.49M and the 2016
+    FCF is \$19.20M. Suppose the business declines at \(g = -2\%\) a year after 2016. Berkshire pays \$142M, and the
+    Tampa Tribune (\$30M, included in the forecast) is not part of the purchase.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the terminal value at the end of 2016, in \$ millions?'
+      answer: 148.06
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        \(TV = 19.20 \times 0.98/(0.10708 + 0.02) = 18.816/0.12708 = 148.06\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the total value of the business (including Tampa), in \$ millions?'
+      answer: 167.52
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        \(PV(TV) = 148.06/1.10708^5 = 89.03\); \(V = 78.49 + 89.03 = 167.52\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the newspaper purchase for Berkshire, in \$ millions?'
+      answer: -4.48
+      unit: '$M'
+      tol: 0.15
+      solution: |
+        \(167.52 - 30 - 142 = -4.48\). Slightly negative. At \(g = 0\) the same calculation gives +14.3. The asset
+        purchase alone hinges on the growth assumption, so the deal's case must rest elsewhere: on the loan and the
+        warrants.
+  tags: [terminal-value, negative-growth, sensitivity, buffett]
+
+- id: cases-buffett-10
+  type: group
+  difficulty: 3
+  prompt: |
+    **The term loan from Berkshire's side.** Face value \$400M, 10.5% annual coupon paid quarterly, 8 years,
+    issued at an 11.5% discount to face. Comparable-risk (CCC+) debt yields 10.26% (APR, quarterly compounding).
+    Useful numbers: \(1.02565^{-32} = 0.44466\); the 32-quarter annuity factor at 2.565% is 21.651.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much cash does Berkshire pay out (Media General receive) today, in \$ millions?'
+      answer: 354
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        \(400 \times (1 - 0.115) = 354\). MEG pays interest and principal as if it had received \$400M.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the quarterly interest payment, in \$ millions?'
+      answer: 10.5
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(0.105/4 \times 400 = 10.5\), on the **face** value, not on the \$354M received.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the loan worth at the CCC+ market yield, in \$ millions?'
+      answer: 405.2
+      unit: '$M'
+      tol: '0.3%'
+      solution: |
+        \(PV = 10.5 \times 21.651 + 400 \times 0.44466 = 227.34 + 177.86 = 405.2\).
+        It is worth more than face because its coupon (10.5%) exceeds the quarterly-compounded market yield (10.26%).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the loan to Berkshire, in \$ millions?'
+      answer: 51.2
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        \(405.2 - 354 = +51.2\). Berkshire buys, for \$354M, a claim the market would value at about \$405M.
+    - type: mcq
+      difficulty: 3
+      prompt: 'Approximately what yield (APR, quarterly compounding) does Berkshire earn if MEG pays as promised?'
+      choices:
+        - '10.26%'
+        - '10.5%'
+        - '11.9%'
+        - '12.8%'
+      answer: 3
+      solution: |
+        The yield solves \(354 = \sum_{k=1}^{32} 10.5/(1+q)^k + 400/(1+q)^{32}\): \(q = 3.205\%\) a quarter, i.e.
+        **12.82% APR** (13.45% effective). The coupon (10.5%) understates the return because of the 11.5% discount.
+        11.9% is the trap of adding the discount spread evenly as \(11.5\%/8\) to 10.5% (about 11.9%), which ignores
+        that the coupons are paid on \$400M while only \$354M is invested, and ignores compounding. 10.26% is the
+        market yield, not Berkshire's.
+  source: 'Buffett case Q2'
+  tags: [bond-pricing, ytm, oid, buffett]
+
+- id: cases-buffett-11
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Berkshire receives penny warrants on 4.65 million Media General shares (exercise price \$0.01). Before the
+    announcement, the stock traded at \$3.14. Valuing each warrant at its exercise value, what is the block worth,
+    in \$ millions?
+  answer: 14.55
+  unit: '$M'
+  tol: '0.5%'
+  solution: |
+    \(4.65 \times (3.14 - 0.01) = 14.55\). At the post-announcement \$4.18: \(4.65 \times 4.17 = 19.39\).
+  tags: [warrants, options, buffett]
+
+- id: cases-buffett-12
+  type: tf
+  difficulty: 2
+  prompt: |
+    A penny warrant is a call option so deep in the money that its value is almost exactly the share price minus one
+    cent; volatility and time to expiry hardly matter.
+  answer: true
+  solution: |
+    **True.** With a strike of \$0.01, exercise is essentially certain, so the payoff is \(S_T - 0.01\) in practically
+    every state. A call with a strike near zero is worth about \(S_0 - PV(0.01) \approx S_0\). Its time value is
+    negligible. (Dilution aside, this is "owning the share".)
+  tags: [warrants, options, buffett]
+
+- id: cases-buffett-13
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Pure-play beta for newspapers. Gannett has an equity beta of 2.11 and a debt-to-value ratio of 41%. Assume
+    \(\beta_D = 0\). What is Gannett's asset beta?
+  answer: 1.245
+  unit: ''
+  tol: 0.005
+  solution: |
+    \(\beta_A = \frac{E}{V}\beta_E + \frac{D}{V}\beta_D = 0.59 \times 2.11 + 0 = 1.245\).
+  source: 'Buffett case Exhibit 12; L20 s.32'
+  tags: [levering-beta, pure-play, buffett]
+
+- id: cases-buffett-14
+  type: group
+  difficulty: 3
+  prompt: |
+    **Building the cost of equity from comparables (style of the final review, L20 s.32).** Two pure-play newspaper
+    companies: A.H. Belo (\(\beta_E = 1.49\), D/V = 0%) and Gannett (\(\beta_E = 2.11\), D/V = 41%). Assume
+    \(\beta_D = 0\) and, hypothetically, \(r_f = 2\%\) and a market risk premium of 6%. The target D/V for the
+    newspaper subsidiary is 30%. Its debt is rated A (\(r_D = 2.86\%\)), and the tax rate is 35%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the average asset beta of the two comparables?'
+      answer: 1.367
+      unit: ''
+      tol: 0.005
+      solution: |
+        Belo: \(1.49 \times 1 = 1.49\). Gannett: \(2.11 \times 0.59 = 1.245\). Average \(= 1.367\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Relever to D/V = 30%. What is the equity beta?'
+      answer: 1.953
+      unit: ''
+      tol: 0.01
+      solution: |
+        \(\beta_E = \beta_A (1 + D/E) = 1.367 \times (1 + 0.3/0.7) = 1.367/0.7 = 1.953\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the cost of equity by CAPM, in percent?'
+      answer: 13.72
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(r_E = 2\% + 1.953 \times 6\% = 13.72\%\), close to the case table's 14.5% at 30%.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the WACC, in percent?'
+      answer: 10.16
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(WACC = 0.3 \times 0.65 \times 2.86\% + 0.7 \times 13.72\% = 0.558\% + 9.605\% = 10.16\%\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Why not simply use Media General''s own equity beta (2.29) as the starting point?'
+      choices:
+        - 'Because Media General''s beta is too low.'
+        - 'Because Media General mixes TV and newspapers, and its 84% leverage near distress distorts its beta, so it is not a clean measure of newspaper asset risk.'
+        - 'Because betas cannot be estimated for companies with debt.'
+        - 'Because the CAPM does not apply to acquisitions.'
+      answer: 1
+      solution: |
+        Pure plays isolate the **business risk** of newspapers. MEG is part broadcasting, and at 84% D/V near distress
+        its debt is risky (\(\beta_D > 0\)), so unlevering with \(\beta_D = 0\) gives a meaningless asset beta (about
+        0.37). Betas of levered firms are fine once you unlever them, and the CAPM applies to any project.
+  source: 'L20 s.32 (newspaper beta in the Media General case); Exhibit 12'
+  tags: [levering-beta, pure-play, capm, wacc, buffett]
+
+- id: cases-buffett-15
+  type: tf
+  difficulty: 1
+  prompt: |
+    Exhibit 10's forecast includes the Tampa Tribune, but the purchase excludes it. So to judge the \$142M price,
+    Berkshire should subtract roughly the Tampa Tribune's value (about \$30M) from the DCF value of the forecast.
+  answer: true
+  solution: |
+    **True.** Value what you actually buy. The DCF of Exhibit 10 values all of the papers, Tampa included, so remove
+    Tampa's value (the case's analyst estimate of \$30M is the natural proxy). Forgetting this overstates the NPV by
+    about \$30M.
+  tags: [incremental-cash-flows, buffett]
+
+- id: cases-buffett-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Illustrative deal components for Berkshire (\$M): the newspapers are worth \$186.3M including Tampa (Tampa worth
+    \$30M, excluded), and the price is \$142M. The loan is worth \$405.2M for \$354M paid. The warrants are worth
+    \$14.6M, received for free. What is the NPV of the whole deal for Berkshire, in \$ millions?
+  answer: 80.1
+  unit: '$M'
+  tol: '1%'
+  solution: |
+    \[ (186.3 - 30 - 142) + (405.2 - 354) + 14.6 = 14.3 + 51.2 + 14.6 = 80.1. \]
+    About 80% of the NPV comes from the financing side (the loan and the warrants), hence "financial engineering".
+  tags: [deal-npv, buffett]
+
+- id: cases-buffett-17
+  type: multi
+  difficulty: 2
+  prompt: 'Which of the following help explain how the deal can have a positive NPV for **both** Berkshire and Media General''s shareholders? Select all that apply.'
+  choices:
+    - 'It lets MEG avoid default on the May 25 deadline and the deadweight costs of financial distress.'
+    - 'An NPV gain for one side is always an equal loss for the other, so both cannot gain.'
+    - 'MEG gets financing quickly that it could not obtain elsewhere before the deadline.'
+    - 'Berkshire''s involvement signals that the business is viable, which reassures MEG''s other creditors and advertisers.'
+    - 'The loan''s coupon is below market rates, so Berkshire subsidises MEG.'
+  answer: [0, 2, 3]
+  solution: |
+    Value is **created** when distress costs (legal fees, lost customers, fire sales) are avoided, so the two sides
+    can split a bigger pie. That makes (1) wrong: a deal is zero-sum only if it creates no value. The speed (2) and
+    the certification effect (3) are part of how the costs are avoided. (4) is wrong: the effective yield (about
+    12.8%) is *above* the CCC+ market yield, so MEG pays a high price. The market's verdict: MEG stock +33% on a down
+    day.
+  tags: [distress, deal-npv, buffett]
+
+- id: cases-buffett-18
+  type: tf
+  difficulty: 2
+  prompt: |
+    The CCC+ yield of 10.26% is a *promised* yield on risky debt. Discounting the loan's promised payments at this
+    yield is a consistent way to value it, even though MEG might default.
+  answer: true
+  solution: |
+    **True.** Market yields on risky bonds are computed from **promised** payments, so they already contain a default
+    premium. Discounting promised payments at the promised yield of comparable debt is consistent (the
+    bond-pricing convention). Discounting promised payments at a Treasury rate would ignore default risk. Discounting
+    *expected* payments at the promised yield would double-count it.
+  tags: [default-risk, bond-pricing, buffett]
+
+- id: cases-buffett-19
+  type: open
+  difficulty: 2
+  prompt: |
+    You advise Media General's CEO. In 4–6 sentences: should MEG accept Berkshire's package? Mention what it costs MEG
+    and at least two alternatives.
+  solution: |
+    Credit for:
+    - **Costs to MEG:** the newspapers are sold for \$142M (versus a DCF value of about \$150–160M net of Tampa at
+      \(g = 0\)); the borrowing cost is about 12.8% (above its 11.75% notes, and about \$51M of value transferred to
+      Berkshire); and 19.9% of the equity goes to Berkshire through the warrants (about \$15M).
+    - **The alternative is default by May 25**, with bankruptcy and distress costs, possible loss of the TV business,
+      and equity likely wiped out. Avoiding that is worth more than the costs, and the stock's +33% reaction suggests
+      the market agrees.
+    - **Alternatives:** find another buyer for the papers, sell TV stations, refinance or restructure the bank debt,
+      issue equity, or Chapter 11. All are hard to complete in days and probably worse given MEG's CCC+ credit.
+    - A clear recommendation (typically: accept, perhaps after trying to negotiate the warrant count or the discount).
+  tags: [recommendation, distress, buffett]
+
+- id: cases-buffett-20
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which EBIT should you use in the coverage ratio that determines the rating of the subsidiary's new debt, and why
+    does it matter?
+  choices:
+    - 'It doesn''t matter: every EBIT figure gives the same rating.'
+    - 'The 2012F EBIT (\$14.2M), the first and weakest forecast year, is a conservative choice; using 2016F EBIT (\$30M) would rate every leverage level AAA.'
+    - 'Always use 2011 actual EBIT (\$6.3M), because ratings ignore forecasts.'
+    - 'Use EBITDA, because the guidance table is defined on EBITDA.'
+  answer: 1
+  solution: |
+    The guidance defines coverage as **EBIT / annual interest**. The choice of year changes the answer: with \$14.2M,
+    30% leverage rates A (coverage about 8.9); with \$30M it rates AAA (about 18.8). Rating agencies care about the
+    ability to pay in weak years, so the first forecast year is a defensible, conservative choice. State it either
+    way. 2011 actual EBIT is distorted (a 2.1% margin), and EBITDA is not the table's definition.
+  tags: [credit-rating, buffett]

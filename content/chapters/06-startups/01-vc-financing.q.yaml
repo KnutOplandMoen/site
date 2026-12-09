@@ -1,0 +1,295 @@
+- id: startups-vc-financing-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    According to the survey data in the lecture (L7 s.25), which source do the **most** new US businesses use to finance their start-up?
+  choices:
+    - Venture capital
+    - Bank business loans
+    - Personal or family assets
+    - Crowdfunding
+  answer: 2
+  solution: |
+    **Personal or family assets** (83.1% of firms). Next come credit cards and bank loans (13.5%).
+    Venture capital is used by only about **4.2%** of new businesses, and crowdfunding by 2.2%. VC is a small source of
+    funding overall. Its importance comes from the kind of high-growth firms it backs.
+  source: 'L7 s.25'
+  tags: [vc-market]
+
+- id: startups-vc-financing-02
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** "Because VC-backed firms account for 41% of US public-company market value, venture capital must be the main source of financing for new US businesses."
+  answer: false
+  solution: |
+    **False.** Only about 4% of new businesses use VC. Most rely on personal or family money (83%), credit cards and loans.
+    VC-backed firms are a large share of market value because VCs pick and grow the rare high-growth firms. The
+    statement confuses *how much* funding VC provides with *how important* the firms it funds become.
+  source: 'L7 s.25–26'
+  tags: [vc-market]
+
+- id: startups-vc-financing-03
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** "In a VC fund, the limited partners (LPs) choose and monitor the portfolio companies, and for that reason they can be held legally liable for the fund's actions."
+  answer: false
+  solution: |
+    **False.** It is the **general partners (GPs)**, the VC firm, who pick and manage the investments and who can be
+    legally liable. LPs (pensions, endowments, …) only supply capital. They have **limited liability**: they can lose
+    at most what they invested and are protected from legal actions against the fund.
+  source: 'L7 s.28–29'
+  tags: [fund-structure]
+
+- id: startups-vc-financing-04
+  type: mcq
+  difficulty: 1
+  prompt: |
+    How are the general partners (GPs) of a VC fund compensated, according to the lecture?
+  choices:
+    - A fixed salary paid by the portfolio companies
+    - A management fee plus a percentage of the fund's profits (carried interest)
+    - Interest on the capital they lend to the portfolio companies
+    - Only a share of the management fee paid by the start-ups
+  answer: 1
+  solution: |
+    GPs earn a **management fee** plus a **share of profits, called carried interest**. The carried interest gives
+    them a strong incentive to generate large exits. They do not lend money to the companies. The fund buys equity
+    (usually convertible preferred). The fee is paid by the fund, that is, by the LPs, not by the start-ups.
+  source: 'L7 s.28'
+  tags: [fund-structure]
+
+- id: startups-vc-financing-05
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which of the following are roles of venture capital described in the lecture? Select all that apply.
+  choices:
+    - Provider of risk capital for young businesses
+    - Enabler of innovation (turning ideas and basic science into products)
+    - Provider of managerial competence (active involvement, board seats)
+    - Provider of government-guaranteed loans to small businesses
+    - Market maker that provides liquidity in publicly traded shares
+  answer: [0, 1, 2]
+  solution: |
+    L7 s.27 lists three roles: **risk capital**, **enabler of innovation**, and **managerial competence** (partners are
+    actively engaged and typically take a board seat). Government-guaranteed loans are a separate funding source.
+    VCs invest in *private* firms and do not make markets in public shares.
+  source: 'L7 s.27'
+  tags: [vc-roles]
+
+- id: startups-vc-financing-06
+  type: numeric
+  difficulty: 1
+  prompt: |
+    US VC deal value was $175.6B in 2020 and $358.2B in 2021 (L7 s.31). By what percentage did deal value grow from 2020 to 2021? Answer in percent, to one decimal.
+  answer: 104.0
+  unit: '%'
+  tol: 0.2
+  solution: |
+    \[ \frac{358.2}{175.6} - 1 = 2.040 - 1 = 104.0\% \]
+    Deal value more than doubled during the 2021 boom, then fell sharply in 2022–2023. VC funding is very cyclical.
+  source: 'L7 s.31 data'
+  tags: [vc-market]
+
+- id: startups-vc-financing-07
+  type: numeric
+  difficulty: 1
+  prompt: |
+    US VC deal value fell from $358.2B in 2021 to $168.8B in 2023. What was the percentage change? Answer in percent (negative for a decline), to one decimal.
+  answer: -52.9
+  unit: '%'
+  tol: 0.2
+  solution: |
+    \[ \frac{168.8}{358.2} - 1 = 0.4712 - 1 = -52.9\% \]
+    Deal value roughly halved in two years, then rebounded to $339.4B in 2025, mostly because of AI deals.
+  source: 'L7 s.31 data'
+  tags: [vc-market]
+
+- id: startups-vc-financing-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A VC fund invests $8M in each of 25 start-ups ($200M in total). At exit, 15 return nothing, 6 return 1× their cost, 3 return 4×, and 1 returns 25×. What is the fund's **multiple of invested capital** (total value returned ÷ amount invested)? Answer as a multiple (e.g. 1.50).
+  answer: 1.72
+  unit: 'x'
+  tol: 0.01
+  solution: |
+    Value returned (in $M): \(15 \times 0 + 6 \times 8 + 3 \times 32 + 1 \times 200 = 0 + 48 + 96 + 200 = 344\).
+    \[ \text{Multiple} = \frac{344}{200} = 1.72\times \]
+    Sixty percent of the companies failed, yet the fund still made money, and more than half of the value (200/344 =
+    58%) came from one company. This is the "spectacular winners compensate for failures" pattern.
+  source: 'Original; multiple of invested capital from L7 s.57'
+  tags: [vc-returns]
+
+- id: startups-vc-financing-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A VC firm receives 2,000 business plans a year. Using the lecture's rules of thumb (about 1 plan in 100 gets funded, and about 25% of funded firms achieve a successful exit), how many **successful exits** should the firm expect from one year's plans?
+  answer: 5
+  unit: 'firms'
+  tol: 0.01
+  solution: |
+    Funded: \(2{,}000 \times 1\% = 20\) firms. Successful exits: \(20 \times 25\% = 5\).
+    Equivalently, each plan has a \(0.01 \times 0.25 = 0.25\%\) chance of reaching a successful exit. The funnel is
+    narrow at both ends: hard to enter, harder to exit.
+  source: 'L7 s.33, s.70'
+  tags: [vc-returns]
+
+- id: startups-vc-financing-10
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Among US public companies, firms with prior VC backing are **26%** of the companies but **41%** of total market capitalization (L7 s.26). By what factor is the **average** VC-backed public company larger (in market cap) than the average non-VC-backed public company? Answer as a multiple, to two decimals.
+  answer: 1.98
+  unit: 'x'
+  tol: 0.02
+  solution: |
+    Average size is proportional to (share of market cap) ÷ (share of companies):
+    - VC-backed: \(0.41 / 0.26 = 1.577\)
+    - Non-VC-backed: \(0.59 / 0.74 = 0.797\)
+    \[ \frac{1.577}{0.797} = 1.98\times \]
+    The average VC-backed public firm is about twice as large as the average non-VC-backed one. The common mistake is
+    \(0.41/0.26 = 1.58\), which compares VC-backed firms to the average of *all* firms, not to the non-VC-backed ones.
+  source: 'L7 s.26 data'
+  tags: [vc-market]
+
+- id: startups-vc-financing-11
+  type: group
+  difficulty: 2
+  prompt: |
+    **Oak Hill Ventures Fund III.** LPs commit **$300M** to the fund. So far the GPs have made three drawdowns of $45M, $70M and $35M and invested the money equally in **15 start-ups** ($10M each). Assume the following exit outcomes: 9 companies return nothing, 4 return 2× their cost, 1 returns 5×, and 1 returns 30×.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much committed capital (in $ millions) can the GPs still call from the LPs?'
+      answer: 150
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Drawn so far: \(45 + 70 + 35 = 150\). Uncalled commitment: \(300 - 150 = \$150\text{M}\).
+        Committed money stays with the LPs until a drawdown, which is how the fund avoids holding idle cash.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the multiple of invested capital on the $150M invested? Answer to two decimals.'
+      answer: 2.87
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        Value returned (in $M): \(9 \times 0 + 4 \times 20 + 1 \times 50 + 1 \times 300 = 430\).
+        \[ \text{Multiple} = 430 / 150 = 2.87\times \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What percentage of the total value returned comes from the single best investment? Answer in percent, to one decimal.'
+      answer: 69.8
+      unit: '%'
+      tol: 0.2
+      solution: |
+        \(300 / 430 = 69.8\%\). Without that one company the fund would return \(130/150 = 0.87\times\) and lose
+        money. VCs therefore look for investments that can return many times their cost.
+    - type: tf
+      difficulty: 1
+      prompt: '**True or false?** "Since 60% of the companies returned nothing, the fund must have lost money overall."'
+      answer: false
+      solution: |
+        **False.** VC returns are highly skewed. A few big winners (here a 30× company) can more than make up for many
+        failures, and this fund nearly triples its money. The *share* of failures says little about fund performance.
+  source: 'Original; L7 s.29 (drawdowns), s.33 and L20 s.21 (skewed outcomes)'
+  tags: [fund-structure, vc-returns]
+
+- id: startups-vc-financing-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    You have two VC internship offers. **Fund A** will grow its new fund 80% versus its previous one, has few partners per dollar of capital, and invests across all industries. **Fund B** will grow 10%, is partner-heavy and experienced, and invests only in agriculture start-ups. Based on the evidence summarized in the lecture, which fund is more likely to perform well?
+  choices:
+    - Fund A, because rapid growth signals that LPs believe in it
+    - Fund A, because investing across all industries diversifies its risk
+    - Fund B, because top funds tend to be large, stable, experienced and specialized
+    - Neither; fund characteristics do not predict VC performance
+  answer: 2
+  solution: |
+    L7 s.70: "Top VC funds are **large, stable, experienced and specialized**". Moderate growth, experience and a
+    clear focus predict better results. Fund **B** matches. Rapid fund growth (A) stretches partners across too many
+    deals. Diversifying across industries sacrifices the specialized expertise that predicts performance.
+  source: 'L7 s.62 poll, s.70'
+  tags: [fund-performance]
+
+- id: startups-vc-financing-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "The best-performing VC firms tend to be the ones whose new funds grow the fastest relative to their previous funds."
+  answer: false
+  solution: |
+    **False.** The lecture's evidence is that large size combined with **moderate, stable growth** is associated with
+    higher performance. Experience and specialization also help. Very fast fund growth spreads the partners' limited
+    time and expertise over too many deals.
+  source: 'L7 s.70'
+  tags: [fund-performance]
+
+- id: startups-vc-financing-14
+  type: open
+  difficulty: 2
+  prompt: |
+    VC is used by only about 4% of new businesses and amounts to roughly 0.1–0.2% of US GDP. Explain in 3–4 sentences why economists nevertheless call VC "a critical driver of growth and innovation".
+  solution: |
+    A strong answer mentions:
+    - **Selection.** VCs screen hard (about 1 plan in 100 is funded) and back the rare high-growth, innovative firms.
+      Funding is small in total but goes to the firms that matter most.
+    - **Outcomes.** VC-backed firms are about 26% of US public companies but 41% of market value and **62% of R&D**.
+      They employ about 11% of private-sector workers, and their revenue equals about 21% of GDP.
+    - **More than money.** VCs provide risk capital that banks will not (no collateral, no cash flows), turn ideas into
+      products, and add managerial competence through board seats.
+  source: 'L7 s.25–27'
+  tags: [vc-market, vc-roles]
+
+- id: startups-vc-financing-15
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which sequence best describes how a company's main sources of financing typically evolve over its life cycle, as summarized in the final-review lecture?
+  choices:
+    - IPO → VC → Angel → Debt
+    - Angel → VC → PE → Debt → IPO
+    - Debt → Angel → VC → IPO
+    - VC → Angel → Debt → PE → IPO
+  answer: 1
+  solution: |
+    L20 s.21: **Angel → VC → PE → Debt → IPO**. Angels fund the earliest stage and VCs the risky growth stage. PE and
+    debt come once cash flows are more predictable. Debt comes late because lenders need stable cash flows and
+    collateral, which young start-ups lack.
+  source: 'L20 s.21'
+  tags: [life-cycle]
+
+- id: startups-vc-financing-16
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** "Most VC-backed companies eventually go public through an IPO."
+  answer: false
+  solution: |
+    **False.** Only about **10–15%** go public. About a third are acquired, and most of the rest fail, often quietly.
+    Fewer than half of funded firms achieve a successful exit, and the lecture says closer to 25%.
+  source: 'L7 s.33, s.70'
+  tags: [vc-returns]
+
+- id: startups-vc-financing-17
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In a VC fund, what is a **drawdown**?
+  choices:
+    - The fund's loss in value when a portfolio company fails
+    - The GPs calling part of the capital the LPs have committed, when they need it for an investment
+    - The LPs withdrawing their money early from the fund
+    - The distribution of exit proceeds from the fund to the LPs
+  answer: 1
+  solution: |
+    LPs **commit** capital when the fund is raised but hand it over only when the GPs **draw it down** for a specific
+    investment (L7 s.29, step 3). Choice A is the hedge-fund or portfolio meaning of "drawdown", not the VC meaning.
+    LPs generally cannot withdraw early: VC funds are illiquid, long-horizon commitments.
+  source: 'L7 s.29'
+  tags: [fund-structure]

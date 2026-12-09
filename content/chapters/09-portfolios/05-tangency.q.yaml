@@ -1,0 +1,336 @@
+- id: portfolios-tangency-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A fund has an expected return of 10% and a standard deviation of 16%. The risk-free rate is 2%. What is the
+    fund's Sharpe ratio? Answer to two decimals.
+  answer: 0.5
+  tol: 0.005
+  solution: |
+    \[ SR = \frac{E[r] - r_f}{\sigma} = \frac{10\% - 2\%}{16\%} = 0.50 \]
+    Each percentage point of volatility is rewarded with 0.5 percentage points of expected excess return.
+  source: 'L11 s.92'
+  tags: [sharpe-ratio]
+
+- id: portfolios-tangency-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The risk-free rate is 3%. Which portfolio offers the best risk–return trade-off (highest Sharpe ratio)?
+
+    | Portfolio | \(E[r]\) | \(\sigma\) |
+    |---|---:|---:|
+    | P | 9% | 12% |
+    | Q | 12% | 20% |
+    | R | 15% | 30% |
+    | S | 6% | 5% |
+  choices: ['P', 'Q', 'R', 'S']
+  answer: 3
+  shuffle: false
+  solution: |
+    Sharpe ratios: P \(= 6/12 = 0.50\); Q \(= 9/20 = 0.45\); R \(= 12/30 = 0.40\); **S \(= 3/5 = 0.60\)**.
+    S has the lowest expected return but the best reward per unit of risk. An investor wanting more return should
+    **lever S** (borrow at 3%) rather than buy R: e.g. 300% in S gives 12% expected return with SD 15% < 20% (Q).
+  tags: [sharpe-ratio]
+
+- id: portfolios-tangency-03
+  type: tf
+  difficulty: 1
+  prompt: 'Borrowing at the risk-free rate to invest 150% of your wealth in the tangency portfolio raises your portfolio''s Sharpe ratio.'
+  answer: false
+  solution: |
+    False. With weight \(y\) in \(T\), the excess return is \(y(E[r_T]-r_f)\) and the SD is \(y\sigma_T\), so the
+    Sharpe ratio is unchanged. Leverage moves you **along** the CML; it raises both expected return and risk.
+  source: 'L11 s.92'
+  tags: [sharpe-ratio, leverage]
+
+- id: portfolios-tangency-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The risk-free rate is 4%. The tangency portfolio has \(E[r_T] = 12\%\) and \(\sigma_T = 20\%\). What is the
+    expected return of the portfolio on the capital market line with a standard deviation of 30%? Answer in percent.
+  answer: 16
+  unit: '%'
+  tol: 0.02
+  solution: |
+    CML slope \(= (12 - 4)/20 = 0.4\). \(E[r_p] = 4\% + 0.4 \times 30\% = 16\%\).
+    (This portfolio holds \(30/20 = 150\%\) in \(T\) and borrows 50%.)
+  tags: [cml]
+
+- id: portfolios-tangency-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Same data (\(r_f = 4\%\), \(E[r_T] = 12\%\), \(\sigma_T = 20\%\)). What weight in the tangency portfolio has an
+    SD of 30%, and what weight in the risk-free asset? Enter the **risk-free** weight in percent.
+  answer: -50
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(y = \sigma_p/\sigma_T = 30/20 = 150\%\) in \(T\), so the risk-free weight is \(1 - 1.5 = -50\%\) (borrowing).
+  tags: [cml, leverage]
+
+- id: portfolios-tangency-06
+  type: group
+  difficulty: 2
+  prompt: |
+    The risk-free rate is 5%. The market portfolio M (which is the tangency portfolio) has an expected return of 13%
+    and a standard deviation of 18%. Portfolio Z lies on the capital market line and has an expected return of 15%.
+  source: 'Variant of Recitation "Risk & Returns", Example 2'
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is Z''s weight in the risk-free asset? Answer in percent.'
+      answer: -25
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(15\% = 5\% + y(13\% - 5\%) \Rightarrow y = 10/8 = 125\%\) in M. The risk-free weight is \(-25\%\): Z borrows
+        25% of its value at \(r_f\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Z''s standard deviation? Answer in percent.'
+      answer: 22.5
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma_Z = 1.25 \times 18\% = 22.5\%\). Check: \(5\% + (8/18)(22.5\%) = 15\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the correlation between Z and the market portfolio? Answer as a decimal.'
+      answer: 1
+      tol: 0.001
+      solution: |
+        Z's return is \(1.25\,r_M - 0.25\,r_f\): a scaled market return plus a constant. Its correlation with M is
+        **exactly 1**. Every portfolio on the CML is perfectly correlated with the tangency portfolio.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is Z''s beta with respect to the market?'
+      answer: 1.25
+      tol: 0.005
+      solution: |
+        \(\beta_Z = \Cov(r_Z, r_M)/\sigma_M^2 = 1.25\,\sigma_M^2/\sigma_M^2 = 1.25\). Equivalently, a weighted
+        average: \(1.25 \times 1 + (-0.25) \times 0\).
+  tags: [cml, leverage, correlation]
+
+- id: portfolios-tangency-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    Asset A has an expected return of 10% and an SD of 25%. Portfolio T has an expected return of 8% and the same SD
+    of 25%. These numbers are consistent with T being the tangency portfolio (for some risk-free rate below 8%).
+  answer: false
+  solution: |
+    False. For any \(r_f\), \(SR_A = (10\% - r_f)/25\% > SR_T = (8\% - r_f)/25\%\). The tangency portfolio must have
+    the **highest** Sharpe ratio, and nothing can lie above the CML. (PSet 3-5 Q2 style.)
+  source: 'Style of PSet 3-5 Q2'
+  tags: [sharpe-ratio, cml]
+
+- id: portfolios-tangency-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    The risk-free rate is 3%. Stock A has \(E[r] = 10\%\) and \(\sigma = 40\%\). The tangency portfolio has
+    \(E[r_T] = 11\%\) and \(\sigma_T = 18\%\). These numbers are consistent with each other.
+  answer: true
+  solution: |
+    True. \(SR_A = 7/40 = 0.175 < SR_T = 8/18 = 0.444\). A lies **below** the CML, which is normal for an individual
+    stock: much of its 40% volatility is idiosyncratic risk that earns no reward. (PSet 3-5 Q3 style.)
+  source: 'Style of PSet 3-5 Q3'
+  tags: [sharpe-ratio, cml]
+
+- id: portfolios-tangency-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Investors can borrow and lend at the risk-free rate and agree on all expected returns, variances and covariances.
+    A very cautious investor and a very aggressive investor each choose their optimal portfolio. What differs
+    between their portfolios?
+  choices:
+    - 'The cautious investor holds low-volatility stocks; the aggressive investor holds high-volatility stocks.'
+    - 'Only the split between the risk-free asset and the tangency portfolio; the mix of risky assets is identical.'
+    - 'The cautious investor holds the global minimum-variance portfolio; the aggressive one holds the tangency portfolio.'
+    - 'Nothing: both hold 100% in the tangency portfolio.'
+  answer: 1
+  solution: |
+    **Two-fund separation** (L11 s.90, 92): everyone holds the same risky portfolio \(T\). Risk aversion only
+    determines how much goes into \(T\) versus the risk-free asset. The cautious investor lends (some T-bills); the
+    aggressive one may borrow to hold more than 100% in \(T\).
+    - Holding "safer stocks" puts the investor below the CML.
+    - The GMV portfolio has a lower Sharpe ratio than \(T\). Mixing \(T\) with T-bills gives lower risk with a
+      higher return.
+  tags: [two-fund-separation]
+
+- id: portfolios-tangency-11
+  type: multi
+  difficulty: 2
+  prompt: 'Select **all** true statements about the capital market line (CML).'
+  choices:
+    - 'It starts at the risk-free rate on the vertical axis and passes through the tangency portfolio.'
+    - 'Its slope is the Sharpe ratio of the tangency portfolio, the highest attainable.'
+    - 'Individual stocks typically lie on the CML.'
+    - 'Points beyond the tangency portfolio involve borrowing at the risk-free rate.'
+    - 'Every portfolio on the CML has the same standard deviation.'
+  answer: [0, 1, 3]
+  solution: |
+    - True: the CML combines \(r_f\) and \(T\).
+    - True: slope \(= (E[r_T] - r_f)/\sigma_T\), the maximum Sharpe ratio (L11 s.91).
+    - False: individual stocks carry idiosyncratic risk and lie **below** the CML (L20 s.27).
+    - True: beyond \(T\) the weight in \(T\) exceeds 100%, financed by borrowing.
+    - False: they have the same **Sharpe ratio**, not the same SD.
+  tags: [cml]
+
+- id: portfolios-tangency-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    \(r_f = 3\%\). The tangency portfolio has \(E[r_T] = 10\%\) and \(\sigma_T = 20\%\). An investor with utility
+    \(U = E - \frac{\gamma}{2}\sigma^2\) and \(\gamma = 4\) considers holding 25%, 50%, 75% or 100% of her wealth in
+    \(T\) (the rest in T-bills). Which does she prefer?
+  choices: ['25%', '50%', '75%', '100%']
+  answer: 1
+  shuffle: false
+  solution: |
+    With weight \(y\): \(E = 3\% + 7\%y\), \(\sigma = 20\%y\), \(U = 0.03 + 0.07y - 2(0.2y)^2\).
+    25%: \(0.0475 - 0.005 = 0.0425\); **50%: \(0.065 - 0.02 = 0.045\)**; 75%: \(0.0825 - 0.045 = 0.0375\);
+    100%: \(0.10 - 0.08 = 0.02\). She holds half in \(T\) and half in T-bills.
+  tags: [utility, cml]
+
+- id: portfolios-tangency-13
+  type: group
+  difficulty: 2
+  prompt: |
+    **PSet 3-2 bonus.** Four stocks: A (\(E\) 11%, \(\sigma\) 25%), B (14.5%, 35%), C (9%, 30%), D (11.5%, 32%);
+    \(r_f = 5\%\). Solver finds the tangency portfolio (shorting allowed):
+    \(w_A = 36.75\%\), \(w_B = 42.11\%\), \(w_C = -2.40\%\), \(w_D = 23.54\%\), with \(\sigma_T = 22.93\%\).
+    The equally weighted portfolio has \(E = 11.5\%\) and \(\sigma = 20.97\%\).
+  source: 'PSet 3-2 bonus (weights computed; tangency verified numerically)'
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return of the tangency portfolio? Answer in percent, two decimals.'
+      answer: 12.64
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(0.3675(11) + 0.4211(14.5) - 0.0240(9) + 0.2354(11.5) = 4.04 + 6.11 - 0.22 + 2.71 = 12.64\%\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Sharpe ratio of the tangency portfolio? Answer to three decimals.'
+      answer: 0.333
+      tol: 0.003
+      solution: |
+        \((12.64 - 5)/22.93 = 0.333\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Sharpe ratio of the equally weighted portfolio? Answer to three decimals.'
+      answer: 0.310
+      tol: 0.003
+      solution: |
+        \((11.5 - 5)/20.97 = 0.310 < 0.333\). As it must be, no portfolio beats the tangency portfolio's Sharpe ratio.
+    - type: numeric
+      difficulty: 2
+      prompt: 'An investor wants an SD of 12% using only T-bills and the tangency portfolio. What is her expected return? Answer in percent, two decimals.'
+      answer: 9.00
+      unit: '%'
+      tol: 0.04
+      solution: |
+        \(y = 12/22.93 = 52.3\%\) in \(T\); \(E = 5\% + 0.523(7.64\%) = 9.00\%\). Equivalently,
+        \(5\% + 0.333 \times 12\% = 9.0\%\).
+  tags: [tangency, sharpe-ratio, pset]
+
+- id: portfolios-tangency-14
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Asset 1: \(E = 10\%\), \(\sigma = 15\%\). Asset 2: \(E = 16\%\), \(\sigma = 30\%\). Correlation 0.2;
+    \(r_f = 4\%\). Both assets have a Sharpe ratio of 0.40. What is the Sharpe ratio of a 50/50 portfolio of the two?
+    Answer to three decimals.
+  answer: 0.498
+  tol: 0.003
+  solution: |
+    \(E = 13\%\). \(\sigma^2 = 0.25(0.0225) + 0.25(0.09) + 2(0.25)(0.2)(0.15)(0.30) = 0.005625 + 0.0225 + 0.0045 = 0.032625\),
+    so \(\sigma = 18.06\%\). \(SR = (13 - 4)/18.06 = 0.498\).
+    The mix beats both assets because the excess return is a weighted average while the risk is diversified
+    (\(\rho < 1\)). Diversification raises the attainable Sharpe ratio.
+  tags: [sharpe-ratio, two-asset]
+
+- id: portfolios-tangency-15
+  type: tf
+  difficulty: 2
+  prompt: 'The tangency portfolio is the same as the global minimum-variance portfolio.'
+  answer: false
+  solution: |
+    False. The GMV portfolio minimizes SD. The tangency portfolio maximizes the Sharpe ratio, i.e. the slope from
+    \(r_f\). With a positive risk premium, \(T\) lies **above** the GMV portfolio on the efficient frontier (e.g. in
+    the lesson's example, \(T\) has 64% in asset 1 while the GMV portfolio has about 83%).
+  tags: [tangency, gmv]
+
+- id: portfolios-tangency-16
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain why, when investors can borrow and lend at the risk-free rate, a very risk-averse investor and a very
+    risk-tolerant investor should hold exactly the same portfolio of risky assets.
+  solution: |
+    Model answer:
+    - Any risky portfolio combined with T-bills gives a straight line (CAL) whose slope is that portfolio's Sharpe
+      ratio. A steeper line gives more expected return at every level of risk.
+    - The steepest attainable line is tangent to the efficient frontier at \(T\) (maximum Sharpe ratio): the CML.
+      Every other portfolio is dominated by some point on the CML.
+    - So both investors hold \(T\) as their risky portfolio. They differ only in how far along the CML they go:
+      the risk-averse investor puts part of their wealth in T-bills (lending), and the risk-tolerant one borrows to
+      hold more than 100% in \(T\). This is two-fund separation (L11 s.90–92).
+  tags: [two-fund-separation]
+
+- id: portfolios-tangency-17
+  type: tf
+  difficulty: 3
+  prompt: |
+    If investors could lend at the risk-free rate but **not borrow**, a very risk-tolerant investor might rationally
+    hold a risky portfolio different from the tangency portfolio.
+  answer: true
+  solution: |
+    True. Without borrowing, the CML stops at \(T\). An investor who wants more expected return than \(T\) offers can't
+    lever \(T\), so the best option is to move **up the efficient frontier beyond \(T\)** to a riskier frontier
+    portfolio. Two-fund separation relies on being able to borrow and lend at \(r_f\).
+  tags: [two-fund-separation, tangency]
+
+- id: portfolios-tangency-18
+  type: group
+  difficulty: 2
+  prompt: |
+    \(r_f = 2\%\). The tangency portfolio has \(E[r_T] = 8\%\) and \(\sigma_T = 16\%\). A client wants an expected
+    return of 6%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What weight should the client hold in the tangency portfolio? Answer in percent, two decimals.'
+      answer: 66.67
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(y = (6 - 2)/(8 - 2) = 2/3 = 66.67\%\); 33.33% in T-bills.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the client''s standard deviation? Answer in percent, two decimals.'
+      answer: 10.67
+      unit: '%'
+      tol: 0.04
+      solution: |
+        \(\sigma_p = 0.6667 \times 16\% = 10.67\%\). Check with the CML: \(2\% + (6/16)(10.67\%) = 6\%\).
+  tags: [cml, target-return]
+
+- id: portfolios-tangency-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    If all investors agree on expected returns, variances and covariances and can borrow and lend at the same
+    risk-free rate, the tangency portfolio must be the market portfolio.
+  answer: true
+  solution: |
+    True (L20 s.27). Everyone holds the same risky portfolio \(T\) (in different amounts). Adding up all investors'
+    holdings gives the market, so \(T\)'s weights must equal market weights. That is the starting point of the CAPM.
+  source: 'L20 s.27'
+  tags: [tangency, capm-bridge]

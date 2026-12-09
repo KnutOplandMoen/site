@@ -1,0 +1,283 @@
+title: 'Chapter 3 exam: Stocks, Equity Markets and Valuation'
+minutes: 60
+instructions: |
+  Closed book; calculator and your formula sheet allowed. Show your work: answers without work receive no credit,
+  and partially correct work may receive partial credit. For True/False items, state True or False **and** give a
+  one- or two-sentence explanation. Unless stated otherwise, cash flows arrive at the end of each year, \(t = 0\) is
+  today, and prices are ex-dividend.
+questions:
+  - id: stocks-exam-01
+    type: group
+    prompt: |
+      **Question 1 (24 points): True or False?** Decide whether each statement in bold is true or false, and briefly
+      explain or qualify your answer.
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          **"A company's IPO and a seasoned equity offering (SEO) both raise new money for the company, whereas
+          trading in its shares on the NYSE does not."**
+        answer: true
+        solution: |
+          True. IPOs and SEOs are **primary-market** transactions: the firm sells newly issued shares and receives
+          the proceeds. Trading on an exchange is the **secondary market**, where investors buy and sell existing
+          shares among themselves.
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          **"In bankruptcy, preferred stockholders are paid after common stockholders but before bondholders."**
+        answer: false
+        solution: |
+          False. The order is **bonds first, then preferred, then common**. Preferred stock is senior to common but
+          junior (subordinate) to debt. Common stock is the residual claim.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"Two firms with the same enterprise value must have the same market capitalization."**
+        answer: false
+        solution: |
+          False. Equity = EV + non-operating assets (excess cash) − debt. Firms with the same operations (same EV)
+          but different cash holdings or debt have different equity values. That is why a DCF's EV must be bridged
+          to equity before comparing it with market cap.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"In the Gordon model, the price \(D_1/(r-g)\) rises with \(g\). Therefore a manager who wants to
+          maximize the share price should reinvest more earnings to increase \(g\)."**
+        answer: false
+        solution: |
+          False. \(g\) is not free: raising it requires a higher plowback, which **lowers \(D_1\)**. Combining the
+          two effects, \(P_0 = \frac{ROE - g}{r - g}BV_0\), and more growth raises the price **only if ROE > r**.
+          If ROE < r, reinvesting more lowers the price.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"If a firm's return on equity equals its cost of capital, its share price equals its book value per
+          share, whatever its payout policy."**
+        answer: true
+        solution: |
+          True. With ROE = r, \(P_0 = \frac{ROE - g}{r - g}BV_0 = BV_0\) for every \(g = b \times ROE\).
+          Reinvestment earns exactly the opportunity cost of capital, so it is zero-NPV (the World Granary result).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"In a two-stage dividend discount model, the first-stage growth rate must be lower than the discount
+          rate, otherwise the valuation is meaningless."**
+        answer: false
+        solution: |
+          False. Only the **perpetual** (second-stage) growth rate must be below \(r\), so that the terminal value
+          \(D_{N+1}/(r - g_2)\) is finite. Stage-1 growth lasts only \(N\) years, so its dividends are discounted one
+          by one and can grow faster than \(r\).
+    source: 'Style of Midterm S25/S26 Q1'
+
+  - id: stocks-exam-02
+    type: group
+    prompt: |
+      **Question 2 (24 points): From DCF to share price.** Aurora Grid, a power-transmission company, forecasts free
+      cash flows of **$40 million** in year 1, **$48 million** in year 2 and **$55 million** in year 3. After year 3,
+      FCF is expected to grow at **3%** per year forever. The appropriate discount rate is **9%**.
+
+      Aurora holds **$90 million** of cash, of which **$20 million** is needed for day-to-day operations. It has
+      **$250 million** of debt (market value) and **25 million** shares outstanding. Its shares trade at **$26**.
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Compute the terminal value at the end of year 3. Answer in $ millions.'
+        answer: 944.17
+        unit: '$M'
+        tol: '0.3%'
+        solution: |
+          \[ TV_3 = \frac{FCF_4}{r - g} = \frac{55 \times 1.03}{0.09 - 0.03} = \frac{56.65}{0.06} = \$944.17\text{M} \]
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'Compute Aurora''s enterprise value. Answer in $ millions.'
+        answer: 848.64
+        unit: '$M'
+        tol: '0.3%'
+        solution: |
+          \[ EV = \frac{40}{1.09} + \frac{48}{1.09^2} + \frac{55 + 944.17}{1.09^3} = 36.70 + 40.40 + 771.54 = \$848.64\text{M} \]
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'Compute the market value of Aurora''s equity implied by your DCF. Answer in $ millions.'
+        answer: 668.64
+        unit: '$M'
+        tol: '0.3%'
+        solution: |
+          Excess cash = 90 − 20 = $70M (operating cash is already in the FCFs through working capital).
+          \[ \text{Equity} = 848.64 + 70 - 250 = \$668.64\text{M} \]
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the DCF value per share? Answer in dollars.'
+        answer: 26.75
+        unit: '$'
+        tol: '0.4%'
+        solution: |
+          \(668.64/25 = \$26.75\) per share.
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: 'How does your valuation compare with the market, and what is the correct comparison?'
+        choices:
+          - 'Compare EV ($848.6M) with market cap ($650M): the stock is about 30% undervalued.'
+          - 'Compare DCF equity ($668.6M) with market cap (25M × $26 = $650M): the market price is about 3% below the DCF value, a small gap well within the uncertainty of the forecast.'
+          - 'Compare DCF equity with market cap including all $90M of cash: the stock is overvalued.'
+          - 'No comparison is possible without the firm''s P/E ratio.'
+        answer: 1
+        solution: |
+          Market cap is an **equity** value, so compare it with DCF equity: $650M vs. $668.6M ($26.00 vs. $26.75 per
+          share), a gap of about 3%. Given how sensitive the terminal value is to \(g\) and \(r\), that is no strong
+          signal. Comparing EV with market cap ignores cash and debt. Multiples are not needed for a DCF comparison.
+    source: 'Original; L4 s.28, s.32, s.37; L8 s.10–11'
+
+  - id: stocks-exam-03
+    type: group
+    prompt: |
+      **Question 3 (26 points): Growth, payout and the market's required return.** Beacon Foods expects earnings of
+      **$18 million** next year. Its current book value of equity is **$150 million**, and it has **6 million**
+      shares outstanding (no new shares will be issued). Beacon's ROE is constant, and it plows back **40%** of its
+      earnings every year. Its shares trade at **$40**.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is Beacon''s ROE? Answer in percent.'
+        answer: 12
+        unit: '%'
+        tol: 0.02
+        solution: |
+          Per share: \(EPS_1 = 18/6 = \$3\), \(BV_0 = 150/6 = \$25\). \(ROE = EPS_1/BV_0 = 3/25 = 12\%\).
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'At what rate will Beacon''s dividends grow? Answer in percent.'
+        answer: 4.8
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \(g = b \times ROE = 0.40 \times 12\% = 4.8\%\).
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What dividend per share will Beacon pay next year? Answer in dollars.'
+        answer: 1.8
+        unit: '$'
+        tol: 0.01
+        solution: |
+          \(D_1 = (1 - b) \times EPS_1 = 0.60 \times 3 = \$1.80\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What cost of equity does the market price imply? Answer in percent.'
+        answer: 9.3
+        unit: '%'
+        tol: 0.03
+        solution: |
+          \(r = D_1/P_0 + g = 1.80/40 + 4.8\% = 4.5\% + 4.8\% = 9.3\%\).
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: 'Using this cost of equity, would raising the plowback ratio increase Beacon''s share price?'
+        choices:
+          - 'No, because a higher plowback lowers next year''s dividend.'
+          - 'Yes, because ROE (12%) exceeds the cost of equity (9.3%).'
+          - 'Yes, because faster growth always raises the Gordon price.'
+          - 'No, because ROE (12%) is less than ROE + g.'
+        answer: 1
+        solution: |
+          Growth raises the price **iff ROE > r**. Here 12% > 9.3%, so each retained dollar earns more than
+          shareholders require. The lower dividend is more than offset by faster growth. "Growth always helps" is
+          the wrong reason: it would fail if ROE < r.
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          Suppose Beacon raises its plowback ratio to **60%** (ROE and the cost of equity unchanged). What should its
+          share price be? Answer in dollars.
+        answer: 57.14
+        unit: '$'
+        tol: '0.3%'
+        solution: |
+          New growth \(g = 0.60 \times 12\% = 7.2\%\).
+          \[ P_0 = \frac{ROE - g}{r - g}BV_0 = \frac{0.12 - 0.072}{0.093 - 0.072} \times 25 = \frac{0.048}{0.021} \times 25 = \$57.14 \]
+          (Gordon check: \(D_1 = 0.40 \times 3 = 1.20\), \(1.20/0.021 = 57.14\).) At 40% plowback the same formula
+          gives \(\frac{0.072}{0.045} \times 25 = \$40\), the market price, as it should.
+    source: 'Style of Midterm S25 Q5 and Recitation W5'
+
+  - id: stocks-exam-04
+    type: group
+    prompt: |
+      **Question 4 (26 points): A two-stage growth plan.** Summit Orchards has book value of **$80 per share** and
+      earns a constant ROE of **16%** on current and new investment. Its cost of capital is **12%**. Management plans
+      to grow book value **12%** per year for the next **2 years** and **4%** per year forever after that. Growth is
+      financed only with retained earnings.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What plowback ratio must Summit use in years 1 and 2? Answer in percent.'
+        answer: 75
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(b_1 = g_1/ROE = 12\%/16\% = 75\%\). (From year 3: \(b_2 = 4\%/16\% = 25\%\).)
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the dividend per share in year 2? Answer in dollars.'
+        answer: 3.584
+        unit: '$'
+        tol: 0.01
+        solution: |
+          \(EPS_1 = 0.16 \times 80 = 12.80\), \(D_1 = 0.25 \times 12.80 = 3.20\), \(BV_1 = 80 \times 1.12 = 89.60\).
+          \(EPS_2 = 0.16 \times 89.60 = 14.336\), so \(D_2 = 0.25 \times 14.336 = \$3.584\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the dividend per share in year 3, the first year of 4% growth? Answer in dollars.'
+        answer: 12.04
+        unit: '$'
+        tol: '0.3%'
+        solution: |
+          \(BV_2 = 80 \times 1.12^2 = 100.352\), \(EPS_3 = 0.16 \times 100.352 = 16.056\). The payout rises to
+          \(1 - 0.25 = 75\%\), so \(D_3 = 0.75 \times 16.056 = \$12.04\). The dividend more than triples as the
+          plowback falls.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the expected share price at the end of year 2? Answer in dollars.'
+        answer: 150.53
+        unit: '$'
+        tol: '0.3%'
+        solution: |
+          \(P_2 = D_3/(r - g_2) = 12.042/(0.12 - 0.04) = \$150.53\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the share price today? Answer in dollars.'
+        answer: 125.71
+        unit: '$'
+        tol: '0.3%'
+        solution: |
+          \[ P_0 = \frac{3.20}{1.12} + \frac{3.584 + 150.528}{1.12^2} = 2.857 + 122.857 = \$125.71 \]
+          This is above the no-growth value \(EPS_1/r = 12.80/0.12 = \$106.67\), because ROE > r.
+      - type: tf
+        points: 3
+        difficulty: 2
+        prompt: |
+          **"If Summit's ROE were 12% instead of 16% (cost of capital still 12%), its share price would be $80
+          whatever growth plan it chose."**
+        answer: true
+        solution: |
+          True. With ROE = r, reinvestment is zero-NPV and \(P_0 = \frac{ROE - g}{r - g}BV_0 = BV_0 = \$80\) for any
+          growth path, as in World Granary.
+    source: 'Original; World Granary method (L4 s.52–55, L8 s.24)'

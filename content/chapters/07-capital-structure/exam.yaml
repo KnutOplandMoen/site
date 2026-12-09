@@ -1,0 +1,303 @@
+title: 'Chapter 7 exam: Capital Structure and the WACC'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed (formula sheet permitted, as on the final). Show your reasoning: on the real exam,
+  explanations and set-up earn most of the credit. Question 1 is True/False: state whether each statement is true or false
+  and briefly explain or qualify your answer. Round final answers to 2 decimals unless told otherwise.
+questions:
+  - id: capital-structure-exam-01
+    type: group
+    prompt: |
+      **True or False? Briefly explain.** (6 × 4 points)
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"In a world without taxes or costs of financial distress, a firm that borrows to repurchase shares destroys
+          value for its shareholders, because they will now demand a higher return."**
+        answer: false
+        solution: |
+          False. Under MM, firm value and share price are unchanged by the recapitalization. Shareholders do demand a higher
+          \(r_E\), but only as compensation for the higher risk of their levered equity (MM II). No value is created or
+          destroyed: purely financial transactions do not change the size of the pie.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"If a firm with risk-free debt doubles its debt-to-equity ratio, its equity beta doubles."**
+        answer: false
+        solution: |
+          False. \(\beta_E = \beta_A(1 + D/E)\) is linear in \(D/E\) but not proportional to it. For example, with
+          \(\beta_A = 1\), going from \(D/E = 0.5\) to \(D/E = 1\) raises \(\beta_E\) from 1.5 to 2.0, an increase of 33%,
+          not 100%.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"A diversified conglomerate should evaluate projects in all of its divisions using its company-wide WACC."**
+        answer: false
+        solution: |
+          False. The WACC is the right rate only for cash flows with the same risk as the firm's average business (L20 s.20).
+          Divisions with different systematic risk need their own cost of capital, built from pure-play asset betas
+          relevered at the division's leverage. Using one WACC overinvests in risky divisions and underinvests in safe ones.
+      - type: tf
+        points: 4
+        difficulty: 3
+        prompt: |
+          **"A firm that keeps its debt-to-value ratio constant should discount its interest tax shields at the risk-free rate,
+          because the government always honors the tax deduction."**
+        answer: false
+        solution: |
+          False. With constant \(D/V\), debt and interest are rebalanced as firm value changes, so the tax shields rise and fall
+          with the firm's fortunes and carry its asset risk. They should be discounted at \(r_A\) (L9 s.38). They also depend
+          on the firm having taxable profits.
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          **"A bank with an assets-to-equity ratio of 20 would see its equity wiped out by a 5% decline in the value of its
+          assets, holding the value of its debt fixed."**
+        answer: true
+        solution: |
+          True. Equity is \(1/20 = 5\%\) of assets. A 5% asset loss equals the entire equity cushion. Equivalently, the % change
+          in equity is \(-5\% \times 20 = -100\%\). This is the Lehman logic (30.7× gives a 3.26% cushion).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          **"The tradeoff theory predicts that biotech firms will typically use less debt than electric utilities."**
+        answer: true
+        solution: |
+          True. Biotech firms have volatile cash flows, intangible assets (patents, people) that lose value in distress, and often
+          little taxable income: high expected distress costs and a small tax benefit. Utilities have stable cash flows,
+          tangible collateral and steady taxable profits. The data agree: about 11% vs 43% debt-to-value (L9 s.8).
+
+  - id: capital-structure-exam-02
+    type: group
+    prompt: |
+      **Solstice Robotics: leverage in a Modigliani–Miller world** (26 points). Assume no taxes and no costs of financial distress.
+
+      Solstice is all-equity financed: 30 million shares at $20, so its assets are worth $600M. Its cost of capital is
+      \(r_A = 12\%\). The CFO plans to borrow $240M at the risk-free rate of 4% and use the proceeds to repurchase shares.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What will Solstice''s cost of equity be after the recapitalization? (%)'
+        answer: 17.33
+        unit: '%'
+        tol: 0.03
+        solution: |
+          After the buyback, \(D = 240\) and \(E = 600 - 240 = 360\), so \(D/E = 0.667\).
+          \[ r_E = 12\% + 0.667 \times (12\% - 4\%) = 17.33\% \]
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'How many shares (in millions) will remain outstanding after the repurchase?'
+        answer: 18
+        unit: 'M shares'
+        tol: 0.01
+        solution: |
+          Under MM the share price stays at $20 (firm value is unchanged at $600M). $240M buys 12M shares, leaving 18M shares
+          worth \(18 \times 20 = 360 = E\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          Suppose that next year Solstice's assets return **−10%**. What return do its shareholders earn after the
+          recapitalization? (%)
+        answer: -19.33
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(r_E = r_A + \frac{D}{E}(r_A - r_D) = -10\% + 0.667 \times (-10\% - 4\%) = -19.33\%\).
+          Check: assets \(540\), debt holders \(249.6\), equity \(290.4\), which is \(290.4/360 - 1 = -19.33\%\).
+          Without debt, shareholders would have lost 10%.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: |
+          Solstice (before the recapitalization) considers a new product line. It costs $60M today and pays $90M or $40M next
+          year with equal probability. Its risk is the same as Solstice's existing business. What is its NPV with all-equity
+          financing, in $M?
+        answer: -1.96
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          Expected payoff \(= 0.5(90) + 0.5(40) = 65\). \(\NPV = -60 + 65/1.12 = -60 + 58.04 = -1.96\). Reject.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          An analyst proposes funding the product line with the maximum risk-free debt (repaying $40M next year) plus equity.
+          She then discounts the shareholders' expected payoff at 12%. What NPV does she report, in $M?
+        answer: 0.78
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          Debt raised: \(40/1.04 = 38.46\); equity invests \(60 - 38.46 = 21.54\). Equity receives \(50\) or \(0\), expected 25.
+          Her NPV: \(-21.54 + 25/1.12 = -21.54 + 22.32 = +0.78\). It looks positive, but it is wrong.
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          What is the correct cost of the levered equity in the analyst's financing plan (%, using MM II)? Using it, what is the
+          true NPV to shareholders? Enter the cost of equity.
+        answer: 27.72
+        unit: '%'
+        tol: 0.05
+        solution: |
+          The project is worth \(58.04\) however it is financed, so the levered equity is worth \(E = 58.04 - 38.46 = 19.57\).
+          \[ r_E = 12\% + \frac{38.46}{19.57}(12\% - 4\%) = 12\% + 1.965 \times 8\% = 27.72\% \]
+          (Check: \(25/19.57 - 1 = 27.7\%\).) The true NPV is \(-21.54 + 25/1.2772 = -21.54 + 19.57 = -1.96\), the same as
+          all-equity. The analyst's error is discounting the much riskier levered equity at the unlevered 12%. Financing does
+          not change the project's NPV (L9 s.27–31).
+
+  - id: capital-structure-exam-03
+    type: group
+    prompt: |
+      **Coastal Cold Storage: valuation with the WACC** (26 points).
+
+      A food distributor is considering a refrigerated warehouse. It costs $150M today and will generate EBIT of $18M per year
+      forever. Depreciation exactly equals the maintenance capex each year, and there are no working-capital needs. The tax
+      rate is 25%. The CFO will finance the warehouse with 40% debt and 60% equity, as fractions of its value, and keep that
+      ratio forever. At that leverage, lenders require 6% and shareholders 11.5%.
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'What is the project''s WACC? (%)'
+        answer: 8.7
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \(r_{WACC} = 0.4 \times 6\% \times 0.75 + 0.6 \times 11.5\% = 1.8\% + 6.9\% = 8.7\%\).
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the annual free cash flow on an all-equity basis, in $M?'
+        answer: 13.5
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          \(FCF = (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} - \Delta WC = 0.75 \times 18 + 0 = 13.5\), because depreciation
+          offsets capex. No interest is subtracted: the WACC handles the tax shield.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the NPV of the warehouse using the WACC, in $M?'
+        answer: 5.17
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(V_L = 13.5/0.087 = 155.17\); \(\NPV = 155.17 - 150 = +5.17\). Accept.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What would the NPV be if the warehouse were financed entirely with equity, in $M?'
+        answer: -4.84
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(r_A = 0.4 \times 6\% + 0.6 \times 11.5\% = 9.3\%\). \(V_U = 13.5/0.093 = 145.16\); \(\NPV = -4.84\).
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          Compute the present value of the interest tax shields directly and show that it explains the difference between
+          your two NPVs. Enter PV(ITS) in $M.
+        answer: 10.01
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(D = 0.4 \times 155.17 = 62.07\). Annual ITS \(= 0.25 \times 6\% \times 62.07 = 0.931\). With constant \(D/V\),
+          discount at \(r_A\): \(0.931/0.093 = 10.01\). And \(V_U + PV(\text{ITS}) = 145.16 + 10.01 = 155.17 = V_L\) ✓.
+          The project is positive-NPV only because of the tax benefit of debt.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          The CFO says: **"Since the WACC falls as leverage rises, financing the warehouse with 80% debt would make it even more
+          valuable."** True or false? Explain.
+        answer: false
+        solution: |
+          False, at least not necessarily. The WACC formula ignores the costs of financial distress. At 80% debt the rating
+          would likely fall to junk, \(r_D\) and \(r_E\) would jump, and expected distress costs would grow. By the tradeoff
+          theory, value peaks at an interior leverage and falls beyond it (the "Bankrupt Flower Farm" warning).
+
+  - id: capital-structure-exam-04
+    type: group
+    prompt: |
+      **Helios Grid: a cost of capital for a new business** (24 points).
+
+      Helios, an electric utility with a WACC of 6.5%, plans to enter grid-scale battery storage through a new subsidiary.
+      The subsidiary will be financed with \(D/V = 20\%\) of debt at the risk-free rate of 4% (\(\beta_D = 0\)). The market
+      risk premium is 5% and the tax rate is 21%. Three pure-play battery-storage firms (all with essentially risk-free debt):
+
+      | Comparable | Equity beta | \(D/V\) |
+      |---|---:|---:|
+      | BattA | 1.60 | 30% |
+      | BattB | 1.25 | 0% |
+      | BattC | 2.00 | 40% |
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the asset beta of BattC?'
+        answer: 1.2
+        unit: ''
+        tol: 0.005
+        solution: |
+          \(\beta_A = \frac{E}{V}\beta_E = 0.6 \times 2.00 = 1.20\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the average asset beta of the three comparables?'
+        answer: 1.19
+        unit: ''
+        tol: 0.005
+        solution: |
+          BattA: \(0.7 \times 1.60 = 1.12\); BattB: 1.25; BattC: 1.20. Average \(= 3.57/3 = 1.19\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the subsidiary''s equity beta at its target leverage? (3 decimals)'
+        answer: 1.4875
+        unit: ''
+        tol: 0.004
+        solution: |
+          \(D/E = 0.2/0.8 = 0.25\). \(\beta_E = 1.19 \times 1.25 = 1.4875\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the subsidiary''s cost of equity? (%)'
+        answer: 11.44
+        unit: '%'
+        tol: 0.03
+        solution: |
+          \(r_E = 4\% + 1.4875 \times 5\% = 11.44\%\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the subsidiary''s WACC? (%)'
+        answer: 9.78
+        unit: '%'
+        tol: 0.03
+        solution: |
+          \(0.2 \times 4\% \times 0.79 + 0.8 \times 11.44\% = 0.63\% + 9.15\% = 9.78\%\).
+          Check: \(r_A = 4\% + 1.19 \times 5\% = 9.95\%\), and \(9.95\% - 0.21 \times 4\% \times 0.2 = 9.78\%\) ✓.
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: 'Which discount rate should Helios use for the battery subsidiary''s free cash flows, and why?'
+        choices:
+          - '6.5%, Helios''s own WACC, because Helios guarantees the subsidiary'
+          - '9.78%, because the discount rate must reflect the systematic risk of battery storage, estimated from pure-play comparables at the subsidiary''s own leverage'
+          - '4%, because the subsidiary can borrow at the risk-free rate'
+          - '11.44%, because the shareholders bear all the risk'
+        answer: 1
+        solution: |
+          The cost of capital belongs to the project, not to the parent (L20 s.20, s.32). Helios's 6.5% reflects low-risk
+          regulated utility assets and would overvalue the battery business. Using 4% is the "cheap debt" fallacy. 11.44% is the
+          cost of equity, which belongs with equity cash flows, not with all-equity free cash flows discounted at the WACC.

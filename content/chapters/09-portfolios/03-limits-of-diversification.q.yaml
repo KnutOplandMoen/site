@@ -1,0 +1,376 @@
+- id: portfolios-limits-of-diversification-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    To compute the variance of a portfolio of 50 stocks you need each stock's variance and the covariance of every
+    pair. How many **distinct** covariances must you estimate?
+  answer: 1225
+  tol: 0
+  solution: |
+    The \(50 \times 50\) table has 2,500 cells: 50 variances on the diagonal and 2,450 off-diagonal cells. Each
+    pair appears twice (\(\sigma_{ij} = \sigma_{ji}\)), so there are \(50 \times 49 / 2 = 1{,}225\) distinct
+    covariances. This is why the lecture warns "many terms to estimate" (L11 s.74).
+  source: 'L11 s.74'
+  tags: [n-assets, covariance-table]
+
+- id: portfolios-limits-of-diversification-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Every stock in a universe has a standard deviation of 30%, and every pair has a correlation of 0.2. What is the
+    standard deviation of an equally weighted portfolio of 20 such stocks? Answer in percent, two decimals.
+  answer: 14.70
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(\overline{\Var} = 0.09\), \(\overline{\Cov} = 0.2 \times 0.09 = 0.018\).
+    \[ \sigma_p^2 = \frac{1}{20}(0.09) + \Big(1 - \frac{1}{20}\Big)(0.018) = 0.0045 + 0.0171 = 0.0216, \qquad \sigma_p = 14.70\% \]
+  tags: [equal-weights]
+
+- id: portfolios-limits-of-diversification-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Stocks each have \(\sigma = 35\%\) and pairwise correlation \(\rho = 0.25\). What is the lowest standard
+    deviation an equally weighted portfolio can reach as the number of stocks goes to infinity? Answer in percent.
+  answer: 17.5
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The variance tends to the average covariance \(\rho\sigma^2 = 0.25 \times 0.1225 = 0.030625\), so
+    \(\sigma_p \to \sqrt{0.030625} = 17.5\% = \sigma\sqrt{\rho}\).
+    A common mistake is \(\rho\sigma = 8.75\%\): the **variance** floor is \(\rho\sigma^2\), so the SD floor is
+    \(\sigma\sqrt\rho\).
+  tags: [equal-weights, systematic-risk]
+
+- id: portfolios-limits-of-diversification-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    If you hold enough stocks in equal weights, the risk of your portfolio goes to zero.
+  answer: false
+  solution: |
+    False (unless stocks are uncorrelated). As \(n \to \infty\), \(\sigma_p^2 \to \overline{\Cov}\), the average
+    covariance, which is positive for stocks. This leftover is systematic (market) risk, which cannot be diversified
+    away (L11 s.76–78).
+  source: 'L11 s.76–78'
+  tags: [systematic-risk]
+
+- id: portfolios-limits-of-diversification-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    For a large equally weighted portfolio, the portfolio variance is approximately equal to the average covariance
+    between the stocks in the portfolio.
+  answer: true
+  solution: |
+    True. \(\sigma_p^2 = \frac1n\overline{\Var} + (1-\frac1n)\overline{\Cov}\). The first term vanishes as \(n\)
+    grows, and the second tends to \(\overline{\Cov}\).
+  source: 'L11 s.78'
+  tags: [equal-weights]
+
+- id: portfolios-limits-of-diversification-06
+  type: mcq
+  difficulty: 1
+  prompt: 'Which of the following is a source of **systematic** (non-diversifiable) risk?'
+  choices:
+    - 'A fire destroys one company''s main factory.'
+    - 'A firm''s CEO resigns after a scandal.'
+    - 'A recession lowers demand across the economy.'
+    - 'A biotech firm''s drug fails its clinical trial.'
+  answer: 2
+  solution: |
+    A recession (the business cycle) affects most firms at the same time. It creates positive covariances and
+    survives diversification. The lecture also lists inflation, volatility, credit and liquidity shocks (L11 s.76).
+    The fire, the scandal and the failed trial are firm-specific (idiosyncratic) events that cancel out across a
+    large portfolio.
+  source: 'L11 s.76'
+  tags: [systematic-risk]
+
+- id: portfolios-limits-of-diversification-07
+  type: multi
+  difficulty: 2
+  prompt: 'Select **all** events that are mainly **idiosyncratic** (diversifiable) risk for a stock investor.'
+  choices:
+    - 'A large lawsuit against a single pharmaceutical company.'
+    - 'An unexpected rise in inflation.'
+    - 'A key engineer leaves a small software firm for a competitor.'
+    - 'A sudden tightening of credit conditions across banks.'
+    - 'A mining company discovers an unusually rich ore deposit.'
+  answer: [0, 2, 4]
+  solution: |
+    Lawsuit, departure of an engineer and a lucky discovery are **firm-specific**: across many firms such
+    surprises are unrelated and average out. Inflation and economy-wide credit tightening are **systematic**
+    sources named on L11 s.76. They move many stocks together.
+  tags: [systematic-risk, idiosyncratic-risk]
+
+- id: portfolios-limits-of-diversification-08
+  type: group
+  difficulty: 2
+  prompt: |
+    **Four stocks (PSet 3-2).**
+
+    | Stock | \(E[r]\) | \(\sigma\) |
+    |---|---:|---:|
+    | A | 11% | 25% |
+    | B | 14.5% | 35% |
+    | C | 9% | 30% |
+    | D | 11.5% | 32% |
+
+    Correlations: AB 0.30, AC 0.15, AD 0.40, BC 0.45, BD 0.20, CD 0.25. Consider the **equally weighted**
+    portfolio.
+  source: 'PSet 3-2 Q1–2 (faithful re-statement) + extension'
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return of the equally weighted portfolio? Answer in percent.'
+      answer: 11.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \((11 + 14.5 + 9 + 11.5)/4 = 11.5\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of the equally weighted portfolio? Answer in percent, two decimals.'
+      answer: 20.97
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Variances: 0.0625 + 0.1225 + 0.09 + 0.1024 = 0.3774.
+        Covariances: 0.02625 + 0.01125 + 0.032 + 0.04725 + 0.0224 + 0.024 = 0.16315 (each appears twice).
+        \[ \sigma_p^2 = \frac{1}{16}\big(0.3774 + 2 \times 0.16315\big) = \frac{0.7037}{16} = 0.04398, \quad \sigma_p = 20.97\% \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What fraction of this portfolio''s variance comes from the covariance (off-diagonal) cells? Answer in percent, one decimal.'
+      answer: 46.4
+      unit: '%'
+      tol: 0.2
+      solution: |
+        Off-diagonal sum: \(2 \times 0.16315 / 16 = 0.020394\). Total: 0.043981.
+        Share \(= 0.3263/0.7037 = 46.4\%\). Even with only 4 stocks, covariances already account for almost half
+        the variance. With hundreds of stocks they account for nearly all of it.
+  tags: [n-assets, equal-weights, pset]
+
+- id: portfolios-limits-of-diversification-09
+  type: group
+  difficulty: 2
+  prompt: |
+    A portfolio holds 40% in asset 1, 40% in asset 2 and 20% in asset 3.
+
+    | Asset | \(E[r]\) | \(\sigma\) |
+    |---|---:|---:|
+    | 1 | 6% | 15% |
+    | 2 | 10% | 25% |
+    | 3 | 14% | 35% |
+
+    Correlations: \(\rho_{12} = 0.3\), \(\rho_{13} = 0.1\), \(\rho_{23} = -0.2\).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return of the portfolio? Answer in percent.'
+      answer: 9.2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(0.4(6\%) + 0.4(10\%) + 0.2(14\%) = 2.4\% + 4.0\% + 2.8\% = 9.2\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of the portfolio? Answer in percent, two decimals.'
+      answer: 14.19
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Diagonal: \(0.16(0.0225) = 0.0036\); \(0.16(0.0625) = 0.0100\); \(0.04(0.1225) = 0.0049\).
+        Off-diagonal (each counted twice):
+        \(w_1w_2\sigma_{12} = 0.16(0.3)(0.15)(0.25) = 0.0018\);
+        \(w_1w_3\sigma_{13} = 0.08(0.1)(0.15)(0.35) = 0.00042\);
+        \(w_2w_3\sigma_{23} = 0.08(-0.2)(0.25)(0.35) = -0.0014\).
+        \[ \sigma_p^2 = 0.0036 + 0.0100 + 0.0049 + 2(0.0018 + 0.00042 - 0.0014) = 0.0185 + 0.00164 = 0.02014 \]
+        \(\sigma_p = 14.19\%\). That is below the SD of the safest asset (15%), with a higher expected return (9.2% vs 6%).
+        The negative correlation between assets 2 and 3 helps.
+    - type: mcq
+      difficulty: 1
+      prompt: 'How many cells does the weighted covariance table of this 3-asset portfolio have, and how many distinct covariances?'
+      choices:
+        - '9 cells; 3 distinct covariances'
+        - '6 cells; 3 distinct covariances'
+        - '9 cells; 6 distinct covariances'
+        - '3 cells; 3 distinct covariances'
+      answer: 0
+      solution: |
+        \(3 \times 3 = 9\) cells: 3 variances on the diagonal and 6 off-diagonal cells, which are 3 distinct
+        covariances (\(\sigma_{12}, \sigma_{13}, \sigma_{23}\)), each appearing twice (L11 s.86).
+  source: 'Like L11 s.86'
+  tags: [n-assets, covariance-table]
+
+- id: portfolios-limits-of-diversification-10
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In a stock universe the average variance is 0.16 and the average covariance between different stocks is 0.03.
+    What is the standard deviation of an equally weighted portfolio of 25 stocks? Answer in percent, two decimals.
+  answer: 18.76
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \[ \sigma_p^2 = \frac{1}{25}(0.16) + \Big(1 - \frac{1}{25}\Big)(0.03) = 0.0064 + 0.0288 = 0.0352, \qquad \sigma_p = 18.76\% \]
+    A single stock has \(\sigma = 40\%\); the floor is \(\sqrt{0.03} = 17.32\%\).
+  tags: [equal-weights]
+
+- id: portfolios-limits-of-diversification-11
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Each stock has \(\sigma = 40\%\) and every pair has \(\rho = 0.25\). What is the **smallest** number of stocks an
+    equally weighted portfolio needs so that its standard deviation is at most 22%?
+  answer: 15
+  tol: 0
+  solution: |
+    \[ \sigma_p^2 = 0.16\Big[\frac1n + \Big(1-\frac1n\Big)0.25\Big] = 0.04 + \frac{0.12}{n} \le 0.22^2 = 0.0484 \]
+    \(\Rightarrow 0.12/n \le 0.0084 \Rightarrow n \ge 14.29\), so **15 stocks**.
+    Check: \(n = 14\) gives 22.04% and \(n = 15\) gives 21.91%. The floor itself is \(\sigma\sqrt\rho = 20\%\).
+  tags: [equal-weights]
+
+- id: portfolios-limits-of-diversification-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    For stocks in a market, the average variance is 0.09 and the average covariance is 0.027. Roughly what fraction
+    of a typical single stock's variance can be eliminated by holding a very large equally weighted portfolio?
+    Answer in percent.
+  answer: 70
+  unit: '%'
+  tol: 0.5
+  solution: |
+    Remaining variance \(\approx \overline{\Cov} = 0.027\). Eliminated share \(= 1 - 0.027/0.09 = 1 - 0.30 = 70\%\).
+    That 70% is idiosyncratic risk; the remaining 30% is systematic.
+  tags: [idiosyncratic-risk, systematic-risk]
+
+- id: portfolios-limits-of-diversification-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    In a portfolio of several hundred stocks, the portfolio's variance is driven mainly by the variances of the
+    individual stocks.
+  answer: false
+  solution: |
+    False. There are \(n\) variance cells but \(n^2 - n\) covariance cells, and each variance cell is scaled by
+    \(1/n^2\). For large \(n\) the variance terms contribute \(\frac1n\overline{\Var} \approx 0\), and the
+    portfolio's variance is essentially the average **covariance**.
+  tags: [n-assets]
+
+- id: portfolios-limits-of-diversification-14
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain the difference between systematic and idiosyncratic risk, give one example of each, and explain why only
+    one of them remains in a well-diversified portfolio.
+  solution: |
+    Model answer:
+    - **Idiosyncratic** (firm-specific, diversifiable): affects one firm, e.g. a factory fire or a failed product.
+      Such shocks are unrelated across firms. With weights \(1/n\), each one's effect shrinks, and good and bad
+      surprises cancel (the \(\frac1n\overline{\Var}\) term goes to 0).
+    - **Systematic** (market, common, non-diversifiable): hits many firms at once, e.g. a recession, an inflation
+      shock, a credit crunch, a liquidity or volatility shock. It creates positive covariances, and the portfolio
+      variance converges to the **average covariance**.
+    - Implication: since idiosyncratic risk can be removed for free, investors should not be compensated for it.
+      Only systematic risk earns a premium (the basis of the CAPM).
+  tags: [systematic-risk, idiosyncratic-risk]
+
+- id: portfolios-limits-of-diversification-15
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Portfolio A holds 100 stocks from a single industry (average pairwise correlation 0.6). Portfolio B holds 100
+    stocks from many industries (average pairwise correlation 0.2). All stocks have the same SD, and both portfolios
+    are equally weighted. Which statement is correct?
+  choices:
+    - 'Both have about the same risk: with 100 stocks, all diversifiable risk is gone in both.'
+    - 'B is considerably less risky, because its average covariance is lower.'
+    - 'A is less risky, because similar stocks hedge each other.'
+    - 'Their risk differs only because of the variance term \(\frac1n\overline{\Var}\).'
+  answer: 1
+  solution: |
+    With 100 stocks both portfolios are close to their floors, \(\sigma\sqrt{\rho}\): \(\sigma\sqrt{0.6} = 0.77\sigma\)
+    for A versus \(\sigma\sqrt{0.2} = 0.45\sigma\) for B. The floor is set by the **average covariance**, so B is far
+    less risky.
+    - "Same risk" confuses "no idiosyncratic risk left" with "same systematic risk".
+    - Highly correlated stocks move together, so they do not hedge each other.
+    - The variance term is tiny (\(1/100\)) and the same for both.
+  tags: [systematic-risk, equal-weights]
+
+- id: portfolios-limits-of-diversification-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    International diversification is more effective today than in the 1980s, because global markets have become
+    more integrated.
+  answer: false
+  solution: |
+    False. Integration means markets share the same shocks, so correlations have **risen**: international bond
+    market correlations were near 0 before 1985 and are about 0.7 today, and international stock correlations are
+    about 0.6–0.8 (L11 s.79). Higher correlations mean a higher floor and a smaller diversification benefit.
+  source: 'L11 s.79'
+  tags: [international]
+
+- id: portfolios-limits-of-diversification-17
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Two stocks each have \(\sigma = 30\%\) and their correlation is 0.4. You switch from holding only one of them to
+    holding both in equal weights. What is the new portfolio SD? Answer in percent, two decimals.
+  answer: 25.10
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \[ \sigma_p^2 = 0.09\Big[\frac12 + \frac12(0.4)\Big] = 0.09 \times 0.7 = 0.063, \qquad \sigma_p = 25.10\% \]
+    Going from 1 to 2 stocks cuts the SD from 30% to 25.1%, the largest single step on the way to the floor of
+    \(30\%\sqrt{0.4} = 18.97\%\).
+  tags: [equal-weights]
+
+- id: portfolios-limits-of-diversification-18
+  type: tf
+  difficulty: 2
+  prompt: |
+    When all stocks have the same SD and the same positive pairwise correlation \(\rho < 1\), each additional stock
+    added to an equally weighted portfolio reduces the portfolio's variance, but by less and less.
+  answer: true
+  solution: |
+    True. \(\sigma_p^2 = \sigma^2\rho + \sigma^2(1-\rho)/n\) decreases in \(n\), and the reduction from \(n\) to
+    \(n+1\), \(\sigma^2(1-\rho)\big(\frac1n - \frac1{n+1}\big)\), shrinks as \(n\) grows. That is the levelling-off
+    curve of L11 s.76.
+  tags: [equal-weights]
+
+- id: portfolios-limits-of-diversification-19
+  type: group
+  difficulty: 2
+  prompt: |
+    A typical stock has an SD of 50%, and the average correlation between stocks is 0.2. Consider equally weighted
+    portfolios of identical such stocks.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'SD of an equally weighted portfolio of 10 stocks? Answer in percent, two decimals.'
+      answer: 26.46
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma_p^2 = 0.25[0.1 + 0.9(0.2)] = 0.25 \times 0.28 = 0.07\); \(\sigma_p = 26.46\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'SD as the number of stocks goes to infinity? Answer in percent, two decimals.'
+      answer: 22.36
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma_p^2 \to \rho\sigma^2 = 0.2 \times 0.25 = 0.05\); \(\sigma_p \to 22.36\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What percentage of a single stock''s variance is systematic (cannot be diversified away)? Answer in percent.'
+      answer: 20
+      unit: '%'
+      tol: 0.5
+      solution: |
+        Systematic share \(= \overline{\Cov}/\overline{\Var} = \rho\sigma^2/\sigma^2 = \rho = 20\%\). The other 80% is
+        idiosyncratic. Notice that 80% of the **variance** goes away, but the **SD** only falls from 50% to 22.4% (55%).
+  tags: [equal-weights, systematic-risk]

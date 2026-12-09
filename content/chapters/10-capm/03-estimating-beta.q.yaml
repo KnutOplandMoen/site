@@ -1,0 +1,350 @@
+- id: capm-estimating-beta-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    You are implementing the CAPM to estimate a firm's cost of equity today. Which combination of inputs follows the lecture's convention?
+  choices:
+    - Risk-free rate = average T-bill yield over the last 100 years; MRP = average S&P 500 excess return over the last 100 years.
+    - Risk-free rate = today's T-bill yield; MRP = long-run historical average excess return of the S&P 500 over T-bills.
+    - Risk-free rate = today's T-bill yield; MRP = last year's S&P 500 return minus today's T-bill yield.
+    - Risk-free rate = the stock's own lowest historical return; MRP = the stock's average return.
+  answer: 1
+  solution: |
+    \(r_f\) should be the **current** opportunity cost of riskless money: today's T-bill yield (the lecture uses the 1-month T-bill annualized, 3.7%). The MRP is not observable, so we estimate it from a **long history** (S&P 500 minus T-bills 1926–2024 ≈ 8.44%). A historical average \(r_f\) (A) is stale. One year of market returns (C) is far too noisy to estimate an expected premium. (D) is meaningless.
+  source: 'L13–14 s.28–29, s.36'
+  tags: [capm-inputs]
+
+- id: capm-estimating-beta-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Monthly excess returns (in %) over five months:
+
+    | Month | 1 | 2 | 3 | 4 | 5 |
+    |---|---:|---:|---:|---:|---:|
+    | Market | 3 | −1 | 2 | −4 | 5 |
+    | Stock | 1.5 | −1.5 | 2.5 | −3.5 | 3.5 |
+
+    Estimate the stock's beta by OLS. (2 decimals)
+  answer: 0.8
+  tol: 0.005
+  solution: |
+    Means: market \(= 5/5 = 1.0\), stock \(= 2.5/5 = 0.5\).
+    Deviations: market \(2, -2, 1, -5, 4\); stock \(1, -2, 2, -4, 3\).
+    \[ \hat\beta = \frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2} = \frac{2 + 4 + 2 + 20 + 12}{4 + 4 + 1 + 25 + 16} = \frac{40}{50} = 0.80. \]
+  source: 'Like L13–14 s.33'
+  tags: [regression, beta]
+
+- id: capm-estimating-beta-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stock has a beta of 1.2 and a total return volatility of 40%. The market's volatility is 20%. What is the volatility of the stock's idiosyncratic return? Answer in percent.
+  answer: 32
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \[ \sigma_\varepsilon = \sqrt{\sigma_i^2 - \beta^2\sigma_m^2} = \sqrt{0.16 - 1.44 \times 0.04} = \sqrt{0.16 - 0.0576} = \sqrt{0.1024} = 32\%. \]
+    Subtracting volatilities (\(40\% - 1.2 \times 20\% = 16\%\)) is the classic mistake. The decomposition works for **variances**.
+  source: 'Like PSet 3-4 Q2'
+  tags: [variance-decomposition]
+
+- id: capm-estimating-beta-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    A stock's regression over the last five years shows a positive and large alpha. According to the CAPM, the stock is therefore underpriced and a good buy.
+  answer: false
+  solution: |
+    False, or at least not necessarily. An estimated alpha can be **small-sample noise** or the result of a **poor market proxy** (S&P 500 ≠ entire market). **Past alpha may not predict future alpha**, and the CAPM is about expected *future* returns. The alpha may be **compensation for other systematic risks** the CAPM misses. Only the remaining possibility is genuine mispricing (L13–14 s.39).
+  source: 'L13–14 s.39'
+  tags: [alpha]
+
+- id: capm-estimating-beta-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Yahoo Finance reports Tesla's beta (5Y monthly) as 1.91. Using the lecture's inputs, \(r_f = 3.7\%\) and a market risk premium of 8.44%, what is Tesla's CAPM cost of equity? Answer in percent.
+  answer: 19.82
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(3.7\% + 1.91 \times 8.44\% = 3.7\% + 16.12\% = 19.82\%\).
+  source: 'L13–14 s.30, s.36 inputs'
+  tags: [capm, cost-of-equity]
+
+- id: capm-estimating-beta-06
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A regression gives a stock a beta of 1.25. The current 1-month T-bill yield is 4.2% (annualized), and the historical market risk premium is 8.44%. What is the stock's CAPM expected return? Answer in percent.
+  answer: 14.75
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(4.2\% + 1.25 \times 8.44\% = 4.2\% + 10.55\% = 14.75\%\).
+  source: 'Like L13–14 s.37 (Apple)'
+  tags: [capm, cost-of-equity]
+
+- id: capm-estimating-beta-07
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In Excel, column A holds 60 monthly returns of a stock and column B the S&P 500 returns for the same months. Which formula gives the stock's beta?
+  choices:
+    - '=SLOPE(B1:B60, A1:A60)'
+    - '=SLOPE(A1:A60, B1:B60)'
+    - '=INTERCEPT(A1:A60, B1:B60)'
+    - '=CORREL(A1:A60, B1:B60)'
+  answer: 1
+  solution: |
+    `SLOPE(y, x)` takes the **dependent variable first**. We regress the stock (y, column A) on the market (x, column B), so `=SLOPE(A1:A60, B1:B60)`. Reversing the arguments (A) gives \(\Cov/\Var(\text{stock})\). `INTERCEPT` gives alpha, and `CORREL` gives \(\rho\), which equals beta only if the two volatilities are equal.
+  source: 'L13–14 s.33'
+  tags: [regression, excel]
+
+- id: capm-estimating-beta-08
+  type: group
+  difficulty: 2
+  prompt: |
+    Four months of excess returns (in % per month):
+
+    | Month | 1 | 2 | 3 | 4 |
+    |---|---:|---:|---:|---:|
+    | Market excess return | 3 | −1 | 5 | −3 |
+    | Stock excess return | 3 | 2 | 5 | −2 |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Estimate the stock''s beta by OLS. (2 decimals)'
+      answer: 0.75
+      tol: 0.005
+      solution: |
+        Means: market \(4/4 = 1.0\), stock \(8/4 = 2.0\). Deviations: market \(2, -2, 4, -4\); stock \(1, 0, 3, -4\).
+        \[ \hat\beta = \frac{2 + 0 + 12 + 16}{4 + 4 + 16 + 16} = \frac{30}{40} = 0.75. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'Estimate the stock''s alpha (intercept), in % per month.'
+      answer: 1.25
+      unit: '%'
+      tol: 0.01
+      solution: |
+        \(\hat\alpha = \bar y - \hat\beta\bar x = 2.0\% - 0.75 \times 1.0\% = 1.25\%\) per month.
+    - type: numeric
+      difficulty: 1
+      prompt: 'Using \(r_f = 3.5\%\) and a market risk premium of 7% (annual), what is the stock''s CAPM cost of equity? Answer in percent.'
+      answer: 8.75
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(3.5\% + 0.75 \times 7\% = 8.75\%\). Only beta enters the CAPM required return.
+    - type: tf
+      difficulty: 2
+      prompt: 'True or false: to be conservative, the analyst should add the estimated alpha (1.25% × 12 = 15% per year) to the CAPM cost of equity.'
+      answer: false
+      solution: |
+        False. The required return compensates for systematic risk only: \(r_f + \beta\,\text{MRP}\). A historical alpha is not a risk premium. It is noise (from four observations!), a missing factor, or temporary mispricing. The CAPM says the *expected* alpha is zero.
+  source: 'Original; regression by hand'
+  tags: [regression, alpha]
+
+- id: capm-estimating-beta-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Over a sample period, a stock's average monthly excess return was 1.2% and the market's average monthly excess return was 0.8%. The estimated beta is 1.1. What is the estimated alpha, in % per month?
+  answer: 0.32
+  unit: '%'
+  tol: 0.005
+  solution: |
+    \(\hat\alpha = (\bar r_i - \bar r_f) - \hat\beta(\bar r_m - \bar r_f) = 1.2\% - 1.1 \times 0.8\% = 1.2\% - 0.88\% = 0.32\%\) per month.
+  source: 'L13–14 s.33 formula'
+  tags: [alpha, regression]
+
+- id: capm-estimating-beta-10
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stock has a beta of 1.17 and an annual volatility of 28%. The market's volatility is 15%. What fraction of the stock's total variance is systematic (the regression \(R^2\))? Answer in percent.
+  answer: 39.3
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \[ R^2 = \frac{\beta^2\sigma_m^2}{\sigma_i^2} = \frac{1.17^2 \times 0.0225}{0.0784} = \frac{0.0308}{0.0784} = 39.3\%. \]
+    About 61% of this stock's variance is idiosyncratic, which is typical for a single stock.
+  source: 'L13–14 s.38'
+  tags: [r-squared, variance-decomposition]
+
+- id: capm-estimating-beta-11
+  type: tf
+  difficulty: 2
+  prompt: |
+    In a CAPM regression estimated by OLS, the residuals are uncorrelated with the market's return by construction, so total variance equals systematic variance plus residual variance.
+  answer: true
+  solution: |
+    True. OLS chooses the slope so that \(\Cov(\varepsilon, r_m) = 0\) (and the intercept so that the mean residual is zero). Then \(\Var(r_i) = \beta^2\Var(r_m) + \Var(\varepsilon)\) with no cross term (s.38). This is also why the s.34 exercise finds zero correlation between Apple's systematic component and its residuals.
+  source: 'L13–14 s.34, s.38'
+  tags: [variance-decomposition, regression]
+
+- id: capm-estimating-beta-12
+  type: multi
+  difficulty: 2
+  prompt: |
+    A fund's CAPM regression shows a positive alpha. Which of the following are possible explanations according to the lecture? (Select all that apply.)
+  choices:
+    - Small-sample noise
+    - The S&P 500 is a poor proxy for the true market portfolio
+    - The alpha is compensation for systematic risks other than market risk
+    - The CAPM rewards idiosyncratic risk, and the fund holds a lot of it
+    - Genuine mispricing that the fund exploited
+  answer: [0, 1, 2, 4]
+  solution: |
+    The lecture's list (s.39): noise / poor market proxy, past alpha ≠ future alpha, compensation for other risks, or mispricing. Option 4 contradicts the CAPM itself: idiosyncratic risk is diversifiable and earns **no** premium.
+  source: 'L13–14 s.39'
+  tags: [alpha]
+
+- id: capm-estimating-beta-13
+  type: tf
+  difficulty: 1
+  prompt: |
+    Apple's beta estimated from 10 years of monthly returns (1.17) and Yahoo Finance's 5-year monthly beta (1.11) should be identical. The difference shows that one of them is a mistake.
+  answer: false
+  solution: |
+    False. Both are regression estimates over **different windows** (10 vs 5 years), so they use different data and naturally differ. Beta estimates carry sampling error (Apple's 95% CI is [0.91, 1.41]), and true betas can drift over time.
+  source: 'L13–14 s.35'
+  tags: [beta-estimation]
+
+- id: capm-estimating-beta-14
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Zoom's regression beta was 1.71 (Apr 2019 – Feb 2020), −0.34 (Mar – Apr 2020) and 0.74 (Oct 2020 – Sep 2021). Which approach to Zoom's beta for a long-term cost of capital best matches the lecture's advice?
+  choices:
+    - Use −0.34, the most recent crisis estimate, because it captures Zoom's insurance value.
+    - Average the three numbers, giving about 0.70, and stop there.
+    - Use 3–5 years of weekly or monthly data and sanity-check the result against sector (comparable-firm) betas and the economics of the business.
+    - Use daily data from the most recent month to be as up-to-date as possible.
+  answer: 2
+  solution: |
+    The professor's annotation: "Best practices: 3–5 years sample period, weekly/monthly frequency" and "add economics (look at sector beta, etc.)". The two-month crash window is dominated by a one-off event and is not a forecast. Mechanically averaging regimes or using a very short recent window ignores both points.
+  source: 'L13–14 s.40'
+  tags: [beta-estimation]
+
+- id: capm-estimating-beta-15
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Using five years of monthly data, the covariance between a stock's excess returns and the market's excess returns is 0.0018, and the variance of the market's excess returns is 0.0012. What is the estimated beta? (2 decimals)
+  answer: 1.5
+  tol: 0.005
+  solution: |
+    \(\hat\beta = 0.0018/0.0012 = 1.50\).
+  tags: [beta, regression]
+
+- id: capm-estimating-beta-16
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Monthly data: a stock's return volatility is 9%, the S&P 500's is 4.5%, and their correlation is 0.55. What is the stock's beta? (2 decimals)
+  answer: 1.1
+  tol: 0.005
+  solution: |
+    \(\beta = \rho\,\sigma_i/\sigma_m = 0.55 \times 9/4.5 = 1.10\). The frequency does not matter, as long as both volatilities use the same one.
+  tags: [beta]
+
+- id: capm-estimating-beta-17
+  type: open
+  difficulty: 3
+  prompt: |
+    In early 2022 you must choose a beta for Zoom to compute its cost of equity for the next five years. The lecture shows Zoom's regression betas of 1.71 (pre-COVID), −0.34 (Mar–Apr 2020) and 0.74 (Oct 2020 – Sep 2021). What would you do, and why?
+  solution: |
+    Model answer (points for):
+    - Recognize that **betas are unstable and estimates are noisy**. The −0.34 crash estimate comes from about two months dominated by a unique event (Zoom up as the market collapsed), so it is not a forecast of future comovement.
+    - Follow best practice: estimate with **3–5 years of weekly or monthly** returns rather than a short, regime-specific window. Consider whether the pre-COVID business is still representative.
+    - **Add economics:** compare with the **sector/industry beta** of comparable software or communication firms (pure plays), unlevered and relevered if capital structures differ.
+    - The CAPM is about **future** expected returns. Choose a beta that reflects Zoom's expected future exposure to the market (plausibly between about 0.7 and 1.7, probably near the industry beta), then compute \(r_E = r_f + \beta \times \text{MRP}\).
+  source: 'L13–14 s.40'
+  tags: [beta-estimation]
+
+- id: capm-estimating-beta-18
+  type: tf
+  difficulty: 1
+  prompt: |
+    A regression of a well-diversified mutual fund's returns on the S&P 500 typically has an \(R^2\) close to 1, while a single stock's regression typically has a much lower \(R^2\).
+  answer: true
+  solution: |
+    True. \(R^2\) is the systematic share of variance. Diversification removes idiosyncratic risk, so a well-diversified portfolio's variance is almost all systematic (\(R^2 \approx 1\)). Single stocks carry lots of firm-specific risk (low \(R^2\)) (s.38).
+  source: 'L13–14 s.38'
+  tags: [r-squared]
+
+- id: capm-estimating-beta-19
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock has volatility 30% and beta 0.9. The market's volatility is 15%. What percentage of the stock's variance is systematic? Answer in percent.
+  answer: 20.25
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Systematic variance \(= 0.9^2 \times 0.15^2 = 0.81 \times 0.0225 = 0.018225\). Total variance \(= 0.09\). Share \(= 0.018225/0.09 = 20.25\%\).
+  tags: [variance-decomposition, r-squared]
+
+- id: capm-estimating-beta-20
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Apple's regression (10 years of monthly data) gives \(\hat\alpha = 0.95\%\) per month with a 95% confidence interval of [−0.2%, 2.0%], and \(\hat\beta = 1.17\) with a 95% CI of [0.91, 1.41]. Which conclusion is right?
+  choices:
+    - Apple earned a statistically significant free lunch of about 11% per year, so the CAPM is rejected for Apple.
+    - The alpha is not statistically different from zero, so this regression gives no clear evidence against the CAPM. The beta is significantly positive but measured with considerable uncertainty.
+    - Since the beta interval includes 1, Apple's beta must be exactly 1.
+    - The intervals show the regression was run incorrectly, because an estimate cannot have a range.
+  answer: 1
+  solution: |
+    The alpha interval contains 0, so we cannot reject \(\alpha = 0\) (the annotation underlines exactly this). The beta interval excludes 0 but is wide (0.91–1.41). Use 1.17 as the best estimate while knowing it is noisy. "Includes 1" does not mean "equals 1" (C), and every estimate has sampling uncertainty (D).
+  source: 'L13–14 s.35'
+  tags: [regression, alpha]
+
+- id: capm-estimating-beta-21
+  type: group
+  difficulty: 3
+  prompt: |
+    Stock XYZ has a beta of 1.4, an expected return of 10.5% per year and a return volatility of 45%. The risk-free rate is 2.5%, the expected return on the market is 8.5% and the market's volatility is 18%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is XYZ''s CAPM alpha? Answer in percent.'
+      answer: -0.4
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Required: \(2.5\% + 1.4 \times (8.5\% - 2.5\%) = 2.5\% + 8.4\% = 10.9\%\). \(\alpha = 10.5\% - 10.9\% = -0.40\%\). XYZ lies slightly below the SML.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the volatility of XYZ''s idiosyncratic return? Answer in percent.'
+      answer: 37.28
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Systematic variance \(= 1.4^2 \times 0.18^2 = 1.96 \times 0.0324 = 0.063504\). Total \(= 0.45^2 = 0.2025\).
+        \[ \sigma_\varepsilon = \sqrt{0.2025 - 0.063504} = \sqrt{0.138996} = 37.28\%. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What share of XYZ''s variance is systematic (\(R^2\))? Answer in percent.'
+      answer: 31.36
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(R^2 = 0.063504/0.2025 = 31.36\%\). Equivalently \(\rho = \beta\sigma_m/\sigma_i = 1.4 \times 18/45 = 0.56\) and \(\rho^2 = 0.3136\).
+  source: 'Original variant of PSet 3-4'
+  tags: [alpha, variance-decomposition]
+
+- id: capm-estimating-beta-22
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An analyst's CAPM cost of equity for a firm is 14.4%. She used the current T-bill rate of 4% and a beta of 1.3. What market risk premium did she assume? Answer in percent.
+  answer: 8
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(14.4\% = 4\% + 1.3 \times \text{MRP} \Rightarrow \text{MRP} = 10.4\%/1.3 = 8\%\).
+  tags: [capm-inputs]

@@ -1,0 +1,308 @@
+- id: capital-budgeting-in-practice-01
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"According to recent survey evidence (Graham, 2022), NPV and IRR are the most widely used capital-budgeting methods
+    among large U.S. firms."**
+  answer: true
+  solution: |
+    True. Roughly 70–85% of large firms report using NPV and IRR/hurdle rates. Payback remains common mainly among small
+    firms (around 65%).
+  source: 'L3 s.44'
+  tags: [practice]
+
+- id: capital-budgeting-in-practice-02
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"NPV has been the primary capital-budgeting technique of most large U.S. firms since the 1960s."**
+  answer: false
+  solution: |
+    False. In the surveys on L3 s.43, payback dominated in 1959 (34%) and IRR took over in the 1960s–80s (65% by 1981).
+    NPV was the primary technique for only about 10–16% of firms in the 1970s and early 1980s. Its wide adoption is more
+    recent.
+  source: 'L3 s.43'
+  tags: [practice]
+
+- id: capital-budgeting-in-practice-03
+  type: group
+  difficulty: 2
+  prompt: |
+    A project costs $1,000k and returns $260k at the end of each of the next 6 years. The firm's cost of capital is
+    **8%**, but management evaluates all projects with a **15% hurdle rate**.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV at the 8% cost of capital? Answer in $ thousands.'
+      answer: 201.95
+      unit: '$k'
+      tol: 0.3
+      solution: |
+        \(-1{,}000 + 260 \times \frac{1}{0.08}\left[1 - 1.08^{-6}\right] = -1{,}000 + 260 \times 4.6229 = +201.95\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV at the 15% hurdle rate? Answer in $ thousands.'
+      answer: -16.03
+      unit: '$k'
+      tol: 0.3
+      solution: |
+        \(-1{,}000 + 260 \times 3.7845 = -16.03\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'What is the consequence of using the 15% hurdle rate here?'
+      choices:
+        - 'None: a higher hurdle only removes risky projects that would have negative NPV anyway'
+        - 'The firm rejects a project that would add about $202k of value at its true cost of capital'
+        - 'The firm accepts a project that destroys value'
+        - 'The decision is the same because the IRR is above both rates'
+      answer: 1
+      solution: |
+        The IRR (14.4%) lies between 8% and 15%. At the true cost of capital the project creates $202k, but the hurdle
+        rejects it. Hurdle rates far above the cost of capital, which the lecture documents (≈15–20% on average,
+        L3 s.45), lead firms to pass up positive-NPV investments.
+  source: 'L3 s.45 (Gormsen & Huber)'
+  tags: [practice, hurdle-rate]
+
+- id: capital-budgeting-in-practice-04
+  type: group
+  difficulty: 2
+  prompt: |
+    A firm can invest $400k in a new service. While it has the market to itself, the service generates **$90k** of
+    after-tax cash flow a year for **8 years**. The discount rate is 12%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV if no competitor ever enters? Answer in $ thousands.'
+      answer: 47.09
+      unit: '$k'
+      tol: 0.1
+      solution: |
+        \(-400 + 90 \times AF(8, 12\%) = -400 + 90 \times 4.9676 = +47.09\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Competitors are expected to enter after year 2, cutting the cash flow to $50k a year in years 3–8. What is the NPV now? Answer in $ thousands.'
+      answer: -84.02
+      unit: '$k'
+      tol: 0.15
+      solution: |
+        \[ -400 + 90 \times AF_2 + 50 \times (AF_8 - AF_2) = -400 + 90 \times 1.6901 + 50 \times (4.9676 - 1.6901) = -400 + 152.11 + 163.87 = -84.02. \]
+    - type: mcq
+      difficulty: 2
+      prompt: 'What is the main lesson?'
+      choices:
+        - 'Competitive response can turn an apparently positive-NPV project negative, so forecasts must account for it'
+        - 'The discount rate should be raised to 20% for all new products'
+        - 'Projects should be judged by their payback period instead'
+        - 'Competition does not matter if the first two years are profitable'
+      answer: 0
+      solution: |
+        This is the first of the lecture's key issues (L3 s.46): cash-flow forecasts must reflect competitors' reactions.
+        The right fix is to model the entry explicitly, as here, not to raise the discount rate across the board or
+        switch to payback.
+  source: 'L3 s.46'
+  tags: [practice, competition]
+
+- id: capital-budgeting-in-practice-05
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A manager presents a project with a large positive NPV. Which justification is the most credible **long-run** source
+    of that positive NPV?
+  choices:
+    - 'The market for the product is growing at 20% a year'
+    - 'The firm holds a patent that prevents rivals from copying the technology for 12 years'
+    - 'Our forecasts show high profit margins'
+    - 'The project can be financed with a cheap bank loan'
+  answer: 1
+  solution: |
+    A patent is a **long-run competitive advantage** (L3 s.46 lists patents, technology and economies of scale). A
+    growing market attracts entrants, so growth alone does not protect margins. "Our forecasts show it" is circular. Cheap
+    financing is not a property of the project's cash flows.
+  source: 'L3 s.46'
+  tags: [practice, sources-of-npv]
+
+- id: capital-budgeting-in-practice-06
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which of the following are among the "key issues in estimating NPV" that the lecture says to always consider before a
+    final decision? (Select all that apply.)
+  choices:
+    - Competitive response of other companies
+    - Capital rationing (is there a limit to company scale?)
+    - A believable pitch for the sources of positive NPV
+    - Whether the project raises next year's accounting earnings
+    - Whether the payback period is under three years
+  answer: [0, 1, 2]
+  solution: |
+    L3 s.46 (repeated for Tesla, L4 s.41) lists three: competitive response, capital rationing, and a credible source of
+    positive NPV (short-run or long-run competitive advantage). Accounting earnings and payback are not value criteria.
+  source: 'L3 s.46'
+  tags: [practice]
+
+- id: capital-budgeting-in-practice-07
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A firm can spend at most **$10M** this year. It has three independent projects (in $M): A costs 6 (NPV 3.0); B costs 5
+    (NPV 2.6); C costs 4 (NPV 2.2). Projects cannot be split. Which choice maximizes value?
+  choices:
+    - A and B
+    - B and C
+    - A and C
+    - A only
+  answer: 2
+  solution: |
+    A + B costs 11 and is over budget. Feasible combinations: B + C (cost 9, NPV 4.8), **A + C (cost 10, NPV 5.2)**,
+    A alone (3.0). Under capital rationing the goal is still to maximize **total NPV**, now subject to the budget.
+  tags: [practice, capital-rationing]
+
+- id: capital-budgeting-in-practice-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If an analyst finds a large positive NPV for a project in a market that any competitor can easily enter, this is
+    strong evidence that the firm should invest."**
+  answer: false
+  solution: |
+    False. In a market with free entry, excess profits attract competitors and get competed away. A large NPV without a
+    protected advantage more likely signals that the forecasts ignore **competitive response** (or are simply optimistic).
+    The lecture asks for "a believable pitch for the sources of positive NPV".
+  source: 'L3 s.46'
+  tags: [practice, competition, sources-of-npv]
+
+- id: capital-budgeting-in-practice-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    A football club estimates that building a new stadium alone has NPV −£40M and signing a star striker alone has NPV
+    −£10M. **"Doing both must therefore have NPV −£50M."**
+  answer: false
+  solution: |
+    False. NPVs add up only when the projects' cash flows are **independent**. Here they interact: as in the Tottenham
+    case, the striker's revenue boost may arise only if the stadium is built, so the combination can be worth more than the
+    sum of its parts. Value the combination directly, with its own incremental cash flows relative to the baseline.
+  source: 'Case 1 (Tottenham) Q2'
+  tags: [incremental, tottenham]
+
+- id: capital-budgeting-in-practice-10
+  type: group
+  difficulty: 2
+  prompt: |
+    A club considers three mutually exclusive strategies relative to its baseline (keep the old stadium, current squad).
+    Incremental NPVs (£M): **stadium only −40; striker only −10; stadium and striker together +25.**
+  parts:
+    - type: mcq
+      difficulty: 1
+      prompt: 'Which strategy should the club choose?'
+      choices:
+        - Stadium only
+        - Striker only
+        - Both stadium and striker
+        - Neither (stay with the baseline)
+      answer: 2
+      solution: |
+        Among mutually exclusive alternatives (including "do nothing", NPV 0), choose the highest NPV: both, at +25.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How large is the interaction effect, i.e. NPV(both) minus the sum of the two stand-alone NPVs? Answer in £ millions.'
+      answer: 75
+      unit: '£M'
+      tol: 0.01
+      solution: |
+        \(25 - (-40 + -10) = 25 + 50 = 75\). The striker and the stadium are complements: together they create £75M more
+        than the sum of their separate values.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the club has already decided to build the stadium, what is the incremental NPV of also signing the striker? Answer in £ millions.'
+      answer: 65
+      unit: '£M'
+      tol: 0.01
+      solution: |
+        With the stadium as the new baseline: \(\NPV(\text{both}) - \NPV(\text{stadium only}) = 25 - (-40) = 65\).
+        The value of the striker depends on what else the club does.
+  source: 'Style of Case 1 (Tottenham) Q2'
+  tags: [incremental, tottenham, mutually-exclusive]
+
+- id: capital-budgeting-in-practice-11
+  type: tf
+  difficulty: 2
+  prompt: |
+    A firm's cost of capital is 10%, but it requires every project to clear a 30% hurdle rate. **"This policy is purely
+    prudent: it can only protect the firm from bad projects and never costs it value."**
+  answer: false
+  solution: |
+    False. Any project with an IRR between 10% and 30% (and conventional cash flows) has a **positive NPV** at the true
+    cost of capital but is rejected. The firm forgoes that value. A high hurdle may guard against optimistic forecasts,
+    but that is better handled by fixing the forecasts.
+  source: 'L3 s.45'
+  tags: [practice, hurdle-rate]
+
+- id: capital-budgeting-in-practice-12
+  type: open
+  difficulty: 2
+  prompt: |
+    Survey evidence shows that firms' hurdle rates (≈15–20% on average) are far above typical costs of capital. Give two
+    possible reasons managers might do this, and explain the cost of the practice in NPV terms.
+  solution: |
+    - **Possible reasons:** (i) a cushion against **optimistic** cash-flow forecasts by project champions; (ii) **capital
+      rationing**: limited funds or managerial attention, so the hurdle rations scarce resources; (iii) conservatism or
+      habit ("kept us out of a lot of trouble"); (iv) the risk of particular projects or execution risk.
+    - **Cost:** at the true cost of capital, any project whose IRR lies between the cost of capital and the hurdle has
+      a positive NPV but is rejected. Firm value is lost and investment is too low.
+    - **Better practice:** correct biased forecasts directly (scenarios, competitive response), use the project's own
+      risk-appropriate discount rate, and maximize total NPV under any real budget constraint.
+  source: 'L3 s.45–46'
+  tags: [practice, hurdle-rate]
+
+- id: capital-budgeting-in-practice-13
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A product costs $250k and produces $50k of after-tax cash flow a year for 10 years while the firm has the market to
+    itself. Once competitors enter, the cash flow falls to $25k a year for the remaining years. The discount rate is 10%.
+    What is the **minimum number of years** of exclusivity (competitors entering right after that year) for which the
+    NPV is non-negative? Answer in whole years.
+  answer: 6
+  unit: 'years'
+  tol: 0
+  solution: |
+    With \(k\) protected years: \(\NPV(k) = -250 + 50\,AF_k + 25\,(AF_{10} - AF_k) = -250 + 25\,AF_{10} + 25\,AF_k\).
+    Since \(25 \times AF_{10} = 153.6\), we need \(25\,AF_k \ge 96.4\), i.e. \(AF_k \ge 3.855\).
+    \(AF_5 = 3.791\) (NPV −1.6) and \(AF_6 = 4.355\) (NPV +12.5). So at least **6 years** of exclusivity are needed.
+  tags: [practice, competition]
+
+- id: capital-budgeting-in-practice-14
+  type: mcq
+  difficulty: 1
+  prompt: |
+    According to Graham's (2022) survey, how does the median firm value the cash flows beyond its explicit forecast
+    horizon?
+  choices:
+    - It ignores them
+    - It uses a terminal value, most commonly a growing perpetuity, after about 5 years of explicit forecasts
+    - It uses the payback period
+    - It assumes the project is sold at book value after 20 years
+  answer: 1
+  solution: |
+    The median firm forecasts about 5 years and then adds a terminal value. The most common method is a perpetuity
+    with growth, \(TV_N = CF_{N+1}/(r-g)\) (L3 s.44).
+  source: 'L3 s.44'
+  tags: [practice, terminal-value]
+
+- id: capital-budgeting-in-practice-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Following the "median firm" practice, an analyst forecasts a project's free cash flow at $20M a year for years 1–5,
+    then assumes growth of 2% a year forever (so year 6's cash flow is 20 × 1.02). The discount rate is 10%. What is the
+    value of the project's future cash flows today? Answer in $ millions.
+  answer: 234.15
+  unit: '$M'
+  tol: 0.3
+  solution: |
+    Years 1–5: \(20 \times AF(5, 10\%) = 20 \times 3.7908 = 75.82\).
+    Terminal value at \(t=5\): \(TV_5 = \frac{20 \times 1.02}{0.10 - 0.02} = 255\), worth \(255/1.1^5 = 158.33\) today.
+    Total \(= 75.82 + 158.33 = \$234.15\)M.
+  source: 'L3 s.44; L8 s.10'
+  tags: [terminal-value]

@@ -1,0 +1,438 @@
+- id: bond-risk-duration-01
+  type: numeric
+  difficulty: 1
+  prompt: 'What is the (Macaulay) duration of a 7-year zero-coupon bond yielding 4.2%? Answer in years.'
+  answer: 7
+  unit: 'years'
+  tol: 0.01
+  solution: |
+    A ZCB has a single cash flow at \(t = 7\), which carries 100% of the PV weight, so \(D = 7\) years whatever the
+    yield. (Its *modified* duration is \(7/1.042 = 6.72\).)
+  tags: [duration-facts, zcb]
+
+- id: bond-risk-duration-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 3-year bond with face value $100 pays a 6% annual coupon and has a yield to maturity of 5%. Compute its
+    duration in years (three decimals).
+  answer: 2.836
+  unit: 'years'
+  tol: 0.005
+  solution: |
+    | \(t\) | \(CF_t\) | \(PV = CF_t/1.05^t\) | \(t \times PV\) |
+    |---:|---:|---:|---:|
+    | 1 | 6 | 5.7143 | 5.7143 |
+    | 2 | 6 | 5.4422 | 10.8844 |
+    | 3 | 106 | 91.5668 | 274.7004 |
+    | Sum | | 102.7232 | 291.2990 |
+
+    \(D = 291.2990/102.7232 = 2.836\) years, a bit below the 3-year maturity because 11% of the value comes from the
+    first two coupons.
+  tags: [duration-table]
+
+- id: bond-risk-duration-03
+  type: numeric
+  difficulty: 2
+  prompt: 'A 3-year bond with a 6% annual coupon and a 5% yield to maturity has a duration of \(D = 2.836\) years. What is its modified duration? Three decimals.'
+  answer: 2.701
+  tol: 0.005
+  solution: |
+    \(MD = D/(1+y) = 2.836/1.05 = 2.701\).
+  tags: [modified-duration]
+
+- id: bond-risk-duration-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 3-year bond with a 6% annual coupon yields 5% and has a modified duration of \(MD = 2.701\). Estimate the
+    percentage price change if its yield rises by 50 basis points. Percent, two decimals, with sign.
+  answer: -1.35
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(\Delta P/P \approx -2.701 \times 0.005 = -1.35\%\). (Exact repricing at 5.5% gives −1.34%. For a 0.5-point move
+    the approximation is excellent.)
+  tags: [price-change]
+
+- id: bond-risk-duration-05
+  type: group
+  difficulty: 2
+  prompt: |
+    A 3-year bond pays a **7% annual coupon** on a **$1,000** face value. Its yield to maturity is **5%**.
+    (Exam style: show your duration table.)
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the bond''s price? Round to the cent.'
+      answer: 1054.46
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \(70/1.05 + 70/1.05^2 + 1{,}070/1.05^3 = 66.67 + 63.49 + 924.31 = \$1{,}054.46\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is its duration in years? Three decimals.'
+      answer: 2.813
+      unit: 'years'
+      tol: 0.005
+      solution: |
+        \(t \times PV\): \(1\times 66.67 + 2 \times 63.49 + 3 \times 924.31 = 66.67 + 126.98 + 2{,}772.92 = 2{,}966.57\).
+        \(D = 2{,}966.57/1{,}054.46 = 2.813\) years.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is its modified duration? Three decimals.'
+      answer: 2.679
+      tol: 0.005
+      solution: |
+        \(MD = 2.813/1.05 = 2.679\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Use MD to estimate the percentage price change if the YTM rises from 5% to 6.5%. Percent, two decimals.'
+      answer: -4.02
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(\Delta y = 0.015\): \(\Delta P/P \approx -2.679 \times 0.015 = -4.02\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What new price does the MD approximation predict? Round to the dollar.'
+      answer: 1012.09
+      unit: '$'
+      tol: 0.6
+      solution: |
+        \(\Delta P \approx -0.0402 \times 1{,}054.46 = -\$42.38\), so \(P \approx 1{,}054.46 - 42.38 = \$1{,}012.08\)
+        (≈ $1,012).
+    - type: mcq
+      difficulty: 3
+      prompt: 'The exact price at a 6.5% YTM is $1,013.24. Which statement best explains the gap with your estimate?'
+      choices:
+        - 'The MD line is a tangent to a convex price–yield curve, so it understates the true price; the error grows with the size of the yield change.'
+        - 'The MD estimate is too high because it ignores the coupons.'
+        - 'You should have used Macaulay duration instead of modified duration; then the estimate would be exact.'
+        - 'The gap arises because the yield curve did not shift in parallel.'
+      answer: 0
+      solution: |
+        The exact price ($1,013.24) is **above** the MD estimate ($1,012.08). The straight-line approximation lies below
+        the curved price–yield relation for moves in either direction (L6 s.22). Using \(D\) instead of \(MD\) would make
+        the estimate worse. The coupons are already included in \(D\). With a single bond and a single YTM there is no
+        "non-parallel" issue here.
+  source: 'Style of Midterm S25 Q2'
+  tags: [duration-table, modified-duration, price-change, convexity-qualitative]
+
+- id: bond-risk-duration-06
+  type: group
+  difficulty: 3
+  prompt: |
+    The prices of zero-coupon Treasuries per $1 of face value are: 1-year **0.97**, 2-year **0.93**, 3-year **0.88**.
+    A 3-year Treasury pays an **8% annual coupon** on a **$1,000** face value. Assume no arbitrage.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 3-year spot rate? Percent, two decimals.'
+      answer: 4.35
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_3 = (1/0.88)^{1/3} - 1 = 4.35\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage price of the 8% coupon bond? Round to the cent.'
+      answer: 1102.40
+      unit: '$'
+      tol: 0.05
+      solution: |
+        Treat it as a portfolio of zeros: \(80\times 0.97 + 80 \times 0.93 + 1{,}080 \times 0.88 = 77.60 + 74.40 + 950.40 = \$1{,}102.40\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Compute the coupon bond''s duration, weighting each date by the PV of its cash flow computed with the zero prices. Two decimals.'
+      answer: 2.79
+      unit: 'years'
+      tol: 0.01
+      solution: |
+        \(D = (1 \times 77.60 + 2 \times 74.40 + 3 \times 950.40)/1{,}102.40 = 3{,}077.60/1{,}102.40 = 2.79\) years.
+        (Using the bond's YTM of 4.29% gives 2.79 too.)
+    - type: mcq
+      difficulty: 2
+      prompt: 'You can put $1,000 either in the coupon bond or in the 3-year zero. Which is more exposed to a parallel rise in rates?'
+      choices:
+        - 'The coupon bond, because it pays more cash in total.'
+        - 'Both are equally exposed, because both mature in 3 years.'
+        - 'The 3-year zero, because its duration (3 years) exceeds the coupon bond''s (2.79 years).'
+        - 'Neither is exposed, because Treasuries have no default risk.'
+      answer: 2
+      solution: |
+        Exposure to rate changes is measured by duration, not by maturity or total cash. The zero's entire value sits at
+        \(t = 3\), so its \(D = 3 > 2.79\), and it loses more (in %) when rates rise. Treasuries have no default risk but
+        do have interest-rate risk.
+  source: 'Style of Midterm S26 Q4'
+  tags: [spot-rates, duration-table, compare-duration]
+
+- id: bond-risk-duration-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"All else equal (same maturity, same yield, same issuer), a bond with a higher coupon rate is less exposed to
+    interest-rate risk than a bond with a lower coupon rate."**
+  answer: true
+  solution: |
+    True. A higher coupon puts more of the bond's PV on early dates, which lowers its duration and so its modified
+    duration. Its price therefore moves less for a given yield change (style of Midterm S26 Q1d).
+  source: 'Style of Midterm S26 Q1d'
+  tags: [duration-facts, tf]
+
+- id: bond-risk-duration-08
+  type: tf
+  difficulty: 2
+  prompt: '**"A coupon bond with a very high coupon can have a duration longer than its maturity."**'
+  answer: false
+  solution: |
+    False. Duration is a weighted average of payment dates with positive weights summing to 1, so it lies between the
+    first coupon date and maturity. A coupon bond always has \(D < T\). Only a zero has \(D = T\). Higher coupons
+    **reduce** duration.
+  tags: [duration-facts, tf]
+
+- id: bond-risk-duration-09
+  type: tf
+  difficulty: 3
+  prompt: '**"A perpetuity has infinite duration, because its payments never stop."**'
+  answer: false
+  solution: |
+    False. Distant payments have tiny present values, so they carry little weight. The duration of a perpetuity is
+    finite: \(D = (1+y)/y\), e.g. 21 years at \(y = 5\%\) (L6 s.26).
+  tags: [duration-facts, perpetuity, tf]
+
+- id: bond-risk-duration-10
+  type: numeric
+  difficulty: 2
+  prompt: 'What is the duration of a perpetuity (constant payments) when the yield is 4%? Answer in years.'
+  answer: 26
+  unit: 'years'
+  tol: 0.05
+  solution: |
+    \(D = (1+y)/y = 1.04/0.04 = 26\) years. Its modified duration is \(26/1.04 = 25\), so a 1-point rise in yields
+    cuts its price by about 25%.
+  tags: [perpetuity]
+
+- id: bond-risk-duration-11
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You hold $40 million of a bond with duration 3 years and $60 million of a bond with duration 12 years. What is the
+    duration of your portfolio? Years, one decimal.
+  answer: 8.4
+  unit: 'years'
+  tol: 0.02
+  solution: |
+    Value weights: 40% and 60%. \(D_p = 0.4 \times 3 + 0.6 \times 12 = 1.2 + 7.2 = 8.4\) years.
+  tags: [portfolio-duration]
+
+- id: bond-risk-duration-12
+  type: mcq
+  difficulty: 1
+  prompt: 'A bond has a modified duration of 7. Its yield rises by 0.1 percentage point. Approximately how does its price change?'
+  choices:
+    - 'It falls by about 0.7%.'
+    - 'It falls by about 7%.'
+    - 'It rises by about 0.7%.'
+    - 'It falls by about 0.07%.'
+  answer: 0
+  solution: |
+    \(\Delta P/P \approx -MD\,\Delta y = -7 \times 0.001 = -0.7\%\) (recitation example). "7%" forgets that
+    \(\Delta y = 0.001\), not 0.01. "Rises" has the wrong sign. "0.07%" drops a decimal.
+  tags: [price-change]
+
+- id: bond-risk-duration-13
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A bond trades at $950. Its (Macaulay) duration is 6.3 years and its YTM is 5%. Estimate the **dollar** change in
+    its price if the yield falls by 25 basis points. Round to the cent, with sign.
+  answer: 14.25
+  unit: '$'
+  tol: 0.05
+  solution: |
+    \(MD = 6.3/1.05 = 6.0\). \(\Delta P \approx -MD \times \Delta y \times P = -6.0 \times (-0.0025) \times 950 = +\$14.25\).
+  tags: [price-change, dollar-change]
+
+- id: bond-risk-duration-14
+  type: mcq
+  difficulty: 3
+  prompt: 'All of the following bonds yield 8%. Which has the **longest** duration?'
+  choices:
+    - 'A 10-year zero-coupon bond'
+    - 'A 10-year bond with a 3% annual coupon'
+    - 'A 20-year bond with an 8% annual coupon'
+    - 'A 10-year bond with an 8% annual coupon'
+  answer: 2
+  solution: |
+    10-year zero: \(D = 10\). 10-year 3% coupon: \(D \approx 8.45\). 10-year 8% coupon: \(D \approx 7.25\). 20-year 8%
+    coupon: \(D \approx 10.60\). The 20-year coupon bond's cash flows are spread so far out that its average wait
+    exceeds 10 years, even though some value comes early. Maturity matters, but coupons pull duration below maturity,
+    so you have to compare carefully.
+  tags: [duration-facts, compare-duration]
+
+- id: bond-risk-duration-15
+  type: multi
+  difficulty: 2
+  prompt: 'Select **all** correct statements about duration.'
+  choices:
+    - 'The duration of a zero-coupon bond equals its maturity.'
+    - 'Holding maturity and yield fixed, raising the coupon raises duration.'
+    - 'Holding the bond fixed, a higher yield lowers its duration.'
+    - 'Portfolio duration is the market-value-weighted average of the bonds'' durations.'
+    - 'Modified duration is larger than Macaulay duration when yields are positive.'
+  answer: [0, 2, 3]
+  solution: |
+    (1) True: a single cash flow at \(T\). (2) False: a higher coupon moves weight earlier and **lowers** \(D\).
+    (3) True: a higher yield shrinks the PVs of distant cash flows more, so weights shift earlier. (4) True (L6 s.26).
+    (5) False: \(MD = D/(1+y) < D\) for \(y > 0\).
+  tags: [duration-facts]
+
+- id: bond-risk-duration-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If yields rise by 3 percentage points, the modified-duration approximation predicts a new bond price that is
+    lower than the true new price."**
+  answer: true
+  solution: |
+    True. The MD approximation is the tangent line to the price–yield curve, and the true curve lies above it (L6
+    s.22). For a large rise, the true price falls by **less** than MD predicts. The approximation is good only for
+    small yield changes.
+  tags: [convexity-qualitative, tf]
+
+- id: bond-risk-duration-17
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The lecture's 8-year 3.5% bond is priced at $103.51 at a 3% yield (\(MD = 6.92\)). Its yield falls to 2%. The MD
+    approximation gives $110.68; the exact price is $110.99. Which conclusion is right?
+  choices:
+    - 'MD overstates the price gain when yields fall, so the true price is lower than $110.68.'
+    - 'For a 1-point move the MD estimate is close but slightly too low; for a 0.1-point move it would be essentially exact.'
+    - 'The difference shows that the yield curve must have twisted.'
+    - 'The difference means that the bond''s duration was computed incorrectly.'
+  answer: 1
+  solution: |
+    The exact price ($110.99) is above the estimate ($110.68): MD **understates** the gain when yields fall, just as
+    it overstates the loss when they rise. The error shrinks quickly for small moves; at ±0.1 point the slide's table
+    shows a difference of 0.00. With a single YTM, the gap is curvature, not a twist or a computational error.
+  source: 'L6 s.21–22 (corrected exact prices)'
+  tags: [convexity-qualitative, price-change]
+
+- id: bond-risk-duration-18
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain in your own words (3–4 sentences) why the PV-weighted average time of a bond's cash flows (its duration)
+    is a good measure of the bond's sensitivity to interest-rate changes. Why are the weights PVs and not the raw cash
+    flows?
+  solution: |
+    - Each cash flow's PV changes by roughly \(-t \times \Delta y/(1+y)\) percent when the yield rises by \(\Delta y\):
+      the rate change compounds once per year of waiting.
+    - The bond's percentage change is the value-weighted average of these, which is \(-D\,\Delta y/(1+y) = -MD\,\Delta y\).
+    - The weights must be each cash flow's share of the bond's **value** (PV/P). A large but distant payment is worth
+      less today and contributes less to today's price change than its face amount suggests.
+    - So the longer the PV-weighted wait, the larger the price sensitivity (L6 s.15–16; L8 s.36).
+  tags: [intuition, duration-definition]
+
+- id: bond-risk-duration-19
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A bond portfolio has a modified duration of 12. By approximately how many percentage points must yields rise
+    (parallel shift) for the portfolio to lose 6% of its value? Answer in percentage points, two decimals.
+  answer: 0.5
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \(-6\% \approx -12 \times \Delta y\), so \(\Delta y \approx 0.005 = 0.50\) percentage point (50 basis points).
+  tags: [price-change]
+
+- id: bond-risk-duration-20
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 4-year bond with a 10% annual coupon trades at par (YTM = 10%). What is its duration? Years, three decimals.
+  answer: 3.487
+  unit: 'years'
+  tol: 0.005
+  solution: |
+    | \(t\) | \(CF\) | \(PV\) at 10% | \(t\times PV\) |
+    |---:|---:|---:|---:|
+    | 1 | 10 | 9.0909 | 9.0909 |
+    | 2 | 10 | 8.2645 | 16.5289 |
+    | 3 | 10 | 7.5131 | 22.5394 |
+    | 4 | 110 | 75.1315 | 300.5259 |
+    | Sum | | 100.0000 | 348.6852 |
+
+    \(D = 348.6852/100 = 3.487\) years.
+  tags: [duration-table]
+
+- id: bond-risk-duration-21
+  type: numeric
+  difficulty: 2
+  prompt: |
+    What is the **modified** duration of a 10-year zero-coupon bond when its yield is 5%? Two decimals.
+  answer: 9.52
+  tol: 0.01
+  solution: |
+    \(D = 10\) (a zero), so \(MD = 10/1.05 = 9.52\). A 1-point rise in yield costs about 9.5% of its value.
+  tags: [modified-duration, zcb]
+
+- id: bond-risk-duration-22
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The modified-duration formula \(\Delta P/P \approx -MD\,\Delta y\) is derived assuming which kind of change in
+    interest rates?
+  choices:
+    - 'Only short-term rates change.'
+    - 'A parallel shift: all rates (all maturities) change by the same small amount.'
+    - 'Only the bond''s coupon rate changes.'
+    - 'Any change in rates, of any size and shape; the formula is exact.'
+  answer: 1
+  solution: |
+    L6 s.16: the change considered is a **parallel shift** in the yield curve. If rates at different maturities move by
+    different amounts, or the move is large, the formula is only an approximation. Coupons are fixed by contract.
+  tags: [parallel-shift]
+
+- id: bond-risk-duration-23
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A bond with a (Macaulay) duration of 7 years and a yield of 5% will lose exactly 7% of its value if its yield
+    rises by 1 percentage point."**
+  answer: false
+  solution: |
+    False, for two reasons. The percentage change uses **modified** duration, \(MD = 7/1.05 = 6.67\), so the estimate
+    is about −6.67%, not −7%. And it is only an approximation: the exact loss is a bit smaller still, because the
+    price–yield curve is convex.
+  tags: [modified-duration, tf]
+
+- id: bond-risk-duration-24
+  type: tf
+  difficulty: 2
+  prompt: '**"If you double the amount of money invested in a bond, you double its duration."**'
+  answer: false
+  solution: |
+    False. Duration is a property of the cash-flow **timing**, measured per dollar invested; it does not depend on
+    position size. Doubling the position doubles the **dollar** price change (\(\Delta P \approx -MD\,\Delta y\,P\)),
+    which is why immunization matches \(D \times P\), not just \(D\).
+  tags: [duration-definition, dollar-duration, tf]
+
+- id: bond-risk-duration-25
+  type: numeric
+  difficulty: 3
+  prompt: |
+    You hold $60M of a bond with duration 2 years. You want the total portfolio duration to be 6 years by **adding**
+    a perpetuity that yields 5% (constant payments). How much must you invest in the perpetuity? In $ millions.
+  answer: 16
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    Perpetuity duration \(= 1.05/0.05 = 21\) years. With \(x\) in the perpetuity:
+    \(\dfrac{60 \times 2 + x \times 21}{60 + x} = 6 \Rightarrow 120 + 21x = 360 + 6x \Rightarrow x = 16\).
+    Invest $16M (the portfolio is then $76M with \(D = (120 + 336)/76 = 6\)).
+  tags: [portfolio-duration, perpetuity]

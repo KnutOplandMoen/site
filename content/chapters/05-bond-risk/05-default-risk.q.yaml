@@ -1,0 +1,310 @@
+- id: bond-risk-default-risk-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A 1-year zero-coupon corporate bond promises $1,000. There is a 96% chance it pays in full and a 4% chance it pays
+    nothing. The discount rate is 4%. What is its price (lecture model)? Round to the cent.
+  answer: 923.08
+  unit: '$'
+  tol: 0.05
+  solution: |
+    \(P = \dfrac{0.96 \times 1{,}000 + 0.04 \times 0}{1.04} = \dfrac{960}{1.04} = \$923.08\).
+  tags: [default-pricing]
+
+- id: bond-risk-default-risk-02
+  type: numeric
+  difficulty: 2
+  prompt: 'A 1-year zero-coupon corporate bond promises $1,000 and trades at $923.08 (full payment with probability 96%, nothing otherwise; discount rate 4%). What is its **promised** yield to maturity? Percent, two decimals.'
+  answer: 8.33
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(1{,}000/923.08 - 1 = 8.33\%\), more than double the 4% discount rate. The 4.33-point spread compensates for the 4%
+    chance of losing everything. Your **expected** return is \(960/923.08 - 1 = 4\%\).
+  tags: [promised-yield, spread]
+
+- id: bond-risk-default-risk-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 1-year zero-coupon bond promising $1,000 trades at $880. The risk-free rate is 4%. Using the lecture's model (full
+    payment or nothing), what default probability does the market price imply? Percent, two decimals.
+  answer: 8.48
+  unit: '%'
+  tol: 0.03
+  solution: |
+    \(880 = p \times 1{,}000/1.04 \Rightarrow p = 880 \times 1.04/1{,}000 = 0.9152\). Default probability
+    \(1 - p = 8.48\%\).
+  tags: [default-pricing, implied-probability]
+
+- id: bond-risk-default-risk-04
+  type: group
+  difficulty: 2
+  prompt: |
+    The 1-year Treasury rate is **3%**. A BBB-rated firm issues a 1-year zero-coupon bond with face value **$100**. You
+    estimate a **98%** probability of full payment and 2% probability of paying nothing. Use the lecture's model with
+    the Treasury rate as the discount rate.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the bond''s price? Round to the cent.'
+      answer: 95.15
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(P = 0.98 \times 100/1.03 = \$95.15\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is its promised yield? Percent, two decimals.'
+      answer: 5.10
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(100/95.15 - 1 = 5.10\%\) (exactly \(1.03/0.98 - 1\)).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is its yield spread over the Treasury? In percentage points, two decimals.'
+      answer: 2.10
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(5.10\% - 3.00\% = 2.10\) percentage points (210 basis points).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the **expected** one-year return on the bond if you buy it at this price? Percent, two decimals.'
+      answer: 3.00
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Expected payoff \(= \$98\); \(98/95.15 - 1 = 3.00\%\), the risk-free rate. In this model the whole spread pays
+        for expected default losses, so the promised 5.10% overstates what you should expect to earn.
+  tags: [default-pricing, promised-yield, spread]
+
+- id: bond-risk-default-risk-05
+  type: tf
+  difficulty: 2
+  prompt: '**"The yield to maturity on a corporate bond is the return an investor should expect to earn by holding it to maturity."**'
+  answer: false
+  solution: |
+    False. The YTM is computed from the **promised** payments, so it is the return you earn only if the issuer pays
+    in full. With a positive probability of default, the expected return is lower than the promised yield. Part of the
+    spread just offsets expected default losses.
+  tags: [promised-yield, tf]
+
+- id: bond-risk-default-risk-06
+  type: tf
+  difficulty: 1
+  prompt: '**"A bond rated BB+ by S&P is the lowest-rated investment-grade bond."**'
+  answer: false
+  solution: |
+    False. BB+ is the **highest speculative-grade (junk)** rating. Investment grade runs from AAA down to BBB (BBB−
+    is the lowest investment-grade notch); BB and below is junk (L6 s.45).
+  tags: [ratings, tf]
+
+- id: bond-risk-default-risk-07
+  type: mcq
+  difficulty: 1
+  prompt: 'On Moody''s scale, which rating category is the **lowest investment-grade** category?'
+  choices:
+    - 'A'
+    - 'Baa'
+    - 'Ba'
+    - 'B'
+  answer: 1
+  solution: |
+    Moody's investment grade: Aaa, Aa, A, **Baa**. Ba and below (Ba, B, Caa, …) is speculative grade (junk). Ba is the
+    trap: it is the first junk category, matching BB at S&P.
+  tags: [ratings]
+
+- id: bond-risk-default-risk-08
+  type: mcq
+  difficulty: 2
+  prompt: 'Which statement matches the S&P one-year default-rate history shown in the lecture (1981–2023)?'
+  choices:
+    - 'Investment-grade and junk default rates are both stable at around 2% a year.'
+    - 'Investment-grade defaults are near zero every year; junk default rates spike in recessions (about 11% in 1991, about 10% in 2009).'
+    - 'Junk default rates are highest during economic booms, when firms borrow the most.'
+    - 'Investment-grade default rates exceeded 5% during the 2008–09 crisis.'
+  answer: 1
+  solution: |
+    L6 s.47: investment grade stays at or below about 0.4%. Speculative grade spikes in recessions (1991, 2001, 2009,
+    2020). Default risk is cyclical: junk bonds tend to default when the economy is weak.
+  tags: [default-rates]
+
+- id: bond-risk-default-risk-09
+  type: multi
+  difficulty: 2
+  prompt: 'Which of these ratings are **speculative grade ("junk")**? Select all that apply.'
+  choices:
+    - 'Ba1 (Moody''s)'
+    - 'BBB− (S&P)'
+    - 'B (Fitch)'
+    - 'Baa3 (Moody''s)'
+    - 'CCC (S&P)'
+  answer: [0, 2, 4]
+  solution: |
+    Junk = Ba and below (Moody's), BB and below (S&P, Fitch). So Ba1, B and CCC are junk. BBB− and Baa3 are the
+    lowest **investment-grade** notches.
+  tags: [ratings]
+
+- id: bond-risk-default-risk-10
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture concludes that the expectations hypothesis is "only a starting point". Using the three fixed-income
+    risks covered in L6, explain why a 20-year corporate bond typically yields more than a 1-year Treasury bill.
+  solution: |
+    - **Interest-rate risk:** the 20-year bond has a much longer duration, so its price swings more when rates change.
+      Investors demand a premium for holding it over short horizons.
+    - **Inflation risk:** its nominal payments are exposed to 20 years of uncertain inflation, versus one year for the
+      bill.
+    - **Default risk:** a corporate issuer may not pay. The promised yield must exceed the Treasury rate to compensate
+      for expected default losses (and the risk of default in bad times).
+    - These premia come on top of expected future short rates. That is why the EH alone does not explain the level and
+      slope of yields (L6 s.49).
+  tags: [three-risks, open]
+
+- id: bond-risk-default-risk-11
+  type: tf
+  difficulty: 2
+  prompt: '**"Because the U.S. government will not default, a 30-year Treasury bond is free of all the risks discussed in L6."**'
+  answer: false
+  solution: |
+    False. It is (treated as) free of **default** risk only. It has a long duration, so it carries large
+    **interest-rate** risk, and its nominal payoffs carry **inflation** risk. Only the TIPS version removes inflation
+    risk, and even TIPS prices move with real rates.
+  tags: [three-risks, tf]
+
+- id: bond-risk-default-risk-12
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A 1-year zero-coupon junk bond has a promised yield of 10%, while the risk-free rate is 4%. In the lecture's model
+    (full payment or nothing, discounted at the risk-free rate), what default probability is the market pricing in?
+    Percent, two decimals.
+  answer: 5.45
+  unit: '%'
+  tol: 0.03
+  solution: |
+    Price per $1 promised: \(P = 1/1.10 = 0.90909\). Also \(P = p/1.04\), so \(p = 0.90909 \times 1.04 = 0.94545\).
+    Default probability \(= 1 - 0.94545 = 5.45\%\). A 6-point spread corresponds to roughly a 5.5% default chance.
+  tags: [implied-probability, promised-yield]
+
+- id: bond-risk-default-risk-13
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A company's bonds are downgraded from A to BB. Its promised payments do not change. What happens to the bonds?
+  choices:
+    - 'Price rises and yield falls, because junk bonds pay higher yields.'
+    - 'Price falls and the promised yield rises, because the market now assigns a higher default probability.'
+    - 'Nothing, because the promised cash flows are unchanged.'
+    - 'Price falls but the yield is unchanged, because yield is fixed at issue.'
+  answer: 1
+  solution: |
+    A downgrade to junk signals a higher likelihood of default. With \(P = p/(1+r)\) per $1 promised, a lower \(p\)
+    lowers the price. The promised yield \(1/P - 1\) is computed from a lower price with the same promise, so it rises.
+    The coupon is fixed at issue; the yield is not.
+  tags: [ratings, default-pricing]
+
+- id: bond-risk-default-risk-14
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The risk-free rate is 4%. A 1-year zero has a 90% chance of paying its promised $1 and a 10% chance of paying
+    nothing. What is its promised yield? Percent, two decimals.
+  answer: 15.56
+  unit: '%'
+  tol: 0.03
+  solution: |
+    \(P = 0.90/1.04 = 0.86538\). Promised yield \(= 1/0.86538 - 1 = 15.56\%\), i.e. \(1.04/0.90 - 1\). A 10% default
+    chance adds about 11.6 points to the promised yield.
+  tags: [promised-yield]
+
+- id: bond-risk-default-risk-15
+  type: group
+  difficulty: 3
+  prompt: |
+    A broker offers you a 1-year zero-coupon junk bond promising **$1,000** for **$850**. Your own analysis says there is
+    a **10%** chance the issuer pays nothing (otherwise it pays in full). The risk-free rate is **4%**, and you use the
+    lecture's model with the risk-free rate.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the bond worth to you? Round to the cent.'
+      answer: 865.38
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \(V = 0.90 \times 1{,}000/1.04 = 900/1.04 = \$865.38\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What promised yield does the $850 price imply? Percent, two decimals.'
+      answer: 17.65
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(1{,}000/850 - 1 = 17.65\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is your expected return if you buy at $850? Percent, two decimals.'
+      answer: 5.88
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Expected payoff $900: \(900/850 - 1 = 5.88\%\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'How should you interpret these numbers?'
+      choices:
+        - 'Buy: you will earn 17.65%.'
+        - 'Do not buy: a 10% default chance makes any junk bond a bad deal.'
+        - 'Under your estimates the bond is cheap: its expected return (5.88%) exceeds the 4% rate, even though the promised 17.65% will be earned only if the issuer pays. Your conclusion depends on your default estimate, and junk defaults cluster in recessions.'
+        - 'The bond is fairly priced because its promised yield exceeds the risk-free rate.'
+      answer: 2
+      solution: |
+        Value ($865.38) > price ($850), equivalently expected return 5.88% > 4%. The 17.65% is the **promised**
+        return, not the expected one. Whether a junk bond is a good deal depends on the price relative to the
+        expected payoff, not on the default probability alone. A promised yield above \(r\) is necessary but not
+        sufficient for fair pricing. In practice, credit risk is concentrated in bad times (L6 s.47), which is one
+        reason investors demand more than \(r\).
+  tags: [default-pricing, promised-yield, expected-return]
+
+- id: bond-risk-default-risk-16
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"In the lecture's model (full payment or nothing, both bonds discounted at the same rate \(r\)), two 1-year
+    zero-coupon bonds with the same promised yield must have the same probability of default."**
+  answer: true
+  solution: |
+    True. Per $1 promised, \(P = p/(1+r)\), so the promised yield is \(1/P - 1 = (1+r)/p - 1\). With the same \(r\),
+    the same promised yield implies the same \(p\). (In reality, recovery rates and risk premia differ across issuers, so
+    equal yields need not mean equal default risk. Those refinements are beyond this course.)
+  tags: [promised-yield, tf]
+
+- id: bond-risk-default-risk-17
+  type: tf
+  difficulty: 2
+  prompt: '**"A bond rated Aaa by Moody''s has zero probability of default."**'
+  answer: false
+  solution: |
+    False. Ratings indicate the **statistical likelihood** of default (L6 s.45). Aaa means the lowest likelihood, not
+    zero. Investment-grade default rates are close to zero but not exactly zero (L6 s.47).
+  tags: [ratings, tf]
+
+- id: bond-risk-default-risk-18
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A 1-year corporate bond promises a $5 coupon plus $100 face value at year-end (total $105). With probability 95%
+    it pays the full $105; otherwise it pays nothing. The discount rate is 4%. What is its promised yield? Percent,
+    two decimals.
+  answer: 9.47
+  unit: '%'
+  tol: 0.03
+  solution: |
+    Price \(= 0.95 \times 105/1.04 = \$95.91\). Promised yield \(= 105/95.91 - 1 = 9.47\%\) (equivalently
+    \(1.04/0.95 - 1\)). The 5% coupon rate tells you nothing about the yield. The bond trades below par because of
+    default risk.
+  tags: [default-pricing, promised-yield]

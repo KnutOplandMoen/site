@@ -1,0 +1,105 @@
+- front: 'Jensen''s alpha of a fund'
+  back: |
+    \( \alpha_p = \bar r_p - [r_f + \beta_p(\bar r_m - r_f)] \): the fund's average return minus its CAPM benchmark, i.e. the **vertical distance to the SML**. The CAPM predicts \(\alpha = 0\).
+- front: 'What does alpha mean in "copycat" terms?'
+  back: |
+    The return a fund earns beyond a portfolio of \(\beta_p\) in an index fund and \(1-\beta_p\) in T-bills, which has the same beta and costs almost nothing.
+- front: 'Three funds with the same 10% mean and 20% volatility (betas 0.6, 1.45, 1.75): who is best?'
+  back: |
+    Same Sharpe ratio, but alphas ≈ +4.5%, 0, −1.5%. **A (β 0.6)** is best: most of its volatility is diversifiable, and it earns far more than its beta requires.
+- front: 'Sharpe ratio or alpha: when to use which?'
+  back: |
+    Sharpe ratio (total risk) if the fund is your **whole** portfolio. Alpha/beta (systematic risk) if you **add** the fund to an already diversified portfolio.
+- front: 'Jensen''s mutual-fund study: findings'
+  back: |
+    115 active funds (1945–1964): alphas close to **zero for most funds even before fees**, about **−1.1%** a year after fees.
+- front: 'Carhart (1997)'
+  back: |
+    Funds sorted on last year's return: top performers' outperformance largely disappears afterwards, i.e. **winners revert to the mean**.
+- front: 'Why has money moved from active to passive funds?'
+  back: |
+    The average active fund has α ≈ 0 before fees and < 0 after fees, while index funds deliver β ≈ 1, α ≈ 0 at minimal cost. Index funds overtook active U.S. equity funds around 2019, and passive overtook active overall in 2023.
+- front: 'Sharpe ratio of the market (S&P 500 since 1926)'
+  back: |
+    Excess return 8.4% / SD 19.7% ≈ **0.43**.
+- front: 'Fairfield Sentry / Madoff red flags'
+  back: |
+    Sharpe ratio 2.55 (≈ 6× the market), β ≈ 0.06, about 10.8%/yr with under 2% volatility, far above the efficient frontier: a huge riskless "alpha". It was a Ponzi scheme.
+- front: '"No return without risk"'
+  back: |
+    Under the CAPM, expected excess return is compensation for systematic risk. High returns with low beta and low volatility should be treated as "alpha at your own risk": first ask what risk is being rewarded.
+- front: 'Jim Cramer''s picks: regression results'
+  back: |
+    2005–2009: alphas statistically indistinguishable from 0, betas ≈ 1 ("might as well buy the S&P"). Since 2001: α ≈ **−2.4%/yr**, β ≈ 1.
+- front: 'Beta of 50% inverse-Cramer ETF + 50% SPY'
+  back: |
+    \( \beta_p = 0.5(-1) + 0.5(1) = 0 \): market-neutral. CAPM expected return = \(r_f\) + any alpha. It is not riskless, because idiosyncratic risk remains.
+- front: 'Shorting an asset: what happens to beta and alpha?'
+  back: |
+    Both flip sign: \(\beta \to -\beta\), \(\alpha \to -\alpha\). Betting against a negative-alpha pundit earns positive alpha.
+- front: 'Goyal–Wahal: managers hired by pension sponsors'
+  back: |
+    Excess return over benchmark ≈ 3.4–3.6%/yr **before** hiring, ≈ 0.4–0.75% **after**, about the same as the average manager. Past alpha ≠ future alpha.
+- front: 'Berk and Green (2004)'
+  back: |
+    Flows chase past returns, so successful funds grow. With diseconomies of scale their alpha shrinks until investors earn ≈ 0 alpha. The manager captures the skill through fees.
+- front: 'Four interpretations of a positive estimated alpha'
+  back: |
+    (1) Small-sample noise / poor market proxy; (2) past α may not predict future α; (3) compensation for other risks; (4) mispricing.
+- front: 'Warren Buffett and the CAPM'
+  back: |
+    Berkshire beat the S&P 500 by a huge margin with similar volatility, using **leverage + low-beta stocks**. Explanations: luck among millions of investors, or the CAPM is good but not perfect.
+- front: 'Fischer Black (1993): beta-sorted portfolios 1931–1991'
+  back: |
+    Average returns are **significantly** related to beta, but high-β portfolios fall below the SML and low-β above it, so the fitted line is **flatter** than the SML.
+- front: 'Beta-sorted portfolios, 1963–2024'
+  back: |
+    Quintile returns ≈ 11.2%, 12.8%, 13.0%, 13.7%, 14.8%: a very small increase. With ten portfolios, excess returns are ≈ flat at 7–10% across β 0.6–1.6.
+- front: 'The flat SML in alpha terms'
+  back: |
+    Low-beta portfolios have **positive** CAPM alphas, high-beta portfolios **negative** ones. Levering low-β stocks to β = 1 beat the market historically (alpha scales by \(1/\beta_L\)).
+- front: 'Fama–French (1992) size and value effects'
+  back: |
+    **Small** stocks beat large ones (more than the CAPM predicts). **Value** (high B/M) stocks beat growth (low B/M) stocks **even though growth stocks have higher betas**.
+- front: 'Value vs growth: define via book-to-market'
+  back: |
+    B/M = book value of equity / market value of equity. High B/M = **value**; low B/M = **growth**.
+- front: 'CAPM expected vs actual returns of B/M and size portfolios'
+  back: |
+    B/M portfolios lie far off the 45° line (value portfolios have large positive CAPM alphas); size portfolios lie close to it.
+- front: 'Three interpretations of CAPM failures'
+  back: |
+    (1) **Investor mistakes** (unawareness, biases, frictions) → mispricing; (2) **poor model**: beta misses systematic risks → multifactor models; (3) **data issues**: time-varying betas, bad market proxy, realized ≠ expected.
+- front: 'The joint-test problem'
+  back: |
+    Alpha is measured relative to a model of risk, so finding alpha rejects "efficient markets **and** this model" jointly. "Is the market inefficient, or are you missing sources of systematic risk?"
+- front: 'If the CAPM fails, is the market portfolio mean-variance efficient?'
+  back: |
+    No. Predictable alphas mean an investor could raise her Sharpe ratio by tilting toward positive-alpha strategies, so the market is not the tangency portfolio.
+- front: 'Fama–French three-factor model'
+  back: |
+    \( E(r_i) - r_f = \beta_{i,m}[E(r_m) - r_f] + \beta_{i,smb}E(r_{smb}) + \beta_{i,hml}E(r_{hml}) \). Loadings come from a multiple regression on the market excess return, SMB and HML.
+- front: 'SMB and HML'
+  back: |
+    SMB = long small, short big. HML = long high-B/M (value), short low-B/M (growth). They are zero-investment portfolios, so **don't subtract \(r_f\)** from their premia.
+- front: 'Fama–French expected return: β_m 1.1, β_smb 0.5, β_hml −0.3; r_f 3%, MRP 6%, SMB 2%, HML 4%'
+  back: |
+    \(3 + 6.6 + 1.0 - 1.2 = 9.4\%\) (CAPM: 9.6%). The negative HML loading (growth-like) lowers the required return.
+- front: 'How well does Fama–French fit?'
+  back: |
+    It explains most returns on size and B/M portfolios (high \(R^2\), small alphas): "brings order back to the world". Its general principle is the APT: some factor model gives zero alpha.
+- front: 'Savor and Wilson (2014): macro-announcement days'
+  back: |
+    About 12% of days (1961–2014) earn more than half of the equity premium (Sharpe 0.54 vs 0.20). On announcement days returns rise steeply with beta ("the plain CAPM would hold"); the CAPM's failure comes from no-news days.
+- front: 'What do CFOs use to estimate the cost of equity? (Graham 2022)'
+  back: |
+    More than **80%** of large firms use the **CAPM**, and many augment it with multifactor models. This \(r_E\) goes into the WACC.
+- front: 'IGM survey of finance professors (2023) on using the CAPM'
+  back: |
+    Split: 0% strongly agree, 27% agree, 38% uncertain, 33% disagree, 3% strongly disagree.
+- front: 'Session-14 bottom line'
+  back: |
+    The CAPM has limits (the market is not the only aggregate risk), but it is **still the benchmark**. Fama–French describes returns better. Across all models, idiosyncratic risk does not affect the discount rate.
+- front: 'Trap: "A fund that beat the market had positive alpha."'
+  back: |
+    Not necessarily. A high-beta fund should beat the market in an up-market. The benchmark is \(r_f + \beta(\bar r_m - r_f)\), not \(\bar r_m\).

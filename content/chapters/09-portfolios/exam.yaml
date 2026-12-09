@@ -1,0 +1,263 @@
+title: 'Chapter 9 exam: Portfolios and the Efficient Frontier'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed. Work in decimals for variances and show the terms of every variance calculation.
+  For True/False questions, the explanation earns most of the points.
+questions:
+  - id: portfolios-exam-01
+    type: group
+    prompt: |
+      **True or False? Explain your answer in one to three sentences.** (4 points each)
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          Adding a stock with a lower expected return and a higher standard deviation than every stock you already
+          own can never improve the set of risk–return combinations available to you.
+        answer: false
+        solution: |
+          False. What matters is the stock's **covariance** with your holdings. If its correlation with them is low
+          (or negative), mixing it in lowers portfolio risk, and the frontier moves north-west. At worst you give it a
+          zero weight, so it can never hurt (PSet 3-1 "would anyone invest in XYZ?").
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: 'The variance of an equally weighted portfolio of 1,000 stocks is approximately the average variance of those stocks.'
+        answer: false
+        solution: |
+          False. \(\sigma_p^2 = \frac1n\overline{\Var} + (1-\frac1n)\overline{\Cov}\). With \(n = 1{,}000\) the first
+          term is negligible and the variance is approximately the **average covariance** (systematic risk), which
+          is much smaller than the average variance.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          Two investors with very different risk aversion, who agree on all expected returns and covariances and can
+          borrow and lend at the same risk-free rate, will hold risky assets in the same proportions.
+        answer: true
+        solution: |
+          True. Two-fund separation: both hold the tangency portfolio (maximum Sharpe ratio) as their risky
+          portfolio. Risk aversion only changes how much they hold of it versus the risk-free asset (lending or
+          borrowing).
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: |
+          Combining a risky stock with T-bills produces a curved set of risk–return combinations, because T-bills
+          diversify part of the stock's risk.
+        answer: false
+        solution: |
+          False. T-bills have zero SD and zero covariance with the stock, so \(\sigma_p = w\sigma_1\) and
+          \(E[r_p] = r_f + w(E[r_1] - r_f)\): a **straight line**. T-bills dilute the risk; they do not diversify it.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: 'A portfolio on the capital market line with 80% in the tangency portfolio and 20% in T-bills has the same Sharpe ratio as the tangency portfolio.'
+        answer: true
+        solution: |
+          True. Its excess return is \(0.8(E[r_T] - r_f)\) and its SD is \(0.8\sigma_T\); the ratio is unchanged. All
+          CML portfolios share the maximum Sharpe ratio, the slope of the CML.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: 'If two stocks have a correlation of exactly −1, there is a portfolio with positive weights in both that has zero risk.'
+        answer: true
+        solution: |
+          True. Then \(\sigma_p = |w_1\sigma_1 - w_2\sigma_2|\), which is zero for \(w_1 = \sigma_2/(\sigma_1 + \sigma_2)\),
+          a weight strictly between 0 and 1. By no-arbitrage, that portfolio must earn \(r_f\).
+
+  - id: portfolios-exam-02
+    type: group
+    prompt: |
+      **Two stocks.** Alpha has an expected return of 12% and a standard deviation of 22%. Beta has an expected return of
+      7% and a standard deviation of 14%. The correlation between their returns is −0.2.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the expected return of a portfolio with 40% in Alpha and 60% in Beta? Answer in percent.'
+        answer: 9
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \(0.4(12\%) + 0.6(7\%) = 4.8\% + 4.2\% = 9.0\%\).
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is the standard deviation of the 40/60 portfolio? Answer in percent, two decimals.'
+        answer: 10.88
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(\sigma_{AB} = -0.2(0.22)(0.14) = -0.00616\).
+          \[ \sigma_p^2 = 0.16(0.0484) + 0.36(0.0196) + 2(0.4)(0.6)(-0.00616) = 0.007744 + 0.007056 - 0.002957 = 0.011843 \]
+          \(\sigma_p = 10.88\%\), lower than Beta's 14% even though the expected return is 2 points higher.
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What weight in Alpha gives the global minimum-variance portfolio? Answer in percent, two decimals.'
+        answer: 32.07
+        unit: '%'
+        tol: 0.1
+        solution: |
+          \[ w_{Alpha} = \frac{\sigma_B^2 - \sigma_{AB}}{\sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}} = \frac{0.0196 + 0.00616}{0.0484 + 0.0196 + 0.01232} = \frac{0.02576}{0.08032} = 32.07\% \]
+          (Its SD is 10.65% and its expected return 8.60%.)
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What weight in Alpha gives an expected return of 10%? Answer in percent.'
+        answer: 60
+        unit: '%'
+        tol: 0.1
+        solution: |
+          \(w = (10 - 7)/(12 - 7) = 60\%\).
+      - type: tf
+        points: 4
+        difficulty: 3
+        prompt: 'The 40/60 portfolio from part (a) lies on the efficient frontier of these two stocks.'
+        answer: true
+        solution: |
+          True. The GMV portfolio has 32.07% in Alpha. Portfolios with **more** Alpha than that (up to 100%) form the
+          upper, efficient branch. 40% > 32.07%, so the 40/60 mix is efficient: no other mix of the two has the same
+          SD and a higher expected return.
+
+  - id: portfolios-exam-03
+    type: group
+    prompt: |
+      **Tangency portfolio and the CML.** The risk-free rate is 3%, and investors can borrow and lend at this rate.
+      The tangency portfolio T has an expected return of 11% and a standard deviation of 16%.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the Sharpe ratio of T? Answer to two decimals.'
+        answer: 0.5
+        tol: 0.005
+        solution: |
+          \((11\% - 3\%)/16\% = 0.50\), which is the slope of the CML.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'An investor wants an expected return of 15% and stays on the CML. What is her weight in the risk-free asset? Answer in percent.'
+        answer: -50
+        unit: '%'
+        tol: 0.1
+        solution: |
+          \(y = (15 - 3)/(11 - 3) = 1.5\) in T, so the risk-free weight is \(-50\%\): she borrows half of her wealth.
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'What is the standard deviation of her portfolio? Answer in percent.'
+        answer: 24
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(1.5 \times 16\% = 24\%\). Check with the CML: \(3\% + 0.5 \times 24\% = 15\%\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'This year T returns −10%. What is her realized return? Answer in percent.'
+        answer: -16.5
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(r_p = 1.5(-10\%) + (-0.5)(3\%) = -15\% - 1.5\% = -16.5\%\). Leverage magnifies the loss, and the loan's
+          interest still has to be paid.
+      - type: mcq
+        points: 5
+        difficulty: 2
+        prompt: 'Stock X has an expected return of 9% and a standard deviation of 30%. Which statement is correct?'
+        choices:
+          - 'X lies above the CML, so T cannot be the tangency portfolio.'
+          - 'X lies below the CML (Sharpe ratio 0.20 < 0.50); this is consistent with T being the tangency portfolio.'
+          - 'X lies on the CML because its expected return exceeds the risk-free rate.'
+          - 'X should not be held by anyone because its Sharpe ratio is below T''s.'
+        answer: 1
+        solution: |
+          \(SR_X = (9 - 3)/30 = 0.20 < 0.50\). Individual stocks normally lie below the CML: much of their volatility
+          is idiosyncratic. That is consistent (PSet 3-5 style). X may still be **part of** T: a low stand-alone
+          Sharpe ratio does not mean zero weight in the optimal portfolio.
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: |
+          A second investor has utility \(U = E - \frac{\gamma}{2}\sigma^2\) with \(\gamma = 3\). Which allocation to T
+          does she prefer?
+        choices: ['50% in T', '100% in T', '150% in T']
+        answer: 1
+        shuffle: false
+        solution: |
+          \(U(y) = 0.03 + 0.08y - 1.5(0.16y)^2\).
+          50%: \(0.07 - 0.0096 = 0.0604\); **100%: \(0.11 - 0.0384 = 0.0716\)**; 150%: \(0.15 - 0.0864 = 0.0636\).
+          She holds exactly T, with no borrowing or lending.
+
+  - id: portfolios-exam-04
+    type: group
+    prompt: |
+      **Diversification.** In a large stock market, a typical stock has a standard deviation of 45% and the average
+      correlation between two stocks is 0.25. (Treat all stocks as identical for parts (a)–(c).)
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the standard deviation of an equally weighted portfolio of 5 stocks? Answer in percent, two decimals.'
+        answer: 28.46
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(\sigma_p^2 = 0.2025[0.2 + 0.8(0.25)] = 0.2025 \times 0.4 = 0.081\); \(\sigma_p = 28.46\%\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the lowest standard deviation that equal-weight diversification can achieve in this market? Answer in percent.'
+        answer: 22.5
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(\sigma_p^2 \to \overline{\Cov} = 0.25 \times 0.2025 = 0.050625\), so \(\sigma_p \to 22.5\% = \sigma\sqrt\rho\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What percentage of a single stock''s variance is idiosyncratic? Answer in percent.'
+        answer: 75
+        unit: '%'
+        tol: 0.5
+        solution: |
+          Systematic share \(= \overline{\Cov}/\overline{\Var} = \rho = 25\%\); idiosyncratic share \(= 75\%\).
+      - type: numeric
+        points: 6
+        difficulty: 3
+        prompt: |
+          A fund holds three stocks with weights 50%, 25% and 25%. Their covariance matrix is:
+
+          | | Stock 1 | Stock 2 | Stock 3 |
+          |---|---:|---:|---:|
+          | Stock 1 | 0.0400 | 0.0180 | 0.0050 |
+          | Stock 2 | 0.0180 | 0.0900 | −0.0090 |
+          | Stock 3 | 0.0050 | −0.0090 | 0.0625 |
+
+          What is the fund's standard deviation? Answer in percent, two decimals.
+        answer: 15.54
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Diagonal cells: \(0.25(0.04) = 0.01\); \(0.0625(0.09) = 0.005625\); \(0.0625(0.0625) = 0.003906\).
+          Off-diagonal (each twice): \(0.125(0.018) = 0.00225\); \(0.125(0.005) = 0.000625\);
+          \(0.0625(-0.009) = -0.000563\).
+          \[ \sigma_p^2 = 0.019531 + 2(0.00225 + 0.000625 - 0.000563) = 0.019531 + 0.004625 = 0.024156, \quad \sigma_p = 15.54\% \]
+          This is below the SD of every stock (20%, 30%, 25%).
+      - type: open
+        points: 4
+        difficulty: 2
+        prompt: |
+          Using this chapter's results, explain why investors should not expect to earn a risk premium for bearing
+          idiosyncratic risk.
+        solution: |
+          Credit for:
+          - Idiosyncratic risk is unrelated across firms and disappears in large portfolios
+            (\(\frac1n\overline{\Var} \to 0\)); only the average covariance (systematic risk) remains.
+          - Efficient portfolios, including the tangency portfolio everyone holds, carry no diversifiable risk.
+            Removing it costs nothing.
+          - Since anyone can eliminate it for free, competition means nobody is paid for bearing it. Only systematic
+            risk is priced, which leads to the CAPM and beta.

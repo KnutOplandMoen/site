@@ -1,0 +1,319 @@
+- id: bond-risk-inflation-risk-01
+  type: numeric
+  difficulty: 1
+  prompt: 'Your bond fund returned 7% last year and inflation was 3%. What was your exact real return? Percent, two decimals.'
+  answer: 3.88
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(1 + r_{real} = 1.07/1.03 = 1.03883\), so \(r_{real} = 3.88\%\). The approximation \(7\% - 3\% = 4\%\) is slightly
+    too high.
+  tags: [real-return]
+
+- id: bond-risk-inflation-risk-02
+  type: numeric
+  difficulty: 1
+  prompt: 'The CPI was 300.0 a year ago and is 309.9 today. What was the inflation rate? Percent, two decimals.'
+  answer: 3.30
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(i = CPI_{t+1}/CPI_t - 1 = 309.9/300 - 1 = 3.30\%\).
+  tags: [cpi]
+
+- id: bond-risk-inflation-risk-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Last year a burrito cost $8.00 and you had $400. You saved the money at 4% instead of buying burritos. This year a
+    burrito costs $8.60. By what percentage did your real wealth (measured in burritos) change? Percent, two decimals,
+    with sign.
+  answer: -3.26
+  unit: '%'
+  tol: 0.03
+  solution: |
+    Last year: \(400/8 = 50\) burritos. Now: \(416/8.60 = 48.37\) burritos. Change: \(48.37/50 - 1 = -3.26\%\).
+    Equivalently, inflation is \(8.60/8 - 1 = 7.5\%\) and \(1.04/1.075 - 1 = -3.26\%\). Nominal wealth rose 4%, but
+    real wealth fell (L6 s.37 logic).
+  source: 'Variant of L6 s.37 (Impossible Whopper)'
+  tags: [real-return]
+
+- id: bond-risk-inflation-risk-04
+  type: group
+  difficulty: 2
+  prompt: |
+    The 1-year nominal Treasury rate is **6%**. Next year's inflation is equally likely to be **2%, 4% or 7%**. You
+    invest $1,000 in the 1-year Treasury.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is your real return if inflation is 2%? Percent, two decimals.'
+      answer: 3.92
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(1.06/1.02 - 1 = 3.92\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is your real return if inflation is 7%? Percent, two decimals, with sign.'
+      answer: -0.93
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(1.06/1.07 - 1 = -0.93\%\). You lose purchasing power on a default-free bond.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the expected (average) real return across the three equally likely scenarios? Percent, two decimals.'
+      answer: 1.64
+      unit: '%'
+      tol: 0.02
+      solution: |
+        The 4% case gives \(1.06/1.04 - 1 = 1.92\%\). Average: \((3.92 + 1.92 - 0.93)/3 = 1.64\%\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which statement best summarizes this example?'
+      choices:
+        - 'The Treasury is risk-free in both nominal and real terms because the U.S. government cannot default.'
+        - 'The nominal return (6%) is certain, but the real return ranges from about −0.9% to 3.9%: the bond carries inflation risk.'
+        - 'The real return is certain because the nominal rate already includes expected inflation.'
+        - 'The real return is risky only if the Treasury defaults.'
+      answer: 1
+      solution: |
+        Bonds promise nominal payoffs. With uncertain inflation, real payoffs are risky even when nominal payoffs are
+        safe (L6 s.39). Including *expected* inflation in the nominal rate does not remove the risk from *unexpected*
+        inflation.
+  source: 'Variant of L6 s.39'
+  tags: [inflation-risk, real-return]
+
+- id: bond-risk-inflation-risk-05
+  type: tf
+  difficulty: 2
+  prompt: '**"A one-year U.S. Treasury bill held to maturity is risk-free in real terms."**'
+  answer: false
+  solution: |
+    False. Its **nominal** payoff is certain, but its real payoff \(=\) nominal payoff \(/(1+i)\) depends on realized
+    inflation, which is uncertain. Only an inflation-indexed bond (TIPS) is risk-free in real terms. Over one year the
+    inflation risk is small, but it is not zero.
+  tags: [inflation-risk, tf]
+
+- id: bond-risk-inflation-risk-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If inflation over the next 10 years turns out to be higher than today's 10-year breakeven inflation rate, an
+    investor in 10-year TIPS will have earned a higher real return than an investor in 10-year nominal Treasuries."**
+  answer: true
+  solution: |
+    True. The breakeven is the inflation rate at which both bonds give the same real return. The TIPS real return is
+    fixed. The nominal bond's real return is roughly \(y_{nom} - i\), which falls as inflation rises. Above breakeven,
+    TIPS win.
+  tags: [breakeven, tips, tf]
+
+- id: bond-risk-inflation-risk-07
+  type: numeric
+  difficulty: 1
+  prompt: 'The 7-year nominal Treasury yields 4.6% and the 7-year TIPS yields 2.1%. What is the 7-year breakeven inflation rate? Percent.'
+  answer: 2.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Breakeven \(\approx y_{nom} - y_{real} = 4.6\% - 2.1\% = 2.5\%\) a year (L6 s.41). (The exact ratio version,
+    \(1.046/1.021 - 1 = 2.45\%\), is also acceptable if you state it, but the course uses the difference.)
+  tags: [breakeven]
+
+- id: bond-risk-inflation-risk-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The 10-year breakeven inflation rate is 2.45%. You expect inflation to average 3.2% a year over the next 10 years.
+    Which position expresses your view?
+  choices:
+    - 'Buy nominal 10-year Treasuries and sell 10-year TIPS.'
+    - 'Buy both in equal amounts.'
+    - 'Buy 10-year TIPS and sell nominal 10-year Treasuries.'
+    - 'Neither: TIPS and nominal Treasuries always earn the same real return.'
+  answer: 2
+  solution: |
+    If inflation exceeds the breakeven, TIPS (fixed real return) beat nominal bonds (whose real return is eroded).
+    Buy TIPS, sell nominals (L6 s.42). The first choice is the trade for someone expecting inflation **below** 2.45%.
+    The two earn the same real return only if realized inflation equals the breakeven.
+  source: 'L6 s.42'
+  tags: [breakeven, tips]
+
+- id: bond-risk-inflation-risk-09
+  type: mcq
+  difficulty: 2
+  prompt: 'According to the lecture, why are long-term nominal Treasury yields typically higher than short-term yields?'
+  choices:
+    - 'Because the U.S. government is more likely to default in the long run.'
+    - 'Because of interest-rate (duration) risk and inflation risk, for which investors demand compensation.'
+    - 'Because coupon rates are higher on long bonds.'
+    - 'Because the expectations hypothesis guarantees an upward-sloping curve.'
+  answer: 1
+  solution: |
+    L6 s.39 and s.49: long nominal bonds carry more duration risk and more inflation risk, so investors demand higher
+    yields over and above short-term rates. That is why the expectations hypothesis is only a starting point.
+    Treasuries are treated as default-free. The coupon rate is not the yield. The EH by itself implies no particular
+    slope; it depends on expected future short rates.
+  tags: [term-premium, inflation-risk]
+
+- id: bond-risk-inflation-risk-10
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A TIPS with $1,000 original principal was issued when the CPI was 250. At the next payment date the CPI is 265.
+    What is the inflation-adjusted principal? Round to the dollar.
+  answer: 1060
+  unit: '$'
+  tol: 0.5
+  solution: |
+    Principal is scaled by the change in the CPI since issuance: \(1{,}000 \times 265/250 = \$1{,}060\). Coupons are
+    paid on this adjusted principal, so the payments keep their purchasing power.
+  tags: [tips]
+
+- id: bond-risk-inflation-risk-11
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"The approximation \(r_{real} \approx r_{nominal} - i\) is accurate whatever the level of inflation, so in a country
+    with 100% inflation and 110% nominal interest rates the real rate is about 10%."**
+  answer: false
+  solution: |
+    False. The exact relation is \(1 + r_{real} = (1+r_{nom})/(1+i) = 2.10/2.00\), so \(r_{real} = 5\%\), half of the
+    approximation. The subtraction works only when \(i\) (and \(r\)) are small. Otherwise the cross term
+    \(r_{real} \times i\) matters.
+  tags: [real-return, approximation, tf]
+
+- id: bond-risk-inflation-risk-12
+  type: open
+  difficulty: 2
+  prompt: |
+    A retiree wants to lock in her standard of living for the next 20 years and is choosing between 20-year nominal
+    Treasuries and 20-year TIPS. Explain which better matches her goal and why. Mention what she gives up.
+  solution: |
+    - Her liabilities are **real**: she needs goods and services, whose dollar cost rises with inflation.
+    - Nominal Treasuries fix the **dollar** payoff. If inflation is higher than expected, their real value shrinks.
+      Over 20 years that inflation risk is large.
+    - TIPS index principal and coupons to the CPI, so they are risk-free in real terms. They match her real needs.
+    - What she gives up: if inflation turns out **below** the breakeven, nominal bonds would have delivered a higher
+      real return. She may also accept a lower expected return, since nominal yields include compensation for
+      inflation risk.
+  tags: [tips, inflation-risk, open]
+
+- id: bond-risk-inflation-risk-13
+  type: numeric
+  difficulty: 3
+  prompt: |
+    You buy a 10-year nominal zero-coupon Treasury at a 5% yield and hold it to maturity. Inflation turns out to
+    average 3.5% per year. What was your annual real return? Percent, two decimals.
+  answer: 1.45
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Nominal return 5% a year (held to maturity). Real: \(1.05/1.035 - 1 = 1.45\%\) a year. Equivalently, the real
+    value of $1 of face is \(1/1.035^{10}\) and the cost is \(1/1.05^{10}\), so the ratio\(^{1/10}\) is \(1.05/1.035\).
+    Holding to maturity removes price risk but **not** inflation risk.
+  tags: [real-return, hold-to-maturity]
+
+- id: bond-risk-inflation-risk-14
+  type: multi
+  difficulty: 2
+  prompt: 'Select **all** correct statements about breakeven inflation.'
+  choices:
+    - 'It is approximately the nominal Treasury yield minus the TIPS yield of the same maturity.'
+    - 'It is a rough market-based measure of expected inflation over that horizon.'
+    - 'If realized inflation equals the breakeven, nominal Treasuries and TIPS deliver (approximately) the same real return.'
+    - 'A rise in the breakeven rate means TIPS have become riskier in real terms.'
+    - 'The breakeven rate is set directly by the Federal Reserve.'
+  answer: [0, 1, 2]
+  solution: |
+    The first three follow from L6 s.41 and the definition of "breakeven". TIPS remain risk-free in real terms whatever
+    the breakeven does. The breakeven is a market price (yield difference), not a policy rate, although the lecture
+    notes that Fed policy since 2022 seems to have brought it down.
+  tags: [breakeven]
+
+- id: bond-risk-inflation-risk-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You want a 2% real return and expect 3% inflation. What nominal rate must you earn (exact formula)? Percent, two
+    decimals.
+  answer: 5.06
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(1 + r_{nom} = (1.02)(1.03) = 1.0506\), so \(r_{nom} = 5.06\%\) (the approximation gives 5%).
+  tags: [real-return]
+
+- id: bond-risk-inflation-risk-16
+  type: group
+  difficulty: 2
+  prompt: |
+    The 5-year nominal Treasury yields **4.8%** a year; the 5-year TIPS yields **2.3%** real a year. Both are held to
+    maturity.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the 5-year breakeven inflation rate? Percent, one decimal.'
+      answer: 2.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(4.8\% - 2.3\% = 2.5\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Inflation turns out to average 4% a year. What annual real return did the nominal Treasury deliver (exact)? Percent, two decimals.'
+      answer: 0.77
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(1.048/1.04 - 1 = 0.77\%\) a year.
+    - type: mcq
+      difficulty: 1
+      prompt: 'Which investment did better in real terms, and why?'
+      choices:
+        - 'The TIPS (2.3% real), because realized inflation (4%) exceeded the 2.5% breakeven.'
+        - 'The nominal Treasury, because its yield (4.8%) is higher.'
+        - 'They did equally well, because both are default-free Treasuries.'
+      answer: 0
+      solution: |
+        TIPS earn 2.3% real regardless of inflation. The nominal bond's real return fell to 0.77% because inflation
+        came in above the breakeven. Comparing nominal and real yields directly mixes units.
+  tags: [breakeven, tips, real-return]
+
+- id: bond-risk-inflation-risk-17
+  type: tf
+  difficulty: 2
+  prompt: '**"Holding a 10-year nominal Treasury to maturity eliminates both interest-rate risk and inflation risk."**'
+  answer: false
+  solution: |
+    False. Holding to maturity locks in the **nominal** return, so there is no price (interest-rate) risk at your
+    horizon. But the **real** value of the fixed dollar payments depends on 10 years of uncertain inflation. Only TIPS
+    lock in a real return.
+  tags: [inflation-risk, hold-to-maturity, tf]
+
+- id: bond-risk-inflation-risk-18
+  type: tf
+  difficulty: 2
+  prompt: '**"If the 5-year breakeven inflation rate is 2.5%, investors are certain that inflation will average 2.5% over the next 5 years."**'
+  answer: false
+  solution: |
+    False. Breakeven inflation is only a **rough measure of expected** inflation (L6 s.41). Actual inflation is
+    uncertain, which is exactly why nominal bonds carry inflation risk and why one can take a view by trading TIPS
+    against nominal Treasuries.
+  tags: [breakeven, tf]
+
+- id: bond-risk-inflation-risk-19
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Over two years, a bond fund earns nominal returns of 6% (year 1) and 2% (year 2). The CPI goes from 200 to 206 to
+    216.3. What is the fund's **cumulative two-year real return**? Percent, two decimals, with sign.
+  answer: -0.03
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Inflation: \(206/200 - 1 = 3\%\), then \(216.3/206 - 1 = 5\%\). Cumulative real return:
+    \[ \frac{1.06 \times 1.02}{216.3/200} - 1 = \frac{1.0812}{1.0815} - 1 = -0.03\%. \]
+    The fund's nominal wealth grew 8.12%, but its purchasing power is essentially unchanged.
+  tags: [real-return, cpi]

@@ -1,0 +1,347 @@
+- id: capital-budgeting-npv-rule-in-practice-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm evaluates five **independent** projects. Their NPVs at the firm's 9% cost of capital are
+    (in $ millions): P +4.5, Q −1.2, R +9.0, S +0.3, T −6.0.
+    By how much does firm value increase if the firm follows the NPV rule? Answer in $ millions.
+  answer: 13.8
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    With independent projects, take **every** positive-NPV project: P, R and S.
+    \[ 4.5 + 9.0 + 0.3 = \$13.8\text{ million}. \]
+    Q and T would destroy value. S is small but still positive, so it should be taken.
+  source: 'L2 s.24 (NPV criteria)'
+  tags: [npv-rule]
+
+- id: capital-budgeting-npv-rule-in-practice-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A retailer is evaluating a new store. Which of the following items **belongs** in the project's cash flows?
+  choices:
+    - Interest on the bank loan used to finance the store
+    - A share of the CEO's salary, allocated to each store in proportion to its sales
+    - The rent the firm gives up by using a building it owns instead of leasing it to a tenant
+    - The cost of last year's market research on the store location
+  answer: 2
+  solution: |
+    The forgone rent is an **opportunity cost**: without the project the firm would collect it, with the project it
+    does not. So it is incremental.
+    - Interest is a financing cost, and the discount rate already captures the cost of capital. Subtracting it would count it twice.
+    - The CEO's salary is paid whether or not the store opens. The allocation moves an existing cost around; it is not incremental.
+    - Last year's research is **sunk**.
+  source: 'L2 s.25; L8 s.14'
+  tags: [incremental, opportunity-cost]
+
+- id: capital-budgeting-npv-rule-in-practice-03
+  type: tf
+  difficulty: 2
+  prompt: |
+    A biotech firm has already spent $25M developing a drug. Completing the final trials requires another $5M
+    today, after which the PV of the drug's future cash flows is $18M. **"Since the total cost of $30M exceeds the
+    $18M the drug is worth, the firm should stop development."**
+  answer: false
+  solution: |
+    False. The $25M is **sunk**: it is gone whether the firm continues or stops. The forward-looking decision compares
+    the $5M still to be spent with the $18M of future value. Continuing has NPV \(= -5 + 18 = +\$13\)M > 0, so the firm
+    should complete the trials (unless stopping brings some recovery value above $13M).
+  source: 'Style of Midterm S25 Q1b'
+  tags: [sunk-cost]
+
+- id: capital-budgeting-npv-rule-in-practice-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"A project that uses land the firm bought 20 years ago should not be charged anything for the land, because
+    the land has already been paid for."**
+  answer: false
+  solution: |
+    False. The purchase price paid 20 years ago is sunk, but the land has an **alternative use today**: it could be sold
+    or leased. The value given up (its current after-tax sale price or rent) is an **opportunity cost** and must be
+    charged to the project.
+  source: 'L2 s.25 rule 3d'
+  tags: [opportunity-cost]
+
+- id: capital-budgeting-npv-rule-in-practice-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    A soft-drink company launches a new low-sugar cola. Some customers will switch from its classic cola.
+    **"The lost profits on the classic cola should be ignored in the new product's NPV, since they are recorded in
+    the classic-cola division's accounts."**
+  answer: false
+  solution: |
+    False. Compare the firm *with* and *without* the new product. With it, the classic cola earns less. That lost
+    profit is an incremental (negative) **side effect**, called cannibalization, and must be included. Which division
+    records it is irrelevant. (In the lecture's Turbo-Widgets example, the $20,000 cannibalization is what turns the
+    NPV negative.)
+  source: 'L3 s.20–21 (Turbo-Widgets)'
+  tags: [side-effects, cannibalization]
+
+- id: capital-budgeting-npv-rule-in-practice-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"To be conservative, every new project should be charged its fair share of head-office overhead (rent of the
+    headquarters, the finance department, the CEO's salary), allocated in proportion to the project's revenue."**
+  answer: false
+  solution: |
+    False. If total head-office costs are the same with or without the project, the allocation only moves an existing
+    cost around and is **not incremental**. Charging it can make the firm reject positive-NPV projects. Only overhead
+    that actually *increases* because of the project (e.g. a new hire) belongs in the cash flows. Being "conservative"
+    is not the goal; being correct is.
+  source: 'L2 s.25 rule 3a; L3 s.21 (painting machine)'
+  tags: [incremental, overhead]
+
+- id: capital-budgeting-npv-rule-in-practice-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    A printer manufacturer expects its new printer model to increase sales of its (very profitable) ink cartridges.
+    **"The extra cartridge profits should be included in the printer project's cash flows."**
+  answer: true
+  solution: |
+    True. This is a **positive side effect**. With the printer project the firm earns more on cartridges than without
+    it, so the extra after-tax cash flow is incremental. Cannibalization works the same way with the opposite sign.
+  tags: [side-effects]
+
+- id: capital-budgeting-npv-rule-in-practice-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    A project will be financed with a $10M loan at 6%. **"The project's annual cash flows should be reduced by the
+    $600,000 of interest before discounting them at the firm's cost of capital."**
+  answer: false
+  solution: |
+    False. Interest is a **financing** cash flow. The cost of financing is captured by the **discount rate**, so
+    subtracting interest from the project's cash flows as well would count it twice. Project cash flows are computed as
+    if there were no interest (the lecture: "supposing there are no interest expenses"). The tax benefit of debt is
+    handled later, in the WACC.
+  source: 'L2 s.30; L8 s.15'
+  tags: [financing, incremental]
+
+- id: capital-budgeting-npv-rule-in-practice-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A firm with a 10% cost of capital must choose **one** of three mutually exclusive designs for a new plant:
+
+    | Design | NPV at 10% | IRR |
+    |---|---:|---:|
+    | X | $14M | 25% |
+    | Y | $18M | 16% |
+    | Z | −$2M | 8% |
+
+    Which should it choose?
+  choices:
+    - X, because it has the highest IRR
+    - Y, because it has the highest NPV
+    - Z, because it is the least risky
+    - Both X and Y, since both have positive NPV
+  answer: 1
+  solution: |
+    For **mutually exclusive** projects the NPV rule picks the highest positive NPV: **Y**. It adds $18M to firm value,
+    versus $14M for X. X's higher IRR is a rate, not a dollar amount; it ignores the scale of the investment (see
+    Section 2.5). "Take both" applies only to independent projects. Z has a negative NPV, and nothing in the data says it is
+    less risky.
+  source: 'L2 s.24; style of Midterm S26 Q1b'
+  tags: [npv-rule, mutually-exclusive]
+
+- id: capital-budgeting-npv-rule-in-practice-10
+  type: multi
+  difficulty: 2
+  prompt: |
+    An airline is evaluating a new Boston–Lisbon route. Select **all** items that belong in the route's incremental
+    cash flows.
+  choices:
+    - Fuel and crew costs for the new flights
+    - Landing slots at Lisbon that the airline already owns and could otherwise lease to another airline
+    - Profits lost on the airline's existing Boston–Madrid route as some travellers switch to the new route
+    - A route-planning study completed and paid for last year
+    - The route's allocated share of corporate headquarters costs, which will not change
+    - Interest on the loan used to buy the aircraft
+  answer: [0, 1, 2]
+  solution: |
+    - **Fuel and crew**: incremental operating costs. Include.
+    - **Owned slots**: their lease value is an **opportunity cost**. Include.
+    - **Lost Madrid-route profits**: a negative side effect (cannibalization). Include.
+    - **Last year's study**: sunk. Exclude.
+    - **Allocated HQ costs**: unchanged, so not incremental. Exclude.
+    - **Interest**: a financing cost captured by the discount rate. Exclude.
+  tags: [incremental, opportunity-cost, side-effects, sunk-cost]
+
+- id: capital-budgeting-npv-rule-in-practice-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An analyst computes an NPV of +$2.2M for a new warehouse project, treating the plot of land it will be built on
+    as free because the firm already owns it. The plot could instead be sold today for $3.0M (after taxes), and
+    the project would not recover it later. What is the correct NPV of the warehouse project? Answer in $ millions.
+  answer: -0.8
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Building the warehouse means giving up the $3.0M sale today, an **opportunity cost** at \(t=0\):
+    \[ \NPV = 2.2 - 3.0 = -\$0.8\text{M}. \]
+    The project destroys value. The firm is better off selling the land.
+  tags: [opportunity-cost]
+
+- id: capital-budgeting-npv-rule-in-practice-12
+  type: group
+  difficulty: 2
+  prompt: |
+    A hotel owns a parking garage next to its building. The garage currently earns **$200k a year** (before tax)
+    from public parking. The hotel is considering converting it into a **conference center**, which would operate for
+    10 years. Forecasts per year ($ thousands):
+
+    - Conference-center revenue: 900; operating costs: 520.
+    - Conference guests also book hotel rooms, raising the hotel's room EBITDA by 80.
+    - Head office will allocate 60 of its (unchanged) overhead to the conference center.
+    - An architect's study costing 150 has already been paid.
+    - The conversion is financed by a loan with annual interest of 40.
+
+    The conversion requires an up-front investment of **$1,500k** at \(t=0\). For this question ignore depreciation
+    and working capital (they come in Sections 2.2–2.3). The tax rate is 25% and the discount rate 9%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the incremental annual EBITDA of the project? Answer in $ thousands.'
+      answer: 260
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        \[ 900 - 520 + 80 - 200 = 260. \]
+        Include the positive side effect (+80) and the forgone parking income (−200, an opportunity cost). Exclude the
+        allocated overhead (unchanged), the architect's study (sunk) and interest (financing).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the annual after-tax incremental cash flow (years 1–10)? Answer in $ thousands.'
+      answer: 195
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        \[ (1-0.25) \times 260 = 195. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the conversion? Answer in $ thousands (negative if it destroys value).'
+      answer: -248.56
+      unit: '$k'
+      tol: 1.5
+      solution: |
+        Ten-year annuity of 195 at 9%:
+        \[ \NPV = -1{,}500 + 195 \times \frac{1}{0.09}\left[1 - \frac{1}{1.09^{10}}\right] = -1{,}500 + 195 \times 6.4177 = -\$248.6\text{k}. \]
+        Negative, so **do not convert**. The garage is worth more as a parking lot.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        A junior analyst forgets the forgone parking income but (wrongly) charges the allocated overhead. Everything else
+        is the same. What NPV does the analyst report? Answer in $ thousands.
+      answer: 425.3
+      unit: '$k'
+      tol: 1.5
+      solution: |
+        Analyst's EBITDA \(= 900 - 520 + 80 - 60 = 400\), after tax \(0.75 \times 400 = 300\):
+        \[ \NPV = -1{,}500 + 300 \times 6.4177 = +\$425.3\text{k}. \]
+        The two errors do not cancel. Forgetting a $200k opportunity cost matters more than adding a $60k phantom cost,
+        and the analyst would recommend a value-destroying project.
+  tags: [incremental, opportunity-cost, side-effects]
+
+- id: capital-budgeting-npv-rule-in-practice-13
+  type: group
+  difficulty: 2
+  prompt: |
+    A pharmaceutical company has already spent **$60M** developing a new device. Bringing it to market requires
+    another **$20M** today. Once launched, the PV (today) of the device's future cash flows is **$34M**.
+    Alternatively, the company can sell the rights to the device today for **$11M** (after tax).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV (today) of completing and launching the device, relative to doing nothing at all? Answer in $ millions.'
+      answer: 14
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Ignore the sunk $60M: \(\NPV = -20 + 34 = +\$14\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'By how much is launching better than selling the rights? Answer in $ millions (negative if selling is better).'
+      answer: 3
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Launch: +14. Sell: +11. Launching is better by **$3M**. These are mutually exclusive alternatives, so choose
+        the higher NPV.
+    - type: tf
+      difficulty: 2
+      prompt: '**"If the company had spent $120M instead of $60M so far, selling the rights would become the better choice."**'
+      answer: false
+      solution: |
+        False. Past spending is **sunk** and is the same in both alternatives. Launching still gives +14 vs +11 for
+        selling, whatever was spent before.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the lowest PV of future cash flows (instead of $34M) at which launching is still at least as good as selling? Answer in $ millions.'
+      answer: 31
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Launching is at least as good as selling when \(-20 + PV \ge 11\), i.e. \(PV \ge \$31\)M.
+  source: 'Style of Midterm S25 Q1b (sunk cost)'
+  tags: [sunk-cost, mutually-exclusive]
+
+- id: capital-budgeting-npv-rule-in-practice-14
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain the "with-versus-without" principle for project cash flows. Then use it to classify each of these as
+    included or excluded, with one reason each: (i) past R&D spending; (ii) an owned building that could be leased;
+    (iii) lost sales of an existing product; (iv) allocated head-office costs that do not change.
+  solution: |
+    - **Principle:** a cash flow belongs in the analysis if and only if it **differs** between the firm's future *with*
+      the project and its future *without* it. The NPV should measure the change in firm value caused by the decision.
+    - (i) Past R&D: **excluded**. It is sunk; it is the same in both futures.
+    - (ii) Owned building: **included** as an opportunity cost (the forgone rent or sale value). Without the project
+      the firm would receive it.
+    - (iii) Lost sales of an existing product: **included** as a negative side effect (cannibalization).
+    - (iv) Unchanged allocated overhead: **excluded**. It is paid either way; allocating it does not make it incremental.
+  tags: [incremental]
+
+- id: capital-budgeting-npv-rule-in-practice-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A phone maker expects to sell 2 million units of a new model per year, each contributing $80 of EBITDA. Market
+    research shows that 30% of the buyers would otherwise have bought the firm's older model, which contributes $60 of
+    EBITDA per unit. What is the **incremental** annual EBITDA of the new model? Answer in $ millions.
+  answer: 124
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    New-model EBITDA: \(2\text{M} \times \$80 = \$160\)M. Cannibalized old-model EBITDA:
+    \(0.30 \times 2\text{M} \times \$60 = \$36\)M.
+    \[ \text{Incremental EBITDA} = 160 - 36 = \$124\text{M per year}. \]
+  tags: [side-effects, cannibalization]
+
+- id: capital-budgeting-npv-rule-in-practice-16
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A new product would use the spare capacity of an existing packaging line. The line costs $30,000 a year to run
+    regardless of how much it is used. Without the new product, the spare capacity **could be rented to another
+    company for $25,000 a year**. What annual (pre-tax) cost for the packaging line should be charged to the new
+    product?
+  choices:
+    - '$0: the line already exists and its running cost does not change'
+    - '$25,000: the rent given up'
+    - '$30,000: the line''s running cost'
+    - '$55,000: running cost plus rent given up'
+  answer: 1
+  solution: |
+    With vs without: the $30,000 running cost is paid either way, so it is **not** incremental. The $25,000 rent
+    the firm could otherwise collect **is** lost if the product uses the capacity, so it is an **opportunity cost**.
+    Charge $25,000. "$0" would be right only if the spare capacity had no alternative use, as in the lecture's
+    Turbo-Widgets painting machine.
+  source: 'Variant of L3 s.20–21 (Turbo-Widgets painting machine)'
+  tags: [opportunity-cost, incremental]

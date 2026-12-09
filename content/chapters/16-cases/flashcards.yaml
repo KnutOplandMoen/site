@@ -1,0 +1,71 @@
+- front: 'Tottenham: why is working capital negative, and what does that do to FCF?'
+  back: |
+    Season tickets are sold before the games, so the club "owes" fans the matches (a current liability). With
+    \(WC = -58\%\) of revenue, revenue **growth** gives \(\Delta WC < 0\), which **adds** cash. A revenue decline drains
+    cash.
+- front: 'Case 1 equity bridge'
+  back: |
+    Equity value = PV(cash flows) + cash − debt. Do not also subtract interest: the debt value already contains the PV
+    of interest.
+- front: 'Terminal value: formula and date'
+  back: |
+    \(TV_N = FCF_{N+1}/(r-g)\) is a value **at the end of year \(N\)**. Discount by \((1+r)^N\). Valid for any
+    \(g < r\), including \(g < 0\).
+- front: 'Stadium and striker: how to value "do both"?'
+  back: |
+    \(\NPV(\text{both}) = \NPV(\text{stadium}) + \NPV(\text{striker}\mid\text{stadium})\). The striker's 24% boost
+    applies only with the stadium, so adding stand-alone NPVs is wrong. Among mutually exclusive alternatives, pick the
+    highest NPV.
+- front: 'The striker delivers +24% revenue "if healthy". What goes in the cash flows?'
+  back: |
+    The **expected** boost, \(p \times 24\%\), where \(p\) is the probability he stays healthy. NPV discounts expected
+    cash flows, not the best case.
+- front: 'Strava: post-money and pre-money from the term sheet'
+  back: |
+    Post \(= 4.595/0.3919 = \$11.72\)M; pre \(= 11.72 - 4.595 = \$7.13\)M. (Of the \$4.595M, \$1.17M is converted
+    founder loans, so new cash ≈ \$3.425M.)
+- front: 'Strava: why can''t you capitalise the 2015 FCF of $32.3M?'
+  back: |
+    \$22.7M of it is a deferred-revenue (working-capital) inflow from 96% growth, and 2015 taxes are low because of loss
+    carry-forwards. In a steady state, the inflow is only about \(g \times |NOWC|\). Use a normalised terminal FCF.
+- front: 'Strava DCF headline numbers (WACC 16%)'
+  back: |
+    PV(2011–15 FCF) = \$26.3M. With \(g = 4\%\): naive TV → 39.19% stake ≈ \$64M; steady-state TV → ≈ \$26M. Both
+    are far above the \$4.595M price, which signals optimistic projections (the price implies roughly a 4–11% chance of
+    success).
+- front: 'Strava Q3: value of the 4% non-cumulative preferred dividend'
+  back: |
+    \(D = 0.04 \times 4.595 = \$183{,}800\). Perpetuity \(D/0.16 = \$1.15\)M; 5-year annuity ≈ \$0.60M. Both are
+    upper bounds (paid only if declared; skipped dividends are lost).
+- front: 'Liquidation preference (non-participating 1×): payoff and conversion point'
+  back: |
+    Preferred gets \(\max\{\min(V, P),\ \alpha V\}\). It converts when \(\alpha V > P\), i.e. \(V >\) post-money. It is
+    downside protection, so preferred is worth more than the same % of common.
+- front: 'Why is debt a poor alternative to VC equity for Strava?'
+  back: |
+    Negative early cash flows and no collateral make fixed payments a distress risk, and losses make the interest tax
+    shield worthless. Convertible preferred gives the VC protection without forcing payments.
+- front: 'Buffett: the rating-consistency loop'
+  back: |
+    Guess a rating → \(r_D\) → WACC → \(V\) → \(D = (D/V)\,V\) → interest → coverage = EBIT/interest → rating. Repeat
+    until it stops changing. At 30% D/V (2012 EBIT \$14.2M) the loop converges to A, 2.86%, WACC 10.71%.
+- front: 'Buffett: newspaper value at 10/20/30% D/V (g = 0)'
+  back: |
+    About \$179M / \$183M / \$186M (AAA / AA / A). Value rises because cheap after-tax debt (tax shield) outweighs the
+    rising \(r_E\) while the rating stays investment grade. Net of Tampa (\$30M) it is about \$156M vs the \$142M price.
+- front: 'Pure-play newspaper beta (final review s.32)'
+  back: |
+    Unlever comparables: Belo \(1.49 \times 1 = 1.49\), Gannett \(2.11 \times 0.59 = 1.245\); average ≈ 1.37. Relever
+    at 30% D/V: \(\beta_E = 1.37/0.7 \approx 1.95\). Do not use MEG's own distressed beta.
+- front: 'Berkshire''s $400M loan: yield and NPV'
+  back: |
+    Pays \$354M (11.5% discount) and receives \$10.5M a quarter for 8 years plus \$400M. Yield ≈ 12.8% APR. At the
+    CCC+ yield of 10.26%, PV ≈ \$405M, so NPV ≈ +\$51M.
+- front: 'Penny warrants'
+  back: |
+    Calls with a \$0.01 strike, so value ≈ shares × (price − 0.01): \(4.65\text{M} \times 3.13 \approx \$14.6\)M.
+    Volatility and time value barely matter.
+- front: 'Why can the Media General deal be good for both sides?'
+  back: |
+    It avoids MEG's default on the May 25 deadline and the deadweight **costs of financial distress**. The value created
+    is shared: Berkshire's deal NPV ≈ +\$80M (mostly financing), and MEG's stock rose 33% on a down market day.

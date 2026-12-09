@@ -1,0 +1,125 @@
+- front: 'Fixed-income security'
+  back: |
+    A claim with **promised cash flows of fixed amounts at fixed dates**. The cash flows are fixed; the **price** is
+    not: it moves inversely with interest rates.
+- front: 'Three questions to classify a bond'
+  back: |
+    **Who** is borrowing (Treasury, agency, corporate, muni, SPV for MBS/ABS)? **For how long** (maturity)? **With what
+    collateral**?
+- front: 'Bondholders vs shareholders'
+  back: |
+    Corporate debt is **senior** to equity (paid first) but carries **no voting rights**.
+- front: 'Cash flows of a 3-year, $1,000-face, 6% annual-coupon bond'
+  back: |
+    $60, $60, $1,060. Coupon = coupon rate × face; the last payment is coupon + face.
+- front: 'What does the coupon rate tell you?'
+  back: |
+    Only the **size of the coupon payments**. It is **not** the discount rate.
+- front: 'Zero-coupon (discount) bond'
+  back: |
+    Pays its face value only at maturity \(t\), nothing in between. Price per $1 face: \(P_t = 1/(1+r_t)^t\).
+- front: 'Spot rate from a ZCB price'
+  back: |
+    \( r_t = (1/P_t)^{1/t} - 1 \). Annualize with the \(t\)-th root, not by dividing by \(t\). Example: \(P_5 = 0.781 \Rightarrow r_5 = 5.07\%\).
+- front: 'Discount factor vs discount rate'
+  back: |
+    Discount **factor** \(P_t\) is a price (e.g. 0.956): dollars today per dollar at \(t\). Discount **rate** \(r_t\) is a
+    percent per year (4.60%). Higher factor ⇔ lower rate.
+- front: 'Term structure / yield curve'
+  back: |
+    The set of spot rates for different maturities. Spot rates are the YTMs of zeros, hence "yield curve".
+- front: 'STRIPS'
+  back: |
+    Treasury coupons and principal stripped and sold as separate zero-coupon bonds. They are the traded building
+    blocks that make replication possible.
+- front: 'Price of a coupon bond from ZCB prices'
+  back: |
+    \( P = C_1P_1 + C_2P_2 + \dots + (C_T + F)P_T = \sum_t CF_t/(1+r_t)^t \): each cash flow at the spot rate of its own date.
+- front: 'Why must a coupon bond cost the same as its replicating zeros?'
+  back: |
+    Identical cash flows ⇒ identical price (no arbitrage). Otherwise buy the cheap one, sell the expensive one, pocket
+    the difference today with zero future net cash flows.
+- front: 'L5 s.20: 3-year, $1,000, 6% bond with \(P_1 = 0.956, P_2 = 0.908, P_3 = 0.864\)'
+  back: |
+    \( 60(0.956) + 60(0.908) + 1{,}060(0.864) = \$1{,}027.68 \)
+- front: 'Bootstrapping'
+  back: |
+    Recover spot rates from coupon-bond prices: subtract the PV of earlier cash flows (using discount factors already
+    found), then solve for the last one: \( P_T = (P - \sum_{t<T} CF_tP_t)/CF_T \).
+- front: 'L5 s.23 bootstrapping: 1-yr zero $98.70, 2-yr 3% bond $101.84'
+  back: |
+    \(r_1 = 1.317\%\); \(103/(1+r_2)^2 = 101.84 - 3/1.01317 = 98.879 \Rightarrow r_2 = 2.063\%\).
+- front: 'How to build a replicating portfolio from several bonds'
+  back: |
+    Table of cash flows by date. Match the **last** date first (only the longest bond pays), then work backward.
+    Negative quantity = short sale.
+- front: 'Arbitrage recipe'
+  back: |
+    Cheap: buy. Expensive: sell. Hedge with the replicating portfolio so every future net cash flow is zero. Profit =
+    price gap, received today.
+- front: 'Yield to maturity (YTM)'
+  back: |
+    The single "fictitious" rate \(y\) that, used at all horizons, reproduces the bond's price: the bond's **IRR**.
+    For a zero, YTM = spot rate.
+- front: 'L5 s.26: spot rates 5% and 6%, 2-year 6% bond'
+  back: |
+    \( P = 6/1.05 + 106/1.06^2 = 100.0539 \); YTM = 5.9706%: between the spot rates, close to 6% because most of
+    the value is paid at \(t = 2\).
+- front: 'Price given YTM'
+  back: |
+    \( P = \frac{C}{y}\left[1 - (1+y)^{-T}\right] + \frac{F}{(1+y)^T} \)
+- front: 'How to solve for a 2-period YTM'
+  back: |
+    Let \(x = 1/(1+y)\): \((C+F)x^2 + Cx - P = 0\); take the positive root; \(y = 1/x - 1\). More periods: trial and error
+    (price falls as \(y\) rises).
+- front: 'Premium, par, discount'
+  back: |
+    Coupon = YTM ⇒ par. Coupon > YTM ⇒ premium (price > face). Coupon < YTM ⇒ discount.
+- front: 'Price–yield relation'
+  back: |
+    Inverse: fixed cash flows discounted at a higher rate are worth less. Long bonds react more (duration, next
+    chapter).
+- front: 'YTM vs spot rate at maturity for a coupon bond'
+  back: |
+    Up-sloping curve: YTM slightly **below** \(r_T\) (PS2 P2: 5.00% vs 5.04%). Inverted: slightly **above** (LQ 4.1:
+    4.307% vs 4.3%). Flat: equal.
+- front: 'Can you use one bond''s YTM to price another bond''s cash flows?'
+  back: |
+    No, unless the curve is flat. Each YTM blends the spot rates with that bond's own weights. Use spot rates or
+    ZCB prices.
+- front: 'Who sets which interest rates?'
+  back: |
+    The central bank sets the **short-term (overnight)** nominal rate. Long-term rates are set by the market.
+- front: 'Expectations Hypothesis (2-year)'
+  back: |
+    \( (1+r_{t,2})^2 = (1+r_{t,1})(1+E_t r_{t+1,1}) \): investors are indifferent between holding a 2-year bond and
+    rolling over 1-year bonds. Approx.: \(r_{t,2} \approx \tfrac12(r_{t,1} + E_t r_{t+1,1})\).
+- front: 'L5 s.38: 1-year rate 1% now, expected 3% next year'
+  back: |
+    EH 2-year rate: \(\sqrt{1.01 \times 1.03} - 1 = 1.995\%\) (exact); ≈ 2% (arithmetic).
+- front: 'Implied expected 1-year rate next year'
+  back: |
+    \( 1 + E_t(r_{t+1,1}) = (1+r_{t,2})^2/(1+r_{t,1}) = P_1/P_2 \); approx. \(2r_{t,2} - r_{t,1}\).
+- front: 'ZCBs for 1, 2, 3 years all priced at $0.97. Under the EH?'
+  back: |
+    Spot rates 3.09%, 1.53%, 1.02% (falling curve). Implied next-year rate \(0.97/0.97 - 1 = 0\%\): short rates expected
+    to fall (Spring 2026 Q1e: True).
+- front: 'Why the EH fails'
+  back: |
+    Not everyone has the same horizon, and long bonds are **risky** if sold before maturity, so investors demand a
+    **risk premium**. Long bonds earn more on average (6.5% vs 4.6% since 1952).
+- front: 'What the term structure reflects (with a risk premium)'
+  back: |
+    (1) Expected future short rates **and** (2) a risk premium on long bonds. The EH-implied future rates then
+    **overstate** expected short rates.
+- front: 'Steep yield curve, February 2022'
+  back: |
+    Steep short end: the market expected Fed hikes (EH reading), which came in 2022. Gentle rise at long maturities:
+    more naturally a risk premium.
+- front: 'Inverted yield curve'
+  back: |
+    Short rates > long rates: under the EH, short rates are expected to fall. Inversions (10-year minus 3-month) have
+    preceded every U.S. recession since WWII, "though not written in stone".
+- front: 'Trap: equal ZCB prices or equal coupons'
+  back: |
+    Equal ZCB prices ≠ equal rates (longer maturity ⇒ lower rate). Equal maturity ≠ equal YTM (coupon effect).

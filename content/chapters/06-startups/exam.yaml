@@ -1,0 +1,292 @@
+title: 'Chapter 6 exam: Financing a Start-Up'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed. 100 points. Question 1 is a True/False block: give a one- or two-sentence
+  explanation for each answer, because the explanation earns the credit. Questions 2–4 are multi-part problems. Show your
+  setup (e.g. \(\text{Post} = \text{Pre} + I\)) before the numbers. Give percentages to two decimals unless told otherwise.
+questions:
+  - id: startups-exam-01
+    type: group
+    prompt: |
+      **Question 1 (24 points). True or false? Briefly explain or qualify.**
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: '"In a VC fund, the limited partners cannot lose more than the capital they have committed, whereas the general partners can be held legally liable for the fund''s actions."'
+        answer: true
+        solution: |
+          **True.** LPs supply capital and have **limited liability**: they are protected from losses beyond their
+          investment and from legal actions against the fund. GPs manage the fund, earn a management fee plus carried
+          interest, and **can be legally liable** (L7 s.28).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: '"A founder who expects her firm''s value to *fall* before the next financing round should prefer raising all the money she needs today over staging the financing."'
+        answer: true
+        solution: |
+          **True.** Staging reduces dilution only if the later round is priced higher, i.e. if the later pre-money value
+          exceeds the post-money value after the first stage. If the value is expected to fall, the later shares would
+          be sold more cheaply and she would give up more. The VC might also not fund the next round at all.
+          L20 s.22: staging helps "if you think you'll be successful".
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: '"A seed investor who does not take part in later rounds sees her percentage ownership fall in every later round, even if each round is priced at a higher price per share."'
+        answer: true
+        solution: |
+          **True.** Every issue of new shares scales all existing stakes by \(\text{Pre}/\text{Post} < 1\). A higher
+          price means fewer new shares, so the dilution is smaller and the *value* of her stake rises, but her
+          *percentage* still falls (e.g. L20 s.22: 16.7% → 12.8%).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: '"The redemption right in a VC term sheet mainly gives the VC liquidity when the firm is very successful."'
+        answer: false
+        solution: |
+          **False.** Redemption, which lets the VC sell its stock back to the firm at par plus dividends, is the **exit
+          when the firm performs poorly**. Liquidity in the *successful* state comes from **piggy-back registration**,
+          which lets the VC include its shares when the firm registers shares, e.g. in an IPO (L7 s.53).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: '"A 1× non-participating liquidation preference matters most for the VC''s payoff in very large exits, such as a big IPO."'
+        answer: false
+        solution: |
+          **False.** In large exits the VC **converts** to common, because its as-converted share is worth more than
+          1× its investment, so the preference is irrelevant. Conversion is also automatic at an IPO. The preference
+          matters in **low-value** exits, where it gives the VC debt-like downside protection ahead of the founders.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: '"Two firms with identical operations but different amounts of debt should have the same EV/EBIT multiple, but they can have different P/E ratios."'
+        answer: true
+        solution: |
+          **True.** EV and EBIT are both measured **before** payments to debt holders, so they look through the
+          financing. Equity value and net income are both **after** debt. With more debt, the equity is smaller and
+          riskier and the net income is lower by the interest, so the P/E generally differs (L7 s.58).
+
+  - id: startups-exam-02
+    type: group
+    prompt: |
+      **Question 2 (28 points). Staging at Vireo Health.**
+      Vireo Health's founders own all **8M shares**. The company will need **$10M** over the next two years. Today its pre-money valuation is **$12M**. Two plans are on the table:
+
+      | Plan | Financing |
+      |---|---|
+      | A | Raise all **$10M now** at a $12M pre-money valuation |
+      | B | Raise **$4M now** at a $12M pre-money valuation, and **$6M in 18 months** at a pre-money valuation of **$30M** (expected if the clinical trial succeeds) |
+
+      Each pre-money valuation is the value of the whole company just before that round.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Plan A: what percentage of Vireo do the founders own after the financing?'
+        answer: 54.55
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Post-money = 12 + 10 = $22M. Founders keep 12/22 = **54.55%**. The investor has 10/22 = 45.45%.
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Plan B, stage 1: how many new shares (in millions) are issued? Answer to three decimals.'
+        answer: 2.667
+        unit: 'M shares'
+        tol: 0.005
+        solution: |
+          Price = 12 / 8M = $1.50. New shares = 4 / 1.50 = **2.667M**, so 10.667M shares in total.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Plan B, stage 2: what price per share (in $) do the new investors pay? Answer to four decimals.'
+        answer: 2.8125
+        unit: '$'
+        tol: 0.002
+        solution: |
+          Price = pre-money / shares outstanding before stage 2 = 30 / 10.667M = **$2.8125**. They receive
+          6 / 2.8125 = 2.133M new shares, so 12.8M shares in total.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Plan B: what percentage do the founders own after both stages?'
+        answer: 62.5
+        unit: '%'
+        tol: 0.05
+        solution: |
+          8 / 12.8 = **62.50%**. Check: \(\tfrac{12}{16}\times\tfrac{30}{36} = 0.75\times0.8333 = 0.625\).
+          This is about 8 percentage points more than Plan A.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: 'Plan B: what percentage does the **stage-1** investor own after stage 2?'
+        answer: 20.83
+        unit: '%'
+        tol: 0.05
+        solution: |
+          After stage 1: 4/16 = 25%. Stage 2 scales it by 30/36: \(25\% \times 0.8333 = 20.83\%\)
+          (= 2.667M / 12.8M). The stage-2 investor has 6/36 = 16.67%. Check: 62.50 + 20.83 + 16.67 = 100.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: 'If the trial disappoints, the stage-2 pre-money valuation will be lower than $30M. Below what stage-2 pre-money valuation (in $ millions) would Plan B leave the founders with a **smaller** stake than Plan A?'
+        answer: 16
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          Plan B beats Plan A exactly when the stage-2 pre-money value exceeds the stage-1 post-money value,
+          12 + 4 = **$16M**, i.e. when the share price rises. Check at \(V_L = 16\):
+          \(\tfrac{12}{16}\times\tfrac{16}{22} = \tfrac{12}{22} = 54.55\%\), the same as Plan A.
+      - type: open
+        points: 4
+        difficulty: 2
+        prompt: 'Give two advantages of Plan B for the **VC** and one risk of staging for **Vireo**.'
+        solution: |
+          VC advantages (L7 s.44): **tighter control** of the firm and its money; the **right to abandon** if the trial
+          fails, a real option that limits the VC's loss to $4M. Risks for Vireo: **large transaction costs** of a
+          second round; financing that is **too tight can slow growth**; and if the trial disappoints, the second
+          round is priced low (below $16M pre-money the founders end up worse off than with Plan A), or the VC may not
+          fund it at all.
+
+  - id: startups-exam-03
+    type: group
+    prompt: |
+      **Question 3 (24 points). Convertible preferred and covenants at Kestrel Drones.**
+      A VC invests **$5M** in Kestrel's Series A convertible preferred, which converts into **25%** of the common shares. The preferred has a **1× non-participating** liquidation preference. The founders hold the remaining 75% as common. Kestrel has no debt.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Kestrel is acquired for **$12M**. How much do the founders receive, in $ millions?'
+        answer: 7
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          VC: max(min(12, 5), 0.25 × 12) = max(5, 3) = $5M, so it takes the preference. Founders: 12 − 5 = **$7M**
+          (instead of 0.75 × 12 = $9M with plain common).
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'If instead Kestrel is acquired for **$40M**, how much does the VC receive, in $ millions?'
+        answer: 10
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          Convert: 0.25 × 40 = $10M > $5M preference, so the VC converts and receives **$10M**.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Above what acquisition price (in $ millions) does the VC convert?'
+        answer: 20
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \(0.25\,V > 5 \iff V > \$20\text{M}\).
+      - type: mcq
+        points: 4
+        difficulty: 1
+        prompt: 'The term sheet also requires Kestrel to "deliver audited annual financial statements to investors within 90 days of year-end and maintain all patents in good standing". What kind of covenant is this?'
+        choices:
+          - Financial covenant
+          - Negative covenant
+          - Affirmative covenant
+          - Registration right
+        answer: 2
+        solution: |
+          Things the firm **must do** (disclosure rights, property rights and patents, legal compliance) are
+          **affirmative covenants**, which the lecture calls "boilerplate" (L7 s.50). Negative covenants restrict
+          actions (e.g. new debt). Financial covenants tie targets to conversion ratios and votes.
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: 'Which pattern did Schoar (2000) find for the share of votes controlled by VCs?'
+        choices:
+          - VC control is higher when the firm meets its milestones, especially in later rounds
+          - VC control is higher when the firm fails its milestones, and the increase is largest in first rounds
+          - VC control does not depend on performance
+          - VC control is higher when milestones fail, but only in later rounds
+        answer: 1
+        solution: |
+          VC votes rise from 55.8% to 70.8% (all rounds) when contingencies fail, and by **+20.4 pp in first
+          rounds** vs +11.0 pp in later rounds (L7 s.51). The VC gets control when the firm performs poorly,
+          especially when uncertainty is greatest.
+      - type: open
+        points: 4
+        difficulty: 2
+        prompt: 'Explain why VCs use convertible preferred instead of (i) plain common stock or (ii) straight debt.'
+        solution: |
+          - **vs common:** common stock gives the VC no protection in bad states. With asymmetric information, the VC
+            wants seniority (the liquidation preference), priority dividends and veto rights while uncertainty is high.
+          - **vs debt:** a start-up with low or negative cash flows cannot make fixed interest payments, and debt gives
+            the VC no share of the upside. Convertible preferred has **no required repayment** (dividends accumulate)
+            and **converts into common** to share in an IPO or sale.
+          - Net: debt-like protection and control in bad states, equity-like upside in good states. The entrepreneur
+            gives up less equity up front and regains control on success (L7 s.46–48).
+
+  - id: startups-exam-04
+    type: group
+    prompt: |
+      **Question 4 (24 points). Valuing Tidewater Analytics with comparables.**
+      Tidewater has EBITDA of **$18M**, debt of **$40M**, excess cash of **$6M**, and **8M shares**. Five comparable firms trade at EV/EBITDA multiples of **9×, 11×, 12×, 13× and 16×**.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Using the median comparable multiple, estimate Tidewater''s enterprise value, in $ millions.'
+        answer: 216
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          Median of (9, 11, 12, 13, 16) = 12×. EV = 12 × 18 = **$216M**.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Estimate Tidewater''s equity value, in $ millions.'
+        answer: 182
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          Equity = EV + excess cash − debt = 216 + 6 − 40 = **$182M**.
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'Estimate the value per share, in $.'
+        answer: 22.75
+        unit: '$'
+        tol: 0.01
+        solution: |
+          182 / 8M = **$22.75**.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'A different, mature comparable pays out 35% of its earnings, has a cost of equity of 11%, and is expected to grow at 7.5% forever. What forward P/E does the Gordon model imply?'
+        answer: 10
+        unit: 'x'
+        tol: 0.02
+        solution: |
+          \[ \frac{p}{r-g} = \frac{0.35}{0.11-0.075} = \frac{0.35}{0.035} = 10\times \]
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: 'Another peer trades at a forward P/E of 25× with a 50% payout ratio and a 10% cost of equity. What long-run growth rate does its price imply? Answer in percent.'
+        answer: 8
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \(r - g = p/(P/E) = 0.50/25 = 0.02\), so \(g = 10\% - 2\% = \mathbf{8\%}\). Its high P/E mostly reflects
+          high expected growth, the main driver of P/E differences (L7 s.60).
+      - type: mcq
+        points: 4
+        difficulty: 1
+        prompt: 'Tidewater is also considering acquiring a young competitor that has growing revenue but negative earnings. Which multiple is most appropriate?'
+        choices:
+          - P/E of profitable peers
+          - EV/Sales of comparable early-stage firms
+          - Equity value / EBITDA
+          - Dividend yield of mature peers
+        answer: 1
+        solution: |
+          With negative earnings, a P/E is meaningless. "It is common to scale by **sales** early in firms' life cycle"
+          (L7 s.60), using an EV/Sales multiple and then the EV → equity bridge. Equity/EBITDA mixes claimholders, and
+          a young firm pays no dividends.

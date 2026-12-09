@@ -1,0 +1,273 @@
+title: 'Chapter 2 exam: Capital Budgeting'
+minutes: 70
+instructions: |
+  Closed book, calculator allowed, one formula sheet. Show your reasoning: for True/False items, give the one- or
+  two-sentence explanation an exam grader expects. For numerical parts, round final answers to two decimals unless told
+  otherwise. Useful annuity factors: \(AF(4, 10\%) = 3.1699\), \(AF(5, 10\%) = 3.7908\), \(AF(2, 10\%) = 1.7355\),
+  \(AF(5, 9\%) = 3.8897\); \(1.1^5 = 1.6105\), \(1.09^5 = 1.5386\).
+questions:
+  - id: capital-budgeting-exam-01
+    type: group
+    prompt: |
+      **Part A: True or False?** Decide whether each statement in bold is true or false and briefly explain.
+    parts:
+      - type: tf
+        points: 5
+        difficulty: 1
+        prompt: |
+          A firm spent $8M building a pilot plant last year. Continuing to operate it requires no further investment, and
+          the PV of its future cash flows is $6M. **"Because $6M is less than the $8M invested, the firm should shut the
+          plant down."**
+        answer: false
+        solution: |
+          False. The $8M is **sunk**. The forward-looking comparison is continuing (+$6M of PV, no further cost) against
+          shutting down (whatever the plant can be sold for). Unless the plant can be sold for more than $6M, continuing
+          is better.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"When a firm's accounts payable increase, its free cash flow decreases, because the firm owes more money."**
+        answer: false
+        solution: |
+          False. Higher payables mean the firm received goods without paying for them yet, in effect supplier financing.
+          Working capital \(= Inv + AR - AP\) **falls**, so \(-\Delta WC > 0\) and free cash flow **increases** this period.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"Among mutually exclusive projects that all have a profitability index above 1, the firm should choose the one
+          with the highest profitability index."**
+        answer: false
+        solution: |
+          False. PI scales value by the investment, so it ignores **project size** (L3 s.42: PI 1.82 for −1,000/+2,000
+          vs 1.64 for −2,000/+3,600, but the second has the higher NPV, 1,272.73 vs 818.18). Choose the highest NPV, or
+          check that the incremental investment has PI > 1.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          A machine is fully depreciated for tax purposes. At the end of the project it is sold for $1M; the tax rate is
+          25%. **"The firm receives the full $1M, because the machine's cost was already accounted for through
+          depreciation."**
+        answer: false
+        solution: |
+          False. With book value 0, the entire $1M is a taxable gain. After-tax salvage \(= S - \tau(S - BV) = 1 - 0.25
+          \times 1 = \$0.75\)M. Taxes are zero only if the machine sells at its book value.
+      - type: tf
+        points: 5
+        difficulty: 1
+        prompt: |
+          **"The payback period accounts for the time value of money but ignores cash flows that arrive after the cutoff."**
+        answer: false
+        solution: |
+          False. Ordinary payback ignores **both** the time value of money and all cash flows after the cutoff. Discounted
+          payback fixes the first problem but still ignores later cash flows (L3 s.40).
+      - type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          A project has cash flows \(-100\) today, \(+230\) in year 1 and \(-132\) in year 2. Its IRRs are 10% and 20%.
+          **"With a cost of capital of 5%, both IRRs exceed the cost of capital, so the project should be accepted."**
+        answer: false
+        solution: |
+          False. With two sign changes there are two IRRs, and the IRR rule fails. The NPV is positive only for rates
+          between 10% and 20%. At 5%: \(-100 + 230/1.05 - 132/1.05^2 = -100 + 219.05 - 119.73 = -0.68 < 0\), so reject.
+
+  - id: capital-budgeting-exam-02
+    type: group
+    prompt: |
+      **Part B: BrightBrew canning line (30 points).** BrightBrew, a craft brewery, is deciding whether to add a canning
+      line. All figures are in $ millions.
+
+      - BrightBrew has already spent **$1.5M** on market research for canned products.
+      - The canning line costs **$12M** at \(t=0\). It is depreciated straight-line to zero over **4 years** but will
+        operate for **5 years** (\(t = 1\) to \(5\)). At the end of year 5 it is sold for **$2M** (before tax).
+      - The line will be installed in a warehouse BrightBrew owns. The warehouse is currently empty but could be rented out
+        for **$0.4M a year** (before tax) for the next 5 years.
+      - Canned beer will generate revenues of **$9M** a year and operating costs (excluding depreciation) of **$3.6M** a
+        year.
+      - Some customers will switch from BrightBrew's bottled beer, reducing the bottling line's EBITDA by **$0.5M** a year.
+      - Working capital of **$1M** is needed at \(t=0\) and fully recovered at \(t=5\).
+      - The line will be financed with a bank loan carrying **$0.6M** a year of interest.
+      - The tax rate is **25%** and the discount rate **10%**.
+    parts:
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is the project''s incremental annual EBITDA (years 1–5)?'
+        answer: 4.5
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \(9 - 3.6 - 0.5 - 0.4 = 4.5\). Include cannibalization (−0.5) and the forgone rent (−0.4, an opportunity cost).
+          Exclude the market research (sunk) and the interest (financing; reflected in the discount rate).
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the cash flow at \(t=0\)?'
+        answer: -13
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \(-12 - 1 = -13\): CapEx plus working capital. The $1.5M research is sunk.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the free cash flow in each of years 1–4?'
+        answer: 4.125
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          Depreciation \(= 12/4 = 3\), tax shield \(= 0.25 \times 3 = 0.75\).
+          \(CF = 0.75 \times 4.5 + 0.75 = 3.375 + 0.75 = 4.125\).
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 5?'
+        answer: 5.875
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          No depreciation in year 5 (fully depreciated after year 4): operations \(= 3.375\).
+          After-tax salvage \(= 2 - 0.25 \times (2 - 0) = 1.5\). WC recovery \(= +1\).
+          \(CF_5 = 3.375 + 1.5 + 1 = 5.875\).
+      - type: numeric
+        points: 6
+        difficulty: 3
+        prompt: 'What is the NPV of the canning line? Should BrightBrew go ahead?'
+        answer: 3.72
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          \[ \NPV = -13 + 4.125 \times 3.1699 + \frac{5.875}{1.6105} = -13 + 13.08 + 3.65 = +\$3.72\text{M}. \]
+          Positive, so **build the canning line**. (Its IRR is about 20%.)
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'By how much would the NPV change if the warehouse had no alternative use (it could not be rented out)? Give the change (positive if NPV rises).'
+        answer: 1.14
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          The opportunity cost disappears: \(+0.75 \times 0.4 = +0.3\) a year after tax for 5 years, worth
+          \(0.3 \times 3.7908 = +1.14\). The NPV would be about \(4.86\).
+
+  - id: capital-budgeting-exam-03
+    type: group
+    prompt: |
+      **Part C: A pipeline that runs forever (20 points).** A midstream company can build a pipeline for **$200M** today.
+      For tax purposes it is depreciated straight-line over **5 years**, although it will operate forever. Working capital
+      of **$5M** is set aside at \(t=0\) and kept constant forever. From year 1 on, revenues are **$40M** a year and
+      operating costs **$10M** a year, forever. The tax rate is **30%** and the discount rate **9%**. The company can
+      always use its tax deductions. All answers in $ millions.
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 1?'
+        answer: 33
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          EBITDA \(= 30\); \((1-\tau)EBITDA = 21\). Tax shield \(= 0.3 \times 200/5 = 12\). \(\Delta WC = 0\).
+          \(CF_1 = 21 + 12 = 33\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the present value (at \(t=0\)) of all depreciation tax shields?'
+        answer: 46.68
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          Five-year annuity of 12: \(12 \times 3.8897 = 46.68\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'If you lay out the cash flows for years 0–5 in a table, what terminal value at \(t=5\) captures all cash flows from year 6 on?'
+        answer: 233.33
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          From year 6 on there is no tax shield: \(CF = 21\) forever, starting at \(t=6\). Valued one year earlier:
+          \(TV_5 = 21/0.09 = 233.33\).
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: 'What is the NPV of the pipeline?'
+        answer: 75.01
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          Decomposition: \(-200 - 5 + 21/0.09 + 46.68 = -205 + 233.33 + 46.68 = +75.01\). Build.
+          Table check: \(-205 + 33 \times 3.8897 + 233.33/1.5386 = -205 + 128.36 + 151.65 = 75.01\). ✓
+          The WC is never recovered, and the tax shield lasts only 5 years.
+
+  - id: capital-budgeting-exam-04
+    type: group
+    prompt: |
+      **Part D: Comparing decision rules (20 points).** A firm must choose **one** of two projects. The discount rate is 10%.
+
+      | | CF0 | CF1 | CF2 | CF3 | CF4 |
+      |---|---:|---:|---:|---:|---:|
+      | Project A | −1,000 | 600 | 600 | | |
+      | Project B | −2,500 | 1,000 | 1,000 | 1,000 | 1,000 |
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the IRR of Project A? Answer in percent, to two decimals.'
+        answer: 13.07
+        unit: '%'
+        tol: 0.03
+        solution: |
+          With \(x = 1/(1+\IRR)\): \(600x^2 + 600x - 1{,}000 = 0 \Rightarrow x = \frac{-600 + \sqrt{600^2 + 4 \times 600 \times 1{,}000}}{1{,}200} = 0.8844\),
+          so \(\IRR = 13.07\%\). (Project B's IRR is about 21.9%.)
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the NPV of Project A?'
+        answer: 41.32
+        tol: 0.1
+        solution: |
+          \(-1{,}000 + 600 \times 1.7355 = 41.32\).
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the NPV of Project B?'
+        answer: 669.87
+        tol: 0.2
+        solution: |
+          \(-2{,}500 + 1{,}000 \times 3.1699 = 669.87\).
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the payback period of Project B (whole years)?'
+        answer: 3
+        unit: 'years'
+        tol: 0
+        solution: |
+          Cumulative: −1,500, −500, **+500** at year 3. Payback = 3 years. (Project A: 2 years.)
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What is the profitability index of Project B? Answer to three decimals.'
+        answer: 1.268
+        unit: 'x'
+        tol: 0.002
+        solution: |
+          \(PI = 3{,}169.87/2{,}500 = 1.268\). (Project A: \(1{,}041.32/1{,}000 = 1.041\).)
+      - type: mcq
+        points: 4
+        difficulty: 2
+        prompt: 'Which project should the firm choose, and which rule disagrees with that choice?'
+        choices:
+          - 'A: it pays back faster; NPV disagrees'
+          - 'B: it has the higher NPV; only the payback rule (2 vs 3 years) points to A'
+          - 'B: it has the higher NPV; IRR and PI both point to A'
+          - 'Either project: both have positive NPV'
+        answer: 1
+        solution: |
+          B adds 669.87 of value versus 41.32 for A, so choose B. Here IRR (21.9% vs 13.07%) and PI (1.268 vs 1.041) also
+          favour B. Only payback favours A, because it ignores B's cash flows in years 3–4 and the time value of money.
+          "Either" applies only to independent projects.

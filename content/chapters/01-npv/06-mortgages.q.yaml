@@ -1,0 +1,333 @@
+- id: npv-mortgages-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You buy an $800,000 home with a 10% down payment and finance the rest with a 30-year fixed-rate mortgage at 5.5%
+    APR, compounded monthly. What is the monthly payment? (in $, 2 decimals)
+  answer: 4088.08
+  unit: '$'
+  tol: 0.5
+  solution: |
+    Loan \(= 0.9 \times 800{,}000 = \$720{,}000\). Monthly rate \(r = 0.055/12 = 0.45833\%\), \(T = 360\):
+    \[ A = \frac{720{,}000 \times 0.0045833}{1 - 1.0045833^{-360}} = \$4{,}088.08. \]
+  source: 'Like L1 s.66–68; PSet 1 P2'
+  tags: [mortgage, payment]
+
+- id: npv-mortgages-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    For the $720,000 mortgage at 5.5% APR (monthly compounding) with payment $4,088.08, how much of the **first**
+    payment is interest? (in $, 2 decimals)
+  answer: 3300
+  unit: '$'
+  tol: 0.05
+  solution: |
+    Interest \(= r \times \text{balance} = (0.055/12) \times 720{,}000 = \$3{,}300.00\).
+  source: 'L1 s.69'
+  tags: [mortgage, amortization]
+
+- id: npv-mortgages-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Same mortgage ($720,000, 5.5% APR, payment $4,088.08). How much principal does the first payment repay, and so by
+    how much does the balance fall in month 1? (in $, 2 decimals)
+  answer: 788.08
+  unit: '$'
+  tol: 0.05
+  solution: |
+    Principal \(= 4{,}088.08 - 3{,}300.00 = \$788.08\). The balance falls to \(720{,}000 - 788.08 = \$719{,}211.92\). Over 80%
+    of the first payment is interest.
+  source: 'L1 s.69'
+  tags: [mortgage, amortization]
+
+- id: npv-mortgages-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Same mortgage ($720,000, 5.5% APR, 30 years, payment $4,088.08). What is the remaining balance right after the
+    120th payment (10 years)? (in $, rounded to the nearest dollar)
+  answer: 594295
+  unit: '$'
+  tol: 10
+  solution: |
+    Balance = PV of the 240 remaining payments at the loan rate:
+    \[ B_{120} = 4{,}088.08 \times \frac{1}{0.0045833}\left(1 - 1.0045833^{-240}\right) = \$594{,}295. \]
+    After paying \(120 \times 4{,}088.08 = \$490{,}570\), you have repaid only about $125,700 of principal.
+  source: 'L1 s.69–70'
+  tags: [mortgage, balance]
+
+- id: npv-mortgages-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Same mortgage ($720,000, 5.5% APR, 30 years, payment $4,088.08). How much **interest** do you pay in total over the
+    30 years if you never prepay? (in $, rounded to the nearest dollar)
+  answer: 751709
+  unit: '$'
+  tol: 20
+  solution: |
+    Total payments \(= 360 \times 4{,}088.08 = \$1{,}471{,}709\). Subtracting the principal of $720,000 leaves **$751,709** of
+    interest, more than the amount borrowed. (Undiscounted, so it is not a measure of cost in PV terms: at the loan
+    rate, the PV of all payments is exactly $720,000.)
+  tags: [mortgage]
+
+- id: npv-mortgages-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Halfway through a 30-year fixed-rate mortgage (after 15 years of payments), the borrower has repaid roughly half
+    of the original loan."**
+  answer: false
+  solution: |
+    False. Early payments are mostly interest, so principal is repaid slowly at first. In the lecture's $400,000 loan at
+    4.129%, the balance after 180 payments is still $259,932, so only 35% has been repaid. (At higher rates the share is
+    even smaller.)
+  source: 'L1 s.69–70'
+  tags: [mortgage, amortization]
+
+- id: npv-mortgages-07
+  type: tf
+  difficulty: 1
+  prompt: '**"Each monthly payment on a fixed-rate mortgage contains the same amount of interest."**'
+  answer: false
+  solution: |
+    False. The **payment** is constant, but interest is \(r \times\) the outstanding balance, which falls every month.
+    Interest falls over time (lecture: $1,376.33 in month 1, $6.65 in month 360) and the principal portion rises.
+  source: 'L1 s.70'
+  tags: [mortgage, amortization]
+
+- id: npv-mortgages-08
+  type: mcq
+  difficulty: 2
+  prompt: 'The outstanding balance of a fixed-rate mortgage after \(k\) payments equals:'
+  choices:
+    - The original loan times \((N-k)/N\)
+    - The sum of the remaining payments, \((N-k) \times A\)
+    - The present value of the remaining \(N-k\) payments, discounted at the loan's monthly rate
+    - The present value of the remaining payments, discounted at the current market rate
+  answer: 2
+  solution: |
+    "Principal = remaining loan amount = NPV of remaining loan repayments" at the **loan** rate (L1 s.69). This is what
+    the amortization table computes. The linear rule ignores interest. The undiscounted sum includes future interest.
+    Discounting at the current market rate gives the **market value** of the loan to the bank, which differs from the
+    balance whenever rates have moved. That gap is why refinancing can be valuable.
+  source: 'L1 s.69'
+  tags: [mortgage, balance]
+
+- id: npv-mortgages-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Instead of 30 years, you take the $720,000 loan at 5.5% APR (monthly) over **15 years**. What is the monthly
+    payment? (in $, 2 decimals)
+  answer: 5883
+  unit: '$'
+  tol: 0.5
+  solution: |
+    \(T = 180\): \(A = 720{,}000 \times 0.0045833/(1 - 1.0045833^{-180}) = \$5{,}883.00\). That is 44% higher than the 30-year
+    payment ($4,088.08), but total interest falls from $751,709 to \(180 \times 5{,}883.00 - 720{,}000 = \$338{,}940\).
+  tags: [mortgage, payment]
+
+- id: npv-mortgages-10
+  type: group
+  difficulty: 3
+  prompt: |
+    Six years ago you took a $300,000, 30-year fixed-rate mortgage at 7% APR (monthly compounding). You have just made
+    your 72nd payment. Rates have fallen: you can now borrow at 5.25% APR. Refinancing the outstanding balance over the
+    remaining 24 years costs $3,000 in fees.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is your current monthly payment? (in $, 2 decimals)'
+      answer: 1995.91
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \(r_0 = 0.07/12\): \(A_0 = 300{,}000 \times r_0/(1 - (1+r_0)^{-360}) = \$1{,}995.91\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the outstanding balance after 72 payments? (in $, 2 decimals)'
+      answer: 278074.66
+      unit: '$'
+      tol: 2
+      solution: |
+        PV of the remaining 288 payments at the old rate:
+        \(1{,}995.91 \times \frac{1}{r_0}\left(1 - (1+r_0)^{-288}\right) = \$278{,}074.66\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What would the new monthly payment be (same end date, 288 months)? (in $, 2 decimals)'
+      answer: 1700.16
+      unit: '$'
+      tol: 0.1
+      solution: |
+        \(r_1 = 0.0525/12\): \(A_1 = 278{,}074.66 \times r_1/(1 - (1+r_1)^{-288}) = \$1{,}700.16\). Monthly saving:
+        \(1{,}995.91 - 1{,}700.16 = \$295.75\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        What is the NPV of refinancing, valuing the monthly savings at the new 5.25% APR and subtracting the fee? (in $,
+        rounded to the nearest dollar)
+      answer: 45372
+      unit: '$'
+      tol: 15
+      solution: |
+        \(\PV(\text{savings}) = 295.75 \times \frac{1}{r_1}\left(1 - (1+r_1)^{-288}\right) = \$48{,}372\). Net of the fee:
+        \(48{,}372 - 3{,}000 = +\$45{,}372\). **Refinance.**
+  tags: [mortgage, refinancing]
+
+- id: npv-mortgages-11
+  type: group
+  difficulty: 3
+  prompt: |
+    (Variant of PSet 1 P4.) Dealer A sells a car for $30,000: $3,000 down and $27,000 repaid over 48 months at 6% APR
+    (monthly). Dealer B sells the same car for $29,000: $5,000 down and $24,000 over 48 months at 8% APR (monthly).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the monthly payment with Dealer A? (in $, 2 decimals)'
+      answer: 634.1
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \(27{,}000 \times 0.005/(1 - 1.005^{-48}) = \$634.10\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the monthly payment with Dealer B? (in $, 2 decimals)'
+      answer: 585.91
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \(24{,}000 \times (0.08/12)/(1 - (1 + 0.08/12)^{-48}) = \$585.91\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        At what discount rate are the two deals equally attractive? Give the APR (monthly compounding). (in %,
+        2 decimals)
+      answer: 7.32
+      unit: '%'
+      tol: 0.03
+      solution: |
+        A means paying $2,000 **less** today and \(634.10 - 585.91 = \$48.19\) **more** per month for 48 months. Solve
+        \(2{,}000 = 48.19 \times \frac{1}{m}\left(1 - (1+m)^{-48}\right)\). Trial and error gives \(m = 0.6096\%\) per month, so
+        APR \(= 7.32\%\) (EAR 7.57%).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Your opportunity cost of money is 4% APR. Which dealer should you choose?'
+      choices:
+        - Dealer A, because its car loan has the lower APR
+        - Dealer B, because at 4% the extra payments under A are worth more than the $2,000 you save up front
+        - Dealer A, because it requires a smaller down payment
+        - Dealer B, because its car is $1,000 cheaper
+      answer: 1
+      solution: |
+        At 4% APR, the PV of A's extra $48.19 per month is \(48.19 \times \frac{1}{0.04/12}\left(1 - (1 + 0.04/12)^{-48}\right) = \$2{,}134 > \$2{,}000\).
+        So A is the more expensive deal for you. Your discount rate is below the 7.32% breakeven, so paying more up
+        front (B) is better. The loan APRs and the sticker prices on their own do not settle it.
+  source: 'PSet 1 P4 (variant)'
+  tags: [loans, breakeven-rate]
+
+- id: npv-mortgages-12
+  type: numeric
+  difficulty: 1
+  prompt: 'What effective annual rate corresponds to a mortgage quoted at 5.5% APR, compounded monthly? (in %, 3 decimals)'
+  answer: 5.641
+  unit: '%'
+  tol: 0.002
+  solution: |
+    \((1 + 0.055/12)^{12} - 1 = 5.641\%\).
+  tags: [mortgage, apr-ear]
+
+- id: npv-mortgages-13
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture asks: "If you look at your mortgage statement after 10 years, why do we still owe the bank so much?"
+    Answer in 3–4 sentences, referring to the lecture's $400,000, 4.129%, 30-year mortgage.
+  solution: |
+    - The payment is fixed at $1,939.53, but each month the interest on the **outstanding balance** is paid first. At
+      the start that is \(400{,}000 \times 0.344\% = \$1{,}376\), so only $563 goes to principal.
+    - Because the balance falls slowly, interest stays high for years. Principal repayment accelerates only late in the
+      loan.
+    - After 120 payments (about $232,700 paid), the balance is still $316,503. Only about $83,500 of principal has been
+      repaid.
+    - Equivalently, the balance is the PV of the 240 remaining payments, which is still large.
+  source: 'L1 s.69–70'
+  tags: [mortgage, amortization]
+
+- id: npv-mortgages-14
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Whenever market mortgage rates fall below the rate on your existing mortgage, refinancing makes you better
+    off."**
+  answer: false
+  solution: |
+    False. Refinancing has costs (fees, closing costs, time). It pays only if the PV of the payment savings, at the new
+    rate, exceeds those costs. A small rate drop late in the loan, when few payments remain and the balance is small,
+    may not cover a fixed fee. (Waiting can also be valuable if rates might fall further, since the refinancing
+    right is an option.)
+  tags: [refinancing]
+
+- id: npv-mortgages-15
+  type: numeric
+  difficulty: 3
+  prompt: |
+    You can afford at most $3,000 per month on a 30-year mortgage at 6% APR (monthly compounding), and the bank
+    requires a 20% down payment. What is the most expensive home you can buy? (in $, rounded to the nearest dollar)
+  answer: 625469
+  unit: '$'
+  tol: 10
+  solution: |
+    Maximum loan = PV of 360 payments of $3,000 at 0.5% per month:
+    \(3{,}000 \times \frac{1}{0.005}\left(1 - 1.005^{-360}\right) = \$500{,}375\). The loan is 80% of the price, so the price is
+    \(500{,}375/0.8 = \$625{,}469\).
+  tags: [mortgage, affordability]
+
+- id: npv-mortgages-16
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the lecture's mortgage ($400,000, 4.129% APR, payment $1,939.53), roughly what fraction of the **first**
+    payment is interest?
+  choices:
+    - '29%'
+    - '50%'
+    - '71%'
+    - '100%'
+  answer: 2
+  solution: |
+    Interest \(= 400{,}000 \times 0.04129/12 = \$1{,}376.33\), and \(1{,}376.33/1{,}939.53 = 71\%\). The remaining 29% ($563.20) is
+    principal.
+  source: 'L1 s.69–70'
+  tags: [mortgage, amortization]
+
+- id: npv-mortgages-17
+  type: numeric
+  difficulty: 3
+  prompt: |
+    In the lecture's mortgage ($400,000, 4.129% APR, 30 years, payment $1,939.53), how much **interest** is paid in total
+    during the first year (12 payments)? (in $, rounded to the nearest dollar)
+  answer: 16387
+  unit: '$'
+  tol: 3
+  solution: |
+    Balance after 12 payments = PV of the remaining 348 payments \(= \$393{,}112\). Principal repaid in year 1
+    \(= 400{,}000 - 393{,}112 = \$6{,}888\). Payments made \(= 12 \times 1{,}939.53 = \$23{,}274\). Interest
+    \(= 23{,}274 - 6{,}888 = \$16{,}387\). (Same answer as adding the first 12 rows of the amortization table.)
+  source: 'L1 s.70'
+  tags: [mortgage, amortization]
+
+- id: npv-mortgages-18
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"For the same loan amount and APR, a 15-year mortgage has a higher monthly payment than a 30-year mortgage but a
+    lower total amount of interest paid over its life."**
+  answer: true
+  solution: |
+    True. The shorter loan repays principal faster, so interest is charged on a smaller balance for fewer months.
+    Example: $720,000 at 5.5% costs $5,883/month for 15 years (total interest $338,940) vs $4,088/month for 30 years
+    ($751,709). At the loan rate, both have the same PV ($720,000), so neither is "cheaper" in PV terms at that rate.
+  tags: [mortgage]

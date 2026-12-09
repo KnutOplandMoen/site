@@ -1,0 +1,334 @@
+title: 'Chapter 16 exam: Case Studies'
+minutes: 60
+instructions: |
+  Closed book, calculator allowed. 100 points. The numbers are hypothetical variants of the three course cases
+  (Tottenham, Strava, Buffett / Media General). Show your reasoning: for True/False items the explanation is what earns
+  the points. Cash flows are at year-end unless stated.
+questions:
+  - id: cases-exam-01
+    type: group
+    prompt: |
+      **Question 1 (24 points). True or False? Briefly explain or qualify.**
+    parts:
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          Hold everything else equal. A revenue-increasing project has a higher NPV at a firm whose working capital
+          is negative (customers prepay) than at a firm whose working capital is positive (it grants trade credit).
+        answer: true
+        solution: |
+          **True.** With \(WC = w \times \text{Revenue}\), \(-\Delta WC = -w\,\Delta\text{Revenue}\). That is a cash
+          **inflow** when \(w<0\) and an outflow when \(w>0\). Customers' prepayments finance the growth (Tottenham's
+          season tickets, Strava's deferred revenue). Caveat: if the extra revenue later ends, the release reverses.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          A club that can build a stadium (NPV +£15M), sign a striker (NPV +£4M), or do both (NPV +£12M) should
+          undertake every alternative with a positive NPV.
+        answer: false
+        solution: |
+          **False.** The alternatives are mutually exclusive ("both" *is* stadium + striker), so choose the single
+          highest NPV: the stadium alone (+£15M). The combination is worth less than the sum (15 + 4 = 19 > 12)
+          because the projects interact.
+      - type: tf
+        points: 4
+        difficulty: 1
+        prompt: 'A VC that pays $5M for 25% of a start-up''s post-money equity values the company at $20M before the investment.'
+        answer: false
+        solution: |
+          **False.** \(\text{Post} = 5/0.25 = \$20\)M, so \(\text{pre} = 20 - 5 = \$15\)M. \$20M is the **post**-money
+          valuation, which includes the VC's own cash.
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          Valuing a non-cumulative preferred dividend of $D per year as a perpetuity, \(D/r\), tends to overstate what
+          the dividend is worth to the investor.
+        answer: true
+        solution: |
+          **True.** \(D/r\) assumes every dividend is paid. Non-cumulative dividends are paid only when the board
+          declares them, and a skipped dividend is lost for good. A cash-burning start-up such as Strava will skip
+          the early ones. So \(D/r\) is an upper bound. (Also, part of the dividend comes out of the investor's own
+          as-converted share of the firm.)
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          In the Media General case, raising the newspaper subsidiary's leverage from 10% to 30% lowers its WACC even
+          though its cost of equity rises from 12.2% to 14.5%.
+        answer: true
+        solution: |
+          **True** (with the case's numbers). The debt stays investment grade (AAA → A, \(r_D\) 2.51% → 2.86%), and
+          after the 35% tax shield it costs under 2%. Substituting it for equity lowers the WACC from 11.14% to
+          10.71%. Qualification: this holds only while the rating holds. Further leverage pushes the rating to BB/B,
+          and the WACC rises again (trade-off theory).
+      - type: tf
+        points: 4
+        difficulty: 2
+        prompt: |
+          If a loan's coupon rate equals the market yield on comparable-risk debt, the loan has zero NPV for the
+          lender, whatever price the lender pays for it.
+        answer: false
+        solution: |
+          **False.** A loan whose coupon equals the market yield is worth **par**. Its NPV to the lender is
+          \(\text{par} - \text{price paid}\), which is positive if the lender pays less than face, as in Berkshire's
+          loan issued at an 11.5% discount (\$354M for \$400M face).
+
+  - id: cases-exam-02
+    type: group
+    prompt: |
+      **Question 2 (24 points). A Tottenham-style valuation (£ millions).** Northbank FC had revenue of 200 last year.
+      Revenue will be 210 next year (year 1) and will then grow at 3% a year forever. EBITDA is 20% of revenue.
+      Depreciation and capex are both 7% of revenue. The tax rate is 30%. Working capital is \(-50\%\) of revenue
+      (prepaid tickets). Interest is ignored. The discount rate is 10%. The club has cash of 30, debt of 90 and 20
+      million shares.
+    parts:
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 1?'
+        answer: 24.11
+        unit: '£M'
+        tol: '0.5%'
+        solution: |
+          \(EBITDA = 0.2 \times 210 = 42\); \(Dep = CapEx = 14.7\); \(\Delta WC = -0.5 \times (210 - 200) = -5\).
+          \[ FCF_1 = 0.7 \times 42 + 0.3 \times 14.7 - 14.7 + 5 = 29.4 + 4.41 - 14.7 + 5 = 24.11. \]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 2?'
+        answer: 22.83
+        unit: '£M'
+        tol: '0.5%'
+        solution: |
+          Revenue \(= 210 \times 1.03 = 216.3\); \(EBITDA = 43.26\); \(Dep = CapEx = 15.141\);
+          \(\Delta WC = -0.5 \times 6.3 = -3.15\).
+          \[ FCF_2 = 0.7 \times 43.26 + 0.3 \times 15.141 - 15.141 + 3.15 = 30.282 + 4.542 - 15.141 + 3.15 = 22.83. \]
+          FCF falls from year 1 because the working-capital release is smaller: growth slows from 5% to 3%. From
+          year 2 on, every line scales with revenue, so FCF grows at 3%.
+      - type: numeric
+        points: 6
+        difficulty: 3
+        prompt: 'What is the enterprise value of the club today?'
+        answer: 318.45
+        unit: '£M'
+        tol: '0.5%'
+        solution: |
+          From year 2, FCF is a growing perpetuity, worth \(22.833/(0.10 - 0.03) = 326.19\) at \(t=1\). So
+          \[ EV = \frac{24.11 + 326.19}{1.10} = \frac{350.30}{1.10} = 318.45. \]
+          Using \(FCF_1(1+g)\) as the year-2 cash flow (24.83 instead of 22.83) overstates the value by about £26M.
+          That is the "steady-state working capital" trap.
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is the value per share, in £?'
+        answer: 12.92
+        unit: '£'
+        tol: 0.03
+        solution: |
+          \(\text{Equity} = 318.45 + 30 - 90 = 258.45\); per share \(= 258.45/20 = £12.92\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          Northbank can also build a stadium (stand-alone NPV +£12M) and sign a striker. The striker's NPV is −£5M in
+          the old stadium but +£9M if the new stadium is built. What is the NPV of doing both, in £ millions?
+        answer: 21
+        unit: '£M'
+        tol: 0.1
+        solution: |
+          \(\NPV(\text{both}) = \NPV(\text{stadium}) + \NPV(\text{striker}\mid\text{stadium}) = 12 + 9 = +21\). That
+          is the best of {0, 12, −5, 21}. Adding the stand-alone NPVs (12 − 5 = 7) ignores the interaction.
+
+  - id: cases-exam-03
+    type: group
+    prompt: |
+      **Question 3 (26 points). A Strava-style term sheet ($ millions).** Cadence, a fitness-app start-up, receives a
+      term sheet. A VC invests $6M of new cash in convertible preferred for 30% of the fully diluted post-money
+      capitalization, which includes a 10% employee option pool. The founders own everything else. Cadence has $1M
+      of cash before the round and no debt. Projected free cash flows are −3, 1, 6 and 12 in years 1–4. From year 5
+      on, a steady-state FCF of 8 (in year 5) grows at 4% a year. The discount rate is 18%.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the post-money valuation?'
+        answer: 20
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(6/0.30 = \$20\)M.
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the pre-money valuation?'
+        answer: 14
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(20 - 6 = \$14\)M.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What percentage of the fully diluted company do the founders own after the round?'
+        answer: 60
+        unit: '%'
+        tol: 0.1
+        solution: |
+          \(100\% - 30\% - 10\% = 60\%\). The pool is carved out of the founders' share, not the VC's.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the PV today of the year 1–4 free cash flows?'
+        answer: 8.02
+        unit: '$M'
+        tol: '1%'
+        solution: |
+          \(-3/1.18 + 1/1.18^2 + 6/1.18^3 + 12/1.18^4 = -2.542 + 0.718 + 3.652 + 6.189 = 8.02\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the DCF value of the VC''s 30% stake (include the cash after the round)?'
+        answer: 13.35
+        unit: '$M'
+        tol: '1%'
+        solution: |
+          \(TV_4 = 8/(0.18 - 0.04) = 57.14\), with PV \(57.14/1.18^4 = 29.47\). Cash after the round \(= 1 + 6 = 7\).
+          Equity \(= 8.02 + 29.47 + 7 = 44.49\). Stake \(= 0.3 \times 44.49 = \$13.35\)M, more than twice the \$6M
+          price. The terminal value uses the **steady-state** FCF of 8, not \(12 \times 1.04\).
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'The preferred carries a 6% dividend on the $6M. Value it as a perpetuity (first pass).'
+        answer: 2
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          \(0.06 \times 6 / 0.18 = 0.36/0.18 = \$2.0\)M. That is an upper bound if the dividend is non-cumulative.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          The preferred has a 1× non-participating liquidation preference: in a sale, the VC receives the greater of
+          $6M (capped at the sale price) and 30% of the proceeds. If Cadence is sold for $12M, how much does the VC
+          receive?
+        answer: 6
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \(\max(\min(12, 6),\ 0.3 \times 12 = 3.6) = \$6\)M. The common holders get \$6M, i.e. 50% of the
+          proceeds, though they own 70%. Conversion pays only above \(6/0.3 = \$20\)M (the post-money).
+      - type: open
+        points: 3
+        difficulty: 2
+        prompt: |
+          The DCF says the VC's stake is worth more than twice its price. Give two reasons why the founders might
+          still accept the term sheet, and one thing they could negotiate.
+        solution: |
+          Credit for any two reasons: the projections are a best case (the price may correspond to a modest
+          probability of success); the VC brings money, expertise and credibility; the alternatives (angels, debt)
+          raise less or are unsuited to negative early cash flows. One negotiation point: a higher pre-money, a
+          smaller option pool in the pre-money, the dividend or preference terms, board composition, or staging
+          (raise less now).
+
+  - id: cases-exam-04
+    type: group
+    prompt: |
+      **Question 4 (26 points). A Buffett-style deal ($ millions).** Berkshire-like investor Plains Holdings considers
+      buying Daily Press, a newspaper group, and lending to its seller. Daily Press's steady-state forecast: EBIT 40,
+      D&A = capex = 8, and net working capital rises by 0.5 a year. Tax rate 35%.
+
+      For the financing questions, use this table (10-year yields and EBIT/interest bands):
+
+      | Rating | AAA | AA | A | BBB | BB | B | CCC |
+      |---|---|---|---|---|---|---|---|
+      | Yield | 2.5% | 2.7% | 3.0% | 3.8% | 6.3% | 7.0% | 10.3% |
+      | EBIT / interest | > 16 | 10.5–16 | 7.5–10.5 | 5.25–7.5 | 3.5–5.25 | 1.75–3.5 | < 1.75 |
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is Daily Press''s steady-state annual free cash flow?'
+        answer: 25.5
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(FCF = 0.65 \times 40 + 8 - 8 - 0.5 = 25.5\).
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          A smaller, weaker sister paper has EBIT of 12. At a target D/V of 40% and a value of 220 (take \(V\) as
+          given), it would carry debt of 88. If that debt were rated A, what would the annual interest be?
+        answer: 2.64
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          \(0.03 \times 88 = 2.64\).
+      - type: mcq
+        points: 3
+        difficulty: 2
+        prompt: 'What rating does the coverage in the previous part imply?'
+        choices:
+          - 'A: consistent'
+          - 'BBB'
+          - 'BB'
+          - 'B'
+        answer: 2
+        solution: |
+          Coverage \(= 12/2.64 = 4.55\), in the BB band (3.5–5.25). The A assumption is inconsistent.
+      - type: mcq
+        points: 4
+        difficulty: 3
+        prompt: 'Continue the rating-consistency loop (keep \(V\) and \(D\) fixed). Which rating is self-consistent?'
+        choices:
+          - 'A'
+          - 'BB'
+          - 'B'
+          - 'CCC'
+        answer: 2
+        solution: |
+          At BB (6.3%): interest \(= 5.544\), coverage \(= 2.16\) → **B**. At B (7.0%): interest \(= 6.16\), coverage
+          \(= 1.95\) → **B**: consistent. A higher rate raises interest, which lowers coverage, which lowers the rating
+          again. This downward spiral is why high leverage is so costly for a weak business.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'At that rating, and with a cost of equity of 16% at 40% leverage, what is the sister paper''s WACC, in percent?'
+        answer: 11.42
+        unit: '%'
+        tol: 0.03
+        solution: |
+          \(WACC = 0.4 \times 0.65 \times 7.0\% + 0.6 \times 16\% = 1.82\% + 9.60\% = 11.42\%\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          As part of the deal, Plains lends to the seller: face 100, an 8% coupon paid **annually**, maturity 3 years,
+          issued at a 10% discount to face (Plains pays 90). Comparable-risk debt yields 9%. What is the loan worth
+          at the market yield?
+        answer: 97.47
+        unit: '$M'
+        tol: '0.3%'
+        solution: |
+          \(PV = 8/1.09 + 8/1.09^2 + 108/1.09^3 = 7.339 + 6.733 + 83.396 = 97.47\).
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is the NPV of the loan to Plains?'
+        answer: 7.47
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(97.47 - 90 = +7.47\). The discount to face, not the coupon, makes the loan profitable.
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'Plains also receives penny warrants on 2 million of the seller''s shares, trading at $5. What are they worth?'
+        answer: 9.98
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          \(2 \times (5 - 0.01) = \$9.98\)M. A call with a strike of \$0.01 is worth essentially the share price.

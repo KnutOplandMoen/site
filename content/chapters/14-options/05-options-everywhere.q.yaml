@@ -1,0 +1,368 @@
+- id: options-options-everywhere-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm has zero-coupon debt with face value \$80M due next year. If its assets are then worth \$65M, what do the
+    debtholders receive? Answer in \$ millions.
+  answer: 65
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Risky debt pays \(\min(V_T, F) = \min(65, 80) = \$65\)M. The firm defaults and lenders take the assets.
+    Equivalently: safe bond 80 minus the put the lenders wrote, \(\max(80 - 65, 0) = 15\): \(80 - 15 = 65\).
+    Shareholders get \(\max(65 - 80, 0) = 0\).
+  source: 'L18 s.5'
+  tags: [risky-debt]
+
+- id: options-options-everywhere-02
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A homeowner's fixed-rate mortgage can be prepaid (refinanced) at any time. From the homeowner's perspective, this
+    prepayment right is best described as:
+  choices:
+    - 'A European call on interest rates'
+    - 'An American call on interest rates'
+    - 'An American put on interest rates'
+    - 'A European put on the value of the house'
+  answer: 2
+  solution: |
+    The homeowner gains when **rates fall** below the loan rate (refinance cheaper), like a put, whose value rises
+    as the underlying falls. It can be exercised at any time, so it is **American**. Strike: the initial rate net of
+    refinancing costs (L18 s.6–7). Equivalently, it is a call on the loan's value: a callable loan.
+  source: 'L18 s.6–7'
+  tags: [mortgage, everyday-options]
+
+- id: options-options-everywhere-03
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A mining company can shut down a mine and sell its equipment for a fixed salvage value if metal prices stay low.
+    This option to abandon is most like:
+  choices:
+    - 'A call on the value of the mine, strike = salvage value'
+    - 'A put on the value of the mine, strike = salvage value'
+    - 'A call on the salvage value, strike = mine value'
+    - 'A forward sale of the mine'
+  answer: 1
+  solution: |
+    Abandoning = "selling" the project for the salvage value when continuing is worth less: the right to sell at a
+    fixed price is a **put** with the project's value as underlying and the salvage value as strike. Payoff
+    \(\max(\text{salvage} - V, 0)\). A forward would be an obligation.
+  source: 'L20 s.43'
+  tags: [real-options]
+
+- id: options-options-everywhere-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    A risky corporate bond has the same payoff as a safe zero-coupon bond plus a long put on the firm's assets with
+    strike equal to the face value.
+  answer: false
+  solution: |
+    False: **minus** a put. Risky debt = safe bond − put (the lenders have *written* the put to shareholders):
+    \(\min(V_T, F) = F - \max(F - V_T, 0)\). Adding a long put would pay *more* than a safe bond in default states.
+  source: 'L18 s.5'
+  tags: [risky-debt]
+
+- id: options-options-everywhere-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    Holding the firm's total value fixed, an increase in the volatility of the firm's assets benefits its
+    bondholders.
+  answer: false
+  solution: |
+    False. Equity is a **call** on the assets and debt = safe bond − **put**. Higher volatility raises the value of
+    both options, so it helps shareholders and hurts bondholders (the put they wrote becomes more valuable). This is
+    the risk-shifting ("gambling for resurrection") incentive.
+  tags: [equity-call, risky-debt]
+
+- id: options-options-everywhere-06
+  type: group
+  difficulty: 2
+  prompt: |
+    A firm has zero-coupon debt with face value \$200M maturing in one year. Next year its assets will be worth
+    \$120M, \$200M or \$310M. Answer in \$ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Payoff to debtholders if assets are worth \$120M?'
+      answer: 120
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(\min(120, 200) = 120\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Payoff to shareholders if assets are worth \$310M?'
+      answer: 110
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Equity is a call with strike 200: \(\max(310 - 200, 0) = 110\).
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        Viewing debt as "safe bond − put", what is the payoff of the put component **to the debtholders** if assets
+        are worth \$120M? (Negative number.)
+      answer: -80
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        The put (strike 200) is exercised against the lenders: \(-\max(200 - 120, 0) = -80\). Check:
+        \(200 - 80 = 120\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Total payoff to debt plus equity if assets are worth \$310M?'
+      answer: 310
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(200 + 110 = 310 = V_T\): debt and equity always split the whole firm.
+  source: 'L18 s.5; L20 s.43'
+  tags: [risky-debt, equity-call]
+
+- id: options-options-everywhere-07
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The lecture describes a summer internship as an option. Which description matches?
+  choices:
+    - 'American put; strike = salary of the internship'
+    - 'European call; strike = your next-best job prospect'
+    - 'European put; strike = value of the full-time job'
+    - 'American call; strike = the cost of your MBA'
+  answer: 1
+  solution: |
+    At the end of the summer (a single date) you have the right to accept a full-time offer if one comes: a
+    **European call** on the value of the job. You exercise only if it beats your **next-best prospect** (the strike).
+    The "premium" is your summer: the other internships you give up (L18 s.6–7).
+  source: 'L18 s.6–7'
+  tags: [internship, everyday-options]
+
+- id: options-options-everywhere-08
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following are **call-like** (the holder gains when the underlying value rises above a threshold)?
+    Select all that apply.
+  choices:
+    - 'The equity of a levered firm (underlying: firm assets)'
+    - 'The option to make a follow-on investment (underlying: value of the follow-on project)'
+    - 'The option to abandon a project for its salvage value (underlying: value of continuing)'
+    - 'The conversion right in a convertible bond (underlying: the firm''s shares)'
+    - 'A homeowner''s right to prepay a fixed-rate mortgage (underlying: interest rates)'
+  answer: [0, 1, 3]
+  solution: |
+    Calls: equity \(\max(V - D, 0)\), the expansion option \(\max(V - I, 0)\), and the conversion right (convert when
+    the shares are worth more than the bond). **Puts:** abandonment \(\max(\text{salvage} - V, 0)\) and mortgage
+    prepayment, which gains when **rates** fall (an American put on rates).
+  source: 'L18 s.6–7; L20 s.43'
+  tags: [real-options, everyday-options]
+
+- id: options-options-everywhere-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A convertible bond can be exchanged for a fixed number of the issuer's shares at the holder's discretion. Who
+    holds the embedded option and what kind is it?
+  choices:
+    - 'The issuer; a call on the bond'
+    - 'The bondholder; a call on the firm''s shares'
+    - 'The bondholder; a put on the firm''s shares'
+    - 'The issuer; a put on its own shares'
+  answer: 1
+  solution: |
+    The **bondholder** chooses whether to convert, and does so when the shares received are worth more than the
+    bond: a **call** on the shares. A convertible = straight bond + call (L20 s.43). (A *callable* bond is different:
+    there the **issuer** holds the option to buy the bond back.)
+  source: 'L20 s.43'
+  tags: [convertible]
+
+- id: options-options-everywhere-10
+  type: tf
+  difficulty: 2
+  prompt: |
+    Shareholders of a firm close to default may rationally favour a very risky project even if its NPV is negative.
+  answer: true
+  solution: |
+    True. Equity is a call on the firm's assets with strike = face value of debt. Near default the call is out of
+    the money. A risky gamble raises its value (big upside goes to equity; the extra downside falls mostly on the
+    lenders, thanks to limited liability), even if total firm value falls. This is "gambling for resurrection".
+  source: 'L20 s.43; capital structure (distress costs)'
+  tags: [equity-call, risk-shifting]
+
+- id: options-options-everywhere-11
+  type: open
+  difficulty: 2
+  prompt: |
+    An oil company holds a 5-year lease on an undeveloped oil field. It can start development (cost \$500M) at any
+    time during the lease, or never. Describe this as an option: the type, the underlying, the strike, the maturity,
+    and how the value of the lease depends on oil-price uncertainty.
+  solution: |
+    - **Type:** a call (the right to "buy" the developed field by paying the investment), **American** (develop at any
+      time within the lease). It is an *option to wait* before investing.
+    - **Underlying:** the value of the developed field (PV of its oil cash flows), driven by the oil price.
+    - **Strike:** the development cost, \$500M.
+    - **Maturity:** the end of the 5-year lease.
+    - **Uncertainty:** more volatile oil prices make the lease **more** valuable. The company develops only if the
+      field turns out valuable and walks away otherwise, so it keeps the upside and avoids the downside. A static NPV
+      that ignores this flexibility undervalues the lease.
+  source: 'L20 s.43 real options'
+  tags: [real-options]
+
+- id: options-options-everywhere-12
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the real-option mapping of the final review (L20 s.43), what plays the role of the **strike price**?
+  choices:
+    - 'The value of the new or continuing project'
+    - 'The investment or opportunity cost'
+    - 'The firm''s cost of capital'
+    - 'The volatility of the project''s cash flows'
+  answer: 1
+  solution: |
+    Value of the (new/continuing) project → **underlying price**; investment or opportunity cost → **strike**. The
+    cost of capital and volatility affect the option's *value*, not its strike.
+  source: 'L20 s.43'
+  tags: [real-options]
+
+- id: options-options-everywhere-13
+  type: tf
+  difficulty: 1
+  prompt: |
+    A callable corporate bond gives the bondholders the option to demand early repayment.
+  answer: false
+  solution: |
+    False. In a callable bond the **issuer** (the firm) holds the option to buy the bonds back (call them) at a set
+    price, typically when rates fall, like a homeowner prepaying a mortgage (L18 s.7). Bondholders are short this
+    option and demand a higher yield for it.
+  source: 'L18 s.7'
+  tags: [callable, everyday-options]
+
+- id: options-options-everywhere-14
+  type: tf
+  difficulty: 2
+  prompt: |
+    Ignoring what it costs to acquire it, adding an option to abandon to a project can never lower the project's
+    value.
+  answer: true
+  solution: |
+    True. An option is a right, not an obligation: if abandoning is not worthwhile the firm simply continues, which
+    gives the same outcome as without the option. In some states it does better. Flexibility has value (L20 s.43).
+    In practice the flexibility usually has a cost (e.g. more expensive, redeployable equipment), which must be
+    compared with this value.
+  source: 'L20 s.43'
+  tags: [real-options]
+
+- id: options-options-everywhere-15
+  type: group
+  difficulty: 3
+  prompt: |
+    You want the payoff of a one-year corporate zero-coupon bond with face value \$100 but can only trade risk-free
+    bonds and options on the firm's assets. A one-year risk-free zero-coupon bond with face \$100 costs \$95.24, and a
+    one-year put on the firm's assets with strike \$100 costs \$6.24.
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which portfolio replicates the corporate bond?'
+      choices:
+        - 'Buy the risk-free bond and buy the put'
+        - 'Buy the risk-free bond and sell (write) the put'
+        - 'Sell the risk-free bond and buy the put'
+        - 'Buy a call on the firm''s assets with strike 100'
+      answer: 1
+      solution: |
+        Risky debt \(= F - \max(F - V_T, 0)\): hold the safe bond and **write** the put with strike = face value
+        (L18 s.5). A call with strike 100 is the **equity**, not the debt.
+    - type: numeric
+      difficulty: 2
+      prompt: 'By the law of one price, what should the corporate bond cost? Answer in dollars.'
+      answer: 89
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Same payoff ⇒ same price: \(95.24 - 6.24 = \$89.00\). Writing the put brings in \$6.24.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the corporate bond''s promised yield (yield to maturity)? Answer in percent.'
+      answer: 12.36
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(100 / 89 - 1 = 12.36\%\), against a risk-free rate of \(100/95.24 - 1 = 5.0\%\). The spread
+        compensates lenders for the default put they have written.
+  source: 'Like L18 s.5 (synthetic corporate debt)'
+  tags: [risky-debt, replication]
+
+- id: options-options-everywhere-16
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's assets will be worth \$150M when its zero-coupon debt (face value \$90M) matures. Viewing equity as a
+    call on the firm's assets, what is the equity payoff? Answer in \$ millions.
+  answer: 60
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    \(\max(V_T - F, 0) = \max(150 - 90, 0) = \$60\)M. The call (strike = face value of debt) is exercised: the
+    shareholders "buy" the assets by repaying the debt.
+  source: 'L20 s.43'
+  tags: [equity-call]
+
+- id: options-options-everywhere-17
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The diagram shows the payoff at \(T\) of a claim on a firm as a function of the firm's asset value \(V_T\)
+    (\(F\) = face value of the firm's debt).
+
+    <!--FIG q-debt-shape-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Payoff to a claim on a firm, as a function of firm value at T."><clipPath id="clip-q-debt-shape-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="180" text-anchor="end">0</text><line class="grid" x1="46" x2="428" y1="53" y2="53"/><text x="41" y="57" text-anchor="end">F</text><line class="axis" x1="46" x2="428" y1="176" y2="176"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="275.2" x2="275.2" y1="173" y2="179"/><text x="275.2" y="191" text-anchor="middle">F</text><text x="428" y="206" text-anchor="end" font-size="11">firm value V<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-debt-shape-0)" class="s1" d="M46 176 L275.2 53 L428 53"/></svg><figcaption>Payoff to a claim on a firm, as a function of firm value at T.</figcaption></figure>
+    <!--/FIG-->
+
+    Which claim is it, and how can it be built?
+  choices:
+    - 'Equity: a call on the assets with strike F'
+    - 'Risky debt: a safe bond with face F plus a written put with strike F'
+    - 'Risky debt: a safe bond with face F plus a long call with strike F'
+    - 'A protective put: the assets plus a put with strike F'
+  answer: 1
+  solution: |
+    Rises one-for-one up to \(F\), then flat at \(F\): \(\min(V_T, F)\), the payoff of **risky debt**. Stacking: bond
+    (flat) + short put (up to the left of \(F\)) = up, then flat + flat = flat. Equity would be 0 up to \(F\) and
+    rise afterwards. A protective put is flat on the **left** and rises on the right.
+  source: 'L18 s.5'
+  tags: [risky-debt, diagram]
+
+- id: options-options-everywhere-18
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project's value next year will be either \$30M or \$140M. The firm can abandon it at any time and sell its
+    assets for \$50M. What is the payoff of the abandonment option in the **low** state? Answer in \$ millions.
+  answer: 20
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    The option to abandon is a put with strike 50 on the project's value: \(\max(50 - 30, 0) = \$20\)M. With the
+    option the firm ends up with \(\max(V, 50)\): 50 instead of 30 in the low state, and 140 (no abandonment) in the
+    high state. Structurally this is a protective put.
+  source: 'L20 s.43 (option to abandon)'
+  tags: [real-options, abandon]
+
+- id: options-options-everywhere-19
+  type: tf
+  difficulty: 1
+  prompt: |
+    Because you can accept a full-time offer at any time during the summer, the lecture classifies a summer
+    internship as an American put on the job.
+  answer: false
+  solution: |
+    False. The lecture classifies it as a **European call**: the right to *accept* (buy into) the full-time job at the
+    end of the summer if it beats your next-best prospect (the strike). Its value rises with the quality of the job,
+    which is call-like.
+  source: 'L18 s.6–7'
+  tags: [internship]

@@ -1,0 +1,395 @@
+- id: cases-strava-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A VC offers to invest $3M in a start-up for 25% of the fully diluted post-money equity. What **pre-money**
+    valuation does the offer imply, in $ millions?
+  answer: 9
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    \(\text{Post} = 3/0.25 = \$12\)M; \(\text{Pre} = 12 - 3 = \$9\)M.
+    Same logic as Strava: \(4.595/0.3919 = \$11.72\)M post and \(\$7.13\)M pre. Dividing the investment by the
+    pre-money (3/9 = 33%) instead of the post-money (3/12 = 25%) is the classic mistake.
+  source: 'Strava term sheet; L7 s.39–41'
+  tags: [dilution, post-money, strava]
+
+- id: cases-strava-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A start-up is owned 100% by its founders. A VC invests for 40% of the fully diluted post-money capitalization, and
+    the term sheet creates an employee option pool equal to 10% of the post-money fully diluted shares. What
+    percentage of the fully diluted company do the founders own after the round?
+  answer: 50
+  unit: '%'
+  tol: 0.1
+  solution: |
+    Fully diluted post-money: VC 40% + pool 10% + founders. Founders \(= 100 - 40 - 10 = 50\%\).
+    The pool dilutes the founders, not the VC, because the VC's 40% is computed **after** the pool. At Strava the
+    existing 19.33M common shares end up at about 53% of the 36.26M fully diluted shares, with a 7.5% pool and
+    39.19% for the Series A.
+  tags: [dilution, option-pool, strava]
+
+- id: cases-strava-03
+  type: tf
+  difficulty: 2
+  prompt: |
+    Sigma's 39.19% is defined on the fully diluted post-money capitalization, which includes the 7.5% employee option
+    pool. So creating the pool dilutes the existing shareholders, not Sigma.
+  answer: true
+  solution: |
+    **True.** Because Sigma's percentage is fixed *after* the pool, the pool comes entirely out of the existing
+    holders' share. It is a hidden reduction in the effective pre-money price. Negotiating the size of the pool is
+    one way founders can push back on a term sheet.
+  tags: [option-pool, term-sheet, strava]
+
+- id: cases-strava-04
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In Strava's projections, the "change in net operating working capital" is large and **negative** every year
+    (e.g., −$22.7M in 2015), so FCF is far above EBIAT. What drives this?
+  choices:
+    - 'Strava sells off inventory as it grows.'
+    - 'Subscribers pay in advance, so deferred revenue (a liability) grows with the subscriber base.'
+    - 'Strava delays paying its suppliers more and more each year.'
+    - 'Capital expenditures are recorded as working capital.'
+  answer: 1
+  solution: |
+    Annual subscriptions are prepaid. Most of the cash received is booked as **deferred revenue**, a current
+    liability. As subscriptions grow, that liability grows, NOWC becomes more negative, and \(-\Delta NOWC\) adds cash.
+    Strava has no inventory, and its projections have no capex. Prepaid expenses (30% of expenses) work in the
+    opposite direction but are small. It is the same mechanism as Tottenham's prepaid season tickets.
+  tags: [working-capital, free-cash-flow, strava]
+
+- id: cases-strava-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Strava's projected 2015 FCF is $32.25M. Take it at face value: grow it at \(g = 3\%\) forever from 2016 and use
+    WACC = 16%. Valuing as of the end of 2010 (2015 = \(t=5\)), what is the present value of the terminal value, in
+    $ millions?
+  answer: 121.66
+  unit: '$M'
+  tol: '0.5%'
+  solution: |
+    \[ TV_{2015} = \frac{32.25 \times 1.03}{0.16 - 0.03} = 255.5, \qquad PV = \frac{255.5}{1.16^5} = \frac{255.5}{2.1003} = 121.66. \]
+    Adding the PV of the 2011–2015 FCFs (\$26.27M) gives EV ≈ \$147.9M. The next questions explain why this
+    "face value" number is far too high.
+  tags: [terminal-value, strava]
+
+- id: cases-strava-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    Strava's 2015 FCF ($32.3M) is a good base for the terminal value, because it is the last year of the founders'
+    forecast and Strava is profitable by then.
+  answer: false
+  solution: |
+    **False.** \$22.7M of it is a working-capital inflow caused by 96% revenue growth in 2015. In a steady state at
+    \(g \approx 3\text{–}4\%\), the inflow would be only about \(g \times |NOWC| \approx \$2\)M. 2015 taxes are also
+    depressed by loss carry-forwards. A terminal value must be based on a **steady-state** cash flow. Here that cuts
+    the stake's value from about \$64M to about \$26–28M.
+  tags: [terminal-value, working-capital, strava]
+
+- id: cases-strava-07
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Build a steady-state 2016 free cash flow for Strava's terminal value (in $ millions). 2015 EBIT is $10.92M, the
+    normal tax rate is 40% (no more loss carry-forwards), and the business grows at \(g = 4\%\). Net operating working
+    capital at the end of 2015 is −$48.97M and stays proportional to the business. There is no capex or depreciation.
+  answer: 8.77
+  unit: '$M'
+  tol: '1%'
+  solution: |
+    EBIAT in 2016: \(0.6 \times 10.92 \times 1.04 = 6.814\).
+    Working capital grows with the business: \(\Delta NOWC_{2016} = 0.04 \times (-48.97) = -1.959\), so
+    \(-\Delta NOWC = +1.959\).
+    \[ FCF_{2016} = 6.814 + 1.959 = 8.77. \]
+    Compare with the naive \(32.25 \times 1.04 = 33.54\). With this cash flow, \(TV = 8.77/0.12 = 73.1\), its PV is
+    \(34.8\), EV is about \$61M, and the 39.19% stake (with \$5.13M of cash) is about \$26M.
+  tags: [terminal-value, steady-state, strava]
+
+- id: cases-strava-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A Strava subscriber generates a margin of $38 a year ($40 revenue − $2 service cost), paid at the start of each
+    subscription year. 80% of subscribers renew each year. Acquiring the subscriber costs $15 up front. Discounting
+    at 16%, what is the subscriber's lifetime value net of the acquisition cost, in $? (The first $38 is received
+    immediately, at \(t=0\).)
+  answer: 107.44
+  unit: '$'
+  tol: '0.5%'
+  solution: |
+    The expected margin in year \(t\) is \(38 \times 0.8^t\), a growing perpetuity with \(g = -20\%\) that starts at
+    \(t = 0\):
+    \[ PV = 38 + \frac{38 \times 0.8}{0.16 + 0.20} = 38 \times \frac{1.16}{0.36} = 122.44, \qquad \text{LTV} = 122.44 - 15 = \$107.44. \]
+    The case's \$175 is \(38/(1-0.8) - 15\): the same sum **without discounting**. Undiscounted lifetime values
+    overstate value, and here the overstatement is about 60%.
+  tags: [perpetuity, negative-growth, unit-economics, strava]
+
+- id: cases-strava-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Sigma's price implies a post-money equity value of $11.72M. Strava has $5.13M of cash after the financing.
+    Suppose Strava either hits the projections (operations worth $80M) or fails (operations worth $0, cash still
+    there). What probability of success makes the price fair? Answer in percent.
+  answer: 8.24
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \[ 11.72 = 5.13 + p \times 80 \;\Rightarrow\; p = \frac{6.59}{80} = 8.24\%. \]
+    This is a useful way to read a VC price: it is consistent with optimistic projections that come true only rarely.
+    Arguing about \(p\) (is success more likely than about 1 in 12?) is more productive than arguing about \(r\).
+  tags: [expected-cash-flows, sensitivity, strava]
+
+- id: cases-strava-10
+  type: tf
+  difficulty: 2
+  prompt: |
+    The best way to correct for the founders' optimistic projections is to keep the projected cash flows and raise
+    the discount rate until the DCF value matches the term sheet.
+  answer: false
+  solution: |
+    **False** (as a general principle). The discount rate should reflect the risk of the cash flows. Optimism is a
+    problem with the **cash flows**: replace best-case projections with expected values (probability-weighted
+    scenarios, slower growth, lower renewal). In practice, VCs do use very high hurdle rates, partly to offset
+    optimistic plans, and showing the value at 25–50% is a useful sensitivity check. But reverse-engineering \(r\)
+    hides *which* assumption is wrong.
+  tags: [sensitivity, discount-rate, strava]
+
+- id: cases-strava-11
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A Series A preferred stock carries a 5% dividend on a $4M investment. As a first pass, value the dividend as a
+    perpetuity at a 16% discount rate. What is it worth, in $ millions?
+  answer: 1.25
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Annual dividend \(= 0.05 \times 4 = \$0.2\)M; perpetuity value \(= 0.2/0.16 = \$1.25\)M.
+    For Strava: \(0.04 \times 4.595 = \$183{,}800\), so \(0.1838/0.16 = \$1.149\)M. Both are **upper bounds** when the
+    dividend is non-cumulative and paid only if declared.
+  tags: [perpetuity, preferred-stock, strava]
+
+- id: cases-strava-12
+  type: group
+  difficulty: 2
+  prompt: |
+    **Valuing Strava's preferred dividend more carefully.** The Series A preferred dividend is 4% of $4.595M =
+    $183,800 a year, non-cumulative. Use 16% throughout. Sigma owns 39.19% on an as-converted basis.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Value the dividend as a 5-year annuity (first payment in 1 year), in $ millions.'
+      answer: 0.602
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        \[ 0.1838 \times \frac{1 - 1.16^{-5}}{0.16} = 0.1838 \times 3.2743 = \$0.602\text{M}. \]
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        Strava burns cash until 2012, so suppose dividends start only in year 3 and then continue forever. Value
+        them today, in $ millions.
+      answer: 0.854
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        A perpetuity whose first payment is at \(t=3\) is worth \(0.1838/0.16 = 1.149\) at \(t=2\). Discount it two
+        years: \(1.149/1.16^2 = \$0.854\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        The dividend is paid out of Strava's value, and Sigma owns 39.19% of that value as converted. If the
+        dividend is a perpetuity starting next year, by how much does it raise the value of Sigma's position
+        **relative to** a plain 39.19% common stake, in $ millions?
+      answer: 0.699
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        Sigma receives the full PV of \$1.149M, but its 39.19% of the firm falls by \(0.3919 \times 1.149\). Net gain:
+        \[ (1 - 0.3919) \times 1.149 = 0.6081 \times 1.149 = \$0.699\text{M}. \]
+        The common holders pay for the rest. The guidelines accept the simpler first pass (\$1.149M or \$0.602M) as an
+        upper bound.
+  source: 'Case 2 Q3'
+  tags: [annuity, perpetuity, preferred-stock, strava]
+
+- id: cases-strava-13
+  type: group
+  difficulty: 3
+  prompt: |
+    **Liquidation preference.** A VC invested $5M for 40% of a start-up (as converted) through non-participating 1×
+    convertible preferred. In a sale, the VC receives the **greater** of (i) its $5M preference (or the whole sale
+    price, if that is less than $5M) and (ii) 40% of the sale price (by converting). Common shareholders get the
+    rest.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'The company is sold for $8M. How much does the VC receive, in $ millions?'
+      answer: 5
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Preference: \(\min(8, 5) = 5\). Converting gives \(0.4 \times 8 = 3.2\). The VC takes the preference: **\$5M**.
+    - type: numeric
+      difficulty: 1
+      prompt: 'In the same $8M sale, how much do the common shareholders receive, in $ millions?'
+      answer: 3
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(8 - 5 = \$3\)M. That is 37.5% of the proceeds, though they own 60% as converted. This is the cost of
+        the preference to the founders.
+    - type: numeric
+      difficulty: 2
+      prompt: 'The company is sold for $30M instead. How much does the VC receive, in $ millions?'
+      answer: 12
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Converting gives \(0.4 \times 30 = 12 > 5\), so the VC converts: **\$12M**. In good outcomes the preferred is
+        just like common.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Above what sale price (in $ millions) does the VC prefer to convert?'
+      answer: 12.5
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(0.4\,V > 5 \iff V > 12.5\). That is exactly the post-money valuation \(5/0.4\). For Strava:
+        \(4.595/0.3919 = \$11.72\)M.
+    - type: tf
+      difficulty: 2
+      prompt: 'Because of the liquidation preference, the VC''s preferred stake is worth more than 40% of the common equity would be.'
+      answer: true
+      solution: |
+        **True.** In every outcome the VC gets at least 40% as converted, and in bad outcomes (sale below \$12.5M)
+        strictly more. That downside protection is a put-like option with positive value. Its value is largest when
+        failure is likely, which is exactly when the founders' projections are least believable.
+  source: 'Case 2 Q3 (liquidation preference); L7 s.46–48'
+  tags: [liquidation-preference, preferred-stock, options, strava]
+
+- id: cases-strava-14
+  type: group
+  difficulty: 2
+  prompt: |
+    **A Strava-style DCF (hypothetical numbers, $ millions).** A start-up projects free cash flows of −2, 3 and 10 in
+    years 1–3. After year 3, FCF grows at 4% forever. WACC = 16%. After the financing round, the start-up has $4M of
+    cash and no debt. A VC pays $6M for 30% of the post-money equity.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the PV of the year 1–3 free cash flows?'
+      answer: 6.91
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        \(-2/1.16 + 3/1.16^2 + 10/1.16^3 = -1.724 + 2.229 + 6.407 = 6.91\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the PV (today) of the terminal value?'
+      answer: 55.52
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        \(TV_3 = 10 \times 1.04/(0.16 - 0.04) = 86.67\), and its PV is \(86.67/1.16^3 = 86.67/1.5609 = 55.52\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the DCF value of the VC''s 30% stake (include the cash)?'
+      answer: 19.93
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        Equity \(= 6.91 + 55.52 + 4 = 66.44\); the stake is \(0.3 \times 66.44 = 19.93\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which statement best interprets the comparison with the $6M price?'
+      choices:
+        - 'The VC overpays, because $6M is less than $19.93M.'
+        - 'The price implies a post-money value of $20M versus a DCF value of $66M. Either the projections are optimistic or the founders are selling too cheaply. Check the projections before signing.'
+        - 'The two numbers cannot be compared, because the VC gets preferred stock.'
+        - 'The DCF must be wrong, because a VC never pays less than fair value.'
+      answer: 1
+      solution: |
+        Post-money \(= 6/0.3 = \$20\)M against a DCF equity value of \$66.4M. The VC pays *less* than the
+        projections imply, so the VC does not overpay. The comparison is meaningful; preferred features only widen
+        the gap a little. The right reaction is Strava's Q2: are the projections realistic? If they are, the
+        founders should negotiate a higher valuation.
+  source: 'Case 2 Q1 structure'
+  tags: [dcf, terminal-value, post-money, strava]
+
+- id: cases-strava-15
+  type: open
+  difficulty: 2
+  prompt: |
+    In 4–6 sentences, give your recommendation to Strava's founders: accept Sigma's term sheet or raise an angel round?
+    Use at least one number from the analysis and at least two non-price terms.
+  solution: |
+    Credit for a clear recommendation (either way) supported by:
+    - **Valuation:** the DCF of the founders' projections values the 39.19% stake far above \$4.595M (about \$26M
+      with a steady-state terminal value, \$64M naively). So either the projections are optimistic or the price is low.
+      Sigma's price is fair if success has only about a 4–11% probability.
+    - **Preferred features:** the dividend (≤ \$1.15M) and the liquidation preference make Sigma's security worth more
+      than 39.19% of common.
+    - **Control terms:** board composition (2 founders / 1 Sigma / 2 others), protective provisions, drag-along,
+      anti-dilution, pro-rata rights, and the option pool coming out of the founders' share.
+    - **Alternatives:** an angel round dilutes less now and a later round could come at a higher valuation (staging),
+      but it brings less capital and expertise. Debt does not suit a cash-burning start-up.
+    - A negotiation point (e.g., a higher pre-money valuation or a smaller pool) earns extra credit.
+  tags: [recommendation, term-sheet, strava]
+
+- id: cases-strava-16
+  type: multi
+  difficulty: 2
+  prompt: 'Which of these Strava term-sheet provisions **mainly protect or benefit Sigma** (the investor)? Select all that apply.'
+  choices:
+    - 'Broad-based weighted-average anti-dilution protection'
+    - 'Pro-rata participation rights and the right to maintain 25% in future rounds'
+    - 'Mandatory conversion into common at a qualified IPO (≥ 3× the Series A price, ≥ $20M raised)'
+    - 'Protective provisions (Series A approval needed for certain corporate actions)'
+    - 'Two of the five board seats designated by the founders'
+  answer: [0, 1, 3]
+  solution: |
+    Anti-dilution (0) protects Sigma in a down round. Pro-rata rights (1) give Sigma the option to invest more if
+    Strava succeeds. Protective provisions (3) give Sigma veto power. Mandatory conversion at a qualified IPO (2)
+    mainly protects the **common** holders: it removes the preferences once the company is a clear success. The
+    founders' board seats (4) protect the founders.
+  tags: [term-sheet, covenants, strava]
+
+- id: cases-strava-17
+  type: mcq
+  difficulty: 2
+  prompt: 'Why is a $4.6M bank loan a poor alternative to Sigma''s equity for Strava in 2010?'
+  choices:
+    - 'Debt is always more expensive than equity.'
+    - 'Strava''s cash flows are negative for the first years and it has no collateral, so fixed payments create a high risk of distress; with losses it cannot use the interest tax shield either.'
+    - 'Debt would dilute the founders more than equity does.'
+    - 'Modigliani–Miller says financing never matters, so there is no reason to prefer debt.'
+  answer: 1
+  solution: |
+    Debt is normally *cheaper* than equity, so the first choice is wrong in general. Debt does not dilute ownership
+    (third choice). MM's irrelevance needs frictionless markets, and here distress costs and taxes are exactly the
+    frictions. The real problem is that a cash-burning start-up cannot service fixed payments: distress risk is high
+    and, with tax losses, the interest tax shield is worth little. That is why VC deals use convertible preferred
+    equity.
+  tags: [financing-alternatives, distress, strava]
+
+- id: cases-strava-18
+  type: tf
+  difficulty: 2
+  prompt: |
+    If Strava's founders are confident that their plan will succeed, raising a small angel round now and a larger
+    round later will typically leave them with a larger ownership share than raising all the money now.
+  answer: true
+  solution: |
+    **True.** That is the staging lesson of L7 s.40–41: raising money later at a higher valuation means giving up a
+    smaller fraction (e.g., \$8M at a \$20M pre-money costs 28.6% vs 44.4% at a \$10M pre-money). The qualifier is
+    "if you think you'll be successful". If the plan stalls, the later round comes at a lower valuation, or not at
+    all.
+  tags: [staging, dilution, strava]

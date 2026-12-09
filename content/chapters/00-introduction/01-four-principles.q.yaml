@@ -1,0 +1,315 @@
+- id: introduction-four-principles-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    You are offered A: $1,000 now or B: $1,000 in one year. Both payments are certain. Which principle explains why
+    virtually everyone picks A?
+  choices:
+    - More > less
+    - Today > tomorrow (time value of money)
+    - Safe > risky (risk aversion)
+    - No arbitrage ($1 = $1)
+  answer: 1
+  solution: |
+    Both payoffs are the same size and both are certain, so neither "more > less" nor risk aversion distinguishes
+    them. Only **timing** differs. Money today can be invested (e.g. at 5% it grows to $1,050 in a year) or consumed
+    earlier, so it is worth more than the same money later. No arbitrage compares *identical* cash flows, and these
+    differ in timing.
+  source: 'L1 s.4'
+  tags: [principles, time-value]
+
+- id: introduction-four-principles-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Option A pays $1,000 now for sure. Option B pays $2,000 now with probability 50% and $0 with probability 50%.
+    What does a **risk-averse** investor do?
+  choices:
+    - Is indifferent, because both options have an expected value of $1,000
+    - Prefers B, because it offers the chance of a larger payoff
+    - Prefers A, even though both options have the same expected value
+    - Prefers A, because B has a lower expected value
+  answer: 2
+  solution: |
+    Expected value of B: \(0.5 \times 2{,}000 + 0.5 \times 0 = \$1{,}000\), the same as A. So "B has a lower expected
+    value" is wrong. Risk aversion means that **at equal expected value the sure payoff is preferred**. Indifference
+    describes a risk-*neutral* investor, and preferring B describes a risk-*loving* one.
+  source: 'L1 s.4'
+  tags: [principles, risk-aversion]
+
+- id: introduction-four-principles-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A risky payoff is $5,000 with probability 30% and $500 with probability 70%. What is its expected value (in $)?
+  answer: 1850
+  unit: '$'
+  tol: 0.5
+  solution: |
+    \[ \E[\text{payoff}] = 0.3 \times 5{,}000 + 0.7 \times 500 = 1{,}500 + 350 = \$1{,}850. \]
+    A risk-averse investor would value this payoff at **less** than $1,850 received for sure.
+  tags: [risk-aversion]
+
+- id: introduction-four-principles-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Because investors are risk averse, they will never hold risky assets such as stocks."**
+  answer: false
+  solution: |
+    False. Risk aversion means investors **require compensation** for bearing risk, not that they refuse it.
+    Risky assets trade at prices low enough that their expected return exceeds the risk-free rate (a risk premium).
+    At that price, risk-averse investors are willing to hold them. Large U.S. stocks have historically averaged
+    about 11% a year versus about 3% for T-bills (L1 s.35).
+  source: 'L1 s.4, s.34–35'
+  tags: [risk-aversion, risk-premium]
+
+- id: introduction-four-principles-05
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"In a competitive market without arbitrage, two securities that pay exactly the same cash flows on the same
+    dates and in every state of the world must have the same price."**
+  answer: true
+  solution: |
+    True. This is the law of one price, "$1 = $1" (L1 s.4). If the prices differed, you would buy the cheaper
+    security and sell the more expensive one. The cash flows cancel at every date, and you keep the price
+    difference today with no risk. Competition eliminates such opportunities.
+  source: 'L1 s.4'
+  tags: [no-arbitrage]
+
+- id: introduction-four-principles-06
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The same riskless bond, which pays $1,000 in one year, is quoted at $952 by dealer X and $960 by dealer Y. You
+    can buy and sell at these quotes. How much riskless profit (in $, today) do you make by trading 1,000 bonds?
+  answer: 8000
+  unit: '$'
+  tol: 1
+  solution: |
+    Buy 1,000 bonds from X at $952 and sell 1,000 bonds to Y at $960. In one year you receive $1,000 per bond on the
+    bonds you bought and owe $1,000 per bond on the bonds you sold, so these cancel. Today you keep
+    \[ 1{,}000 \times (960 - 952) = \$8{,}000 \]
+    with no risk and no money down. That is an arbitrage. Traders doing this push X's price up and Y's down until
+    the gap closes.
+  tags: [no-arbitrage]
+
+- id: introduction-four-principles-07
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Bank A will lend you any amount for one year at 4%. Bank B pays 5% on one-year deposits. Both are riskless. You
+    borrow $2 million from A and deposit it at B. What is your riskless profit (in $) in one year?
+  answer: 20000
+  unit: '$'
+  tol: 1
+  solution: |
+    In one year you receive \(2{,}000{,}000 \times 1.05 = \$2{,}100{,}000\) from B and owe
+    \(2{,}000{,}000 \times 1.04 = \$2{,}080{,}000\) to A. Profit: **$20,000**, with zero money invested and no risk.
+    In a competitive market this cannot last. It is why riskless borrowing and lending rates for the same horizon are
+    (nearly) equal, and why we can speak of *the* risk-free rate.
+  tags: [no-arbitrage, interest-rates]
+
+- id: introduction-four-principles-08
+  type: group
+  difficulty: 2
+  prompt: |
+    In the market, a riskless $1 paid in one year costs $0.95 today, and a riskless $1 paid in two years costs $0.90
+    today. Security S is riskless and pays $200 in year 1 and $500 in year 2.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage price of S today (in $)?'
+      answer: 640
+      unit: '$'
+      tol: 0.5
+      solution: |
+        S is a bundle of 200 one-year claims and 500 two-year claims. By value additivity:
+        \[ P_S = 200 \times 0.95 + 500 \times 0.90 = 190 + 450 = \$640. \]
+    - type: mcq
+      difficulty: 2
+      prompt: 'S actually trades at $650. Which strategy is an arbitrage?'
+      choices:
+        - Buy S and sell 200 one-year and 500 two-year claims
+        - Sell S and buy 200 one-year and 500 two-year claims
+        - Buy S and hold it to maturity, since it is riskless
+        - There is no arbitrage, because S is riskless
+      answer: 1
+      solution: |
+        S is **overpriced** relative to its parts ($650 > $640), so sell the expensive side (S) and buy the cheap side
+        (the claims). The claims pay exactly what you owe on S in years 1 and 2. Buying S would be the arbitrage only
+        if S were *under*priced. "Riskless" does not mean "correctly priced", so the last two choices are wrong.
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much riskless profit (in $, today) does that strategy make per unit of S?'
+      answer: 10
+      unit: '$'
+      tol: 0.05
+      solution: |
+        You receive $650 for S and pay $640 for the claims: **$10** today. Every future cash flow nets to zero.
+  source: 'L8 s.7 (value additivity)'
+  tags: [no-arbitrage, additivity]
+
+- id: introduction-four-principles-09
+  type: group
+  difficulty: 2
+  prompt: |
+    A risky investment pays in one year either $3,000 (probability 40%) or $500 (probability 60%). The one-year
+    risk-free rate is 6%. Investors currently pay $1,300 for it today.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the expected payoff in one year (in $)?'
+      answer: 1500
+      unit: '$'
+      tol: 0.5
+      solution: |
+        \(0.4 \times 3{,}000 + 0.6 \times 500 = 1{,}200 + 300 = \$1{,}500\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What expected return does the investment offer at a price of $1,300? (in %, 2 decimals)'
+      answer: 15.38
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(1{,}500/1{,}300 - 1 = 15.38\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the risk premium on this investment, in percentage points (2 decimals)?'
+      answer: 9.38
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Risk premium = expected return − risk-free rate = \(15.38\% - 6\% = 9.38\) percentage points.
+        Investors are risk averse, so they pay less than the risk-free PV of the expected payoff
+        (\(1{,}500/1.06 = \$1{,}415.09\)). The lower price is what creates the premium.
+  source: 'L1 s.4, s.34'
+  tags: [risk-aversion, risk-premium]
+
+- id: introduction-four-principles-10
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Since investors prefer more to less, a project whose cash flows add up to a larger total is always more
+    valuable than a project with a smaller total."**
+  answer: false
+  solution: |
+    False. "More > less" compares payoffs that are otherwise identical. Value also depends on **when** the cash flows
+    arrive (today > tomorrow) and **how risky** they are (safe > risky). A larger total that arrives much later or is
+    much riskier can be worth less, so you must compare **present values**, not undiscounted sums.
+  tags: [principles, npv]
+
+- id: introduction-four-principles-11
+  type: multi
+  difficulty: 2
+  prompt: 'Which of the following are direct implications of the **no-arbitrage** principle? Select all that apply.'
+  choices:
+    - Two assets with identical cash flows trade at the same price.
+    - The value of a stream of cash flows equals the sum of the values of its pieces.
+    - All assets must offer the same expected return.
+    - A portfolio that replicates an asset's cash flows must cost the same as the asset.
+    - Risky assets must be priced below the risk-free PV of their expected payoff.
+  answer: [0, 1, 3]
+  solution: |
+    The first, second and fourth choices are versions of the law of one price: same cash flows, same price. Value
+    additivity is the same statement applied to a stream and its parts, and replication is the same statement
+    applied to a portfolio and an asset.
+
+    The third choice is wrong. Different risks command different expected returns.
+
+    The fifth choice is a consequence of **risk aversion**, not of no arbitrage. A risk-neutral world would also
+    have no arbitrage, but its risky assets would sell at the risk-free PV of their expected payoffs.
+  tags: [no-arbitrage]
+
+- id: introduction-four-principles-12
+  type: mcq
+  difficulty: 1
+  prompt: |
+    L8 summarises the principles as "investors prefer payoffs that are **larger, safer, sooner**." Which mapping onto
+    the NPV formula \(\sum_t CF_t/(1+r)^t\) is correct?
+  choices:
+    - 'larger → \(r\); safer → \(t\); sooner → \(CF_t\)'
+    - 'larger → \(CF_t\); safer → \(t\); sooner → \(r\)'
+    - 'larger → \(CF_t\); safer → \(r\); sooner → \(t\)'
+    - 'larger → \(t\); safer → \(CF_t\); sooner → \(r\)'
+  answer: 2
+  solution: |
+    Larger payoffs mean larger \(CF_t\). Safer payoffs carry a smaller risk premium and so a lower discount rate
+    \(r\). Sooner payoffs mean a smaller \(t\), so they are discounted less.
+  source: 'L8 s.8'
+  tags: [principles, npv]
+
+- id: introduction-four-principles-13
+  type: open
+  difficulty: 2
+  prompt: |
+    The midterm review says that to value a complicated stream of cash flows you should "break it into simpler
+    sub-streams, compute the NPV of each, and add them up", and that this is justified by no arbitrage. Explain why
+    in 3–4 sentences.
+  solution: |
+    - The stream and the collection of its sub-streams deliver **exactly the same cash flows** at every date.
+    - If the stream were priced above the sum of the sub-streams' values, you could sell the stream and buy the
+      sub-streams. All future cash flows would cancel, and you would pocket the difference today with no risk.
+      If it were priced below, you would do the reverse.
+    - In a competitive market such free lunches are traded away, so the price of the whole must equal the sum of
+      the prices of the parts (value additivity).
+    - This is why NPV is a **sum** of present values, and why tricks such as "annuity = perpetuity minus a delayed
+      perpetuity" are legitimate.
+  source: 'L8 s.7'
+  tags: [no-arbitrage, additivity]
+
+- id: introduction-four-principles-14
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If there are no arbitrage opportunities, then every stock is correctly priced relative to its fundamental
+    value."**
+  answer: false
+  solution: |
+    False. No arbitrage is a statement about **relative** prices. Identical cash flows must cost the same, and
+    parts must add up to the whole. A stock whose payoff cannot be replicated by other traded assets can be
+    mispriced without creating a *riskless* profit. Exploiting it would require bearing risk, so it is a bet, not an
+    arbitrage. (The course later discusses whether such mispricings exist in [CAPM in the data](/ch/capm-evidence/).)
+  tags: [no-arbitrage]
+
+- id: introduction-four-principles-15
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Money paid in the future is worth less than the same amount paid today only because of inflation. With zero
+    inflation, $100 in one year is worth $100 today."**
+  answer: false
+  solution: |
+    False. Even with zero inflation, money today can be invested to earn a positive (real) return. People are also
+    impatient. So with any \(r > 0\), \(\$100/(1+r) < \$100\). Inflation is a separate issue (real vs nominal). This
+    is the logic of the Spring 2025 midterm T/F: "It depends on the discount rate."
+  source: 'Style of Midterm S25 Q1a'
+  tags: [time-value, inflation]
+
+- id: introduction-four-principles-16
+  type: group
+  difficulty: 2
+  prompt: |
+    You can deposit money risklessly at 5% per year. A friend asks you for $1,000 today and promises, with certainty,
+    to repay $1,040 in one year.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV (in $, 2 decimals) of lending to your friend, using the 5% rate?'
+      answer: -9.52
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \[ \NPV = -1{,}000 + \frac{1{,}040}{1.05} = -1{,}000 + 990.48 = -\$9.52. \]
+        The loan is worth less than it costs, because the bank offers more for the same riskless dollar.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the smallest certain repayment in one year (in $) that would make you willing to lend?'
+      answer: 1050
+      unit: '$'
+      tol: 0.5
+      solution: |
+        You need at least what the bank offers: \(1{,}000 \times 1.05 = \$1{,}050\). Then the NPV is zero. The
+        bank's 5% is the **opportunity cost** of your money, which is exactly what the discount rate represents.
+  tags: [time-value, npv]

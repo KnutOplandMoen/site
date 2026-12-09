@@ -1,0 +1,314 @@
+- id: capital-budgeting-payback-pi-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A project costs $500k today and returns $150k at the end of each of the next 5 years. What is its payback period?
+    Answer in whole years.
+  answer: 4
+  unit: 'years'
+  tol: 0
+  solution: |
+    Cumulative cash flow: −350 (yr 1), −200 (yr 2), −50 (yr 3), **+100 (yr 4)**. The first year in which the investment
+    is recovered is year 4, so \(k = 4\).
+  source: 'L3 s.38'
+  tags: [payback]
+
+- id: capital-budgeting-payback-pi-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    For the same project (−$500k, then $150k a year for 5 years), what is the **discounted** payback period at 10%?
+    Answer in whole years.
+  answer: 5
+  unit: 'years'
+  tol: 0
+  solution: |
+    Cumulative PV of inflows: 136.4, 260.3, 373.0, 475.5, **568.6**. It first exceeds 500 in year 5, so the discounted
+    payback is 5 years (versus 4 undiscounted). NPV \(= 568.6 - 500 = +68.6\).
+  source: 'L3 s.40'
+  tags: [payback, discounted-payback]
+
+- id: capital-budgeting-payback-pi-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A project costs $4,000 and returns $1,500 at the end of each of the next 4 years. The discount rate is 10%. What is
+    its profitability index? Answer to three decimals.
+  answer: 1.189
+  unit: 'x'
+  tol: 0.002
+  solution: |
+    \[ PV = 1{,}500 \times \frac{1}{0.1}\left[1 - 1.1^{-4}\right] = 1{,}500 \times 3.1699 = 4{,}754.8 \]
+    \[ PI = \frac{4{,}754.8}{4{,}000} = 1.189 > 1 \;\Rightarrow\; \text{accept (NPV} = +754.8). \]
+  tags: [pi]
+
+- id: capital-budgeting-payback-pi-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Of two projects with the same initial investment, the one with the shorter payback period always has the
+    higher NPV."**
+  answer: false
+  solution: |
+    False. Payback ignores the time value of money and **all cash flows after the payback date**. In L3 s.39–40,
+    Project 2 pays back in 3 years and Project 1 in 4, yet at 10% Project 1's NPV is +39.3 and Project 2's is −7.3.
+  source: 'L3 s.39–40'
+  tags: [payback]
+
+- id: capital-budgeting-payback-pi-05
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A firm uses a 3-year payback cutoff. Project S has cash flows \(-200, 120, 90\); Project L has \(-200, 0, 0, 0, 500\).
+    The discount rate is 10%. Which statement is correct?
+  choices:
+    - 'Payback accepts L and rejects S, as does NPV'
+    - 'Payback accepts S (2 years) and rejects L (4 years), but S has NPV −16.5 and L has NPV +141.5'
+    - 'Both rules accept both projects'
+    - 'Payback accepts S, and S also has the higher NPV'
+  answer: 1
+  solution: |
+    S: cumulative −80, +10, so it pays back in 2 years and is accepted. L: cumulative −200 until year 4, so payback is 4
+    years and it is rejected.
+    NPVs at 10%: \(S = -200 + 120/1.1 + 90/1.21 = -16.5\); \(L = -200 + 500/1.1^4 = +141.5\).
+    Payback gets both decisions wrong: it ignores L's late payoff and the time value that sinks S.
+  tags: [payback]
+
+- id: capital-budgeting-payback-pi-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    Consider a conventional project (an outflow at \(t=0\), then non-negative cash flows). **"If the project has a
+    discounted payback period at all, its NPV cannot be negative."**
+  answer: true
+  solution: |
+    True. Reaching discounted payback at year \(k\) means the PV of the cash flows up to \(k\) already covers the
+    investment. Later cash flows are non-negative and only add PV, so NPV ≥ 0. The flaw of discounted payback runs the
+    other way: with a cutoff it can **reject** positive-NPV projects whose value comes after the cutoff.
+  tags: [discounted-payback]
+
+- id: capital-budgeting-payback-pi-07
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"For a single project with an initial investment \(I_0 > 0\), the rule 'accept if PI > 1' always gives the same
+    decision as the NPV rule."**
+  answer: true
+  solution: |
+    True. \(PI = PV(CF_1..CF_T)/I_0 > 1 \iff PV > I_0 \iff \NPV = PV - I_0 > 0\). The problems with PI appear only when
+    **ranking** mutually exclusive projects of different sizes.
+  source: 'L3 s.41'
+  tags: [pi]
+
+- id: capital-budgeting-payback-pi-08
+  type: group
+  difficulty: 2
+  prompt: |
+    Two **mutually exclusive** one-year projects; the discount rate is 10%.
+
+    | | CF0 | CF1 |
+    |---|---:|---:|
+    | Project A | −2,000 | 2,640 |
+    | Project B | −6,000 | 7,500 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the PI of Project A? Answer to three decimals.'
+      answer: 1.2
+      unit: 'x'
+      tol: 0.002
+      solution: |
+        \(PV = 2{,}640/1.1 = 2{,}400\); \(PI = 2{,}400/2{,}000 = 1.200\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the PI of Project B? Answer to three decimals.'
+      answer: 1.136
+      unit: 'x'
+      tol: 0.002
+      solution: |
+        \(PV = 7{,}500/1.1 = 6{,}818.18\); \(PI = 6{,}818.18/6{,}000 = 1.136\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the NPV of Project B? Answer in dollars.'
+      answer: 818.18
+      unit: '$'
+      tol: 0.5
+      solution: |
+        \(6{,}818.18 - 6{,}000 = 818.18\). (Project A: \(2{,}400 - 2{,}000 = 400\).)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the PI of the incremental investment (B − A)? Answer to three decimals.'
+      answer: 1.105
+      unit: 'x'
+      tol: 0.002
+      solution: |
+        Incremental flows: \(-4{,}000\), \(+4{,}860\). \(PV = 4{,}860/1.1 = 4{,}418.18\); \(PI = 1.105 > 1\).
+        The extra investment is worth making.
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which project should the firm choose?'
+      choices:
+        - 'A, because its PI is higher'
+        - 'B, because its NPV is higher (818 vs 400), and the incremental investment has PI > 1'
+        - 'Either: both have PI > 1'
+        - 'Neither, because their PIs disagree with their IRRs'
+      answer: 1
+      solution: |
+        With mutually exclusive projects, maximize NPV: B. PI favours A because it divides by the investment, which
+        ignores scale (L3 s.42). The incremental check (PI 1.105 > 1) confirms B.
+  source: 'Variant of L3 s.42'
+  tags: [pi, scale, mutually-exclusive]
+
+- id: capital-budgeting-payback-pi-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project costs $800 today and pays $500 at the end of each of the next two years. The discount rate is 12%. What
+    is its profitability index? Answer to three decimals.
+  answer: 1.056
+  unit: 'x'
+  tol: 0.002
+  solution: |
+    \[ PV = \frac{500}{1.12} + \frac{500}{1.12^2} = 446.43 + 398.60 = 845.03, \qquad PI = \frac{845.03}{800} = 1.056. \]
+    PI > 1, so NPV \(= +45.03 > 0\).
+  tags: [pi]
+
+- id: capital-budgeting-payback-pi-10
+  type: group
+  difficulty: 2
+  prompt: |
+    Two mutually exclusive projects; the discount rate is 10%.
+
+    | | CF0 | CF1 | CF2 | CF3 | CF4 | CF5 |
+    |---|---:|---:|---:|---:|---:|---:|
+    | Project A | −300 | 50 | 100 | 150 | 200 | 200 |
+    | Project B | −300 | 150 | 150 | 10 | 10 | 10 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the payback period of Project A (whole years)?'
+      answer: 3
+      unit: 'years'
+      tol: 0
+      solution: |
+        Cumulative: −250, −150, **0** at year 3. Payback = 3 years.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the payback period of Project B (whole years)?'
+      answer: 2
+      unit: 'years'
+      tol: 0
+      solution: |
+        Cumulative: −150, **0** at year 2. Payback = 2 years, so the payback rule picks B.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of Project A at 10%?'
+      answer: 201.58
+      tol: 0.1
+      solution: |
+        \[ -300 + \frac{50}{1.1} + \frac{100}{1.21} + \frac{150}{1.331} + \frac{200}{1.4641} + \frac{200}{1.6105} = -300 + 45.45 + 82.64 + 112.70 + 136.60 + 124.18 = 201.58. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of Project B at 10%?'
+      answer: -19.12
+      tol: 0.1
+      solution: |
+        \[ -300 + 136.36 + 123.97 + 7.51 + 6.83 + 6.21 = -19.12. \]
+        B pays back faster but destroys value. A creates $201.58 of value.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the discounted payback period of Project A at 10% (whole years)?'
+      answer: 4
+      unit: 'years'
+      tol: 0
+      solution: |
+        Cumulative discounted: −254.5, −171.9, −59.2, **+77.4** (year 4). Discounted payback = 4 years.
+  source: 'Variant of L3 s.39–40'
+  tags: [payback, discounted-payback]
+
+- id: capital-budgeting-payback-pi-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project costs $1,000 and returns $400 at the end of each of the next 4 years. Its (undiscounted) payback period
+    is 3 years. What is its **discounted** payback period at 12%? Answer in whole years.
+  answer: 4
+  unit: 'years'
+  tol: 0
+  solution: |
+    Cumulative discounted cash flow: −642.9, −324.0, −39.3 (year 3, still negative), **+214.9** (year 4). Discounted
+    payback = 4 years.
+  tags: [discounted-payback]
+
+- id: capital-budgeting-payback-pi-12
+  type: open
+  difficulty: 2
+  prompt: |
+    Many small firms still use the payback period. Give two reasons a manager might find it appealing, and explain the
+    two shortcomings the lecture identifies. What would you recommend instead?
+  solution: |
+    - **Appeal:** it is simple and easy to communicate. It is a rough proxy for liquidity or risk when the firm is
+      cash-constrained or distant cash flows are very uncertain. It needs no discount rate (useful "when it is hard to
+      figure out the right discount rate").
+    - **Shortcoming 1:** it ignores the time value of money. A dollar in year 3 counts as much as a dollar in year 1.
+    - **Shortcoming 2:** it ignores all cash flows after the cutoff, so it penalizes long-lived, back-loaded projects.
+      The cutoff itself is arbitrary.
+    - Discounted payback fixes only the first. **Recommendation:** compute the NPV. Uncertainty about distant cash
+      flows belongs in the cash-flow forecasts and the discount rate, not in an arbitrary cutoff.
+  source: 'L3 s.40, 56'
+  tags: [payback]
+
+- id: capital-budgeting-payback-pi-13
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which expression is the profitability index as defined in the course, with an acceptance threshold of 1?
+  choices:
+    - '\(\NPV(CF_0, \dots, CF_T) / I_0\)'
+    - '\(PV(CF_1, \dots, CF_T) / I_0\)'
+    - '\(I_0 / PV(CF_1, \dots, CF_T)\)'
+    - '\(\left(CF_1 + \dots + CF_T\right) / I_0\) (undiscounted)'
+  answer: 1
+  solution: |
+    PI = present value of the **future** cash flows divided by the initial cost (L8 s.16). Including \(CF_0\) in the
+    numerator gives \(\NPV/I_0\), whose threshold is 0, not 1. The inverse ratio would reverse the rule. The undiscounted
+    sum ignores time value.
+  source: 'L3 s.41; L8 s.16'
+  tags: [pi]
+
+- id: capital-budgeting-payback-pi-14
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"For a conventional project and a positive discount rate, the discounted payback period is never shorter than the
+    ordinary payback period."**
+  answer: true
+  solution: |
+    True. Each discounted cash flow \(CF_t/(1+r)^t\) is at most \(CF_t\) when \(CF_t \ge 0\), so the cumulative
+    discounted sum reaches \(I_0\) no earlier than the undiscounted sum (and possibly never).
+  tags: [discounted-payback]
+
+- id: capital-budgeting-payback-pi-15
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A project requires an investment of $1,000 and has an NPV of $250. What is its profitability index? Answer to two
+    decimals.
+  answer: 1.25
+  unit: 'x'
+  tol: 0.005
+  solution: |
+    \(PV(\text{future CFs}) = \NPV + I_0 = 1{,}250\), so \(PI = 1{,}250/1{,}000 = 1.25\).
+  tags: [pi]
+
+- id: capital-budgeting-payback-pi-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    A firm has many **independent** projects and no limit on the capital it can raise. **"Accepting every project with
+    PI > 1 produces exactly the same set of projects as the NPV rule."**
+  answer: true
+  solution: |
+    True. For each project separately, PI > 1 ⇔ NPV > 0. With independent projects and no capital limit, both rules
+    accept the same projects. PI's scale problem only matters when projects compete (mutually exclusive choices).
+  tags: [pi]

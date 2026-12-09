@@ -1,0 +1,356 @@
+- id: portfolios-shorting-riskfree-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You have $50,000 of your own money. You borrow $25,000 from your broker at the risk-free rate and invest the
+    full $75,000 in an index fund. What is the portfolio weight of the index fund? Answer in percent.
+  answer: 150
+  unit: '%'
+  tol: 0.1
+  solution: |
+    Weights are relative to your **net** investment (equity) of $50,000:
+    \(w_{index} = 75{,}000 / 50{,}000 = 150\%\). The loan is a risk-free weight of
+    \(-25{,}000/50{,}000 = -50\%\). The weights sum to 100%.
+  source: 'Like L11 s.65'
+  tags: [weights, margin]
+
+- id: portfolios-shorting-riskfree-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the previous situation ($50,000 equity, $25,000 borrowed, $75,000 in the index fund), what is the portfolio
+    weight of the risk-free asset?
+  choices:
+    - '+50%'
+    - '−33.3%'
+    - '−50%'
+    - '0%, because borrowing is not an asset'
+  answer: 2
+  solution: |
+    Borrowing is a **short position in the risk-free bond**, i.e. a negative weight:
+    \(-25{,}000/50{,}000 = -50\%\). Check: \(150\% - 50\% = 100\%\).
+    - +50% would mean lending (buying T-bills), the opposite.
+    - −33.3% divides by the gross position ($75,000) instead of your equity.
+    - Ignoring the loan would make the weights sum to 150%.
+  tags: [weights, margin]
+
+- id: portfolios-shorting-riskfree-03
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You put 60% of your money in a stock fund with expected return 11% and 40% in T-bills yielding 3%. What is your
+    portfolio's expected return? Answer in percent.
+  answer: 7.8
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(E[r_p] = 0.6(11\%) + 0.4(3\%) = 6.6\% + 1.2\% = 7.8\%\).
+    Equivalently \(r_f + w(E[r_1] - r_f) = 3\% + 0.6(8\%) = 7.8\%\).
+  tags: [risk-free]
+
+- id: portfolios-shorting-riskfree-04
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Same portfolio: 60% in the stock fund (\(\sigma = 25\%\)) and 40% in T-bills. What is the portfolio's standard
+    deviation? Answer in percent.
+  answer: 15
+  unit: '%'
+  tol: 0.02
+  solution: |
+    T-bills have zero SD and zero covariance with the fund, so \(\sigma_p = w\sigma_1 = 0.6 \times 25\% = 15\%\).
+  tags: [risk-free]
+
+- id: portfolios-shorting-riskfree-05
+  type: group
+  difficulty: 2
+  prompt: |
+    A fund has \(E[r] = 10\%\) and \(\sigma = 16\%\). The risk-free rate is 2% (you can borrow and lend at this rate).
+    You have $400,000 and want an expected return of 12%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What weight must you put in the fund? Answer in percent.'
+      answer: 125
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(w = (12 - 2)/(10 - 2) = 10/8 = 1.25 = 125\%\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the standard deviation of your portfolio? Answer in percent.'
+      answer: 20
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(\sigma_p = 1.25 \times 16\% = 20\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much do you borrow? Answer in dollars.'
+      answer: 100000
+      unit: '$'
+      tol: 1
+      solution: |
+        Risk-free weight \(= 1 - 1.25 = -25\%\), i.e. you borrow \(0.25 \times \$400{,}000 = \$100{,}000\) and invest
+        $500,000 in the fund.
+  tags: [risk-free, leverage, target-return]
+
+- id: portfolios-shorting-riskfree-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    When you combine a risky asset with the risk-free asset, the portfolio SD is simply \(w\,\sigma_1\) because the
+    risk-free asset has zero standard deviation and zero covariance with the risky asset.
+  answer: true
+  solution: |
+    True. In \(\sigma_p^2 = w^2\sigma_1^2 + (1-w)^2\sigma_f^2 + 2w(1-w)\sigma_{1f}\), both \(\sigma_f\) and
+    \(\sigma_{1f}\) are zero, leaving \(w^2\sigma_1^2\) (L11 s.72). Hence the straight line in mean–SD space.
+  source: 'L11 s.72'
+  tags: [risk-free]
+
+- id: portfolios-shorting-riskfree-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    Short selling a stock that has a positive expected return always lowers the expected return of your overall
+    portfolio.
+  answer: false
+  solution: |
+    False. The short position by itself has expected return \(-E[r_B]\), but the proceeds are invested in something
+    else. In a 150/−50 portfolio of A (12%) and B (8%), \(E[r_p] = 18\% - 4\% = 14\%\), **above** the 12% of A alone.
+    Shorting the lower-return asset to buy more of the higher-return asset raises expected return, and risk too.
+  source: 'L11 s.71'
+  tags: [short-selling]
+
+- id: portfolios-shorting-riskfree-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You short 200 shares of a stock at $50. Over the next year the stock pays a $1 dividend and you buy the shares
+    back at $56. What is your profit or loss in dollars? (Enter a loss as a negative number; ignore margin interest.)
+  answer: -1400
+  unit: '$'
+  tol: 1
+  solution: |
+    Cash in today: \(200 \times \$50 = \$10{,}000\). Later you pay the dividend to the lender
+    (\(200 \times \$1 = \$200\)) and buy back for \(200 \times \$56 = \$11{,}200\).
+    Profit \(= 10{,}000 - 200 - 11{,}200 = -\$1{,}400\).
+    A short seller loses when the price rises **and** owes the dividends.
+  tags: [short-selling]
+
+- id: portfolios-shorting-riskfree-09
+  type: group
+  difficulty: 2
+  prompt: |
+    Stock X: \(E[r] = 14\%\), \(\sigma = 25\%\). Stock Y: \(E[r] = 9\%\), \(\sigma = 20\%\). Correlation 0.6.
+    You short Y for 30% of your equity and invest 130% in X.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return of the portfolio? Answer in percent.'
+      answer: 15.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(1.3(14\%) + (-0.3)(9\%) = 18.2\% - 2.7\% = 15.5\%\). That is above X's 14%.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of the portfolio? Answer in percent, two decimals.'
+      answer: 29.30
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \[ \sigma_p^2 = 1.3^2(0.0625) + (-0.3)^2(0.04) + 2(1.3)(-0.3)(0.6)(0.25)(0.20) = 0.105625 + 0.0036 - 0.0234 = 0.085825 \]
+        \(\sigma_p = 29.30\%\). The covariance term is negative because the weights have opposite signs.
+    - type: tf
+      difficulty: 2
+      prompt: 'The long–short portfolio is riskier than holding X alone.'
+      answer: true
+      solution: |
+        True: 29.30% > 25%. The short Y position partly hedges X (positive correlation), but the 130% exposure to X
+        dominates. Higher expected return comes with higher risk.
+  tags: [short-selling, two-asset]
+
+- id: portfolios-shorting-riskfree-10
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You hold 140% of your equity in a stock index fund, financed partly by borrowing at the risk-free rate of 2%.
+    This year the index returns −15%. What is your portfolio return? Answer in percent.
+  answer: -21.8
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \(r_p = w\,r_1 + (1-w)\,r_f = 1.4(-15\%) + (-0.4)(2\%) = -21\% - 0.8\% = -21.8\%\).
+    Leverage magnifies the loss, and you still owe interest on the loan.
+  tags: [leverage, realized-return]
+
+- id: portfolios-shorting-riskfree-11
+  type: mcq
+  difficulty: 2
+  prompt: |
+    All combinations of a risky asset (expected return \(E[r_1]\), SD \(\sigma_1\)) with the risk-free asset lie on a
+    straight line in (SD, expected return) space. What is its slope?
+  choices:
+    - '\(E[r_1]/\sigma_1\)'
+    - '\((E[r_1] - r_f)/\sigma_1^2\)'
+    - '\((E[r_1] - r_f)/\sigma_1\)'
+    - '\(\sigma_1/(E[r_1] - r_f)\)'
+  answer: 2
+  solution: |
+    \(E[r_p] = r_f + w(E[r_1] - r_f)\) and \(\sigma_p = w\sigma_1\), so \(E[r_p] = r_f + \frac{E[r_1]-r_f}{\sigma_1}\sigma_p\).
+    The slope is the excess return per unit of SD, the **Sharpe ratio**.
+    - \(E[r_1]/\sigma_1\) forgets that the line starts at \(r_f\), not at zero.
+    - Dividing by the variance mixes units. The x-axis is SD, not variance.
+    - The last choice is the reciprocal (rise over run inverted).
+  tags: [risk-free, sharpe-ratio]
+
+- id: portfolios-shorting-riskfree-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    IBM has an expected monthly return of 0.96% and Merck 0.90% (L11 s.69–71). Using only these two stocks (no
+    risk-free asset), how can you build a portfolio with an expected return **above** 0.96%?
+  choices:
+    - 'It is impossible: a portfolio cannot beat its best stock.'
+    - 'Hold more than 100% in IBM, financed by short-selling Merck.'
+    - 'Hold more than 100% in Merck, financed by short-selling IBM.'
+    - 'Hold a 50/50 mix, which has lower risk and therefore higher return.'
+  answer: 1
+  solution: |
+    \(E[r_p] = w(0.96\%) + (1-w)(0.90\%) = 0.90\% + 0.06\%\,w\) rises with \(w\). Any \(w > 1\) (short Merck)
+    gives more than 0.96% (L11 s.71).
+    - "Impossible" is only true **without** short sales.
+    - Overweighting Merck (\(w < 0\)) moves the expected return *below* 0.90%.
+    - The 50/50 mix has lower risk but its expected return is 0.93%, a weighted average.
+  source: 'L11 s.71'
+  tags: [short-selling]
+
+- id: portfolios-shorting-riskfree-13
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Using the IBM–Merck monthly statistics (SD 7.69% and 6.98%, covariance 0.000848), what is the monthly SD of a
+    portfolio with 130% in IBM and −30% in Merck? Answer in percent, two decimals.
+  answer: 9.88
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \[ \sigma_p^2 = 1.3^2(0.0769^2) + (-0.3)^2(0.0698^2) + 2(1.3)(-0.3)(0.000848) \]
+    \[ = 0.009994 + 0.000438 - 0.000661 = 0.009771, \qquad \sigma_p = 9.88\% \]
+    Its expected return is \(1.3(0.96\%) - 0.3(0.90\%) = 0.978\%\). That is a little more return than IBM for
+    noticeably more risk (7.69% → 9.88%).
+  tags: [short-selling, lecture-example]
+
+- id: portfolios-shorting-riskfree-14
+  type: multi
+  difficulty: 2
+  prompt: |
+    Your portfolio has a weight of −25% in the risk-free asset and the rest in a risky fund with
+    \(E[r] = 10\% > r_f = 4\%\) and \(\sigma = 20\%\). Select **all** true statements.
+  choices:
+    - 'You are borrowing at the risk-free rate.'
+    - 'Your weight in the risky fund is 125%.'
+    - 'Your portfolio SD is 25%.'
+    - 'Your expected return is 11.5%.'
+    - 'Your portfolio has a higher Sharpe ratio than the fund itself.'
+  answer: [0, 1, 2, 3]
+  solution: |
+    - Negative risk-free weight = borrowing. True.
+    - \(w = 1 - (-0.25) = 125\%\). True.
+    - \(\sigma_p = 1.25 \times 20\% = 25\%\). True.
+    - \(E[r_p] = 1.25(10\%) - 0.25(4\%) = 11.5\%\). True.
+    - False: excess return \(7.5\%\) / SD \(25\%\) = 0.30 = \((10-4)/20\). Leverage moves you **along** the line;
+      the Sharpe ratio is unchanged.
+  tags: [leverage, risk-free]
+
+- id: portfolios-shorting-riskfree-15
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain why combinations of a risky asset and the risk-free asset lie on a straight line in mean–SD space, while
+    combinations of two risky assets lie on a curve.
+  solution: |
+    Key points:
+    - The two-asset variance has a cross term \(2w_1w_2\sigma_{12}\). With two risky assets and \(\rho < 1\),
+      it makes \(\sigma_p\) a non-linear (convex) function of the weight, so the curve bends left (diversification).
+    - The risk-free asset has \(\sigma_f = 0\) and zero covariance with everything, so the cross term and its own
+      variance term vanish: \(\sigma_p = w\sigma_1\), linear in \(w\).
+    - \(E[r_p] = r_f + w(E[r_1] - r_f)\) is also linear in \(w\). Two linear functions of \(w\) trace a straight
+      line with slope \((E[r_1]-r_f)/\sigma_1\).
+    - Intuition: T-bills dilute (or, with borrowing, amplify) the risky position, but cannot diversify it.
+  tags: [risk-free, intuition]
+
+- id: portfolios-shorting-riskfree-16
+  type: tf
+  difficulty: 3
+  prompt: |
+    If you short the risky fund (\(w = -0.5\)) and put the proceeds plus your own money in T-bills, your portfolio has
+    negative risk, \(\sigma_p = -0.5\,\sigma_1\), which makes it safer than T-bills.
+  answer: false
+  solution: |
+    False. A standard deviation cannot be negative: \(\sigma_p = |w|\sigma_1 = 0.5\sigma_1 > 0\). The position has
+    real risk (you lose if the fund rises) **and** an expected return \(r_f - 0.5(E[r_1] - r_f)\) **below** \(r_f\)
+    whenever \(E[r_1] > r_f\). It is dominated by simply holding T-bills.
+  tags: [short-selling, risk-free]
+
+- id: portfolios-shorting-riskfree-17
+  type: group
+  difficulty: 2
+  prompt: |
+    You have $50,000 and borrow another $50,000 at the risk-free rate of 4% to buy:
+    300 shares of A at $40, 500 shares of B at $90, and 860 shares of C at $50.
+  source: 'Variant of L11 s.65 (levered portfolio)'
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the portfolio weight of stock A? Answer in percent.'
+      answer: 24
+      unit: '%'
+      tol: 0.1
+      solution: |
+        A: \(300 \times \$40 = \$12{,}000\). B: \(\$45{,}000\). C: \(\$43{,}000\). Risky total $100,000; equity $50,000.
+        \(w_A = 12{,}000/50{,}000 = 24\%\) (likewise \(w_B = 90\%\), \(w_C = 86\%\)).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the portfolio weight of the risk-free asset? Answer in percent.'
+      answer: -100
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(-50{,}000/50{,}000 = -100\%\). Check: \(24 + 90 + 86 - 100 = 100\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If all three stocks return 10% over the year, what is the return on your $50,000? Answer in percent.'
+      answer: 16
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(r_p = 2.00(10\%) + (-1.00)(4\%) = 16\%\). In dollars: the stocks gain $10,000, interest costs $2,000, net
+        $8,000 on $50,000 = 16%.
+  tags: [margin, weights, leverage]
+
+- id: portfolios-shorting-riskfree-18
+  type: group
+  difficulty: 2
+  prompt: |
+    A risky portfolio has \(E[r] = 9\%\) and \(\sigma = 24\%\); \(r_f = 3\%\). A cautious client wants a volatility
+    of only 10%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What weight should the client hold in the risky portfolio? Answer in percent, two decimals.'
+      answer: 41.67
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(w = \bar\sigma/\sigma_1 = 10/24 = 41.67\%\); the remaining 58.33% goes into T-bills.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the client''s expected return? Answer in percent, two decimals.'
+      answer: 5.5
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(E[r_p] = 3\% + 0.4167(9\% - 3\%) = 3\% + 2.5\% = 5.5\%\).
+  tags: [risk-free, target-volatility]

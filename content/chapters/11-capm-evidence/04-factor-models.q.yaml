@@ -1,0 +1,346 @@
+- id: capm-evidence-factor-models-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock has Fama–French loadings \(\beta_m = 0.9\), \(\beta_{smb} = 0.3\), \(\beta_{hml} = 0.4\). The risk-free rate is 2%, the market risk premium is 6%, \(E(r_{smb}) = 2\%\) and \(E(r_{hml}) = 4\%\).
+    What is its expected return under the three-factor model? Answer in percent.
+  answer: 9.6
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ E(r) = 2\% + 0.9 \times 6\% + 0.3 \times 2\% + 0.4 \times 4\% = 2\% + 5.4\% + 0.6\% + 1.6\% = 9.6\%. \]
+    (CAPM alone: \(2\% + 5.4\% = 7.4\%\). The small-and-value tilt adds 2.2 points.)
+  tags: [fama-french]
+
+- id: capm-evidence-factor-models-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A large growth stock has \(\beta_m = 1.2\), \(\beta_{smb} = -0.2\), \(\beta_{hml} = -0.5\). With \(r_f = 3\%\), MRP = 6%, \(E(r_{smb}) = 2\%\) and \(E(r_{hml}) = 4\%\), what is its Fama–French expected return? Answer in percent.
+  answer: 7.8
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ E(r) = 3\% + 1.2 \times 6\% + (-0.2) \times 2\% + (-0.5) \times 4\% = 3\% + 7.2\% - 0.4\% - 2.0\% = 7.8\%. \]
+    The CAPM would say \(3\% + 7.2\% = 10.2\%\). Behaving like a large growth stock *lowers* the required return under Fama–French, even though its market beta is high. This matches the evidence that growth stocks had high betas but low returns.
+  tags: [fama-french, growth]
+
+- id: capm-evidence-factor-models-03
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: In the Fama–French three-factor model, the risk-free rate must be subtracted from the expected SMB and HML returns, just as it is subtracted from the expected market return.
+  answer: false
+  solution: |
+    **False.** SMB (long small, short big) and HML (long value, short growth) are **zero-investment, long–short** portfolios: the short side finances the long side. Their returns are already premia, so they enter as \(E(r_{smb})\) and \(E(r_{hml})\) without subtracting \(r_f\). Only the market term is written as \(E(r_m) - r_f\).
+  source: 'L13–14 s.72'
+  tags: [fama-french]
+
+- id: capm-evidence-factor-models-04
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The HML factor in the Fama–French model is the return on a portfolio that…
+  choices:
+    - 'is long stocks with high book-to-market ratios and short stocks with low book-to-market ratios'
+    - 'is long high-beta stocks and short low-beta stocks'
+    - 'is long small stocks and short big stocks'
+    - 'is long stocks with high past returns and short stocks with low past returns'
+  answer: 0
+  solution: |
+    HML = **High Minus Low** book-to-market: long value, short growth. Long small / short big is **SMB**. A long high-beta / short low-beta portfolio is not a Fama–French factor. The last option describes momentum, which is not part of this course's model.
+  source: 'L13–14 s.72'
+  tags: [fama-french]
+
+- id: capm-evidence-factor-models-05
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A researcher finds that a long-only portfolio of value stocks has earned a statistically significant CAPM alpha of 3% a year for 60 years. What does the "joint-test problem" imply?
+  choices:
+    - 'The market must be inefficient, because the alpha is statistically significant and long-lived.'
+    - 'The finding is a test of both market efficiency and the CAPM as the model of risk; it may reflect mispricing or a risk factor the CAPM omits, and the test alone cannot tell which.'
+    - 'The CAPM must be correct, because any alpha will be competed away.'
+    - 'The finding is meaningless because 60 years is too short a sample.'
+  answer: 1
+  solution: |
+    Alpha is measured **relative to a model** of expected returns. A significant alpha therefore rejects the **joint** hypothesis "markets are efficient **and** the CAPM is the right risk model". "Is the market truly inefficient, or are you missing one or several important sources of systematic risk?" (L20 s.28). Options 1 and 3 each pick one side without justification. Sixty years is a long sample (option 4).
+  source: 'L13–14 s.74; L20 s.28'
+  tags: [joint-test]
+
+- id: capm-evidence-factor-models-06
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following are among the lecture's three interpretations of the CAPM's empirical failures? Select all that apply.
+  choices:
+    - 'Investors make systematic mistakes (unawareness, behavioral biases, or frictions) and leave money on the table.'
+    - 'The model is poor: market beta does not fully measure systematic risk, so more factors are needed.'
+    - 'Data issues: time-varying betas, a poor market proxy, realized averages differing from expected returns.'
+    - 'Investors are risk-neutral, so risk is never priced.'
+  answer: [0, 1, 2]
+  solution: |
+    The three interpretations (s.71) are: (1) **investor mistakes** → mispricing; (2) **poor model** → missing risk factors (multifactor models, ICAPM, APT); (3) **data issues** → flawed tests. Risk neutrality would imply that *nothing*, not even beta, is priced, which contradicts the evidence of a positive equity premium and Fama–French's risk–return interpretation.
+  source: 'L13–14 s.71'
+  tags: [interpretation]
+
+- id: capm-evidence-factor-models-07
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A portfolio has an expected excess return \(E(r) - r_f\) of 8%. Its loadings are \(\beta_m = 1.0\), \(\beta_{smb} = 0\), \(\beta_{hml} = 0.5\), and the MRP is 6%. If the Fama–French model holds exactly, what is the implied expected HML return? Answer in percent.
+  answer: 4
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(8\% = 1.0 \times 6\% + 0 + 0.5 \times E(r_{hml}) \Rightarrow E(r_{hml}) = 2\%/0.5 = 4\%\).
+  tags: [fama-french]
+
+- id: capm-evidence-factor-models-08
+  type: group
+  prompt: |
+    An all-equity manufacturer has Fama–French loadings \(\beta_m = 0.9\), \(\beta_{smb} = 0.5\), \(\beta_{hml} = 0.8\). Use \(r_f = 3.5\%\), an MRP of 6%, \(E(r_{smb}) = 2\%\) and \(E(r_{hml}) = 3.5\%\).
+    The firm considers an average-risk expansion that costs $110M today and produces $12M a year forever, starting in one year.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the firm''s cost of equity under the CAPM? Answer in percent.'
+      answer: 8.9
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_E = 3.5\% + 0.9 \times 6\% = 8.9\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is its cost of equity under the Fama–French three-factor model? Answer in percent.'
+      answer: 12.7
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_E = 3.5\% + 5.4\% + 0.5 \times 2\% + 0.8 \times 3.5\% = 3.5\% + 5.4\% + 1.0\% + 2.8\% = 12.7\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the project''s NPV using the CAPM discount rate? Answer in $ millions.'
+      answer: 24.83
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(\text{PV} = 12/0.089 = 134.83\), so \(\NPV = 134.83 - 110 = +\$24.83\text{M}\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the project''s NPV using the Fama–French discount rate? Answer in $ millions.'
+      answer: -15.51
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(\text{PV} = 12/0.127 = 94.49\), so \(\NPV = 94.49 - 110 = -\$15.51\text{M}\). The model choice flips the decision.
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which reasoning best supports using the higher Fama–French rate for this decision?'
+      choices:
+        - 'The value premium is compensation for systematic risks that the firm''s investors bear and that market beta misses, so investors truly require about 12.7%.'
+        - 'The value premium is a mispricing, so the firm''s investors require more than they will actually earn.'
+        - 'The Fama–French rate is always higher than the CAPM rate, so it is more conservative.'
+        - 'CFOs never use the CAPM.'
+      answer: 0
+      solution: |
+        If size and value loadings proxy for **real** systematic risks (interpretation 2), they belong in the opportunity cost of capital, and 12.7% is the right hurdle. If instead the premium is **mispricing** (interpretation 1), the stock is simply cheap and the true required return is closer to the CAPM's 8.9%, so option 2 argues *against* the higher rate. Fama–French is not always higher: negative SMB/HML loadings lower it (option 3). More than 80% of large-firm CFOs do use the CAPM (option 4).
+  source: 'L13–14 s.72, s.77; L20 s.28'
+  tags: [fama-french, cost-of-capital, npv]
+
+- id: capm-evidence-factor-models-09
+  type: group
+  prompt: |
+    A "deep value" mutual fund earned an average return of 12% a year. Over the same period \(r_f = 3\%\), the MRP was 6%, \(E(r_{smb}) = 2\%\) and \(E(r_{hml}) = 3.5\%\). A three-factor regression gives loadings \(\beta_m = 1.0\), \(\beta_{smb} = 0.2\), \(\beta_{hml} = 0.8\).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the fund''s CAPM alpha? Answer in percent.'
+      answer: 3
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(12\% - (3\% + 1.0 \times 6\%) = 3.0\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What expected return does the Fama–French model assign to the fund? Answer in percent.'
+      answer: 12.2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(3\% + 6\% + 0.2 \times 2\% + 0.8 \times 3.5\% = 3\% + 6\% + 0.4\% + 2.8\% = 12.2\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the fund''s Fama–French alpha? Answer in percent.'
+      answer: -0.2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(12\% - 12.2\% = -0.2\%\).
+    - type: tf
+      difficulty: 2
+      prompt: |
+        True or false: The fund's 3% CAPM alpha shows that the manager has stock-picking skill worth paying for.
+      answer: false
+      solution: |
+        **False.** Once value and size exposures are accounted for, the alpha disappears (−0.2%). The "alpha" was compensation for (or at least exposure to) the value factor, which an investor could obtain cheaply from a value index. This is "alpha or missing risk factor?" in action.
+  source: 'L20 s.28'
+  tags: [fama-french, alpha]
+
+- id: capm-evidence-factor-models-10
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In Savor and Wilson's 1997–2014 sample, the stock market's excess return on macro-announcement days averaged 8.24% a year with a standard deviation of 9.37%. What is the Sharpe ratio of announcement-day returns? Answer to two decimals.
+  answer: 0.88
+  tol: 0.005
+  solution: |
+    \(8.24/9.37 = 0.88\), compared with 0.37 for all days and −0.04 for non-announcement days.
+  source: 'L13–14 s.75'
+  tags: [announcements, sharpe]
+
+- id: capm-evidence-factor-models-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Over 1961–2014, the market's annual excess return averaged 6.19%, of which 3.36% was earned on the 30 macro-announcement days per year (out of 252 trading days).
+    What percentage of the equity premium was earned on announcement days? Answer in percent, to one decimal.
+  answer: 54.3
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(3.36/6.19 = 54.3\%\) of the premium, earned on only \(30/252 = 11.9\%\) of trading days.
+  source: 'L13–14 s.75'
+  tags: [announcements]
+
+- id: capm-evidence-factor-models-12
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Using the 1961–2014 numbers (3.36% a year over 30 announcement days; 2.82% a year over 222 non-announcement days), how many times larger is the average excess return on an announcement day than on a non-announcement day? Answer to one decimal.
+  answer: 8.8
+  unit: 'x'
+  tol: 0.05
+  solution: |
+    Per a-day: \(3.36\%/30 = 0.112\%\) (11.2 bps). Per n-day: \(2.82\%/222 = 0.0127\%\) (1.27 bps). Ratio \(= 0.112/0.0127 = 8.8\).
+  source: 'L13–14 s.75'
+  tags: [announcements]
+
+- id: capm-evidence-factor-models-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: Savor and Wilson find that on days with scheduled macroeconomic announcements, high-beta portfolios earn much higher average returns than low-beta portfolios, roughly as the CAPM predicts. The CAPM's empirical failure comes mostly from days without macro news.
+  answer: true
+  solution: |
+    **True.** On a-days average excess returns rise steeply with beta (from about 3 bps at β ≈ 0.45 to about 16.6 bps at β ≈ 1.6): "if you looked only on announcement days, the plain CAPM would hold!" On n-days the relation is flat or slightly negative. Announcement days are when the market makes big, fundamental moves.
+  source: 'L13–14 s.76'
+  tags: [announcements]
+
+- id: capm-evidence-factor-models-14
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: Because of its well-documented empirical failures, most large U.S. companies have abandoned the CAPM when estimating their cost of equity.
+  answer: false
+  solution: |
+    **False.** In Graham's CFO survey (2022), more than **80%** of large firms say they use the CAPM always or almost always (similar to 2001). Many **augment** it with multi-factor models. The CAPM remains the benchmark for \(r_E\) in the WACC.
+  source: 'L13–14 s.77'
+  tags: [practice]
+
+- id: capm-evidence-factor-models-15
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the April 2023 IGM survey, finance professors were asked whether a value-maximizing firm should still use the CAPM to compute its cost of equity. What was the result?
+  choices:
+    - 'Overwhelming agreement (over 80% agree or strongly agree).'
+    - 'A split: 27% agree, 38% uncertain, about 36% disagree or strongly disagree, and nobody strongly agrees.'
+    - 'Overwhelming disagreement (over 80% disagree).'
+    - 'Everybody was uncertain.'
+  answer: 1
+  solution: |
+    Professors are divided: 0% strongly agree, 27% agree, 38% uncertain, 33% disagree, 3% strongly disagree. Contrast this with CFO practice (> 80% use the CAPM). The 80% figure belongs to the CFO survey, not to the professors (option 1).
+  source: 'L13–14 s.77'
+  tags: [practice]
+
+- id: capm-evidence-factor-models-16
+  type: open
+  difficulty: 2
+  prompt: |
+    Your CEO asks: "Given everything we know about the CAPM's failures, what discount rate should we use for our projects, and why?" Write a short answer consistent with the course.
+  solution: |
+    A good answer:
+    - **Benchmark:** start from the CAPM, \(r_E = r_f + \beta(E[r_m] - r_f)\), using a sensibly estimated beta (3–5 years, weekly/monthly data, sector/comparable betas for the project's risk). Plug it into the WACC. It is what the vast majority of CFOs use, and it captures the key principle that only systematic risk is priced.
+    - **Cross-check:** because the CAPM misses size/value (and the flat SML), compute a Fama–French estimate too, especially for firms with large SMB/HML loadings. A big gap calls for judgment.
+    - **Interpretation:** whether to adopt the higher or lower number depends on whether the factor premia are risk (use them) or mispricing (stick closer to the CAPM). This is the joint-test problem, so no answer is certain.
+    - **Never** add a premium for idiosyncratic risk: across all models, diversifiable risk does not affect the discount rate.
+  source: 'L13–14 s.77–78; L16 recap; L20 s.32'
+  tags: [practice, cost-of-capital]
+
+- id: capm-evidence-factor-models-17
+  type: tf
+  difficulty: 3
+  prompt: |
+    True or false: If the Fama–French model holds exactly, a stock with \(\beta_m = 1\), \(\beta_{smb} = 0\) and \(\beta_{hml} = 0\) has the same expected return as the market portfolio.
+  answer: true
+  solution: |
+    **True.** Its expected return is \(r_f + 1 \times (E[r_m] - r_f) + 0 + 0 = E[r_m]\). (The market portfolio itself has a market loading of 1 and zero loadings on the long–short factors in this model.) Only exposures to the size and value factors move a stock's expected return away from what its market beta implies.
+  tags: [fama-french]
+
+- id: capm-evidence-factor-models-18
+  type: mcq
+  difficulty: 3
+  prompt: |
+    "Failures of the CAPM imply that the market portfolio is not mean-variance efficient." What does this mean for a mean-variance investor who currently holds the market (plus T-bills)?
+  choices:
+    - 'Nothing: she still cannot improve her Sharpe ratio.'
+    - 'She could raise her Sharpe ratio by tilting toward strategies with predictably positive alpha (and away from negative-alpha ones).'
+    - 'She should hold only T-bills.'
+    - 'She should increase leverage on the market portfolio to raise its Sharpe ratio.'
+  answer: 1
+  solution: |
+    If some strategies earn predictable alpha, the market is no longer the tangency portfolio: adding positive-alpha strategies increases the Sharpe ratio. (The printed slide says "shift away from these strategies", but the logic is to shift toward positive alpha.) Leverage moves along the CAL **without** changing the Sharpe ratio (option 4).
+  source: 'L13–14 s.71'
+  tags: [interpretation, sharpe]
+
+- id: capm-evidence-factor-models-19
+  type: numeric
+  difficulty: 3
+  prompt: |
+    In Savor and Wilson's 1997–2014 sample, the market's average annual excess return was 7.44%. Announcement days contributed 8.24% and non-announcement days −0.78%.
+    What percentage of the total equity premium was earned on announcement days? Answer in percent, to one decimal.
+  answer: 110.8
+  unit: '%'
+  tol: 0.2
+  solution: |
+    \(8.24/7.44 = 110.8\%\). Announcement days (about 20% of trading days) earned **more than 100%** of the premium, because the other days had a slightly negative average excess return.
+  source: 'L13–14 s.75'
+  tags: [announcements]
+
+- id: capm-evidence-factor-models-20
+  type: mcq
+  difficulty: 2
+  prompt: |
+    How does the Fama–French three-factor model perform on the size- and book-to-market-sorted portfolios (L13–14 s.73–74)?
+  choices:
+    - 'No better than the CAPM: value portfolios still have alphas of 3–4%.'
+    - 'Much better: predicted and actual returns cluster around the 45° line, with high R-squared and small alphas.'
+    - 'Perfectly: every portfolio has exactly zero alpha.'
+    - 'Worse than the CAPM, because adding factors increases estimation error.'
+  answer: 1
+  solution: |
+    The three-factor model explains most of the returns on B/M and size portfolios: good fit (high \(R^2\)) and small alphas. The lecture's verdict: "brings order back to the world!" The fit is not perfect (option 3), and the CAPM's large value alphas are what the model removes (option 1).
+  source: 'L13–14 s.73–74'
+  tags: [fama-french, evidence]
+
+- id: capm-evidence-factor-models-21
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: While the CAPM and multifactor models disagree about which risks are priced, they agree that a firm's idiosyncratic (diversifiable) risk should not raise its discount rate.
+  answer: true
+  solution: |
+    **True.** "Across all models: idiosyncratic risks do not affect the discount rate" (L16 recap). Multifactor models add more **systematic** risk factors, but diversifiable risk is never rewarded with a higher expected return.
+  source: 'L16 s.3; L13–14 s.78'
+  tags: [practice]

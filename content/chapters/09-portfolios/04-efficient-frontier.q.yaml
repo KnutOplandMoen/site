@@ -1,0 +1,325 @@
+- id: portfolios-efficient-frontier-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    An investor has mean–variance utility \(U = E[R_p] - \frac{\gamma}{2}\Var(R_p)\) with \(\gamma = 4\). What is
+    the utility of a portfolio with expected return 9% and standard deviation 15%? Answer in percent (e.g. 0.05 → 5).
+  answer: 4.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ U = 0.09 - \frac{4}{2}(0.15^2) = 0.09 - 2(0.0225) = 0.09 - 0.045 = 0.045 = 4.5\% \]
+    The investor values this risky portfolio like a sure return of 4.5%.
+  source: 'L11 s.82 (annotation)'
+  tags: [utility]
+
+- id: portfolios-efficient-frontier-02
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An investor with \(U = E - \frac{\gamma}{2}\sigma^2\) and \(\gamma = 2\) can choose one of these portfolios.
+    Which does she prefer?
+
+    | Portfolio | \(E[r]\) | \(\sigma\) |
+    |---|---:|---:|
+    | P1 | 6% | 8% |
+    | P2 | 9% | 15% |
+    | P3 | 12% | 25% |
+    | P4 | 14% | 32% |
+  choices: ['P1', 'P2', 'P3', 'P4']
+  answer: 1
+  shuffle: false
+  solution: |
+    \(U = E - \sigma^2\) (since \(\gamma/2 = 1\)):
+    P1: \(0.06 - 0.0064 = 0.0536\); **P2: \(0.09 - 0.0225 = 0.0675\)**; P3: \(0.12 - 0.0625 = 0.0575\);
+    P4: \(0.14 - 0.1024 = 0.0376\).
+    P4 has the highest expected return, but its variance penalty is large. P1 is the safest, but it gives up too much
+    return for this investor.
+  tags: [utility]
+
+- id: portfolios-efficient-frontier-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Portfolio A has \(E = 6\%\), \(\sigma = 10\%\). Portfolio B has \(E = 10\%\), \(\sigma = 20\%\). For what
+    coefficient of risk aversion \(\gamma\) is a mean–variance investor exactly indifferent between them? Answer to
+    two decimals.
+  answer: 2.67
+  tol: 0.02
+  solution: |
+    Set \(U_A = U_B\): \(0.06 - \frac{\gamma}{2}(0.01) = 0.10 - \frac{\gamma}{2}(0.04)\).
+    \(\frac{\gamma}{2}(0.03) = 0.04 \Rightarrow \gamma = 2.67\).
+    Investors with \(\gamma > 2.67\) prefer A (safer); those with \(\gamma < 2.67\) prefer B.
+  tags: [utility]
+
+- id: portfolios-efficient-frontier-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    A more risk-averse investor (higher \(\gamma\)) has flatter indifference curves in (SD, expected return) space.
+  answer: false
+  solution: |
+    False. Along an indifference curve \(E = U + \frac{\gamma}{2}\sigma^2\). A higher \(\gamma\) makes the curve
+    **steeper**: the investor needs more extra expected return to accept a bit more risk. The annotation on
+    L11 s.83: "the higher the γ, the higher the slope".
+  source: 'L11 s.83'
+  tags: [utility, indifference-curves]
+
+- id: portfolios-efficient-frontier-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    A portfolio on the lower branch of the minimum-variance frontier (below the global minimum-variance portfolio)
+    can be the optimal choice for a sufficiently risk-averse investor.
+  answer: false
+  solution: |
+    False. For any point on the lower branch, the upper branch has a portfolio with the **same SD and a higher
+    expected return**. Every mean–variance investor, whatever their \(\gamma\), prefers it. A very risk-averse
+    investor would choose the GMV portfolio itself or a point just above it, never the lower branch.
+  source: 'L11 s.84, 87'
+  tags: [efficient-frontier]
+
+- id: portfolios-efficient-frontier-06
+  type: group
+  difficulty: 2
+  prompt: |
+    Asset 1: \(E[r] = 7\%\), \(\sigma = 20\%\). Asset 2: \(E[r] = 12\%\), \(\sigma = 30\%\). Correlation 0.1.
+    No short sales or risk-free asset are involved.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What weight in asset 1 gives the global minimum-variance (GMV) portfolio? Answer in percent, two decimals.'
+      answer: 71.19
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(\sigma_{12} = 0.1(0.2)(0.3) = 0.006\).
+        \[ w_1 = \frac{0.09 - 0.006}{0.04 + 0.09 - 2(0.006)} = \frac{0.084}{0.118} = 71.19\% \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of the GMV portfolio? Answer in percent, two decimals.'
+      answer: 17.38
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma^2 = 0.7119^2(0.04) + 0.2881^2(0.09) + 2(0.7119)(0.2881)(0.006) = 0.020272 + 0.007470 + 0.002461 = 0.030203\);
+        \(\sigma = 17.38\%\), below asset 1's 20%.
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected return of the GMV portfolio? Answer in percent, two decimals.'
+      answer: 8.44
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(0.7119(7\%) + 0.2881(12\%) = 4.98\% + 3.46\% = 8.44\%\). Portfolios with less than 71.19% in asset 1 (more
+        asset 2) are on the efficient branch; those with more are inefficient.
+  tags: [gmv, efficient-frontier]
+
+- id: portfolios-efficient-frontier-08
+  type: group
+  difficulty: 2
+  prompt: |
+    **ABC and XYZ (PSet 3-1 Q1).** ABC: \(E[r] = 20\%\), \(\sigma = 20\%\). XYZ: \(E[r] = 15\%\), \(\sigma = 25\%\).
+    Correlation 0.2.
+  source: 'PSet 3-1 Q1'
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What weight in ABC gives the minimum-variance portfolio? Answer in percent, two decimals.'
+      answer: 63.64
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(\sigma_{12} = 0.01\): \(w_{ABC} = (0.0625 - 0.01)/(0.04 + 0.0625 - 0.02) = 0.0525/0.0825 = 63.64\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Standard deviation of that minimum-variance portfolio? Answer in percent, two decimals.'
+      answer: 17.06
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(0.6364^2(0.04) + 0.3636^2(0.0625) + 2(0.6364)(0.3636)(0.01) = 0.01620 + 0.00826 + 0.00463 = 0.02909\);
+        \(\sigma = 17.06\%\) (expected return 18.18%).
+    - type: tf
+      difficulty: 2
+      prompt: 'Because ABC has both a higher expected return and a lower SD than XYZ, no mean–variance investor would ever hold XYZ.'
+      answer: false
+      solution: |
+        False. XYZ is dominated **as a stand-alone asset**, but since \(\rho = 0.2 < 1\), mixing in some XYZ lowers
+        risk: the GMV portfolio holds 36.4% XYZ and has \(\sigma = 17.06\% < 20\%\). Risk-averse investors hold
+        portfolios containing XYZ. What counts is the asset's contribution to the portfolio.
+  tags: [gmv, dominated-asset, pset]
+
+- id: portfolios-efficient-frontier-09
+  type: mcq
+  difficulty: 1
+  prompt: 'Which description best defines the **efficient frontier**?'
+  choices:
+    - 'All portfolios that can be formed from the available risky assets.'
+    - 'The portfolios with the lowest SD for each level of expected return.'
+    - 'The part of the minimum-variance frontier above the global minimum-variance portfolio: highest expected return for each level of risk.'
+    - 'The single portfolio with the lowest possible variance.'
+  answer: 2
+  solution: |
+    The efficient frontier is the **upper part** of the minimum-variance frontier, starting at the GMV portfolio
+    (L11 s.84, 87).
+    - "All portfolios" is the feasible set (an area with 3+ assets).
+    - "Lowest SD for each expected return" is the **minimum-variance** frontier, which includes the inefficient
+      lower branch.
+    - The single lowest-variance portfolio is the GMV portfolio, one point.
+  tags: [efficient-frontier]
+
+- id: portfolios-efficient-frontier-10
+  type: multi
+  difficulty: 2
+  prompt: 'You can add a new risky stock to the set of assets you invest in. Select **all** true statements.'
+  choices:
+    - 'The new efficient frontier is never worse than the old one.'
+    - 'If the new stock has a higher SD than every existing stock, the frontier must move to the right (worse).'
+    - 'If the new stock is not perfectly correlated with the existing portfolios, the frontier generally moves up and to the left.'
+    - 'The new stock improves the frontier only if its expected return exceeds that of all existing stocks.'
+  answer: [0, 2]
+  solution: |
+    - True: you can always give the new stock a weight of zero, so every old portfolio is still available (L11 s.88).
+    - False: even a very volatile stock can reduce portfolio risk if its correlation with the existing assets is low.
+    - True: imperfect correlation creates new diversification opportunities, so the frontier moves north-west
+      (L11 s.87–88).
+    - False: PSet 3-1's XYZ has a *lower* expected return than ABC, and it still improves the risk–return menu.
+  tags: [efficient-frontier, adding-assets]
+
+- id: portfolios-efficient-frontier-11
+  type: tf
+  difficulty: 2
+  prompt: 'Portfolios on the efficient frontier carry no diversifiable (idiosyncratic) risk.'
+  answer: true
+  solution: |
+    True (L20 s.25). If a portfolio still carried diversifiable risk, you could diversify it away and get the same
+    expected return with a lower SD. The original portfolio would then not be on the frontier.
+  source: 'L20 s.25'
+  tags: [efficient-frontier, idiosyncratic-risk]
+
+- id: portfolios-efficient-frontier-12
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture shows that adding GE to IBM and Merck, and then adding more stocks, moves the frontier "north and
+    west". Explain why adding assets can never make the efficient frontier worse, and when it makes it strictly
+    better.
+  solution: |
+    Model answer:
+    - With the new asset available you can still choose a zero weight on it, so every previously feasible portfolio
+      is still feasible. The new frontier is at least as good as the old one (L11 s.88).
+    - It improves strictly when the new asset adds something: an imperfect correlation (\(\rho < 1\)) with existing
+      portfolios, or a better risk–return trade-off. Some mix with the new asset then has lower risk for the same
+      expected return, so the frontier moves up and left.
+    - The new asset's stand-alone SD or expected return doesn't decide this. Its covariance with the rest does.
+  tags: [efficient-frontier, adding-assets]
+
+- id: portfolios-efficient-frontier-13
+  type: multi
+  difficulty: 2
+  prompt: |
+    The following portfolios are all feasible for an investor. Select **all** portfolios that are **inefficient**
+    (dominated by another portfolio in the list).
+
+    | Portfolio | \(E[r]\) | \(\sigma\) |
+    |---|---:|---:|
+    | W | 10% | 14% |
+    | X | 8% | 14% |
+    | Y | 12% | 20% |
+    | Z | 11% | 22% |
+  choices: ['W', 'X', 'Y', 'Z']
+  answer: [1, 3]
+  shuffle: false
+  solution: |
+    - X has the same SD as W (14%) but a lower expected return, so it is dominated by W.
+    - Z has more risk than Y (22% vs 20%) and a lower expected return (11% vs 12%), so it is dominated by Y.
+    - W and Y are not dominated by each other: Y has more return but also more risk. Which one an investor prefers
+      depends on \(\gamma\).
+  tags: [efficient-frontier, dominance]
+
+- id: portfolios-efficient-frontier-14
+  type: group
+  difficulty: 3
+  prompt: |
+    Two risky assets: asset 1 has \(E = 6\%\), \(\sigma = 10\%\); asset 2 has \(E = 14\%\), \(\sigma = 30\%\).
+    They are uncorrelated. An investor with \(U = E - \frac{\gamma}{2}\sigma^2\) and \(\gamma = 4\) considers putting 0%,
+    25%, 50% or 75% of her money in asset 2 (the rest in asset 1).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'SD of the portfolio with 25% in asset 2? Answer in percent, two decimals.'
+      answer: 10.61
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma^2 = 0.75^2(0.01) + 0.25^2(0.09) = 0.005625 + 0.005625 = 0.01125\); \(\sigma = 10.61\%\).
+        Barely more than asset 1 alone (10%), although the expected return rises to 8%.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Utility of the 25%-in-asset-2 portfolio? Answer in percent, two decimals.'
+      answer: 5.75
+      unit: '%'
+      tol: 0.03
+      solution: |
+        \(E = 0.75(6\%) + 0.25(14\%) = 8\%\). \(U = 0.08 - 2(0.01125) = 0.08 - 0.0225 = 0.0575 = 5.75\%\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which of the four allocations (0%, 25%, 50%, 75% in asset 2) does the investor prefer?'
+      choices: ['0%', '25%', '50%', '75%']
+      answer: 1
+      shuffle: false
+      solution: |
+        0%: \(U = 0.06 - 2(0.01) = 0.040\). 25%: \(0.0575\).
+        50%: \(\sigma^2 = 0.25(0.01) + 0.25(0.09) = 0.025\), \(U = 0.10 - 0.05 = 0.050\).
+        75%: \(\sigma^2 = 0.0625(0.01) + 0.5625(0.09) = 0.05125\), \(U = 0.12 - 0.1025 = 0.0175\).
+        **25%** is best of the four. Diversifying into the uncorrelated asset 2 buys a lot of return for little risk,
+        but beyond a point the variance penalty dominates.
+  tags: [utility, two-asset]
+
+- id: portfolios-efficient-frontier-15
+  type: tf
+  difficulty: 1
+  prompt: 'With three or more risky assets, the set of feasible portfolios in (SD, expected return) space is still a single curve.'
+  answer: false
+  solution: |
+    False. With three assets you choose two weights freely, so the feasible combinations fill an **area** (L11
+    s.85, 87). Its left boundary is the minimum-variance frontier.
+  source: 'L11 s.85'
+  tags: [efficient-frontier]
+
+- id: portfolios-efficient-frontier-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An investor with \(\gamma = 3\) holds a portfolio with expected return 11% and SD 20%. What risk-free rate would
+    make her exactly indifferent between this portfolio and investing everything in T-bills? Answer in percent.
+  answer: 5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    The certainty equivalent is \(U = 0.11 - 1.5(0.04) = 0.05\). A risk-free asset has utility \(r_f\), so she is
+    indifferent at \(r_f = 5\%\). At a higher \(r_f\) she prefers T-bills; at a lower one, the risky portfolio.
+  tags: [utility, certainty-equivalent]
+
+- id: portfolios-efficient-frontier-17
+  type: mcq
+  difficulty: 2
+  prompt: |
+    From the IBM–Merck table on L11 s.70 (monthly): 10% IBM gives mean 0.91% and SD 6.45%; 80% IBM gives mean 0.95%
+    and SD 6.52%; the minimum-variance mix has about 44% in IBM. Which statement is correct?
+  choices:
+    - 'Both portfolios are efficient because they have similar SDs.'
+    - 'The 10% IBM portfolio is on the inefficient branch: other mixes offer about the same risk with a higher return.'
+    - 'The 80% IBM portfolio is inefficient because it has a higher SD.'
+    - 'Neither is efficient, because only the minimum-variance portfolio is efficient.'
+  answer: 1
+  solution: |
+    Mixes with less IBM than the GMV weight (≈ 44%) lie on the lower branch. The 10% mix is dominated, e.g. by the
+    80% mix with 0.04 percentage points more monthly return for only 0.07 points more SD. On the true frontier, some
+    mix with about 75–80% IBM has exactly 6.45% SD and an even higher mean.
+    - Similar SDs don't make both efficient; the return matters too.
+    - A higher SD alone doesn't make the 80% mix inefficient; it is on the upper branch.
+    - The whole upper branch is efficient, not just the GMV point.
+  source: 'L11 s.70, 84'
+  tags: [efficient-frontier, lecture-example]

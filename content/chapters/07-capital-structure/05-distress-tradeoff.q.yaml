@@ -1,0 +1,407 @@
+- id: capital-structure-distress-tradeoff-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A company's 5-year CDS trades at 290 basis points. How much does it cost per year (in $) to buy protection on $10 million
+    of its debt?
+  answer: 290000
+  unit: '$'
+  tol: 1
+  solution: |
+    \(290\text{ bp} = 2.90\%\); \(0.029 \times 10{,}000{,}000 = \$290{,}000\) per year (paid quarterly, \$72,500 per quarter).
+  source: 'L10 s.12 (Oracle)'
+  tags: [cds]
+
+- id: capital-structure-distress-tradeoff-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A bank holds $25 million of a manufacturer's bonds and buys CDS protection at a spread of 150 bp. Premiums are paid
+    quarterly. How much is each quarterly premium payment, in $?
+  answer: 93750
+  unit: '$'
+  tol: 1
+  solution: |
+    Annual premium \(= 1.50\% \times 25{,}000{,}000 = \$375{,}000\). Per quarter: \(375{,}000/4 = \$93{,}750\).
+  tags: [cds]
+
+- id: capital-structure-distress-tradeoff-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A data-center lender pays $450,000 per year to insure $15 million of a hyperscaler's debt with a CDS. What is the CDS
+    spread, in basis points?
+  answer: 300
+  unit: 'bp'
+  tol: 0.5
+  solution: |
+    \(450{,}000/15{,}000{,}000 = 3.00\% = 300\) bp. (1 bp = 0.01%.)
+  tags: [cds]
+
+- id: capital-structure-distress-tradeoff-04
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which S&P rating is the **lowest investment-grade** rating?
+  choices:
+    - 'A'
+    - 'BB'
+    - 'BBB'
+    - 'B'
+  answer: 2
+  solution: |
+    BBB (Baa at Moody's) is the bottom of investment grade. BB/Ba and below are speculative grade ("junk", high-yield).
+    A is higher investment grade. B is very speculative.
+  source: 'L9 s.39'
+  tags: [ratings]
+
+- id: capital-structure-distress-tradeoff-05
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"A bond rated BB by S&P is investment grade."**
+  answer: false
+  solution: |
+    False. BB (Ba at Moody's) is the highest **speculative** ("junk") grade. Investment grade runs from AAA down to BBB.
+    A firm downgraded from BBB to BB becomes a "fallen angel" and usually faces a jump in its borrowing cost.
+  source: 'L9 s.39'
+  tags: [ratings]
+
+- id: capital-structure-distress-tradeoff-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"When a firm is close to default, its shareholders may favor a risky project with negative NPV, because they keep
+    the upside while creditors bear most of the downside."**
+  answer: true
+  solution: |
+    True. This is "gambling for resurrection" (L9 s.39), an indirect cost of financial distress. With limited liability, the
+    equity of a firm that cannot repay its debt is worth little. A high-variance bet gives shareholders a chance of
+    something, while the expected losses fall on creditors. Value-destroying risk-taking like this shrinks the pie.
+  source: 'L9 s.39'
+  tags: [distress-costs, gambling]
+
+- id: capital-structure-distress-tradeoff-07
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following are **indirect** costs of financial distress? Select all that apply.
+  choices:
+    - 'Customers stop buying because they doubt the firm will honor warranties and service'
+    - 'Legal and administrative fees paid in the bankruptcy process'
+    - 'Suppliers demand cash on delivery instead of trade credit'
+    - 'Assets are sold quickly at fire-sale prices'
+    - 'Managers take excessive risks to "gamble for resurrection"'
+  answer: [0, 2, 3, 4]
+  solution: |
+    Legal and administrative fees are **direct** costs (about 3–10% of pre-bankruptcy asset value). The other four are
+    indirect costs: spillovers onto operations and incentives (L9 s.39). They are hard to measure but "likely very
+    significant", and they can arise long before any formal bankruptcy.
+  source: 'L9 s.39'
+  tags: [distress-costs]
+
+- id: capital-structure-distress-tradeoff-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Use the table from the lesson: WACC = 10.00% (0% debt), 9.71% (20%), 9.48% (40%), 11.25% (60%). The firm's all-equity
+    free cash flow is $50M per year forever. What is the firm's value at its value-maximizing leverage, in $M? Round to 2
+    decimals.
+  answer: 527.43
+  unit: '$M'
+  tol: 0.3
+  solution: |
+    The lowest WACC is 9.48%, at \(D/V = 40\%\). \(V = 50/0.0948 = \$527.43\)M, compared with \(50/0.10 = 500\) all-equity
+    and only \(50/0.1125 = 444.44\) at 60% debt, where distress-related costs of capital dominate.
+  tags: [tradeoff, wacc]
+
+- id: capital-structure-distress-tradeoff-09
+  type: group
+  difficulty: 2
+  prompt: |
+    **Optimal leverage from estimates.** A firm's unlevered value is \(V_U = \$800\)M. Its CFO estimates (in $M):
+
+    | Debt \(D\) | 0 | 200 | 400 | 600 |
+    |---|---:|---:|---:|---:|
+    | PV(interest tax shields) | 0 | 50 | 100 | 150 |
+    | PV(costs of financial distress) | 0 | 5 | 40 | 110 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the value of the firm with $400M of debt, in $M?'
+      answer: 860
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        \(V_L = 800 + 100 - 40 = 860\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which debt level maximizes firm value according to the tradeoff theory?'
+      choices:
+        - '$0 (MM says capital structure is irrelevant)'
+        - '$200M'
+        - '$400M'
+        - '$600M (the tax shields are largest)'
+      answer: 2
+      solution: |
+        Values: 800, 845, **860**, 840. At $600M the tax shields are largest, but the distress costs (110) more than
+        offset them. MM's irrelevance does not apply once there are taxes and distress costs.
+    - type: numeric
+      difficulty: 2
+      prompt: 'By how much does firm value change (in $M, negative if it falls) if the firm goes from $400M to $600M of debt?'
+      answer: -20
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        Marginal tax benefit \(+50\), marginal distress cost \(-70\): net \(-20\) (860 → 840). Beyond the optimum,
+        "adding debt destroys value".
+  source: 'L9 s.40 logic'
+  tags: [tradeoff]
+
+- id: capital-structure-distress-tradeoff-10
+  type: group
+  difficulty: 3
+  prompt: |
+    **Choosing a target leverage (Buffett-case style).** A firm's investment bankers quote the following costs of capital for
+    three target leverage ratios. The tax rate is 25%.
+
+    | Target \(D/V\) | 10% | 30% | 50% |
+    |---|---:|---:|---:|
+    | Implied rating | AA | A | BB |
+    | Cost of debt \(r_D\) | 4.0% | 4.5% | 8.0% |
+    | Cost of equity \(r_E\) | 11.0% | 12.5% | 17.0% |
+
+    Round answers to 2 decimals.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the WACC at a 30% target? (%)'
+      answer: 9.76
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(0.3 \times 4.5\% \times 0.75 + 0.7 \times 12.5\% = 1.01\% + 8.75\% = 9.76\%\). (At 10%: \(0.30\% + 9.90\% = 10.20\%\).)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the WACC at a 50% target? (%)'
+      answer: 11.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(0.5 \times 8\% \times 0.75 + 0.5 \times 17\% = 3.0\% + 8.5\% = 11.5\%\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which target maximizes firm value (holding the free cash flows fixed), and why?'
+      choices:
+        - '10%, because the cost of equity is lowest there'
+        - '30%, because it has the lowest WACC: the tax benefit still outweighs the rise in \(r_E\) and \(r_D\)'
+        - '50%, because the tax shield is largest there'
+      answer: 1
+      solution: |
+        Value \(= FCF/r_{WACC}\) is highest where the WACC is lowest: 9.76% at 30%. At 50% the rating falls to junk (BB),
+        \(r_D\) jumps to 8% and \(r_E\) to 17%, so the WACC rises to 11.5%. The distress risk now outweighs the tax
+        benefit, as the tradeoff theory predicts.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        The firm's all-equity free cash flow is $39M per year forever. What is its value at the best target leverage, in $M?
+      answer: 399.49
+      unit: '$M'
+      tol: 0.3
+      solution: |
+        \(V = 39/0.097625 = \$399.49\)M (using the unrounded WACC 9.7625%; with 9.76% you get 399.59). At 10% debt it
+        would be \(39/0.102 = 382.35\).
+  source: 'Style of Buffett case Q1'
+  tags: [tradeoff, wacc, ratings]
+
+- id: capital-structure-distress-tradeoff-11
+  type: mcq
+  difficulty: 2
+  prompt: |
+    According to the tradeoff theory, a firm's optimal capital structure is reached when:
+  choices:
+    - 'The cost of debt equals the cost of equity'
+    - 'The marginal tax benefit of an extra dollar of debt equals its marginal expected cost of financial distress'
+    - 'The firm reaches the highest credit rating it can'
+    - 'Debt equals 100% of firm value'
+  answer: 1
+  solution: |
+    Value \(= V_U + PV(\text{ITS}) - PV(\text{distress})\) is maximized where the derivative is zero: the marginal benefit of
+    the tax shield equals the marginal expected distress cost (L9 s.40, "optimal capital structure").
+    - \(r_D = r_E\) has no special meaning.
+    - Maximizing the rating would mean (almost) no debt and forgoing the tax shields.
+    - 100% debt is the taxes-only answer.
+  source: 'L9 s.40'
+  tags: [tradeoff]
+
+- id: capital-structure-distress-tradeoff-12
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"The tradeoff theory predicts that firms with stable cash flows and tangible, easily redeployable assets should use
+    more debt than firms with volatile cash flows and mostly intangible assets."**
+  answer: true
+  solution: |
+    True. Stable cash flows mean a low probability of distress. Tangible assets keep their value in distress, so the
+    distress costs are low. Both push the optimum toward more debt. This matches the data: utilities and REITs carry over
+    40% debt, software 5.4%, semiconductors 2.5% (L9 s.8).
+  tags: [tradeoff, evidence]
+
+- id: capital-structure-distress-tradeoff-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"The standard WACC formula captures both the tax benefit of debt and the expected costs of financial distress."**
+  answer: false
+  solution: |
+    False. L20 s.20: the WACC "accounts for the tax benefit of debt, not financial distress costs". The formula contains the
+    \((1-\tau)\) tax effect. Distress only enters if you plug in higher \(r_D\) and \(r_E\) that reflect it, or subtract the PV
+    of distress costs separately.
+  source: 'L20 s.20'
+  tags: [wacc-validity, tradeoff]
+
+- id: capital-structure-distress-tradeoff-14
+  type: open
+  difficulty: 2
+  prompt: |
+    A software company has about 5% debt-to-value, while a regulated electric utility has about 45%. Using the tradeoff
+    theory, explain this difference in 4–6 sentences. Refer to both the benefits and the costs of debt.
+  solution: |
+    Credit-worthy points:
+    - **Benefit side:** the utility has steady taxable profits, so it reliably uses interest tax shields. Many software or
+      growth firms have volatile or low taxable income, so the shield is worth less to them.
+    - **Probability of distress:** the utility's regulated, stable cash flows make default unlikely at a given leverage.
+      Software revenues are more volatile, and the industry changes fast.
+    - **Cost of distress:** the utility's assets (plants, grids) are tangible and keep their value as collateral. The
+      software firm's value is in people, code and growth options, which evaporate in distress (employees leave,
+      customers flee, fire sales recover little).
+    - So the marginal expected distress cost catches up with the marginal tax benefit at a much lower leverage for the
+      software firm. Its optimal leverage is low, and the utility's is high.
+  source: 'L9 s.8, s.40 annotations'
+  tags: [tradeoff, evidence]
+
+- id: capital-structure-distress-tradeoff-15
+  type: mcq
+  difficulty: 1
+  prompt: |
+    What is a "fallen angel"?
+  choices:
+    - 'A startup whose valuation falls in a down round'
+    - 'A firm whose bonds are downgraded from investment grade (BBB) to speculative grade (BB or below)'
+    - 'A firm that emerges from bankruptcy with a high credit rating'
+    - 'A bond whose price falls below par because interest rates rose'
+  answer: 1
+  solution: |
+    The professor's annotation on L10 s.9: firms downgraded from BBB to BB are "fallen angels". Crossing into junk raises
+    their borrowing costs, because many investors can only hold investment-grade debt.
+  source: 'L10 s.9'
+  tags: [ratings]
+
+- id: capital-structure-distress-tradeoff-16
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"An increase in a company's CDS spread from 150 bp to 290 bp indicates that the market sees a higher risk that the
+    company will default on its debt."**
+  answer: true
+  solution: |
+    True. The CDS spread is the annual price of insurance against default. A higher price means the protection sellers
+    demand more compensation, which reflects a higher perceived probability of (or loss given) default. Oracle's move to
+    "junk-like" CDS levels in 2026 reflected its heavy AI-related borrowing (L10 s.12).
+  tags: [cds]
+
+- id: capital-structure-distress-tradeoff-17
+  type: multi
+  difficulty: 3
+  prompt: |
+    According to the tradeoff theory, which changes would **lower** a firm's optimal leverage ratio? Select all that apply.
+  choices:
+    - 'Its cash flows become more volatile'
+    - 'A larger share of its value comes from intangible assets and growth opportunities'
+    - 'The corporate tax rate is cut'
+    - 'The corporate tax rate is raised'
+    - 'It acquires more real estate that can serve as collateral'
+  answer: [0, 1, 2]
+  solution: |
+    - More volatile cash flows mean a higher probability of distress, so the optimum is lower.
+    - More intangibles mean higher losses in distress, so the optimum is lower.
+    - A tax cut makes each dollar of interest save less tax, so the marginal benefit is lower and so is the optimum.
+    - A tax **increase** raises the benefit of debt, which pushes the optimum up.
+    - Tangible collateral lowers distress costs, which also pushes the optimum up.
+  tags: [tradeoff]
+
+- id: capital-structure-distress-tradeoff-18
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In May 2012 (Buffett case data), 10-year corporate yields were 3.71% for BBB and 6.26% for BB. A firm that needs to
+    refinance $200M of debt is downgraded from BBB to BB just before it refinances. How much **extra** annual interest (in $M)
+    will it pay? Round to 2 decimals.
+  answer: 5.1
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    \((6.26\% - 3.71\%) \times 200 = 2.55\% \times 200 = \$5.10\)M per year. Crossing the investment-grade line is costly.
+    This is why CFOs care so much about ratings (about 60% in the Graham–Harvey survey).
+  source: 'Buffett case Exhibit 11'
+  tags: [ratings]
+
+- id: capital-structure-distress-tradeoff-19
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm with assets worth $800M estimates a 10% probability of falling into financial distress, in which case it would
+    lose 20% of its asset value to direct and indirect distress costs. What is the expected distress cost, in $M (ignore
+    discounting)?
+  answer: 16
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \(0.10 \times 0.20 \times 800 = \$16\)M. Expected distress costs = probability × cost if distressed. Both terms
+    rise with leverage, which is why the tradeoff curve bends down.
+  tags: [distress-costs]
+
+- id: capital-structure-distress-tradeoff-20
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A distressed firm owes creditors $50M next year, and its assets are worth $45M. Managers can switch to a risky strategy
+    worth either $80M or $10M next year (probability ½ each). By how much does the switch reduce the **creditors'**
+    expected payoff, in $M? Ignore discounting.
+  answer: 15
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    Without the switch, creditors get the assets, worth 45. With it, they get \(\min(80, 50) = 50\) or \(\min(10, 50) = 10\),
+    an expected 30. Loss: \(45 - 30 = \$15\)M.
+
+    Shareholders go from (about) 0 to an expected \(0.5 \times (80 - 50) = 15\). The expected asset value is unchanged
+    (\(0.5 \times 80 + 0.5 \times 10 = 45\)), so here the gamble is a pure **transfer** from creditors to shareholders. If
+    the risky strategy also had a lower expected value, as in the lesson's example, shareholders would still like it and
+    it would destroy value. Anticipating this, creditors charge more and impose covenants.
+  tags: [gambling, distress-costs]
+
+- id: capital-structure-distress-tradeoff-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"According to the tradeoff theory, a firm whose leverage is well above its optimal level can increase its total
+    value by issuing equity and using the proceeds to repay debt."**
+  answer: true
+  solution: |
+    True. Beyond the optimum, the marginal expected distress cost of debt exceeds its marginal tax benefit. Reducing debt
+    lowers \(PV(\text{distress})\) by more than it lowers \(PV(\text{ITS})\), so \(V_L\) rises. (In practice, distressed
+    firms may find such recapitalizations hard to execute, but the theory's prediction about value is clear.)
+  tags: [tradeoff]
+
+- id: capital-structure-distress-tradeoff-22
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Costs of financial distress arise only if the firm actually defaults and files for bankruptcy."**
+  answer: false
+  solution: |
+    False. Indirect costs start as soon as the *risk* of distress becomes material: customers and employees leave, suppliers
+    tighten terms, management is distracted, and risk-shifting incentives appear. Investors price this in through higher
+    \(r_D\) and \(r_E\) (L9 s.39: "beyond some point, a firm will have a higher cost of capital").
+  tags: [distress-costs]

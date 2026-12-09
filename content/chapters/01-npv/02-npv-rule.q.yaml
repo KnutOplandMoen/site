@@ -1,0 +1,320 @@
+- id: npv-npv-rule-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A project costs $1,000 today and pays $600 at the end of each of the next two years. The discount rate is 10%.
+    What is its NPV? (in $, 2 decimals)
+  answer: 41.32
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \[ \NPV = -1{,}000 + \frac{600}{1.10} + \frac{600}{1.10^2} = -1{,}000 + 545.45 + 495.87 = \$41.32. \]
+    Positive, so accept.
+  tags: [npv]
+
+- id: npv-npv-rule-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Recompute the lecture's AI example with a discount rate of **8%** instead of 5%. Strategy A: −$1,000M at \(t=0\);
+    +$500M, +$400M, +$300M at \(t = 1, 2, 3\). What is the NPV of Strategy A? (in $ millions, 2 decimals)
+  answer: 44.05
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \[ \NPV_A = -1{,}000 + \frac{500}{1.08} + \frac{400}{1.08^2} + \frac{300}{1.08^3} = -1{,}000 + 462.96 + 342.94 + 238.15 = \$44.05\text{M}. \]
+    Compared with $98.2M at 5%, a higher rate shrinks the value of A's future inflows.
+  source: 'L1 s.25–30 (variant)'
+  tags: [npv, ai-example]
+
+- id: npv-npv-rule-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Same as before but for Strategy B at **8%**: −$200M at \(t=0\), −$200M at \(t=1\), +$300M at \(t=2\) and \(t=3\).
+    What is the NPV of Strategy B? (in $ millions, 2 decimals)
+  answer: 110.17
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \[ \NPV_B = -200 - \frac{200}{1.08} + \frac{300}{1.08^2} + \frac{300}{1.08^3} = -200 - 185.19 + 257.20 + 238.15 = \$110.17\text{M}. \]
+  source: 'L1 s.25–30 (variant)'
+  tags: [npv, ai-example]
+
+- id: npv-npv-rule-04
+  type: mcq
+  difficulty: 2
+  prompt: |
+    At 8%, \(\NPV_A = \$44.05\)M and \(\NPV_B = \$110.17\)M. The strategies are mutually exclusive. What should the
+    firm do?
+  choices:
+    - Take both, since both NPVs are positive
+    - Take A, because it reaches the market sooner
+    - Take B, because it has the higher NPV
+    - Take neither, because A's NPV fell when the rate rose
+  answer: 2
+  solution: |
+    With mutually exclusive alternatives, choose the **highest** NPV (if positive): B. "Both positive, so take both"
+    applies only to independent projects. Speed to market matters only through the cash flows, and those are already
+    in the NPV. A fall in NPV is irrelevant as long as the NPV is still the best positive one.
+  tags: [npv-rule]
+
+- id: npv-npv-rule-05
+  type: numeric
+  difficulty: 3
+  prompt: |
+    In the lecture's AI example (\(r = 5\%\), \(\NPV_A = 98.15\), \(\NPV_B = 140.78\), $M), the government wants the
+    firm to choose the faster Strategy A. It offers a one-time subsidy paid at \(t = 1\) if the firm chooses A. What
+    is the minimum subsidy that makes the firm (weakly) prefer A? (in $ millions, 2 decimals)
+  answer: 44.76
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    A needs an extra PV equal to the gap: \(140.78 - 98.15 = 42.63\) ($M today). A payment at \(t = 1\) with PV 42.63
+    must be \(42.63 \times 1.05 = \$44.76\)M. (Answering 42.63 forgets that the subsidy arrives a year later and must
+    be grossed up.)
+  source: 'L1 s.30 discussion prompt'
+  tags: [npv, ai-example, policy]
+
+- id: npv-npv-rule-06
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Project X has an NPV of $12 million. Project Y's cash flows, including its initial investment, are exactly 2.5
+    times those of X at every date, and Y has the same risk. What is Y's NPV? (in $ millions)
+  answer: 30
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Scaling property (L1 s.24): \(\NPV(2.5\,CF) = 2.5 \times \NPV(CF) = 2.5 \times 12 = \$30\)M.
+  source: 'L1 s.24'
+  tags: [npv-properties]
+
+- id: npv-npv-rule-07
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm evaluates two independent projects with non-interacting cash flows: P has NPV = +$35M and Q has NPV = −$10M.
+    A manager proposes to bundle them as "Project P+Q". What is the NPV of the bundle? (in $ millions)
+  answer: 25
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Additivity: \(\NPV(P+Q) = 35 + (-10) = \$25\)M. The bundle looks attractive, but the firm should take **only P**
+    ($35M > $25M). Bundling a negative-NPV project with a good one hides value destruction.
+  source: 'L1 s.24'
+  tags: [npv-properties]
+
+- id: npv-npv-rule-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The cash flows of a business in years 1–3 have a present value (today) of $250M. The cash flows in years 4–10,
+    valued **as of the end of year 3**, are worth $400M. The discount rate is 10%. What is the value of the business
+    today? (in $ millions, 2 decimals)
+  answer: 550.53
+  unit: '$M'
+  tol: 0.1
+  solution: |
+    Breaking up by time (L1 s.24): bring the late piece back three years, then add.
+    \[ V_0 = 250 + \frac{400}{1.10^3} = 250 + 300.53 = \$550.53\text{M}. \]
+    Adding 250 + 400 = 650 is the classic error: the $400M is in year-3 dollars.
+  source: 'L1 s.24'
+  tags: [npv-properties, timing]
+
+- id: npv-npv-rule-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Projects 1 and 2 have the same investment at \(t = 0\) and the same risk, so the same discount rate applies to
+    both. Project 1 generates strictly higher cash flows than project 2 in every year after \(t = 0\). Then project 1
+    has a higher NPV."**
+  answer: true
+  solution: |
+    True. With the same \(r > -100\%\) applied to both, every discounted term of project 1 is larger and the \(t = 0\)
+    terms are equal, so \(\NPV_1 > \NPV_2\). Compare Spring 2026 Q1a, where the statement did **not** say the
+    projects have the same risk. There the official answer was "False, depends on the discount rate": higher
+    projected cash flows may be riskier and deserve a higher \(r\).
+  source: 'Style of Midterm S26 Q1a'
+  tags: [npv-rule, discount-rate]
+
+- id: npv-npv-rule-10
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A project with an NPV of exactly zero destroys value, because it earns no profit; the firm should reject it."**
+  answer: false
+  solution: |
+    False. NPV = 0 means the project's cash flows exactly repay the investment **plus the required return** \(r\)
+    on it. It earns the cost of capital, neither creating nor destroying value, so the firm is indifferent.
+    "Profit" in the accounting sense can be positive while NPV = 0.
+  tags: [npv-rule]
+
+- id: npv-npv-rule-11
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"If the discount rate is zero, a project's NPV is simply the sum of all its cash flows."**
+  answer: true
+  solution: |
+    True. With \(r = 0\) every discount factor \(1/(1+0)^t = 1\). In the AI example both strategies sum to +$200M,
+    which is where their NPV profiles start at \(r = 0\).
+  tags: [npv]
+
+- id: npv-npv-rule-12
+  type: group
+  difficulty: 2
+  prompt: |
+    A coffee chain considers opening a store. Cash flows ($ thousands): \(t = 0\): −500; \(t = 1\): +150;
+    \(t = 2\): +180; \(t = 3\): +120 (net of a refurbishment); \(t = 4\): +200; \(t = 5\): +200. After year 5 the lease
+    ends and nothing more happens.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the PV of the year-3 cash flow at 8%? (in $ thousands, 2 decimals)'
+      answer: 95.26
+      unit: '$K'
+      tol: 0.05
+      solution: |
+        \(120/1.08^3 = 120/1.259712 = 95.26\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the store at 8%? (in $ thousands, 2 decimals)'
+      answer: 171.59
+      unit: '$K'
+      tol: 0.2
+      solution: |
+        \[ \NPV = -500 + \frac{150}{1.08} + \frac{180}{1.08^2} + \frac{120}{1.08^3} + \frac{200}{1.08^4} + \frac{200}{1.08^5} \]
+        \[ = -500 + 138.89 + 154.32 + 95.26 + 147.01 + 136.12 = 171.59. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV at 15%? (in $ thousands, 2 decimals)'
+      answer: 59.23
+      unit: '$K'
+      tol: 0.2
+      solution: |
+        \(-500 + 130.43 + 136.11 + 78.90 + 114.35 + 99.44 = 59.23\).
+    - type: mcq
+      difficulty: 2
+      prompt: 'What do the two answers tell you?'
+      choices:
+        - The store is acceptable at both rates, but its value is quite sensitive to the discount rate
+        - The store should be rejected because its NPV falls when the rate rises
+        - The NPV at 15% is the relevant one because it is more conservative
+        - The store creates $171.59K + $59.23K of value in total
+      answer: 0
+      solution: |
+        NPV > 0 at both rates, so open the store whichever rate is right. But moving from 8% to 15% cuts the value
+        created by about two-thirds. The relevant rate is the one that matches the store's risk, not the most
+        "conservative" one. NPVs at different rates are alternative estimates of the same thing and cannot be added.
+  tags: [npv, timeline]
+
+- id: npv-npv-rule-13
+  type: multi
+  difficulty: 2
+  prompt: 'Which of the following statements about NPV are correct? Select all that apply.'
+  choices:
+    - If project B's cash flows are exactly double those of project A at every date (same risk), then NPV(B) = 2 × NPV(A).
+    - The NPV of undertaking two non-interacting projects together equals the sum of their NPVs.
+    - The NPV of a project can be computed by valuing years 1–5 and years 6–20 separately and adding the two values, as long as both are expressed in today's dollars.
+    - Doubling the discount rate halves the NPV.
+    - The initial investment \(CF_0\) should be divided by \((1+r)\) because it is paid at the start of year 1.
+  answer: [0, 1, 2]
+  solution: |
+    The first three are the scaling, additivity and breaking-up-by-time properties (L1 s.24). Note the caveat on the
+    third: both pieces must be expressed as values **at \(t = 0\)**.
+
+    The fourth is wrong. NPV is a nonlinear function of \(r\), and doubling \(r\) can turn a positive NPV negative.
+
+    The fifth is wrong. \(CF_0\) occurs today and is not discounted.
+  source: 'L1 s.24'
+  tags: [npv-properties]
+
+- id: npv-npv-rule-14
+  type: open
+  difficulty: 2
+  prompt: |
+    After computing the AI example, the lecture concludes: "Firm chooses Strategy B, and its value as of today
+    increases by $140.8 million." Explain what the $140.8 million represents and why it is a value **today**, even
+    though B's revenues only start in year 2.
+  solution: |
+    - $140.8M is B's NPV: the present value of all its cash flows, inflows minus outflows, each converted into
+      today's dollars at the 5% exchange rate between dates.
+    - It is the amount by which the firm's market value (its owners' wealth) rises today if investors expect the
+      firm to carry out B. In a competitive market, the claim to B's future cash flows is worth their PV now.
+    - Owners do not need to wait. They could sell shares or borrow against the higher value immediately. The timing
+      of revenues is already priced in through discounting.
+  source: 'L1 s.30'
+  tags: [npv-rule]
+
+- id: npv-npv-rule-15
+  type: mcq
+  difficulty: 1
+  prompt: 'A firm has three **independent** projects with NPVs of +$5M, −$2M and +$0.5M. Which should it accept?'
+  choices:
+    - Only the +$5M project
+    - The +$5M and +$0.5M projects
+    - All three, since the total NPV is positive
+    - None, since one project has a negative NPV
+  answer: 1
+  solution: |
+    Independent projects are evaluated one by one: accept **every** positive-NPV project (+$5M and +$0.5M). Adding
+    the −$2M project would lower firm value by $2M even though the total stays positive. Taking only the best
+    project is the rule for *mutually exclusive* projects.
+  tags: [npv-rule]
+
+- id: npv-npv-rule-16
+  type: group
+  difficulty: 3
+  prompt: |
+    A biotech firm can launch a drug **fast** or **slow** (mutually exclusive). The discount rate is 6%. Cash flows
+    in $ millions:
+
+    | Strategy | \(t=0\) | \(t=1\) | \(t=2\) | \(t=3\) |
+    |---|---:|---:|---:|---:|
+    | Fast | −300 | 200 | 200 | 0 |
+    | Slow | −100 | −100 | 260 | 100 |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of Fast? (in $ millions, 2 decimals)'
+      answer: 66.68
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(-300 + 200/1.06 + 200/1.06^2 = -300 + 188.68 + 178.00 = 66.68\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of Slow? (in $ millions, 2 decimals)'
+      answer: 121.02
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(-100 - 100/1.06 + 260/1.06^2 + 100/1.06^3 = -100 - 94.34 + 231.40 + 83.96 = 121.02\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Would the ranking change at a 12% discount rate? Enter the NPV of Slow minus the NPV of Fast at 12%
+        (in $ millions, 2 decimals).
+      answer: 51.15
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        At 12%: Fast \(= -300 + 178.57 + 159.44 = 38.01\); Slow \(= -100 - 89.29 + 207.27 + 71.18 = 89.16\).
+        Difference \(= 89.16 - 38.01 = 51.15\). Slow still wins: it postpones investment, and like Strategy B in the
+        lecture its advantage holds across rates.
+  tags: [npv, comparison]
+
+- id: npv-npv-rule-17
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"In the lecture's AI example, both strategies have the same undiscounted total (+$200M), so the firm should be
+    indifferent between them."**
+  answer: false
+  solution: |
+    False. Undiscounted totals ignore the time value of money. B postpones $200M of investment and avoids spending
+    $1,000M up front. At any positive discount rate its NPV is higher ($140.8M vs $98.2M at 5%). The tie holds only
+    at \(r = 0\).
+  source: 'L1 s.30'
+  tags: [npv, ai-example]

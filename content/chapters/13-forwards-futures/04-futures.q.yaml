@@ -1,0 +1,387 @@
+- id: forwards-futures-futures-01
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which of the following are features of **futures** contracts (as opposed to forwards)? Select all that apply.
+  choices:
+    - 'Standardized underlying, quantity, maturity and delivery terms'
+    - 'Traded on an organized exchange such as NYMEX or CME'
+    - 'Gains and losses settled daily (marked to market)'
+    - 'Margin posted as collateral'
+    - 'Terms negotiated to fit each customer''s exact needs'
+  answer: [0, 1, 2, 3]
+  solution: |
+    Futures are standardized, exchange-traded, marked to market daily and backed by margin, with the clearing house
+    as guarantor (L16 s.46). Customized terms are the hallmark of **forwards**, and the loss of that flexibility is
+    a "con" of futures.
+  source: 'L16 s.46'
+  tags: [futures-vs-forwards]
+
+- id: forwards-futures-futures-02
+  type: tf
+  difficulty: 1
+  prompt: |
+    Futures contracts carry more counterparty risk than forward contracts, because futures traders do not know who is
+    on the other side of their trade.
+  answer: false
+  solution: |
+    False. The **clearing house** is the counterparty to every futures trade and guarantees it. Daily marking to
+    market plus margin keeps unsettled exposures to about one day's price move. Futures therefore have *less*
+    counterparty risk (L16 s.46). Forwards are bilateral promises, and their value depends on the counterparty's
+    creditworthiness.
+  source: 'L16 s.45–46'
+  tags: [futures-vs-forwards, counterparty-risk]
+
+- id: forwards-futures-futures-03
+  type: tf
+  difficulty: 3
+  prompt: |
+    Ignoring interest on the interim cash flows, the sum of all daily marking-to-market cash flows on a long futures
+    position held to expiry equals the final settlement price minus the futures price at which the position was
+    opened, the same total as a forward at that price.
+  answer: true
+  solution: |
+    True. Each day the long receives (or pays) the change in the futures price. The changes telescope:
+    \((F_1 - F_0) + (F_2 - F_1) + \dots + (F_T - F_{T-1}) = F_T - F_0\), and at expiry \(F_T = S_T\). Marking to
+    market changes the **timing** of payments, not their total.
+  tags: [marking-to-market]
+
+- id: forwards-futures-futures-04
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Who guarantees the performance of an exchange-traded futures contract?
+  choices:
+    - 'The original counterparty that took the other side of the trade'
+    - 'The exchange''s clearing house'
+    - 'The government regulator'
+    - 'Nobody: futures are guaranteed only by the reputation of the traders'
+  answer: 1
+  solution: |
+    The **clearing house** stands between the two sides (buyer to every seller, seller to every buyer) and
+    guarantees the trades, protected by margin and daily settlement (L16 s.46). A regulator (in the US, the CFTC)
+    oversees the market but does not guarantee individual contracts.
+  source: 'L16 s.46'
+  tags: [clearing-house]
+
+- id: forwards-futures-futures-05
+  type: mcq
+  difficulty: 2
+  prompt: |
+    According to the lecture, which of the following is a **disadvantage** of futures relative to forwards?
+  choices:
+    - 'Futures are less liquid than forwards'
+    - 'Futures carry more counterparty risk'
+    - 'Futures require cash to be set aside in a margin account throughout the life of the contract'
+    - 'Futures prices are set by expectations rather than by arbitrage'
+  answer: 2
+  solution: |
+    The lecture's two "cons" are less flexibility in contract terms and the **cost of tying up cash in the margin
+    account**. Futures are *more* liquid and carry *less* counterparty risk; those are their pros. Futures prices,
+    like forward prices, are pinned down by the cost of carry, not by expectations.
+  source: 'L16 s.46'
+  tags: [futures-vs-forwards]
+
+- id: forwards-futures-futures-06
+  type: numeric
+  difficulty: 2
+  prompt: |
+    *(Marking-to-market mechanics, illustration.)* You are long 2 oil futures contracts of 1,000 barrels each, opened
+    at a futures price of $80.00. At the end of day 1 the settlement price is $78.50. What is your day-1
+    marking-to-market cash flow, in $ (negative if you pay)?
+  answer: -3000
+  unit: '$'
+  tol: 1
+  solution: |
+    \(2 \times 1{,}000 \times (78.50 - 80.00) = 2{,}000 \times (-1.50) = -\$3{,}000\). It is deducted from your margin
+    account and credited to the shorts.
+  tags: [marking-to-market, illustration]
+
+- id: forwards-futures-futures-07
+  type: numeric
+  difficulty: 2
+  prompt: |
+    *(Marking-to-market mechanics, illustration.)* A trader goes long one futures contract on 1,000 barrels at $62.40.
+    The settlement prices on the next three days (the last is the expiry date) are $63.10, $62.20 and $64.00. What is
+    the **total** of the long's daily cash flows over the three days, in $?
+  answer: 1600
+  unit: '$'
+  tol: 1
+  solution: |
+    Daily flows: \(+700\), \(-900\), \(+1{,}800\), total \(+\$1{,}600\). Shortcut:
+    \((64.00 - 62.40) \times 1{,}000 = \$1{,}600\), the same as a forward opened at $62.40 (ignoring interest).
+  tags: [marking-to-market, illustration]
+
+- id: forwards-futures-futures-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    The futures curve is the market's best forecast of future spot prices, which is why a downward-sloping oil futures
+    curve tells us the oil price will fall.
+  answer: false
+  solution: |
+    False. The lecture is explicit: "the futures price is what you can lock in today, **not a reliable forecast** of
+    spot prices in the future" (L16 s.48). Futures prices come from the cost of carry and the convenience yield.
+    A downward slope (backwardation) reflects a high convenience yield from holding physical oil when supply is
+    tight. In April 2014 oil five years out could be locked in at about $80–90, and the spot price fell to about
+    $30 within two years.
+  source: 'L16 s.48'
+  tags: [futures-curve, expectations]
+
+- id: forwards-futures-futures-09
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A futures curve is said to be in **backwardation** when…
+  choices:
+    - '…futures prices rise with maturity'
+    - '…futures prices fall with maturity, so near-term contracts are more expensive than distant ones'
+    - '…the futures price equals the spot price for every maturity'
+    - '…futures trading has been suspended by the exchange'
+  answer: 1
+  solution: |
+    Backwardation = a **downward-sloping** futures curve (L16 s.48), like the WTI curves of March–April 2026, where
+    the front month traded far above the two-year contract.
+  source: 'L16 s.47–48'
+  tags: [futures-curve]
+
+- id: forwards-futures-futures-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    According to the lecture, what typically drives an oil futures curve into backwardation?
+  choices:
+    - 'A high risk-free interest rate'
+    - 'High storage costs'
+    - 'A high convenience yield: holding physical oil is especially valuable because supply is tight'
+    - 'Speculators expecting oil prices to rise'
+  answer: 2
+  solution: |
+    When supply is tight, physical barrels are worth more *now* than promises of barrels later. That benefit of
+    holding the commodity is the **convenience yield**, and it pulls distant futures prices below spot. A high
+    interest rate or high storage costs raise the cost of carry, which makes the curve slope **up**. Expectations
+    do not set futures prices.
+  source: 'L16 s.48, 59'
+  tags: [futures-curve, convenience-yield]
+
+- id: forwards-futures-futures-11
+  type: tf
+  difficulty: 1
+  prompt: |
+    The "price of oil" usually quoted in the news is the price of the futures contract that expires next month (M1).
+  answer: true
+  solution: |
+    True. For the WTI benchmark, M1 is the price of a barrel to be delivered and paid for at the end of next month
+    (L16 s.47).
+  source: 'L16 s.47'
+  tags: [futures-curve]
+
+- id: forwards-futures-futures-12
+  type: tf
+  difficulty: 2
+  prompt: |
+    A portfolio manager who buys WTI crude oil futures purely as a bet and holds them through expiry may have to take
+    delivery of actual barrels of oil.
+  answer: true
+  solution: |
+    True. WTI futures are **physically settled** ("Be careful… actually receive oil if you buy oil futures
+    contract!", L16 s.47). Speculators normally close their positions before expiry by selling an offsetting
+    contract. Futures are liquid enough to make that easy.
+  source: 'L16 s.47'
+  tags: [settlement]
+
+- id: forwards-futures-futures-13
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stock index (ignore dividends) stands at 4,500. The continuously compounded risk-free rate is 5% per year. Using
+    the course's cost-of-carry formula, what is the six-month index futures price? Answer to 2 decimals.
+  answer: 4613.92
+  tol: 0.05
+  solution: |
+    \[ F_{0,0.5} = 4{,}500 \times e^{0.05 \times 0.5} = 4{,}500 \times e^{0.025} = 4{,}500 \times 1.025315 = 4{,}613.92 \]
+    The course prices futures with the same formula as forwards.
+  tags: [futures-price, continuous]
+
+- id: forwards-futures-futures-14
+  type: numeric
+  difficulty: 3
+  prompt: |
+    *(Optional appendix material.)* A commodity trades at $80. The continuously compounded risk-free rate is 3%, the
+    storage cost is 2% per year (continuous), and the convenience yield is 10% per year (continuous). What is the
+    six-month futures price? Answer in $, to 2 decimals.
+  answer: 78.02
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Cost of carry \(c = r + u = 3\% + 2\% = 5\%\). Then
+    \[ F_{0,T} = S_0 e^{(c - y)T} = 80 \times e^{(0.05 - 0.10) \times 0.5} = 80 \times e^{-0.025} = 80 \times 0.975310 = \$78.02 \]
+    Since \(y > c\), the futures price is below spot: backwardation.
+  source: 'L16 s.59 (optional)'
+  tags: [optional, convenience-yield]
+
+- id: forwards-futures-futures-15
+  type: mcq
+  difficulty: 3
+  prompt: |
+    *(Optional appendix material.)* In the model \(F_{0,T} = S_0 e^{(c - y)T}\) with \(c = r + u\), when does the
+    futures curve slope **downward** in maturity?
+  choices:
+    - 'When \(r > y\)'
+    - 'When the convenience yield exceeds the total cost of carry, \(y > r + u\)'
+    - 'When the storage cost \(u\) is large'
+    - 'Never: the formula always produces an upward-sloping curve'
+  answer: 1
+  solution: |
+    \(F_{0,T}\) falls with \(T\) exactly when the exponent \(c - y < 0\), i.e. \(y > r + u\). A high storage cost
+    *raises* \(c\) and steepens the upward slope. \(r > y\) alone is not enough, because storage also counts.
+  source: 'L16 s.59 (optional)'
+  tags: [optional, convenience-yield, futures-curve]
+
+- id: forwards-futures-futures-16
+  type: open
+  difficulty: 3
+  prompt: |
+    Explain how the futures market (clearing house, margin and daily marking to market) nearly eliminates the
+    counterparty risk that a forward contract carries. What does the trader give up in exchange?
+  solution: |
+    Model answer:
+    - **Clearing house** is the counterparty to both sides and guarantees performance, so traders do not depend on
+      each other's creditworthiness.
+    - **Margin**: both sides post collateral when they open the position.
+    - **Marking to market**: every day the position is settled at the new futures price, and losers pay winners
+      through their margin accounts (topping up if needed). Losses cannot accumulate for months as in a forward.
+      At most one day's move is unsettled, and margin covers it.
+    - **Given up**: flexibility (standardized quantity, grade, dates) and the cost of keeping cash in a margin
+      account and meeting daily cash flows (L16 s.46).
+  source: 'L16 s.46'
+  tags: [clearing-house, marking-to-market, concept]
+
+- id: forwards-futures-futures-17
+  type: group
+  difficulty: 2
+  prompt: |
+    A craft brewery needs 23,500 bushels of a specific malting barley variety delivered to its plant on 9 August. It
+    is choosing between a forward contract with a local grain merchant and exchange-traded grain futures (standard
+    5,000-bushel contracts, standard grades and delivery months).
+  parts:
+    - type: mcq
+      difficulty: 1
+      prompt: 'Which instrument better matches the brewery''s exact quantity, grade and date?'
+      choices:
+        - 'The forward with the grain merchant'
+        - 'The exchange-traded futures'
+        - 'Both match equally well'
+      answer: 0
+      solution: |
+        A forward is customized: any quantity, grade and date. Futures come in 5,000-bushel lots of standard grades
+        and delivery months, so 23,500 bushels on 9 August cannot be matched exactly.
+    - type: tf
+      difficulty: 2
+      prompt: |
+        If the brewery uses futures instead, it essentially eliminates counterparty risk but must post margin and meet
+        daily marking-to-market cash flows.
+      answer: true
+      solution: |
+        True. These are exactly the futures pros and cons on L16 s.46: guaranteed by the clearing house, settled
+        daily, margin required (costly to set aside cash).
+    - type: mcq
+      difficulty: 2
+      prompt: 'If the brewery chooses the forward and barley prices then soar, which risk becomes most important for the brewery?'
+      choices:
+        - 'Margin calls from the exchange'
+        - 'That the grain merchant fails to deliver at the agreed price (counterparty risk)'
+        - 'That the forward price was not equal to the expected future spot price'
+        - 'None: a forward locks in the price, so no risk remains'
+      answer: 1
+      solution: |
+        When prices soar, the merchant (short) is losing heavily on the contract and has an incentive or need to
+        default, so the brewery (long) bears **counterparty risk**. There are no margin calls on a typical forward.
+        Whether \(F\) equalled the expected spot price is irrelevant to the hedge.
+  tags: [futures-vs-forwards, counterparty-risk]
+
+- id: forwards-futures-futures-18
+  type: group
+  difficulty: 2
+  prompt: |
+    *(Marking-to-market mechanics, illustration.)* A gold producer is **short** one gold futures contract on 100 ounces,
+    opened at $2,000/oz. The settlement prices on the following three days are $2,015, $1,990 and $1,980.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the short''s marking-to-market cash flow on day 1? (in $, negative if paid)'
+      answer: -1500
+      unit: '$'
+      tol: 1
+      solution: |
+        The futures price rose by $15. The short loses \(100 \times 15 = \$1{,}500\), which is paid out of its margin
+        account.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the short''s cumulative marking-to-market gain after day 3? (in $)'
+      answer: 2000
+      unit: '$'
+      tol: 1
+      solution: |
+        Day flows: \(-1{,}500\), \(+2{,}500\), \(+1{,}000\), total \(+\$2{,}000 = 100 \times (2{,}000 - 1{,}980)\).
+    - type: tf
+      difficulty: 2
+      prompt: |
+        Even though the short position ends with a gain, the producer had to pay cash on day 1, which is one reason the
+        lecture lists "costly to set aside cash in a margin account" as a drawback of futures.
+      answer: true
+      solution: |
+        True. With daily settlement, interim losses must be paid in cash as they occur, even if the position is
+        profitable overall. A forward would have settled only once, at maturity. This liquidity need is the price
+        of eliminating counterparty risk.
+  tags: [marking-to-market, illustration]
+
+- id: forwards-futures-futures-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In April 2014, oil for delivery five years later could be locked in at roughly $80–90 per barrel, but the spot
+    price fell to about $30 by early 2016. What lesson does the lecture draw from this?
+  choices:
+    - 'Futures markets were mispriced in 2014, leaving an arbitrage opportunity'
+    - 'The futures price is what you can lock in today, not a reliable forecast of future spot prices'
+    - 'Oil producers should never hedge with futures'
+    - 'Futures curves always overestimate future spot prices'
+  answer: 1
+  solution: |
+    The point of L16 s.48 is that futures prices are **lockable prices**, not forecasts. A large gap between the
+    futures price and the later spot price is not evidence of mispricing or arbitrage. New information (here a
+    supply glut) moved the spot price. Futures do not systematically over- or under-predict, and the episode is
+    exactly why producers value the ability to lock in a price.
+  source: 'L16 s.48'
+  tags: [futures-curve, expectations]
+
+- id: forwards-futures-futures-20
+  type: tf
+  difficulty: 1
+  prompt: |
+    A firm that has bought a futures contract can usually exit the position before maturity more easily than it could
+    exit a forward contract.
+  answer: true
+  solution: |
+    True. Futures are standardized and liquid. You exit by selling an identical contract on the exchange, and the
+    two positions offset. A customized OTC forward is illiquid: exiting requires negotiating with the original
+    counterparty or finding someone willing to take an offsetting custom position (L16 s.24, 46).
+  source: 'L16 s.24, 46'
+  tags: [futures-vs-forwards, liquidity]
+
+- id: forwards-futures-futures-21
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A storable commodity with no storage cost and no convenience yield trades at $60. The risk-free rate is 5% per year
+    (annual compounding). Using the cost-of-carry formula, what is the futures price for delivery in two years?
+    Answer in $, to 2 decimals.
+  answer: 66.15
+  unit: '$'
+  tol: 0.01
+  solution: |
+    \[ F_{0,2} = 60 \times 1.05^2 = 60 \times 1.1025 = \$66.15 \]
+    With pure cost of carry the futures curve slopes **upward** at the risk-free rate. A downward-sloping curve
+    therefore needs something extra, namely a convenience yield.
+  tags: [futures-price, futures-curve]

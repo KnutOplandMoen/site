@@ -1,0 +1,438 @@
+- id: capital-structure-tax-shield-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm pays $50M of interest this year. Its marginal tax rate is 25%. What is this year's interest tax shield, in $M?
+  answer: 12.5
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    \(\text{ITS} = \tau \times \text{Interest} = 0.25 \times 50 = \$12.5\)M. The firm's tax bill is $12.5M lower than it
+    would be without the interest deduction.
+  tags: [its]
+
+- id: capital-structure-tax-shield-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm has $400M of debt with an interest rate of 6%. Its marginal tax rate is 21%. What is its annual interest tax
+    shield, in $M? Round to 2 decimals.
+  answer: 5.04
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Interest \(= 6\% \times 400 = \$24\)M. \(\text{ITS} = 0.21 \times 24 = \$5.04\)M per year.
+    A common slip is \(0.21 \times 400 = 84\): the deduction applies to **interest**, not to the principal.
+  tags: [its]
+
+- id: capital-structure-tax-shield-03
+  type: group
+  difficulty: 1
+  prompt: |
+    **Income statement with and without debt.** A firm has EBIT of $2,000 and a 25% tax rate. Compare the all-equity firm
+    with an otherwise identical levered firm that pays $300 of interest.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much tax does the **levered** firm pay?'
+      answer: 425
+      unit: '$'
+      tol: 0.5
+      solution: |
+        Pre-tax income \(= 2{,}000 - 300 = 1{,}700\). Tax \(= 25\% \times 1{,}700 = \$425\). The all-equity firm pays
+        \(25\% \times 2{,}000 = \$500\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the total income going to **all investors** (debt + equity) of the levered firm?'
+      answer: 1575
+      unit: '$'
+      tol: 0.5
+      solution: |
+        Net income \(= 1{,}700 - 425 = 1{,}275\), plus interest of 300 to debt holders, gives \(\$1{,}575\).
+        The all-equity firm's investors get only \(2{,}000 - 500 = \$1{,}500\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'By how much does leverage increase the total income going to investors?'
+      answer: 75
+      unit: '$'
+      tol: 0.5
+      solution: |
+        \(1{,}575 - 1{,}500 = \$75 = \tau \times \text{Interest} = 0.25 \times 300\), exactly the tax saved (\(500 - 425\)).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Who "pays" for this gain to investors?'
+      choices:
+        - 'The debt holders, who receive a below-market interest rate'
+        - 'The government, which collects less tax'
+        - 'The firm''s customers, through higher prices'
+        - 'Nobody: it comes from higher operating profits'
+      answer: 1
+      solution: |
+        EBIT is unchanged, so operations and customers are not involved, and debt holders receive a fair market rate. The
+        extra $75 is the reduction in the government's slice of the pie. That is the interest tax shield (L9 s.35).
+  source: 'Like L9 s.35'
+  tags: [its]
+
+- id: capital-structure-tax-shield-04
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Next year a firm expects EBITDA of $500M, depreciation of $100M, capital expenditures of $120M and an increase in
+    working capital of $20M. It will pay $40M of interest, and its tax rate is 25%. What is the free cash flow available
+    to **all investors** (debt and equity), \(FCF^L\), in $M?
+  answer: 270
+  unit: '$M'
+  tol: 0.5
+  solution: |
+    Unlevered: \(FCF = (1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} - \Delta WC = 0.75(500) + 0.25(100) - 120 - 20 = 375 + 25 - 140 = 260\).
+    Levered: \(FCF^L = FCF + \tau \times \text{Interest} = 260 + 0.25 \times 40 = \$270\)M.
+    Equivalently, \(0.75(500) + 0.25(100 + 40) - 120 - 20 = 270\).
+  source: 'L9 s.36'
+  tags: [fcf-levered]
+
+- id: capital-structure-tax-shield-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A no-growth firm keeps its debt at a constant fraction of firm value, which works out to about $300M of debt every year,
+    at \(r_D = 6\%\). Its tax rate is 25% and its assets' cost of capital is \(r_A = 10\%\). What is the present value of
+    its interest tax shields, in $M?
+  answer: 45
+  unit: '$M'
+  tol: 0.1
+  solution: |
+    Annual ITS \(= 0.25 \times 6\% \times 300 = \$4.5\)M, forever. With a constant \(D/V\), tax shields are as risky
+    as the firm, so they are discounted at \(r_A\):
+    \[ PV(\text{ITS}) = \frac{4.5}{0.10} = \$45\text{M} \]
+  source: 'L9 s.38, s.49'
+  tags: [pv-its]
+
+- id: capital-structure-tax-shield-06
+  type: group
+  difficulty: 2
+  prompt: |
+    **Granite Quarries.** Granite expects EBIT of $90M per year forever. It has no depreciation, capex or working-capital
+    needs. The tax rate is 25% and the all-equity cost of capital is \(r_A = 9\%\). Granite keeps a constant leverage
+    ratio, which corresponds to roughly $200M of debt every year, at \(r_D = 5\%\). Round answers to 2 decimals ($M).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Granite''s annual unlevered free cash flow, in $M?'
+      answer: 67.5
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(FCF = (1 - 0.25) \times 90 = 67.5\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What would Granite be worth if it were all-equity financed (\(V_U\)), in $M?'
+      answer: 750
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        \(V_U = 67.5/0.09 = 750\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the annual interest tax shield, in $M?'
+      answer: 2.5
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(0.25 \times 5\% \times 200 = 2.5\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the present value of the interest tax shields, in $M?'
+      answer: 27.78
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Constant \(D/V\), so discount at \(r_A\): \(2.5/0.09 = 27.78\). Discounting at \(r_D\) (giving 50) would be the
+        fixed-debt (APV) treatment, which is not what a constant-leverage policy implies.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the value of the levered firm \(V_L\), in $M?'
+      answer: 777.78
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        \(V_L = V_U + PV(\text{ITS}) = 750 + 27.78 = 777.78\). The implied leverage ratio is \(200/777.78 = 25.7\%\).
+  tags: [pv-its, mm-taxes]
+
+- id: capital-structure-tax-shield-07
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Each year, the interest tax shield equals the corporate tax rate times the amount of debt outstanding."**
+  answer: false
+  solution: |
+    False. Only **interest** is tax-deductible, not principal: \(\text{ITS} = \tau \times \text{Interest} = \tau\,r_D\,D\).
+    With \(D = 100\), \(r_D = 5\%\) and \(\tau = 25\%\), the shield is $1.25 per year, not $25.
+  tags: [its]
+
+- id: capital-structure-tax-shield-08
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"In MM's 1963 model with corporate taxes but no costs of financial distress, firm value keeps rising with leverage,
+    so the optimal capital structure is (nearly) 100% debt."**
+  answer: true
+  solution: |
+    True. \(V_L = V_U + PV(\text{ITS})\), and the tax shield grows with every dollar of debt. With no offsetting cost,
+    value is maximized at (almost) all debt. This extreme conclusion is why the next step adds distress costs, which
+    gives the tradeoff theory and an interior optimum (L9 s.40).
+  source: 'L9 s.32, s.40'
+  tags: [mm-taxes, tradeoff]
+
+- id: capital-structure-tax-shield-09
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A firm keeps its debt-to-value ratio constant over time. Why should its interest tax shields be discounted at \(r_A\)
+    rather than at \(r_D\)?
+  choices:
+    - 'Because tax shields are guaranteed by the government and are therefore risk-free'
+    - 'Because the debt (and so the interest and the tax shields) rises and falls with firm value, so tax shields carry the firm''s asset risk'
+    - 'Because \(r_A\) is always lower than \(r_D\), which gives a conservative valuation'
+    - 'Because the cost of equity already includes the tax shield'
+  answer: 1
+  solution: |
+    With constant \(D/V\), debt is rebalanced with firm value (L9 s.38 chart). Future interest payments, and so the tax
+    shields, depend on how well the firm does. They are as risky as the assets, so the right rate is \(r_A\).
+    - Tax shields are not risk-free: they depend on future debt levels and on the firm having taxable profits.
+    - \(r_A\) is normally **higher** than \(r_D\), not lower.
+    - The last choice is irrelevant to the question.
+  source: 'L9 s.38'
+  tags: [pv-its]
+
+- id: capital-structure-tax-shield-10
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The interest tax shield creates value for a levered firm because one of the MM (1958) assumptions does not hold.
+    Which one?
+  choices:
+    - 'No transaction costs'
+    - 'No taxes'
+    - 'Complete markets'
+    - 'Investment decisions are fixed'
+  answer: 1
+  solution: |
+    MM's first assumption is **no taxes**. With corporate taxes, interest deductibility lets debt reduce the government's
+    claim, so \(V_L = V_U + PV(\text{ITS})\) (MM 1963).
+  source: 'L9 s.19, s.32'
+  tags: [frictions]
+
+- id: capital-structure-tax-shield-11
+  type: multi
+  difficulty: 2
+  prompt: |
+    L9 s.32 ("Beyond Modigliani–Miller") lists the frictions under which capital structure can matter. Which of these are
+    on that list? Select all that apply.
+  choices:
+    - 'Tax shield benefit of debt'
+    - 'Financial distress costs of debt'
+    - 'Asymmetry of information'
+    - 'Agency costs'
+    - 'The level of the risk-free interest rate'
+  answer: [0, 1, 2, 3]
+  solution: |
+    The slide lists the tax shield, distress costs, information asymmetry, transaction costs and agency costs.
+    The level of interest rates is not a friction: MM holds at any risk-free rate.
+  source: 'L9 s.32'
+  tags: [frictions]
+
+- id: capital-structure-tax-shield-12
+  type: open
+  difficulty: 2
+  prompt: |
+    Extend the MM "pizza" analogy to a world with corporate taxes. In 3–4 sentences, explain why debt can increase the value
+    of the firm to its investors even though the firm's operating cash flows (EBIT) do not change.
+  solution: |
+    Key points:
+    - With taxes there are **three** claimants on EBIT: debt holders, equity holders and the **government**.
+    - Interest is paid before tax, so it is deductible. Every dollar of interest reduces taxes by \(\tau\). Dividends do
+      not have this effect.
+    - The pizza (EBIT) is the same size, but the government's slice shrinks by \(\tau \times \text{Interest}\) and the
+      investors' slices together grow by the same amount (L9 s.35: 820 vs 800).
+    - So the value to investors is \(V_L = V_U + PV(\text{ITS})\). MM is not contradicted: we have simply relaxed its
+      no-tax assumption.
+  tags: [its, intuition]
+
+- id: capital-structure-tax-shield-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A firm with large accumulated tax losses, which expects to pay no corporate taxes for many years, gains little
+    value from increasing its debt to exploit the interest tax shield."**
+  answer: true
+  solution: |
+    True. The tax shield only has value if the firm has taxable income to deduct the interest from. A firm with no taxes
+    to pay (like Media General in the Buffett case, whose CFO expected no cash taxes "for the foreseeable future") gets
+    little or no shield in the near term. Its debt would bring the costs of leverage (distress risk) without the main benefit.
+  source: 'Buffett case context'
+  tags: [its]
+
+- id: capital-structure-tax-shield-14
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"To value a levered firm correctly, compute each year's \(FCF^L = FCF + \tau \times \text{Interest}\) and discount
+    it at the after-tax WACC, so that both the cash flows and the discount rate reflect the tax benefit of debt."**
+  answer: false
+  solution: |
+    False. This **double counts** the tax shield. The after-tax WACC already captures the tax benefit through the
+    \((1-\tau)r_D\) term (L9 s.37: "discounting cash flows at WACC takes into account the interest tax benefits").
+    With the WACC, discount the **unlevered** FCF. Alternatively, value the unlevered FCF at \(r_A\) and add
+    \(PV(\text{ITS})\) separately.
+  source: 'L9 s.36–37'
+  tags: [fcf-levered, double-counting]
+
+- id: capital-structure-tax-shield-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project is worth \(V_L = \$250\)M with financing that keeps \(D/V = 50\%\) forever. The debt costs \(r_D = 6\%\), the
+    tax rate is 21% and the project's all-equity cost of capital is \(r_A = 9\%\). Assume no growth, so the debt stays at
+    50% of $250M. What is the present value of the interest tax shields, in $M? Round to 2 decimals.
+  answer: 17.5
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \(D = 0.5 \times 250 = 125\). Annual ITS \(= 0.21 \times 6\% \times 125 = 1.575\).
+    \(PV(\text{ITS}) = 1.575/0.09 = \$17.5\)M (discounted at \(r_A\) because \(D/V\) is constant). This is the same
+    computation as the last step of the Flower Farm case.
+  source: 'Like L9 s.49'
+  tags: [pv-its]
+
+- id: capital-structure-tax-shield-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm takes on debt and pays $80 of interest. Its EBIT is unchanged. The total income going to its investors (debt +
+    equity) rises from $600 to $620. What is the firm's tax rate? Answer in percent.
+  answer: 25
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The gain to investors is the tax shield: \(620 - 600 = 20 = \tau \times 80 \Rightarrow \tau = 25\%\).
+  tags: [its]
+
+- id: capital-structure-tax-shield-17
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Suppose instead that a firm keeps its debt **fixed in dollar terms** (it never rebalances), so its \(D/V\) drifts as
+    firm value changes. According to L9 s.38, which statement is correct?
+  choices:
+    - 'A single WACC still values the firm correctly, as long as you use today''s \(D/V\)'
+    - 'Tax shields are now about as safe as the debt itself and should be discounted at \(r_D\), using the APV method (covered in later courses)'
+    - 'Tax shields should now be discounted at \(r_E\), because only shareholders benefit from them'
+    - 'Tax shields disappear when debt is fixed'
+  answer: 1
+  solution: |
+    With fixed debt, interest payments do not depend on how the firm performs, so the tax shields have roughly the risk of
+    the debt and are discounted at \(r_D\). \(D/V\) then changes over time, so a constant WACC no longer works. The
+    slides point to the APV method (15.402/15.434), which is beyond this course. The tax shields still exist; the
+    question is only which rate is right for them.
+  source: 'L9 s.38'
+  tags: [pv-its, wacc-validity]
+
+- id: capital-structure-tax-shield-18
+  type: group
+  difficulty: 3
+  prompt: |
+    **Announcing a permanent recapitalization.** Marlin Corp. is all-equity, worth $1,000M, with 50 million shares at $20.
+    It announces that it will borrow $300M at \(r_D = 5\%\), keep its debt at a constant fraction of firm value forever
+    (no growth, so about $300M of debt), and use the money to repurchase shares. Its tax rate is 25% and \(r_A = 10\%\).
+    Ignore distress costs.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the PV of the interest tax shields created by the new debt policy, in $M?'
+      answer: 37.5
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Annual ITS \(= 0.25 \times 5\% \times 300 = 3.75\). \(PV = 3.75/0.10 = \$37.5\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        When the policy is announced, but before any shares are repurchased, what should Marlin's share price be? Round to
+        2 decimals.
+      answer: 20.75
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Firm value rises to \(V_L = 1{,}000 + 37.5 = 1{,}037.5\). The debt has not been issued yet, so all of it belongs to
+        the 50M existing shares: \(1{,}037.5/50 = \$20.75\). The existing shareholders capture the tax benefit.
+    - type: numeric
+      difficulty: 3
+      prompt: 'How many shares (in millions) remain after the $300M buyback at that price? Round to 2 decimals.'
+      answer: 35.54
+      unit: 'M shares'
+      tol: 0.02
+      solution: |
+        \(300/20.75 = 14.46\) million shares are repurchased, leaving \(50 - 14.46 = 35.54\) million.
+        Check: equity \(= 1{,}037.5 - 300 = 737.5 = 35.54 \times 20.75\). The price stays at $20.75 after the buyback.
+  tags: [mm-taxes, pv-its]
+
+- id: capital-structure-tax-shield-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"The interest tax shield benefits mainly the firm's debt holders, since they are the ones who receive the interest."**
+  answer: false
+  solution: |
+    False. Debt holders receive a fair, market rate of interest, and their claim is worth what they paid for it. The
+    value created by the tax shield, a smaller tax bill, accrues to the **shareholders** of the firm when it adopts the
+    debt policy. It is a transfer away from the government's slice.
+  tags: [its]
+
+- id: capital-structure-tax-shield-20
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's unlevered free cash flow this year is $120M. It pays $40M of interest and has a 30% tax rate. What is the free
+    cash flow to all investors, \(FCF^L\), in $M?
+  answer: 132
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \(FCF^L = FCF + \tau \times \text{Interest} = 120 + 0.30 \times 40 = 132\).
+  source: 'L9 s.36'
+  tags: [fcf-levered]
+
+- id: capital-structure-tax-shield-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"When a firm moves from no debt to a permanent policy of keeping \(D/V\) constant, with debt of about \(D\) each year, its
+    value increases by \(\tau \times D\)."**
+  answer: false
+  solution: |
+    False under constant \(D/V\). The annual tax shield \(\tau r_D D\) is discounted at \(r_A\), so
+    \(PV(\text{ITS}) = \tau D \times \frac{r_D}{r_A}\), which is less than \(\tau D\) because \(r_D < r_A\).
+    \(\tau D\) is the answer only if the debt is **fixed and permanent** and the tax shields are discounted at \(r_D\). That is
+    the APV case, which this course does not use. Example: \(\tau = 25\%\), \(D = 300\), \(r_D = 6\%\), \(r_A = 10\%\) gives
+    \(PV = 45\), not 75.
+  source: 'L9 s.38'
+  tags: [pv-its]
+
+- id: capital-structure-tax-shield-22
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In the levered free-cash-flow formula \(FCF^L = (1-\tau)\text{EBITDA} + \tau(\text{Dep} + \text{Interest}) - \text{CapEx} - \Delta WC\),
+    interest is treated just like which other item, and why?
+  choices:
+    - 'Like capital expenditures, because both are cash outflows'
+    - 'Like depreciation, because both are tax-deductible, so each dollar saves \(\tau\) dollars of tax'
+    - 'Like working capital, because both are recovered at the end'
+    - 'Like EBITDA, because both are operating income'
+  answer: 1
+  solution: |
+    Both depreciation and interest reduce taxable income, so each generates a tax saving of \(\tau\) per dollar: the
+    depreciation tax shield and the interest tax shield. Interest itself is a payment *to* investors (debt holders), so it
+    is not subtracted from the cash flow available to all investors.
+  source: 'L9 s.36'
+  tags: [fcf-levered]

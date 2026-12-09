@@ -1,0 +1,453 @@
+- id: npv-annuities-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    An annuity pays $1,200 at the end of each year for 10 years. The discount rate is 6%. What is it worth today?
+    (in $, 2 decimals)
+  answer: 8832.1
+  unit: '$'
+  tol: 0.5
+  solution: |
+    \[ \PV = \frac{1{,}200}{0.06}\left(1 - \frac{1}{1.06^{10}}\right) = 1{,}200 \times 7.3601 = \$8{,}832.10. \]
+  tags: [annuity]
+
+- id: npv-annuities-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You deposit $5,000 at the end of each year for 30 years into an account earning 7%. How much is in the account
+    right after the last deposit? (in $, 2 decimals)
+  answer: 472303.93
+  unit: '$'
+  tol: 5
+  solution: |
+    FV of an annuity at the date of the last payment:
+    \[ \FV_{30} = 5{,}000 \times \frac{1.07^{30} - 1}{0.07} = 5{,}000 \times 94.4608 = \$472{,}303.93. \]
+    You deposited only $150,000. The rest is compound interest.
+  tags: [annuity, fv]
+
+- id: npv-annuities-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You borrow $25,000 and repay it with 5 equal annual payments, the first one year from now, at an 8% interest
+    rate. What is the annual payment? (in $, 2 decimals)
+  answer: 6261.41
+  unit: '$'
+  tol: 0.5
+  solution: |
+    The loan amount is the PV of the payments:
+    \[ A = \frac{25{,}000 \times 0.08}{1 - 1.08^{-5}} = \frac{2{,}000}{0.31942} = \$6{,}261.41. \]
+  tags: [annuity, loan-payment]
+
+- id: npv-annuities-04
+  type: group
+  difficulty: 2
+  prompt: |
+    (Variant of the lecture's car deal.) A dealer offers: **A:** pay $35,000 cash for the car. **B:** get $3,000 cash
+    back today and pay $600 per month for 72 months, first payment in one month. Your opportunity cost of money is a
+    4.8% APR, compounded monthly.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the PV of B''s 72 monthly payments? (in $, 2 decimals)'
+      answer: 37471.14
+      unit: '$'
+      tol: 1
+      solution: |
+        Monthly rate \(= 4.8\%/12 = 0.4\%\), \(T = 72\):
+        \[ \PV = \frac{600}{0.004}\left(1 - \frac{1}{1.004^{72}}\right) = 600 \times 62.4519 = \$37{,}471.14. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the total cost of offer B in today''s dollars? (in $, 2 decimals)'
+      answer: 34471.14
+      unit: '$'
+      tol: 1
+      solution: |
+        PV of payments minus the cash back: \(37{,}471.14 - 3{,}000 = \$34{,}471.14\).
+    - type: mcq
+      difficulty: 1
+      prompt: 'Which offer should you take?'
+      choices:
+        - A, because 72 × $600 = $43,200 is far more than $35,000
+        - B, because its cost in today's dollars is below $35,000
+        - A, because cash back is a marketing trick with no value
+        - They are equivalent
+      answer: 1
+      solution: |
+        B costs $34,471.14 in PV, about $529 less than A. Comparing the undiscounted $43,200 ignores the time value of
+        money. The cash back is real money today and must be included.
+  source: 'L1 s.58–60 (variant)'
+  tags: [annuity, monthly, car-loan]
+
+- id: npv-annuities-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A job pays $80,000 at the end of the first year, with raises of 3% per year, for 30 years (30 payments). The
+    discount rate is 6%. What is the PV of the salary stream? (in $, rounded to the nearest dollar)
+  answer: 1539704
+  unit: '$'
+  tol: 20
+  solution: |
+    \[ \PV = \frac{80{,}000}{0.06 - 0.03}\left(1 - \left(\frac{1.03}{1.06}\right)^{30}\right) = 2{,}666{,}667 \times 0.57739 = \$1{,}539{,}704. \]
+  tags: [growing-annuity]
+
+- id: npv-annuities-06
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stream pays $10,000 at \(t = 1\), growing 5% per year, for 20 payments. The discount rate is also 5%. What is
+    its PV? (in $, 2 decimals)
+  answer: 190476.19
+  unit: '$'
+  tol: 1
+  solution: |
+    With \(r = g\) the formula is 0/0. Use the special case: every term equals \(10{,}000(1.05)^{t-1}/1.05^t = 10{,}000/1.05\).
+    \[ \PV = \frac{T \times A}{1+r} = \frac{20 \times 10{,}000}{1.05} = \$190{,}476.19. \]
+  source: 'L1 s.55 (r = g case)'
+  tags: [growing-annuity, r-equals-g]
+
+- id: npv-annuities-07
+  type: group
+  difficulty: 3
+  prompt: |
+    (Exam-style, like the retirement problems of L1 s.55–57 and Midterm S26 Q2.) Priya is 30 today (\(t = 0\)) and
+    wants $1,500,000 in her retirement account when she turns 60 (\(t = 30\)). She will make 30 deposits at the end of
+    each year (\(t = 1, \dots, 30\)), each 4% larger than the previous one. The account earns 9% per year.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the present value (at \(t = 0\)) of her $1.5M target? (in $, 2 decimals)'
+      answer: 113056.7
+      unit: '$'
+      tol: 2
+      solution: |
+        \(1{,}500{,}000/1.09^{30} = 1{,}500{,}000/13.2677 = \$113{,}056.70\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What must her first deposit (at \(t = 1\)) be? (in $, 2 decimals)'
+      answer: 7481.83
+      unit: '$'
+      tol: 1
+      solution: |
+        Set the PV of the growing deposits equal to the PV of the target:
+        \[ \frac{X}{0.09 - 0.04}\left(1 - \left(\frac{1.04}{1.09}\right)^{30}\right) = 113{,}056.70 \]
+        The bracket is \(1 - 0.24446 = 0.75554\), so \(15.1108\,X = 113{,}056.70\) and \(X = \$7{,}481.83\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'How large is her last deposit, at \(t = 30\)? (in $, 2 decimals)'
+      answer: 23333.23
+      unit: '$'
+      tol: 1
+      solution: |
+        The 30th deposit has grown 29 times: \(7{,}481.83 \times 1.04^{29} = 7{,}481.83 \times 3.1187 = \$23{,}333.23\).
+        (\(1.04^{30}\) would be one growth step too many.)
+    - type: numeric
+      difficulty: 2
+      prompt: 'If instead she made 30 **equal** deposits, how large would each have to be? (in $, 2 decimals)'
+      answer: 11004.53
+      unit: '$'
+      tol: 1
+      solution: |
+        Level annuity: \(A \times \frac{1}{0.09}\left(1 - 1.09^{-30}\right) = 113{,}056.70\), so \(A = 113{,}056.70/10.2737 = \$11{,}004.53\).
+        Equivalently \(1{,}500{,}000/\left[(1.09^{30} - 1)/0.09\right] = 1{,}500{,}000/136.3075\). Growing deposits start lower
+        but end much higher.
+  source: 'Like L1 s.55–57; Midterm S26 Q2'
+  tags: [growing-annuity, savings-target]
+
+- id: npv-annuities-08
+  type: group
+  difficulty: 3
+  prompt: |
+    (Exam-style, like Midterm S25 Q3.) Jordan, 30, can either keep his job or do a two-year MBA. Salaries and tuition
+    are paid at year end; the discount rate is 7%.
+
+    - **Job:** $90,000 at \(t = 1\), growing 3% per year, last payment at \(t = 35\).
+    - **MBA:** tuition of $75,000 at \(t = 1\) and at \(t = 2\); then salary of $160,000 at \(t = 3\), growing 4% per year,
+      last payment at \(t = 35\).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the job path? (in $, rounded to the nearest dollar)'
+      answer: 1657002
+      unit: '$'
+      tol: 30
+      solution: |
+        35 growing payments starting at \(t = 1\):
+        \[ \NPV_{job} = \frac{90{,}000}{0.07 - 0.03}\left(1 - \left(\frac{1.03}{1.07}\right)^{35}\right) = 2{,}250{,}000 \times 0.73645 = \$1{,}657{,}002. \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the NPV of the MBA path? (in $, rounded to the nearest dollar)'
+      answer: 2700242
+      unit: '$'
+      tol: 50
+      solution: |
+        The salary runs from \(t = 3\) to \(t = 35\): **33 payments**. The formula values it at \(t = 2\):
+        \[ V_2 = \frac{160{,}000}{0.07 - 0.04}\left(1 - \left(\frac{1.04}{1.07}\right)^{33}\right) = 5{,}333{,}333 \times 0.60877 = \$3{,}246{,}757. \]
+        \[ \NPV_{MBA} = -\frac{75{,}000}{1.07} - \frac{75{,}000}{1.07^2} + \frac{3{,}246{,}757}{1.07^2} = -70{,}093 - 65{,}508 + 2{,}835{,}843 = \$2{,}700{,}242. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'By how much does the MBA increase Jordan''s wealth today? (in $, rounded to the nearest dollar)'
+      answer: 1043240
+      unit: '$'
+      tol: 60
+      solution: |
+        \(2{,}700{,}242 - 1{,}657{,}002 = \$1{,}043{,}240\). Do the MBA, since it has the higher NPV.
+  source: 'Like Midterm S25 Q3'
+  tags: [growing-annuity, deferred, career]
+
+- id: npv-annuities-09
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You rent an apartment for 12 months at $2,000 per month, paid at the **beginning** of each month (first payment
+    today). Your discount rate is 0.5% per month. What is the PV of the rent? (in $, 2 decimals)
+  answer: 23354.05
+  unit: '$'
+  tol: 0.5
+  solution: |
+    Annuity due: \(\PV = 2{,}000 + 2{,}000 \times \frac{1}{0.005}\left(1 - 1.005^{-11}\right) = 2{,}000 + 21{,}354.05 = \$23{,}354.05\).
+    Equivalently, the ordinary annuity times \(1.005\): \(23{,}237.86 \times 1.005\).
+  tags: [annuity-due]
+
+- id: npv-annuities-10
+  type: numeric
+  difficulty: 3
+  prompt: |
+    (Variant of PSet 1 P1.) You signed a 4-year office lease at $500,000 per year, paid at the **beginning** of each
+    year. Just before the first payment, the owner wants to buy back the lease. Similar space now rents for $650,000
+    per year. The discount rate is 5%. What is the minimum compensation you should ask for? (in $ millions,
+    3 decimals)
+  answer: 0.558
+  unit: '$M'
+  tol: 0.001
+  solution: |
+    Without the lease you would pay $150,000 more per year at \(t = 0, 1, 2, 3\) (annuity due):
+    \[ \PV = 0.15 + 0.15 \times \frac{1}{0.05}\left(1 - 1.05^{-3}\right) = 0.15 + 0.15 \times 2.7232 = \$0.558\text{M}. \]
+    Common errors: treating it as an ordinary annuity (0.532), or asking for the total rent ($2M) instead of the
+    extra cost.
+  source: 'PSet 1 P1 (variant)'
+  tags: [annuity-due, opportunity-cost]
+
+- id: npv-annuities-11
+  type: numeric
+  difficulty: 3
+  prompt: |
+    (Variant of PSet 1 P3.) A foundation gives a student $15,000 per year at \(t = 1, 2, 3, 4\). The student repays the
+    $60,000 in 6 equal interest-free installments of $10,000 at \(t = 5, \dots, 10\). The discount rate is 5%. What is the
+    NPV of this "scholarship" from the **foundation's** point of view? (in $, 2 decimals)
+  answer: -11431.41
+  unit: '$'
+  tol: 1
+  solution: |
+    Outflows: \(15{,}000 \times \frac{1}{0.05}(1 - 1.05^{-4}) = 15{,}000 \times 3.5460 = 53{,}189.26\).
+
+    Inflows: 6 payments starting at \(t = 5\), valued at \(t = 4\) with the annuity formula:
+    \(10{,}000 \times 5.0757 = 50{,}756.92\). Discounted 4 years: \(50{,}756.92/1.05^4 = 41{,}757.84\).
+
+    \(\NPV = -53{,}189.26 + 41{,}757.84 = -\$11{,}431.41\). The "interest-free loan" costs the foundation about $11,400
+    per student: that is the real size of the gift.
+  source: 'PSet 1 P3 (variant)'
+  tags: [annuity, deferred]
+
+- id: npv-annuities-12
+  type: group
+  difficulty: 3
+  prompt: |
+    (In the spirit of L1 s.62.) A lottery jackpot of $500 million is paid as 30 annual payments, the **first one
+    immediately**, each 5% larger than the previous one. Alternatively you can take a cash option of $225 million
+    today.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the first (immediate) payment? (in $ millions, 2 decimals)'
+      answer: 7.53
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        The payments sum to the jackpot: \(A(1 + 1.05 + \dots + 1.05^{29}) = A \times \frac{1.05^{30} - 1}{0.05} = 66.4388\,A = 500\),
+        so \(A = \$7.53\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the PV of the annuity option at a 7% discount rate? (in $ millions, 2 decimals)'
+      answer: 174.03
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        A growing annuity **due**: the first payment today plus 29 growing payments from \(t = 1\), whose first is
+        \(7.5257 \times 1.05\):
+        \[ \PV = 7.5257 + \frac{7.5257 \times 1.05}{0.07 - 0.05}\left(1 - \left(\frac{1.05}{1.07}\right)^{29}\right) = 7.5257 + 166.50 = \$174.03\text{M}. \]
+        Equivalently, the ordinary growing-annuity value of 30 payments times 1.07.
+    - type: mcq
+      difficulty: 2
+      prompt: 'At a 7% discount rate, which option should you choose?'
+      choices:
+        - The annuity, because $500M > $225M
+        - The cash option, because $225M > $174.03M in present value
+        - The annuity, because its payments grow with inflation
+        - They are worth the same
+      answer: 1
+      solution: |
+        Compare PVs: cash $225M vs annuity $174.03M, so take the cash. The $500M is an undiscounted sum. Growth is
+        already in the PV calculation.
+  source: 'L1 s.62 (variant)'
+  tags: [growing-annuity, annuity-due, lottery]
+
+- id: npv-annuities-13
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"With a positive discount rate, an annuity due is worth more than an otherwise identical ordinary annuity."**
+  answer: true
+  solution: |
+    True. Each payment arrives one period earlier, so every term is multiplied by \((1+r)\):
+    \(\PV_{\text{due}} = (1+r)\,\PV_{\text{ordinary}}\).
+  tags: [annuity-due]
+
+- id: npv-annuities-14
+  type: tf
+  difficulty: 2
+  prompt: '**"Doubling the number of payments of a level annuity doubles its present value."**'
+  answer: false
+  solution: |
+    False. The extra payments come later and are discounted more heavily. At 6%, 10 payments of $1 are worth $7.36
+    and 20 payments are worth $11.47, far less than double. Only at \(r = 0\) would the PV double.
+  tags: [annuity]
+
+- id: npv-annuities-15
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If the growth rate of a growing annuity equals the discount rate, the formula
+    \(\frac{A}{r-g}\left(1 - \frac{(1+g)^T}{(1+r)^T}\right)\) breaks down because the stream has an infinite present value."**
+  answer: false
+  solution: |
+    False. The formula becomes 0/0 but the stream is finite. Each payment \(A(1+g)^{t-1}\) discounted at \(r = g\) is
+    worth exactly \(A/(1+r)\), so \(\PV = T \cdot A/(1+r)\). An infinite value arises only for a growing **perpetuity**
+    with \(g \ge r\).
+  tags: [growing-annuity, r-equals-g]
+
+- id: npv-annuities-16
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The lecture derives the annuity formula by no arbitrage. Which combination has exactly the same cash flows as an
+    annuity paying \(A\) at \(t = 1, \dots, T\)?
+  choices:
+    - Buy a perpetuity today and sell a perpetuity that starts at \(t = T\)
+    - Buy a perpetuity today and, at \(t = T\), sell the perpetuity of remaining payments (worth \(A/r\) at \(T\))
+    - Buy \(T\) perpetuities today and sell them at \(t = 1\)
+    - Buy a perpetuity today and sell it today
+  answer: 1
+  solution: |
+    The perpetuity pays \(A\) at \(1, 2, \dots\). Selling the remaining payments at \(T\) removes \(A\) at \(T+1, T+2, \dots\),
+    leaving \(A\) at \(1, \dots, T\). Hence \(\PV = A/r - (A/r)/(1+r)^T\). A perpetuity "starting at \(T\)" (first
+    payment at \(T\)) would remove the \(T\)-th payment as well.
+  source: 'L1 s.53–54'
+  tags: [annuity, derivation, no-arbitrage]
+
+- id: npv-annuities-17
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You owe $10,000 on a card charging 1% per month and pay $250 at the end of each month. How many months until the
+    debt is repaid? (in months, 2 decimals)
+  answer: 51.34
+  unit: 'months'
+  tol: 0.05
+  solution: |
+    Solve \(10{,}000 = 250 \times \frac{1}{0.01}\left(1 - 1.01^{-T}\right)\): \(1.01^{-T} = 1 - 0.01 \times 10{,}000/250 = 0.6\), so
+    \[ T = -\frac{\ln 0.6}{\ln 1.01} = \frac{0.5108}{0.00995} = 51.34 \text{ months}. \]
+    About 4.3 years, during which you pay \(51.34 \times 250 \approx \$12{,}800\).
+  tags: [annuity, solve-T]
+
+- id: npv-annuities-18
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A $10,000 loan is repaid with 36 monthly payments of $320, the first in one month. What APR (compounded monthly)
+    is the lender charging? (in %, 2 decimals; solve by trial and error or with a financial calculator)
+  answer: 9.43
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Find the monthly rate \(m\) with \(320 \times \frac{1}{m}\left(1 - (1+m)^{-36}\right) = 10{,}000\), i.e. an annuity factor of
+    31.25. At 0.75%/month the factor is 31.447 (too high), and at 0.8% it is 31.172 (too low). Interpolating gives
+    \(m \approx 0.786\%\). APR \(= 12 \times 0.786\% = 9.43\%\) (EAR 9.85%). This is the technique behind the PSet 1
+    breakeven car-dealer rate.
+  source: 'Like PSet 1 P4'
+  tags: [annuity, solve-rate]
+
+- id: npv-annuities-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A growing annuity has its first payment at \(t = 3\) and its last at \(t = 20\). You apply the formula
+    \(\frac{A}{r-g}\left(1 - \left(\frac{1+g}{1+r}\right)^{T}\right)\). Which \(T\) do you use, and at which date is the result?
+  choices:
+    - '\(T = 20\); value at \(t = 0\)'
+    - '\(T = 18\); value at \(t = 2\)'
+    - '\(T = 17\); value at \(t = 3\)'
+    - '\(T = 18\); value at \(t = 3\)'
+  answer: 1
+  solution: |
+    The number of payments is \(20 - 3 + 1 = 18\). The formula values the stream one period before its first payment,
+    i.e. at \(t = 2\). Then divide by \((1+r)^2\) to get the value today.
+  tags: [growing-annuity, timing]
+
+- id: npv-annuities-20
+  type: open
+  difficulty: 2
+  prompt: |
+    In the lecture's retirement example the professor says you can solve for the first deposit using either a
+    present-value approach or a future-value approach and "would get the same answer". Explain why.
+  solution: |
+    - Both approaches state the same equality: the deposits must be worth exactly as much as the target.
+    - The PV approach compares the two at \(t = 0\): \(\PV(\text{deposits}) = \text{target}/(1+r)^T\).
+    - The FV approach compares them at \(t = T\): \(\FV(\text{deposits}) = \text{target}\).
+    - Moving both sides to another date multiplies both by the same factor \((1+r)^T\), so the solution for \(A\) is
+      unchanged. What matters is comparing values **at the same date**.
+  source: 'L1 s.56–57'
+  tags: [growing-annuity, savings-target]
+
+- id: npv-annuities-21
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You will deposit $3,000 at the end of this year and increase each deposit by 5% per year, for 25 deposits in total.
+    The account earns 8%. How much is in the account right after the 25th deposit? (in $, rounded to the nearest
+    dollar)
+  answer: 346212
+  unit: '$'
+  tol: 10
+  solution: |
+    FV of a growing annuity at the last payment:
+    \[ \FV_{25} = 3{,}000 \times \frac{1.08^{25} - 1.05^{25}}{0.08 - 0.05} = 3{,}000 \times \frac{6.8485 - 3.3864}{0.03} = \$346{,}212. \]
+  tags: [growing-annuity, fv]
+
+- id: npv-annuities-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"When saving for a fixed future target with a fixed number of deposits and a fixed return, choosing a higher
+    growth rate for the deposits lowers the required first deposit."**
+  answer: true
+  solution: |
+    True. With faster growth, more of the total saving is shifted to later deposits, so each dollar of first deposit
+    generates more value: the growing-annuity factor \(\frac{1}{r-g}\left(1 - \left(\frac{1+g}{1+r}\right)^T\right)\)
+    increases with \(g\). Example (Priya): equal deposits need $11,005, while deposits growing 4% start at $7,482. The
+    total amount deposited is larger, though, because the later deposits are bigger.
+  tags: [growing-annuity, savings-target]
+
+- id: npv-annuities-23
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"The future value of an ordinary annuity at the date of its last payment equals its present value multiplied by
+    \((1+r)^T\)."**
+  answer: true
+  solution: |
+    True. Both are values of the same stream at two dates \(T\) periods apart:
+    \(\FV_T = \PV(1+r)^T = A\frac{(1+r)^T - 1}{r}\) (L1 s.54).
+  tags: [annuity, fv]

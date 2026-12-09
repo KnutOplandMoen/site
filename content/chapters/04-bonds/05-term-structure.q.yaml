@@ -1,0 +1,365 @@
+- id: bonds-term-structure-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The 1-year rate today is 2%, and the market expects the 1-year rate one year from now to be 4%. According to the
+    Expectations Hypothesis, what is today's 2-year spot rate (exact, geometric average)? Percent, three decimals.
+  answer: 2.995
+  unit: '%'
+  tol: 0.002
+  solution: |
+    \[ (1+r_{t,2})^2 = (1.02)(1.04) = 1.0608 \;\Rightarrow\; r_{t,2} = 1.0608^{1/2} - 1 = 2.995\% \]
+    The arithmetic approximation gives \(\tfrac12(2\% + 4\%) = 3\%\), very close.
+  source: 'Like L5 s.38'
+  tags: [expectations-hypothesis]
+
+- id: bonds-term-structure-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The 1-year rate is 5% today and is expected to fall to 3% next year. Under the Expectations Hypothesis, the exact
+    2-year spot rate today is:
+  choices:
+    - '4.000%'
+    - '3.995%'
+    - '8.150%'
+    - '4.500%'
+  answer: 1
+  solution: |
+    \( r_{t,2} = [(1.05)(1.03)]^{1/2} - 1 = 1.0815^{1/2} - 1 = 3.995\% \).
+    4.000% is the arithmetic **approximation**; 8.15% is the 2-year total return \((1.05)(1.03) - 1\), not annualized;
+    4.5% has no basis. The curve is downward-sloping (5% vs 3.995%) because rates are expected to fall.
+  source: 'Like L5 s.36–38'
+  tags: [expectations-hypothesis]
+
+- id: bonds-term-structure-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The 1-year spot rate is 4.0% and the 2-year spot rate is 4.5%. Under the Expectations Hypothesis, what 1-year rate
+    does the market expect one year from now? Percent, two decimals (use the exact formula).
+  answer: 5.00
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \[ 1 + E_t(r_{t+1,1}) = \frac{(1.045)^2}{1.04} = \frac{1.092025}{1.04} = 1.050024 \;\Rightarrow\; E_t(r_{t+1,1}) = 5.00\% \]
+    Approximation: \(2(4.5\%) - 4.0\% = 5.0\%\).
+  tags: [implied-rates]
+
+- id: bonds-term-structure-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    Assume the Expectations Hypothesis holds and there is no arbitrage. Zero-coupon bonds paying $1 in 1, 2 and 3
+    years all trade at **$0.95**. **"The implied expected 1-year spot rate next year is strictly lower than the current
+    1-year spot rate."**
+  answer: true
+  solution: |
+    True. Spot rates: \(r_1 = 1/0.95 - 1 = 5.26\%\), \(r_2 = (1/0.95)^{1/2} - 1 = 2.60\%\), \(r_3 = 1.72\%\): the curve slopes
+    down. Implied rate for next year: \(P_1/P_2 - 1 = 0.95/0.95 - 1 = 0\% < 5.26\%\). Under the EH a downward-sloping
+    curve means short rates are expected to fall.
+  source: 'Style of Spring 2026 midterm Q1e'
+  tags: [implied-rates, curve-shapes]
+
+- id: bonds-term-structure-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A 1-year Treasury zero trades at $0.960 and a 2-year Treasury zero at $0.915 (per $1 face). Under the Expectations
+    Hypothesis, what is the expected 1-year rate one year from now? Percent, two decimals.
+  answer: 4.92
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \[ 1 + E_t(r_{t+1,1}) = \frac{P_1}{P_2} = \frac{0.960}{0.915} = 1.04918 \;\Rightarrow\; 4.92\% \]
+    (Via rates: \(r_1 = 4.17\%\), \(r_2 = 4.54\%\), and \(1.04542^2/1.04167 = 1.04918\).)
+  tags: [implied-rates]
+
+- id: bonds-term-structure-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Under the Expectations Hypothesis, an upward-sloping yield curve means the market expects short-term interest
+    rates to rise."**
+  answer: true
+  solution: |
+    True. Under the EH long rates are (geometric) averages of today's and expected future short rates. For the
+    average to exceed today's short rate, future short rates must be expected to be higher (L5 s.37; L8 s.31).
+    (Without the pure EH, part of the slope could be a risk premium.)
+  source: 'L5 s.37; L8 s.31'
+  tags: [expectations-hypothesis, curve-shapes]
+
+- id: bonds-term-structure-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If the Expectations Hypothesis holds exactly, long-term bonds earn higher average returns than short-term bonds
+    because they are riskier."**
+  answer: false
+  solution: |
+    False. Under the pure EH, investors are **indifferent** between holding a long bond and rolling over short bonds:
+    the expected returns are equal, with no reward for risk. The fact that long bonds *do* earn more on average
+    (4.6% for 3-month vs 6.5% for 30-year Treasuries since 1952) is evidence **against** the pure EH and in favor of a
+    risk premium (L5 s.40).
+  source: 'L5 s.40'
+  tags: [risk-premium]
+
+- id: bonds-term-structure-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In February 2022 the U.S. yield curve rose very steeply from about 0% at the shortest maturities to about 1.75% at
+    3 years. Through the lens of the Expectations Hypothesis, the most natural reading was:
+  choices:
+    - 'Investors expected the Fed to cut short-term rates'
+    - 'Investors expected the Fed to raise short-term rates in the near future'
+    - 'Long-term Treasuries had become riskier than short-term ones'
+    - 'A recession was imminent'
+  answer: 1
+  solution: |
+    A steep **short end** means 2- and 3-year rates far above today's near-zero rate. Under the EH that requires
+    expected short rates to rise quickly: the market anticipated Fed hikes (which came in 2022) (L5 s.41). A risk
+    premium is a better explanation for the gentle slope at **long** maturities, not for a jump over 1–3 years. A
+    recession signal would be an **inverted** curve, and rate cuts would make the curve slope down.
+  source: 'L5 s.41'
+  tags: [curve-shapes]
+
+- id: bonds-term-structure-09
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Suppose long bonds carry a positive risk premium that grows with maturity. Today's yield curve is perfectly flat
+    at 4%. What does this suggest about the market's expected future 1-year rates?
+  choices:
+    - 'They are expected to stay at 4%'
+    - 'They are expected to be somewhat below 4%'
+    - 'They are expected to be somewhat above 4%'
+    - 'Nothing: with a risk premium the curve contains no information about expected rates'
+  answer: 1
+  solution: |
+    Long rates = what expected short rates imply **plus** a risk premium. If long rates are only 4% *including* a
+    positive premium, the EH part must be below 4%, so expected future short rates are below today's 4%. The
+    curve still carries information; you just have to net out the premium. ("Stay at 4%" would be the pure EH
+    reading.)
+  source: 'L5 s.40'
+  tags: [risk-premium]
+
+- id: bonds-term-structure-10
+  type: group
+  prompt: |
+    Today's spot rates (annual compounding) are: 1-year **3.0%**, 2-year **3.5%**, 3-year **3.8%**. Assume the
+    Expectations Hypothesis holds.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected 1-year rate one year from now, \(E_t(r_{t+1,1})\)? Percent, two decimals (exact).'
+      answer: 4.00
+      unit: '%'
+      tol: 0.01
+      solution: |
+        \( 1 + E_t(r_{t+1,1}) = 1.035^2/1.03 = 1.071225/1.03 = 1.040024 \Rightarrow 4.00\% \)
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the expected 1-year rate two years from now, \(E_t(r_{t+2,1})\)? Percent, two decimals (exact).'
+      answer: 4.40
+      unit: '%'
+      tol: 0.01
+      solution: |
+        Compare the 3-year and 2-year investments:
+        \[ 1 + E_t(r_{t+2,1}) = \frac{(1.038)^3}{(1.035)^2} = \frac{1.118386}{1.071225} = 1.044026 \Rightarrow 4.40\% \]
+    - type: mcq
+      difficulty: 2
+      prompt: 'Using the arithmetic approximation of the EH, what is the expected 1-year rate two years from now?'
+      choices:
+        - '\(3 \times 3.8\% - 2 \times 3.5\% = 4.4\%\)'
+        - '\(3.8\% - 3.5\% = 0.3\%\)'
+        - '\((3.0\% + 3.5\% + 3.8\%)/3 = 3.43\%\)'
+        - '\(2 \times 3.8\% - 3.5\% = 4.1\%\)'
+      answer: 0
+      solution: |
+        Approximately \(3r_{t,3} = r_{t,1} + E_t r_{t+1,1} + E_t r_{t+2,1}\) and \(2r_{t,2} = r_{t,1} + E_t r_{t+1,1}\). Subtracting:
+        \(E_t r_{t+2,1} \approx 3r_{t,3} - 2r_{t,2} = 11.4\% - 7.0\% = 4.4\%\), matching the exact 4.40%. The other choices
+        either ignore the weights or average the wrong things.
+    - type: tf
+      difficulty: 1
+      prompt: '**"Under the EH, this curve says the market expects the 1-year rate to rise over the next two years."**'
+      answer: true
+      solution: |
+        True: from 3.0% today to 4.0% next year and 4.4% the year after. That is what an upward-sloping curve means
+        under the EH.
+  tags: [implied-rates, expectations-hypothesis]
+
+- id: bonds-term-structure-11
+  type: group
+  prompt: |
+    The 1-year rate today is **4%**. The market expects the 1-year rate to be **4.5%** next year, **5%** in two years
+    and **5%** in three years. Assume the Expectations Hypothesis holds.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is today''s 2-year spot rate? Percent, two decimals.'
+      answer: 4.25
+      unit: '%'
+      tol: 0.01
+      solution: |
+        \( r_{t,2} = [(1.04)(1.045)]^{1/2} - 1 = 1.0868^{1/2} - 1 = 4.25\% \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is today''s 3-year spot rate? Percent, two decimals.'
+      answer: 4.50
+      unit: '%'
+      tol: 0.01
+      solution: |
+        \( r_{t,3} = [(1.04)(1.045)(1.05)]^{1/3} - 1 = 1.14114^{1/3} - 1 = 4.50\% \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is today''s 4-year spot rate? Percent, two decimals.'
+      answer: 4.62
+      unit: '%'
+      tol: 0.01
+      solution: |
+        \( r_{t,4} = [(1.04)(1.045)(1.05)(1.05)]^{1/4} - 1 = 1.19820^{1/4} - 1 = 4.62\% \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the price of a 3-year Treasury zero with $100 face value? Dollars, two decimals.'
+      answer: 87.63
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \( P = 100/[(1.04)(1.045)(1.05)] = 100/1.14114 = \$87.63 \). Under the EH the price of a zero is just $100
+        discounted at the sequence of expected short rates.
+  source: 'L5 s.39 (general EH)'
+  tags: [expectations-hypothesis]
+
+- id: bonds-term-structure-12
+  type: open
+  difficulty: 2
+  prompt: |
+    Give two reasons from the lecture why the Expectations Hypothesis may fail, and explain what the term structure
+    reflects once we allow for them.
+  solution: |
+    - **Different horizons:** not all investors have a two-year (or \(n\)-year) horizon, so the indifference argument
+      need not hold.
+    - **Long bonds are risky:** if you need your money before maturity and rates have risen, the long bond's price
+      has dropped (interest-rate risk). Investors demand compensation for that risk.
+    - Hence the **term structure reflects (1) expected future short rates and (2) a risk premium** on long bonds.
+      Consequences: long bonds earn more on average (4.6% vs 6.5% since 1952) and the curve slopes up on average; an
+      upward slope is not by itself proof that rates are expected to rise.
+  source: 'L5 s.40; L8 s.31'
+  tags: [risk-premium]
+
+- id: bonds-term-structure-13
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which statements are consistent with the lecture's discussion of yield curves? Select all that apply.
+  choices:
+    - 'The central bank directly controls the short-term (overnight) nominal rate.'
+    - 'An inverted curve (short rates above long rates) has preceded every U.S. recession since WWII.'
+    - 'An inversion guarantees a recession within a year.'
+    - 'Under the EH, an inverted curve means short rates are expected to fall.'
+    - 'Long-term rates are set by the central bank at its policy meetings.'
+  answer: [0, 1, 3]
+  solution: |
+    (1) L5 s.35. (2) L5 s.44, but "not written in stone for the future", so (3) is too strong. (4) Long rates
+    below the short rate require lower expected future short rates. (5) Long rates are **market-determined**; the
+    central bank influences them only indirectly.
+  source: 'L5 s.35, s.44'
+  tags: [curve-shapes]
+
+- id: bonds-term-structure-14
+  type: group
+  prompt: |
+    Zero-coupon Treasuries with $100 face trade at: 1-year **$99.0**, 2-year **$90.7**, 3-year **$88.9** (the data of the
+    Spring 2026 midterm, Q4). Assume the Expectations Hypothesis holds.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What 1-year rate does the market expect for year 2 (from \(t+1\) to \(t+2\))? Percent, two decimals.'
+      answer: 9.15
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( P_1/P_2 - 1 = 99.0/90.7 - 1 = 9.15\% \). (With rates: \(1.05^2/1.0101 - 1 = 9.15\%\).)
+    - type: numeric
+      difficulty: 3
+      prompt: 'What 1-year rate does the market expect for year 3 (from \(t+2\) to \(t+3\))? Percent, two decimals.'
+      answer: 2.02
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( P_2/P_3 - 1 = 90.7/88.9 - 1 = 2.02\% \). (With rates: \(1.04^3/1.05^2 - 1 = 2.03\%\), the difference being
+        rounding of the spot rates.)
+    - type: tf
+      difficulty: 2
+      prompt: |
+        **"This humped curve (spot rates of about 1%, 5% and 4%) means that, under the EH, the market expects the
+        1-year rate to jump next year and then fall sharply the year after."**
+      answer: true
+      solution: |
+        True. Expected 1-year rates: 1.01% this year, 9.15% next year, 2.02% the year after. A hump in spot rates
+        requires a big expected short rate in the middle year, followed by a much lower one. (Such extreme numbers
+        are a sign that exam data are stylized, not a realistic forecast.)
+  source: 'Data of Spring 2026 midterm Q4a'
+  tags: [implied-rates, curve-shapes]
+
+- id: bonds-term-structure-15
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"The Federal Reserve directly sets the 10-year Treasury yield, which is why the yield curve moves when the Fed
+    announces a policy decision."**
+  answer: false
+  solution: |
+    False. The central bank sets the **short-term (overnight)** nominal rate. Long-term rates are determined in the
+    market; they move on Fed announcements because the announcements change **expectations of future short
+    rates** (and possibly risk premia), which is exactly the EH channel (L5 s.35).
+  source: 'L5 s.35'
+  tags: [expectations-hypothesis]
+
+- id: bonds-term-structure-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Using the lecture's ZCB prices of 09/29/26, \(P_2 = 0.908\) and \(P_3 = 0.864\), what 1-year rate does the EH imply for
+    the third year (from year 2 to year 3)? Percent, two decimals.
+  answer: 5.09
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \( 1 + E_t(r_{t+2,1}) = P_2/P_3 = 0.908/0.864 = 1.05093 \Rightarrow 5.09\% \)
+  source: 'L5 s.11 data'
+  tags: [implied-rates]
+
+- id: bonds-term-structure-17
+  type: mcq
+  difficulty: 3
+  prompt: |
+    The 1-year rate is 3% and the 2-year spot rate is 4%. Every investor has a 2-year horizon and expects next year's
+    1-year rate to be 4.8%. Under the logic of the Expectations Hypothesis, what should happen?
+  choices:
+    - 'Nothing: the market is in equilibrium'
+    - 'Investors prefer to roll over 1-year bonds, so 2-year bond prices fall and the 2-year rate rises'
+    - 'Investors prefer the 2-year bond, so its price rises and the 2-year rate falls toward about 3.9%'
+    - 'The 1-year rate must jump to 4% immediately'
+  answer: 2
+  solution: |
+    Per $1: holding the 2-year bond gives \(1.04^2 = 1.0816\); rolling over gives an expected \(1.03 \times 1.048 = 1.07944\).
+    The 2-year bond is more attractive, so investors buy it, pushing its price up and its rate down until
+    \((1+r_{t,2})^2 = 1.07944\), i.e. \(r_{t,2} = 3.90\%\) (L5 s.37: "otherwise you wouldn't be indifferent").
+  source: 'L5 s.37'
+  tags: [expectations-hypothesis]
+
+- id: bonds-term-structure-18
+  type: numeric
+  difficulty: 1
+  prompt: |
+    The 1-year rate is 1% today, and the market expects the 1-year rate to be 2% next year and 3% the year after. Using
+    the **arithmetic approximation** of the EH, what is today's 3-year spot rate? Percent.
+  answer: 2.0
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \( r_{t,3} \approx (1\% + 2\% + 3\%)/3 = 2.0\% \). The exact geometric average is
+    \([(1.01)(1.02)(1.03)]^{1/3} - 1 = 1.997\%\), very close.
+  tags: [expectations-hypothesis]

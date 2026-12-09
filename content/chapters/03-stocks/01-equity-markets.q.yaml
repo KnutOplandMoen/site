@@ -1,0 +1,352 @@
+- id: stocks-equity-markets-01
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Rank the following claims from **most senior** (paid first in bankruptcy) to **most junior**.
+  choices:
+    - 'Common stock > preferred stock > bonds'
+    - 'Preferred stock > bonds > common stock'
+    - 'Bonds > preferred stock > common stock'
+    - 'Bonds > common stock > preferred stock'
+  answer: 2
+  solution: |
+    Debt is the senior claim. Preferred stock has priority over common stock but is still **subordinate to bonds**.
+    Common stock is the **residual** claim and is paid last.
+    Putting preferred above bonds confuses "fixed dividend" with "promised payment". Putting common above preferred
+    confuses "ownership/votes" with priority.
+  source: 'L4 s.19; L8 s.19, s.26'
+  tags: [seniority, preferred]
+
+- id: stocks-equity-markets-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which of the following is a **primary-market** transaction?
+  choices:
+    - 'You buy 100 Apple shares on NASDAQ from another investor.'
+    - 'A pension fund sells its stake in a listed bank to a hedge fund through a broker (OTC).'
+    - 'A company that has been listed for ten years sells 20 million newly issued shares to investors (an SEO).'
+    - 'A mutual fund buys shares of a company on the NYSE the day after its IPO.'
+  answer: 2
+  solution: |
+    The test is whether the **issuing firm receives the money**. In a seasoned (secondary) offering, the firm creates
+    and sells **new** shares, so it is a primary-market transaction even though the word "secondary" appears in its
+    name. The other three are trades of existing shares between investors (secondary market), including the trade
+    on the day after the IPO. Only the IPO itself is primary.
+  source: 'L4 s.20'
+  tags: [primary-market, ipo, seo]
+
+- id: stocks-equity-markets-03
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"U.S. stocks have earned about 11.7% per year on average since 1926, so an investor who holds a diversified
+    U.S. stock portfolio for 10 years is essentially guaranteed a positive real return."**
+  answer: false
+  solution: |
+    False. The average hides large risk: the annual SD is about 20%. The lecture's chart of rolling **10-year** average
+    S&P 500 real returns shows negative values from the mid-1970s to the early 1980s and around 2009 (down to about
+    −8% per year). Stocks are risky even over long horizons.
+  source: 'L4 s.24–25'
+  tags: [returns, risk]
+
+- id: stocks-equity-markets-04
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Because common shareholders own the firm, they are paid before bondholders when a firm is liquidated."**
+  answer: false
+  solution: |
+    False. Ownership means a **residual** claim. Shareholders receive only what is left after all creditors (and
+    preferred stockholders) have been paid in full. Debt is senior and common stock is junior.
+  source: 'L4 s.19'
+  tags: [seniority, residual-claim]
+
+- id: stocks-equity-markets-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Preferred stock is senior to the firm's bonds because its dividend is fixed in advance."**
+  answer: false
+  solution: |
+    False. Preferred stock has priority over **common** stock, but it is still **junior (subordinate) to bonds**. A
+    pre-set dividend makes its payments less uncertain than common dividends. It does not move preferred ahead of
+    debt in the order of payment.
+  source: 'L4 s.19'
+  tags: [preferred, seniority]
+
+- id: stocks-equity-markets-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Thanks to limited liability, a shareholder in a bankrupt firm whose debts exceed its assets loses at most the
+    amount she paid for her shares."**
+  answer: true
+  solution: |
+    True. Limited liability caps the loss at the amount invested: the shares can fall to zero, but creditors cannot
+    claim the shareholder's other wealth. The shortfall between assets and debts is borne by the creditors.
+  source: 'L4 s.19'
+  tags: [limited-liability]
+
+- id: stocks-equity-markets-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A common stock's dividends, like a bond's coupons, are a contractual obligation of the firm."**
+  answer: false
+  solution: |
+    False. Common-stock payouts (cash dividends, stock dividends, repurchases) are **uncertain in timing and
+    magnitude**. They depend on the firm's performance and on the board's payout policy. Coupons are promised, so
+    missing one is a default. Alphabet, for example, paid no dividend at all until April 2024.
+  source: 'L4 s.16'
+  tags: [dividends, definitions]
+
+- id: stocks-equity-markets-08
+  type: multi
+  difficulty: 1
+  prompt: |
+    Through which of the following can a common shareholder receive payments from the firm? Select all that apply.
+  choices:
+    - 'Cash dividends'
+    - 'Stock dividends (additional shares)'
+    - 'Share repurchases'
+    - 'A fixed coupon paid on pre-set dates'
+    - 'Repayment of the face value at a maturity date'
+  answer: [0, 1, 2]
+  solution: |
+    The lecture lists three forms of payout to shareholders: **cash dividends, stock dividends and share
+    repurchases**. Fixed coupons and repayment of principal at maturity are features of **bonds**. Common stock has
+    neither promised payments nor a maturity date.
+  source: 'L4 s.16'
+  tags: [dividends, repurchases]
+
+- id: stocks-equity-markets-09
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Who elects a public corporation's board of directors?
+  choices:
+    - 'The CEO, who chooses directors to advise her'
+    - 'The bondholders, because they provide most of the capital'
+    - 'The common shareholders, voting at the shareholders'' meeting or by proxy'
+    - 'The preferred shareholders, because their claim is senior to common stock'
+  answer: 2
+  solution: |
+    Voting rights belong to **common** shareholders, who elect the board at shareholders' meetings or by proxy.
+    The board then hires and fires the CEO on their behalf. Bondholders have no vote, and preferred stock
+    **generally has no voting rights** despite its priority. A CEO-appointed board would defeat the purpose of the
+    board, which is why NYSE/NASDAQ firms need a majority of independent directors.
+  source: 'L4 s.19'
+  tags: [voting, governance]
+
+- id: stocks-equity-markets-10
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A company has 3.2 billion shares outstanding, and they trade at $45 per share. What is its market
+    capitalization? Answer in **$ billions**.
+  answer: 144
+  unit: '$B'
+  tol: '0.5%'
+  solution: |
+    Market cap = number of shares × price per share = 3.2B × $45 = **$144 billion**. This is the market value of
+    the firm's equity. It is the number to compare with a DCF **equity** value, not with enterprise value.
+  source: 'L4 s.32, s.37'
+  tags: [market-cap]
+
+- id: stocks-equity-markets-11
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You buy 2,000 shares of a start-up airline at $30 per share. Two years later it goes bankrupt with debts far
+    larger than its assets. What is the **maximum** amount you can lose? Answer in dollars.
+  answer: 60000
+  unit: '$'
+  tol: '0.5%'
+  solution: |
+    Limited liability: you can lose at most what you invested, \(2{,}000 \times \$30 = \$60{,}000\). The creditors
+    absorb the rest of the shortfall.
+  source: 'L4 s.19'
+  tags: [limited-liability]
+
+- id: stocks-equity-markets-12
+  type: group
+  difficulty: 2
+  prompt: |
+    **Liquidation waterfall.** Harbor Shipping is liquidated. Its assets are sold for **$130 million**. It owes
+    **$90 million** to bondholders. Its preferred stock has a liquidation claim of **$25 million**. It has
+    **10 million** common shares outstanding.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much do the **preferred** stockholders receive? Answer in $ millions.'
+      answer: 25
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        Bondholders are paid first: $90M, leaving $40M. That covers the full $25M preferred claim, so preferred
+        holders receive **$25M**.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much does each **common** share receive? Answer in dollars per share.'
+      answer: 1.5
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Residual for common = 130 − 90 − 25 = $15M. Per share: \(15/10 = \$1.50\).
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        Suppose instead the assets fetch only **$100 million**. How much do the **preferred** holders receive?
+        Answer in $ millions.
+      answer: 10
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        Bondholders take $90M first, leaving $10M. Preferred holders receive that **$10M**, less than their $25M
+        claim.
+    - type: mcq
+      difficulty: 2
+      prompt: 'In the $100 million case, what happens to the common shareholders?'
+      choices:
+        - 'They receive $1.00 per share, splitting the remaining $10M with the preferred holders.'
+        - 'They receive nothing, and they owe the preferred holders the $15M shortfall.'
+        - 'They receive nothing, and their loss is limited to what they paid for their shares.'
+        - 'They receive the $10M, because common stock is the residual claim.'
+      answer: 2
+      solution: |
+        Once creditors and preferred holders are paid as far as possible, nothing is left: common shareholders
+        receive **zero**. Limited liability means they owe nothing further. "Residual" means they are paid **last**.
+        It does not mean they get whatever is left after bondholders only. Preferred is senior to common, and the
+        classes do not share pro rata.
+  source: 'Original; L4 s.19 (seniority, limited liability)'
+  tags: [seniority, waterfall, limited-liability]
+
+- id: stocks-equity-markets-13
+  type: group
+  difficulty: 2
+  prompt: |
+    **Stock returns.** Use the lecture's facts about U.S. equity returns (average about 11.7%, SD about 20%, big
+    swings).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: |
+        You buy a share at $80. During the year it pays a $2.40 dividend, and at year end it trades at $86. What is
+        your annual return including dividends? Answer in percent.
+      answer: 10.5
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \[ R = \frac{P_1 - P_0 + D_1}{P_0} = \frac{86 - 80 + 2.40}{80} = \frac{8.40}{80} = 10.5\% \]
+        That is a 7.5% capital gain plus a 3% dividend yield.
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        The U.S. market returned −38% in 2008 and +32% in 2009. What was $100 invested at the start of 2008 worth
+        at the end of 2009? Answer in dollars.
+      answer: 81.84
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \[ 100 \times 0.62 \times 1.32 = \$81.84 \]
+        The investor is still down 18.2%, even though the simple average return is −3%. A 38% loss needs a 61.3%
+        gain to recover.
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        Over a 10-year window in the late 1970s, the S&P 500 earned an average nominal return of about 5.5% per
+        year while realized CPI inflation averaged 7.5% per year. Using the lecture's approximation (real =
+        nominal − inflation), what was the average real return? Answer in percent.
+      answer: -2
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(r_{real} \approx 5.5\% - 7.5\% = -2.0\%\) per year. Ten years of holding stocks lost purchasing power.
+        Long horizons do not make stocks safe.
+  source: 'L4 s.24–25'
+  tags: [returns, real-returns]
+
+- id: stocks-equity-markets-14
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An activist investor wants to replace a company's CEO. Which right attached to common stock does she use, and
+    how?
+  choices:
+    - 'Her residual claim: she demands a special dividend large enough to force the CEO out.'
+    - 'Her voting rights: she collects other shareholders'' proxies to elect new directors, who can then replace the CEO.'
+    - 'Limited liability: she threatens to hold the CEO personally liable for the firm''s debts.'
+    - 'Her seniority: as a large shareholder, she ranks ahead of bondholders and can veto management.'
+  answer: 1
+  solution: |
+    Shareholders control the firm **indirectly**: they elect the **board**, and the board hires and fires the
+    CEO. Voting can happen by **proxy** (the lecture's Vanguard "proxy choice" example). Dividends are set by the
+    board, not demanded by shareholders. Limited liability protects shareholders; it gives them no power over the
+    CEO. Shareholders are never senior to bondholders.
+  source: 'L4 s.19'
+  tags: [voting, proxy, governance]
+
+- id: stocks-equity-markets-15
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"When a company does a seasoned equity offering (SEO), the cash raised goes to the investors who sold
+    their shares in the offering."**
+  answer: false
+  solution: |
+    False. An SEO is a **primary-market** issue: an already-public company creates and sells **new** shares, so the
+    money goes to the **company**. Trades between investors happen in the secondary market (exchanges, OTC), and
+    there the firm receives nothing.
+  source: 'L4 s.20'
+  tags: [seo, primary-market]
+
+- id: stocks-equity-markets-16
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain what it means that common stock is a **residual claim**. Use this to explain (i) why common
+    dividends are uncertain while bond coupons are not, and (ii) why shareholders nevertheless can benefit the most
+    when the firm does very well.
+  solution: |
+    A strong answer covers:
+    - **Residual claim:** shareholders are entitled to what remains of the firm's assets and cash flows **after**
+      all senior claims (debt, then preferred) are paid.
+    - (i) Creditors have a **contractual** promise (fixed coupons and principal), so missing a payment is a
+      default. Shareholders' payouts depend on what is left over and on the board's payout decisions, so they are
+      uncertain in timing and size.
+    - (ii) Creditors' payoff is **capped** at what they are owed. Everything above that belongs to shareholders,
+      so they capture all the upside in good states.
+    - Limited liability puts a floor at zero on their downside. Shareholders bear the most risk among the
+      claimants, which is why they demand a higher expected return.
+  source: 'L4 s.16, s.19'
+  tags: [residual-claim, risk]
+
+- id: stocks-equity-markets-17
+  type: group
+  difficulty: 3
+  prompt: |
+    **Delta Robotics** is liquidated. Its assets fetch **$160 million**. It owes **$100 million** to bondholders. It
+    has **2 million preferred shares**, each with a **$20** liquidation preference, and **5 million common shares**.
+    You bought common shares at **$8** each.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'How much does each common share receive in the liquidation? Answer in dollars per share.'
+      answer: 4
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Bondholders: $100M, leaving $60M. Preferred: 2M × $20 = $40M, paid in full, leaving $20M for common.
+        Per common share: \(20/5 = \$4.00\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is your percentage return on the common shares? Answer in percent (negative for a loss).'
+      answer: -50
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \((4 - 8)/8 = -50\%\). The bondholders and preferred holders are made whole because they are senior. As the
+        residual claimant, you absorb the loss, but limited liability caps it at your $8 per share.
+  source: 'Original; L4 s.19 (seniority, preferred, limited liability)'
+  tags: [waterfall, preferred, seniority]

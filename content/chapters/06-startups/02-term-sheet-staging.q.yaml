@@ -1,0 +1,487 @@
+- id: startups-term-sheet-staging-01
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which of the following are among the **four key elements** of a VC term sheet as presented in the lecture? Select all that apply.
+  choices:
+    - Staged commitment of capital
+    - Convertible security (e.g. convertible preferred)
+    - A personal guarantee by the founders on the VC's investment
+    - Covenants
+    - Registration rights
+    - A fixed annual interest payment to the VC
+  answer: [0, 1, 3, 4]
+  solution: |
+    L7 s.38: (1) **staged commitment of capital**, (2) **convertible security**, (3) **covenants**, (4) **registration
+    rights**. VCs buy equity-like claims (convertible preferred), not loans, so there is no fixed interest payment and
+    no personal guarantee. A start-up with negative cash flows could not pay fixed interest anyway.
+  source: 'L7 s.38'
+  tags: [term-sheet]
+
+- id: startups-term-sheet-staging-02
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The lecture says there is **asymmetric information** between the entrepreneur and the VC. Which of the following is a reason given for it?
+  choices:
+    - The VC has a better view of the firm's prospects than the entrepreneur
+    - Start-ups' assets are mostly intangible, and key inputs are hard to measure
+    - The entrepreneur and the VC want different things from the firm
+    - Start-ups are legally required to disclose less than public firms
+  answer: 1
+  solution: |
+    L7 s.37: the entrepreneur can assess the firm's value much more accurately because there are **few external
+    sources of information**, the assets are **intangible**, and inputs are **difficult to measure**. Choice A
+    reverses the direction. Choice C describes the *other* problem, asymmetric **objectives**.
+  source: 'L7 s.37'
+  tags: [term-sheet, asymmetry]
+
+- id: startups-term-sheet-staging-03
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "Staging the capital commitment always reduces the founders' dilution compared with raising all the money at once."
+  answer: false
+  solution: |
+    **False.** Staging reduces dilution only **if the firm's value rises** between rounds, that is, if the later
+    pre-money value exceeds the post-money value after the first stage (the share price goes up). If the firm
+    disappoints, the later round is priced lower and the founders give up *more*. The VC may also refuse to fund the
+    next round. L20 s.22: "less dilution of equity (**if you think you'll be successful!**)".
+  source: 'L20 s.22'
+  tags: [staging]
+
+- id: startups-term-sheet-staging-04
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A start-up raises $5M from a VC at a **pre-money** valuation of $15M. What fraction of the company does the VC own after the round? Answer in percent.
+  answer: 25
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Post-money = 15 + 5 = $20M. VC stake = 5/20 = **25%**.
+    The tempting mistake is 5/15 = 33.3%, which divides by the pre-money value.
+  source: 'L7 s.40 method'
+  tags: [pre-post-money]
+
+- id: startups-term-sheet-staging-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A founder raises $3M at a $9M pre-money valuation. What is the **post-money** valuation, in $ millions?
+  answer: 12
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Post-money = pre-money + new money = 9 + 3 = **$12M**. The investor owns 3/12 = 25%, and the founder keeps 9/12 = 75%.
+  source: 'L7 s.40 method'
+  tags: [pre-post-money]
+
+- id: startups-term-sheet-staging-06
+  type: group
+  difficulty: 2
+  prompt: |
+    **NovaCell** will eventually need **$12M**. Its founders own 100% of the shares. Today the pre-money value is **$16M**. If development goes well, the pre-money value later will be **$36M**. The founders compare three plans:
+
+    | Plan | Financing |
+    |---|---|
+    | 1 | Raise all $12M **now** at $16M pre-money |
+    | 2 | Raise all $12M **later** at $36M pre-money |
+    | 3 | Raise **$4M now** at $16M pre-money and **$8M later** at $36M pre-money |
+
+    Assume the later pre-money value is $36M under both Plan 2 and Plan 3 (the course convention). Answer in percent, to two decimals.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Plan 1: what share of NovaCell do the founders own after the financing?'
+      answer: 57.14
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Post-money = 16 + 12 = 28. Founders keep 16/28 = **57.14%**. The investor has 12/28 = 42.86%.
+    - type: numeric
+      difficulty: 1
+      prompt: 'Plan 2: what share do the founders own after the financing?'
+      answer: 75
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Post-money = 36 + 12 = 48. Founders keep 36/48 = **75.00%**.
+    - type: numeric
+      difficulty: 2
+      prompt: 'Plan 3: what share do the founders own after both stages?'
+      answer: 65.45
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Stage 1: post = 16 + 4 = 20, founders keep 16/20 = 80%.
+        Stage 2: post = 36 + 8 = 44, all existing owners keep 36/44 = 81.82%.
+        \[ \text{Founders} = \frac{16}{20}\times\frac{36}{44} = 0.8 \times 0.8182 = 65.45\% \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'Plan 3: what **total** percentage of the company have the founders given up to the two investors?'
+      answer: 34.55
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(100\% - 65.45\% = 34.55\%\). This is less than the stage-1 stake plus the stage-2 stake
+        (4/20 = 20% plus 8/44 = 18.18%, which sum to 38.18%) because the stage-1 investor is diluted by stage 2.
+    - type: numeric
+      difficulty: 3
+      prompt: 'Plan 3: what percentage of NovaCell does the **stage-1 investor** own after stage 2?'
+      answer: 16.36
+      unit: '%'
+      tol: 0.05
+      solution: |
+        The stage-1 investor owns 4/20 = 20% after stage 1. Stage 2 scales every existing stake by 36/44:
+        \[ 20\% \times \frac{36}{44} = 16.36\% \]
+        Check: 16.36% (stage-1 investor) + 18.18% (stage-2 investor, 8/44) = 34.55%, the total given up.
+        This mirrors L20 s.22's "16.6% × 20 = 3.32 pre stage 2, so 3.32/26 = 12.8%".
+  source: 'Variant of L7 s.40–41 / L20 s.22'
+  tags: [staging, pre-post-money]
+
+- id: startups-term-sheet-staging-07
+  type: group
+  difficulty: 2
+  prompt: |
+    **The lecture's exercise (L7 s.40–41).** You eventually need $8M. You have 10M shares outstanding, 100% held by the founders. Case 1: raise $8M now at a $10M pre-money valuation. Case 2: raise $8M later at a $20M pre-money valuation. Case 3: raise $2M now at $10M pre-money and $6M later at $20M pre-money.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Case 1: what is the post-money valuation, in $ millions?'
+      answer: 18
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        10 + 8 = **$18M**. The founders keep 10/18 = 55.6%.
+    - type: numeric
+      difficulty: 1
+      prompt: 'Case 3: what is the post-money valuation right after the **second** stage, in $ millions?'
+      answer: 26
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Pre-money of stage 2 is $20M, and $6M is raised: 20 + 6 = **$26M**. (After stage 1 it was 10 + 2 = $12M.)
+    - type: numeric
+      difficulty: 2
+      prompt: 'Case 3: what share of the company do the founders own after both stages? Answer in percent, to one decimal.'
+      answer: 64.1
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \[ \frac{10}{12}\times\frac{20}{26} = 0.8333 \times 0.7692 = 64.1\% \]
+        With share counts: stage 1 at $1.00 per share creates 2M shares (12M in total). Stage 2 at 20/12M = $1.667
+        per share creates 3.6M shares (15.6M in total). Founders: 10/15.6 = 64.1%.
+    - type: mcq
+      difficulty: 2
+      prompt: |
+        A classmate says: "In Case 3 we gave up 2/12 = 16.7% in stage 1 and 6/26 = 23.1% in stage 2, so 39.8% in total." What is wrong?
+      choices:
+        - Nothing; the founders have given up 39.8%
+        - The stage-2 stake should be 6/20 = 30%, because the investor pays the pre-money value
+        - The stage-1 investor's 16.7% is diluted by stage 2 to 16.7% × 20/26 = 12.8%, so the total given up is 12.8% + 23.1% = 35.9%
+        - The stage-1 stake should be computed on the stage-2 post-money value, 2/26 = 7.7%
+      answer: 2
+      solution: |
+        Stage 2 dilutes **everyone** who owned shares before it, including the stage-1 investor. Their stake falls to
+        16.7% × 20/26 = 12.8%, so the total given up is 12.8% + 23.1% = **35.9%** = 1 − 64.1% (L20 s.22).
+        Choice B divides by the pre-money value (always wrong). Choice D values the stage-1 money as if it had not grown
+        with the firm. The stage-1 stake is now worth 16.7% × 20 = $3.33M, not $2M.
+  source: 'L7 s.40–41, solved in L20 s.22'
+  tags: [staging, pre-post-money]
+
+- id: startups-term-sheet-staging-08
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A founder needs $15M in total. Today's pre-money value is $20M. She considers raising **$5M now** (at $20M pre-money) and the remaining **$10M later**. What is the **minimum** later pre-money valuation (in $ millions) at which this staged plan leaves her with at least as much of the company as raising all $15M now?
+  answer: 25
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    All now: founders keep 20/35 = 57.14%.
+    Staged with later pre-money \(V_L\): founders keep \(\frac{20}{25}\times\frac{V_L}{V_L+10}\). Setting the two equal:
+    \[ 0.8\,\frac{V_L}{V_L+10} = \frac{20}{35} \;\Rightarrow\; \frac{V_L}{V_L+10} = 0.7143 \;\Rightarrow\; V_L = 25 \]
+    So \(V_L = \$25\text{M}\), which is exactly the stage-1 **post-money** value (20 + 5). Staging pays off only if
+    the firm is worth more before stage 2 than right after stage 1, that is, if the share price rises.
+  source: 'Original; extends L20 s.22 "if you think you will be successful"'
+  tags: [staging]
+
+- id: startups-term-sheet-staging-09
+  type: group
+  difficulty: 2
+  prompt: |
+    **Staging when things go badly.** A founder owns 100% of a firm with a pre-money value of **$12M** today. She needs $12M in total and chooses to raise **$3M now** at the $12M pre-money value, planning to raise **$9M later**. Unfortunately, the product launch disappoints, and when she raises the $9M the pre-money valuation is only **$10M**.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What share of the firm does the founder own after both rounds? Answer in percent, to two decimals.'
+      answer: 42.11
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \[ \frac{12}{15} \times \frac{10}{19} = 0.8 \times 0.5263 = 42.11\% \]
+    - type: numeric
+      difficulty: 1
+      prompt: 'What share would she have kept by raising all $12M today at $12M pre-money? Answer in percent.'
+      answer: 50
+      unit: '%'
+      tol: 0.05
+      solution: |
+        12/24 = **50%**. In this bad state, staging cost her about 8 percentage points of ownership.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the minimum later pre-money valuation (in $ millions) at which the staged plan would have been at least as good as raising everything today?'
+      answer: 15
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Staging is at least as good when the later pre-money value is at least the stage-1 post-money value,
+        12 + 3 = **$15M**. Check: \(\tfrac{12}{15}\times\tfrac{15}{24} = 0.5\), the same as raising everything now.
+    - type: tf
+      difficulty: 2
+      prompt: '**True or false?** "Because she was diluted more, staging was a bad deal for the VC as well."'
+      answer: false
+      solution: |
+        **False.** The VC benefited from staging. It put in only $3M before the bad news. When the news arrived, it
+        could negotiate a lower price for the next round or walk away (its **right to abandon**). Staging protects the
+        investor in bad states, which is exactly why VCs like it.
+  source: 'Original; L7 s.44, L20 s.22'
+  tags: [staging]
+
+- id: startups-term-sheet-staging-10
+  type: multi
+  difficulty: 1
+  prompt: |
+    According to the lecture, which are advantages of staged capital commitment **for the VC**? Select all that apply.
+  choices:
+    - Tighter control of the start-up and of the money
+    - The right to abandon the project as new information arrives
+    - Lower transaction costs than a single round
+    - Higher valuations at later stages lead to less dilution of the VC's own stake
+  answer: [0, 1]
+  solution: |
+    L7 s.44: for the VC, **tighter control** and the **right to abandon**, which is a real option. Transaction costs
+    are *higher* with staging, since every round is a new negotiation. "Higher valuations later → less dilution" is an
+    advantage for the **entrepreneur**, whose shares are the ones being diluted.
+  source: 'L7 s.44'
+  tags: [staging]
+
+- id: startups-term-sheet-staging-11
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** "Staging has no real downside for the start-up: it simply spreads the same money over time."
+  answer: false
+  solution: |
+    **False.** L7 s.44 lists two risks of staging: **large transaction costs**, because each round is a new
+    negotiation with legal fees and management time, and **financing that is too tight can slow growth**. Staging
+    also adds valuation risk: if the next round is priced lower, the founders are diluted more.
+  source: 'L7 s.44'
+  tags: [staging]
+
+- id: startups-term-sheet-staging-12
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which registration right gives the VC an **exit if the firm performs poorly**?
+  choices:
+    - Piggy-back registration
+    - Redemption (selling the stock back to the firm at par plus dividends)
+    - Drag-along
+    - The no-shop clause
+  answer: 1
+  solution: |
+    **Redemption**: investors can sell their stock back to the firm at par plus dividends, and minority shareholders
+    can force a liquidation. This is the exit if the firm does poorly (L7 s.53). Piggy-back registration provides
+    liquidity in the *good* state (an IPO). Drag-along and no-shop are other term-sheet clauses, not registration rights.
+  source: 'L7 s.53'
+  tags: [registration-rights]
+
+- id: startups-term-sheet-staging-13
+  type: mcq
+  difficulty: 1
+  prompt: |
+    What does **piggy-back registration** allow?
+  choices:
+    - The VC can force the founders to sell the company
+    - The VC can include its own shares when the firm registers shares (e.g. in an IPO), usually at the firm's expense
+    - The VC can buy additional shares at the original price if the firm does well
+    - The firm can repurchase the VC's shares at par
+  answer: 1
+  solution: |
+    Piggy-back registration lets investors add their shares to any registration the firm makes, and the firm usually
+    pays the costs. It gives the VC **liquidity if the firm is successful** (L7 s.53). Choice A describes drag-along.
+    Choice D describes redemption, from the firm's side.
+  source: 'L7 s.53'
+  tags: [registration-rights]
+
+- id: startups-term-sheet-staging-14
+  type: tf
+  difficulty: 2
+  prompt: |
+    **True or false?** "Registration rights are rarely exercised, so they have little value to VCs and are usually left out of contracts."
+  answer: false
+  solution: |
+    **False.** They are included in about **85% of contracts**. They are rarely *used*, but they are a credible
+    threat: the VC *could* force redemption or join a registration. That threat improves the VC's bargaining position
+    and guarantees a path to liquidity (L7 s.53). Like an option, a right can be valuable even when it is seldom
+    exercised.
+  source: 'L7 s.53'
+  tags: [registration-rights]
+
+- id: startups-term-sheet-staging-15
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The sample Y Combinator term sheet gives investors a "**1× non-participating** liquidation preference". In a sale of the company, this means the investors receive:
+  choices:
+    - Their investment back and, in addition, their percentage share of everything that is left
+    - The larger of (i) their investment back or (ii) what they would receive by converting to common stock
+    - Exactly their original investment, no more and no less
+    - Nothing until the founders have recovered their own investment
+  answer: 1
+  solution: |
+    "Non-participating" means the investors **choose**: take the 1× preference (their money back, ahead of common)
+    *or* convert and share pro rata as common. They pick whichever is larger. Choice A describes a **participating**
+    preference ("double dip"). Choice C ignores the conversion option. Choice D reverses the seniority: preferred
+    stock ranks ahead of common. Section 6.4 gives a numerical illustration.
+  source: 'L7 s.54'
+  tags: [term-sheet-terms]
+
+- id: startups-term-sheet-staging-16
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The term sheet says founders and employees have "**4-year monthly vesting with a 1-year cliff**". A founder leaves after **18 months**. What fraction of her shares has vested?
+  choices:
+    - 0%, because she left before 4 years
+    - 25%
+    - 37.5%
+    - 100%, because founders' shares are not subject to vesting
+  answer: 2
+  solution: |
+    Nothing vests before the 1-year cliff. At 12 months, 12/48 = 25% vests at once, and then 1/48 vests each month.
+    At 18 months: 18/48 = **37.5%**. Vesting means "founders and employees get less compensation if they leave
+    early" (L7 s.55), which ties the team to the firm.
+  source: 'L7 s.55'
+  tags: [term-sheet-terms]
+
+- id: startups-term-sheet-staging-17
+  type: mcq
+  difficulty: 1
+  prompt: |
+    What does a **drag-along** right do?
+  choices:
+    - It forces minority shareholders to join a sale of the company that the required majority has approved
+    - It lets the VC sell its shares alongside the founders whenever the founders sell
+    - It adjusts the VC's share count up if later shares are sold more cheaply
+    - It prevents the company from negotiating with other investors for 30 days
+  answer: 0
+  solution: |
+    Drag-along "can force minority investors to join a sale" (L7 s.55), so a few holdouts cannot block an exit.
+    Choice B is a **co-sale (tag-along)** right, choice C is **anti-dilution**, and choice D is the **no-shop** clause.
+  source: 'L7 s.55'
+  tags: [term-sheet-terms]
+
+- id: startups-term-sheet-staging-18
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Why does a term sheet include a **no-shop** clause (e.g. 30 days)?
+  choices:
+    - To stop the company from using the term sheet to start a bidding war with other investors
+    - To prevent the founders from selling their shares to outside buyers
+    - To stop the VC from investing in competing start-ups
+    - To delay the company's IPO until the VC can exit
+  answer: 0
+  solution: |
+    The no-shop "stops the company from using the term sheet to start a bidding war" (L7 s.55). The VC spends time
+    and money on due diligence, so it wants a period of exclusivity in which the founders cannot shop the offer
+    around for a better price.
+  source: 'L7 s.55'
+  tags: [term-sheet-terms]
+
+- id: startups-term-sheet-staging-19
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain how a term sheet addresses the two asymmetries between an entrepreneur and a VC. Refer to at least two specific term-sheet elements.
+  solution: |
+    A strong answer covers:
+    - **Asymmetric information** (the founder knows the firm's value better). **Staging** releases money only as
+      milestones are met, so the VC learns before committing more and can abandon. **Covenants** (financial,
+      negative) require disclosure and VC approval for big decisions.
+    - **Asymmetric objectives** (the founder wants control; the VC wants control in bad states plus an exit).
+      **Convertible preferred** gives the VC downside protection and control rights while things are uncertain.
+      Control passes back to the founder after conversion, when the firm succeeds. **Registration rights** give the
+      VC an exit in both bad states (redemption) and good states (piggy-back).
+    - Net effect: the VC is protected and in control **in bad states**, and the founder keeps control and is well
+      rewarded **in good states**, which aligns incentives.
+  source: 'L7 s.37–38, L20 s.21'
+  tags: [term-sheet, asymmetry]
+
+- id: startups-term-sheet-staging-20
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which term-sheet element has the stated objective of "**obtaining liquidity for the VC and the entrepreneur**"?
+  choices:
+    - Staged commitment of capital
+    - Convertible security
+    - Covenants
+    - Registration rights
+  answer: 3
+  solution: |
+    **Registration rights** define the exit options (L7 s.38). Staging aims to manage investment risk, control
+    development and reduce dilution. The convertible security allocates control and cash-flow rights and provides
+    incentives. Covenants provide control rights and incentives.
+  source: 'L7 s.38'
+  tags: [term-sheet]
+
+- id: startups-term-sheet-staging-21
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A Series A investor has **anti-dilution** protection. A year later the company raises a Series B at a **lower price per share** than the Series A price (a "down round"). What happens, according to the lecture's definition?
+  choices:
+    - The Series A investor's number of shares is adjusted upward
+    - The Series B investors must pay the Series A price instead
+    - The founders receive additional shares to protect their stake
+    - Nothing; anti-dilution applies only to stock splits
+  answer: 0
+  solution: |
+    "Anti-dilution: if future shares are issued cheaper, your number of shares is adjusted up" (L7 s.55). The extra
+    shares for the protected investor come from everyone else's percentage, mostly the founders'. Anti-dilution
+    therefore shifts the cost of a down round onto the founders. The *formula* (broad-based weighted average) is not
+    part of the course.
+  source: 'L7 s.55'
+  tags: [term-sheet-terms]
+
+- id: startups-term-sheet-staging-22
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A founder raises **$3M now** at a $9M pre-money valuation and **$5M later** at a $24M pre-money valuation. What share of the firm does the founder own after both rounds? Answer in percent, to two decimals.
+  answer: 62.07
+  unit: '%'
+  tol: 0.05
+  solution: |
+    \[ \frac{9}{9+3}\times\frac{24}{24+5} = 0.75 \times 0.8276 = 62.07\% \]
+    Raising all $8M now would leave 9/17 = 52.94%. Staging wins here because the later pre-money value ($24M) is above
+    the stage-1 post-money value ($12M).
+  source: 'Variant of L7 s.40'
+  tags: [staging]
+
+- id: startups-term-sheet-staging-23
+  type: tf
+  difficulty: 1
+  prompt: |
+    **True or false?** "From the VC's point of view, staging works like a real option: at each round it can decide whether to keep investing, given what it has learned."
+  answer: true
+  solution: |
+    **True.** L7 s.44 lists the "**right to abandon** as new information arrives" as an advantage of staging. The VC
+    risks only the current round's money. If milestones are missed it can stop, or renegotiate the price, instead of
+    having committed everything at the start.
+  source: 'L7 s.44'
+  tags: [staging]

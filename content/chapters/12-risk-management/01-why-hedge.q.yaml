@@ -1,0 +1,564 @@
+- id: risk-management-why-hedge-01
+  type: tf
+  difficulty: 1
+  prompt: |
+    Good corporate risk management means reducing the firm's total risk as far as possible.
+  answer: false
+  solution: |
+    False. Risk management ≠ risk minimization: "no risks ⟺ no rewards." Good risk management means **choosing** risks.
+    Keep and manage the strategic risks the firm has an edge in bearing, and offload (hedge) the undesirable ones it has
+    no edge in, such as fuel prices for an airline or a fire at the plant (L16 s.6).
+  source: 'L16 s.6'
+  tags: [definitions]
+
+- id: risk-management-why-hedge-02
+  type: tf
+  difficulty: 1
+  prompt: |
+    A hedge reduces the risk of loss on the original position, but it typically also reduces some or all of the potential
+    upside.
+  answer: true
+  solution: |
+    True. A hedge is an offsetting position: it gains when the original exposure loses and loses when the exposure gains.
+    An airline that hedges fuel is protected if oil rises but does not benefit if oil falls (L16 s.6).
+  source: 'L16 s.6'
+  tags: [definitions]
+
+- id: risk-management-why-hedge-03
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Which statement best describes **hedging**?
+  choices:
+    - Taking an offsetting position in another asset to reduce or eliminate a source of risk
+    - Holding many different stocks so that firm-specific risks average out
+    - Choosing projects with low betas so that the firm's cost of capital falls
+    - Buying assets whose price is expected to rise in order to profit from the move
+  answer: 0
+  solution: |
+    Hedging = reducing or eliminating a source of risk by taking an **offsetting position** in another asset (L16 s.6).
+    - Holding many stocks is *diversification*, which investors do in their own portfolios. It is a reason firms often
+      do **not** need to hedge.
+    - Choosing low-beta projects changes the business, not a hedge of an existing exposure.
+    - Buying an asset because you expect it to rise is *speculation*, the opposite of hedging.
+  tags: [definitions]
+
+- id: risk-management-why-hedge-04
+  type: mcq
+  difficulty: 1
+  prompt: |
+    In 2007 Southwest's treasurer said, about oil prices, "We're not sure what to root for... Southwest is hurt, too,
+    by higher fuel prices, but far less than competitors." What does this best illustrate?
+  choices:
+    - Southwest speculated on oil and profited from correctly predicting the price rise
+    - Southwest's fuel hedges removed most of its oil exposure, so a price spike hurt it less than unhedged rivals and gave it a relative advantage
+    - Hedging made Southwest's expected fuel cost lower than its rivals' in every possible oil-price scenario
+    - Under perfect capital markets, Southwest's hedges must have increased its firm value
+  answer: 1
+  solution: |
+    Southwest had locked in fuel prices years earlier, so it was largely indifferent to oil ("not sure what to root
+    for"). When oil spiked, rivals' costs jumped and Southwest's did not: a **relative** advantage (L16 s.4).
+    - It is not speculation: a hedge offsets an existing exposure, it is not a bet on direction.
+    - If oil had **fallen**, the hedged airline would have paid more than its rivals. Hedging gives up upside.
+    - Under perfect markets a fairly priced hedge has zero NPV. Any value it created must come from frictions.
+  source: 'L16 s.4'
+  tags: [definitions, southwest]
+
+- id: risk-management-why-hedge-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A warehouse would cost $8M to rebuild after a fire. The probability of a fire this year is 5%. A policy pays $8M if
+    there is a fire. Ignoring the time value of money, what is the **actuarially fair premium**? Answer in $ millions.
+  answer: 0.4
+  unit: '$M'
+  tol: 0.005
+  solution: |
+    The fair premium equals the expected payout:
+    \[ \text{Fair premium} = p \times \text{Payout} = 0.05 \times \$8\text{M} = \$0.4\text{M} \]
+  source: 'Like L16 s.8'
+  tags: [fair-premium]
+
+- id: risk-management-why-hedge-06
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A policy pays $10M if a fire occurs (probability 12%) and costs $1.5M upfront. Ignoring the time value of money,
+    what is the **NPV of buying the policy**? Answer in $ millions (negative if it destroys value).
+  answer: -0.3
+  unit: '$M'
+  tol: 0.005
+  solution: |
+    \[ \NPV = -1.5 + 0.12 \times 10 = -1.5 + 1.2 = -\$0.3\text{M} \]
+    The premium exceeds the fair premium ($1.2M) by a **loading** of $0.3M. Without frictions, buying this policy
+    destroys $0.3M of value.
+  source: 'Like L16 s.8'
+  tags: [fair-premium]
+
+- id: risk-management-why-hedge-07
+  type: mcq
+  difficulty: 1
+  prompt: |
+    Real-world insurance premiums are usually **above** the expected payout. Which explanation is consistent with the
+    lecture?
+  choices:
+    - Insurers must earn a risk premium for bearing the firm-specific risk of each policy
+    - Administrative costs, adverse selection and moral hazard
+    - The time value of money always makes the premium larger than the payout
+    - Insurance is a derivative, and derivatives are always priced above their expected payoff
+  answer: 1
+  solution: |
+    L16 s.8: real-world premiums are higher because of **administrative costs, adverse selection** (the riskiest firms
+    are keenest to buy) and **moral hazard** (insured firms take less care).
+    - Insurers hold thousands of policies, so a single fire is diversifiable and earns no risk premium in the CAPM.
+    - Time value would make the premium *smaller* than the (later) payout, not larger.
+    - Derivatives are not "always priced above expected payoff". Fair pricing is the benchmark.
+  source: 'L16 s.8'
+  tags: [fair-premium]
+
+- id: risk-management-why-hedge-08
+  type: group
+  difficulty: 2
+  prompt: |
+    **Perfect capital markets.** A plant is worth $20M to shareholders and would cost $12M to rebuild after a fire. The
+    probability of a fire this year is 15%. An insurance policy pays $12M in case of fire and is **fairly priced**,
+    premium paid upfront. Without insurance, the firm can raise money from new investors after a fire at a fair price.
+    Ignore the time value of money. All answers in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the fair premium?'
+      answer: 1.8
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        \( 0.15 \times \$12\text{M} = \$1.8\text{M} \).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Without insurance, what is the old shareholders'' value **in the fire state**?'
+      answer: 8
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Raise $12M from new investors (they receive a $12M stake), rebuild for $12M:
+        \[ 20 - 12 \text{ (rebuild)} + 12 \text{ (raised)} - 12 \text{ (new investors' stake)} = \$8\text{M} \]
+        Equivalently: plant value minus the rebuild cost, $20M − $12M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected shareholder value **with** insurance? (For comparison, compute it without insurance too.)'
+      answer: 18.2
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        With insurance: \(20 - 1.8 = \$18.2\text{M}\) in **both** states (in the fire state: \(20 - 1.8 + 12 - 12\)), so
+        \(\E = \$18.2\text{M}\).
+        Without insurance: \(0.85 \times 20 + 0.15 \times 8 = 17 + 1.2 = \$18.2\text{M}\).
+        Equal: under perfect markets insurance redistributes value across states but doesn't change it.
+    - type: tf
+      difficulty: 2
+      prompt: 'Because the shareholders are risk-averse, they would be willing to pay somewhat more than $1.8M for this policy.'
+      answer: false
+      solution: |
+        False. The fire is firm-specific risk. Diversified shareholders eliminate it in their portfolios and are not
+        compensated for bearing it (CAPM), so they only care about the expected value. Any premium above $1.8M lowers
+        expected value below $18.2M and destroys value, unless there is a friction (L16 s.10).
+  source: 'Variant of L16 s.9'
+  tags: [fire-insurance, mm-benchmark]
+
+- id: risk-management-why-hedge-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    Under perfect capital markets, a firm should buy fairly priced fire insurance, because without it a fire would
+    destroy much of the shareholders' value.
+  answer: false
+  solution: |
+    False. Under perfect markets the firm can raise rebuilding funds at a fair price after a fire, and fair insurance
+    has zero NPV. Shareholder value is the same in expectation with or without it ($14M in the lecture example). The
+    insurance only reshuffles value between the no-fire and fire states. Diversified shareholders are indifferent to
+    this firm-specific risk (L16 s.9–10).
+  source: 'L16 s.9–10'
+  tags: [mm-benchmark]
+
+- id: risk-management-why-hedge-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the lecture's perfect-markets fire example (plant $15M, rebuild $10M, fire probability 10%, fair premium $1M),
+    how does buying insurance change shareholders' value?
+  choices:
+    - It raises value in both states, so the expected value rises
+    - It lowers value in the no-fire state by $1M and raises it in the fire state by $9M; the expected value is unchanged
+    - It lowers the discount rate on the firm's cash flows, so the present value rises
+    - It lowers value in the no-fire state and leaves the fire state unchanged, so the expected value falls
+  answer: 1
+  solution: |
+    No fire: $15M → $14M (−$1M premium). Fire: $5M → $14M (+$9M). Expected change:
+    \(0.9 \times (-1) + 0.1 \times 9 = 0\).
+    Insurance **redistributes** value across states. It cannot raise value in *both* states: someone (the insurer)
+    must be paid. The discount rate doesn't change because fire risk is firm-specific (beta unaffected).
+  source: 'L16 s.9'
+  tags: [mm-benchmark, fire-insurance]
+
+- id: risk-management-why-hedge-11
+  type: open
+  difficulty: 2
+  prompt: |
+    "Our shareholders are risk-averse, so management should insure every plant against fire, as long as the premium
+    is fair." Explain why this argument fails under perfect capital markets.
+  solution: |
+    Credit for:
+    - Fire risk is **firm-specific** (unrelated to the market). Shareholders can diversify it away very cheaply by holding
+      many stocks, where firm-specific shocks average out.
+    - In the CAPM only **systematic** risk earns a premium. Shareholders are not compensated for bearing firm-specific
+      risk, and removing it does not lower the discount rate (beta unchanged).
+    - So diversified shareholders care only about **expected** value. A fair premium equals the expected payout, so
+      insurance has **zero NPV** and leaves expected value unchanged ($14M in the lecture). It just redistributes value
+      across states, like MM.
+    - Their risk aversion is already handled by diversification. Insurance only adds value if there are **frictions**
+      (deadweight costs, undiversified stakeholders).
+  source: 'L16 s.9–10'
+  tags: [mm-benchmark]
+
+- id: risk-management-why-hedge-12
+  type: tf
+  difficulty: 3
+  prompt: |
+    A hedging program creates value for shareholders whenever it lowers the volatility of the firm's stock returns.
+  answer: false
+  solution: |
+    False. Lower volatility from hedging **firm-specific** risk does not change beta or the cost of capital, and
+    well-diversified shareholders do not reward lower idiosyncratic risk (L20 s.33). A hedge creates value only if it
+    reduces deadweight costs (distress, costly or unavailable external finance, taxes) or lowers what undiversified
+    stakeholders charge. Otherwise it is zero-NPV at fair prices, and negative after fees.
+  source: 'L20 s.33'
+  tags: [mm-benchmark, frictions]
+
+- id: risk-management-why-hedge-13
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which of the following is **not** a friction that can make corporate hedging valuable?
+  choices:
+    - Expected costs of financial distress
+    - Costly or unavailable outside financing after losses, leading to missed investments
+    - A tax system under which smoother taxable income lowers expected taxes
+    - Diversified shareholders' dislike of the total volatility of the firm's stock
+  answer: 3
+  solution: |
+    The first three are the deadweight costs listed by Stulz (1996) on L16 s.11: distress costs, costly outside
+    financing / underinvestment, and taxes. Diversified shareholders do **not** dislike firm-specific volatility. They
+    diversify it away, and only systematic risk is priced. That is the MM benchmark, not a friction.
+  source: 'L16 s.11'
+  tags: [frictions]
+
+- id: risk-management-why-hedge-14
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A plant is worth $18M to shareholders and costs $10M to rebuild after a fire (probability 5%). Fair insurance pays
+    $10M if there is a fire. Because of asymmetric information, the firm **cannot raise any money** after a fire. What is
+    the value created by buying the fair insurance? Answer in $ millions.
+  answer: 0.4
+  unit: '$M'
+  tol: 0.005
+  solution: |
+    Without insurance the fire state is worth $0 (no rebuild), so the NPV of rebuilding, \(18 - 10 = \$8\text{M}\), is
+    lost. With fair insurance the firm always rebuilds.
+    \[ \text{Value of insuring} = p \times \text{lost NPV} = 0.05 \times \$8\text{M} = \$0.4\text{M} \]
+    Check: with insurance \(18 - 0.5 = 17.5\) in both states. Without: \(0.95 \times 18 = 17.1\). Difference 0.4.
+  source: 'Variant of L16 s.12'
+  tags: [underinvestment, value-of-hedging]
+
+- id: risk-management-why-hedge-15
+  type: group
+  difficulty: 2
+  prompt: |
+    **Underinvestment.** Same plant as before: worth $20M, rebuild cost $12M, fire probability 15%, fair insurance
+    (payout $12M, premium $1.8M). Now, because investors know less than managers, the firm **cannot raise any funds**
+    after a fire. Ignore the time value of money. All answers in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected shareholder value **without** insurance?'
+      answer: 17
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Fire state: no rebuild → $0. \( \E = 0.85 \times 20 + 0.15 \times 0 = \$17.0\text{M} \).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the value created by buying the fair insurance?'
+      answer: 1.2
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        With insurance: $18.2M in both states. Value of insuring \(= 18.2 - 17.0 = \$1.2\text{M}\)
+        \(= 0.15 \times (20 - 12)\), the probability times the lost NPV of rebuilding.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the **maximum premium** shareholders should be willing to pay for this policy?'
+      answer: 3
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        With a premium \(P\), the insured value is \(20 - P\) in both states. Buy if \(20 - P \ge 17\), so
+        \(P \le \$3.0\text{M}\). That is the fair premium ($1.8M) plus the expected deadweight cost avoided ($1.2M).
+  source: 'Variant of L16 s.12'
+  tags: [underinvestment, value-of-hedging]
+
+- id: risk-management-why-hedge-16
+  type: group
+  difficulty: 2
+  prompt: |
+    Return to the lecture's plant: worth $15M, rebuild cost $10M, fire probability 10%, payout $10M. The only insurer
+    available charges **$1.3M** (not the fair $1M). Ignore the time value of money. Answers in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Under **perfect markets** (the firm can raise $10M at a fair price after a fire), what is the value created by buying this policy? (Negative if it destroys value.)'
+      answer: -0.3
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        With insurance: \(15 - 1.3 = \$13.7\text{M}\) in both states. Without: \(\E = 0.9 \times 15 + 0.1 \times 5 = \$14\text{M}\).
+        Value \(= 13.7 - 14 = -\$0.3\text{M}\): exactly minus the loading (1.3 − 1.0).
+    - type: numeric
+      difficulty: 3
+      prompt: 'If instead the firm **cannot raise funds** after a fire, what is the value created by buying this policy?'
+      answer: 0.2
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        Without insurance: \(\E = 0.9 \times 15 + 0.1 \times 0 = \$13.5\text{M}\). With insurance: $13.7M.
+        Value \(= 13.7 - 13.5 = +\$0.2\text{M}\) = expected deadweight cost avoided (0.5) − loading (0.3).
+    - type: mcq
+      difficulty: 2
+      prompt: 'What should the firm conclude?'
+      choices:
+        - Never buy an over-priced policy
+        - Buy only if the friction is present, because the expected deadweight cost avoided ($0.5M) exceeds the loading ($0.3M)
+        - Always buy, because insurance reduces risk
+        - Buy only under perfect markets, where the payout is guaranteed to be fair
+      answer: 1
+      solution: |
+        Value of hedging = expected deadweight cost avoided − loading. Without the friction that is \(0 - 0.3 < 0\);
+        with it, \(0.5 - 0.3 = +0.2 > 0\). A loaded policy can still be worth buying when it avoids a large enough
+        friction. "Always buy" ignores that a loaded hedge destroys value under MM.
+  source: 'Extension of L16 s.8–12'
+  tags: [underinvestment, value-of-hedging, loading]
+
+- id: risk-management-why-hedge-17
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Lecture plant: worth $15M, rebuild cost $10M, fire probability 10%. After a fire the firm **can** raise $10M, but
+    new investors demand a stake worth **$13M** in exchange for their $10M (costly external finance). Fair insurance
+    (payout $10M, premium $1M) is available. What is the value created by buying it? Answer in $ millions.
+  answer: 0.3
+  unit: '$M'
+  tol: 0.005
+  solution: |
+    Without insurance, in the fire state, rebuilding leaves old shareholders \(15 - 13 = \$2\text{M}\), better than $0 if
+    they don't rebuild. So they rebuild.
+    \[ \E[V_\text{unhedged}] = 0.9 \times 15 + 0.1 \times 2 = \$13.7\text{M} \]
+    With insurance: $14M in both states. Value of insuring \(= 14 - 13.7 = \$0.3\text{M} = 10\% \times \$3\text{M}\) of
+    deadweight financing cost.
+  source: 'Extension of L16 s.12 ("very costly, or even outright impossible")'
+  tags: [costly-finance, value-of-hedging]
+
+- id: risk-management-why-hedge-18
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Same as the previous question, but new investors now demand a stake worth **$16M** for their $10M. What is the
+    value created by buying the fair insurance? Answer in $ millions.
+  answer: 0.5
+  unit: '$M'
+  tol: 0.005
+  solution: |
+    Rebuilding would leave old shareholders \(15 - 16 = -\$1\text{M}\). With limited liability they won't rebuild, so the
+    fire state is worth $0 and the full $5M rebuild NPV is lost.
+    \[ \E[V_\text{unhedged}] = 0.9 \times 15 = \$13.5\text{M}, \qquad \text{Value} = 14 - 13.5 = \$0.5\text{M} \]
+    The deadweight cost is \(\min(\text{financing cost}, \text{NPV of rebuild}) = \min(6, 5) = \$5\text{M}\). Beyond the
+    point where the project is abandoned, higher financing costs no longer matter.
+  source: 'Extension of L16 s.12'
+  tags: [costly-finance, value-of-hedging]
+
+- id: risk-management-why-hedge-19
+  type: tf
+  difficulty: 2
+  prompt: |
+    Like firm-specific risk, deadweight costs such as forgone positive-NPV investments can be diversified away by
+    shareholders who hold many stocks.
+  answer: false
+  solution: |
+    False. "Deadweight costs cannot be diversified away!" (L16 s.12). Diversification averages out *random transfers*
+    (some firms have fires, others don't), but a deadweight cost is value destroyed for everyone. A portfolio of firms
+    that each pass up good projects after bad luck is worth less in expectation, no matter how many stocks it holds.
+    That is exactly why avoiding these costs creates value.
+  source: 'L16 s.12'
+  tags: [frictions]
+
+- id: risk-management-why-hedge-20
+  type: group
+  difficulty: 2
+  prompt: |
+    **Financial distress.** Next year a firm's assets will be worth $200M with probability 60% or $90M with probability
+    40%. The firm owes $120M of debt due next year. If assets are worth less than the debt, the firm defaults and
+    incurs **$25M** of deadweight distress costs (legal fees, lost customers, fire sales). A fairly priced hedge would
+    lock in the expected asset value at no cost. Ignore discounting. Answers in $ millions, for the **whole firm**
+    (debt + equity).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the expected asset value (before distress costs)?'
+      answer: 156
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \( 0.6 \times 200 + 0.4 \times 90 = 120 + 36 = \$156\text{M} \).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected deadweight distress cost if the firm does **not** hedge?'
+      answer: 10
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        Default only in the bad state (90 < 120): \(0.4 \times 25 = \$10\text{M}\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected firm value if it does **not** hedge?'
+      answer: 146
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \( 156 - 10 = \$146\text{M} \) (equivalently \(0.6 \times 200 + 0.4 \times (90 - 25)\)).
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much value does hedging create?'
+      answer: 10
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        Hedged, assets are $156M for sure, above the $120M debt, so there is no default and \(V = \$156\text{M}\).
+        Value of hedging \(= 156 - 146 = \$10\text{M}\) = the expected distress cost avoided.
+    - type: tf
+      difficulty: 3
+      prompt: 'If the firm''s debt were only $50M, hedging would create no value, even though the asset risk is unchanged.'
+      answer: true
+      solution: |
+        True. With $50M of debt even the bad state (90) repays the debt, so distress never occurs and there is no
+        deadweight cost to avoid. A fair hedge then just redistributes value across states: zero NPV. The friction
+        creates the value of hedging, not the risk itself.
+  source: 'L16 s.11 (distress channel), original numbers'
+  tags: [distress, value-of-hedging]
+
+- id: risk-management-why-hedge-21
+  type: tf
+  difficulty: 1
+  prompt: |
+    According to the lecture, one way risk management can create value is by lowering the firm's expected taxes, for
+    example by making taxable income smoother.
+  answer: true
+  solution: |
+    True. L16 s.11 lists three ways risk management can enlarge the pie: lower expected distress costs, less costly
+    outside financing (fewer missed investments), and **lower taxes, e.g. through smoother taxable income**. Taxes are a
+    friction (a violation of MM), so reducing them is a real gain, not a reshuffle.
+  source: 'L16 s.11'
+  tags: [frictions, taxes]
+
+- id: risk-management-why-hedge-22
+  type: multi
+  difficulty: 2
+  prompt: |
+    A family-controlled manufacturer is deciding whether to hedge a large firm-specific risk. Which of the following
+    parties **cannot easily diversify** that risk and are therefore likely to charge the firm for bearing it? Select all
+    that apply.
+  choices:
+    - Plant workers whose skills are specific to this firm
+    - A supplier that built a production line dedicated to this firm's parts
+    - The founding family, which holds 70% of its wealth in the firm's shares
+    - An index fund that holds the stock as 0.02% of its portfolio
+    - The CEO, whose pay and reputation are tied to the firm's results
+  answer: [0, 1, 2, 4]
+  solution: |
+    L16 s.14: employees (one job, firm-specific skills), key suppliers and customers (relationship-specific investments),
+    large undiversified shareholders (founder, family, PE fund) and the management team (career, reputation, stock pay)
+    cannot diversify firm-specific risk. They charge for it through higher wages, worse terms, higher required returns
+    or higher pay. The index fund is fully diversified and is indifferent to firm-specific risk.
+  source: 'L16 s.14'
+  tags: [stakeholders]
+
+- id: risk-management-why-hedge-23
+  type: mcq
+  difficulty: 2
+  prompt: |
+    According to the lecture, which behaviour is typical of a management team whose career and stock-based pay are tied to
+    an **unhedged** firm?
+  choices:
+    - They take on more risky projects, because their stock options gain from volatility
+    - They ask for higher pay and pass on risky but positive-NPV projects
+    - They are indifferent, because shareholders can diversify the risk
+    - They ask the firm to issue more debt to benefit from the tax shield
+  answer: 1
+  solution: |
+    L16 s.14: managers can't diversify their career and pay, so without hedging they **ask for higher pay** and
+    **pass on risky but positive-NPV projects**. Hedging makes pay reflect effort rather than bad luck: it is cheaper to
+    motivate managers and they make better investment choices (s.15). Shareholders' ability to diversify does not help
+    the managers. Their human capital is concentrated in one firm.
+  source: 'L16 s.14–15'
+  tags: [stakeholders]
+
+- id: risk-management-why-hedge-24
+  type: tf
+  difficulty: 3
+  prompt: |
+    In a world without frictions, the presence of undiversified employees would give the firm no reason to hedge.
+  answer: true
+  solution: |
+    True. L20 s.33, "without frictions" row: stakeholders could hedge their own exposure, so they would bear no
+    firm-specific risk and charge no premium. The stakeholder argument works only because of frictions: people can't
+    diversify human capital, relationship-specific investments, incentive pay or concentrated ownership. That makes it
+    costly for them to bear the risk, and they charge the firm for it.
+  source: 'L20 s.33'
+  tags: [stakeholders, mm-benchmark]
+
+- id: risk-management-why-hedge-25
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Workers at a manufacturer demand a wage premium of $0.4M per year because of the risk of plant closures after bad
+    years. A hedging program would cut the premium to $0.1M per year. The program costs $0.2M per year more than its fair
+    value (fees). Treat all amounts as perpetuities starting next year, discounted at 10%. What is the **NPV of adopting
+    the hedging program**? Answer in $ millions.
+  answer: 1
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Annual net gain: \((0.4 - 0.1) - 0.2 = \$0.1\text{M}\).
+    \[ \NPV = \frac{0.1}{0.10} = \$1.0\text{M} \]
+    Hedging creates value because the stakeholder charge it removes ($0.3M/yr) exceeds its cost ($0.2M/yr). Common
+    error: forgetting the fees and answering $3.0M.
+  source: 'Original, applies L16 s.15'
+  tags: [stakeholders, value-of-hedging]
+
+- id: risk-management-why-hedge-26
+  type: open
+  difficulty: 3
+  prompt: |
+    The lecture insists that "deadweight costs cannot be diversified away." Explain what this means and why it is the
+    key to understanding when hedging creates value, using the fire-insurance example.
+  solution: |
+    Credit for:
+    - A **deadweight cost** destroys value for everyone. It is not a transfer between parties (e.g. the $5M NPV of the
+      rebuild that is lost when the firm cannot raise funds after a fire).
+    - Diversification only averages out **random transfers** across firms. It cannot recover value that is destroyed, so
+      a diversified investor's expected wealth is lower when firms suffer deadweight costs.
+    - Under perfect markets the fire is a pure transfer: value is $14M with or without insurance.
+    - With the friction, the unhedged firm loses the $5M NPV with probability 10%: \(\E = \$13.5\text{M}\). Fair insurance
+      keeps cash in the firm in the bad state, so the project gets funded: \(\E = \$14\text{M}\), a gain of +$0.5M.
+    - Conclusion: hedging creates value only to the extent it **avoids deadweight costs** (or lowers stakeholder charges).
+      Programs not justified by frictions are a waste of money.
+  source: 'L16 s.11–12; L20 s.33'
+  tags: [frictions, underinvestment]

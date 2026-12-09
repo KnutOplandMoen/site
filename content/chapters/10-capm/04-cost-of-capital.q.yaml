@@ -1,0 +1,346 @@
+- id: capm-cost-of-capital-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    An all-equity firm has a beta of 1.1. The risk-free rate is 3.5% and the expected market return is 9.5%. What is the firm's cost of capital? Answer in percent.
+  answer: 10.1
+  unit: '%'
+  tol: 0.02
+  solution: |
+    All-equity ⇒ the equity holders' required return is the cost of capital: \(3.5\% + 1.1 \times (9.5\% - 3.5\%) = 3.5\% + 6.6\% = 10.1\%\).
+  source: 'Like PSet 3-3 Q6'
+  tags: [cost-of-capital]
+
+- id: capm-cost-of-capital-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A comparable firm has an equity beta of 1.6 and a market-value capital structure of 25% debt and 75% equity. Its debt is essentially risk-free (\(\beta_D = 0\)). What is its asset (unlevered) beta? (2 decimals)
+  answer: 1.2
+  tol: 0.005
+  solution: |
+    \(\beta_A = \frac{D}{V}\beta_D + \frac{E}{V}\beta_E = 0.25 \times 0 + 0.75 \times 1.6 = 1.20\).
+  tags: [unlevering]
+
+- id: capm-cost-of-capital-03
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A food-retail company (asset beta 0.7) evaluates an expansion into biotech research, whose pure-play asset beta is about 1.6. If it discounts the biotech project's cash flows at its own company-wide WACC, what is the likely result?
+  choices:
+    - The NPV is correct, because the company's investors are the ones providing the money.
+    - The NPV is overstated, so the company may accept a value-destroying project.
+    - The NPV is understated, so the company may reject a good project.
+    - There is no effect, because diversified shareholders do not care about project risk.
+  answer: 1
+  solution: |
+    The discount rate must match the **project's** systematic risk. The biotech project's required return (beta ≈ 1.6) is well above the food retailer's WACC (beta ≈ 0.7). Discounting at the lower rate **inflates** the PV, so the firm may accept projects that plot below the SML. Shareholders are diversified, but beta risk is systematic and **is** priced, so (D) is wrong. (C) describes the opposite case, a project safer than the firm.
+  source: 'L20 s.20'
+  tags: [project-vs-firm]
+
+- id: capm-cost-of-capital-04
+  type: group
+  difficulty: 2
+  prompt: |
+    You are the CFO of Delta Corp., currently 100% equity financed. The covariance of Delta's stock return with the market return is 0.0405 and the variance of the market return is 0.045. The risk-free rate is 2.5% and the expected return on the market is 9.5%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Delta''s beta? (2 decimals)'
+      answer: 0.9
+      tol: 0.005
+      solution: |
+        \(\beta = 0.0405/0.045 = 0.90\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Delta''s cost of capital today? Answer in percent.'
+      answer: 8.8
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(2.5\% + 0.9 \times 7\% = 8.8\%\). As an all-equity firm, this is both \(r_E\) and \(r_A\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Delta recapitalizes to 30% debt and 70% equity (market values). The debt is risk-free (\(\beta_D = 0\)). What is Delta''s new cost of equity? Answer in percent.'
+      answer: 11.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(\beta_E = \beta_A(1 + D/E) = 0.9 \times (1 + 0.3/0.7) = 0.9/0.7 = 1.2857\).
+        \(r_E = 2.5\% + 1.2857 \times 7\% = 11.5\%\).
+        Check (MM II): \(8.8\% + \frac{0.3}{0.7}(8.8\% - 2.5\%) = 8.8\% + 2.7\% = 11.5\%\). ✓
+    - type: numeric
+      difficulty: 2
+      prompt: 'Delta borrows at the risk-free rate and pays a 25% corporate tax rate. What is its WACC after the recapitalization? Answer in percent.'
+      answer: 8.61
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \[ r_{WACC} = 0.7 \times 11.5\% + 0.3 \times 2.5\% \times (1 - 0.25) = 8.05\% + 0.5625\% = 8.61\%. \]
+        It is below the all-equity 8.8% only because of the interest tax shield.
+  source: 'Original variant of PSet 3-3 Q1, Q6–8'
+  tags: [relevering, wacc]
+
+- id: capm-cost-of-capital-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm has 40% debt and 60% equity (market values). Its equity beta is 1.8 and its debt beta is 0.3. What is its asset beta? (2 decimals)
+  answer: 1.2
+  tol: 0.005
+  solution: |
+    \(\beta_A = 0.4 \times 0.3 + 0.6 \times 1.8 = 0.12 + 1.08 = 1.20\). With risky debt you must include \(\beta_D\). Setting it to 0 would give 1.08 and understate the business risk.
+  source: 'L20 s.32'
+  tags: [unlevering]
+
+- id: capm-cost-of-capital-06
+  type: group
+  difficulty: 3
+  prompt: |
+    Orion Inc. wants the cost of capital for a new data-center business. It identifies three pure-play comparables (debt of all firms is essentially risk-free, \(\beta_D = 0\)):
+
+    | Comparable | Equity beta | Debt / Value (market) |
+    |---|---:|---:|
+    | CloudA | 1.50 | 0% |
+    | CloudB | 1.80 | 30% |
+    | CloudC | 2.40 | 50% |
+
+    Orion will finance the project with a debt-to-equity ratio of 0.25, borrowing at the risk-free rate of 4%. The market risk premium is 5.5% and the corporate tax rate is 21%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the average asset beta of the comparables? (2 decimals)'
+      answer: 1.32
+      tol: 0.005
+      solution: |
+        Asset betas: CloudA \(1.50 \times 1 = 1.50\); CloudB \(1.80 \times 0.7 = 1.26\); CloudC \(2.40 \times 0.5 = 1.20\). Average \(= 3.96/3 = 1.32\).
+        CloudC has the highest equity beta but the lowest asset beta. Its equity is risky because of leverage, not because of its business.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the project''s equity beta at Orion''s target leverage? (2 decimals)'
+      answer: 1.65
+      tol: 0.005
+      solution: |
+        \(\beta_E = \beta_A(1 + D/E) = 1.32 \times 1.25 = 1.65\). (D/E = 0.25 corresponds to D/V = 20%.)
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the project''s cost of equity? Answer in percent.'
+      answer: 13.075
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_E = 4\% + 1.65 \times 5.5\% = 4\% + 9.075\% = 13.075\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the project''s WACC? Answer in percent.'
+      answer: 11.09
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Weights: \(D/V = 0.25/1.25 = 20\%\), \(E/V = 80\%\).
+        \[ r_{WACC} = 0.8 \times 13.075\% + 0.2 \times 4\% \times (1 - 0.21) = 10.46\% + 0.632\% = 11.09\%. \]
+        A common slip is to use 0.25 as the debt weight. That is \(D/E\), not \(D/V\).
+  source: 'Original; pure-play method (L20 s.32)'
+  tags: [pure-play, relevering, wacc]
+
+- id: capm-cost-of-capital-07
+  type: tf
+  difficulty: 1
+  prompt: |
+    To keep things consistent, a diversified company should evaluate all of its investment projects at its company-wide WACC.
+  answer: false
+  solution: |
+    False. The right discount rate reflects the **project's** systematic risk (its beta), not the firm's average risk (L20 s.20: a firm-level WACC "may not be appropriate" for projects with different risk). A single hurdle rate rejects good low-beta projects and accepts bad high-beta ones.
+  source: 'L20 s.20'
+  tags: [project-vs-firm]
+
+- id: capm-cost-of-capital-08
+  type: tf
+  difficulty: 1
+  prompt: |
+    Holding the firm's assets fixed, increasing leverage raises the beta of the firm's equity.
+  answer: true
+  solution: |
+    True. \(\beta_E = \beta_A + (\beta_A - \beta_D)D/E\) rises with \(D/E\) whenever \(\beta_A > \beta_D\). Debt holders take a (mostly) fixed claim, so equity holders bear a magnified share of the unchanged asset risk. The asset beta itself does not change.
+  tags: [relevering]
+
+- id: capm-cost-of-capital-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    In a world without taxes or distress costs, a firm can lower its overall cost of capital by replacing equity with debt, because the cost of debt is lower than the cost of equity.
+  answer: false
+  solution: |
+    False. As the firm adds debt, its equity becomes riskier: \(\beta_E\) and \(r_E\) rise (MM II), exactly enough that the weighted average stays at \(r_A\). In PSet 3-3, without taxes, \(0.6 \times 12.8\% + 0.4 \times 3\% = 8.88\% = r_A\). Only the interest tax shield lowers the WACC.
+  source: 'PSet 3-3 Q7–8; L9 MM'
+  tags: [mm, wacc]
+
+- id: capm-cost-of-capital-10
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's bonds have a beta of 0.25. The risk-free rate is 3% and the market risk premium is 6%. According to the CAPM, what is the expected return on the bonds? Answer in percent.
+  answer: 4.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    The CAPM applies to any asset, debt included: \(r_D = 3\% + 0.25 \times 6\% = 4.5\%\).
+  tags: [debt-beta]
+
+- id: capm-cost-of-capital-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm's unlevered cost of capital is 9% and its cost of debt is 4%. It has a debt-to-equity ratio of 0.5. Ignoring taxes, what is its cost of equity? Answer in percent.
+  answer: 11.5
+  unit: '%'
+  tol: 0.02
+  solution: |
+    MM II: \(r_E = r_A + \frac{D}{E}(r_A - r_D) = 9\% + 0.5 \times (9\% - 4\%) = 11.5\%\). This is the returns version of relevering the beta.
+  tags: [mm, relevering]
+
+- id: capm-cost-of-capital-12
+  type: mcq
+  difficulty: 2
+  prompt: |
+    When estimating an industry beta from several comparable firms, why do we unlever each firm's equity beta before averaging?
+  choices:
+    - Because asset betas are always lower than equity betas, which makes the estimate more conservative.
+    - Because the comparables have different capital structures, and their equity betas mix business risk with financial (leverage) risk. Only asset betas are comparable across firms.
+    - Because the CAPM only applies to all-equity firms.
+    - Because unlevering removes the idiosyncratic risk from each beta.
+  answer: 1
+  solution: |
+    Equity beta = business risk amplified by leverage. Comparables differ in leverage, so averaging equity betas would mix apples and oranges. Unlevering strips out the leverage effect. Then average (to reduce estimation noise) and relever at **your** leverage. (A) is not a reason (and with \(\beta_D > 0\) the gap differs). The CAPM applies to any asset (C). Beta never contains idiosyncratic risk in the first place (D).
+  source: 'L20 s.32'
+  tags: [pure-play, unlevering]
+
+- id: capm-cost-of-capital-13
+  type: open
+  difficulty: 3
+  prompt: |
+    In the Media General case (2012), Media General's own equity beta was 2.29 with a debt-to-value ratio of 84% (bonds rated CCC+). An analyst unlevers this with \(\beta_D = 0\) and gets an asset beta of 0.37 for the newspaper business, versus about 1.37 for pure-play newspaper companies. Explain what went wrong and what you would do instead.
+  solution: |
+    Model answer:
+    - With \(\beta_D = 0\): \(\beta_A = 2.29 \times 0.16 = 0.37\). That would make newspapers safer than most utilities, which is not plausible.
+    - The assumption \(\beta_D = 0\) fails for a distressed firm. At 84% leverage and CCC+, the debt is very risky and comoves with the firm's (and the market's) fortunes, so \(\beta_D\) is substantially positive. Ignoring it shifts all the risk onto the small equity slice and then "unlevers" it away. (The equity beta from a distressed period may also be distorted.)
+    - Better: use **pure plays** in the same business with moderate leverage (A.H. Belo 1.49 at 0% D/V; Gannett \(2.11 \times 0.59 = 1.24\)), average their asset betas (≈ 1.37), and relever at the **target** capital structure the new owner will use. Alternatively, estimate a positive debt beta before unlevering.
+  source: 'Buffett case Exhibit 12; L20 s.32'
+  tags: [pure-play, debt-beta, buffett]
+
+- id: capm-cost-of-capital-14
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Two pure-play newspaper companies: A.H. Belo has an equity beta of 1.49 and no debt. Gannett has an equity beta of 2.11 and a market debt-to-value ratio of 41%. Assuming \(\beta_D = 0\), what is the average asset beta of the two? (2 decimals)
+  answer: 1.37
+  tol: 0.005
+  solution: |
+    Belo: \(1.49\). Gannett: \(2.11 \times (1 - 0.41) = 1.245\). Average \(= (1.49 + 1.245)/2 = 1.367 \approx 1.37\).
+  source: 'Buffett case Exhibit 12; L20 s.32'
+  tags: [pure-play, buffett]
+
+- id: capm-cost-of-capital-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Using the newspaper asset beta of 1.367 (debt beta 0), what equity beta should a newspaper business financed with 30% debt and 70% equity have? (2 decimals)
+  answer: 1.95
+  tol: 0.01
+  solution: |
+    \(\beta_E = \beta_A(1 + D/E) = 1.367 \times (1 + 0.3/0.7) = 1.367/0.7 = 1.95\).
+  source: 'Buffett case; L20 s.32'
+  tags: [relevering, buffett]
+
+- id: capm-cost-of-capital-16
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm with a WACC of 8.52% expects free cash flows (all-equity, after-tax) of $12 million next year, growing at 2% per year forever. Its debt-to-value ratio is kept constant. What is the firm's value? Answer in $ millions.
+  answer: 184.05
+  unit: '$M'
+  tol: '0.2%'
+  solution: |
+    Growing perpetuity at the WACC: \(V_0 = \frac{12}{0.0852 - 0.02} = \frac{12}{0.0652} = \$184.05\)M. Using the WACC is valid because D/V is held constant. The tax shield is already in the discount rate, so it is not added to the cash flows.
+  source: 'L20 s.20 (WACC valuation)'
+  tags: [wacc, valuation]
+
+- id: capm-cost-of-capital-17
+  type: tf
+  difficulty: 1
+  prompt: |
+    Under the course's convention, if a firm can borrow at the risk-free rate, its debt beta is taken to be zero, and relevering simplifies to \(\beta_E = \beta_A(1 + D/E)\).
+  answer: true
+  solution: |
+    True. Debt that pays \(r_f\) carries no systematic risk (\(r_D = r_f + \beta_D \text{MRP}\) ⇒ \(\beta_D = 0\)). Then \(\beta_E = \beta_A + (\beta_A - 0)D/E = \beta_A(1 + D/E)\) (PSet 3-3 Q7). The recitation adds that \(\beta_D = 0\) is still a good approximation for ratings above BBB.
+  source: 'PSet 3-3 Q7; Recitation 9 s.18'
+  tags: [debt-beta, relevering]
+
+- id: capm-cost-of-capital-18
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A firm has \(E/V = 70\%\), \(D/V = 30\%\), \(r_E = 12\%\), \(r_D = 5\%\) and a 25% tax rate. Which expression gives its WACC?
+  choices:
+    - '\(0.7 \times 12\% + 0.3 \times 5\%\)'
+    - '\(0.7 \times 12\% \times (1 - 0.25) + 0.3 \times 5\%\)'
+    - '\(0.7 \times 12\% + 0.3 \times 5\% \times (1 - 0.25)\)'
+    - '\((0.7 \times 12\% + 0.3 \times 5\%) \times (1 - 0.25)\)'
+  answer: 2
+  solution: |
+    Only **interest** is tax-deductible, so only the cost of debt is multiplied by \((1-\tau)\): \(0.7 \times 12\% + 0.3 \times 5\% \times 0.75 = 8.4\% + 1.125\% = 9.525\%\). (A) ignores the tax shield (that would be the pre-tax WACC = \(r_A\)). (B) and (D) wrongly tax-adjust the cost of equity.
+  tags: [wacc]
+
+- id: capm-cost-of-capital-19
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's cost of equity is 13%. The risk-free rate is 3% and the market risk premium is 6.25%. What equity beta does the CAPM imply? (2 decimals)
+  answer: 1.6
+  tol: 0.005
+  solution: |
+    \(13\% = 3\% + \beta_E \times 6.25\% \Rightarrow \beta_E = 10/6.25 = 1.60\).
+  tags: [capm, cost-of-equity]
+
+- id: capm-cost-of-capital-20
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A project requires $40 million today and is expected to generate a single cash flow of $46 million in one year. Its beta is 1.5, the risk-free rate is 3% and the market risk premium is 6%. What is the project's NPV? Answer in $ millions.
+  answer: 1.07
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Discount rate (CAPM, project beta): \(3\% + 1.5 \times 6\% = 12\%\).
+    \(\NPV = -40 + \frac{46}{1.12} = -40 + 41.07 = +\$1.07\)M. The project's expected return (15%) exceeds its required 12%. It plots above the SML.
+  source: 'Like L13–14 s.15 annotation'
+  tags: [npv, cost-of-capital]
+
+- id: capm-cost-of-capital-21
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A firm whose WACC is 10% evaluates a low-risk project with beta 0.5 and an expected return (IRR) of 8%. The risk-free rate is 3%, the MRP is 7%, and the project would be all-equity financed. What should the firm do?
+  choices:
+    - Reject it, because 8% is below the firm's 10% cost of capital.
+    - Accept it, because its required return is only 6.5% (3% + 0.5 × 7%), so its NPV at the right rate is positive.
+    - Reject it, because a beta below 1 means the project does not earn the market return.
+    - Accept it only if the firm can finance it with debt.
+  answer: 1
+  solution: |
+    The relevant hurdle is the project's own CAPM rate: \(3\% + 0.5 \times 7\% = 6.5\% < 8\%\), so it plots above the SML and has positive NPV. Using the firm's 10% (A) would wrongly reject it, the "project L" case in the lesson's figure. Low beta simply means a low required return (C). The financing choice does not create the positive NPV (D).
+  source: 'L20 s.20'
+  tags: [project-vs-firm]
+
+- id: capm-cost-of-capital-22
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm's asset beta is 1.0 and its debt beta is 0.2. It has a debt-to-equity ratio of 1. What is its equity beta? (2 decimals)
+  answer: 1.8
+  tol: 0.005
+  solution: |
+    \(\beta_E = \beta_A + (\beta_A - \beta_D)\frac{D}{E} = 1.0 + (1.0 - 0.2) \times 1 = 1.80\).
+    Check by unlevering: \(0.5 \times 0.2 + 0.5 \times 1.8 = 1.0\). ✓
+  source: 'L20 s.32'
+  tags: [relevering, debt-beta]

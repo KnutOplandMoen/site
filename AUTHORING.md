@@ -273,3 +273,5 @@ cd ../_work/qa && node qa.mjs --dist ../preview/<chapter> --base http://localhos
   `"/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --hide-scrollbars --virtual-time-budget=4000 --window-size=1400,2400 --screenshot=C:/.../_work/shots/<name>.png http://localhost:51NN/ch/<chapter>/<section>/`
   and look at it with the Read tool. Check figures, tables, math, widgets.
 - Use your own port 51NN (given in your task) and stop your server when done.
+
+> **Git Bash tip:** run `export MSYS_NO_PATHCONV=1` before `qa.mjs`, otherwise `--filter /ch/...` is rewritten to a Windows path (qa.mjs now errors if 0 pages match). `--answers` also checks chapter/practice exam pages (starts the exam, enters every key, submits, verifies grading and the 100-point total).

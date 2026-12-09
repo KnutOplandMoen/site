@@ -1,0 +1,406 @@
+- id: stocks-dividend-discount-01
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Berkshire Hathaway has never paid a dividend, so according to the discounted dividend model its shares
+    should be worth zero."**
+  answer: false
+  solution: |
+    False. The DDM discounts **expected future** payouts, not current ones. Berkshire reinvests its earnings, and
+    investors expect payouts later (dividends, repurchases, or a sale of the company). The present value of those
+    payouts is positive. A non-dividend payer is worth zero only if it is expected **never** to pay anything to
+    shareholders. (Bitcoin is different: it is not a claim on any cash flows at all.)
+  source: 'L4 s.46'
+  tags: [ddm, no-dividend]
+
+- id: stocks-dividend-discount-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Mapleton Grocers **just paid** a dividend of $2.00 per share. Dividends are expected to grow at 5% per year
+    forever, and the required return is 10%. What is the share price today? Answer in dollars.
+  answer: 42
+  unit: '$'
+  tol: 0.05
+  solution: |
+    The dividend just paid is \(D_0\). Next year's is \(D_1 = 2.00 \times 1.05 = 2.10\).
+    \[ P_0 = \frac{D_1}{r-g} = \frac{2.10}{0.10 - 0.05} = \$42.00 \]
+    Using \(D_0\) in the numerator gives $40, a classic timing error.
+  source: 'L4 s.44'
+  tags: [gordon, timing]
+
+- id: stocks-dividend-discount-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A financial website reports a stock's **current dividend yield** as 2.5%. Analysts expect its dividends to grow
+    at 5% per year for the foreseeable future, and you treat that growth as constant forever. What discount rate does
+    the market price imply? Answer in percent.
+  answer: 7.625
+  unit: '%'
+  tol: 0.02
+  solution: |
+    The quoted yield is trailing, \(D_0/P_0\). Convert it to \(D_1/P_0\):
+    \[ r = \frac{D_0}{P_0}(1+g) + g = 2.5\% \times 1.05 + 5\% = 2.625\% + 5\% = 7.625\% \]
+    Forgetting the \((1+g)\) gives 7.5%.
+  source: 'Like L4 s.45 (McDonald''s)'
+  tags: [implied-r, dividend-yield]
+
+- id: stocks-dividend-discount-04
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock is expected to pay a dividend of $2.50 next year. Dividends grow at 4% per year forever, and the discount
+    rate is 9%. What is the stock price? Answer in dollars.
+  answer: 50
+  unit: '$'
+  tol: 0.05
+  solution: |
+    \[ P_0 = \frac{D_1}{r-g} = \frac{2.50}{0.09 - 0.04} = \frac{2.50}{0.05} = \$50.00 \]
+  source: 'L4 s.44'
+  tags: [gordon]
+
+- id: stocks-dividend-discount-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A firm's dividends are expected to grow at 12% per year forever and the discount rate is 10%. The Gordon
+    model gives \(P_0 = D_1/(0.10 - 0.12) < 0\), so the stock is worthless."**
+  answer: false
+  solution: |
+    False. The Gordon formula is valid only if \(g < r\). With \(g \ge r\) the sum of discounted dividends does not
+    converge, and the negative number is meaningless. In reality no firm can grow faster than \(r\) forever. High
+    growth must be temporary, and the right tool is a multi-stage model: explicit high-growth dividends, then a
+    terminal value with a sustainable \(g < r\).
+  source: 'L4 s.44; L8 s.20'
+  tags: [gordon, g-less-than-r]
+
+- id: stocks-dividend-discount-06
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"In the constant-growth (Gordon) model, the stock price is expected to grow at the same rate \(g\) as the
+    dividends."**
+  answer: true
+  solution: |
+    True. \(P_t = D_{t+1}/(r-g) = D_1(1+g)^t/(r-g) = P_0(1+g)^t\). The price and the dividends grow at \(g\), so the
+    expected capital-gain rate is \(g\) and the dividend yield \(D_1/P_0 = r - g\) is constant.
+  source: 'L4 s.44–45'
+  tags: [gordon, capital-gain]
+
+- id: stocks-dividend-discount-07
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A stock's quoted (current) dividend yield is 3%, and its dividends are expected to grow at 4% per year forever.
+    What is the market-implied cost of equity?
+  choices:
+    - '7.00%'
+    - '7.12%'
+    - '3.12%'
+    - '4.12%'
+  answer: 1
+  solution: |
+    \(r = (D_0/P_0)(1+g) + g = 3\% \times 1.04 + 4\% = 3.12\% + 4\% = 7.12\%\).
+    7.00% forgets that the quoted yield is trailing (\(D_0/P_0\)). 3.12% is only the forward dividend yield, with
+    no growth added. 4.12% adds the growth rate to a misread 0.12% yield. The expected return is yield **plus**
+    growth.
+  source: 'Like L4 s.45 (McDonald''s)'
+  tags: [implied-r]
+
+- id: stocks-dividend-discount-08
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A stock will pay $3.00 next year. Dividends grow at 4% per year forever and \(r = 10\%\). What is the expected
+    stock price in **5 years** (just after the year-5 dividend is paid)? Answer in dollars.
+  answer: 60.83
+  unit: '$'
+  tol: '0.3%'
+  solution: |
+    \(P_5\) is the value of the dividends from year 6 on: \(P_5 = D_6/(r-g)\), with \(D_6 = 3.00 \times 1.04^5 = 3.65\).
+    \[ P_5 = \frac{3.00 \times 1.04^5}{0.10 - 0.04} = \frac{3.650}{0.06} = \$60.83 \]
+    Equivalently \(P_0 = 3/0.06 = 50\) and \(P_5 = 50 \times 1.04^5 = 60.83\). Using \(D_5\) instead of \(D_6\) gives
+    $58.49.
+  source: 'L4 s.44; L8 s.20'
+  tags: [gordon, future-price, timing]
+
+- id: stocks-dividend-discount-09
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A stock trades at $40. Its next dividend is expected to be $1.60, and dividends are expected to grow at 6% per
+    year forever. What is the expected rate of return on the stock? Answer in percent.
+  answer: 10
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ r = \frac{D_1}{P_0} + g = \frac{1.60}{40} + 6\% = 4\% + 6\% = 10\% \]
+    The dividend yield is 4% and the expected capital gain is 6%.
+  source: 'L4 s.45'
+  tags: [implied-r]
+
+- id: stocks-dividend-discount-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A stock's next dividend is $2, \(r = 8\%\) and \(g = 3\%\). Analysts raise the long-run growth forecast to 4%
+    (everything else unchanged). By how much does the Gordon price change?
+  choices:
+    - '+1% (growth rose by one percentage point)'
+    - '+25%'
+    - '+33%'
+    - '−20%'
+  answer: 1
+  solution: |
+    \(P_0 = 2/(0.08 - 0.03) = \$40\) becomes \(2/(0.08 - 0.04) = \$50\), which is **+25%**. The denominator \(r - g\)
+    falls from 5% to 4%, a 20% drop, so the price rises by \(5/4 - 1 = 25\%\). +33% would be the change if
+    \(r - g\) fell from 4% to 3%. −20% is the change in the denominator, with the wrong sign for the price. This
+    sensitivity is why small disagreements about long-run growth produce big valuation differences.
+  source: 'L4 s.44'
+  tags: [gordon, sensitivity]
+
+- id: stocks-dividend-discount-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A mining company will be shut down after 20 years. It expects to pay a dividend of $5.00 per share next year,
+    growing at 3% per year through year 20, and nothing after that. The discount rate is 9%. What is a share worth
+    today? Answer in dollars.
+  answer: 56.48
+  unit: '$'
+  tol: '0.3%'
+  solution: |
+    A growing annuity with \(A = 5\), \(g = 3\%\), \(r = 9\%\), \(T = 20\):
+    \[ P_0 = \frac{5}{0.09 - 0.03}\left[1 - \left(\frac{1.03}{1.09}\right)^{20}\right] = 83.33 \times (1 - 0.3223) = \$56.48 \]
+    A growing perpetuity would give $83.33. The difference is the value of the dividends after year 20, which this
+    firm will never pay.
+  source: 'L8 s.9 (growing annuity)'
+  tags: [growing-annuity, ddm]
+
+- id: stocks-dividend-discount-12
+  type: group
+  difficulty: 2
+  prompt: |
+    **Lakeside Water** is a regulated utility. It **has just paid** its annual dividend of **$2.40** per share.
+    Dividends are expected to grow at **2.5%** per year forever. Investors require **7.5%** per year on the stock.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is next year''s expected dividend \(D_1\)? Answer in dollars.'
+      answer: 2.46
+      unit: '$'
+      tol: 0.005
+      solution: |
+        \(D_1 = D_0(1+g) = 2.40 \times 1.025 = \$2.46\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the share price today? Answer in dollars.'
+      answer: 49.2
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \[ P_0 = \frac{D_1}{r-g} = \frac{2.46}{0.075 - 0.025} = \frac{2.46}{0.05} = \$49.20 \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What price do you expect one year from now, just after the next dividend is paid? Answer in dollars.'
+      answer: 50.43
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \(P_1 = D_2/(r-g) = 2.46 \times 1.025/0.05 = 2.5215/0.05 = \$50.43\), which equals \(P_0 \times 1.025\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected dividend yield over the next year, \(D_1/P_0\)? Answer in percent.'
+      answer: 5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(D_1/P_0 = 2.46/49.20 = 5.0\%\). Adding the 2.5% capital gain gives the 7.5% required return:
+        \(r = D_1/P_0 + g\).
+  source: 'Original; L4 s.44–45'
+  tags: [gordon, timing, dividend-yield]
+
+- id: stocks-dividend-discount-13
+  type: group
+  difficulty: 2
+  prompt: |
+    **Using the market's price.** Orchard Brands, a mature consumer-goods firm, trades at **$64.00** per share.
+    Its next dividend is expected to be **$2.56**, and analysts expect dividends to grow at **5%** per year in the
+    long run. Management uses the market's implied required return as its cost of equity.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What cost of equity does the market price imply? Answer in percent.'
+      answer: 9
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r = D_1/P_0 + g = 2.56/64 + 5\% = 4\% + 5\% = 9\%\).
+    - type: mcq
+      difficulty: 2
+      prompt: |
+        Orchard, which has no debt, considers expanding its existing business. The project has the same risk as the
+        firm and an IRR of 8.5% (conventional cash flows). What should it do?
+      choices:
+        - 'Accept, because 8.5% exceeds the 4% dividend yield.'
+        - 'Reject, because the project earns less than the 9% return shareholders can get elsewhere at the same risk.'
+        - 'Accept, because 8.5% exceeds the 5% growth rate.'
+        - 'It cannot be decided without the project''s payback period.'
+      answer: 1
+      solution: |
+        The market-implied 9% is shareholders' **opportunity cost of capital** for risk like Orchard's. A project
+        with conventional cash flows and IRR 8.5% < 9% has a negative NPV at 9%, so reject. The dividend yield and
+        the growth rate are each only **one component** of the required return. Payback is not a valid decision
+        rule here.
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        A market sell-off pushes Orchard's price down to **$51.20**, with unchanged dividend expectations. What
+        cost of equity does the new price imply? Answer in percent.
+      answer: 10
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r = 2.56/51.20 + 5\% = 5\% + 5\% = 10\%\). With the same expected dividends, a lower price means investors
+        require a **higher** return. Price and required return move in opposite directions.
+  source: 'Original; L4 s.45 (implied cost of capital)'
+  tags: [implied-r, cost-of-capital]
+
+- id: stocks-dividend-discount-14
+  type: open
+  difficulty: 2
+  prompt: |
+    The lecture asks: "Can we make sense of this?" Berkshire Hathaway pays no dividends but trades at over $750,000
+    per share, and Bitcoin also pays nothing. Explain how the discounted dividend model handles each.
+  solution: |
+    Points that earn credit:
+    - The DDM values **expected future** payouts to shareholders, not current dividends.
+    - **Berkshire** reinvests its earnings in businesses that generate cash. Shareholders have a claim on those
+      cash flows and expect payouts in the future (dividends, repurchases, or a sale/liquidation). The PV of those
+      payouts is large, so the price is high.
+    - Holding the stock for a while and selling does not change this: the sale price reflects the next owner's
+      expected payouts.
+    - **Bitcoin** is not a claim on any firm's cash flows, so there is nothing for a DDM or DCF to discount. Its
+      price depends only on what future buyers will pay, and these models cannot pin it down.
+  source: 'L4 s.46'
+  tags: [ddm, no-dividend]
+
+- id: stocks-dividend-discount-15
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following statements about the discounted dividend model are correct? Select all that apply.
+  choices:
+    - '\(P_0\) is an ex-dividend price: it does not include a dividend paid today.'
+    - 'An investor who plans to sell after two years should value the share using only the first two dividends.'
+    - 'The discount rate reflects the riskiness of the expected dividends.'
+    - 'A preferred share paying a fixed $6 dividend forever is worth $6/r.'
+    - 'The Gordon model can be used for any firm as long as \(D_1 > 0\).'
+  answer: [0, 2, 3]
+  solution: |
+    A) True: \(P_t\) is ex-dividend by the lecture's convention. B) False: she also receives \(P_2\), which equals
+    the PV of all later dividends, so her holding period does not change the value. C) True: \(r_t\) is a
+    risk-adjusted discount rate. D) True: a constant perpetual dividend is a perpetuity, \(D/r\). E) False:
+    Gordon also needs **constant** growth forever with \(g < r\).
+  source: 'L4 s.43–44; L8 s.9'
+  tags: [ddm, definitions]
+
+- id: stocks-dividend-discount-16
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Stock A has a dividend yield of 6% and stock B has a dividend yield of 2%. If both are fairly priced, A must
+    have the higher expected return."**
+  answer: false
+  solution: |
+    False. Expected return = dividend yield + growth: \(r = D_1/P_0 + g\). B may have much higher growth. With
+    \(g_B = 7\%\) and \(g_A = 3\%\), both earn 9%. A high yield often just reflects low growth, not a higher
+    required return.
+  source: 'L4 s.45'
+  tags: [implied-r, dividend-yield]
+
+- id: stocks-dividend-discount-17
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $75. It **just paid** a dividend of $3.00, and investors require 10% per year. If the market
+    expects constant dividend growth forever, what growth rate is priced in? Answer in percent (two decimals).
+  answer: 5.77
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Solve \(75 = \dfrac{3(1+g)}{0.10 - g}\):
+    \[ 7.5 - 75g = 3 + 3g \;\Rightarrow\; 4.5 = 78g \;\Rightarrow\; g = 5.77\% \]
+    Check: \(3 \times 1.0577/(0.10 - 0.0577) = 3.173/0.0423 = 75\). ✓ The shortcut \(g = r - D_0/P_0 = 6\%\) ignores
+    the \((1+g)\) and is slightly off.
+  source: 'Original; L4 s.45 (flipping the formula)'
+  tags: [gordon, implied-growth]
+
+- id: stocks-dividend-discount-18
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $40 and is expected to pay $2.00 next year. Investors require 10%, and the market prices the
+    stock with the Gordon model. What price do you expect in **3 years**? Answer in dollars.
+  answer: 46.31
+  unit: '$'
+  tol: '0.3%'
+  solution: |
+    First back out the growth rate: \(g = r - D_1/P_0 = 10\% - 2/40 = 5\%\). In the Gordon model the price grows at
+    \(g\), so \(P_3 = 40 \times 1.05^3 = \$46.31\). (Check: \(D_4 = 2 \times 1.05^3 = 2.315\), and
+    \(2.315/0.05 = 46.31\).)
+  source: 'L4 s.44–45'
+  tags: [gordon, future-price, implied-growth]
+
+- id: stocks-dividend-discount-19
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A preferred stock pays a fixed dividend of $6.00 per year forever, starting next year. Investors require 7.5%.
+    What is it worth? Answer in dollars.
+  answer: 80
+  unit: '$'
+  tol: 0.05
+  solution: |
+    A no-growth perpetuity: \(P_0 = D/r = 6/0.075 = \$80\). Preferred stock's pre-set dividend makes it the simplest
+    DDM case (\(g = 0\)).
+  source: 'L4 s.19 (preferred, pre-set dividend); L8 s.9 (perpetuity)'
+  tags: [preferred, perpetuity]
+
+- id: stocks-dividend-discount-20
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $60 and is expected to pay $3.00 next year. Investors require 10%, and the market prices the
+    stock with the Gordon model. Analysts then cut their long-run growth forecast by one percentage point (the
+    required return is unchanged). By what percentage should the price change? Answer in percent (negative for a
+    fall).
+  answer: -16.67
+  unit: '%'
+  tol: 0.1
+  solution: |
+    Implied growth before the revision: \(g = r - D_1/P_0 = 10\% - 3/60 = 5\%\). After: \(g = 4\%\) and
+    \(D_1 = 3.00\) (next year's dividend is unchanged, as stated), so \(P_0 = 3/(0.10 - 0.04) = \$50\).
+    Change: \(50/60 - 1 = -16.67\%\). A one-point cut in \(g\) raises \(r - g\) from 5% to 6% and removes a sixth of
+    the value.
+  source: 'Original; L4 s.44–45'
+  tags: [gordon, sensitivity, implied-growth]
+
+- id: stocks-dividend-discount-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock is expected to pay $2.50 next year, with dividends growing 4% per year forever. The required return is
+    9%. Because of a temporary sell-off, you can buy it today at **$45**. If the price returns to its Gordon value by
+    the end of the year (just after the first dividend is paid), what return will you earn over the year? Answer in
+    percent.
+  answer: 21.11
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The fair value next year is \(P_1 = D_2/(r - g) = 2.50 \times 1.04/0.05 = \$52.00\).
+    \[ R = \frac{D_1 + P_1 - P_{buy}}{P_{buy}} = \frac{2.50 + 52.00 - 45}{45} = 21.11\% \]
+    Buying at the fair value of $50 would earn exactly \(r = 9\%\): \((2.50 + 52 - 50)/50 = 9\%\).
+  source: 'Original; L4 s.24 (return incl. dividends), s.44'
+  tags: [gordon, returns]

@@ -1,0 +1,494 @@
+- id: capital-structure-wacc-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm has a leverage ratio \(D/V = 30\%\), a cost of debt of 6%, a cost of equity of 12% and a 25% tax rate.
+    What is its after-tax WACC? Answer in percent, rounded to 2 decimals.
+  answer: 9.75
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \[ r_{WACC} = 0.3 \times 6\% \times (1 - 0.25) + 0.7 \times 12\% = 1.35\% + 8.40\% = 9.75\% \]
+  source: 'L9 s.37'
+  tags: [wacc]
+
+- id: capital-structure-wacc-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's equity has a market value of $600M and its debt a market value of $200M. Its debt yields 5%, its cost of
+    equity is 11% and its tax rate is 21%. What is its WACC? Answer in percent, rounded to 2 decimals.
+  answer: 9.24
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(V = 800\), so \(D/V = 25\%\) and \(E/V = 75\%\).
+    \[ r_{WACC} = 0.25 \times 5\% \times 0.79 + 0.75 \times 11\% = 0.99\% + 8.25\% = 9.24\% \]
+  tags: [wacc]
+
+- id: capital-structure-wacc-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm's balance sheet shows book debt of $900M and book equity of $300M. It has 50 million shares trading at $24, and
+    its debt trades at a market value of $800M. The cost of debt is 6%, the cost of equity is 12% and the tax rate is 25%.
+    What is its WACC? Answer in percent, rounded to 2 decimals.
+  answer: 9
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Use **market** values: \(E = 50 \times 24 = 1{,}200\), \(D = 800\), \(V = 2{,}000\), so \(D/V = 40\%\).
+    \[ r_{WACC} = 0.4 \times 6\% \times 0.75 + 0.6 \times 12\% = 1.8\% + 7.2\% = 9.0\% \]
+    Book weights (\(900/1{,}200 = 75\%\) debt) would give \(0.75 \times 4.5\% + 0.25 \times 12\% = 6.375\%\), which is
+    badly wrong.
+  tags: [wacc, market-weights]
+
+- id: capital-structure-wacc-04
+  type: group
+  difficulty: 1
+  prompt: |
+    **Valuing a mature firm.** Halvorsen Foods expects all-equity free cash flow of $90M per year forever. It keeps a
+    constant leverage ratio and its WACC is 9%. It currently has $400M of debt and 30 million shares outstanding.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the enterprise value of Halvorsen, in $M?'
+      answer: 1000
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        \(V_0 = FCF/r_{WACC} = 90/0.09 = \$1{,}000\)M.
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the value of its equity, in $M?'
+      answer: 600
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        \(E = V - D = 1{,}000 - 400 = \$600\)M. (So \(D/V = 40\%\).)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the value per share, in $?'
+      answer: 20
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(600/30 = \$20\) per share.
+  tags: [wacc, valuation]
+
+- id: capital-structure-wacc-05
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's all-equity free cash flow next year is expected to be $50M and to grow at 3% per year forever. Its WACC is 8%
+    and its leverage ratio is constant. What is the firm's value today, in $M?
+  answer: 1000
+  unit: '$M'
+  tol: 0.5
+  solution: |
+    Growing perpetuity at the WACC: \(V_0 = \frac{50}{0.08 - 0.03} = \$1{,}000\)M.
+  tags: [wacc, valuation]
+
+- id: capital-structure-wacc-06
+  type: numeric
+  difficulty: 2
+  prompt: |
+    **Flower Farm with less debt.** Suppose WG financed the flower farm with 40% debt instead of 60%, again keeping the ratio
+    constant. Investors would then require \(r_D = 7.25\%\) and \(r_E = 10.92\%\). The tax rate is 21% and the
+    all-equity FCF is $17.775M per year forever. What would the project's NPV be, in $M? Round to 2 decimals.
+  answer: 1.01
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \[ r_{WACC} = 0.4 \times 7.25\% \times 0.79 + 0.6 \times 10.92\% = 2.291\% + 6.552\% = 8.843\% \]
+    \[ \NPV = -200 + \frac{17.775}{0.08843} = -200 + 201.01 = +\$1.01\text{M} \]
+    Still positive, but much smaller than the +$9.77M at 60% debt: less debt means smaller tax shields.
+    The rates are consistent with \(r_A = 9.45\%\): \(0.4 \times 7.25\% + 0.6 \times 10.92\% = 9.45\%\).
+  source: 'Variant of L9 s.43–50'
+  tags: [wacc, flower-farm]
+
+- id: capital-structure-wacc-07
+  type: group
+  difficulty: 2
+  prompt: |
+    **Vineyard acquisition.** A wine group considers buying a vineyard for $300M. The purchase is not depreciable (it is mostly
+    land). It will produce EBIT of $36M per year forever, with no capex or working-capital needs. The tax rate is 25%. The CFO
+    plans to finance it with 50% debt and 50% equity, maintained forever. At that leverage, lenders require 6% and
+    shareholders 13%. Round answers to 2 decimals.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the WACC? (%)'
+      answer: 8.75
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_{WACC} = 0.5 \times 6\% \times 0.75 + 0.5 \times 13\% = 2.25\% + 6.5\% = 8.75\%\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the annual free cash flow (all-equity basis), in $M?'
+      answer: 27
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(FCF = (1 - 0.25) \times 36 = 27\). No interest is subtracted: the tax shield is captured by the WACC.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the acquisition using the WACC, in $M?'
+      answer: 8.57
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(V_L = 27/0.0875 = 308.57\); \(\NPV = 308.57 - 300 = +8.57\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the all-equity cost of capital \(r_A\) implied by these numbers? (%)'
+      answer: 9.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Pre-tax weighted average: \(r_A = 0.5 \times 6\% + 0.5 \times 13\% = 9.5\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What would the NPV be with all-equity financing, in $M?'
+      answer: -15.79
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(V_U = 27/0.095 = 284.21\); \(\NPV = 284.21 - 300 = -15.79\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Compute the PV of the interest tax shields directly (debt is 50% of the levered value), in $M.'
+      answer: 24.36
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(D = 0.5 \times 308.57 = 154.29\). Annual ITS \(= 0.25 \times 6\% \times 154.29 = 2.314\).
+        Discount at \(r_A\) (constant \(D/V\)): \(2.314/0.095 = 24.36\).
+        Check: \(V_U + PV(\text{ITS}) = 284.21 + 24.36 = 308.57 = V_L\) ✓. The acquisition is worth doing only because of
+        the tax benefit of debt, as in the Flower Farm case.
+  source: 'Variant of L9 s.43–50 (Flower Farm)'
+  tags: [wacc, flower-farm, pv-its]
+
+- id: capital-structure-wacc-08
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"The WACC should use the pre-tax cost of debt, because the interest tax shield is already included in the free cash
+    flows that we discount."**
+  answer: false
+  solution: |
+    False. In the WACC method, the free cash flows are computed **as if the firm were all-equity financed**, with no
+    interest and no tax shield. The tax benefit enters only through the after-tax cost of debt \((1-\tau)r_D\) in the
+    discount rate (L9 s.37). Using the pre-tax \(r_D\) would ignore the tax shield.
+  tags: [wacc, double-counting]
+
+- id: capital-structure-wacc-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A firm that borrows a fixed $500M for ten years, and never adjusts its debt, can be valued by discounting its free
+    cash flows at a single WACC computed with today's \(D/V\)."**
+  answer: false
+  solution: |
+    False. A constant WACC requires constant weights, so \(D/V\) must stay fixed through rebalancing (L9 s.38). With debt
+    fixed in dollars, \(D/V\) drifts as firm value changes, and the tax shields are about as safe as the debt. Then a single
+    WACC is wrong. The right tool is APV, which discounts the tax shields at \(r_D\) and is covered in later courses.
+  source: 'L9 s.38'
+  tags: [wacc-validity]
+
+- id: capital-structure-wacc-10
+  type: mcq
+  difficulty: 2
+  prompt: |
+    You value a firm by discounting at its after-tax WACC. Which cash flows should you discount?
+  choices:
+    - 'Net income, because that is what belongs to shareholders'
+    - 'Free cash flow as if the firm were all-equity financed: \((1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} - \Delta WC\)'
+    - 'Free cash flow plus the interest tax shield, \(FCF + \tau \times \text{Interest}\)'
+    - 'Free cash flow minus after-tax interest payments'
+  answer: 1
+  solution: |
+    The WACC is a discount rate for the cash flows to **all** investors, computed **without** financing effects
+    (L9 s.37, L20 s.20).
+    - Net income, and FCF minus interest, are flows to equity only and would need \(r_E\), not the WACC.
+    - Adding \(\tau \times \text{Interest}\) double counts the tax shield, which the WACC already includes.
+  tags: [wacc, double-counting]
+
+- id: capital-structure-wacc-11
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An analyst reports that a firm's WACC is 9%. The firm has \(D/V = 40\%\), its debt yields 5% and its tax rate is 30%.
+    What cost of equity must the analyst have used? Answer in percent, rounded to 2 decimals.
+  answer: 12.67
+  unit: '%'
+  tol: 0.03
+  solution: |
+    After-tax debt contribution: \(0.4 \times 5\% \times 0.7 = 1.4\%\). So \(0.6\,r_E = 9\% - 1.4\% = 7.6\%\) and
+    \(r_E = 7.6\%/0.6 = 12.67\%\).
+  tags: [wacc]
+
+- id: capital-structure-wacc-12
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm can borrow at 7% and faces a 21% marginal tax rate. What is its after-tax cost of debt? Answer in percent,
+    rounded to 2 decimals.
+  answer: 5.53
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \((1 - \tau)\,r_D = 0.79 \times 7\% = 5.53\%\). Each dollar of interest costs only 79 cents after the tax deduction.
+  tags: [wacc]
+
+- id: capital-structure-wacc-13
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following statements about the WACC are correct (L9 s.38, L20 s.20)? Select all that apply.
+  choices:
+    - 'It accounts for the tax benefit of debt, but not for the costs of financial distress'
+    - 'Discounting at a single WACC requires the firm to keep its debt-to-value ratio roughly constant'
+    - 'A firm''s WACC may not be appropriate for a project whose risk differs from the firm''s'
+    - 'The weights should be book values, because they are verifiable'
+    - 'The cost of equity is usually estimated with the CAPM'
+  answer: [0, 1, 2, 4]
+  solution: |
+    Choices 1, 2, 3 and 5 are the caveats listed on L9 s.38 and L20 s.20. The weights must be **market** values, so the
+    fourth choice is wrong: book equity can be far from what investors actually hold.
+  source: 'L9 s.38; L20 s.20'
+  tags: [wacc-validity]
+
+- id: capital-structure-wacc-14
+  type: open
+  difficulty: 2
+  prompt: |
+    In the WG Flower Farm case, the NPV is +$9.77M with 60% debt financing and −$11.90M with all-equity financing. In 3–5
+    sentences, explain why. Does this contradict Modigliani–Miller? What warning does the case end with?
+  solution: |
+    A good answer:
+    - The farm's operating cash flows are the same either way. The difference is the **interest tax shield**. With 60%
+      debt (kept constant), the firm saves \(0.21 \times 7.75\% \times 125.9 \approx \$2.05\)M of taxes per year. Discounted
+      at \(r_A = 9.45\%\), that is worth about **$21.67M**, exactly the gap between the two NPVs
+      (\(V_L = V_U + PV(\text{ITS})\)).
+    - The WACC (8.47% < 9.45%) is how this benefit enters the valuation.
+    - This does **not** contradict MM (1958): MM assumes no taxes. It is MM (1963) with corporate taxes.
+    - Warning: too much debt can lead to financial distress (the "Bankrupt Flower Farm"). Distress costs are not in the
+      WACC, so leverage cannot be pushed without limit.
+  source: 'L9 s.48–50'
+  tags: [flower-farm, pv-its]
+
+- id: capital-structure-wacc-15
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Because the WACC falls as leverage rises when interest is tax-deductible, a firm can turn any negative-NPV project
+    into a positive-NPV project by financing it with enough debt."**
+  answer: false
+  solution: |
+    False. The WACC formula ignores the costs of financial distress. At high leverage, \(r_D\) and \(r_E\) rise sharply (the
+    rating falls), expected distress costs eat into value, and the tax shield is capped by the firm's taxable income. The
+    tradeoff theory says value peaks at an interior leverage and falls beyond it. Flower Farm needed debt to be
+    profitable, but the case explicitly warns against becoming the "Bankrupt Flower Farm".
+  source: 'L9 s.39–40, 50'
+  tags: [wacc-validity, tradeoff]
+
+- id: capital-structure-wacc-16
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A firm's assets have \(r_A = 10\%\). It keeps \(D/V = 40\%\) with debt at \(r_D = 6\%\), and its tax rate is 25%. Its cost of
+    equity follows MM II, \(r_E = r_A + \frac{D}{E}(r_A - r_D)\). What is its after-tax WACC? Answer in percent, rounded to
+    2 decimals.
+  answer: 9.4
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(r_E = 10\% + \frac{0.4}{0.6}(10\% - 6\%) = 12.667\%\).
+    \[ r_{WACC} = 0.4 \times 6\% \times 0.75 + 0.6 \times 12.667\% = 1.8\% + 7.6\% = 9.4\% \]
+    Shortcut: \(r_{WACC} = r_A - \tau\,r_D\,\frac{D}{V} = 10\% - 0.25 \times 6\% \times 0.4 = 9.4\%\).
+  tags: [wacc, mm2]
+
+- id: capital-structure-wacc-17
+  type: group
+  difficulty: 2
+  prompt: |
+    **Northwind Logistics: DCF with a terminal value.** Northwind's all-equity free cash flows are expected to be $20M (year 1),
+    $22M (year 2) and $24M (year 3). After year 3 they grow at 2% per year forever. Northwind keeps a constant leverage ratio
+    and its WACC is 9%. It has $150M of debt. Round answers to 2 decimals ($M).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the terminal value at the end of year 3 (value of all cash flows from year 4 on), in $M?'
+      answer: 349.71
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        \(TV_3 = \frac{FCF_4}{r_{WACC} - g} = \frac{24 \times 1.02}{0.09 - 0.02} = \frac{24.48}{0.07} = 349.71\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is Northwind''s enterprise value today, in $M?'
+      answer: 325.44
+      unit: '$M'
+      tol: 0.2
+      solution: |
+        \[ V_0 = \frac{20}{1.09} + \frac{22}{1.09^2} + \frac{24 + 349.71}{1.09^3} = 18.35 + 18.52 + 288.57 = 325.44 \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the value of Northwind''s equity, in $M?'
+      answer: 175.44
+      unit: '$M'
+      tol: 0.2
+      solution: |
+        \(E = V_0 - D = 325.44 - 150 = 175.44\). (Implied \(D/V = 46\%\), which the firm is assumed to maintain.)
+  tags: [wacc, valuation, terminal-value]
+
+- id: capital-structure-wacc-18
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A firm has a debt-to-equity ratio \(D/E = 0.5\), a cost of debt of 6%, a cost of equity of 14% and a 25% tax rate.
+    What is its WACC? Answer in percent, rounded to 2 decimals.
+  answer: 10.83
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Convert to weights: \(D/V = 0.5/1.5 = 1/3\), \(E/V = 2/3\).
+    \[ r_{WACC} = \tfrac13 \times 6\% \times 0.75 + \tfrac23 \times 14\% = 1.5\% + 9.33\% = 10.83\% \]
+    Using 0.5 as the debt weight would be the classic \(D/E\) vs \(D/V\) mistake.
+  tags: [wacc, leverage-ratio]
+
+- id: capital-structure-wacc-19
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A regulated electric utility has a WACC of 6%. It is considering a venture into AI chip design, which has much higher
+    systematic risk than its core business. Which discount rate should it use for the venture?
+  choices:
+    - '6%, the firm''s WACC, because the utility will finance the venture'
+    - 'A discount rate reflecting the risk of chip-design businesses, built from that industry''s (unlevered) betas and the financing used for the venture'
+    - 'The utility''s cost of debt, if the venture is financed entirely with debt'
+    - '6% plus 1%, a standard risk adjustment for new ventures'
+  answer: 1
+  solution: |
+    The discount rate is a property of the **project's** risk, not of the firm that undertakes it (L20 s.20: "firm-level
+    WACC may not be appropriate for a project with a different risk").
+    - The utility's 6% would make the risky venture look far too valuable.
+    - Financing it with debt does not change its risk (MM). Using \(r_D\) repeats the "cheap debt" fallacy.
+    - An ad hoc +1% has no basis.
+
+    Section 6 shows how to build the right rate from pure-play betas.
+  source: 'L20 s.20'
+  tags: [wacc-validity, project-risk]
+
+- id: capital-structure-wacc-20
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"The weights in the WACC should be the book values of debt and equity reported on the firm's balance sheet."**
+  answer: false
+  solution: |
+    False. The WACC weights are **market** values (\(D\), \(E\) as investors price them today), because the WACC is the
+    return investors require on what their claims are worth now. Book equity reflects historical cost and can be tiny or
+    negative.
+  tags: [wacc, market-weights]
+
+- id: capital-structure-wacc-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Go back to the original Flower Farm (cost $200M, EBIT $22.5M forever, 60% debt at 7.75%, equity at 12%, constant \(D/V\)).
+    Suppose the tax rate were **30%** instead of 21%, with the same \(r_D\) and \(r_E\). What would the NPV be, in $M?
+    Round to 2 decimals.
+  answer: -4.47
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    \(r_{WACC} = 7.75\% \times 0.70 \times 0.6 + 12\% \times 0.4 = 3.255\% + 4.80\% = 8.055\%\) (lower than 8.47%).
+    But FCF is also lower: \(0.70 \times 22.5 = 15.75\).
+    \[ \NPV = -200 + \frac{15.75}{0.08055} = -200 + 195.53 = -\$4.47\text{M} \]
+    A higher tax rate makes the tax shield more valuable, but it also takes a bigger bite out of operating profits. Here
+    the second effect dominates. Remember that the tax rate enters both the WACC and the FCF.
+  source: 'Variant of L9 s.43–48'
+  tags: [wacc, flower-farm]
+
+- id: capital-structure-wacc-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A project with the same risk as the firm will be financed entirely with new debt at 5%. It should therefore be
+    evaluated at the after-tax cost of that debt rather than at the firm's WACC."**
+  answer: false
+  solution: |
+    False. The discount rate reflects the **risk of the project's cash flows**, not the security used to fund it. Financing a
+    project 100% with debt simply raises the firm's overall leverage, and its equity becomes riskier. If the firm keeps its
+    target \(D/V\), the project is effectively financed in the firm's usual proportions. This is the "cheap debt" fallacy
+    from L9 s.29–31 again.
+  tags: [wacc-validity, fallacy]
+
+- id: capital-structure-wacc-23
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Holding \(r_A\) and \(r_D\) fixed and ignoring distress costs, a higher leverage ratio lowers the after-tax WACC
+    whenever the tax rate is positive."**
+  answer: true
+  solution: |
+    True. Under the course's conventions, \(r_{WACC} = r_A - \tau\,r_D\,\frac{D}{V}\), which falls linearly in \(D/V\) when
+    \(\tau > 0\). With \(\tau = 0\), it stays at \(r_A\) (MM). In reality \(r_D\) rises and distress costs appear at high
+    leverage, which is the tradeoff theory of Section 5.
+  tags: [wacc]
+
+- id: capital-structure-wacc-24
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A firm with a 25% tax rate has a WACC of 9% at \(D/V = 20\%\), with debt at \(r_D = 6\%\). It permanently raises leverage to
+    \(D/V = 40\%\). Assume \(r_D\) stays at 6%, the asset risk is unchanged, and \(r_E\) follows MM II. What is the new WACC?
+  choices:
+    - '9.00%: by MM, the WACC does not depend on leverage'
+    - '8.70%'
+    - '8.40%'
+    - '9.30%'
+  answer: 1
+  solution: |
+    First recover \(r_A\): \(r_{WACC} = r_A - \tau r_D \frac{D}{V} \Rightarrow r_A = 9\% + 0.25 \times 6\% \times 0.2 = 9.3\%\).
+    New WACC \(= 9.3\% - 0.25 \times 6\% \times 0.4 = 8.70\%\).
+    - 9.00% would be right without taxes, but here the tax shield grows with debt.
+    - 9.30% is \(r_A\), the pre-tax average.
+    - 8.40% double counts the change, subtracting the full tax subsidy at 40% from the old WACC.
+  tags: [wacc, mm2]
+
+- id: capital-structure-wacc-25
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the Flower Farm reconciliation, the annual tax shields (about $2.05M) are discounted at 9.45% rather than at the cost of
+    debt of 7.75%. Why?
+  choices:
+    - 'Because the farm''s debt is kept at a constant 60% of its value, so debt, interest and tax shields move with the farm''s value and carry its asset risk'
+    - 'Because tax shields belong to shareholders, whose cost of capital is 9.45%'
+    - 'Because 9.45% is the WACC'
+    - 'Because the debt is risk-free'
+  answer: 0
+  solution: |
+    With a constant \(D/V\), tax shields are as risky as the assets, so they are discounted at \(r_A = 9.45\%\) (L9 s.38, s.49).
+    - The shareholders' cost of equity is 12%, not 9.45%.
+    - The WACC is 8.47%.
+    - The debt costs 7.75%, so it is not risk-free. Discounting at \(r_D\) would be the fixed-debt (APV) treatment.
+  source: 'L9 s.38, s.49'
+  tags: [flower-farm, pv-its]
+
+- id: capital-structure-wacc-26
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"For a no-growth perpetuity with constant \(D/V\), discounting the unlevered FCF at the WACC gives the same firm value
+    as discounting it at \(r_A\) and adding the PV of the tax shields, also discounted at \(r_A\)."**
+  answer: true
+  solution: |
+    True. This is the point of L9 s.38 and the Flower Farm reconciliation: \(17.775/0.0847 = 209.77 = 188.10 + 21.67\).
+    Algebraically, \(V = \frac{FCF}{r_A - \tau r_D D/V}\) solves \(V = \frac{FCF}{r_A} + \frac{\tau r_D (D/V) V}{r_A}\).
+  source: 'L9 s.38, s.49'
+  tags: [wacc, pv-its]

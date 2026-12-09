@@ -1,0 +1,417 @@
+- id: options-speculative-strategies-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You buy a call with strike \$40 for \$6.00 and write a call with strike \$50 for \$2.50 (same stock and expiry).
+    What is the break-even stock price at expiry? Answer in dollars.
+  answer: 43.5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Net cost \(= 6.00 - 2.50 = 3.50\). Between the strikes the payoff is \(S_T - 40\), so the break-even is
+    \(40 + 3.50 = \$43.50\). (Slide version: \(50 + 7 = 57\).)
+  source: 'Like L17 s.34'
+  tags: [bull-spread, break-even]
+
+- id: options-speculative-strategies-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You buy a call and a put, both with strike \$60, for \$5 and \$4. What is the **upper** break-even price?
+    Answer in dollars.
+  answer: 69
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Long straddle cost \(= 5 + 4 = 9\). Break-evens \(60 \pm 9\): \$51 and **\$69**.
+  source: 'Like L17 s.35–36'
+  tags: [straddle, break-even]
+
+- id: options-speculative-strategies-03
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An investment banker works on a deal that falls apart (costing her bank money) if the target's share price moves
+    too much in **either** direction. Which position best hedges this risk?
+  choices:
+    - 'A long butterfly spread'
+    - 'A bull spread'
+    - 'A long straddle'
+    - 'A short straddle'
+  answer: 2
+  solution: |
+    The bank is **short volatility**: it loses on big moves. The hedge must **gain on big moves either way**, which
+    is the long straddle (a "volatility bet"). A long butterfly and a short straddle are themselves short volatility
+    and would add to the exposure. A bull spread is a directional bet.
+  source: 'LQ 9.1 Q7 style'
+  tags: [straddle, hedging-volatility]
+
+- id: options-speculative-strategies-04
+  type: group
+  difficulty: 2
+  prompt: |
+    One-month calls on a stock: strike \$40 costs \$9.00, strike \$50 costs \$4.50, strike \$60 costs \$1.60. You buy
+    one 40-call, write two 50-calls and buy one 60-call. The interest rate is 0%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the net investment required? Answer in dollars.'
+      answer: 1.6
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(9.00 - 2 \times 4.50 + 1.60 = \$1.60\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Above which stock price is the profit positive? Answer in dollars.'
+      answer: 41.6
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Rising leg: payoff \(S_T - 40\) for \(40 \le S_T \le 50\). Profit \(> 0 \iff S_T > 40 + 1.60 = \$41.60\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Below which stock price is the profit positive? Answer in dollars.'
+      answer: 58.4
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Falling leg: payoff \((S_T - 40) - 2(S_T - 50) = 60 - S_T\) for \(50 \le S_T \le 60\). Profit \(> 0 \iff
+        60 - S_T > 1.60 \iff S_T < \$58.40\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the maximum profit? Answer in dollars.'
+      answer: 8.4
+      unit: '$'
+      tol: 0.01
+      solution: |
+        At \(S_T = 50\): payoff \(50 - 40 = 10\); profit \(10 - 1.60 = \$8.40\).
+  source: 'Variant of LQ 9.2'
+  tags: [butterfly]
+
+- id: options-speculative-strategies-05
+  type: group
+  difficulty: 2
+  prompt: |
+    (LQ 9.2.) Today's prices of one-month calls on DraftQueens: strike \$20 costs \$5, strike \$30 costs \$2, strike
+    \$40 costs \$1. You buy 1 call at \$20, write 2 calls at \$30 and buy 1 call at \$40. The one-month interest rate
+    is 0%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What dollar investment is required to establish the spread?'
+      answer: 2
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(5 - 2 \times 2 + 1 = \$2\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'The profit is positive for stock prices greater than what value?'
+      answer: 22
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Between 20 and 30 the payoff is \(S_T - 20\); profit \(> 0 \iff S_T > 22\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'The profit is positive for stock prices less than what value?'
+      answer: 38
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Between 30 and 40 the payoff is \(40 - S_T\); profit \(> 0 \iff S_T < 38\). So the butterfly makes money
+        for \(22 < S_T < 38\), a bet on low volatility around 30.
+  source: 'LQ 9.2'
+  tags: [butterfly]
+
+- id: options-speculative-strategies-06
+  type: mcq
+  difficulty: 1
+  prompt: |
+    How would you replicate the following payoff at expiry using options on the stock?
+
+    <!--FIG q-v-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Diagram (b): one strike K."><clipPath id="clip-q-v-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="156.6" text-anchor="end">0</text><line class="axis" x1="46" x2="428" y1="152.6" y2="152.6"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="237" x2="237" y1="149.6" y2="155.6"/><text x="237" y="191" text-anchor="middle">K</text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-v-0)" class="s1" d="M46 35.4 L237 152.6 L428 35.4"/></svg><figcaption>Diagram (b): one strike K.</figcaption></figure>
+    <!--/FIG-->
+  choices:
+    - 'Buy one call and buy one put, both at K'
+    - 'Buy one call and sell one put, both at K'
+    - 'Sell one call and buy one put, both at K'
+    - 'Sell one call and sell one put, both at K'
+  answer: 0
+  solution: |
+    Slopes −1 then +1: the slope changes by +2 at \(K\), and the far-left slope −1 requires a put. So: long put
+    (down + flat on the left) + long call (flat + up on the right) = a **long straddle** (L17 s.35–36). "Buy call,
+    sell put" gives a straight line through \(K\) with slope +1 (a synthetic forward). Selling both gives the
+    inverted V.
+  source: 'LQ 9.1 diagram (b)'
+  tags: [diagram, straddle]
+
+- id: options-speculative-strategies-07
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The payoff below is built with calls only. What position do you need at the **middle strike** \(K_2\)?
+
+    <!--FIG q-tent-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Diagram (c): three equally spaced strikes."><clipPath id="clip-q-tent-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="139" text-anchor="end">0</text><line class="axis" x1="46" x2="428" y1="135" y2="135"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="160.6" x2="160.6" y1="132" y2="138"/><text x="160.6" y="191" text-anchor="middle">K<tspan baseline-shift="sub" font-size="9">1</tspan></text><line class="axis" x1="237" x2="237" y1="132" y2="138"/><text x="237" y="191" text-anchor="middle">K<tspan baseline-shift="sub" font-size="9">2</tspan></text><line class="axis" x1="313.4" x2="313.4" y1="132" y2="138"/><text x="313.4" y="191" text-anchor="middle">K<tspan baseline-shift="sub" font-size="9">3</tspan></text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-tent-0)" class="s1" d="M46 135 L160.6 135 L237 53 L313.4 135 L428 135"/></svg><figcaption>Diagram (c): three equally spaced strikes.</figcaption></figure>
+    <!--/FIG-->
+  choices:
+    - 'Buy two calls'
+    - 'Sell one call'
+    - 'Sell two calls'
+    - 'Buy two puts'
+  answer: 2
+  solution: |
+    Slopes: 0, +1, −1, 0. Slope changes: +1 at \(K_1\) (buy a call), **−2 at \(K_2\) (sell two calls)**, +1 at
+    \(K_3\) (buy a call). This is a long butterfly (LQ 9.1(c​), LQ 9.2). Selling only one call at \(K_2\) would give a
+    bull spread (slope 0 after \(K_2\)) plus an extra call.
+  source: 'LQ 9.1 diagram (c​)'
+  tags: [diagram, butterfly]
+
+- id: options-speculative-strategies-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which pair of positions replicates the payoff below (one option at each strike, \(K_1 < K_2\))?
+
+    <!--FIG q-strangle-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Diagram (a): two strikes; slopes −1, 0, +1."><clipPath id="clip-q-strangle-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="152.7" text-anchor="end">0</text><line class="axis" x1="46" x2="428" y1="148.7" y2="148.7"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="198.8" x2="198.8" y1="145.7" y2="151.7"/><text x="198.8" y="191" text-anchor="middle">K<tspan baseline-shift="sub" font-size="9">1</tspan></text><line class="axis" x1="275.2" x2="275.2" y1="145.7" y2="151.7"/><text x="275.2" y="191" text-anchor="middle">K<tspan baseline-shift="sub" font-size="9">2</tspan></text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-strangle-0)" class="s1" d="M46 39.3 L198.8 148.7 L275.2 148.7 L428 39.3"/></svg><figcaption>Diagram (a): two strikes; slopes −1, 0, +1.</figcaption></figure>
+    <!--/FIG-->
+  choices:
+    - 'Buy a call at \(K_1\), sell a call at \(K_2\)'
+    - 'Buy a put at \(K_1\), buy a call at \(K_2\)'
+    - 'Buy a call at \(K_1\), buy a put at \(K_2\)'
+    - 'Sell a put at \(K_1\), sell a call at \(K_2\)'
+  answer: 1
+  solution: |
+    Slopes −1, 0, +1 with the payoff 0 between the strikes. The −1 on the far left must come from a long put at
+    \(K_1\) (+1 kink there). The +1 kink at \(K_2\) is a long call. Together: a **long strangle**. Option (c​) gives
+    a positive flat bottom of \(K_2 - K_1\) between the strikes (check \(S_T\) between them: the call at \(K_1\) and
+    the put at \(K_2\) are both in the money). Option (a) is a bull spread.
+  source: 'LQ 9.1 diagram (a) style'
+  tags: [diagram, strangle]
+
+- id: options-speculative-strategies-09
+  type: mcq
+  difficulty: 1
+  prompt: |
+    What position has this payoff at expiry?
+
+    <!--FIG q-lambda-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="A one-strike diagram."><clipPath id="clip-q-lambda-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="39.4" text-anchor="end">0</text><line class="axis" x1="46" x2="428" y1="35.4" y2="35.4"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="237" x2="237" y1="32.4" y2="38.4"/><text x="237" y="191" text-anchor="middle">K</text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-lambda-0)" class="s1" d="M46 152.6 L237 35.4 L428 152.6"/></svg><figcaption>A one-strike diagram.</figcaption></figure>
+    <!--/FIG-->
+  choices:
+    - 'Long straddle'
+    - 'Short straddle'
+    - 'Long butterfly'
+    - 'Bull spread'
+  answer: 1
+  solution: |
+    Inverted V with its peak at 0 at \(K\): slope +1 then −1. You wrote a put (slope +1 left of \(K\)) and a call
+    (slope −1 right of \(K\)): a **short straddle**, Leeson's position. Payoff \(-|S_T - K|\); the writer's only gain
+    is the premiums collected. A long butterfly is a tent with *positive* payoff that returns to 0 on both sides.
+  source: 'L17 s.36'
+  tags: [diagram, straddle, leeson]
+
+- id: options-speculative-strategies-10
+  type: tf
+  difficulty: 1
+  prompt: |
+    A long butterfly spread is a bet that the underlying will be very volatile.
+  answer: false
+  solution: |
+    False. The long butterfly pays most when \(S_T\) ends **at the middle strike** and loses its (small) cost if the
+    price moves far away in either direction. It is a limited-risk bet on **low** volatility (LQ 9.2: profit only
+    between 22 and 38).
+  source: 'LQ 9.2'
+  tags: [butterfly]
+
+- id: options-speculative-strategies-11
+  type: tf
+  difficulty: 2
+  prompt: |
+    A bull spread (long call at \(K_1\), short call at \(K_2 > K_1\)) costs less than the long \(K_1\) call alone, but
+    caps the payoff at \(K_2 - K_1\).
+  answer: true
+  solution: |
+    True. The written \(K_2\) call brings in a premium (\$3 in L17 s.34, lowering the cost from 10 to 7) and, above
+    \(K_2\), offsets the long call's gains (up + down = flat). Payoff is capped at \(K_2 - K_1\) (= 10 on the slide).
+  source: 'L17 s.33–34'
+  tags: [bull-spread]
+
+- id: options-speculative-strategies-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A bull spread: buy a call with strike \$30 for \$5.00 and write a call with strike \$40 for \$1.50. What is the
+    maximum profit? Answer in dollars.
+  answer: 6.5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Max payoff \(= 40 - 30 = 10\) for \(S_T \ge 40\). Net cost \(= 5.00 - 1.50 = 3.50\). Max profit
+    \(= 10 - 3.50 = \$6.50\); max loss \$3.50.
+  tags: [bull-spread]
+
+- id: options-speculative-strategies-13
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A trader writes a call and a put on an index, both with strike 18,500, collecting 900 index points in total. At
+    expiry the index stands at 16,000. What is the trader's profit in index points (negative for a loss)?
+  answer: -1600
+  unit: 'points'
+  tol: 0.5
+  solution: |
+    The call expires worthless; the put is exercised against the trader: payoff \(-(18{,}500 - 16{,}000) = -2{,}500\).
+    Profit \(= 900 - 2{,}500 = -1{,}600\) points. This is the Leeson / Kobe scenario: small premiums, huge losses on a
+    large move.
+  source: 'Like L17 s.4–6, 36 (Leeson)'
+  tags: [straddle, leeson]
+
+- id: options-speculative-strategies-14
+  type: multi
+  difficulty: 2
+  prompt: |
+    The underlying trades at 100. Which of these positions (all options struck around 100) make their **largest
+    profit if the price at expiry is unchanged at 100**? Select all that apply.
+  choices:
+    - 'Short straddle at 100'
+    - 'Long straddle at 100'
+    - 'Long call butterfly with strikes 90/100/110'
+    - 'Long strangle with strikes 90/110'
+  answer: [0, 2]
+  solution: |
+    Bets on **calm markets** peak at the middle: the **short straddle** (keeps both premiums) and the **long
+    butterfly** (tent peaking at 100). Long straddles and strangles are volatility bets and have their *worst* outcome
+    at an unchanged price.
+  tags: [views, straddle, butterfly]
+
+- id: options-speculative-strategies-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You buy a put with strike \$45 for \$2.00 and a call with strike \$55 for \$2.50. What is the **lower** break-even
+    price? Answer in dollars.
+  answer: 40.5
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Long strangle, total cost \(4.50\). Below 45 the payoff is \(45 - S_T\); break-even \(45 - 4.50 = \$40.50\).
+    (Upper: \(55 + 4.50 = 59.50\).)
+  tags: [strangle, break-even]
+
+- id: options-speculative-strategies-16
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Which positions replicate this payoff (\(K_1 < K_2\))?
+
+    <!--FIG q-mirror-bull-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Payoff at expiry: 0, then slope −1, then flat."><clipPath id="clip-q-mirror-bull-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="57" text-anchor="end">0</text><line class="axis" x1="46" x2="428" y1="53" y2="53"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="198.8" x2="198.8" y1="50" y2="56"/><text x="198.8" y="191" text-anchor="middle">K<tspan baseline-shift="sub" font-size="9">1</tspan></text><line class="axis" x1="275.2" x2="275.2" y1="50" y2="56"/><text x="275.2" y="191" text-anchor="middle">K<tspan baseline-shift="sub" font-size="9">2</tspan></text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-mirror-bull-0)" class="s1" d="M46 53 L198.8 53 L275.2 135 L428 135"/></svg><figcaption>Payoff at expiry: 0, then slope −1, then flat.</figcaption></figure>
+    <!--/FIG-->
+  choices:
+    - 'Buy a call at \(K_1\), write a call at \(K_2\)'
+    - 'Write a call at \(K_1\), buy a call at \(K_2\)'
+    - 'Write a put at \(K_1\), buy a put at \(K_2\)'
+    - 'Buy a put at \(K_1\), write a call at \(K_2\)'
+  answer: 1
+  solution: |
+    Slopes 0, −1, 0: a −1 kink at \(K_1\) (short one option) and a +1 kink at \(K_2\) (long one option). With a zero
+    far-left slope and a payoff of 0 on the left, use calls: **write the \(K_1\) call, buy the \(K_2\) call**. This is
+    the mirror image of a bull spread, so it profits when the price falls (you receive the net premium upfront).
+    Option (c​) has the right *shape* (slopes 0, −1, 0) but the wrong *level*: at \(S_T = 0\) it pays
+    \(-K_1 + K_2 > 0\) and it ends at 0 on the right. It is the target shifted **up** by \(K_2 - K_1\), so it does
+    not match. Always check the level as well as the slopes.
+  tags: [diagram, stacking]
+
+- id: options-speculative-strategies-17
+  type: open
+  difficulty: 2
+  prompt: |
+    Compare a long straddle and a long butterfly: what view does each express, what is the maximum loss, and why
+    might a trader who expects calm markets prefer the butterfly to a short straddle?
+  solution: |
+    - **Long straddle** (call + put at \(K\)): a bet on **high volatility**, i.e. a large move either way. Max loss =
+      total premium \(C + P\), at \(S_T = K\). Unlimited upside.
+    - **Long butterfly** (+1 call \(K_1\), −2 calls \(K_2\), +1 call \(K_3\)): a bet on **low volatility**, with the
+      price ending near \(K_2\). Max loss = the small net cost; max profit \(K_2 - K_1\) − cost.
+    - A short straddle also bets on calm markets but has **unlimited** loss if the market moves (Leeson/Barings). The
+      butterfly gives up some premium income in exchange for **capping the loss**: the wings (long \(K_1\) and
+      \(K_3\) calls) act as insurance.
+  tags: [straddle, butterfly, views]
+
+- id: options-speculative-strategies-18
+  type: group
+  difficulty: 2
+  prompt: |
+    A stock trades at \$100. You buy a call and a put, both with strike \$100, for \$8 and \$6.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Total cost? Answer in dollars.'
+      answer: 14
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(8 + 6 = \$14\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Lower break-even price? Answer in dollars.'
+      answer: 86
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \(100 - 14 = \$86\).
+    - type: numeric
+      difficulty: 1
+      prompt: 'Profit if \(S_T = 125\)? Answer in dollars.'
+      answer: 11
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Payoff \(|125 - 100| = 25\); profit \(25 - 14 = \$11\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Profit if \(S_T = 95\)? Answer in dollars.'
+      answer: -9
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Payoff \(|95 - 100| = 5\) (the put); profit \(5 - 14 = -\$9\). A small move is not enough.
+  source: 'Like L17 s.35–36'
+  tags: [straddle]
+
+- id: options-speculative-strategies-19
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Using only calls, how would you replicate the payoff below?
+
+    <!--FIG q-double-slope-->
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Payoff at expiry: 0, then slope +2, then flat at 20."><clipPath id="clip-q-double-slope-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="156.6" text-anchor="end">0</text><line class="grid" x1="46" x2="428" y1="58.9" y2="58.9"/><text x="41" y="62.9" text-anchor="end">20</text><line class="axis" x1="46" x2="428" y1="152.6" y2="152.6"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="122.4" x2="122.4" y1="149.6" y2="155.6"/><text x="122.4" y="191" text-anchor="middle">20</text><line class="axis" x1="160.6" x2="160.6" y1="149.6" y2="155.6"/><text x="160.6" y="191" text-anchor="middle">30</text><text x="428" y="206" text-anchor="end" font-size="11">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-double-slope-0)" class="s1" d="M46 152.6 L122.4 152.6 L160.6 58.9 L428 58.9"/></svg><figcaption>Payoff at expiry: 0, then slope +2, then flat at 20.</figcaption></figure>
+    <!--/FIG-->
+  choices:
+    - 'Buy 1 call at 20, sell 1 call at 30'
+    - 'Buy 2 calls at 20, sell 2 calls at 30'
+    - 'Buy 2 calls at 20, sell 1 call at 30'
+    - 'Buy 1 call at 20, buy 1 call at 30'
+  answer: 1
+  solution: |
+    Slopes 0, +2, 0: slope change +2 at 20 (**buy 2 calls**) and −2 at 30 (**sell 2 calls**). Check the level: at
+    \(S_T = 30\), \(2 \times 10 = 20\), as in the diagram. This is two bull spreads. Option (a) has the right kinks
+    but half the height. Option (c​) leaves slope +1 above 30.
+  tags: [diagram, stacking, bull-spread]
+
+- id: options-speculative-strategies-20
+  type: tf
+  difficulty: 1
+  prompt: |
+    For both a long straddle and a long strangle, the maximum possible loss equals the total premium paid.
+  answer: true
+  solution: |
+    True. Both payoffs are never negative (they are sums of long options), so the worst profit is \(0 - \)premium:
+    at \(S_T = K\) for the straddle, and anywhere between \(K_1\) and \(K_2\) for the strangle.
+  tags: [straddle, strangle]

@@ -1,0 +1,495 @@
+- id: capital-budgeting-project-valuation-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A machine bought for $900k is depreciated straight-line to zero over 6 years. At the end of year 4 the project
+    ends and the machine is sold for $400k. The tax rate is 25%. What is the **after-tax** salvage value? Answer in
+    $ thousands.
+  answer: 375
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    Depreciation \(= 900/6 = 150\) a year, so book value after 4 years \(= 900 - 4 \times 150 = 300\).
+    \[ S - \tau(S - BV) = 400 - 0.25 \times (400 - 300) = 400 - 25 = 375. \]
+    Only the gain over book value (100) is taxed.
+  tags: [salvage]
+
+- id: capital-budgeting-project-valuation-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Equipment bought for $500k is depreciated straight-line to zero over 5 years. After 3 years the project ends and
+    the equipment is sold for $150k. The tax rate is 25%. What is the after-tax salvage value? Answer in $ thousands.
+  answer: 162.5
+  unit: '$k'
+  tol: 0.1
+  solution: |
+    Book value after 3 years \(= 500 - 3 \times 100 = 200\). The sale price is **below** book value: a loss of 50, which
+    is tax-deductible.
+    \[ 150 - 0.25 \times (150 - 200) = 150 + 12.5 = 162.5. \]
+    You keep *more* than the sale price, because the loss saves \(0.25 \times 50 = 12.5\) in taxes.
+  tags: [salvage]
+
+- id: capital-budgeting-project-valuation-03
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"If equipment is sold at the end of a project for exactly its book value, the sale generates no tax, and the
+    full sale price is a cash inflow."**
+  answer: true
+  solution: |
+    True. The after-tax salvage is \(S - \tau(S - BV)\), and with \(S = BV\) the tax term is zero. This is the case in
+    LQ 2.2: vans depreciated down to $40k and sold for $40k.
+  source: 'LQ 2.2'
+  tags: [salvage]
+
+- id: capital-budgeting-project-valuation-04
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"When working capital is recovered at the end of a project, the recovered amount is taxed at the corporate
+    rate, like any other cash inflow."**
+  answer: false
+  solution: |
+    False. Recovering working capital means turning inventory and receivables back into cash. It is getting back cash the
+    firm put in, not new income. Taxes are levied on EBITDA − depreciation (and on gains on asset sales), not on
+    working-capital changes. Enter the full amount as \(-\Delta WC > 0\).
+  tags: [working-capital]
+
+- id: capital-budgeting-project-valuation-05
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the Turbo-Widgets table, the annual cash flow is $282.95k in years 1–10 but only $240.95k in years 11–14.
+    Why?
+  choices:
+    - Cannibalization of existing widgets grows over time
+    - The machine is fully depreciated after 10 years, so the depreciation tax shield (0.21 × 200 = 42) stops
+    - Working capital is gradually recovered in years 11–14
+    - Sales fall as the machine ages
+  answer: 1
+  solution: |
+    The machine is depreciated straight-line over **10** years for tax but used for **15** (tax life ≠ economic life).
+    In years 11–15 there is no depreciation, so no tax shield: \(282.95 - 42 = 240.95\). Sales, costs and cannibalization
+    are constant in the problem, and working capital is recovered only at year 15.
+  source: 'L3 s.20–25'
+  tags: [tax-shield, turbo-widgets]
+
+- id: capital-budgeting-project-valuation-06
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A $750k asset is depreciated straight-line to zero over 5 years. What is its book value at the end of year 2?
+    Answer in $ thousands.
+  answer: 450
+  unit: '$k'
+  tol: 0.5
+  solution: |
+    Depreciation \(= 750/5 = 150\) a year. \(BV_2 = 750 - 2 \times 150 = 450\).
+  tags: [depreciation, salvage]
+
+- id: capital-budgeting-project-valuation-07
+  type: group
+  difficulty: 2
+  prompt: |
+    **Drone delivery pilot (style of LQ 2.2).** A logistics firm considers a 4-year pilot. It buys drones for
+    **$250k** at \(t=0\), depreciated straight-line down to a salvage value of **$50k** over the 4 years, and sells
+    them at \(t=4\) for $50k. Operating revenue is **$520k** a year and operating costs **$440k** a year. The tax rate
+    is **21%** and the discount rate **10%**. No working capital. Answer in $ thousands.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the annual depreciation?'
+      answer: 50
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        \((250 - 50)/4 = 50\) a year.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the free cash flow in each of years 1–3?'
+      answer: 73.7
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        EBITDA \(= 520 - 440 = 80\).
+        \[ CF = 0.79 \times 80 + 0.21 \times 50 = 63.2 + 10.5 = 73.7. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the free cash flow in year 4?'
+      answer: 123.7
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        Book value at \(t=4\) is \(250 - 4 \times 50 = 50\) = sale price, so no tax on the sale.
+        \(CF_4 = 73.7 + 50 = 123.7\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of the pilot?'
+      answer: 17.77
+      unit: '$k'
+      tol: 0.1
+      solution: |
+        \[ \NPV = -250 + 73.7 \times \frac{1}{0.1}\left[1 - 1.1^{-4}\right] + \frac{50}{1.1^4} = -250 + 73.7 \times 3.1699 + 34.15 = +\$17.77\text{k}. \]
+        Positive, so **run the pilot**.
+    - type: numeric
+      difficulty: 3
+      prompt: 'Suppose instead the drones can be sold at \(t=4\) for $80k (book value is still $50k). What is the after-tax salvage value?'
+      answer: 73.7
+      unit: '$k'
+      tol: 0.05
+      solution: |
+        \[ 80 - 0.21 \times (80 - 50) = 80 - 6.3 = 73.7. \]
+        Only the 30 gain over book value is taxed. (That it equals the annual cash flow is a coincidence.)
+  source: 'Variant of LQ 2.2'
+  tags: [project-npv, salvage]
+
+- id: capital-budgeting-project-valuation-08
+  type: group
+  difficulty: 3
+  prompt: |
+    **HarborWind (exam style).** HarborWind has already spent **$2M** on an environmental study for an offshore wind
+    project. The turbines cost **$80M** at \(t=0\) and are depreciated straight-line to zero over **4 years**, but the
+    farm operates for **5 years** (\(t = 1\) to \(5\)). At the end of year 5 the turbines are sold for **$10M**
+    (pre-tax). Working capital of **$6M** is set aside at \(t=0\) and fully recovered at \(t=5\). Revenues are **$30M**
+    a year and operating costs **$8M** a year. The tax rate is **20%** and the discount rate **10%**. Answer in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the cash flow at \(t=0\)?'
+      answer: -86
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(CF_0 = -80 - 6 = -86\). The $2M study is **sunk** and does not appear.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the cash flow in each of years 1–4?'
+      answer: 21.6
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        EBITDA \(= 30 - 8 = 22\). Depreciation \(= 80/4 = 20\), tax shield \(= 0.2 \times 20 = 4\).
+        \(CF = 0.8 \times 22 + 4 = 17.6 + 4 = 21.6\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the after-tax salvage value at \(t=5\)?'
+      answer: 8
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Book value at \(t=5\) is 0 (fully depreciated after 4 years), so the whole $10M is a taxable gain:
+        \(10 - 0.2 \times 10 = 8\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the cash flow in year 5?'
+      answer: 31.6
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        No depreciation in year 5, so no tax shield: \(0.8 \times 22 = 17.6\). Add WC recovery (+6) and after-tax salvage (+8):
+        \(CF_5 = 17.6 + 6 + 8 = 31.6\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the NPV?'
+      answer: 2.09
+      unit: '$M'
+      tol: 0.06
+      solution: |
+        \[ \NPV = -86 + 21.6 \times \frac{1}{0.1}\left[1 - 1.1^{-4}\right] + \frac{31.6}{1.1^5} = -86 + 21.6 \times 3.1699 + 19.62 = -86 + 68.47 + 19.62 = +\$2.09\text{M}. \]
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which recommendation and reasoning is correct?'
+      choices:
+        - 'Reject: total costs including the $2M study exceed the NPV'
+        - 'Build: NPV ≈ +$2.1M > 0; the $2M study is sunk and irrelevant'
+        - 'Reject: the tax shield stops after year 4, so the project loses money in year 5'
+        - 'Build only if the IRR exceeds 20%'
+      answer: 1
+      solution: |
+        The NPV is positive, so building adds about $2.1M of value. The study is sunk. Its being roughly the same size as
+        the NPV is a deliberate distractor. Year 5 still has a positive cash flow (31.6). The IRR (about 10.9%) is compared
+        with the 10% discount rate, not 20%, and the NPV rule already gives the answer.
+  source: 'Style of Midterm S26 Q3 (SolarPeak)'
+  tags: [project-npv, salvage, working-capital, sunk-cost]
+
+- id: capital-budgeting-project-valuation-09
+  type: tf
+  difficulty: 2
+  prompt: |
+    A data center is expected to operate forever. It needs $2M of working capital set aside at \(t=0\), kept constant
+    thereafter. **"In the NPV, the $2M should appear as an outflow at \(t=0\) and as an inflow inside the terminal value,
+    because working capital is always recovered."**
+  answer: false
+  solution: |
+    False. Working capital is recovered only when the operation **ends**. A perpetual project never ends, so the $2M is
+    an outflow at \(t=0\) with no later recovery (and \(\Delta WC = 0\) every year in between), as in the 2025 midterm's
+    data center.
+  source: 'Midterm S25 Q4'
+  tags: [working-capital, perpetuity]
+
+- id: capital-budgeting-project-valuation-10
+  type: group
+  difficulty: 3
+  prompt: |
+    **CloudNorth data center (exam style).** CloudNorth can build a data center for **$60M** today. For tax purposes it is
+    depreciated straight-line over **4 years**, although it does not physically wear out. Working capital of **$2M** is
+    set aside at \(t=0\) and kept constant forever. From year 1 on, revenues are **$18M** a year and operating costs
+    **$7M** a year, **forever**. The tax rate is **25%** and the discount rate **10%**. CloudNorth can always use its tax
+    deductions. Answer in $ millions.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the cash flow at \(t=0\)?'
+      answer: -62
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        CapEx plus working capital: \(-60 - 2 = -62\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the cash flow in year 1?'
+      answer: 12
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        EBITDA \(= 11\); \((1-\tau)EBITDA = 8.25\). Tax shield \(= 0.25 \times 60/4 = 3.75\). \(\Delta WC = 0\).
+        \(CF_1 = 8.25 + 3.75 = 12\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the PV (at \(t=0\)) of all depreciation tax shields?'
+      answer: 11.89
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        A 4-year annuity of 3.75: \(3.75 \times \frac{1}{0.1}\left[1 - 1.1^{-4}\right] = 3.75 \times 3.1699 = 11.89\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'In the table method, what terminal value at \(t=4\) captures all cash flows from year 5 on?'
+      answer: 82.5
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        From year 5 on there is no tax shield: \(CF = 8.25\) forever, starting at \(t=5\). Valued one period earlier:
+        \(TV_4 = 8.25/0.10 = 82.5\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the NPV of the data center?'
+      answer: 32.39
+      unit: '$M'
+      tol: 0.06
+      solution: |
+        Decomposition: \(-62 + \underbrace{8.25/0.10}_{82.5} + 11.89 = +\$32.39\)M.
+        Table check: \(-62 + 12 \times 3.1699 + 82.5/1.1^4 = -62 + 38.04 + 56.35 = 32.39\). ✓ **Build.**
+  source: 'Style of Midterm S25 Q4 (AWS data center)'
+  tags: [project-npv, perpetuity, tax-shield, terminal-value]
+
+- id: capital-budgeting-project-valuation-11
+  type: group
+  difficulty: 3
+  prompt: |
+    **Ultra-Gadgets (style of L3 Turbo-Widgets).** 401Corp has already spent **$0.8M** on R&D for Ultra-Gadgets.
+    Production requires a **$1.5M** machine, depreciated straight-line to zero over **5 years**, that will be used for
+    **8 years** and then sold for **$100k**. Packaging can use spare capacity on an existing line that costs $40k a
+    year to run regardless of use (the capacity has no other use). Sales are **$520k** a year and operating costs
+    **$150k** a year. Ultra-Gadgets will cannibalize existing products, lowering their EBITDA by **$30k** a year.
+    Working capital of **$200k** is needed at \(t=0\) and recovered at the end of year 8. Tax 25%; discount rate 12%.
+    Answer in $ thousands.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the cash flow at \(t=0\)?'
+      answer: -1700
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        Machine plus working capital: \(-1{,}500 - 200 = -1{,}700\). The $0.8M R&D is sunk.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the cash flow in each of years 1–5?'
+      answer: 330
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        EBITDA \(= 520 - 150 - 30 = 340\) (cannibalization included; the packaging line is not incremental).
+        \((1-\tau)EBITDA = 255\); tax shield \(= 0.25 \times 1{,}500/5 = 75\). \(CF = 255 + 75 = 330\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the cash flow in years 6 and 7?'
+      answer: 255
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        The machine is fully depreciated after year 5, so there is no tax shield: \(CF = 255\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the cash flow in year 8?'
+      answer: 530
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        Operations 255, plus after-tax salvage \(100 - 0.25 \times (100 - 0) = 75\), plus WC recovery 200:
+        \(255 + 75 + 200 = 530\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the NPV at 12%?'
+      answer: -51.83
+      unit: '$k'
+      tol: 0.3
+      solution: |
+        \[ \NPV = -1{,}700 + 330 \times AF_{5} + \frac{255}{1.12^6} + \frac{255}{1.12^7} + \frac{530}{1.12^8} \]
+        with \(AF_5 = \frac{1}{0.12}[1 - 1.12^{-5}] = 3.6048\):
+        \[ = -1{,}700 + 1{,}189.6 + 129.2 + 115.3 + 214.1 = -\$51.8\text{k}. \]
+        Reject.
+    - type: tf
+      difficulty: 2
+      prompt: '**"Even if the analyst forgot the cannibalization, the recommendation would still be to reject."**'
+      answer: false
+      solution: |
+        False. Forgetting cannibalization adds \(0.75 \times 30 = 22.5\) a year for 8 years, worth
+        \(22.5 \times 4.9676 = 111.8\), so the NPV would be about **+$59.9k** and the analyst would wrongly accept.
+        This is the same lesson as Turbo-Widgets: the side effect decides.
+  source: 'Variant of L3 s.19–25 (Turbo-Widgets)'
+  tags: [project-npv, side-effects, salvage, turbo-widgets]
+
+- id: capital-budgeting-project-valuation-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A problem states that equipment "will be sold at the end of year 5 for an expected after-tax value of $5M". The tax
+    rate is 20% and the discount rate 10%. A student taxes the $5M again (using $4M in year 5). By how much does the
+    student **understate** the NPV? Answer in $ millions.
+  answer: 0.62
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    The student loses \(0.2 \times 5 = 1\) in year 5, worth \(1/1.1^5 = 0.621\) today. "After-tax" means the tax has
+    already been taken out. Use the $5M as given.
+  source: 'Trap in Midterm S26 Q3'
+  tags: [salvage]
+
+- id: capital-budgeting-project-valuation-13
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A $1,000k machine is depreciated straight-line to zero over 8 years for tax. The project ends after **5** years and
+    the machine is sold for $300k. The tax rate is 30%. What is the after-tax salvage value? Answer in $ thousands.
+  answer: 322.5
+  unit: '$k'
+  tol: 0.1
+  solution: |
+    Depreciation \(= 125\) a year; book value after 5 years \(= 1{,}000 - 5 \times 125 = 375\). Sale below book value,
+    so there is a tax-deductible loss of 75:
+    \[ 300 - 0.3 \times (300 - 375) = 300 + 22.5 = 322.5. \]
+  tags: [salvage]
+
+- id: capital-budgeting-project-valuation-14
+  type: mcq
+  difficulty: 2
+  prompt: |
+    In the final year of a finite project, which item does **not** belong in that year's cash flow?
+  choices:
+    - Recovery of the working capital invested at the start
+    - The after-tax salvage value of the equipment
+    - '\((1-\tau)\times EBITDA\) for that year'
+    - The feasibility study paid before the project was approved
+  answer: 3
+  solution: |
+    The feasibility study is **sunk**. It was spent before the decision and belongs in no year of the analysis. The final
+    year typically contains operating cash flow, the tax shield (if still within the tax life), WC recovery and the
+    after-tax salvage.
+  tags: [project-npv, sunk-cost]
+
+- id: capital-budgeting-project-valuation-15
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A machine depreciated straight-line over 5 years for tax purposes but used for 8 years generates a depreciation
+    tax shield in each of the 8 years."**
+  answer: false
+  solution: |
+    False. The tax shield follows the **tax (useful) life**, not the economic life. Depreciation (and hence the tax
+    shield) runs in years 1–5 only; in years 6–8 the operating cash flow is just \((1-\tau)EBITDA\). Turbo-Widgets
+    (10 vs 15 years) and the 2025 data center (3 years vs forever) work the same way.
+  tags: [tax-shield, depreciation]
+
+- id: capital-budgeting-project-valuation-16
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A project's free cash flow in year 4 is expected to be $10.2M and to grow at 2% a year forever after that.
+    The discount rate is 9%. What is the terminal value at \(t=3\) of all cash flows from year 4 on? Answer in
+    $ millions.
+  answer: 145.71
+  unit: '$M'
+  tol: 0.05
+  solution: |
+    Growing perpetuity whose first cash flow is at \(t=4\), valued one period earlier:
+    \[ TV_3 = \frac{CF_4}{r-g} = \frac{10.2}{0.09 - 0.02} = 145.71. \]
+    In the cash-flow table it goes in the \(t=3\) column and is discounted by \(1.09^3\).
+  source: 'L8 s.10 (terminal value)'
+  tags: [terminal-value]
+
+- id: capital-budgeting-project-valuation-17
+  type: open
+  difficulty: 2
+  prompt: |
+    Explain why, when a fully depreciated machine is sold for $S, the firm keeps only \(S(1-\tau)\), but when a machine is
+    sold for exactly its (positive) book value, it keeps all of \(S\).
+  solution: |
+    - Taxes on an asset sale apply only to the **gain over book value**, \(S - BV\). The after-tax proceeds are
+      \(S - \tau(S - BV)\).
+    - Fully depreciated: \(BV = 0\). The whole price is a gain, so the firm keeps \(S - \tau S = S(1-\tau)\).
+      Intuitively, the firm already received tax deductions for the full cost, assuming the asset would be worth zero.
+      Selling it for \(S\) shows that \(S\) of those deductions were "too much", so the tax authority recaptures
+      \(\tau S\).
+    - Sold at book value: \(S - BV = 0\), so there is no gain, no tax, and the firm keeps \(S\) (LQ 2.2).
+  tags: [salvage]
+
+- id: capital-budgeting-project-valuation-18
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If equipment is sold for less than its book value, the after-tax salvage value is less than the sale price."**
+  answer: false
+  solution: |
+    False. A sale below book value creates a **loss**, which is tax-deductible. The after-tax salvage
+    \(S - \tau(S - BV) = S + \tau(BV - S)\) is **greater** than \(S\). For example, selling for 150 with book value 200
+    at 25% tax yields 162.5.
+  tags: [salvage]
+
+- id: capital-budgeting-project-valuation-19
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A solar farm costs $50M at \(t=0\), depreciated straight-line to zero over 5 years. It operates for 5 years with
+    revenues of $20M and operating costs of $5M a year. At \(t=5\) the equipment is sold for an **after-tax** $5M.
+    Working capital of $5M is set aside at \(t=0\) and fully recovered at \(t=5\). $3M has already been spent on a
+    feasibility study. Tax 20%, discount rate 10%. What is the NPV? Answer in $ millions.
+  answer: 4.28
+  unit: '$M'
+  tol: 0.06
+  solution: |
+    \(CF_0 = -50 - 5 = -55\) (the $3M is sunk). \(CF_{1..4} = 0.8 \times 15 + 0.2 \times 10 = 14\).
+    \(CF_5 = 14 + 5 + 5 = 24\) (WC recovery, after-tax salvage not taxed again).
+    \[ \NPV = -55 + 14 \times 3.7908 + \frac{10}{1.1^5} = -55 + 53.07 + 6.21 = +\$4.28\text{M} \Rightarrow \text{build}. \]
+    (With rounded power-table factors you get about +$4.3M.)
+  source: 'Restatement of Midterm S26 Q3 (SolarPeak; no official solution, computed)'
+  tags: [project-npv]
+
+- id: capital-budgeting-project-valuation-20
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Turbo-Widgets has NPV = −$89.9k at 10% with annual sales of $360k (all other facts as in the lecture: tax 21%,
+    15-year life). Holding everything else fixed, what level of **annual sales** (constant over years 1–15) would make the
+    NPV exactly zero? Answer in $ thousands.
+  answer: 374.97
+  unit: '$k'
+  tol: 0.2
+  solution: |
+    Each extra $1 of annual sales adds \(0.79\) of after-tax cash flow in each of years 1–15, worth
+    \(0.79 \times AF_{15} = 0.79 \times 7.6061 = 6.0088\) today. To close a gap of 89.94:
+    \[ \Delta \text{Sales} = \frac{89.94}{6.0088} = 14.97 \;\Rightarrow\; \text{Sales} = 360 + 14.97 = \$374.97\text{k}. \]
+    About 4% more sales would make the project break even. The decision is close.
+  tags: [turbo-widgets, breakeven]
