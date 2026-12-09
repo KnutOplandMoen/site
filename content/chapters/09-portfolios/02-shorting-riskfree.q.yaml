@@ -123,19 +123,25 @@
   tags: [short-selling]
 
 - id: portfolios-shorting-riskfree-08
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     You short 200 shares of a stock at $50. Over the next year the stock pays a $1 dividend and you buy the shares
-    back at $56. What is your profit or loss in dollars? (Enter a loss as a negative number; ignore margin interest.)
-  answer: -1400
-  unit: '$'
-  tol: 1
+    back at $56. What is your profit or loss? (Ignore margin interest.)
+  choices:
+    - 'A loss of $1,400'
+    - 'A loss of $1,200'
+    - 'A gain of $1,200'
+    - 'A loss of $1,000'
+  answer: 0
   solution: |
     Cash in today: \(200 \times \$50 = \$10{,}000\). Later you pay the dividend to the lender
     (\(200 \times \$1 = \$200\)) and buy back for \(200 \times \$56 = \$11{,}200\).
     Profit \(= 10{,}000 - 200 - 11{,}200 = -\$1{,}400\).
     A short seller loses when the price rises **and** owes the dividends.
+    - A loss of $1,200 forgets the dividend owed to the share lender.
+    - A gain of $1,200 treats the short like a long position (a short gains when the price **falls**).
+    - A loss of $1,000 counts the dividend as income instead of a payment.
   tags: [short-selling]
 
 - id: portfolios-shorting-riskfree-09
@@ -172,17 +178,23 @@
   tags: [short-selling, two-asset]
 
 - id: portfolios-shorting-riskfree-10
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     You hold 140% of your equity in a stock index fund, financed partly by borrowing at the risk-free rate of 2%.
-    This year the index returns −15%. What is your portfolio return? Answer in percent.
-  answer: -21.8
-  unit: '%'
-  tol: 0.05
+    This year the index returns −15%. What is your portfolio return?
+  choices:
+    - '−21.8%'
+    - '−21.0%'
+    - '−20.2%'
+    - '−15.0%'
+  answer: 0
   solution: |
     \(r_p = w\,r_1 + (1-w)\,r_f = 1.4(-15\%) + (-0.4)(2\%) = -21\% - 0.8\% = -21.8\%\).
     Leverage magnifies the loss, and you still owe interest on the loan.
+    - −21.0% forgets the interest on the borrowed 40%.
+    - −20.2% adds the interest as if you had lent at 2% (wrong sign of the risk-free weight).
+    - −15.0% ignores the leverage altogether.
   tags: [leverage, realized-return]
 
 - id: portfolios-shorting-riskfree-11
@@ -354,3 +366,164 @@
       solution: |
         \(E[r_p] = 3\% + 0.4167(9\% - 3\%) = 3\% + 2.5\% = 5.5\%\).
   tags: [risk-free, target-volatility]
+
+- id: portfolios-shorting-riskfree-19
+  type: group
+  difficulty: 3
+  prompt: |
+    **A long–short portfolio with a target return.** Stock A: \(E[r] = 15\%\), \(\sigma = 30\%\). Stock B:
+    \(E[r] = 9\%\), \(\sigma = 20\%\). Correlation 0.5. Short sales are allowed; there is no risk-free asset. You want
+    an expected return of 18%.
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which weights deliver an expected return of 18%?'
+      choices:
+        - '150% in A and −50% in B'
+        - '120% in A and −20% in B'
+        - 'None: no portfolio of A and B can beat A''s 15%.'
+        - '50% in A and 50% in B'
+      answer: 0
+      solution: |
+        \(18 = 15w + 9(1-w) \Rightarrow 6w = 9 \Rightarrow w_A = 150\%\), \(w_B = -50\%\): short B for half of your
+        equity and invest the proceeds in A.
+        - 120/−20 comes from \(18/15\); it gives only \(1.2(15\%) - 0.2(9\%) = 16.2\%\).
+        - Beating the best stock is impossible only **without** short sales (L11 s.71).
+        - 50/50 gives 12%.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the standard deviation of that portfolio? Answer in percent, two decimals.'
+      answer: 40.93
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \[ \sigma_p^2 = 1.5^2(0.09) + (-0.5)^2(0.04) + 2(1.5)(-0.5)(0.5)(0.30)(0.20) = 0.2025 + 0.01 - 0.045 = 0.1675 \]
+        \(\sigma_p = 40.93\%\). The 3-point gain in expected return over A costs almost 11 points of extra SD.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        In a crash, A falls 30% and B falls 10%. Because the short position in B gains in the crash, the long–short
+        portfolio loses less than holding A alone.
+      answer: false
+      solution: |
+        False. \(r_p = 1.5(-30\%) + (-0.5)(-10\%) = -45\% + 5\% = -40\%\), worse than A's −30%. The short B position
+        does gain (+5 points), but the 150% exposure to A loses 45 points. Leverage through short sales magnifies
+        losses just as borrowing does.
+  tags: [short-selling, target-return, leverage]
+
+- id: portfolios-shorting-riskfree-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    If stocks A and B are **negatively** correlated, shorting B to buy more than 100% of A makes the covariance term
+    of the portfolio variance positive, so the short position adds risk instead of hedging.
+  answer: true
+  solution: |
+    True. The cross term is \(2w_Aw_B\sigma_{AB}\). With \(w_A > 0\), \(w_B < 0\) and \(\sigma_{AB} < 0\), the product
+    is **positive**. Shorting an asset that moves against A means the short loses exactly when A loses. A short
+    position hedges only when the shorted asset is **positively** correlated with the long one (as in the lesson's
+    150/−50 example with \(\rho = 0.5\)).
+  tags: [short-selling, correlation]
+
+- id: portfolios-shorting-riskfree-21
+  type: mcq
+  difficulty: 2
+  prompt: |
+    You short a stock at $40. During the year it pays a $2 dividend, and you buy it back at $36. What is the return
+    on the short position, measured relative to the initial price of $40?
+  choices:
+    - '+5%'
+    - '+10%'
+    - '−5%'
+    - '+15%'
+  answer: 0
+  solution: |
+    Cash flows: \(+\$40\) today, then \(-\$2\) (dividend to the lender) and \(-\$36\) (buy back). Profit \(= 40 - 2 - 36
+    = \$2\), i.e. \(2/40 = +5\%\). The stock's own return was \((36 + 2)/40 - 1 = -5\%\), and a short earns minus the
+    stock's return.
+    - +10% ignores the dividend you owe.
+    - −5% is the stock's return, not the short's.
+    - +15% adds the dividend as if you received it.
+  tags: [short-selling]
+
+- id: portfolios-shorting-riskfree-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    A fund has \(E[r] = 10\%\) and \(\sigma = 20\%\); \(r_f = 4\%\). Shorting the fund for 50% of your equity and
+    putting 150% in T-bills gives a portfolio with the same Sharpe ratio as the fund (0.30), just with half the risk.
+  answer: false
+  solution: |
+    False. With \(w = -0.5\): \(E[r_p] = -0.5(10\%) + 1.5(4\%) = 1\%\) and \(\sigma_p = |w|\sigma = 10\%\). The Sharpe
+    ratio is \((1\% - 4\%)/10\% = -0.30\). Shorting moves you along the line **below** \(r_f\): half the risk, but a
+    negative risk premium. Holding T-bills alone (0 risk, 4%) dominates it.
+  tags: [short-selling, risk-free, sharpe-ratio]
+
+- id: portfolios-shorting-riskfree-23
+  type: mcq
+  difficulty: 3
+  prompt: |
+    You hold 150% of your equity in a stock fund, financed by borrowing at the risk-free rate of 4%. What one-year
+    return on the fund would wipe out your equity completely (a portfolio return of −100%)?
+  choices:
+    - '−65.3%'
+    - '−66.7%'
+    - '−50.0%'
+    - '−100%'
+  answer: 0
+  solution: |
+    \(r_p = 1.5\,r_1 + (-0.5)(4\%) = -100\% \Rightarrow 1.5\,r_1 = -98\% \Rightarrow r_1 = -65.3\%\).
+    - −66.7% (\(= -1/1.5\)) forgets the interest you still owe on the loan.
+    - −50.0% confuses the loan (50% of equity) with the loss that wipes you out.
+    - −100% ignores leverage: that is the wipe-out point only for an unlevered position.
+    In practice a margin call would force you to sell long before this point.
+  tags: [leverage, realized-return]
+
+- id: portfolios-shorting-riskfree-24
+  type: tf
+  difficulty: 2
+  prompt: |
+    You have $20,000. You short $10,000 of stock B and buy $30,000 of stock A. Measured correctly, your portfolio
+    weights are 75% in A and −25% in B (relative to the $40,000 total of your positions).
+  answer: false
+  solution: |
+    False. Weights are relative to your **net** investment (your equity), $20,000:
+    \(w_A = 30{,}000/20{,}000 = 150\%\) and \(w_B = -10{,}000/20{,}000 = -50\%\). They sum to 100%. Dividing by the gross
+    position understates your exposure: a 10% move in A changes your wealth by 15%, not 7.5%.
+  tags: [short-selling, weights]
+
+- id: portfolios-shorting-riskfree-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    Stock A: \(E[r] = 12\%\), \(\sigma = 20\%\). Stock B: \(E[r] = 8\%\), \(\sigma = 15\%\). \(\rho_{AB} = 0.5\);
+    \(r_f = 4\%\). You want 150% of your equity in A. Financing the extra 50% by shorting B gives a **lower**
+    portfolio SD than financing it by borrowing at \(r_f\).
+  answer: true
+  solution: |
+    True. Short B: \(\sigma_p^2 = 2.25(0.04) + 0.25(0.0225) - 2(1.5)(0.5)(0.5)(0.20)(0.15) = 0.073125\), so
+    \(\sigma_p = 27.04\%\). Borrowing: \(\sigma_p = 1.5 \times 20\% = 30\%\). B is positively correlated with A, so
+    the short B position hedges part of the extra A exposure; a loan at \(r_f\) hedges nothing. The price of the
+    hedge is a lower expected return: \(1.5(12\%) - 0.5(8\%) = 14\%\) versus \(1.5(12\%) - 0.5(4\%) = 16\%\).
+  tags: [short-selling, leverage, risk-free]
+
+- id: portfolios-shorting-riskfree-26
+  type: multi
+  difficulty: 3
+  prompt: |
+    A portfolio has weights of 120% in stock A, −50% in stock B and 30% in T-bills. Select **all** true statements.
+  choices:
+    - 'The weights sum to 100%.'
+    - 'The T-bill position adds nothing to the portfolio variance.'
+    - 'The portfolio variance is \(1.44\sigma_A^2 + 0.25\sigma_B^2 - 1.2\sigma_{AB}\).'
+    - 'The portfolio variance is \(1.44\sigma_A^2 - 0.25\sigma_B^2 - 1.2\sigma_{AB}\).'
+    - 'The investor is borrowing at the risk-free rate.'
+  answer: [0, 1, 2]
+  solution: |
+    - True: \(120\% - 50\% + 30\% = 100\%\).
+    - True: T-bills have zero variance and zero covariance with the stocks, so every cell involving them is zero.
+    - True: \(1.2^2\sigma_A^2 + (-0.5)^2\sigma_B^2 + 2(1.2)(-0.5)\sigma_{AB} = 1.44\sigma_A^2 + 0.25\sigma_B^2 - 1.2\sigma_{AB}\).
+    - False: a negative weight is **squared** in the variance term, so \(\sigma_B^2\) enters with \(+0.25\).
+    - False: the T-bill weight is **positive** (+30%), so the investor is lending. The short sale of B, not a loan,
+      finances the extra position in A.
+  tags: [short-selling, weights, variance]

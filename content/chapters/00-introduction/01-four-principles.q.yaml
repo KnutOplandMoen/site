@@ -316,3 +316,159 @@
         You need at least what the bank offers: \(1{,}000 \times 1.05 = \$1{,}050\). Then the NPV is zero. The
         bank's 5% is the **opportunity cost** of your money, which is exactly what the discount rate represents.
   tags: [time-value, npv]
+
+- id: introduction-four-principles-17
+  type: group
+  difficulty: 3
+  prompt: |
+    You can borrow or lend risklessly, in any amount, at these annually compounded rates (per year):
+
+    | Horizon | 1 year | 2 years | 3 years |
+    |---|---:|---:|---:|
+    | Rate | 4.0% | 5.0% | 5.5% |
+
+    Security R is riskless and pays $100 in year 1, $100 in year 2 and $1,100 in year 3. It trades at $1,110 today.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage price of R today (in $, 2 decimals)?'
+      answer: 1123.63
+      unit: '$'
+      tol: 0.05
+      solution: |
+        Value each payment at the rate for its own horizon and add (value additivity):
+        \[ P_R = \frac{100}{1.04} + \frac{100}{1.05^2} + \frac{1{,}100}{1.055^3}
+             = 96.15 + 90.70 + 936.78 = \$1{,}123.63. \]
+    - type: mcq
+      difficulty: 3
+      prompt: 'Using only R and the loans/deposits above, which strategy is an arbitrage?'
+      choices:
+        - 'Buy R; today borrow $96.15 for 1 year, $90.70 for 2 years and $936.78 for 3 years'
+        - 'Sell R short; today deposit $96.15 for 1 year, $90.70 for 2 years and $936.78 for 3 years'
+        - 'Buy R and finance the whole $1,110 with a single 3-year loan at 5.5%'
+        - 'Buy R and hold it; since R is riskless and cheap, that is already an arbitrage'
+      answer: 0
+      solution: |
+        R costs $1,110 but is worth $1,123.63, so it is **underpriced**: buy it (the cheap side) and "sell" its
+        replicating claims. Selling a date-\(t\) claim means borrowing its PV today for \(t\) years: borrowing
+        $96.15 for 1 year creates a debt of exactly \(96.15 \times 1.04 = \$100\), borrowing $90.70 for 2 years
+        creates exactly \(90.70 \times 1.05^2 = \$100\), and borrowing $936.78 for 3 years creates exactly
+        \(936.78 \times 1.055^3 = \$1{,}100\). R's payments repay every loan, so nothing is left at any future date.
+
+        Shorting R and depositing is the mirror image: it would lock in a *loss* of $13.63. A single 3-year loan for
+        $1,110 does not match R's dates: you receive $100 in years 1 and 2 but owe \(1{,}110 \times 1.055^3 =
+        \$1{,}303.41\) in year 3 against R's $1,100, a negative year-3 cash flow. A strategy with a possible future
+        outflow is not an arbitrage. Simply holding R needs $1,110 of your own money, so it is a good investment but
+        not an arbitrage.
+    - type: numeric
+      difficulty: 2
+      prompt: 'In that strategy, how much do you borrow today for 3 years (in $, 2 decimals)?'
+      answer: 936.78
+      unit: '$'
+      tol: 0.05
+      solution: |
+        Just enough that the debt in year 3 equals R's year-3 payment:
+        \(L_3 \times 1.055^3 = 1{,}100 \Rightarrow L_3 = 1{,}100/1.055^3 = \$936.78\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the riskless profit today per unit of R (in $, 2 decimals)?'
+      answer: 13.63
+      unit: '$'
+      tol: 0.05
+      solution: |
+        You borrow \(96.15 + 90.70 + 936.78 = \$1{,}123.63\) in total today and spend $1,110 on R:
+        \[ 1{,}123.63 - 1{,}110 = \$13.63 \text{ today}, \]
+        with every future cash flow exactly zero (R's payments repay the three loans). Buyers doing this push R's
+        price up to $1,123.63.
+  source: 'L8 s.7 (value additivity); L1 s.4 (no arbitrage)'
+  tags: [no-arbitrage, additivity, interest-rates]
+
+- id: introduction-four-principles-18
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Bank A lends to you for one year at 6% and pays 4% on one-year deposits. Both are riskless. Because the two
+    rates differ, there is an arbitrage opportunity."**
+  answer: false
+  solution: |
+    False. An arbitrage needs you to **borrow cheap and lend dear**. Here borrowing costs 6% and lending earns only
+    4%, so borrowing $1 and depositing it leaves you \(1.04 - 1.06 = -\$0.02\) in a year: a sure loss. The reverse
+    (borrow at 4%, lend at 6%) is not available to you. A borrowing rate **above** the lending rate is just the
+    bank's spread, a transaction cost. Only a lending rate above the borrowing rate (as in "borrow at 2.5%, deposit
+    at 3%") is an arbitrage.
+  tags: [no-arbitrage, interest-rates]
+
+- id: introduction-four-principles-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    Projects 1 and 2 each cost $1,000 today. Project 1's **expected** cash flows are $600 in each of years 1 and 2;
+    Project 2's are $580 in each of years 1 and 2. **"Project 1 must have the higher NPV."**
+  answer: false
+  solution: |
+    False: it depends on the discount rates. If both projects were discounted at the **same** rate, Project 1 would
+    win at any rate, because its cash flow is larger at every date. But NPV discounts each project at a rate that
+    reflects **its own risk** (safe > risky). If Project 1's cash flows are riskier, investors require a higher
+    rate. For example, at 15% for Project 1 and 8% for Project 2:
+    \[ \NPV_1 = -1{,}000 + \frac{600}{1.15} + \frac{600}{1.15^2} = -\$24.57, \qquad
+       \NPV_2 = -1{,}000 + \frac{580}{1.08} + \frac{580}{1.08^2} = +\$34.29. \]
+    Higher expected cash flows do not guarantee a higher NPV. A good exam answer states the assumption explicitly.
+  source: 'Style of Midterm S26 Q1a (with the intended reasoning made explicit)'
+  tags: [principles, risk-aversion, npv]
+
+- id: introduction-four-principles-20
+  type: group
+  difficulty: 3
+  prompt: |
+    Asset X pays in one year either $1,200 or $600, each with probability 50%. It trades at $800 today. The
+    one-year risk-free rate is 4%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What risk premium does X offer, in percentage points (2 decimals)?'
+      answer: 8.5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(\E[X_1] = 0.5 \times 1{,}200 + 0.5 \times 600 = \$900\), so \(\E[R_X] = 900/800 - 1 = 12.50\%\).
+        Risk premium \(= 12.50\% - 4\% = 8.50\) percentage points.
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        Asset Z has exactly the same risk as X, so investors require the same expected return on it. Z's expected
+        payoff in one year is $5,000. What is Z worth today (in $, 2 decimals)?
+      answer: 4444.44
+      unit: '$'
+      tol: 0.05
+      solution: |
+        Discount at the risk-free rate **plus X's risk premium**: \(4\% + 8.5\% = 12.5\%\).
+        \(5{,}000/1.125 = \$4{,}444.44\). Discounting at 4% (giving $4,807.69) would ignore the risk.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Asset Y pays $900 when X pays $1,200 and $300 when X pays $600 (same states). What is the no-arbitrage
+        price of Y today (in $, 2 decimals)?
+      answer: 511.54
+      unit: '$'
+      tol: 0.05
+      solution: |
+        In both states Y pays exactly $300 **less** than X: \(Y = X - \$300\text{ riskless}\). By value additivity,
+        \[ P_Y = P_X - \frac{300}{1.04} = 800 - 288.46 = \$511.54. \]
+        Replication: buy X and borrow $288.46 for one year at 4% (you owe $300). The payoffs are \(1{,}200 - 300 = 900\)
+        or \(600 - 300 = 300\), exactly Y's. So Y must cost \(800 - 288.46\).
+
+        The tempting shortcut, \(\E[Y_1]/1.125 = 600/1.125 = \$533.33\), is wrong: Y is **not** as risky as X per
+        dollar invested, so X's 12.5% is the wrong discount rate for Y.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What expected return does Y offer at that price (in %, 2 decimals)?'
+      answer: 17.29
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(\E[Y_1] = 0.5 \times 900 + 0.5 \times 300 = \$600\), so \(\E[R_Y] = 600/511.54 - 1 = 17.29\%\).
+        Y's payoff swings by the same $600 as X's, but on a smaller price: Y is X bought partly with borrowed money,
+        so each dollar in Y carries more risk and earns a larger premium (\(13.29\) points versus 8.5). The
+        [Capital structure](/ch/capital-structure/) chapter builds on exactly this effect of leverage.
+  source: 'L1 s.4, s.34 (risk premium); L8 s.7 (value additivity)'
+  tags: [risk-premium, no-arbitrage, additivity]

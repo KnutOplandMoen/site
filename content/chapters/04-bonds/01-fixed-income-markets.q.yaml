@@ -11,7 +11,7 @@
   answer: 1
   solution: |
     L5 s.8: fixed-income securities are claims with **promised cash flows of fixed amounts paid at fixed dates**.
-    - The *price* is not fixed: it moves inversely with interest rates (first choice is wrong).
+    - The *price* is not fixed: it moves inversely with interest rates, so "market price fixed until maturity" is wrong.
     - A fixed share of profits describes equity-like claims, not debt.
     - Governments issue bonds, but so do corporations, agencies, municipalities and SPVs.
   source: 'L5 s.8'
@@ -267,8 +267,8 @@
   answer: 1
   solution: |
     The final payment is the last coupon **plus** the principal (L5 s.14): $3 in years 1–9 and $3 + $100 = $103 in
-    year 10. The first choice forgets the principal; the third puts it one year too late; the last describes a
-    zero-coupon bond.
+    year 10. "$3 in each of years 1–10" forgets the principal; "$100 in year 11" puts it one year too late; "$100
+    in year 10 only" describes a zero-coupon bond.
   source: 'L5 s.14; L8 s.29'
   tags: [cash-flows]
 

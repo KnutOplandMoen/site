@@ -210,6 +210,8 @@
       solution: |
         \(D_1 = 0.64 \times 4 = 2.56\), so \(P_0 = 2.56/(0.09 - 0.045) = \$56.89\).
         Check: \(\frac{ROE - g}{r - g}BV_0 = \frac{0.125 - 0.045}{0.09 - 0.045} \times 32 = 1.778 \times 32 = 56.89\). ✓
+        The $52 market price and the $40M of debt are distractors: the question asks what the dividends are worth
+        at the 9% discount rate, and ROE and dividends are already per share of equity.
     - type: tf
       difficulty: 2
       prompt: '**"Increasing the plowback ratio would increase Casa Verde''s share price."**'
@@ -358,17 +360,20 @@
   tags: [roe-vs-r, plowback]
 
 - id: stocks-growth-and-payout-15
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A firm with a constant ROE of 15% wants its dividends to grow at 6% per year forever without issuing new shares.
-    What **payout** ratio must it choose? Answer in percent.
-  answer: 60
-  unit: '%'
-  tol: 0.05
+    What **payout** ratio must it choose?
+  choices:
+    - '60%'
+    - '40%'
+    - '94%'
+    - '85%'
+  answer: 0
   solution: |
     \(b = g/ROE = 6\%/15\% = 40\%\), so \(p = 1 - b = 60\%\). Watch the question: it asks for the **payout**, not the
-    plowback.
+    plowback (40%). 94% and 85% subtract the growth rate or the ROE from 100%, which mixes up rates and ratios.
   source: 'L4 s.48'
   tags: [payout, sustainable-growth]
 
@@ -415,10 +420,12 @@
     - 'Retained earnings in year \(t\) equal \(b \times BV_{t-1}\).'
   answer: [0, 1, 3]
   solution: |
-    A) True: every dollar of earnings is paid out or retained. B) True: \(D_t = p \times EPS_t\) and
-    \(EPS_t = ROE \times BV_{t-1}\). C) False: growth uses the **plowback** ratio, \(g = b \times ROE\).
-    D) True: \(\frac{ROE - g}{r - g} > 1\) when ROE > r. E) False: retained earnings are \(b \times EPS_t =
-    b \times ROE \times BV_{t-1}\). The ROE is missing.
+    - \(p + b = 1\): **true**. Every dollar of earnings is paid out or retained.
+    - \(D_t = p \times ROE \times BV_{t-1}\): **true**, since \(D_t = p \times EPS_t\) and \(EPS_t = ROE \times BV_{t-1}\).
+    - \(g = p \times ROE\): **false**. Growth uses the **plowback** ratio, \(g = b \times ROE\).
+    - ROE > r implies a price above book: **true**, since \(\frac{ROE - g}{r - g} > 1\) when ROE > r.
+    - Retained earnings \(= b \times BV_{t-1}\): **false**. Retained earnings are \(b \times EPS_t =
+      b \times ROE \times BV_{t-1}\). The ROE is missing.
   source: 'L4 s.47–49; L8 s.21–22'
   tags: [definitions, identities]
 
@@ -487,3 +494,113 @@
         ROE > r, not a reason to stop. The dividend yield equals \(r - g\) and is not the benchmark.
   source: 'Original; L8 s.22, s.24'
   tags: [implied-r, roe-vs-r, price-to-book]
+
+- id: stocks-growth-and-payout-22
+  type: group
+  difficulty: 2
+  prompt: |
+    **Juniper Outfitters** expects earnings of **$30 million** next year. Its current book value of equity is
+    **$200 million**, and it has **10 million** shares outstanding (no new shares will be issued). It also has
+    **$80 million** of debt, and its shares trade at **$41**. Management wants EPS to grow at **6%** per year. The
+    discount rate for Juniper's dividends is **10%**. ROE and the discount rate stay constant.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is Juniper''s ROE? Answer in percent.'
+      answer: 15
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Per share: \(EPS_1 = 30/10 = \$3.00\), \(BV_0 = 200/10 = \$20\). \(ROE = EPS_1/BV_0 = 3/20 = 15\%\). The
+        debt does not enter: ROE is earnings to shareholders over **equity** book value.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What payout ratio delivers 6% EPS growth? Answer in percent.'
+      answer: 60
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(b = g/ROE = 6\%/15\% = 40\%\), so the payout ratio is \(p = 1 - b = 60\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is a Juniper share worth according to the dividend discount model? Answer in dollars.'
+      answer: 45
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \(D_1 = 0.60 \times 3.00 = \$1.80\), so \(P_0 = 1.80/(0.10 - 0.06) = \$45.00\). Check:
+        \(\frac{0.15 - 0.06}{0.10 - 0.06} \times 20 = 2.25 \times 20 = 45\). ✓ The $41 market price is not needed
+        (as in Midterm S25 Q5, where the share price was a distractor). It only tells you that the market values
+        Juniper below your estimate.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Management would like the shares to be worth **$60**. What plowback ratio achieves that (ROE and the
+        discount rate unchanged)? Answer in percent.
+      answer: 50
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Use \(P_0 = \frac{ROE - g}{r - g}BV_0\) and solve for \(g\):
+        \[ 60 = \frac{0.15 - g}{0.10 - g} \times 20 \Rightarrow 6 - 60g = 3 - 20g \Rightarrow g = 7.5\% \]
+        So \(b = g/ROE = 7.5\%/15\% = 50\%\). Check: \(D_1 = 0.5 \times 3 = 1.50\), \(1.50/(0.10 - 0.075) = \$60\). ✓
+        A higher plowback raises the price only because ROE (15%) > r (10%).
+  source: 'Style of Midterm S25 Q5 (ROE, payout, distractor price)'
+  tags: [roe, payout, roe-vs-r, exam-style, distractor-data]
+
+- id: stocks-growth-and-payout-23
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Two fairly priced firms have the same ROE (15%) and the same cost of capital (10%). One plows back 20% of its
+    earnings and the other 60%. Since they are equally profitable and equally risky, they must trade at the same
+    price-earnings ratio \(P_0/EPS_1\)."**
+  answer: false
+  solution: |
+    False. With \(D_1 = (1-b)EPS_1\) and \(g = b \times ROE\), \(P_0/EPS_1 = \frac{1-b}{r - b \times ROE}\).
+    At \(b = 20\%\): \(0.8/(0.10 - 0.03) = 11.4\). At \(b = 60\%\): \(0.4/(0.10 - 0.09) = 40\). Because ROE > r, the
+    firm that reinvests more has more valuable growth, and its P/E is higher. The P/E is the same for every \(b\)
+    (equal to \(1/r\)) only when ROE = r.
+  source: 'Original; L8 s.22 (P0 = (ROE − g)/(r − g) × BV0)'
+  tags: [roe-vs-r, plowback, pe-ratio]
+
+- id: stocks-growth-and-payout-24
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Arbor Paper trades at $48. Next year's EPS is expected to be $4.80, book value is $40 per share, and Arbor plows
+    back 50% of its earnings. ROE and plowback are constant, and the market prices the stock with the Gordon
+    model. If Arbor cut its plowback ratio to **25%** (ROE and the required return unchanged), what would a share be
+    worth? Answer in dollars.
+  answer: 45
+  unit: '$'
+  tol: 0.05
+  solution: |
+    First back out the market's required return. \(ROE = 4.80/40 = 12\%\), \(g = 0.5 \times 12\% = 6\%\),
+    \(D_1 = 0.5 \times 4.80 = 2.40\), so \(r = 2.40/48 + 6\% = 11\%\).
+    New policy: \(g = 0.25 \times 12\% = 3\%\), \(D_1 = 0.75 \times 4.80 = 3.60\), and
+    \[ P_0 = \frac{3.60}{0.11 - 0.03} = \$45.00 \qquad \Big(= \tfrac{0.12 - 0.03}{0.11 - 0.03} \times 40\Big) \]
+    The price **falls** even though the dividend rises, because ROE (12%) > r (11%): Arbor gives up profitable
+    reinvestment.
+  source: 'Original; L4 s.45 (implied r), L8 s.22'
+  tags: [implied-r, roe-vs-r, plowback]
+
+- id: stocks-growth-and-payout-25
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A fairly priced stock trades at a forward P/E (\(P_0/EPS_1\)) of 20. Investors require 8%, and dividends are
+    expected to grow at a constant 5% per year (constant ROE and plowback). What ROE is the market expecting?
+  choices:
+    - '12.5%'
+    - '8.3%'
+    - '5.0%'
+    - '13.0%'
+  answer: 0
+  solution: |
+    Gordon: \(P_0 = \frac{(1-b)EPS_1}{r - g}\), so \(P_0/EPS_1 = \frac{p}{r - g}\) and \(p = 20 \times 3\% = 0.60\).
+    Then \(b = 0.40\) and \(ROE = g/b = 5\%/0.40 = 12.5\%\). (Check: ROE > r, consistent with a P/E of 20 above
+    \(1/r = 12.5\).) 8.3% divides \(g\) by the payout instead of the plowback. 5.0% is the growth rate (and the
+    earnings yield \(1/20\)). 13.0% just adds \(r\) and \(g\).
+  source: 'Original; L4 s.48, L8 s.22'
+  tags: [roe, pe-ratio, sustainable-growth]

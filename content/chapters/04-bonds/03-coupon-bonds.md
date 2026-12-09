@@ -156,7 +156,7 @@ $47.62 coupon in year 1. By no-arbitrage, the 2-year zero must cost \(0.9524 \ti
 ## Exploiting a mispricing: a full arbitrage
 
 The problem set's bonus problem puts all the pieces together. It is worth working through once in full, since
-Spring 2026 Q4 and many final-exam variants follow the same steps.
+past midterms (Spring 2026 Q4) follow the same steps.
 
 :::: example Bond arbitrage (Problem Set 2, Bonus)
 Three Treasuries trade (face $100, annual coupons): **A**, 2-year zero, $90.77; **B**, 2-year 5% coupon, $100.11;

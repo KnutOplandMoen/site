@@ -185,6 +185,9 @@ reinvestment policy destroys about $57 per share.
 *Note:* the recitation's part c) compares ROE with a separate "cost of capital" of 9% rather than the 12% used to
 discount dividends. In the course's model, the relevant benchmark is the return shareholders require, which is the
 discount rate \(r\) in \(P_0 = D_1/(r - g)\). The conclusion is the same either way, since 8.75% is below both.
+The recitation states explicitly that its cost of capital is "not the same as the discount rate for dividends".
+So if an exam question names a separate cost of capital as the benchmark, compare ROE with the rate the question
+designates.
 :::
 ::::
 

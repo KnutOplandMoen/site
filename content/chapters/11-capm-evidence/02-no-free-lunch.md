@@ -29,7 +29,7 @@ Use the long-run U.S. data the course uses ("Recall" table, annualized since 192
 ::: solution
 **(a)** \(SR_m = 8.4/19.7 = 0.43\) (the lecture annotation rounds it to "≈ 0.5").
 
-**(b)** Fairfield's Sharpe ratio of 2.55 is about **6 times** the market's (2.55/0.43 ≈ 6.0). In CAPM logic the market is the tangency portfolio, i.e. the **highest** Sharpe ratio you can get by combining risky assets. A fund that beats it six-fold would be the greatest free lunch in history.
+**(b)** Fairfield's Sharpe ratio of 2.55 is about **6 times** the market's (2.55/0.43 ≈ 6.0). In CAPM logic the market is the tangency portfolio, i.e. the **highest** Sharpe ratio you can get by combining risky assets. A fund that beats it six-fold would be the greatest free lunch in history. In fact, if the CAPM holds, a zero-alpha asset can never have a Sharpe ratio above the market's: its excess return is \(\beta \times \text{MRP}\), and its volatility is at least \(\beta\sigma_m\) (the variance decomposition from Session 13), so \(SR \le \text{MRP}/\sigma_m = SR_m\). A Sharpe ratio far above 0.43 therefore *is* a claim of large alpha.
 
 **(c&#41;** With \(\beta = 0.06\), the CAPM required return is only a hair above the T-bill rate: about \(r_f + 0.06 \times 8.4\% \approx r_f + 0.5\%\). Fairfield claimed roughly 7 percentage points a year above T-bills with almost no market exposure and tiny volatility. Under the CAPM that is a **huge alpha with essentially no risk**. That should be a red flag that demands an explanation, not an invitation.
 :::

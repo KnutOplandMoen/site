@@ -261,9 +261,13 @@
     - 'Long-term rates are set by the central bank at its policy meetings.'
   answer: [0, 1, 3]
   solution: |
-    (1) L5 s.35. (2) L5 s.44, but "not written in stone for the future", so (3) is too strong. (4) Long rates
-    below the short rate require lower expected future short rates. (5) Long rates are **market-determined**; the
-    central bank influences them only indirectly.
+    - **Central bank controls the overnight rate**: true (L5 s.35).
+    - **Inversion preceded every U.S. recession since WWII**: true (L5 s.44), but "not written in stone for the
+      future", so **"guarantees a recession within a year"** is too strong.
+    - **Under the EH an inverted curve means falling short rates**: true. Long rates below the short rate require
+      lower expected future short rates.
+    - **Central bank sets long-term rates**: false. Long rates are **market-determined**; the central bank
+      influences them only indirectly.
   source: 'L5 s.35, s.44'
   tags: [curve-shapes]
 

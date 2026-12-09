@@ -384,3 +384,118 @@
     of the put is \(2.10 + 29.41 - 30 = 1.51\) and the quote is \$1.90. "\(C > P\)" by itself says nothing — with
     \(K = S\) and \(r > 0\) the call *should* be worth more than the put.
   tags: [put-call-parity, arbitrage]
+
+- id: option-pricing-put-call-parity-21
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In put-call parity with strike \(K = \$100\), maturity \(T = 3\) years and a risk-free rate of 5% per year (annual
+    compounding), what does the bond leg \(K/(1+r)^T\) cost today? Answer in dollars.
+  answer: 86.3838
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \[ \frac{K}{(1+r)^T} = \frac{100}{1.05^3} = \frac{100}{1.157625} = \$86.38. \]
+    This is the price of a zero-coupon bond that pays the strike at maturity. Writing \(K = 100\) instead (no
+    discounting) is the most common parity error.
+  tags: [put-call-parity]
+
+- id: option-pricing-put-call-parity-22
+  type: group
+  difficulty: 3
+  prompt: |
+    A stock trades at $45 and pays no dividends. Two-year European options (\(T = 2\)) with strike $50 are quoted at:
+    call $8.20, put $10.10. The risk-free rate is 4% per year, annually compounded.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Given the call price, what is the arbitrage-free price of the put? Answer in dollars.'
+      answer: 9.4278
+      unit: '$'
+      tol: 0.02
+      solution: |
+        \(K/(1+r)^T = 50/1.04^2 = 50/1.0816 = 46.23\). Then \(P = C + K/(1+r)^T - S = 8.20 + 46.23 - 45 = \$9.43\).
+        Discounting only one year (\(50/1.04 = 48.08\)) would give \$11.28 and the wrong direction of the arbitrage.
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which trades lock in an arbitrage profit today?'
+      choices:
+        - 'Write the put, short one share, buy the call and lend $46.23 for two years'
+        - 'Buy the put, buy one share, write the call and borrow $46.23 for two years'
+        - 'Write the put and buy the call only'
+        - 'Buy the put and lend $46.23 only'
+      answer: 0
+      solution: |
+        Put + stock costs \(10.10 + 45 = 55.10\); call + bond costs \(8.20 + 46.23 = 54.43\). Both pay
+        \(\max(S_T, 50)\) in two years, so sell the expensive side (write the put, short the share) and buy the cheap
+        side (buy the call, lend the PV of \$50). Buying the put and the share while writing the call and borrowing is
+        the reverse trade and loses money. The partial trades leave you exposed to the stock price.
+    - type: numeric
+      difficulty: 3
+      prompt: 'How much riskless profit (per share) do you collect today? Answer in dollars.'
+      answer: 0.6722
+      unit: '$'
+      tol: 0.02
+      solution: |
+        Cash today: \(+10.10 + 45.00 - 8.20 - 46.23 = +\$0.67\). Equivalently, the put is \(10.10 - 9.43 = \$0.67\) above
+        its parity value.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Suppose instead you want **zero** net cash today, so you also lend the $0.67 profit at the risk-free rate for two
+        years. What riskless amount (per share) do you then receive at \(T = 2\)? Answer in dollars.
+      answer: 0.727
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Lending \(46.23 + 0.67 = 46.90\) today returns \(46.90 \times 1.0816 = 50.73\) at \(T = 2\). The other
+        positions pay: long call \(\max(S_T - 50, 0)\), short put \(-\max(50 - S_T, 0)\), short share \(-S_T\). Call minus
+        put is always \(S_T - 50\), so together they pay \(S_T - 50 - S_T = -50\) in every state (check: \(S_T = 30\):
+        \(0 - 20 - 30 = -50\); \(S_T = 70\): \(20 - 0 - 70 = -50\)). Net at \(T = 2\): \(50.73 - 50 = \$0.73\)
+        \(= 0.672 \times 1.04^2\), the future value of the profit.
+  source: 'Arbitrage logic of L18 s.13–14, two-year horizon'
+  tags: [put-call-parity, arbitrage]
+
+- id: option-pricing-put-call-parity-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    One-year European options on a non-dividend-paying stock trade at: call with strike $40 for $12.00, put with strike
+    $40 for $1.50, call with strike $50 for $6.00. The risk-free rate is 5% (annual compounding). You are **not** told the
+    stock price. What must the one-year European put with strike $50 cost for no arbitrage? Answer in dollars.
+  answer: 5.0238
+  unit: '$'
+  tol: 0.02
+  solution: |
+    Write parity for each strike:
+    \[ C_{40} - P_{40} = S - \frac{40}{1.05}, \qquad C_{50} - P_{50} = S - \frac{50}{1.05}. \]
+    Subtracting eliminates the unknown \(S\): \((C_{40} - P_{40}) - (C_{50} - P_{50}) = 10/1.05 = 9.524\). So
+    \[ P_{50} = C_{50} - C_{40} + P_{40} + 9.524 = 6.00 - 12.00 + 1.50 + 9.524 = \$5.02. \]
+    (Check: the first equation implies \(S = 12.00 - 1.50 + 38.10 = 48.60\); then \(P_{50} = 6.00 + 47.62 - 48.60 = 5.02\).)
+  tags: [put-call-parity]
+
+- id: option-pricing-put-call-parity-24
+  type: tf
+  difficulty: 2
+  prompt: |
+    If a European put on a non-dividend-paying stock is worth more than the European call with the same strike and
+    maturity (and \(r > 0\)), then the strike must be above today's stock price.
+  answer: true
+  solution: |
+    True. Parity gives \(P - C = K/(1+r)^T - S\). If \(P > C\), then \(K/(1+r)^T > S\), i.e. \(K > S(1+r)^T > S\): the
+    strike is above the forward price and hence above the stock price. (The converse fails: with \(S < K < S(1+r)^T\)
+    the strike is above \(S\) but the call is still worth more.)
+  tags: [put-call-parity]
+
+- id: option-pricing-put-call-parity-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    An investor owns one share, buys one European put and writes one European call, both with strike \(K\) and maturity
+    \(T\). Her position is risk-free, and with no arbitrage it must be worth exactly \(K/(1+r)^T\) today.
+  answer: true
+  solution: |
+    True. At maturity she receives \(S_T + \max(K - S_T, 0) - \max(S_T - K, 0) = K\) in every state: the put sets a floor
+    at \(K\) and the short call a cap at \(K\) (a collar with equal strikes). A sure payment of \(K\) at \(T\) is worth
+    \(K/(1+r)^T\), which is parity rearranged: \(S + P - C = K/(1+r)^T\).
+  tags: [put-call-parity, synthetic]

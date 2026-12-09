@@ -218,8 +218,8 @@
   answer: 2
   solution: |
     L5 s.13: \(P_t = 1/(1+r_t)^t\). With $1 face value, \(P_t\) is called the **discount factor** (a price, below 1);
-    \(r_t\) is the discount **rate** (percent per year). The second choice inverts the relation (it is the future
-    value of $1). When rates rise, \(P_t\) **falls**.
+    \(r_t\) is the discount **rate** (percent per year). Writing \(P_t = (1+r_t)^t\) inverts the relation (that is
+    the future value of $1). When rates rise, \(P_t\) **falls**.
   source: 'L5 s.13'
   tags: [discount-factor]
 

@@ -41,8 +41,9 @@
     - '50 one-year, 50 two-year, 50 three-year and 1,000 four-year zeros'
   answer: 1
   solution: |
-    Match each cash flow: $50 in years 1–3 and $50 + $1,000 = $1,050 in year 4 (L5 s.18). The first choice forgets
-    the principal; the last forgets the final coupon; the third ignores the coupons altogether.
+    Match each cash flow: $50 in years 1–3 and $50 + $1,000 = $1,050 in year 4 (L5 s.18). Holding only 50 four-year
+    zeros forgets the principal; holding 1,000 four-year zeros next to the 50s for years 1–3 forgets the final coupon;
+    holding nothing but 1,000 four-year zeros ignores the coupons altogether.
   source: 'L5 s.17–18'
   tags: [replication]
 
@@ -352,10 +353,13 @@
     - 'Bootstrapping requires knowing each coupon bond''s yield to maturity.'
   answer: [0, 1, 2]
   solution: |
-    - (1) is the pricing formula (L5 s.19). (2) At the last date only the longest bond pays, so it pins down one
-      quantity immediately; then work backward. (3) Short = sell = negative position (recitation appendix).
-    - (4) is false: identical cash flows means identical value, whatever the instruments are called.
-    - (5) is false: bootstrapping uses **prices** and cash flows; YTMs are not needed (if you are given YTMs
+    - **Sum of cash flows × zero prices**: true, it is the pricing formula (L5 s.19).
+    - **Match the last date first**: true. At the last date only the longest bond pays, so it pins down one
+      quantity immediately; then work backward.
+    - **Negative quantity = short sale**: true. Short = sell = negative position (recitation appendix).
+    - **Higher coupon rate must be worth more**: false. Identical cash flows means identical value, whatever the
+      instruments are called.
+    - **Bootstrapping requires YTMs**: false. Bootstrapping uses **prices** and cash flows; YTMs are not needed (if you are given YTMs
       instead, first convert them to prices, as in PS2 P2).
   tags: [replication, no-arbitrage]
 

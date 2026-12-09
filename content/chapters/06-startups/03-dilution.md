@@ -138,6 +138,8 @@ round was priced higher than the last ($1 → $3 → $5). The seed investor's $1
 The widget starts at the lecture's staged plan ($2M at $10M pre, then $6M at $20M pre). Add a third round, or set a
 later pre-money value below the previous post-money value to see a down round.
 
+<div data-q="startups-dilution-22"></div>
+
 ## The 35.9% puzzle, solved with a cap table
 
 The final-review slide (L20 s.22) explains the staged case of the $8M exercise in words. Here is the same reasoning
@@ -166,14 +168,15 @@ L20 writes the stage-1 stake as "16.6%" and gets 16.6% × 20 = 3.32 and 3.32/26 
 
 <div data-q="startups-dilution-09"></div>
 
-## Down rounds and protective terms
+## Down rounds, anti-dilution and option pools
 
 If a later round is priced **below** the previous round's price per share, it is a **down round**. In the
 three-round example above, suppose Series B had been priced at a $14M pre-money value instead of $35M. With 7M shares
 outstanding, the price would be 14/7M = **$2.00**, below Series A's $3.00. Series A investors paid $3.00 for shares
 now valued at $2.00.
 
-This is where the term-sheet protections from section 6.2 come in:
+Two terms from the sample term sheet in section 6.2 decide who bears the extra dilution. Anti-dilution protects
+investors in a down round. The option pool shifts dilution onto the founders in any round:
 
 - **Anti-dilution**: if future shares are issued more cheaply, the protected investor's share count is **adjusted
   up**. The extra shares come mostly out of the founders' percentage, so in a down round the founders are diluted

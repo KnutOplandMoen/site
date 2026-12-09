@@ -1,7 +1,7 @@
 ---
 title: 'Who Uses Finance, and for What'
 summary: 'Households, businesses, and financial markets and institutions: the problems each one solves with finance, how markets crowdsource information, and a map of the whole course.'
-slides: 'Syllabus "Introduction" bullets (no slides for this part); L1 s.21; L8 s.8, s.38'
+slides: 'Syllabus "Introduction" bullets; L1 s.21; L8 s.8, s.38; L20 s.6–7'
 minutes: 12
 ---
 
@@ -15,8 +15,11 @@ course solves.
 
 ::: note What this page is based on
 The lecture slides for this part of the 9/9 introduction were not distributed (the L1 deck jumps from slide 4 to
-slide 15). This page is a concise overview built on the syllabus bullets and on remarks made elsewhere in the
-lectures. It introduces no new formulas. Everything testable here is taught in detail in the linked chapters.
+slide 15). This page is a concise overview built on the syllabus bullets, on remarks made elsewhere in the lectures,
+and on the final review's look back at the introduction (L20 s.6–7). It introduces no new formulas: the only
+calculations are plain present values and NPVs from the next chapter. Some descriptions (how banks or insurers work,
+for example) are general background rather than course material. Anything that goes beyond the course is labelled
+**Beyond the course** and is never tested.
 :::
 
 ## What finance does: moving value across time and across risk
@@ -33,26 +36,30 @@ Every user of finance is trying to do one or both of two things:
 Markets make both possible at fair, consistent prices because competition removes arbitrage (principle 4).
 
 <figure class="fig">
-<svg viewBox="0 0 660 230" width="100%" role="img" aria-label="Flows between households, financial markets and institutions, and businesses">
-  <rect x="10" y="70" width="170" height="80" rx="10" class="soft1"/>
-  <rect x="245" y="70" width="170" height="80" rx="10" class="soft2"/>
-  <rect x="480" y="70" width="170" height="80" rx="10" class="soft1"/>
-  <text x="95" y="105" text-anchor="middle" font-weight="700">Households</text>
-  <text x="95" y="125" text-anchor="middle">save, borrow, insure</text>
-  <text x="330" y="100" text-anchor="middle" font-weight="700">Financial markets</text>
-  <text x="330" y="118" text-anchor="middle" font-weight="700">and institutions</text>
-  <text x="330" y="137" text-anchor="middle">banks, exchanges, funds</text>
-  <text x="565" y="105" text-anchor="middle" font-weight="700">Businesses</text>
-  <text x="565" y="125" text-anchor="middle">invest, finance, hedge</text>
-  <line x1="180" y1="90" x2="237" y2="90" class="s1"/><polygon points="237,85 245,90 237,95" class="f1"/>
-  <line x1="415" y1="90" x2="472" y2="90" class="s1"/><polygon points="472,85 480,90 472,95" class="f1"/>
-  <line x1="480" y1="130" x2="423" y2="130" class="s2"/><polygon points="423,125 415,130 423,135" class="f2"/>
-  <line x1="245" y1="130" x2="188" y2="130" class="s2"/><polygon points="188,125 180,130 188,135" class="f2"/>
-  <text x="210" y="55" text-anchor="middle">savings</text>
-  <text x="445" y="55" text-anchor="middle">capital (debt, equity)</text>
-  <text x="445" y="175" text-anchor="middle">interest, dividends</text>
-  <text x="210" y="175" text-anchor="middle">returns, loans</text>
-  <text x="330" y="215" text-anchor="middle">prices (interest rates, stock and bond prices) aggregate everyone's information</text>
+<svg viewBox="0 0 340 430" width="100%" style="max-width:420px" role="img" aria-label="Flows between households, financial markets and institutions, and businesses">
+  <rect x="30" y="8" width="280" height="66" rx="10" class="soft1"/>
+  <rect x="30" y="148" width="280" height="86" rx="10" class="soft2"/>
+  <rect x="30" y="308" width="280" height="66" rx="10" class="soft1"/>
+  <text x="170" y="37" text-anchor="middle" font-weight="700" style="font-size:17px">Households</text>
+  <text x="170" y="60" text-anchor="middle" style="font-size:15px">save, borrow, insure</text>
+  <text x="170" y="174" text-anchor="middle" font-weight="700" style="font-size:17px">Financial markets</text>
+  <text x="170" y="195" text-anchor="middle" font-weight="700" style="font-size:17px">and institutions</text>
+  <text x="170" y="219" text-anchor="middle" style="font-size:15px">banks, exchanges, funds</text>
+  <text x="170" y="337" text-anchor="middle" font-weight="700" style="font-size:17px">Businesses</text>
+  <text x="170" y="360" text-anchor="middle" style="font-size:15px">invest, finance, hedge</text>
+  <line x1="150" y1="74" x2="150" y2="140" class="s1"/><polygon points="144,139 150,148 156,139" class="f1"/>
+  <line x1="190" y1="148" x2="190" y2="83" class="s2"/><polygon points="184,83 190,74 196,83" class="f2"/>
+  <text x="140" y="116" text-anchor="end" style="font-size:15px">savings</text>
+  <text x="200" y="107" text-anchor="start" style="font-size:15px">returns,</text>
+  <text x="200" y="126" text-anchor="start" style="font-size:15px">loans</text>
+  <line x1="150" y1="234" x2="150" y2="300" class="s1"/><polygon points="144,299 150,308 156,299" class="f1"/>
+  <line x1="190" y1="308" x2="190" y2="243" class="s2"/><polygon points="184,243 190,234 196,243" class="f2"/>
+  <text x="140" y="267" text-anchor="end" style="font-size:15px">capital</text>
+  <text x="140" y="286" text-anchor="end" style="font-size:15px">(debt, equity)</text>
+  <text x="200" y="267" text-anchor="start" style="font-size:15px">interest,</text>
+  <text x="200" y="286" text-anchor="start" style="font-size:15px">dividends</text>
+  <text x="170" y="400" text-anchor="middle" style="font-size:14px">Prices (interest rates, stock and bond</text>
+  <text x="170" y="419" text-anchor="middle" style="font-size:14px">prices) aggregate everyone’s information</text>
 </svg>
 <figcaption>Savings flow from households through markets and institutions to businesses, which invest them. Cash
 flows from the investments come back as interest and dividends. Prices set along the way summarize the information

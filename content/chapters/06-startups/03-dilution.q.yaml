@@ -436,3 +436,269 @@
     the existing stakes rises. Percentage dilution and value dilution are different things.
   source: 'L7 s.39–40'
   tags: [dilution-concept]
+
+- id: startups-dilution-22
+  type: group
+  difficulty: 3
+  prompt: |
+    **A cap table given in shares.** The founders of **Pallas Energy** hold **8M shares**. Three rounds follow:
+
+    | Round | What the term sheet says |
+    |---|---|
+    | Seed | An angel buys **2M new shares at $0.50** each |
+    | Series A | A VC invests **$6M at $1.50 per share** |
+    | Series B | A growth fund invests **$15M for 25%** of the company after the round |
+
+    Each round's pre-money value is the value of the whole company just before that round.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What was the seed round''s pre-money valuation, in $ millions?'
+      answer: 4
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Pre-money = price × shares before the round = 0.50 × 8M = **$4M**. The angel invested 2M × 0.50 = $1M, so the
+        post-money was $5M and there are 10M shares.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What was the Series A pre-money valuation, in $ millions?'
+      answer: 15
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        1.50 × 10M = **$15M**. Series A buys 6 / 1.50 = 4M shares, so there are 14M shares after the round
+        (post-money $21M).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What price per share (in $) does the Series B investor pay? Answer to four decimals.'
+      answer: 3.2143
+      unit: '$'
+      tol: 0.002
+      solution: |
+        Back out the valuation from the stake: post-money = 15 / 0.25 = $60M, so pre-money = 60 − 15 = $45M.
+        Price = 45 / 14M = **$3.2143**. Series B receives 15 / 3.2143 = 4.667M shares (18.667M in total), and
+        4.667 / 18.667 = 25% as promised.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What percentage of Pallas does the **seed angel** own after Series B? Answer to two decimals.'
+      answer: 10.71
+      unit: '%'
+      tol: 0.05
+      solution: |
+        2M / 18.667M = **10.71%**. With the product formula: after seed 1/5 = 20%, then × 15/21 × 45/60:
+        \(20\% \times 0.7143 \times 0.75 = 10.71\%\). (Founders: 8/18.667 = 42.86%; Series A: 4/18.667 = 21.43%.)
+    - type: numeric
+      difficulty: 3
+      prompt: 'Right after Series B, what multiple of her investment is the angel''s stake worth? Answer to two decimals.'
+      answer: 6.43
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        Value = 2M shares × $3.2143 = $6.429M (equivalently 10.71% × $60M). She paid $1M, so the multiple is
+        **6.43×**. Her percentage fell from 20% to 10.71%, yet her stake is worth over six times what she paid,
+        because each round was priced higher than the last ($0.50 → $1.50 → $3.21).
+  source: 'Original; L7 s.39–41 method with share counts'
+  tags: [cap-table, multi-round, dilution-shares]
+
+- id: startups-dilution-23
+  type: group
+  difficulty: 3
+  prompt: |
+    **Planning two rounds backwards.** A founder owns all **5M shares** of her company. She plans a **seed round of $2M at a $6M pre-money** valuation, followed later by a **Series A of $8M**. She wants to own **at least 50%** after the Series A.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What percentage does she own after the seed round?'
+      answer: 75
+      unit: '%'
+      tol: 0.05
+      solution: |
+        6 / (6 + 2) = **75%**.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the minimum Series A pre-money valuation (in $ millions) that meets her 50% target?'
+      answer: 16
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(0.75 \times V/(V+8) \ge 0.5 \Rightarrow V/(V+8) \ge 2/3 \Rightarrow V \ge \tfrac{2}{3}V + 5.33 \Rightarrow V \ge \$16\text{M}\).
+        Check: \(0.75 \times 16/24 = 0.5\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'At that minimum valuation, what is the Series A price per share, in $?'
+      answer: 2.4
+      unit: '$'
+      tol: 0.005
+      solution: |
+        Seed price = 6 / 5M = $1.20, so the seed adds 2 / 1.20 = 1.667M shares (6.667M in total).
+        Series A price = 16 / 6.667M = **$2.40**, exactly twice the seed price.
+    - type: numeric
+      difficulty: 3
+      prompt: 'The Series A investor now insists on owning exactly **30%** after its round, whatever the valuation. Keeping the seed pre-money at $6M, what is the **largest** seed amount (in $ millions) she can raise and still keep 50% after the Series A?'
+      answer: 2.4
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        After the Series A she keeps (her seed-round stake) × 70%. She needs \(\tfrac{6}{6+x} \times 0.7 \ge 0.5\), so
+        \(\tfrac{6}{6+x} \ge 0.7143\), so \(6 + x \le 8.4\), so \(x \le \$2.4\text{M}\). Check: \(6/8.4 \times 0.7 = 0.5\).
+        When a later investor fixes its percentage, every extra dollar raised early comes straight out of the founder's
+        final stake.
+  source: 'Original; L7 s.40; "planning a round" rearrangements'
+  tags: [pre-post-money, multi-round]
+
+- id: startups-dilution-24
+  type: numeric
+  difficulty: 3
+  prompt: |
+    The founders own 100% of a start-up that is really worth **$30M** before new money (everyone will agree once the data are public). Short of cash, they accept **$5M at a $20M pre-money** valuation. Right after the round, once the market values the firm correctly (the $30M plus the new cash), how much **value** (in $ millions) have the founders lost compared with a round at the fair valuation?
+  answer: 2
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    They give up 5/25 = 20% and keep 80%. The firm is truly worth 30 + 5 = $35M after the round, so their stake is worth
+    \(0.8 \times 35 = \$28\text{M}\). At a fair price, their stake would be worth the true pre-money value, $30M. They
+    lose **$2M**, and the investor gains it: its 20% is worth $7M for $5M paid. Percentage dilution is harmless at a
+    fair price. Selling shares **too cheaply** transfers value.
+  source: 'Original; L7 s.39 (dilution), pitfall "value vs percentage"'
+  tags: [dilution-concept]
+
+- id: startups-dilution-25
+  type: group
+  difficulty: 2
+  prompt: |
+    **A down round.** After its Series A, **Quill AI** has **6M founder shares** and **2M Series A shares**, bought at **$3.00** each. Growth disappoints, and the Series B raises **$10M at $2.00 per share**. Ignore any anti-dilution adjustment.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the Series B pre-money valuation, in $ millions?'
+      answer: 16
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        2.00 × 8M = **$16M**, below the Series A post-money of 3.00 × 8M = $24M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What percentage do the founders own after the Series B? Answer to two decimals.'
+      answer: 46.15
+      unit: '%'
+      tol: 0.05
+      solution: |
+        New shares = 10 / 2.00 = 5M, so 13M in total. Founders: 6/13 = **46.15%** (Series A 15.38%, Series B 38.46%).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What multiple of their investment are the Series A investors'' shares worth right after the Series B? Answer to two decimals.'
+      answer: 0.67
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        2M × $2.00 = $4M for $6M paid: **0.67×**. This is the situation anti-dilution protection is designed for: it
+        would give the Series A extra shares, at the founders' expense.
+    - type: tf
+      difficulty: 3
+      prompt: '**True or false?** "The down round hurt the Series A investors but not the founders, who never paid $3.00 for their shares."'
+      answer: false
+      solution: |
+        **False.** What the founders paid is irrelevant; what matters is the value of their stake. At the Series A
+        price the founders' 6M shares were worth $18M. At the Series B price they are worth $12M. The founders also lose
+        percentage (from 75% to 46.15%) because more shares are needed at the lower price. With anti-dilution for the
+        Series A, they would lose even more.
+  source: 'Original; L7 s.55 (anti-dilution), down-round discussion'
+  tags: [down-round, dilution-shares]
+
+- id: startups-dilution-26
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A seed investor owned **20%** of a start-up right after the seed round. The Series A raised **$6M**, and after it she owns **15%** (she did not invest again). What was the Series A **pre-money** valuation, in $ millions?
+  answer: 18
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Every existing stake is scaled by \(V_{\text{pre}}/(V_{\text{pre}} + I)\). Here the factor is 15/20 = 0.75:
+    \[ \frac{V}{V+6} = 0.75 \;\Rightarrow\; V = 0.75V + 4.5 \;\Rightarrow\; V = \$18\text{M} \]
+    Check: the Series A owns 6/24 = 25%, and everyone else keeps 75%.
+  source: 'Original; L20 s.22 logic'
+  tags: [multi-round]
+
+- id: startups-dilution-27
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In three rounds a founder sells **25%**, then **20%**, then some percentage \(x\) of the company (each measured right after its round). She ends with exactly **40%**. What is \(x\)? Answer in percent, to two decimals.
+  answer: 33.33
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The fractions **kept** multiply: \(0.75 \times 0.80 \times (1 - x) = 0.40\), so \(1 - x = 0.6667\) and
+    \(x = 33.33\%\). Adding the percentages (25 + 20 + x = 60) would give 15%, which is wrong.
+  source: 'Original; L20 s.22 (multiply what is kept)'
+  tags: [multi-round]
+
+- id: startups-dilution-28
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** "If every round's pre-money valuation is higher than the previous round's post-money valuation, then the dollar value of every earlier holder's stake rises with each new round, even though each holder's percentage falls."
+  answer: true
+  solution: |
+    **True.** Just before a round, an earlier holder's stake is worth (her fraction) × (pre-money). If this round's
+    pre-money exceeds the last round's post-money, her stake is worth more than right after the last round: the firm,
+    and so the share price, has risen. The round itself is at a fair price, so it does not change the stake's value,
+    only its percentage. (The three-round example in the lesson: founders 100% → 40%, value $4M → $20M.)
+  source: 'L7 s.39–41; L20 s.22'
+  tags: [dilution-concept, multi-round]
+
+- id: startups-dilution-29
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A seed investor put **$1M** into a start-up at a **$4M pre-money** valuation. The Series A then raised **$5M at a $15M pre-money** valuation. A Series B of **$20M** is being negotiated. What is the **minimum** Series B pre-money valuation (in $ millions) at which her stake is worth at least **$5M** right after the Series B? Answer to two decimals.
+  answer: 33.33
+  unit: '$M'
+  tol: 0.02
+  solution: |
+    After the seed she owns 1/5 = 20%; after the Series A, \(20\% \times 15/20 = 15\%\). Right after a fairly priced
+    Series B, her stake is worth (her fraction before the round) × (pre-money), because her new percentage times the
+    post-money is \(0.15 \times \tfrac{V}{V+20} \times (V+20) = 0.15V\). So \(0.15V \ge 5\), giving \(V \ge \$33.33\text{M}\).
+    The amount the Series B raises does not matter for the value of her stake, only for her percentage.
+  source: 'Original; L20 s.22 logic'
+  tags: [multi-round]
+
+- id: startups-dilution-30
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A VC will invest **$6M** today only if it still owns **at least 30%** after a planned Series B of **$10M at a $40M pre-money** valuation (in which it will not invest). The founders want the highest valuation the VC will accept. What is the **maximum** pre-money valuation today (in $ millions) that still gives the VC its 30% after the Series B?
+  answer: 10
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    The Series B scales the VC's stake by 40/50 = 0.8. It needs \(s \times 0.8 \ge 0.30\), so today's stake must be at
+    least \(s = 0.375\). With \(s = 6/(V+6)\): \(V + 6 \le 6/0.375 = 16\), so \(V \le \$10\text{M}\).
+    Check: 6/16 = 37.5% today, \(\times 0.8 = 30\%\) after the Series B. Sophisticated investors price in the
+    dilution they expect from later rounds.
+  source: 'Original; L7 s.40, L20 s.22'
+  tags: [pre-post-money, multi-round]
+
+- id: startups-dilution-31
+  type: multi
+  difficulty: 3
+  prompt: |
+    A start-up with **10M shares** raises a **Series A of $5M at a $20M pre-money** valuation, then a **Series B of $10M at a $40M pre-money** valuation. Which statements are correct? Select all that apply.
+  choices:
+    - The Series B price is $3.20 per share
+    - The Series B issues 3.125M new shares
+    - After the Series B the Series A investor owns 16%
+    - After the Series B the founders own 60%
+    - Just before the Series B, the Series A investor's stake is worth $8M
+    - In total the founders have given up 20% + 20% = 40% of the company
+  answer: [0, 1, 2, 4]
+  solution: |
+    Series A: price 20/10M = $2.00, 2.5M new shares (12.5M in total), stake 5/25 = 20%.
+    Series B: price 40/12.5M = **$3.20**, new shares 10/3.20 = **3.125M**. Everyone already in keeps 40/50 = 80% of
+    their stake: Series A \(20\% \times 0.8 =\) **16%**, founders \(80\% \times 0.8 = 64\%\), not 60%.
+    Just before the Series B the Series A stake is worth \(20\% \times 40 =\) **$8M**. The founders have given up
+    \(1 - 0.64 = 36\%\), not 40%: adding the two rounds' percentages ignores that the Series B also dilutes the Series A.
+  source: 'Original; L7 s.40, L20 s.22'
+  tags: [multi-round, dilution-shares]

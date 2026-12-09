@@ -257,7 +257,7 @@
     - 'A 20-year bond with a 2% coupon and a YTM of 4%'
   answer: [0, 3]
   solution: |
-    Premium ⇔ coupon > YTM: true for (1) 6% > 5% and (4) 7% > 6.5%.
+    Premium ⇔ coupon > YTM: true for the 5-year 6% bond (6% > 5%) and the 2-year 7% bond (7% > 6.5%).
     The zero (coupon 0% < 4%) and the 2% bond at 4% are discount bonds; the 3%/3% bond trades exactly at par.
   tags: [premium-discount]
 
@@ -363,7 +363,7 @@
       prompt: '**"If the 2-year spot rate rose to 5% (with the 1-year rate unchanged), both the price and the YTM of this bond would fall."**'
       answer: false
       solution: |
-        False. The price would fall (to \(40/1.03 + 1{,}040/1.05^2 = 38.83 + 943.31 = \$982.14\)) but the YTM would
+        False. The price would fall (to \(40/1.03 + 1{,}040/1.05^2 = 38.835 + 943.311 = \$982.15\)) but the YTM would
         **rise** (to about 4.96%). Price and yield always move in opposite directions.
   source: 'Variant of L5 s.26'
   tags: [pricing, ytm, premium-discount]

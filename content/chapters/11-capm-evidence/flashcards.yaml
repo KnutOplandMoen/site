@@ -93,7 +93,7 @@
     Ross's Arbitrage Pricing Theory, the principle behind multifactor models (s.74): there is *some* factor model of returns under which every investment has zero alpha. It does **not** say which factors those are; Fama–French chose size and B/M empirically as proxies.
 - front: 'Can an asset beat the market''s Sharpe ratio with zero alpha (under the CAPM)?'
   back: |
-    No. With \(\alpha \le 0\), \(SR = \beta\,\text{MRP}/\sigma \le \text{MRP}/\sigma_m = SR_m\) because \(\sigma \ge \beta\sigma_m\). A Sharpe ratio far above the market's (Fairfield's 2.55) means a large claimed alpha.
+    No. With \(\alpha \le 0\) and \(\beta > 0\), \(SR = \beta\,\text{MRP}/\sigma \le \text{MRP}/\sigma_m = SR_m\) because \(\sigma \ge \beta\sigma_m\). A Sharpe ratio far above the market's (Fairfield's 2.55) means a large claimed alpha.
 - front: 'Savor and Wilson (2014): macro-announcement days'
   back: |
     About 12% of days (1961–2014) earn more than half of the equity premium (Sharpe 0.54 vs 0.20). On announcement days returns rise steeply with beta ("the plain CAPM would hold"); the CAPM's failure comes from no-news days.
