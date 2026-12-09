@@ -80,6 +80,8 @@ Recall the facts from [Section 2.1](../npv-rule-in-practice/): R&D of $1M alread
 ::: solution
 **Notes** (L3 s.21): the initial investment is the machine ($2M) plus working capital ($250k). The R&D is sunk, so ignore it. Depreciation is \(2{,}000/10 = 200\) a year in years 1–10 and **zero in years 11–15**, although the machine still runs. The painting machine is not incremental: no charge. Cannibalization is incremental: charge it. After-tax salvage \(= 50 - 0.21 \times (50 - 0) = 39.5\).
 
+*(On a phone, swipe the wide tables in this section sideways to see every year. "Cannib." = cannibalization.)*
+
 | $ thousands | 0 | 1–10 | 11–14 | 15 |
 |---|---:|---:|---:|---:|
 | Sales | | 360 | 360 | 360 |
@@ -107,7 +109,7 @@ How much each "rule" mattered:
 | Include the sunk $1M R&D | −1,089.9 | reject (badly wrong value) |
 | Forget the tax on salvage | −87.4 | reject |
 
-The decision flips on the side effect, which is why the with-versus-without principle matters. ("Cannib." is cannibalization; on a phone, swipe the tables sideways to see all the years.)
+The decision flips on the side effect, which is why the with-versus-without principle matters.
 :::
 ::::
 

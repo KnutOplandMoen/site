@@ -22,10 +22,15 @@ The course counts payback in whole periods: the first year-end at which the cumu
 :::: example Payback for Projects 1 and 2 (L3 s.39)
 Same projects as in the IRR section:
 
-| | CF0 | CF1 | CF2 | CF3 | CF4 | CF5 | CF6 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Project 1 | −100 | 20 | 40 | 30 | 10 | 40 | 60 |
-| Project 2 | −100 | 10 | 10 | 80 | 5 | 10 | 10 |
+| Year | Project 1 | Project 2 |
+|---|---:|---:|
+| 0 | −100 | −100 |
+| 1 | 20 | 10 |
+| 2 | 40 | 10 |
+| 3 | 30 | 80 |
+| 4 | 10 | 5 |
+| 5 | 40 | 10 |
+| 6 | 60 | 10 |
 
 ::: solution
 Cumulative cash flow (starting from CF0):
@@ -60,12 +65,16 @@ It "addresses the first shortcoming" (time value) but "still ignores cash flows 
 
 For Projects 1 and 2 at 10%, cumulative discounted cash flows are:
 
-| End of year | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---:|---:|---:|---:|---:|---:|
-| Project 1 | −81.8 | −48.8 | −26.2 | −19.4 | **+5.4** | +39.3 |
-| Project 2 | −90.9 | −82.6 | −22.5 | −19.1 | −12.9 | −7.3 |
+| End of year | Project 1 | Project 2 |
+|---|---:|---:|
+| 1 | −81.8 | −90.9 |
+| 2 | −48.8 | −82.6 |
+| 3 | −26.2 | −22.5 |
+| 4 | −19.4 | −19.1 |
+| 5 | **+5.4** | −12.9 |
+| 6 | +39.3 | −7.3 |
 
-Project 1's discounted payback is **5 years**; Project 2 **never** pays back in present-value terms. Note that the last entry of each row is the NPV. If a project's discounted payback exists at all, its NPV is positive, and that holds whatever happens afterwards as long as later cash flows are non-negative. So discounted payback never accepts a negative-NPV project with conventional cash flows. It can still **reject** good ones whose value arrives after the cutoff.
+Project 1's discounted payback is **5 years**; Project 2 **never** pays back in present-value terms. Note that the last entry in each column (year 6) is the NPV. If a project's discounted payback exists at all, its NPV is positive, and that holds whatever happens afterwards as long as later cash flows are non-negative. So discounted payback never accepts a negative-NPV project with conventional cash flows. It can still **reject** good ones whose value arrives after the cutoff.
 
 <div data-widget="capital-budgeting-payback" data-title="Payback, discounted payback and NPV on a timeline"></div>
 

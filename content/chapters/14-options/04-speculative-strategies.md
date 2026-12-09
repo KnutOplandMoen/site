@@ -129,7 +129,7 @@ A butterfly can also be built with **puts**: buy a put at \(K_1\), write two put
 LQ 9.1 asks you to replicate a two-strike diagram with one option at each strike. A natural candidate is the **long strangle**: **buy a put at \(K_1\)** and **buy a call at \(K_2 > K_1\)**. It is a V with a flat bottom between the strikes. Like the straddle it is a volatility bet. It is cheaper, because both options are out of the money when you set it up, but the price has to move further before you profit.
 
 ::: note Not on the L17 slides
-The strangle is not taught on the L17 slides. LQ 9.1's diagram (a) was not reproduced in the course materials, so reading it as a strangle is an inference from its description (two strikes, slopes −1, 0, +1).
+The strangle is not taught on the L17 slides. LQ 9.1's diagram (a) was not reproduced in the course materials (only the question text survives: one option at each of two strikes), so reading it as a strangle is an inference.
 :::
 
 <!--FIG ss-strangle-->
@@ -179,6 +179,8 @@ Apply it to the classics:
 | 0, +1, 0 | +1 at \(K_1\), −1 at \(K_2\) | long call \(K_1\), short call \(K_2\) (**bull spread**) |
 | −1, 0, +1 | +1 at \(K_1\), +1 at \(K_2\), far-left −1 | long put \(K_1\), long call \(K_2\) (**long strangle**) |
 | 0, +1, −1, 0 | +1, −2, +1 | call \(K_1\), −2 calls \(K_2\), call \(K_3\) (**butterfly**) |
+
+<div data-q="options-speculative-strategies-28"></div>
 
 ::: exam The LQ 9.1 hedging question
 *"You are short volatility: you lose money if the market moves too much in either direction. Which payoff hedges you?"* You need a position that **gains on big moves both ways**: a **long straddle** (or a long strangle). A long butterfly is itself *short* volatility and would add to your exposure. A bull spread bets on direction, not on volatility.

@@ -27,17 +27,24 @@
   tags: [annuity, fv]
 
 - id: npv-annuities-03
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     You borrow $25,000 and repay it with 5 equal annual payments, the first one year from now, at an 8% interest
-    rate. What is the annual payment? (in $, 2 decimals)
-  answer: 6261.41
-  unit: '$'
-  tol: '0.1%'
+    rate. What is the annual payment?
+  choices:
+    - '$6,261.41'
+    - '$5,000.00'
+    - '$7,000.00'
+    - '$5,797.60'
+  answer: 0
   solution: |
     The loan amount is the PV of the payments:
     \[ A = \frac{25{,}000 \times 0.08}{1 - 1.08^{-5}} = \frac{2{,}000}{0.31942} = \$6{,}261.41. \]
+    - $5,000.00 is \(25{,}000/5\): it repays principal and forgets interest.
+    - $7,000.00 adds 8% simple interest on the original principal every year (\(5{,}000 + 2{,}000\)), although the
+      balance falls over time.
+    - $5,797.60 would be right only if the first payment were made **today** (annuity due: \(6{,}261.41/1.08\)).
   tags: [annuity, loan-payment]
 
 - id: npv-annuities-04
@@ -94,17 +101,24 @@
   tags: [growing-annuity]
 
 - id: npv-annuities-06
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     A stream pays $10,000 at \(t = 1\), growing 5% per year, for 20 payments. The discount rate is also 5%. What is
-    its PV? (in $, 2 decimals)
-  answer: 190476.19
-  unit: '$'
-  tol: '0.1%'
+    its PV?
+  choices:
+    - '$190,476.19'
+    - '$200,000.00'
+    - '$181,405.90'
+    - 'It cannot be computed, because the growing-annuity formula divides by zero'
+  answer: 0
   solution: |
     With \(r = g\) the formula is 0/0. Use the special case: every term equals \(10{,}000(1.05)^{t-1}/1.05^t = 10{,}000/1.05\).
     \[ \PV = \frac{T \times A}{1+r} = \frac{20 \times 10{,}000}{1.05} = \$190{,}476.19. \]
+    - $200,000.00 forgets that even the first payment is a year away.
+    - $181,405.90 discounts one year too many (\(200{,}000/1.05^2\)).
+    - The formula breaking down does not mean the value does not exist: the stream is finite and each term is easy to
+      value.
   source: 'L1 s.55 (r = g case)'
   tags: [growing-annuity, r-equals-g]
 
@@ -198,17 +212,23 @@
   tags: [growing-annuity, deferred, career]
 
 - id: npv-annuities-09
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     You rent an apartment for 12 months at $2,000 per month, paid at the **beginning** of each month (first payment
-    today). Your discount rate is 0.5% per month. What is the PV of the rent? (in $, 2 decimals)
-  answer: 23354.05
-  unit: '$'
-  tol: '0.1%'
+    today). Your discount rate is 0.5% per month. What is the PV of the rent?
+  choices:
+    - '$23,354.05'
+    - '$23,237.86'
+    - '$24,000.00'
+    - '$25,237.86'
+  answer: 0
   solution: |
     Annuity due: \(\PV = 2{,}000 + 2{,}000 \times \frac{1}{0.005}\left(1 - 1.005^{-11}\right) = 2{,}000 + 21{,}354.05 = \$23{,}354.05\).
     Equivalently, the ordinary annuity times \(1.005\): \(23{,}237.86 \times 1.005\).
+    - $23,237.86 treats the rent as paid at the **end** of each month (ordinary annuity).
+    - $24,000.00 ignores discounting.
+    - $25,237.86 adds today's payment to a 12-payment ordinary annuity, counting 13 payments.
   tags: [annuity-due]
 
 - id: npv-annuities-10
@@ -348,18 +368,27 @@
   tags: [annuity, derivation, no-arbitrage]
 
 - id: npv-annuities-17
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    You owe $10,000 on a card charging 1% per month and pay $250 at the end of each month. How many months until the
-    debt is repaid? (in months, 2 decimals)
-  answer: 51.34
-  unit: 'months'
-  tol: 0.05
+    You owe $10,000 on a card charging 1% per month and pay $250 at the end of each month. Roughly how long until the
+    debt is repaid?
+  choices:
+    - 'About 51 months'
+    - 'Exactly 40 months'
+    - 'About 60 months'
+    - 'Never, because the interest is too high'
+  answer: 0
   solution: |
     Solve \(10{,}000 = 250 \times \frac{1}{0.01}\left(1 - 1.01^{-T}\right)\): \(1.01^{-T} = 1 - 0.01 \times 10{,}000/250 = 0.6\), so
     \[ T = -\frac{\ln 0.6}{\ln 1.01} = \frac{0.5108}{0.00995} = 51.34 \text{ months}. \]
-    About 4.3 years, during which you pay \(51.34 \times 250 \approx \$12{,}800\).
+    About 4.3 years, during which you pay \(51.34 \times 250 \approx \$12{,}800\). (You can also check without logs:
+    the annuity factor for 51 months at 1% is 39.80, just below \(10{,}000/250 = 40\).)
+    - "Exactly 40 months" is \(10{,}000/250\): it ignores interest.
+    - "About 60 months" is too long: 60 payments of $250 have a PV of \(250 \times 44.955 = \$11{,}239\) at 1% a
+      month, more than the $10,000 owed.
+    - The payment ($250) exceeds the first month's interest ($100), so the balance does fall and the debt is repaid.
+      It would never be repaid only if the payment were at most $100.
   tags: [annuity, solve-T]
 
 - id: npv-annuities-18
@@ -451,3 +480,162 @@
     True. Both are values of the same stream at two dates \(T\) periods apart:
     \(\FV_T = \PV(1+r)^T = A\frac{(1+r)^T - 1}{r}\) (L1 s.54).
   tags: [annuity, fv]
+
+- id: npv-annuities-24
+  type: numeric
+  difficulty: 2
+  prompt: |
+    You deposit $5,000 at the end of this year and raise each deposit by 6% per year, for 25 deposits in total. The
+    account also earns 6%. How much is in the account right after the 25th deposit? (in $, 2 decimals)
+  answer: 506116.83
+  unit: '$'
+  tol: '0.1%'
+  solution: |
+    Here \(r = g\), so the growing-annuity formula is 0/0. Use the special case from L1 s.55:
+    \[ \FV_T = T \times A \times (1+r)^{T-1} = 25 \times 5{,}000 \times 1.06^{24} = 125{,}000 \times 4.048935 = \$506{,}116.83. \]
+    Why: the deposit made at \(t\) is \(5{,}000 \times 1.06^{t-1}\) and then earns interest for \(25 - t\) years, so every
+    deposit is worth exactly \(5{,}000 \times 1.06^{24}\) at \(t = 25\). Using \(1.06^{25}\) (\(\$536{,}484\)) adds a year
+    of interest to the last deposit, which has none.
+  source: 'L1 s.55 (r = g case)'
+  tags: [growing-annuity, r-equals-g, fv]
+
+- id: npv-annuities-25
+  type: group
+  difficulty: 3
+  prompt: |
+    (Exam-style: saving for a retirement income.) Lena is 40 today (\(t = 0\)). She will save a **level** amount \(X\) at
+    the end of each year for 25 years (\(t = 1, \dots, 25\)). From then on she wants to withdraw an income that keeps up
+    with costs: $60,000 at \(t = 26\), growing 2% per year, with the last withdrawal at \(t = 50\) (25 withdrawals). Her
+    account earns 6% per year throughout.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What are the 25 withdrawals worth at \(t = 25\)? (in $, rounded to the nearest dollar)'
+      answer: 926612
+      unit: '$'
+      tol: '0.1%'
+      solution: |
+        The withdrawals are a growing annuity whose first payment is at \(t = 26\), so the formula values them one period
+        earlier, at \(t = 25\):
+        \[ V_{25} = \frac{60{,}000}{0.06 - 0.02}\left(1 - \left(\frac{1.02}{1.06}\right)^{25}\right) = 1{,}500{,}000 \times 0.61774 = \$926{,}612. \]
+    - type: mcq
+      difficulty: 2
+      prompt: 'To compare savings and withdrawals, which approach is correct?'
+      choices:
+        - 'Compare both at \(t = 25\): the FV of the savings must equal \(V_{25}\)'
+        - 'Compare both at \(t = 25\), but first move \(V_{25}\) forward one year to \(t = 26\), when the withdrawals start'
+        - 'Compare the undiscounted total of withdrawals with 25 times \(X\)'
+        - 'Compare both at \(t = 0\), discounting \(V_{25}\) by \(1.06^{26}\)'
+      answer: 0
+      solution: |
+        Any common date works, as long as both sides are at the **same** date. \(t = 25\) is convenient: \(V_{25}\) is already
+        there, and the FV of the savings annuity is measured at its last deposit, also \(t = 25\). Moving \(V_{25}\) to
+        \(t = 26\) without moving the savings is a date mismatch, and \(V_{25}\) is a date-25 value, so bringing it to
+        \(t = 0\) takes 25 years of discounting, not 26.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What level annual saving \(X\) does Lena need? (in $, 2 decimals)'
+      answer: 16889.09
+      unit: '$'
+      tol: '0.1%'
+      solution: |
+        FV of the savings at \(t = 25\): \(X \times \frac{1.06^{25} - 1}{0.06} = 54.8645\,X\). Set it equal to \(V_{25}\):
+        \[ X = \frac{926{,}612}{54.8645} = \$16{,}889.09. \]
+        (PV route: \(926{,}612/1.06^{25} = 215{,}899\) and \(X = 215{,}899/12.7834 = 16{,}889\).) Discounting \(V_{25}\) one year
+        too many gives $15,933.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"If instead the withdrawals started at \(t = 25\) (same day as the last deposit; still 25 withdrawals growing
+        2%, first one $60,000), Lena would need to save exactly 6% more per year."**
+      answer: true
+      solution: |
+        True. Every withdrawal moves one year earlier, so their value at \(t = 25\) is multiplied by \(1.06\) (a growing
+        annuity **due** from the point of view of \(t = 25\)). The savings side is unchanged, so \(X\) rises by exactly 6%,
+        to \(16{,}889.09 \times 1.06 = \$17{,}902.43\).
+  source: 'Like L1 s.55–57; Midterm S26 Q2'
+  tags: [growing-annuity, annuity, savings-target, deferred]
+
+- id: npv-annuities-26
+  type: multi
+  difficulty: 2
+  prompt: |
+    Which of the following expressions equal the present value at \(t = 0\) of $1,000 paid at \(t = 1, \dots, 10\)
+    (discount rate \(r\))? Select all that apply.
+  choices:
+    - '\(\frac{1{,}000}{r}\left(1 - \frac{1}{(1+r)^{10}}\right)\)'
+    - '\(\frac{1{,}000}{r} - \frac{1{,}000/r}{(1+r)^{10}}\)'
+    - '\(\frac{1}{(1+r)^{10}} \times 1{,}000\,\frac{(1+r)^{10} - 1}{r}\)'
+    - '\((1+r) \times\) the PV of a 10-payment annuity due of $1,000'
+    - '\(10 \times 1{,}000/(1+r)^{5}\)'
+  answer: [0, 1, 2]
+  solution: |
+    - \(\frac{1{,}000}{r}\left(1 - (1+r)^{-10}\right)\) is the annuity formula.
+    - \(\frac{1{,}000}{r} - \frac{1{,}000/r}{(1+r)^{10}}\) is the same thing written as "buy a perpetuity, sell it at
+      \(T = 10\)" (L1 s.53–54).
+    - The FV at \(t = 10\), \(1{,}000\frac{(1+r)^{10} - 1}{r}\), discounted 10 years, is again the PV.
+
+    Not equal:
+    - An annuity due is worth \((1+r)\) **times more** than the ordinary annuity, so the ordinary annuity is the due
+      value **divided** by \((1+r)\), not multiplied.
+    - "10 payments discounted at the midpoint" is only an approximation (and it is not even the midpoint, 5.5 years).
+  source: 'L1 s.53–54'
+  tags: [annuity, derivation]
+
+- id: npv-annuities-27
+  type: mcq
+  difficulty: 3
+  prompt: |
+    (Like Midterm S25 Q3.) Riley, 25, could go to law school: tuition of $70,000 at \(t = 1, 2, 3\), then a salary of
+    $150,000 at \(t = 4\), growing 4% per year, with the last salary at \(t = 40\). The discount rate is 6%. Which
+    expression gives the PV **today** of the lawyer salary?
+  choices:
+    - '\(\frac{1}{1.06^{3}} \times \frac{150{,}000}{0.06 - 0.04}\left[1 - \left(\frac{1.04}{1.06}\right)^{37}\right]\)'
+    - '\(\frac{1}{1.06^{4}} \times \frac{150{,}000}{0.06 - 0.04}\left[1 - \left(\frac{1.04}{1.06}\right)^{37}\right]\)'
+    - '\(\frac{1}{1.06^{3}} \times \frac{150{,}000}{0.06 - 0.04}\left[1 - \left(\frac{1.04}{1.06}\right)^{40}\right]\)'
+    - '\(\frac{150{,}000}{0.06 - 0.04}\left[1 - \left(\frac{1.04}{1.06}\right)^{37}\right]\)'
+  answer: 0
+  solution: |
+    Two timing questions, both exam traps:
+    - **How many payments?** \(t = 4\) to \(t = 40\) inclusive is \(40 - 4 + 1 = 37\), not 40.
+    - **At which date does the formula value them?** One period before the first payment: \(t = 3\). So divide by
+      \(1.06^3\), not \(1.06^4\).
+
+    The expression without any discounting is the value at \(t = 3\), not today. (Numerically: the correct PV is about
+    $3.18 million, and the \(1.06^4\) version gives about $3.00 million.)
+  source: 'Like Midterm S25 Q3'
+  tags: [growing-annuity, deferred, career, timing]
+
+- id: npv-annuities-28
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"For a 30-year growing annuity whose growth rate is above the discount rate (\(g > r\)), the PV is larger than
+    \(30 \times A/(1+r)\), where \(A\) is the first payment."**
+  answer: true
+  solution: |
+    True. The \(t\)-th term is \(A(1+g)^{t-1}/(1+r)^t = \frac{A}{1+r}\left(\frac{1+g}{1+r}\right)^{t-1}\). With \(g > r\), every
+    term after the first exceeds \(A/(1+r)\), so the sum of 30 terms exceeds \(30A/(1+r)\), the value when \(r = g\). The
+    growing-annuity formula still works when \(g > r\) (both numerator and denominator are negative); only a growing
+    **perpetuity** needs \(r > g\).
+  tags: [growing-annuity, r-equals-g]
+
+- id: npv-annuities-29
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Parents want to fund their newborn's college costs: four payments at \(t = 18, 19, 20, 21\). The first payment is
+    $30,000 and each later one is 3% larger. The account earns 5% per year. How much must they deposit **today** to cover
+    all four payments? (in $, 2 decimals)
+  answer: 48455.84
+  unit: '$'
+  tol: '0.1%'
+  solution: |
+    A growing annuity of 4 payments whose first payment is at \(t = 18\) is valued by the formula one period earlier,
+    at \(t = 17\):
+    \[ V_{17} = \frac{30{,}000}{0.05 - 0.03}\left(1 - \left(\frac{1.03}{1.05}\right)^{4}\right) = 1{,}500{,}000 \times 0.074041 = \$111{,}061.67. \]
+    Discount 17 years (not 18):
+    \[ \PV_0 = \frac{111{,}061.67}{1.05^{17}} = \frac{111{,}061.67}{2.292018} = \$48{,}455.84. \]
+    Discounting 18 years gives $46,148.42 and underfunds the plan by about $2,300.
+  source: 'Like PSet 1 P3 (deferred stream)'
+  tags: [growing-annuity, deferred]

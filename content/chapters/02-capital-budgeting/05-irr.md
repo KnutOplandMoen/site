@@ -71,10 +71,16 @@ Plot a project's NPV against the discount rate and you get its **NPV profile**. 
 ## When IRR agrees with NPV
 
 :::: example Two projects (L3 s.30)
-| | CF0 | CF1 | CF2 | CF3 | CF4 | CF5 | CF6 | IRR |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Project 1 | −100 | 20 | 40 | 30 | 10 | 40 | 60 | 21.0% |
-| Project 2 | −100 | 10 | 10 | 80 | 5 | 10 | 10 | 7.3% |
+| Year | Project 1 | Project 2 |
+|---|---:|---:|
+| 0 | −100 | −100 |
+| 1 | 20 | 10 |
+| 2 | 40 | 10 |
+| 3 | 30 | 80 |
+| 4 | 10 | 5 |
+| 5 | 40 | 10 |
+| 6 | 60 | 10 |
+| **IRR** | 21.0% | 7.3% |
 
 With a 10% hurdle rate, which projects pass? Check against NPV.
 

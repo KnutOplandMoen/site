@@ -127,6 +127,8 @@ Pick the call strike so that the call premium exactly equals the put premium, an
 
 <div data-q="options-hedging-strategies-02"></div>
 
+<div data-q="options-hedging-strategies-22"></div>
+
 ## Hedging short exposure: the call cap
 
 Now the firm is naturally **short**: it must *buy* the commodity as an input (airline fuel, a chocolate maker's cocoa). Its payoff is \(-S_T\): the higher the price, the worse. To protect against price increases **without losing the savings if prices fall** (L17 s.31), **buy a call**:

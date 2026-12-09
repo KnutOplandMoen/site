@@ -13,11 +13,15 @@ You now know that NPV is the right rule and that IRR, payback and the PI can mis
 
 **History.** Surveys of the primary capital-budgeting technique used by large U.S. firms (L3 s.43, from Ross, Westerfield & Jordan):
 
-| Primary technique | 1959 | 1964 | 1970 | 1975 | 1977 | 1979 | 1981 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Payback | 34% | 24% | 12% | 15% | 9% | 10% | 5.0% |
-| IRR | 19% | 38% | 57% | 37% | 54% | 60% | 65.3% |
-| NPV | – | – | – | 26% | 10% | 14% | 16.5% |
+| Survey year | Payback | IRR | NPV |
+|---|---:|---:|---:|
+| 1959 | 34% | 19% | – |
+| 1964 | 24% | 38% | – |
+| 1970 | 12% | 57% | – |
+| 1975 | 15% | 37% | 26% |
+| 1977 | 9% | 54% | 10% |
+| 1979 | 10% | 60% | 14% |
+| 1981 | 5.0% | 65.3% | 16.5% |
 
 Payback dominated early and faded. IRR took over. Between 1975 and 1981 only about **10–26%** of firms relied on NPV as their primary tool (L3 s.44: "Very few firms (around 10%) used NPV as of 1970s!").
 

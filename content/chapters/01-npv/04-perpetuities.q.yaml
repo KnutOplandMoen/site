@@ -41,19 +41,24 @@
   tags: [perpetuity, timing]
 
 - id: npv-perpetuities-04
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     A perpetuity pays $1,000 per year forever, with the **first payment in year 4**. The discount rate is 8%. What is
-    it worth today? (in $, 2 decimals)
-  answer: 9922.9
-  unit: '$'
-  tol: '0.1%'
+    it worth today?
+  choices:
+    - '$9,922.90'
+    - '$9,187.87'
+    - '$12,500.00'
+    - '$10,716.74'
+  answer: 0
   solution: |
     The formula values the stream one period before the first payment, i.e. at \(t = 3\): \(1{,}000/0.08 = 12{,}500\).
     Discount three years:
     \[ \PV_0 = \frac{12{,}500}{1.08^3} = \$9{,}922.90. \]
-    Discounting four years (\(\$9{,}187.87\)) is the classic off-by-one error.
+    - $9,187.87 discounts four years (\(12{,}500/1.08^4\)): the classic off-by-one error.
+    - $12,500.00 is the value at \(t = 3\), not today.
+    - $10,716.74 discounts only two years.
   tags: [perpetuity, timing]
 
 - id: npv-perpetuities-05
@@ -70,19 +75,23 @@
   tags: [growing-perpetuity]
 
 - id: npv-perpetuities-06
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     A firm **just generated** (at \(t = 0\)) a free cash flow of $2 million. Cash flows will grow at 3% per year
-    forever, and the discount rate is 8%. What is the value today of all **future** cash flows? (in $ millions,
-    2 decimals)
-  answer: 41.2
-  unit: '$M'
-  tol: 0.01
+    forever, and the discount rate is 8%. What is the value today of all **future** cash flows?
+  choices:
+    - '$41.2 million'
+    - '$40.0 million'
+    - '$42.0 million'
+    - '$25.0 million'
+  answer: 0
   solution: |
     The first future cash flow is \(A = 2 \times 1.03 = 2.06\) at \(t = 1\):
     \[ \PV = \frac{2.06}{0.08 - 0.03} = \$41.2\text{M}. \]
-    Plugging in 2 (and getting $40M) uses this year's cash flow instead of next year's.
+    - $40.0M plugs in this year's cash flow (2) instead of next year's.
+    - $42.0M adds the $2M just received, which is not a future cash flow.
+    - $25.0M divides by \(r\) and ignores growth.
   tags: [growing-perpetuity, timing]
 
 - id: npv-perpetuities-07
@@ -117,17 +126,21 @@
   tags: [growing-perpetuity, implied-growth]
 
 - id: npv-perpetuities-09
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     A stock trades at $80, its next dividend (in one year) is $4.00, and dividends are expected to grow 4% per year
-    forever. What discount rate (expected return) does this price imply? (in %, 2 decimals)
-  answer: 9
-  unit: '%'
-  tol: 0.01
+    forever. What discount rate (expected return) does this price imply?
+  choices:
+    - '9%'
+    - '5%'
+    - '1%'
+    - '9.2%'
+  answer: 0
   solution: |
     \(80 = 4/(r - 0.04) \Rightarrow r = 4/80 + 0.04 = 5\% + 4\% = 9\%\). The expected return is the "dividend yield" plus
     growth. This decomposition reappears in [Stocks](/ch/stocks/dividend-discount/).
+    Distractors: "5%" forgets the growth, "1%" subtracts it, and "9.2%" grows the dividend once too often (\(4.16/80 + 4\%\)).
   tags: [growing-perpetuity, implied-rate]
 
 - id: npv-perpetuities-10
@@ -266,16 +279,21 @@
   tags: [growing-perpetuity]
 
 - id: npv-perpetuities-17
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     A preferred share pays a fixed dividend of $5 per year forever. A dividend was just paid, and the next one is one
-    year from now. The share trades at $62.50. What annual return are investors requiring? (in %)
-  answer: 8
-  unit: '%'
-  tol: 0.01
+    year from now. The share trades at $62.50. What annual return are investors requiring?
+  choices:
+    - '8%'
+    - '12.5%'
+    - '7.4%'
+    - '5%'
+  answer: 0
   solution: |
-    \(62.50 = 5/r \Rightarrow r = 5/62.50 = 8\%\).
+    \(62.50 = 5/r \Rightarrow r = 5/62.50 = 8\%\). "12.5%" inverts the ratio (\(62.50/5\) read as a percentage), "7.4%"
+    treats the price as including the next dividend (\(5/67.50\)), and "5%" confuses the dividend in dollars with the
+    rate.
   tags: [perpetuity, implied-rate]
 
 - id: npv-perpetuities-18
@@ -311,3 +329,134 @@
     and keep growing. "Larger in every year" is false for X, and inflation is irrelevant because both are in the same
     nominal units.
   tags: [perpetuity, growing-perpetuity]
+
+- id: npv-perpetuities-20
+  type: group
+  difficulty: 3
+  prompt: |
+    A young company will pay no dividends for the next three years. Its first dividend, $3.00 per share, will be paid
+    at the end of year 4 (\(t = 4\)), and dividends will grow 5% per year forever after that. Investors require 11%.
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'The growing-perpetuity formula gives \(3.00/(0.11 - 0.05)\). What is this number, and at which date?'
+      choices:
+        - '$50.00, the value at \(t = 3\)'
+        - '$50.00, the value at \(t = 4\)'
+        - '$50.00, the value today'
+        - '$52.50, the value at \(t = 3\)'
+      answer: 0
+      solution: |
+        The formula values a stream **one period before its first payment**. The first dividend is at \(t = 4\), so
+        \(3.00/0.06 = \$50.00\) is the value at \(t = 3\). The numerator is the first dividend itself ($3.00), not
+        \(3.00 \times 1.05\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the share worth today? (in $, 2 decimals)'
+      answer: 36.56
+      unit: '$'
+      tol: '0.1%'
+      solution: |
+        \[ P_0 = \frac{50.00}{1.11^3} = \frac{50.00}{1.367631} = \$36.56. \]
+    - type: mcq
+      difficulty: 3
+      prompt: |
+        An analyst computes \(P_0 = \frac{3.00/(0.11 - 0.05)}{1.11^4} = \$32.94\). What is wrong?
+      choices:
+        - 'He discounts one year too many, because the formula already gives the value at \(t = 3\)'
+        - 'Nothing: the first dividend is at \(t = 4\), so it must be discounted four times'
+        - 'He should have used \(3.00 \times 1.05\) in the numerator'
+        - 'He should have discounted at \(r - g = 6\%\)'
+      answer: 0
+      solution: |
+        The $3.00 dividend at \(t = 4\) **is** discounted four times in the correct answer: once inside the formula
+        (its first term is \(3.00/1.11\), measured from \(t = 3\)) and three more times when \(V_3\) is brought to today.
+        Dividing by \(1.11^4\) discounts it five times, undervaluing the share by about 10%. The numerator is the first
+        payment, and \(r - g\) belongs only inside the perpetuity formula.
+  tags: [growing-perpetuity, timing, deferred]
+
+- id: npv-perpetuities-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If the discount rate is cut in half, a level perpetuity's value exactly doubles, but a growing perpetuity's
+    value (with \(0 < g < r/2\)) more than doubles."**
+  answer: true
+  solution: |
+    True. Level: \(A/(r/2) = 2A/r\). Growing: \(A/(r/2 - g)\) versus \(2A/(r - g) = A/(r/2 - g/2)\). Since
+    \(r/2 - g < r/2 - g/2\) when \(g > 0\), the new value exceeds twice the old one. Example: \(r = 10\%\), \(g = 3\%\):
+    \(A/0.07 = 14.3A\) becomes \(A/0.02 = 50A\), 3.5 times as much. Growing perpetuities are far more rate-sensitive
+    because value depends on the small gap \(r - g\).
+  tags: [growing-perpetuity, sensitivity]
+
+- id: npv-perpetuities-22
+  type: multi
+  difficulty: 2
+  prompt: 'The discount rate is 5%. Which of the following streams are worth exactly $1,000 today? Select all that apply.'
+  choices:
+    - $50 per year forever, first payment in one year
+    - $50 per year forever, first payment today
+    - $40 in one year, growing 1% per year forever
+    - $52.50 per year forever, first payment in two years
+    - $25 in one year, growing 3% per year forever
+  answer: [0, 2, 3]
+  solution: |
+    - $50 from \(t = 1\): \(50/0.05 = 1{,}000\). ✓
+    - $50 from today: \(50 + 1{,}000 = 1{,}050\) (a perpetuity due).
+    - $40 growing 1%: \(40/(0.05 - 0.01) = 1{,}000\). ✓
+    - $52.50 from \(t = 2\): \(52.50/0.05 = 1{,}050\) at \(t = 1\), and \(1{,}050/1.05 = 1{,}000\) today. ✓
+    - $25 growing 3%: \(25/0.02 = 1{,}250\).
+  tags: [perpetuity, growing-perpetuity, timing]
+
+- id: npv-perpetuities-23
+  type: mcq
+  difficulty: 2
+  prompt: |
+    (Twist on the PSet 1 bonus.) A foundation wants to fund $1.6 million of grants next year and then increase its
+    total grant budget by **5% per year forever**. It earns 4% risk-free. What endowment does it need today?
+  choices:
+    - 'No finite endowment is enough, because the budget grows faster than the endowment can earn'
+    - '$1.6M/(0.04 − 0.05) = −$160M, so the plan actually generates money'
+    - '$1.6M/0.04 = $40M'
+    - '$1.6M/(0.05 − 0.04) = $160M'
+  answer: 0
+  solution: |
+    With \(g = 5\% > r = 4\%\), each payment's PV, \(1.6 \times 1.05^{t-1}/1.04^t\), **grows** over time, so the sum of
+    PVs is infinite. The formula \(A/(r-g)\) is valid only for \(r > g\); plugging in anyway gives a meaningless negative
+    number. $40M ignores growth, and swapping \(r\) and \(g\) to get a positive number is not a fix. (In PSet 1 the
+    grants grow by a fixed **number** each year, an arithmetic increase, so a finite endowment works.)
+  source: 'PSet 1 bonus (variant)'
+  tags: [growing-perpetuity]
+
+- id: npv-perpetuities-24
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A trust pays $1,000 **every two years** forever, with the first payment two years from now. The discount rate is
+    5% per year (annual compounding). What is the trust worth today? (in $, 2 decimals)
+  answer: 9756.1
+  unit: '$'
+  tol: '0.1%'
+  solution: |
+    Use a two-year period. The two-year rate is \(1.05^2 - 1 = 10.25\%\), and the first payment comes one period from
+    now, so
+    \[ \PV = \frac{1{,}000}{0.1025} = \$9{,}756.10. \]
+    Two tempting errors: using \(2 \times 5\% = 10\%\) (giving $10,000) ignores compounding within the two years, and
+    treating it as $500 a year (\(500/0.05 = \$10{,}000\)) pays half of each payment a year too early. Always match the
+    rate to the period between payments.
+  tags: [perpetuity, timing]
+
+- id: npv-perpetuities-25
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"A perpetuity of $100 a year starting at \(t = 1\) is worth more than a perpetuity of $100 a year starting at
+    \(t = 11\), and the difference is exactly the present value of a 10-year annuity of $100."**
+  answer: true
+  solution: |
+    True. The first perpetuity = payments at \(t = 1, \dots, 10\) + payments from \(t = 11\) on. By additivity, the
+    difference in value is the PV of the payments at \(t = 1, \dots, 10\), a 10-year annuity. This is exactly how the
+    lecture derives the annuity formula: perpetuity today minus a perpetuity whose payments start after \(T\)
+    (L1 s.53–54).
+  source: 'L1 s.53–54'
+  tags: [perpetuity, additivity]
