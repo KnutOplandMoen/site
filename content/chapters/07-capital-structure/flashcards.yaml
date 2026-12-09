@@ -1,0 +1,135 @@
+- front: 'Capital structure'
+  back: |
+    The mix of debt and equity used to finance the firm's assets. Market-value balance sheet: \(A = V = D + E\). Debt is a
+    fixed, senior claim. Equity is the residual claim.
+- front: 'Leverage ratio used in 15.401'
+  back: |
+    Market debt-to-value \(D/(D+E)\). Convert with \(D/E = \frac{D/V}{1-D/V}\). Example: 50% \(D/V\) is \(D/E = 1\).
+- front: 'Equity cushion / Lehman'
+  back: |
+    With safe debt, % change in equity = % change in assets × \(A/E\). Lehman at 30.7× had $3.26 of equity per $100 of
+    assets, so a 3.26% fall in assets wiped out the equity.
+- front: 'Which industries use the most and the least debt, and why?'
+  back: |
+    High: telecom, utilities, REITs, air transport (40–50%). They have stable cash flows, tangible collateral and are
+    mature. Low: software, semiconductors, biotech (2–11%). They have volatile or cyclical cash flows, intangible assets
+    and growth options.
+- front: 'Graham–Harvey CFO survey: key facts'
+  back: |
+    About 81% have some target debt ratio (44% tight or strict). Top factors: financial flexibility and credit ratings
+    (about 60% each), earnings volatility (48%), tax advantage of interest (about 45%).
+- front: 'CoreWeave: why can more debt hurt shareholders even without bankruptcy?'
+  back: |
+    Shareholders are residual claimants. More debt gives the safest cash flows to lenders, so equity gets riskier, and the
+    chance of costly distress rises.
+- front: 'MM Proposition I (1958)'
+  back: |
+    Without frictions, \(V_L = V_U\): capital structure does not affect firm value. Slicing the pizza differently does not
+    make it bigger (Yogi Berra).
+- front: 'The five MM assumptions'
+  back: |
+    (1) No taxes. (2) No transaction or distress costs. (3) Efficient markets, with no information asymmetry. (4) Complete
+    markets (investors borrow and lend like firms). (5) Investment decisions fixed.
+- front: 'MM arbitrage proof: if V(U) < V(L), what do you do?'
+  back: |
+    Buy U's equity, short L's equity and L's bonds. You receive \(V(L) - V(U) > 0\) today, and the net payoff is 0 in every
+    state next year. The reverse trade applies if L is cheaper.
+- front: 'Homemade leverage'
+  back: |
+    Investors can lever up (buy U and borrow) or delever (buy L's bonds with its shares) on their own, so they will not pay
+    a premium for the firm's leverage.
+- front: 'MM Proposition II'
+  back: |
+    \( r_E = r_A + \frac{D}{E}(r_A - r_D) \). The cost of equity rises linearly in \(D/E\), just enough to keep
+    \(r_A = \frac{D}{V}r_D + \frac{E}{V}r_E\) (the WACC without taxes) constant.
+- front: 'Why does debt only *look* cheap?'
+  back: |
+    \(r_D < r_E\), but every dollar of debt makes the remaining equity riskier and raises \(r_E\). Without taxes, the
+    weighted average stays at \(r_A\).
+- front: 'The "cheap debt" fallacy (L9 $90M project)'
+  back: |
+    Discounting levered equity cash flows at the unlevered 16% gives +$2.1M. The correct \(r_E\) is 34.4%, which gives
+    −$3.8M, the same as all-equity. Financing does not change NPV.
+- front: 'MM II when debt becomes risky'
+  back: |
+    \(r_D\) rises, so \(r_A - r_D\) shrinks and \(r_E\) rises more slowly than the straight line, because debt holders now
+    bear some of the risk. \(r_A\) is unchanged.
+- front: 'Frictions that can make capital structure matter (L9 s.32)'
+  back: |
+    Taxes (the tax shield), financial distress costs, asymmetric information, transaction costs, agency costs. "MM tells
+    you where to look."
+- front: 'Interest tax shield'
+  back: |
+    \(\text{ITS} = \tau \times \text{Interest} = \tau\,r_D\,D\) per year. L9 example: EBIT 1,000, interest 100, τ = 20%
+    gives investors 820 instead of 800, a gain of 20.
+- front: 'Free cash flow of a levered firm'
+  back: |
+    \(FCF^L = (1-\tau)\text{EBITDA} + \tau(\text{Dep} + \text{Interest}) - \text{CapEx} - \Delta WC = FCF + \tau \times \text{Interest}\).
+- front: 'MM with corporate taxes (1963)'
+  back: |
+    \(V_L = V_U + PV(\text{ITS})\). With taxes alone, the optimal capital structure would be (almost) 100% debt.
+- front: 'At what rate do you discount tax shields?'
+  back: |
+    With constant \(D/V\), at \(r_A\): debt rebalances with firm value, so tax shields carry asset risk. With debt fixed in
+    dollars, at \(r_D\) (APV, not in this course).
+- front: 'WACC formula'
+  back: |
+    \( r_{WACC} = (1-\tau)\,r_D\frac{D}{D+E} + r_E\frac{E}{D+E} \), with market weights and the marginal tax rate.
+- front: 'What cash flows do you discount at the WACC?'
+  back: |
+    All-equity (unlevered) free cash flows: \((1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} - \Delta WC\). The tax shield is
+    in the rate. Adding \(\tau \times \text{Interest}\) too would double count it.
+- front: 'When is the WACC valid?'
+  back: |
+    (1) Constant \(D/V\). (2) The cash flows have the firm's risk. (3) It reflects taxes but **not** distress costs. The cost
+    of equity is usually estimated with the CAPM.
+- front: 'WACC as \(r_A\) minus a tax subsidy'
+  back: |
+    Under the course's conventions, \(r_{WACC} = r_A - \tau\,r_D\,\frac{D}{V}\). For a perpetuity, \(FCF/r_{WACC} = V_U + PV(\text{ITS})\).
+- front: 'WG Flower Farm: the numbers'
+  back: |
+    WACC = 8.47%, FCF = 17.775, NPV = +9.77 (WACC) vs −11.90 (all-equity at 9.45%). PV(ITS) = 21.67 = 0.21 × 7.75% ×
+    125.9 / 9.45%. Only profitable because of the tax shield. Beware the "Bankrupt Flower Farm".
+- front: 'Costs of financial distress'
+  back: |
+    Direct: legal and administrative fees (about 3–10% of pre-bankruptcy assets). Indirect: lost customers, employees and
+    supplier terms, brand damage, fire sales, distracted management, gambling for resurrection.
+- front: 'Gambling for resurrection'
+  back: |
+    Near default, limited liability lets shareholders keep the upside of risky (even negative-NPV) bets while creditors bear
+    the downside. It is a distress cost and a reason creditors demand higher rates and covenants.
+- front: 'Investment grade vs junk; fallen angel'
+  back: |
+    Investment grade: AAA/Aaa down to BBB/Baa. Speculative ("junk"): BB/Ba and below. A fallen angel is a firm downgraded from
+    BBB to BB, and its borrowing cost jumps.
+- front: 'Credit default swap (CDS)'
+  back: |
+    Insurance against default. The buyer pays an annual premium in bp of notional, quarterly. Oracle at 290 bp costs
+    $290,000 a year to protect $10M. A higher spread means higher perceived default risk.
+- front: 'Tradeoff theory'
+  back: |
+    \(V_L = V_U + PV(\text{ITS}) - PV(\text{distress costs})\). Value is hump-shaped in leverage. The optimum is where the
+    marginal tax benefit equals the marginal expected distress cost. Beyond it, more debt destroys value.
+- front: 'Pecking order theory: on the exam?'
+  back: |
+    No. L20 s.19 says it was not covered in class (internal funds, then debt, then equity; more in 15.402).
+- front: 'Unlevering beta'
+  back: |
+    \( \beta_A = \frac{D}{V}\beta_D + \frac{E}{V}\beta_E \). The assets are a portfolio of debt and equity. With
+    \(\beta_D = 0\), \(\beta_A = \frac{E}{V}\beta_E\).
+- front: 'Relevering beta'
+  back: |
+    \( \beta_E = \beta_A + \frac{D}{E}(\beta_A - \beta_D) \); with \(\beta_D = 0\), \(\beta_E = \beta_A(1 + D/E)\). This is
+    MM II in beta form, with no tax term in this course.
+- front: 'Pure-play method'
+  back: |
+    Equity betas of comparables → unlever each with its own \(D/V\) → average → relever at the target \(D/E\) → CAPM for
+    \(r_E\) → WACC. Example: the newspaper beta in the Media General case (about 1.37).
+- front: 'PSet 3-3 chain (Q6–Q8)'
+  back: |
+    \(\beta = 0.0525/0.0625 = 0.84\) → \(r_A = 3\% + 0.84 \times 7\% = 8.88\%\) → 40% debt: \(\beta_E = 1.40\),
+    \(r_E = 12.8\%\) → WACC \(= 0.4 \times 3\% \times 0.7 + 0.6 \times 12.8\% = 8.52\%\).
+- front: 'Trap: averaging equity betas of comparables'
+  back: |
+    Wrong. Equity betas mix business risk with each firm's leverage. Unlever first, average the asset betas, then relever at
+    your own target.

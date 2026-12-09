@@ -108,9 +108,9 @@ The VC takes \(\max\big(\min(V, 4),\; 0.4\,V\big)\). The founders get the rest.
   <polyline points="60,230 134.7,176.7 246.7,176.7 620,70" class="s1" fill="none"/>
   <line x1="246.7" y1="176.7" x2="246.7" y2="230" class="muted dash"/>
   <text x="252" y="222" font-size="11">convert above $10M</text>
-  <text x="150" y="168" font-size="12">preference: $4M back first</text>
+  <text x="72" y="160" font-size="12">preference: $4M back first</text>
   <text x="430" y="150" font-size="12">40% as-converted</text>
-  <text x="300" y="210" font-size="11">dashed: plain 40% common</text>
+  <text x="420" y="205" font-size="11">dashed: plain 40% common</text>
 </svg>
 <figcaption>A 1× non-participating preferred (solid) pays the VC like debt for low sale values and like 40% of the common for high ones. The gap below $10M is the VC's downside protection, and it comes out of the founders' payoff.</figcaption>
 </figure>

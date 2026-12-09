@@ -31,6 +31,23 @@ Firms report three statements. For capital budgeting you need to read two of the
 
 **The balance sheet** is a snapshot of what the firm owns and owes at one date, and always satisfies **Assets = Liabilities + Equity**. XYZ's shows, among other items, Cash 35,000, Accounts receivable 6,000, Inventory 1,500, PP&E 25,000 (total assets 88,300), and Accounts payable 5,000, Deferred revenue 4,500, debt 25,500 (short- and long-term) and equity 53,300 (total liabilities and equity 88,300). We will use the receivables, inventory and payables in [Section 2.3](../working-capital/).
 
+::: details Accounting terms you need (from the course glossary)
+| Term | Meaning | Role in free cash flow |
+|---|---|---|
+| Gross margin | Revenue − COGS | Step towards EBITDA |
+| COGS | Direct cost of goods **sold** (not of goods still in inventory) | Operating expense |
+| SG&A, R&D | Selling, general & administrative costs; research and development (expensed when incurred) | Operating expenses |
+| Operating income (EBIT) | Gross margin − SG&A − Depreciation − R&D | \((1-\tau)EBIT + Dep\) |
+| EBT | Operating income − Interest expense | Taxes are assessed on it |
+| Net income | EBT − Taxes | ≠ FCF: ignores CapEx, includes non-cash depreciation, accrual timing |
+| Depreciation / amortization | Non-cash allocation of the cost of tangible / intangible assets (e.g. streaming rights, patents) over their useful life | Only cash effect: tax shield \(\tau \times Dep\) |
+| CapEx | Cash spent to buy or upgrade long-lived assets (raises PP&E) | Subtracted in full when paid |
+| PP&E | Property, plant & equipment at cost minus accumulated depreciation (book value) | Book value matters for salvage taxes |
+| Goodwill | Acquisition price above the fair value of identifiable net assets; not amortized | Not a project cash flow |
+| Deferred revenue | Cash received before delivery (a liability) | Lowers working capital |
+| Interest expense | Cost of debt financing | **Not** subtracted (unlevered FCF) |
+:::
+
 The third statement, the cash-flow statement, reports cash movements, including capital expenditures. But, as the lecture warns, it does **not** report free cash flows as finance defines them, so we build those ourselves.
 
 <div data-q="capital-budgeting-free-cash-flow-18"></div>

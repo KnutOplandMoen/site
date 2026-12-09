@@ -1,0 +1,119 @@
+- front: 'The three NPV investment criteria'
+  back: |
+    Single project: take it if NPV > 0. Independent projects: take **all** with NPV > 0. Mutually exclusive projects:
+    take the one with the **highest positive** NPV.
+- front: 'The "with-versus-without" principle'
+  back: |
+    A cash flow belongs in the project analysis if and only if it differs between the firm's future *with* the project and
+    *without* it.
+- front: 'Sunk cost: include or exclude?'
+  back: |
+    Exclude: "bygones are bygones". Money already spent (past R&D, a feasibility study) is the same whatever you decide now.
+- front: 'Opportunity cost of an asset the firm already owns'
+  back: |
+    Include the value of its best alternative use (forgone rent or after-tax sale price), even if the asset was paid for
+    long ago.
+- front: 'Cannibalization'
+  back: |
+    A negative side effect: lost profit on the firm's existing products caused by the new one. It is incremental, so include
+    it. (In Turbo-Widgets, including it turns the NPV negative.)
+- front: 'Allocated overhead'
+  back: |
+    Exclude it unless total overhead actually rises because of the project. Allocating an unchanged cost does not make it
+    incremental.
+- front: 'Why are interest payments not subtracted from project cash flows?'
+  back: |
+    Financing costs are captured by the discount rate; subtracting interest too would double-count it. Free cash flows are
+    unlevered.
+- front: 'EBITDA and EBIT'
+  back: |
+    \(EBITDA = \text{Revenues} - \text{Operating expenses}\) (excluding depreciation); \(EBIT = EBITDA - Depreciation\).
+- front: 'Free cash flow formula (both forms)'
+  back: |
+    \( CF = (1-\tau)EBITDA + \tau\,Dep - CapEx - \Delta WC = (1-\tau)EBIT + Dep - CapEx - \Delta WC \)
+- front: 'Depreciation tax shield'
+  back: |
+    \(\tau \times Dep\) per year of the **tax** depreciation life. Depreciation is not cash, but it lowers taxes.
+- front: 'Straight-line depreciation'
+  back: |
+    \((\text{Cost} - \text{Salvage value})/n\) per year; book value after \(k\) years \(= \text{Cost} - k \times Dep\).
+- front: 'Why do accountants depreciate capex instead of expensing it?'
+  back: |
+    Earnings aim to measure profitability over time; a large investment is not a sign of poor performance, so its cost is
+    spread over the asset's life.
+- front: 'Why must the analyst still care about depreciation?'
+  back: |
+    (1) It is not a cash flow, so undo it (subtract CapEx when paid instead). (2) Taxes are based on accounting earnings, so
+    depreciation creates a tax shield.
+- front: 'Big-tech lesson (L3 s.10)'
+  back: |
+    Record EBITDA can coexist with negative cash flow when CapEx (e.g. the AI build-out) far exceeds depreciation:
+    \(0.8\,EBITDA + 0.2\,D\&A - CapEx < 0\).
+- front: 'Working capital (course definition)'
+  back: |
+    \(WC = \text{Inventory} + AR - AP\). Only **changes** matter: an increase traps cash (outflow), a decrease releases it.
+- front: 'Effect on FCF: AR up, inventory up, AP up'
+  back: |
+    AR ↑ → FCF ↓. Inventory ↑ → FCF ↓. AP ↑ → FCF ↑ (supplier financing).
+- front: 'Sweater example in one line'
+  back: |
+    Buy inventory for 30 now, sell over two quarters: profits 0, 12, 12 vs cash flows −30, 27, 27. Same total (24),
+    different timing.
+- front: 'Negative working capital (Tottenham)'
+  back: |
+    Customers prepay (WC = −58% of revenue), so revenue growth makes \(\Delta WC < 0\) and **releases** cash.
+- front: 'Working capital in finite vs perpetual projects'
+  back: |
+    Finite: invest at start, recover (untaxed) at the end. Perpetual: invested once, never recovered.
+- front: 'After-tax salvage value'
+  back: |
+    \(S - \tau(S - BV)\). Sold at book value: no tax. Fully depreciated: keep \(S(1-\tau)\). Sold below BV: tax saving.
+- front: 'Tax life vs economic life'
+  back: |
+    The tax (useful) life sets the depreciation and tax-shield years; the economic life sets the operating cash flows.
+    Turbo-Widgets: 10 vs 15 years.
+- front: 'Turbo-Widgets result'
+  back: |
+    CFs: −2,250; 282.95 (yrs 1–10); 240.95 (yrs 11–14); 530.45 (yr 15). NPV ≈ −$89.9k at 10%, IRR 9.30%, so reject.
+    Ignoring cannibalization would give +$30.2k.
+- front: 'LQ 2.2 vans pilot'
+  back: |
+    CFs −160, 47.9, 47.9, 87.9 ($k); NPV at 9% = −7.86, so decline. The sale at book value is not taxed.
+- front: 'Exam traps in the 25-point cash-flow table'
+  back: |
+    Sunk costs in the text; taxing an already after-tax salvage; WC level vs change and its recovery; tax shield beyond the
+    tax life; terminal value at the wrong date; no recommendation.
+- front: 'Definition of IRR'
+  back: |
+    The discount rate that makes NPV = 0. Accept if IRR > hurdle rate.
+- front: 'When does IRR agree with NPV?'
+  back: |
+    Outflow only at t = 0, a single project, the same cost of capital in all periods, and threshold = discount rate.
+- front: 'Four shortcomings of IRR'
+  back: |
+    (1) It may not exist; (2) there may be several IRRs; (3) it ignores project scale; (4) it ignores different horizons.
+- front: 'Mutually exclusive projects: IRR 15% vs 12%, r = 10%. Choose the 15%?'
+  back: |
+    Not necessarily: IRR ignores scale. The 12% project may have the higher NPV. Compare NPVs (or the IRR of incremental flows).
+- front: 'Borrowing-type cash flows (inflow first)'
+  back: |
+    NPV rises with r; accept only if IRR < r. Example: +1,000 now, −1,150 next year (IRR 15%) at r = 10% has NPV −45.5.
+- front: 'The good use of IRR'
+  back: |
+    A breakeven discount rate: the gap between IRR and r shows how sensitive the decision is to the discount rate.
+- front: 'Payback period and its flaws'
+  back: |
+    Minimum k with \(\sum_{t\le k} CF_t \ge I_0\). Ignores the time value of money and all cash flows after k; the cutoff is arbitrary.
+- front: 'Discounted payback'
+  back: |
+    Minimum k with \(\sum_{t\le k} CF_t/(1+r)^t \ge I_0\). Fixes time value but still ignores cash flows after k.
+- front: 'Profitability index'
+  back: |
+    \(PI = PV(CF_1..CF_T)/I_0\); accept if > 1 (same as NPV for one project). Ignores scale when ranking projects.
+- front: 'Firms'' hurdle rates (Gormsen & Huber)'
+  back: |
+    About 15–20% on average in conference calls, far above typical costs of capital, so firms reject some positive-NPV
+    projects.
+- front: 'Three key issues before trusting an NPV (L3 s.46)'
+  back: |
+    Competitive response; capital rationing; a believable source of positive NPV (short- or long-run competitive advantage).

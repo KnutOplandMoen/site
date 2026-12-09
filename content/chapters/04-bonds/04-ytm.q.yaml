@@ -39,7 +39,8 @@
   tol: 0.02
   solution: |
     Solve \(103.50 = \dfrac{8}{1+y} + \dfrac{108}{(1+y)^2}\). With \(x = 1/(1+y)\): \(108x^2 + 8x - 103.50 = 0\), so
-    \[ x = \frac{-8 + \sqrt{64 + 4(108)(103.50)}}{216} = \frac{-8 + 211.60}{216} = 0.942608 \;\Rightarrow\; y = \frac{1}{0.942608} - 1 = 6.09\% \]
+    \[ x = \frac{-8 + \sqrt{64 + 4(108)(103.50)}}{216} = \frac{-8 + 211.60}{216} = 0.942608 \]
+    \[ y = \frac{1}{0.942608} - 1 = 6.09\% \]
     Check: \(8/1.0609 + 108/1.0609^2 = 7.54 + 95.96 = 103.50\). ✓ (Coupon 8% > YTM 6.09%: premium bond.)
   source: 'Method of L5 s.26'
   tags: [ytm]
@@ -209,7 +210,8 @@
       tol: 0.02
       solution: |
         Bootstrap from B's **price**:
-        \[ 99.624 = 4(0.966184) + 104P_2 \Rightarrow P_2 = \frac{99.624 - 3.8647}{104} = 0.920762 \Rightarrow r_{0,2} = (1/0.920762)^{1/2} - 1 = 4.21\% \]
+        \[ 99.624 = 4(0.966184) + 104P_2 \Rightarrow P_2 = \frac{99.624 - 3.8647}{104} = 0.920762 \]
+        \[ r_{0,2} = (1/0.920762)^{1/2} - 1 = 4.21\% \]
     - type: numeric
       difficulty: 3
       prompt: 'What is the 3-year spot rate \(r_{0,3}\)? Percent, two decimals.'

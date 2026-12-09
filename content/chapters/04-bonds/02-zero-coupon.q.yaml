@@ -147,7 +147,8 @@
       tol: 0.05
       solution: |
         Discount each cash flow with its own discount factor (price per $1):
-        \[ \NPV = -500 + 180(0.9820) + 220(0.9560) + 250(0.9210) = -500 + 176.76 + 210.32 + 230.25 = +\$117.33\text{m} \]
+        \[ \NPV = -500 + 180(0.9820) + 220(0.9560) + 250(0.9210) \]
+        \[ = -500 + 176.76 + 210.32 + 230.25 = +\$117.33\text{m} \]
         Using the rates instead, \(180/1.01833 + 220/1.02275^2 + 250/1.02781^3\), gives the same result.
   source: 'Variant of Problem Set 2, Problem 1'
   tags: [spot-rates, npv]
