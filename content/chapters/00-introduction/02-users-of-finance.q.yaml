@@ -35,19 +35,29 @@
 - id: introduction-users-of-finance-03
   type: multi
   difficulty: 2
-  prompt: 'Which of the following are functions of financial markets and institutions? Select all that apply.'
+  prompt: |
+    The midterm review describes how the course is organized (L8 s.18 and s.38). Which of the following statements
+    match that description? Select all that apply.
   choices:
-    - Channel savings from households to firms that want to invest
-    - Pool and share risks among many investors
-    - Aggregate the information and preferences of many participants into prices
-    - Guarantee that every investment earns a positive return
-    - Eliminate all risk from the economy
+    - The course first values projects (NPV, capital budgeting) and then turns to how to finance them (stocks, bonds, start-ups, capital structure).
+    - In the raising-capital unit, stocks and bonds are viewed largely from the issuer's perspective; the investor's risk/return view comes later.
+    - The third unit, risk management, covers portfolio choice, diversification, risk and return, options and hedging, and where discount rates come from.
+    - Capital structure belongs to the valuation unit, together with NPV and capital budgeting.
+    - The four principles of the intro lecture are used only in the first unit.
   answer: [0, 1, 2]
   solution: |
-    Markets and institutions intermediate across time (savings to investment), pool and reallocate risk
-    (diversification, insurance, hedging) and discover prices. They **cannot** guarantee positive returns or make
-    risk disappear. They move risk to those most willing to bear it, at a price (the risk premium).
-  tags: [users, markets]
+    Correct:
+    - L8 s.18: "previous units covered how to value projects (NPV) … now turn to how to finance these projects".
+    - L8 s.18: the securities are considered "largely from the issuer's perspective"; the risk/return trade-off and
+      portfolios "will come later".
+    - L8 s.38: the third unit is risk management (portfolio choice, diversification, risk and return, options and
+      hedging, "and ultimately where discount rates come from").
+
+    Wrong:
+    - Capital structure is part of **raising capital** (with stocks, bonds and financing a start-up), not valuation.
+    - L8 s.38 says the intro lecture "contains principles that show up in all these units".
+  source: 'L8 s.18, s.38'
+  tags: [users, course-map]
 
 - id: introduction-users-of-finance-04
   type: numeric
@@ -182,7 +192,8 @@
   answer: 2
   solution: |
     Choosing a mix of risky and riskless assets is a **portfolio choice** problem: the trade-off between expected
-    return and risk, diversification, and the capital allocation line. That is Part C
+    return and risk, diversification, and the capital market line (the line from the risk-free rate through the
+    tangency portfolio). That is Part C
     ([Portfolios](/ch/portfolios/)). Part B looks at stocks and bonds largely from the issuer's perspective.
   source: 'L8 s.18, s.38'
   tags: [users, course-map]
@@ -192,18 +203,19 @@
   difficulty: 2
   prompt: |
     The syllabus lists "incentives for crowdsourcing and collaboration" among the fundamental principles of
-    finance. Explain in 3–5 sentences how a competitive stock market "crowdsources" the value of a company, and why
-    this matters for the no-arbitrage principle.
+    finance. The course illustrates it in two places: L1 s.21 says interest rates "should reflect 'consensus' average
+    discount rate of individuals", and the final review recalls DARPA's red-balloon challenge (L20 s.6). In 3–5
+    sentences, explain what each example shows, and why it lets a manager use the market rate to discount.
   solution: |
-    - Each investor has partial information and their own patience and risk aversion. They buy when they think the
-      price is too low and sell when they think it is too high.
-    - The equilibrium price aggregates all of these views. It is a consensus value that no single participant
-      could compute alone (the lecture makes the same point for interest rates as a "consensus discount rate").
-    - Anyone who spots a mispricing has an **incentive** to trade on it, and their trading moves the price toward
-      the correct value. With many competing traders, riskless profit opportunities disappear quickly, which is
-      why "arbitrage opportunities are close to nonexistent in the data" (L8 s.8).
-    - So managers and households can use market prices and rates as reliable inputs (e.g. as discount rates).
-  source: 'L1 s.21; L8 s.8'
+    - **Consensus rate (L1 s.21):** patient savers lend and impatient borrowers (and investing firms) borrow. The
+      market rate settles where the two sides balance, so it pools the time preferences of many people into one
+      rate. An individual's own rate may differ, a subtlety the lecture "will often ignore".
+    - **Red balloons (L20 s.6):** the information needed (where the 10 balloons are) is scattered across many
+      strangers. A team can win only by giving many people an **incentive** to search and to report to it.
+    - **Why use the market rate:** it is the rate at which anyone can actually borrow or lend, so it is the
+      opportunity cost of money. Competition among many participants also makes arbitrage "close to nonexistent in
+      the data" (L8 s.8), so market rates can be taken as given.
+  source: 'L1 s.21; L20 s.6; L8 s.8'
   tags: [crowdsourcing, no-arbitrage]
 
 - id: introduction-users-of-finance-12
@@ -273,8 +285,9 @@
   solution: |
     Nobody can cover a whole country in two days, yet thousands of people pass each balloon. The information exists,
     but it is spread across strangers with no reason to look or to share it. The problem is to create **incentives**
-    so that many people search (crowdsourcing) and pass what they find to one team (collaboration), just as market
-    prices pull together information that no single trader has.
+    so that many people search (crowdsourcing) and pass what they find to one team (collaboration). In the same
+    spirit, a market interest rate pools the time preferences of many savers and borrowers into one "consensus"
+    rate (L1 s.21).
 
     "A single team could do it alone" misses the point: the time limit and the size of the country make that
     impossible. Discounting the prize is time value, not crowdsourcing. No arbitrage is about prices of identical

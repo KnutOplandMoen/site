@@ -128,6 +128,9 @@ is exactly $100.
 - **Coupon rate = YTM** ⇒ price **= face value** (the bond trades **at par**).
 - **Coupon rate > YTM** ⇒ price **> face value** (**premium** bond).
 - **Coupon rate < YTM** ⇒ price **< face value** (**discount** bond).
+
+*Derived (not stated on the slides):* this follows in one step from the YTM formula, as the next paragraph shows.
+The slides' examples display it (L5 s.26: 6% coupon at a 5.97% YTM, price 100.05).
 :::
 
 **Why?** If the market requires a return of \(y\) per year and the bond pays exactly \(y \times F\) each year plus \(F\) at
@@ -221,5 +224,5 @@ work.
   the dates that carry most of the value.
 - Price given YTM: \(P = \frac{C}{y}[1 - (1+y)^{-T}] + F/(1+y)^T\). YTM given price: quadratic (2 periods) or trial and error.
 - **Prices move inversely with yields**; long bonds move more.
-- Coupon = YTM ⇒ par; coupon > YTM ⇒ premium; coupon < YTM ⇒ discount.
+- Coupon = YTM ⇒ par; coupon > YTM ⇒ premium; coupon < YTM ⇒ discount (derived from the YTM formula).
 :::

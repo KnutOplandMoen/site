@@ -246,17 +246,18 @@ questions:
         points: 10
         difficulty: 2
         prompt: |
-          The syllabus lists "incentives for crowdsourcing and collaboration" as a principle of finance. Give **one**
-          example of how market prices crowdsource information, and **one** example of a financial contract that
-          aligns the incentives of two parties who collaborate. (3–5 sentences.)
+          The syllabus lists "incentives for crowdsourcing and collaboration" as a principle of finance. Explain
+          **one** of the course's two crowdsourcing examples (what L1 s.21 says interest rates reflect, or DARPA's
+          red-balloon challenge, L20 s.6), and give **one** example of a financial contract that aligns the
+          incentives of two parties who collaborate. (3–5 sentences.)
         solution: |
           Credit for:
-          - **Crowdsourcing (5 pts):** market prices (interest rates, stock prices) aggregate the information and
-            preferences of many participants. Interest rates reflect a "consensus" discount rate of savers and
-            borrowers (L1 s.21). Traders who spot a mispricing profit by trading on it, which pushes the price toward
-            the right value and makes arbitrage nearly nonexistent. The course's red-balloon example (L20 s.6) also earns
-            credit if it is explained: the information is scattered across many people, and a team wins only by giving
-            them a reason to search and report.
+          - **Crowdsourcing (5 pts), either example:**
+            - Interest rates "should reflect 'consensus' average discount rate of individuals" (L1 s.21): patient
+              savers lend, impatient borrowers borrow, and the rate settles where the two sides balance, so it pools
+              many people's time preferences. That is why we discount at the market rate.
+            - The red-balloon challenge (L20 s.6): the information is scattered across many strangers, and a team
+              wins only by giving them a reason to search and to report.
           - **Incentives (5 pts):** any well-explained example. VC **staged financing** gives the VC the option to stop
             and keeps the founder working toward milestones. **Convertible preferred** stock protects the VC in bad
             outcomes while sharing upside. **Covenants** protect lenders against risk shifting. Equity shares give

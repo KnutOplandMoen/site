@@ -187,11 +187,12 @@
   answer: 1
   solution: |
     Slopes −1, 0, +1 with the payoff 0 between the strikes. The −1 on the far left must come from a long put at
-    \(K_1\) (+1 kink there). The +1 kink at \(K_2\) is a long call. Together: a **long strangle**. "Call at \(K_1\),
+    \(K_1\) (+1 kink there). The +1 kink at \(K_2\) is a long call. Together: long put \(K_1\) + long call \(K_2\)
+    (textbooks call this a strangle; you only need the positions). "Call at \(K_1\),
     put at \(K_2\)" gives a positive flat bottom of \(K_2 - K_1\) between the strikes (check \(S_T\) between them:
     both options are in the money). "Buy a call at \(K_1\), sell a call at \(K_2\)" is a bull spread.
   source: 'LQ 9.1 diagram (a) style'
-  tags: [diagram, strangle]
+  tags: [diagram, volatility-bet]
 
 - id: options-speculative-strategies-09
   type: mcq
@@ -268,7 +269,7 @@
     The call expires worthless; the put is exercised against the trader: payoff \(-(18{,}500 - 16{,}000) = -2{,}500\).
     Profit \(= 900 - 2{,}500 = -1{,}600\) points. This is the Leeson / Kobe scenario: small premiums, huge losses on a
     large move.
-  source: 'Like L17 s.4–6, 36 (Leeson)'
+  source: 'Like L17 s.2–3, 36 (Leeson)'
   tags: [straddle, leeson]
 
 - id: options-speculative-strategies-14
@@ -281,12 +282,12 @@
     - 'Short straddle at 100'
     - 'Long straddle at 100'
     - 'Long call butterfly with strikes 90/100/110'
-    - 'Long strangle with strikes 90/110'
+    - 'Long put with strike 90 plus long call with strike 110'
   answer: [0, 2]
   solution: |
     Bets on **calm markets** peak at the middle: the **short straddle** (keeps both premiums) and the **long
-    butterfly** (tent peaking at 100). Long straddles and strangles are volatility bets and have their *worst* outcome
-    at an unchanged price.
+    butterfly** (tent peaking at 100). The long straddle and the long 90-put + long 110-call are volatility bets (payoff
+    rises as the price moves away from 100) and have their *worst* outcome at an unchanged price.
   tags: [views, straddle, butterfly]
 
 - id: options-speculative-strategies-15
@@ -299,9 +300,9 @@
   unit: '$'
   tol: 0.01
   solution: |
-    Long strangle, total cost \(4.50\). Below 45 the payoff is \(45 - S_T\); break-even \(45 - 4.50 = \$40.50\).
+    Long put 45 + long call 55, total cost \(4.50\). Below 45 the payoff is \(45 - S_T\); break-even \(45 - 4.50 = \$40.50\).
     (Upper: \(55 + 4.50 = 59.50\).)
-  tags: [strangle, break-even]
+  tags: [volatility-bet, break-even]
 
 - id: options-speculative-strategies-16
   type: mcq
@@ -409,12 +410,14 @@
   type: tf
   difficulty: 1
   prompt: |
-    For both a long straddle and a long strangle, the maximum possible loss equals the total premium paid.
+    Consider two positions: (i) a long call and a long put, both with strike \(K\) (a long straddle), and (ii) a long
+    put with strike \(K_1\) plus a long call with strike \(K_2 > K_1\). For both, the maximum possible loss equals the
+    total premium paid.
   answer: true
   solution: |
     True. Both payoffs are never negative (they are sums of long options), so the worst profit is \(0 - \)premium:
-    at \(S_T = K\) for the straddle, and anywhere between \(K_1\) and \(K_2\) for the strangle.
-  tags: [straddle, strangle]
+    at \(S_T = K\) for position (i), and anywhere between \(K_1\) and \(K_2\) for position (ii).
+  tags: [straddle, volatility-bet]
 
 - id: options-speculative-strategies-21
   type: group
@@ -566,7 +569,7 @@
         \((18{,}000 - S_T) \times 10 \times 5{,}000 > 150\text{M} \iff 18{,}000 - S_T > 3{,}000 \iff S_T < 15{,}000\),
         a fall of about 21% from the strike. (By symmetry, a rise above 23,000 would do the same.) This is the Leeson
         story: small premiums, a loss that can exceed the bank's capital.
-  source: 'Like L17 s.4–6, 36 (Leeson / Barings)'
+  source: 'Like L17 s.2–3, 36 (Leeson / Barings)'
   tags: [straddle, leeson]
 
 - id: options-speculative-strategies-25

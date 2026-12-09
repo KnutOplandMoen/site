@@ -102,12 +102,12 @@
   type: tf
   difficulty: 2
   prompt: |
-    **True or false?** Since most individual US stocks earn less than T-bills over their lifetime, a diversified portfolio of all
-    US stocks must also have earned less than T-bills historically.
+    **True or false?** Since most individual US stocks are eventually wiped out (Bessembinder, L10 s.17), a diversified portfolio of
+    all US stocks must also have earned less than T-bills historically.
   answer: false
   solution: |
-    **False.** The distribution of individual-stock returns is extremely right-skewed. A small number of huge winners
-    generate most of the market's gains, so the **average** (what a diversified holder earns) is far above the **typical** (median
+    **False.** The distribution of individual-stock returns is extremely right-skewed (the s.17 histogram's long right tail). The
+    few huge winners pull the **average** (what a diversified holder earns) far above the **typical** (median
     or modal) stock. The market portfolio has beaten T-bills (about 11.7% vs 3.3% per year since 1926, L10 s.33). Diversification
     guarantees that you own those few winners.
   source: 'L10 s.17, s.33'
@@ -413,8 +413,8 @@
   type: mcq
   difficulty: 2
   prompt: |
-    Most individual US stocks underperform T-bills over their lifetime, yet the US stock market as a whole beat T-bills by about
-    8 percentage points per year since 1926. What reconciles these facts?
+    Over a long enough window most individual US stocks are wiped out (Bessembinder, L10 s.17), yet the US stock market as a whole
+    beat T-bills by about 8 percentage points per year since 1926 (L10 s.33). What reconciles these facts?
   choices:
     - 'Stocks that underperform are removed from the index before they lose money.'
     - 'The distribution of individual-stock returns is extremely right-skewed: a few huge winners lift the average far above the typical stock.'

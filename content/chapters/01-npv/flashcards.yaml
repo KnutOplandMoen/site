@@ -4,7 +4,7 @@
     \((1+r)\) next period.
 - front: 'Four names for the discount rate used interchangeably in the course'
   back: |
-    Discount rate, expected rate of return, required rate of return, cost of capital (L1 s.20).
+    Discount rate, expected rate of return, required rate of return, cost of capital (L1 s.19).
 - front: 'Discount rate for an uncertain cash flow'
   back: |
     Risk-free rate + risk premium. A good start is the average return on assets of similar risk (L1 s.34–35).
@@ -30,12 +30,13 @@
 - front: 'Manhattan: $24 in 1626 after 400 years at 6% and 7%'
   back: |
     $318 billion vs $13.6 trillion, a ~43× difference from one percentage point (L1 s.43).
-- front: 'APR → EAR'
+- front: 'Rate per period from an APR'
+  back: |
+    APR ÷ periods per year. "6% APR compounded monthly" charges 0.5% per month (L1 s.60). Discount monthly cash flows
+    at that rate, with \(T\) in months.
+- front: 'APR → EAR (L1 s.66; lower priority)'
   back: |
     \(\text{EAR} = (1 + \text{APR}/m)^m - 1\). E.g. 4.129% APR monthly gives 4.208%. 10% APR semiannual gives 10.25%.
-- front: 'Monthly rate from a 6% EAR?'
-  back: |
-    \(1.06^{1/12} - 1 = 0.4868\%\), not 0.5%. Divide an APR by 12, never an EAR.
 - front: 'E-bike T/F (S25 Q1d): 15% APR monthly vs 16% EAR — which is cheaper?'
   back: |
     The 16% EAR loan. \((1 + 0.15/12)^{12} - 1 = 16.08\% > 16\%\).
@@ -94,13 +95,14 @@
   back: |
     The rate at which the PV of the payment difference equals the difference in down payments. Above it, prefer paying
     later. Below it, prefer paying up front.
-- front: 'Fisher relation'
+- front: 'Real vs nominal returns (L6 s.38; the "Fisher relation")'
   back: |
     \(1 + r_{real} = (1 + r_{nom})/(1 + i)\); \(r_{real} \approx r_{nom} - i\). Whopper: +5% nominal with 10% inflation
     = −4.5% real.
 - front: 'Consistency rule'
   back: |
-    Nominal cash flows at nominal rates, real cash flows at real rates. Both give the same PV. Never mix.
+    Nominal cash flows at nominal rates, real cash flows at real rates. Both give the same PV. Never mix. (Derived
+    from the L6 s.38 relation; the slides do not state it as a rule.)
 - front: 'Elena (S26 Q2): $2M at t = 30, deposits +5%, r = 10%'
   back: |
     First deposit ≈ $7,618. Real value at 2% inflation ≈ $1.104M. Keeping it at 4% inflation needs

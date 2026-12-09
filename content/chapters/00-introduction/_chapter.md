@@ -10,7 +10,7 @@ objectives:
   - 'Explain how "larger, safer, sooner" maps onto the cash flows, the discount rate and the timing in the NPV formula.'
   - 'Explain why no arbitrage implies that values add up, so a complicated cash-flow stream can be split into simple pieces and valued piece by piece.'
   - 'Describe the financial problems of households, businesses and financial markets/institutions, and say which part of the course addresses each.'
-  - 'Explain how markets aggregate many people''s information and preferences (crowdsourcing) and why contracts must align incentives.'
+  - 'Explain the course''s crowdsourcing idea (interest rates as a "consensus" discount rate, L1 s.21; DARPA''s red balloons, L20 s.6) and why contracts must align incentives.'
 ---
 Finance answers one question over and over: **what is a stream of future cash flows worth today, and what should
 we therefore do?** A family deciding whether to refinance its mortgage, a startup founder deciding how much of the
@@ -38,8 +38,8 @@ well". That is why this short chapter is worth your time even this late in the s
    choice problems, what it implies, and where it comes back later (NPV, CAPM, bond replication, forwards, options,
    Modigliani–Miller).
 2. [Who uses finance, and for what](/ch/introduction/users-of-finance/) — households, businesses, and financial
-   markets and institutions. How markets crowdsource information and why contracts must align incentives (the
-   course's DARPA red-balloon example). A map of the whole course from the user's point of view.
+   markets and institutions. What the course means by crowdsourcing (the "consensus" interest rate and the DARPA
+   red-balloon example) and why contracts must align incentives. A map of the whole course from the user's point of view.
 
 **How this shows up on the exam.** No past exam tests the principles on their own, but they are the *explanations*
 behind many True/False items. "It depends on the discount rate" (time value), "the riskier project deserves a higher

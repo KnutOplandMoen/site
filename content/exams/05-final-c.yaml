@@ -2,7 +2,7 @@ title: 'Practice Final C'
 kind: final
 minutes: 180
 covers: 'Cumulative · ~70% second half'
-description: 'The hardest of the three finals: a Buffett-style deal (FCF, pure-play betas, WACC, rating check, discounted loan), CML with shorting, regression output and Fama–French, an airline hedge, butterflies and Black-Scholes, plus spot rates and IRR vs NPV.'
+description: 'The hardest of the three finals: a Buffett-style deal (FCF, pure-play betas, WACC, rating check, discounted loan), WACC vs the all-equity NPV plus the tax shield, regression output and Fama–French, an airline hedge, butterflies and Black-Scholes, plus spot rates and IRR vs NPV.'
 instructions: |
   Closed book. Two double-sided formula sheets and a calculator are allowed. **150 points, 180 minutes.**
   Show your work: numbers without reasoning earn little credit. For True/False items the explanation is what earns the
@@ -15,7 +15,7 @@ instructions: |
   | \(N(x)\) for the 3-month, $50-strike option in Question 8 | 0.5563 |
   | \(N(x - \sigma\sqrt{T})\) for the same option | 0.4967 |
   | \(e^{-0.04 \times 0.25} = e^{-0.01}\) | 0.99005 |
-  | \(1.055^{10}\) | 1.7081 |
+  | \(1.11^{5}\) | 1.6851 |
 
   Suggested time: about 1.2 minutes per point. Do not get stuck on one part: later parts often only need the
   *method*, so state any number you could not compute and carry on.
@@ -51,9 +51,9 @@ questions:
           depreciation deducted is $300K either way."**
         answer: false
         solution: |
-          **False.** Depreciation matters only through its tax shield \(\tau_c \times Dep\). The undiscounted total
-          shield is the same (\(\tau_c \times 300\)), but the 3-year schedule delivers it **sooner**, so its PV is
-          higher and the NPV rises. With \(\tau_c = 25\%\) and \(r = 10\%\): 3 years gives
+          **False.** Depreciation matters only through its tax shield \(\tau \times Dep\). The undiscounted total
+          shield is the same (\(\tau \times 300\)), but the 3-year schedule delivers it **sooner**, so its PV is
+          higher and the NPV rises. With \(\tau = 25\%\) and \(r = 10\%\): 3 years gives
           \(25 \times 2.4869 = \$62.17\)K; 5 years gives \(15 \times 3.7908 = \$56.86\)K. Faster depreciation adds
           about \$5.3K of NPV. (The cash flows from operations are unchanged; only the timing of taxes moves.)
         tags: [depreciation-tax-shield, capital-budgeting]
@@ -68,8 +68,8 @@ questions:
         answer: false
         solution: |
           **False.** 11.1% is the **promised** yield: it assumes the \$100 is paid in full. If there is any chance of
-          default, the expected payoff is below \$100 and the expected return is below the YTM. Example: a 4% default
-          probability with 50% recovery gives \(E[\text{payoff}] = 0.96 \times 100 + 0.04 \times 50 = 98\), so the
+          default, the expected payoff is below \$100 and the expected return is below the YTM. Example: a 2% probability of
+          default, in which the investor receives nothing, gives \(E[\text{payoff}] = 0.98 \times 100 = 98\), so the
           expected return is \(98/90 - 1 = 8.9\%\). The yield spread over Treasuries compensates partly for expected
           default losses and partly for (systematic) default risk.
         tags: [default-risk, ytm]
@@ -288,9 +288,10 @@ questions:
         points: 3
         difficulty: 3
         prompt: |
-          At what cost of capital would Harborview be indifferent between the two plans (equal NPVs)? Answer in
-          percent, two decimals. (Hint: the NPVs are equal exactly when the **incremental** cash flows of choosing S
-          instead of K have an NPV of zero; this again gives a quadratic in \(y = 1 + r\).)
+          What is the **incremental IRR** of choosing S instead of K, i.e. the cost of capital at which Harborview would
+          be indifferent between the two plans (equal NPVs)? Answer in percent, two decimals. (Hint: the NPVs are equal
+          exactly when the incremental cash flows S − K have an NPV of zero; this again gives a quadratic in
+          \(y = 1 + r\).)
         answer: 10.61
         unit: '%'
         tol: 0.05
@@ -298,8 +299,8 @@ questions:
           Equal NPVs means the **incremental** cash flows S − K have zero NPV: \(-600,\ -150,\ +900\).
           \[ -600 - \frac{150}{y} + \frac{900}{y^2} = 0 \Rightarrow 600y^2 + 150y - 900 = 0 \Rightarrow 4y^2 + y - 6 = 0 \]
           \[ y = \frac{-1 + \sqrt{1 + 96}}{8} = \frac{-1 + 9.849}{8} = 1.1061 \]
-          The crossover rate is **10.61%**. Below it, S has the higher NPV; above it, K does.
-        tags: [irr, crossover, mutually-exclusive]
+          The incremental IRR is **10.61%**. Below it, S has the higher NPV; above it, K does.
+        tags: [irr, incremental-irr, mutually-exclusive]
       - id: px-final-c-03-e
         type: open
         points: 4
@@ -317,7 +318,7 @@ questions:
             PI\(_S\) = 1,124.83/1,000 = 1.12 for the same reason.
           - "IRR needs no discount rate" is false in practice: you still need the cost of capital as the hurdle, and
             the ranking flips at 10.61%, so the choice depends on \(r\) anyway.
-          - **At 12%** (above the crossover) K wins: \(NPV_K = 67.16\) vs \(NPV_S = 50.70\). Both remain positive.
+          - **At 12%** (above the 10.61% incremental IRR) K wins: \(NPV_K = 67.16\) vs \(NPV_S = 50.70\). Both remain positive.
           - The 50 zoning study is sunk and irrelevant to the choice.
         tags: [irr, npv-rule, mutually-exclusive, profitability-index]
 
@@ -476,17 +477,18 @@ questions:
         points: 3
         difficulty: 3
         prompt: |
-          The loan: Hollis lends Meridian **$300M face** for 5 years at a **10% coupon (APR) paid semiannually**, issued
-          at a **10% discount to face** (Meridian receives $270M). Meridian's existing debt is rated CCC, and comparable
-          CCC loans yield 11% (APR, semiannual compounding). What is the NPV of the loan to Hollis?
-        answer: 18.69
+          The loan: Hollis lends Meridian **$300M face** for 5 years at a **10% coupon paid once a year**, issued at a
+          **10% discount to face** (Meridian receives $270M). Meridian's existing debt is rated CCC, and comparable
+          CCC loans yield **11%** (annual compounding). What is the NPV of the loan to Hollis?
+        answer: 18.91
         unit: '$M'
         tol: '1%'
         solution: |
-          Semiannual coupon \(= 0.10/2 \times 300 = 15\) for 10 periods; discount at \(11\%/2 = 5.5\%\) per period:
-          \[ PV = 15 \times \frac{1 - 1.055^{-10}}{0.055} + \frac{300}{1.055^{10}} = 15 \times 7.5376 + \frac{300}{1.7081} = 113.06 + 175.63 = 288.69. \]
-          \(NPV = 288.69 - 270 = +18.69\). The coupon alone is **below** the market yield (the loan is worth less than
-          face), but the 10% original-issue discount more than compensates. Hollis effectively earns about a 12.8% APR.
+          Annual coupon \(= 0.10 \times 300 = 30\) for 5 years; discount at the 11% market yield:
+          \[ PV = 30 \times \frac{1 - 1.11^{-5}}{0.11} + \frac{300}{1.11^{5}} = 30 \times 3.6959 + \frac{300}{1.6851} = 110.88 + 178.04 = 288.91. \]
+          \(NPV = 288.91 - 270 = +18.91\). The coupon alone is **below** the market yield (the loan is worth less than
+          face), but the 10% original-issue discount more than compensates. Hollis effectively earns about 12.8% a year
+          (the yield at which the payments are worth \$270M).
         tags: [bond-pricing, loan-valuation, buffett-case]
       - id: px-final-c-04-i
         type: numeric
@@ -495,116 +497,125 @@ questions:
         prompt: |
           Hollis also receives penny warrants (strike $0.01) on 5 million Meridian shares, which trade at $2.40. What is
           the total NPV of the deal for Hollis (asset purchase + loan + warrants)?
-        answer: 46.30
+        answer: 46.51
         unit: '$M'
         tol: '1%'
         solution: |
           - Asset purchase: Hollis buys the division **without** *Capital City Daily*: \(195.65 - 20 = 175.65\),
             for 160, so NPV \(= +15.65\).
-          - Loan: \(+18.69\).
+          - Loan: \(+18.91\).
           - Warrants: \(5 \times (2.40 - 0.01) = 11.95\) (a deep in-the-money call is worth about the share price).
 
-          Total \(\approx 15.65 + 18.69 + 11.95 = \$46.3\)M. As in the case, most of the value comes from the
+          Total \(\approx 15.65 + 18.91 + 11.95 = \$46.5\)M. As in the case, most of the value comes from the
           **financing side** ("financial engineering"). The asset purchase is only mildly positive and hinges on the
           −3% decline assumption. Recommendation: Hollis should do the deal. Meridian accepts expensive financing and
           dilution, presumably to avoid a default.
         tags: [deal-npv, warrants, buffett-case]
 
-  # ------------------------------------------------------------------ Q5 CML and short selling
+  # ------------------------------------------------------------------ Q5 WACC vs r_A + PV(ITS) (Flower Farm style)
   - id: px-final-c-05
     type: group
     prompt: |
-      **Question 5 (14 points). Two funds, short selling and the CML.** Investors can borrow and lend at
-      \(r_f = 4\%\) and can sell short. Two risky funds are available:
+      **Question 5 (14 points). WACC, the all-equity NPV and the tax shield: Orchard Hill.** Orchard Hill Farms can buy
+      and plant an orchard for **\$150M** today. The orchard will produce an EBIT of **\$16M a year forever** (no
+      growth). There is no depreciation, no capital expenditure after today and no working capital, so free cash flow
+      is after-tax EBIT. The tax rate is \(\tau = 21\%\).
 
-      | Fund | Expected return | Volatility |
-      |---|---:|---:|
-      | X (global equity) | 13% | 20% |
-      | Y (real assets) | 7% | 12% |
-
-      The correlation between X and Y is 0.2. A Solver run shows that the tangency portfolio \(T\) is **60% X and 40%
-      Y**.
+      Orchard Hill will finance the project with **50% debt and 50% equity** (market values) and will keep this
+      \(D/V\) constant forever. Its debt costs \(r_D = 6\%\) and its equity holders require \(r_E = 11\%\) at this
+      leverage. Ignore costs of financial distress unless a part says otherwise.
     parts:
-      - id: px-final-c-05-a
+      - id: px-final-c-05-wacc
+        type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is the project''s after-tax WACC? Answer in percent, two decimals.'
+        answer: 7.87
+        unit: '%'
+        tol: 0.01
+        solution: |
+          \[ r_{WACC} = \tfrac{D}{V}(1-\tau)r_D + \tfrac{E}{V}r_E = 0.5 \times 0.79 \times 6\% + 0.5 \times 11\%
+             = 2.37\% + 5.50\% = 7.87\%. \]
+        tags: [wacc]
+      - id: px-final-c-05-npv-wacc
         type: numeric
         points: 3
         difficulty: 2
-        prompt: |
-          An aggressive investor puts 150% of her wealth in X, financed by **short selling** Y (−50%). What is the
-          volatility of her portfolio P? Answer in percent, two decimals.
-        answer: 29.39
+        prompt: 'What is the project''s NPV when its free cash flows are discounted at the WACC? Answer in $ millions, two decimals.'
+        answer: 10.61
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          \(FCF = (1-\tau)\,EBIT = 0.79 \times 16 = \$12.64\)M a year forever (all-equity free cash flow: interest is
+          **not** subtracted, because the tax benefit of debt is already in the WACC).
+          \[ V_L = \frac{12.64}{0.0787} = 160.61, \qquad NPV = -150 + 160.61 = +\$10.61\text{M}. \]
+          Subtracting interest from the cash flows as well would count the tax shield twice.
+        tags: [wacc, npv, perpetuity]
+      - id: px-final-c-05-ra
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the cost of capital of the orchard''s assets, \(r_A\) (the rate an all-equity investor would require)? Answer in percent.'
+        answer: 8.5
         unit: '%'
+        tol: 0.01
+        solution: |
+          \(r_A\) is the **pre-tax** weighted average of the returns on debt and equity:
+          \[ r_A = \tfrac{D}{V}r_D + \tfrac{E}{V}r_E = 0.5 \times 6\% + 0.5 \times 11\% = 8.5\%. \]
+          (Check with MM II: \(r_E = r_A + \tfrac{D}{E}(r_A - r_D) = 8.5\% + 1 \times 2.5\% = 11\%\). ✓) The WACC (7.87%)
+          is lower than \(r_A\) only because of the \((1-\tau)\) on the cost of debt.
+        tags: [asset-return, mm2]
+      - id: px-final-c-05-npv-ra
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What would the NPV be if the project were financed entirely with equity? Answer in $ millions, two decimals (negative if it destroys value).'
+        answer: -1.29
+        unit: '$M'
         tol: 0.05
         solution: |
-          \[ \sigma_P^2 = 1.5^2(0.20)^2 + (-0.5)^2(0.12)^2 + 2(1.5)(-0.5)(0.2)(0.20)(0.12) = 0.0900 + 0.0036 - 0.0072 = 0.0864 \]
-          \(\sigma_P = 29.39\%\). Its expected return is \(1.5 \times 13\% - 0.5 \times 7\% = 16\%\). The covariance
-          term is negative because she is short a positively correlated asset.
-        tags: [short-selling, portfolio-variance]
-      - id: px-final-c-05-b
-        type: numeric
-        points: 3
-        difficulty: 2
-        prompt: 'What is the Sharpe ratio of the tangency portfolio \(T\)? Answer to three decimals.'
-        answer: 0.479
-        tol: 0.003
-        solution: |
-          \(E[r_T] = 0.6 \times 13\% + 0.4 \times 7\% = 10.6\%\).
-          \(\sigma_T^2 = 0.36(0.04) + 0.16(0.0144) + 2(0.6)(0.4)(0.2)(0.20)(0.12) = 0.0144 + 0.002304 + 0.002304 = 0.019008\),
-          so \(\sigma_T = 13.79\%\).
-          \[ SR_T = \frac{10.6\% - 4\%}{13.79\%} = 0.479. \]
-          Compare: X alone 0.45, Y alone 0.25, portfolio P \((16 - 4)/29.39 = 0.408\). \(T\) beats them all, as the
-          tangency portfolio must.
-        tags: [sharpe-ratio, tangency]
-      - id: px-final-c-05-c
-        type: numeric
-        points: 3
-        difficulty: 2
-        prompt: |
-          A cautious investor has $800,000 and wants a portfolio volatility of 10%, using the best possible portfolio.
-          How many dollars should she invest in fund Y? Answer in dollars (nearest $100 is fine).
-        answer: 232103
-        unit: '$'
-        tol: 300
-        solution: |
-          She should be on the CML: weight in \(T\) \(= 10\%/13.787\% = 0.7253\), and 27.47% in T-bills.
-          Dollars in \(T = 0.7253 \times 800{,}000 = \$580{,}259\), of which 40% in Y:
-          \(0.4 \times 580{,}259 = \$232{,}103\). (X gets \$348,155 and T-bills \$219,741.)
-          Expected return \(= 4\% + 0.7253 \times 6.6\% = 8.79\%\).
-        tags: [cml, asset-allocation]
-      - id: px-final-c-05-d
+          All-equity: discount the same free cash flow at \(r_A\):
+          \[ V_U = \frac{12.64}{0.085} = 148.71, \qquad NPV = -150 + 148.71 = -\$1.29\text{M}. \]
+          The same orchard is a reject with equity financing and an accept with 50% debt: the difference must come from
+          a friction, here the tax deductibility of interest.
+        tags: [npv, all-equity, wacc]
+      - id: px-final-c-05-pvits
         type: numeric
         points: 3
         difficulty: 3
         prompt: |
-          The aggressive investor from part (a) wants the same 16% expected return but switches to the CML (holding
-          \(T\) and borrowing at 4%). What is her new portfolio volatility? Answer in percent, two decimals.
-        answer: 25.07
-        unit: '%'
-        tol: 0.06
+          Reconcile the two NPVs. Debt is 50% of the levered value \(V_L\) from part (b) and stays at that level. What is
+          the present value of the interest tax shields? Discount them at the rate the course uses when \(D/V\) is
+          constant. Answer in $ millions, two decimals.
+        answer: 11.90
+        unit: '$M'
+        tol: 0.1
         solution: |
-          Weight in \(T\): \(4\% + y(10.6\% - 4\%) = 16\% \Rightarrow y = 12/6.6 = 1.818\), i.e. she borrows 81.8% of
-          her wealth. \(\sigma = 1.818 \times 13.787\% = 25.07\%\). Check: \(4\% + 0.479 \times 25.07\% = 16\%\).
-          Same expected return as P with 4.3 points less volatility. Leverage through borrowing at \(r_f\) dominates
-          leverage through shorting Y, because it keeps the best Sharpe ratio.
-        tags: [cml, leverage, borrowing]
-      - id: px-final-c-05-e
-        type: mcq
+          \(D = 0.5 \times 160.61 = 80.30\). Annual interest tax shield \(= \tau\,r_D\,D = 0.21 \times 0.06 \times 80.30 = \$1.012\)M.
+          With constant \(D/V\), the debt (and its tax shields) moves with firm value, so the shields carry asset risk
+          and are discounted at \(r_A\):
+          \[ PV(\text{ITS}) = \frac{1.012}{0.085} = \$11.90\text{M}. \]
+          Check: \(V_U + PV(\text{ITS}) = 148.71 + 11.90 = 160.61 = V_L\) ✓, and the NPV gap
+          \(10.61 - (-1.29) = 11.90\) is exactly the value of the tax shields (MM with taxes, as in WG Flower Farm).
+          Discounting at \(r_D\) (\(1.012/0.06 = 16.87\)) would not reconcile: that is the fixed-debt case, beyond this
+          course.
+        tags: [tax-shield, mm-taxes, wacc]
+      - id: px-final-c-05-tf
+        type: tf
         points: 2
         difficulty: 2
         prompt: |
-          Suppose instead that investors could neither borrow nor sell short (lending at 4% is still allowed). What
-          could the aggressive investor do?
-        choices:
-          - 'Reach 16% by holding more of T than before'
-          - 'Reach 16% by holding only X'
-          - 'Not reach 16%: the most she can expect is 13%, by holding 100% X'
-          - 'Reach 16% with lower risk, since short-selling constraints reduce volatility'
-        answer: 2
+          The board concludes: **"Since 50% debt turns this project from a reject into an accept, financing it with 90%
+          debt would create even more value."**
+        answer: false
         solution: |
-          Without borrowing or shorting, every weight lies between 0 and 1, so the expected return is at most that of
-          the best asset, X (13%). 16% is out of reach. Her best choice is the efficient frontier near 100% X, with
-          a Sharpe ratio of only 0.45. Constraints can only shrink the opportunity set, never improve it.
-        tags: [short-selling, borrowing, efficient-frontier]
+          **False.** The WACC calculation above ignores costs of financial distress. At 90% debt a farm with volatile
+          harvests would face a real chance of default, and expected distress costs (lost customers and suppliers, fire
+          sales, legal costs, gambling for resurrection) would eat up the extra tax shields: the tradeoff theory. The
+          inputs would also change: \(r_D\) and \(r_E\) rise with leverage, so the 7.87% WACC cannot be reused at 90%.
+          The project here is attractive *only* because of the tax shield, which is a warning sign rather than a
+          reason to borrow more.
+        tags: [tradeoff-theory, distress-costs]
 
   # ------------------------------------------------------------------ Q6 Beta regression and Fama-French
   - id: px-final-c-06
@@ -914,7 +925,10 @@ questions:
         unit: '$'
         tol: 0.02
         solution: |
-          Put-call parity (continuous compounding): \(P = C + Ke^{-rT} - S = 3.227 + 49.5025 - 50 = \$2.73\).
+          Put-call parity, \(C + PV(K) = P + S\). In this Black-Scholes setting \(r\) is continuously compounded, so
+          \(PV(K) = Ke^{-rT}\) (derived from the course's discrete form \(C + K/(1+r)^T = P + S\)):
+          \(P = C + Ke^{-rT} - S = 3.227 + 49.5025 - 50 = \$2.73\). (Treating 4% as an annual rate,
+          \(K/1.04^{0.25} = 49.51\), gives \$2.74; both are accepted.)
           The market put (\$3.10) and call (\$3.60) satisfy parity with each other (\(3.60 - 3.10 = 0.50 \approx
           50 - 49.50\)), so both are priced above the 30%-volatility values.
         tags: [put-call-parity, black-scholes]

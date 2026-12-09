@@ -81,14 +81,14 @@ questions:
         points: 3
         difficulty: 3
         prompt: |
-          If two stocks have a correlation of 0.5, some portfolio with positive weights in both always has a lower
-          standard deviation than the less risky of the two stocks.
+          Stock 1 has \(\sigma_1 = 15\%\), stock 2 has \(\sigma_2 = 40\%\), and their correlation is 0.5. Because the
+          correlation is below 1, a portfolio with 90% in stock 1 and 10% in stock 2 is less risky than stock 1 alone.
         answer: false
         solution: |
-          False. Moving a small fraction \(\varepsilon\) from the safer stock 1 into stock 2 changes the variance by about
-          \(-2\varepsilon(\sigma_1^2 - \sigma_{12})\), which is a reduction only if \(\rho < \sigma_1/\sigma_2\).
-          Counterexample: \(\sigma_1 = 15\%\), \(\sigma_2 = 40\%\), \(\rho = 0.5 > 0.375\). With 5% in stock 2,
-          \(\sigma_p = 15.35\% > 15\%\). \(\rho < 1\) only guarantees an SD below the **weighted average** of the SDs.
+          False. Compute it: \(\sigma_{12} = 0.5(0.15)(0.40) = 0.03\) and
+          \[ \sigma_p^2 = 0.81(0.0225) + 0.01(0.16) + 2(0.9)(0.1)(0.03) = 0.025225, \qquad \sigma_p = 15.88\% > 15\% . \]
+          \(\rho < 1\) only guarantees an SD below the **weighted average** of the SDs (here 17.5%), not below the
+          safer stock's SD.
 
   - id: portfolios-exam-02
     type: group

@@ -422,8 +422,8 @@
     True. The market value falls by \((1.05/1.06)^{10} - 1 = -9.04\%\) for both. A still receives the promised $1 in
     10 years, so her hold-to-maturity return is \((1/P_{t,10})^{1/10} - 1 = 5\%\) a year: it was locked in at
     purchase. B sells a 9-year zero at 6%: \(R = 1.05^{10}/1.06^{9} - 1 = -3.59\%\). Interest-rate risk hurts those who
-    must sell, or mark to market, before maturity. That is why the **horizon** matters (and why SVB's
-    "hold-to-maturity" securities still hurt it once depositors forced it to sell).
+    must sell, or mark to market, before maturity. That is why the **horizon** matters (and why SVB's long bonds
+    still hurt it once depositors forced it to sell).
   tags: [hold-to-maturity, one-period-return, tf]
 
 - id: bond-risk-interest-rate-risk-23

@@ -168,7 +168,7 @@ duration? (iii) Use MD to estimate the % price change if the YTM rises to 6%.
 **(iii)** \(\Delta y = +0.02\): \(\Delta P/P \approx -1.878 \times 0.02 = -3.76\%\). (The official solution rounds
 \(D\) to 1.95 and gets \(MD = 1.875\), so −3.75%. Either is accepted.)
 
-Check: the exact price at 6% is $981.67, a −3.65% change. The MD estimate overstates the loss slightly, as convexity
+Check: the exact price at 6% is $981.67, a −3.65% change. The MD estimate overstates the loss slightly, as the curvature in L6 s.22
 predicts.
 :::
 ::::
@@ -198,8 +198,8 @@ The weights are **market values**, not face values. Example (recitation): 30% of
 
 <div data-q="bond-risk-duration-26"></div>
 
-The lecture illustrates the coupon effect with two 5-year bonds. At a 5% yield, the 3%-coupon bond has \(D \approx 4.70\)
-years and the 5%-coupon bond \(D \approx 4.55\) years. L6 s.17 shows it in the data: weekly returns on a 30-year 6% bond
+The lecture illustrates the effect of the coupon with two 5-year bonds: the slide's bars show \(D \approx 4.7\) for the
+3%-coupon bond and \(D \approx 4.5\) for the 5%-coupon bond. (At a 5% yield the exact values are 4.70 and 4.55.) L6 s.17 shows it in the data: weekly returns on a 30-year 6% bond
 are far more volatile than on a 5-year 6% bond, and a 30-year **zero** is more volatile still. "Longer maturity and/or
 lower coupon → more volatile."
 

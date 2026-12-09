@@ -99,6 +99,8 @@ So in equilibrium, prices (and therefore expected returns) settle where the dema
 
 The same accounting gives a second fact. **Total borrowing equals total lending.** In our simplified economy, risk-free "bonds" are just loans between investors: every dollar one investor lends, another investor borrows. Adding up across all investors, the net position in the risk-free asset is **zero**, and total wealth equals the value of the risky assets.
 
+**Derived (not on the slides): what if everyone becomes more risk-averse?** Combine the two facts above. If, at current prices, investors as a group want to move money from risky assets into T-bills, they cannot all lend: with zero net supply, someone must borrow every dollar lent. There is excess supply of risky assets, so (exactly as for stock X above, s.43) their prices fall, their expected returns rise, and the **market risk premium rises** until investors again willingly hold all risky assets with borrowing equal to lending. The slides show the price adjustment only for a single stock; this aggregate version is a one-step extension, and the questions that use it are labelled as such.
+
 ## Worked examples
 
 :::: example Three risky assets and a risk-free bond (L13–14 s.11–12)

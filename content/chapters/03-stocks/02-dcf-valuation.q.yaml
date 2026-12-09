@@ -321,12 +321,12 @@
   choices:
     - 'Add excess cash not needed for operations'
     - 'Subtract the market value of the firm''s debt'
-    - 'Add non-operating assets such as marketable securities held as investments'
+    - 'Add other non-operating assets, i.e. holdings the business does not need to operate'
     - 'Subtract the firm''s operating working capital'
     - 'Add back depreciation, since it is a non-cash expense'
   answer: [0, 1, 2]
   solution: |
-    Equity = EV + **non-operating assets** (excess cash, marketable securities) − **debt**. Operating working capital
+    Equity = EV + **non-operating assets** (excess cash and similar holdings not needed for operations) − **debt**. Operating working capital
     is already inside the FCFs through \(\Delta WC\), so subtracting it again would double-count. Depreciation is
     handled inside the FCF (through the tax shield \(\tau \cdot Dep\)). Adding it back at the EV level makes no
     sense.
@@ -505,3 +505,57 @@
     other businesses) than Scenario 1. The share count is not needed.
   source: 'Original; L4 s.39 (reverse-engineering the market value)'
   tags: [tesla, implied-growth, ev-bridge, distractor-data]
+
+- id: stocks-dcf-valuation-24
+  type: group
+  difficulty: 3
+  prompt: |
+    **Building a free cash flow from operating ratios (Tesla method).** Kestrel Motors ended 2025 with revenue of
+    $100B, fixed assets of $55B and working capital of $10B. The forecast for 2026 is:
+
+    | 2026 assumption | Value |
+    |---|---:|
+    | Revenue growth | 10% |
+    | EBITDA / Sales | 11% |
+    | Fixed assets / Sales (end of 2026) | 50% |
+    | Depreciation, % of end-2026 fixed assets | 12% |
+    | Working capital / Sales (same year) | 8% |
+    | Tax rate \(\tau\) | 21% |
+
+    Answer in $ billions (two decimals).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is 2026 CapEx, backed out of the fixed-asset path?'
+      answer: 6.6
+      unit: '$B'
+      tol: 0.02
+      solution: |
+        Revenue 2026 = 110. Fixed assets 2026 = 0.50 × 110 = 55, depreciation = 0.12 × 55 = 6.6.
+        \[ CapEx_{2026} = FA_{2026} - FA_{2025} + Dep_{2026} = 55 - 55 + 6.6 = \$6.6\text{B} \]
+        Fixed assets do not grow (the ratio falls from 55% to 50% while sales grow 10%), so CapEx only replaces
+        worn-out capital, like Tesla's early forecast years.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the change in working capital in 2026? (Enter a decrease as a negative number.)'
+      answer: -1.2
+      unit: '$B'
+      tol: 0.02
+      solution: |
+        \(WC_{2026} = 0.08 \times 110 = 8.8\), so \(\Delta WC = 8.8 - 10 = -\$1.2\text{B}\). The falling WC ratio
+        **releases** cash, which adds to FCF.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is Kestrel''s 2026 free cash flow?'
+      answer: 5.545
+      unit: '$B'
+      tol: '0.5%'
+      solution: |
+        EBITDA = 0.11 × 110 = 12.1.
+        \[ FCF = (1-\tau)EBITDA + \tau \cdot Dep - CapEx - \Delta WC = 0.79 \times 12.1 + 0.21 \times 6.6 - 6.6 - (-1.2) \]
+        \[ = 9.559 + 1.386 - 6.6 + 1.2 = \$5.55\text{B} \]
+        Check with the EBIT form: EBIT = 12.1 − 6.6 = 5.5, so \(0.79 \times 5.5 + 6.6 - 6.6 + 1.2 = 5.545\).
+        Common slips: subtracting \(\Delta WC = -1.2\) with the wrong sign (gives 3.15), or forgetting the
+        replacement investment and using only \(FA_{2026} - FA_{2025} = 0\) as CapEx (gives 12.15).
+  source: 'Original; the L4 s.38–39 Tesla method (ratio-driven FCF build)'
+  tags: [tesla, fcf, capex, working-capital]

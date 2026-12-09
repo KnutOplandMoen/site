@@ -8,7 +8,7 @@ summary: 'How to convert cash flows between dates, value any stream with NPV, an
 objectives:
   - 'Compute the PV of a future cash flow and the FV of a present one for any rate and horizon, and explain the discount rate as an exchange rate between dates (risk-free rate + risk premium).'
   - 'Compute the NPV of any finite stream; use scaling, additivity and splitting by time; choose between strategies by NPV.'
-  - 'Turn a quoted APR into the per-period rate and the effective annual rate, and match the rate to the payment period.'
+  - 'Turn a quoted APR into the per-period rate (and, lower priority, the effective annual rate), and match the rate to the payment period.'
   - 'Value perpetuities, growing perpetuities (\(r > g\)), annuities and growing annuities (incl. \(r = g\)), and handle annuities due and deferred streams by shifting timing.'
   - 'Solve for an unknown payment, amount or rate (savings plans, car loans, mortgages, leases, lotteries, career choices).'
   - 'Compute a mortgage payment, build and read an amortization schedule, compute the remaining balance and evaluate a refinancing.'

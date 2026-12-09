@@ -49,7 +49,8 @@ questions:
           **False.** IRR ignores **scale**. Compare NPVs at 10%:
           \[ NPV_S = -1 + \frac{1.25}{1.10} = +\$0.136\text{M}, \qquad NPV_L = -10 + \frac{11.5}{1.10} = +\$0.455\text{M} \]
           L adds more value. Equivalently, the incremental project L − S (−$9M today, +$10.25M in one year) has an IRR
-          of 13.9% > 10%, so the extra $9M is worth investing. With mutually exclusive projects, pick the highest NPV.
+          (the **incremental IRR**, the rate at which the two NPVs are equal) of 13.9% > 10%, so the extra $9M is worth
+          investing. With mutually exclusive projects, pick the highest NPV.
         tags: [irr, scale]
       - type: tf
         points: 5

@@ -281,7 +281,7 @@
     risk-tolerant investor should hold exactly the same portfolio of risky assets.
   solution: |
     Model answer:
-    - Any risky portfolio combined with T-bills gives a straight line (CAL) whose slope is that portfolio's Sharpe
+    - Any risky portfolio combined with T-bills gives a straight line from \(r_f\) whose slope is that portfolio's Sharpe
       ratio. A steeper line gives more expected return at every level of risk.
     - The steepest attainable line is tangent to the efficient frontier at \(T\) (maximum Sharpe ratio): the CML.
       Every other portfolio is dominated by some point on the CML.
@@ -294,14 +294,18 @@
   type: tf
   difficulty: 3
   prompt: |
-    If investors could lend at the risk-free rate but **not borrow**, a very risk-tolerant investor might rationally
-    hold a risky portfolio different from the tangency portfolio.
-  answer: true
+    \(r_f = 2\%\), and the tangency portfolio \(T\) has \(E[r_T] = 10\%\) and \(\sigma_T = 16\%\). Investors can borrow
+    and lend at \(r_f\). An aggressive investor wants a volatility of 24%, more than \(T\) offers. Her best choice is to
+    move up the efficient frontier to the risky portfolio whose SD is 24%.
+  answer: false
   solution: |
-    True. Without borrowing, the CML stops at \(T\). An investor who wants more expected return than \(T\) offers can't
-    lever \(T\), so the best option is to move **up the efficient frontier beyond \(T\)** to a riskier frontier
-    portfolio. Two-fund separation relies on being able to borrow and lend at \(r_f\).
-  tags: [two-fund-separation, tangency]
+    False. She should **borrow** and hold more than 100% in \(T\): \(w_T = 24/16 = 1.5\) (borrow 50% at \(r_f\)), giving
+    \[ E[r_p] = 2\% + 1.5(10\% - 2\%) = 14\% \]
+    on the CML. Every risky frontier portfolio other than \(T\) lies **below** the CML, so the frontier portfolio with
+    a 24% SD has a lower expected return than 14%. Risk tolerance changes how much of \(T\) she holds, not which risky
+    portfolio (two-fund separation, L11 s.90–92).
+  source: 'L11 s.90–92'
+  tags: [two-fund-separation, tangency, borrowing]
 
 - id: portfolios-tangency-18
   type: group
@@ -446,18 +450,24 @@
   tags: [tangency, sharpe-ratio, two-asset]
 
 - id: portfolios-tangency-23
-  type: tf
+  type: numeric
   difficulty: 3
   prompt: |
-    If the risk-free rate rises (staying below the GMV portfolio's expected return), the tangency portfolio moves to a
-    riskier portfolio, higher up the efficient frontier.
-  answer: true
+    \(r_f = 3\%\), and investors can borrow and lend at \(r_f\). Two risky portfolios are available: P1 with
+    \(E[r] = 10\%\), \(\sigma = 12\%\), and P2 with \(E[r] = 13\%\), \(\sigma = 20\%\). An investor wants a volatility of
+    exactly 20%. Using **only P1 and the risk-free asset**, what is the highest expected return she can get? Answer in
+    percent, two decimals.
+  answer: 14.67
+  unit: '%'
+  tol: 0.05
   solution: |
-    True. The line from \(r_f\) now starts higher on the vertical axis, so it must touch the frontier further up and
-    to the right. In the lesson's example (8%/15% and 14%/30%, \(\rho = 0.1\)), \(T\) has 64% in asset 1 and
-    \(\sigma_T = 15.15\%\) when \(r_f = 3\%\), but about 55% in asset 1 and \(\sigma_T = 16.54\%\) when \(r_f = 5\%\).
-    You can watch this happen in the widget by moving the \(r_f\) slider.
-  tags: [tangency, cml]
+    Sharpe ratios: P1 \(= (10 - 3)/12 = 0.583\); P2 \(= (13 - 3)/20 = 0.50\). Lever P1 to 20% volatility:
+    \(w = 20/12 = 1.667\) (borrow 66.7% at \(r_f\)), so
+    \[ E[r_p] = 3\% + 1.667(10\% - 3\%) = 14.67\% > 13\% . \]
+    At the same risk, the levered P1 beats P2: the line from \(r_f\) with the higher Sharpe ratio wins at **every**
+    level of risk (L11 s.89–92). Holding P2 because "it already has the risk I want" leaves 1.67 points on the table.
+  source: 'L11 s.89–92; Risk & Return recitation Example 2 style'
+  tags: [tangency, sharpe-ratio, borrowing]
 
 - id: portfolios-tangency-24
   type: mcq
@@ -511,3 +521,19 @@
     - Replacing T-bills by a risky stock leaves the CML and lowers the Sharpe ratio.
     - The CML continues beyond \(T\) through borrowing; 100% in \(T\) has an SD of only 25%.
   tags: [cml, leverage]
+
+- id: portfolios-tangency-27
+  type: tf
+  difficulty: 1
+  prompt: |
+    Betterment's chart (L11 s.93) shows its optimized portfolios with a higher expected return than a naive mix of the
+    S&P 500 and a bond index (AGG) at every level of risk. In the course's terms, the optimizer is trying to reach a
+    higher frontier, so that the best line from \(r_f\) is steeper.
+  answer: true
+  solution: |
+    True. Optimizing the weights across more assets moves the frontier up and to the left (L11 s.87–88), so the
+    tangency portfolio has a higher Sharpe ratio than the naive two-index mix, and every point on the resulting CML
+    beats the naive line at the same risk (L11 s.89–93). (Whether a real robo-advisor achieves this out of sample is
+    an empirical question; the slide shows its own claim.)
+  source: 'L11 s.93'
+  tags: [robo-advisor, frontier, sharpe-ratio]

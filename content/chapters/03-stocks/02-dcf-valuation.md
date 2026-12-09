@@ -65,7 +65,7 @@ who has a claim on it.
 - **Enterprise value (EV)** = the value of the firm's **operations**: the present value of all future **free cash
   flows** from operations, ignoring cash and debt.
 - **Non-operating assets**: assets not needed to run the business, mainly **excess cash** (cash beyond what the
-  business needs as working capital) and marketable securities.
+  business needs as working capital) and similar holdings the business does not need to operate.
 - **Equity value** = what the shareholders' claim is worth. This is the number to compare with **market
   capitalization** (number of shares × price per share).
 :::
@@ -206,6 +206,11 @@ correctly based on the 2032 cash flow:
 
 Basing the TV on 15,380 instead would have repeated a temporarily low investment level forever and more than doubled
 the terminal value.
+
+To practise the whole ratio-driven build for one year (revenue → EBITDA, fixed assets → depreciation → CapEx,
+working capital → ΔWC → FCF), try this:
+
+<div data-q="stocks-dcf-valuation-24"></div>
 
 **Enterprise value.** Discounting gives the lecture's total of **EV = $118.8 billion**. The spreadsheet behind the
 slide treats the 2026 cash flow as arriving **now** (\(t = 0\), undiscounted) and 2031 as \(t = 5\):

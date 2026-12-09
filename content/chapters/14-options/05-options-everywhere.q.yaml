@@ -8,7 +8,7 @@
   unit: '$M'
   tol: 0.01
   solution: |
-    Risky debt pays \(\min(V_T, F) = \min(65, 80) = \$65\)M. The firm defaults and lenders take the assets.
+    Risky debt pays \(\min(V_T, D) = \min(65, 80) = \$65\)M (\(D\) = face value). The firm defaults and lenders take the assets.
     Equivalently: safe bond 80 minus the put the lenders wrote, \(\max(80 - 65, 0) = 15\): \(80 - 15 = 65\).
     Shareholders get \(\max(65 - 80, 0) = 0\).
   source: 'L18 s.5'
@@ -61,7 +61,7 @@
   answer: false
   solution: |
     False: **minus** a put. Risky debt = safe bond − put (the lenders have *written* the put to shareholders):
-    \(\min(V_T, F) = F - \max(F - V_T, 0)\). Adding a long put would pay *more* than a safe bond in default states.
+    \(\min(V_T, D) = D - \max(D - V_T, 0)\), with \(D\) the face value. Adding a long put would pay *more* than a safe bond in default states.
   source: 'L18 s.5'
   tags: [risky-debt]
 
@@ -275,7 +275,7 @@
         - 'Buy a call on the firm''s assets with strike 100'
       answer: 1
       solution: |
-        Risky debt \(= F - \max(F - V_T, 0)\): hold the safe bond and **write** the put with strike = face value
+        Risky debt \(= D - \max(D - V_T, 0)\) with face value \(D = 100\): hold the safe bond and **write** the put with strike = face value
         (L18 s.5). A call with strike 100 is the **equity**, not the debt.
     - type: numeric
       difficulty: 2
@@ -319,7 +319,7 @@
   unit: '$M'
   tol: 0.01
   solution: |
-    \(\max(V_T - F, 0) = \max(150 - 90, 0) = \$60\)M. The call (strike = face value of debt) is exercised: the
+    \(\max(V_T - D, 0) = \max(150 - 90, 0) = \$60\)M, with \(D\) the face value. The call (strike = face value of debt) is exercised: the
     shareholders "buy" the assets by repaying the debt.
   source: 'L20 s.43'
   tags: [equity-call]
@@ -329,22 +329,22 @@
   difficulty: 2
   prompt: |
     The diagram shows the payoff at \(T\) of a claim on a firm as a function of the firm's asset value \(V_T\)
-    (\(F\) = face value of the firm's debt).
+    (\(D\) = face value of the firm's debt).
 
     <!--FIG q-debt-shape-->
-    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Payoff to a claim on a firm, as a function of firm value at T."><clipPath id="clip-q-debt-shape-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="180" text-anchor="end">0</text><line class="grid" x1="46" x2="428" y1="53" y2="53"/><text x="41" y="57" text-anchor="end">F</text><line class="axis" x1="46" x2="428" y1="176" y2="176"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="275.2" x2="275.2" y1="173" y2="179"/><text x="275.2" y="191" text-anchor="middle">F</text><text x="428" y="206" text-anchor="end" font-size="11">firm value V<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-debt-shape-0)" class="s1" d="M46 176 L275.2 53 L428 53"/></svg><figcaption>Payoff to a claim on a firm, as a function of firm value at T.</figcaption></figure>
+    <figure class="fig"><svg viewBox="0 0 440 210" width="100%" style="max-width:440px" role="img" aria-label="Payoff to a claim on a firm, as a function of firm value at T."><clipPath id="clip-q-debt-shape-0"><rect x="46" y="10" width="384" height="168"/></clipPath><text x="41" y="180" text-anchor="end">0</text><line class="grid" x1="46" x2="428" y1="53" y2="53"/><text x="41" y="57" text-anchor="end">D</text><line class="axis" x1="46" x2="428" y1="176" y2="176"/><line class="axis" x1="46" x2="46" y1="12" y2="176"/><line class="axis" x1="275.2" x2="275.2" y1="173" y2="179"/><text x="275.2" y="191" text-anchor="middle">D</text><text x="428" y="206" text-anchor="end" font-size="11">firm value V<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-q-debt-shape-0)" class="s1" d="M46 176 L275.2 53 L428 53"/></svg><figcaption>Payoff to a claim on a firm, as a function of firm value at T.</figcaption></figure>
     <!--/FIG-->
 
     Which claim is it, and how can it be built?
   choices:
-    - 'Equity: a call on the assets with strike F'
-    - 'Risky debt: a safe bond with face F plus a written put with strike F'
-    - 'Risky debt: a safe bond with face F plus a long call with strike F'
-    - 'A protective put: the assets plus a put with strike F'
+    - 'Equity: a call on the assets with strike D'
+    - 'Risky debt: a safe bond with face D plus a written put with strike D'
+    - 'Risky debt: a safe bond with face D plus a long call with strike D'
+    - 'A protective put: the assets plus a put with strike D'
   answer: 1
   solution: |
-    Rises one-for-one up to \(F\), then flat at \(F\): \(\min(V_T, F)\), the payoff of **risky debt**. Stacking: bond
-    (flat) + short put (up to the left of \(F\)) = up, then flat + flat = flat. Equity would be 0 up to \(F\) and
+    Rises one-for-one up to \(D\), then flat at \(D\): \(\min(V_T, D)\), the payoff of **risky debt**. Stacking: bond
+    (flat) + short put (up to the left of \(D\)) = up, then flat + flat = flat. Equity would be 0 up to \(D\) and
     rise afterwards. A protective put is flat on the **left** and rises on the right.
   source: 'L18 s.5'
   tags: [risky-debt, diagram]
@@ -461,11 +461,12 @@
   prompt: |
     A project will be worth either \$30M or \$140M next year, with equal probability. With **redeployable** equipment
     the firm can abandon the project then and sell the equipment for \$50M; with **dedicated** equipment it cannot
-    (no salvage value). Ignore discounting (values in next year's dollars, for illustration).
+    (no salvage value). All amounts below are **expected payoffs** in next year's dollars (no discounting), not
+    values today.
   parts:
     - type: numeric
       difficulty: 2
-      prompt: 'What is the expected value of the project with redeployable equipment? Answer in $ millions.'
+      prompt: 'What is the expected payoff of the project next year with redeployable equipment? Answer in $ millions.'
       answer: 95
       unit: '$M'
       tol: 0.01
@@ -475,25 +476,27 @@
     - type: numeric
       difficulty: 3
       prompt: |
-        What is the most the firm should be willing to pay (in next year's dollars) for redeployable instead of
-        dedicated equipment? Answer in $ millions.
+        By how much does the abandonment option raise the project's **expected payoff** next year? Answer in
+        $ millions.
       answer: 10
       unit: '$M'
       tol: 0.01
       solution: |
         The abandonment option is a put on the project with strike 50: payoff \(\max(50 - V, 0)\) = 20 or 0, expected
-        \$10M (\(= 95 - 85\)). Paying more than \$10M for the flexibility would destroy value.
+        payoff \$10M (\(= 95 - 85\)). This is an expected payoff, **not** the option's value today: to value the
+        option (and so decide how much to pay for redeployable equipment) you would replicate its payoffs of 20 and 0
+        with the binomial method of the next chapter, which needs no probabilities.
     - type: numeric
       difficulty: 3
       prompt: |
-        If the equipment could be resold for only \$25M, what would the abandonment option be worth? Answer in $
-        millions.
+        If the equipment could be resold for only \$25M, what would the abandonment option be worth? (Check first
+        whether it is ever exercised.) Answer in $ millions.
       answer: 0
       unit: '$M'
       tol: 0.01
       solution: |
         The put now has strike 25, below the project's value in **both** states (30 and 140): it would never be
-        exercised, so it is worth 0. Flexibility has value only if there are states in which you would actually use it.
+        exercised: its payoff is 0 in every state, so it is also worth 0 today. Flexibility has value only if there are states in which you would actually use it.
   source: 'L20 s.43 (option to abandon)'
   tags: [real-options, abandon]
 
@@ -501,18 +504,18 @@
   type: mcq
   difficulty: 3
   prompt: |
-    A bank lends to a firm by buying its zero-coupon bond (face \(F\)). At the same time it buys a put on the firm's
-    assets with strike \(F\) and the same maturity (a form of credit insurance). Ignoring premiums, the bank's combined
+    A bank lends to a firm by buying its zero-coupon bond (face \(D\)). At the same time it buys a put on the firm's
+    assets with strike \(D\) and the same maturity (a form of credit insurance). Ignoring premiums, the bank's combined
     position pays at maturity:
   choices:
-    - '\(F\) in every state: a safe bond'
-    - '\(\max(V_T, F)\): a protective put on the firm'
-    - '\(\min(V_T, F)\): the risky debt is unchanged'
+    - '\(D\) in every state: a safe bond'
+    - '\(\max(V_T, D)\): a protective put on the firm'
+    - '\(\min(V_T, D)\): the risky debt is unchanged'
     - '\(V_T\): the firm''s assets'
   answer: 0
   solution: |
-    Risky debt \(=\) safe bond \(-\) put. Adding a long put cancels the written put: \(\min(V_T, F) + \max(F - V_T, 0)
-    = F\) in every state (check \(V_T < F\): \(V_T + F - V_T = F\)). The bank has bought its way back to a default-free
+    Risky debt \(=\) safe bond \(-\) put. Adding a long put cancels the written put: \(\min(V_T, D) + \max(D - V_T, 0)
+    = D\) in every state (check \(V_T < D\): \(V_T + D - V_T = D\)). The bank has bought its way back to a default-free
     bond. That is why the put's price measures the cost of default risk, and the yield spread.
   source: 'L18 s.5'
   tags: [risky-debt, replication]

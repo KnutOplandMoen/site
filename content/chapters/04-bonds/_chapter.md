@@ -1,7 +1,7 @@
 ---
 title: 'Bonds: Pricing, Yields and the Term Structure'
 short: 'Bonds'
-lectures: 'L5, Recitation W5'
+lectures: 'L5, L8 s.25–31, Recitation W5'
 bmae: 'Ch. 3'
 instructor: 'Prof. Choukhmane'
 summary: 'How to price any risk-free bond from zero-coupon prices or spot rates, what a yield to maturity really measures, and what the shape of the yield curve says about future interest rates.'

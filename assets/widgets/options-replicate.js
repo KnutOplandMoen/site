@@ -13,7 +13,7 @@ W.register('options-replicate', (el, W) => {
     'mirror-bull': { name: 'Short bull spread (mirror image): − call K₁ + call K₂', ks: [40, 60], legs: [['call', -1, 0], ['call', 1, 1]] },
     'long-straddle': { name: 'Long straddle: call + put at the same K', ks: [50], legs: [['call', 1, 0], ['put', 1, 0]] },
     'short-straddle': { name: 'Short straddle (Leeson): − call − put at the same K', ks: [50], legs: [['call', -1, 0], ['put', -1, 0]] },
-    'long-strangle': { name: 'Long strangle: put K₁ + call K₂', ks: [40, 60], legs: [['put', 1, 0], ['call', 1, 1]] },
+    'long-strangle': { name: 'Long put K₁ + long call K₂ (two-strike volatility bet)', ks: [40, 60], legs: [['put', 1, 0], ['call', 1, 1]] },
     'butterfly': { name: 'Long butterfly: call K₁ − 2 calls K₂ + call K₃', ks: [30, 50, 70], legs: [['call', 1, 0], ['call', -2, 1], ['call', 1, 2]] },
     'short-butterfly': { name: 'Short butterfly: − call K₁ + 2 calls K₂ − call K₃', ks: [30, 50, 70], legs: [['call', -1, 0], ['call', 2, 1], ['call', -1, 2]] },
     'risky-debt': { name: 'Risky debt: safe bond (face K) − put at K', ks: [50], legs: [['bond', 1, 0], ['put', -1, 0]] },

@@ -78,8 +78,8 @@ questions:
           sells it one year from now."**
         answer: false
         solution: |
-          False. The YTM is the IRR from buying at today's price and **holding to maturity** (and is exactly earned only
-          in that case, with coupons reinvested at the same rate). If she sells after one year, her return depends on the
+          False. The YTM is the IRR from buying at today's price and **holding to maturity**. If she sells after one
+          year, her return depends on the
           bond's price next year, which depends on interest rates then. If rates rise, the price falls and her return
           can be far below the YTM (interest-rate risk, next chapter).
 

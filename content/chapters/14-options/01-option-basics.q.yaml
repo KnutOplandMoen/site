@@ -256,7 +256,7 @@
     Writing a call and a put at the same strike is a **short straddle**. The writer keeps both premiums only if the
     index ends near the strike, so it is a bet on **calm markets**. A large move either way creates large losses.
     The earthquake triggered exactly such a move, and Barings collapsed.
-  source: 'L17 s.4–6, 36'
+  source: 'L17 s.2–3, 36'
   tags: [leeson, straddle]
 
 - id: options-option-basics-16
@@ -266,9 +266,9 @@
     A long forward contract costs nothing to enter, but a call option with a strike equal to the forward price has a
     strictly positive price. Explain why.
   solution: |
-    - The forward is an **obligation**: its payoff \(S_T - F\) can be positive or negative, and the forward price is
+    - The forward is an **obligation**: its payoff \(S_T - F_{0,T}\) can be positive or negative, and the forward price is
       set so that the contract is worth zero today.
-    - The call gives the **right** to buy at \(K = F\): payoff \(\max(S_T - F, 0)\). It is the forward's payoff with
+    - The call gives the **right** to buy at \(K = F_{0,T}\): payoff \(\max(S_T - F_{0,T}, 0)\). It is the forward's payoff with
       the negative part cut off, so it is never below the forward's payoff and sometimes strictly above it.
     - A claim that pays at least as much as a zero-value contract in every state, and more in some, must be worth
       more than zero (no free lunch). The premium pays for removing the downside.
@@ -399,7 +399,7 @@
         False. The premium here **is** the whole \$10,000: the call strategy loses 100% whenever \(S_T \le 50\), i.e.
         even if the stock does not move at all, while the shares would lose only 4% at \(S_T = 48\). "Limited loss per
         option" is not "low risk": \$10,000 of calls is a concentrated, highly levered bet on 4,000 shares (20 times
-        the exposure of the share strategy). This is why retail option buyers lose money on average (L17 s.37).
+        the exposure of the share strategy). This is why retail option buyers lose money on average (L17 s.10).
   source: 'L17 s.37 (concentrated exposure)'
   tags: [leverage, call, speculation]
 
@@ -414,7 +414,7 @@
     False. Zero-sum means that, contract by contract, the buyer's profit is exactly the writer's loss: the **sum**
     is zero. It says nothing about how that sum is split on average. One side can win systematically, e.g. if
     options are priced so that writers earn a premium for bearing risk, or if one side trades on worse information.
-    Studies of retail investors find that option **buyers** lose money on average (L17 s.37).
+    Studies of retail investors find that option **buyers** lose money on average (L17 s.10).
   source: 'L17 s.21, 37'
   tags: [zero-sum, speculation]
 

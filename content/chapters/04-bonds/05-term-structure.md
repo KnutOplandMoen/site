@@ -27,10 +27,10 @@ You have already seen one: the 09/29/26 curve computed in [Section 4.2](/ch/bond
 
 | Shape | What it looks like | Example in the course |
 |---|---|---|
-| Upward-sloping ("normal") | long rates > short rates | 09/29/26 (4.1% → 5.6%); February 2022 (≈0% → ≈2.4%) |
+| Upward-sloping | long rates > short rates | 09/29/26 (4.1% → 5.6%); February 2022 (≈0% → ≈2.4%) |
 | Inverted (downward-sloping) | short rates > long rates | LQ 4.1 (4.6%, 4.3%, 4.1%, 4.0%); 2023 (10-year minus 3-month ≈ −2%) |
 | Flat | about the same at all maturities | |
-| Humped | rises, then falls | Spring 2026 midterm Q4 (1%, 5%, 4%) |
+| Rises, then falls (informal name, not used on the slides) | up first, then down | Spring 2026 midterm Q4 (1%, 5%, 4%) |
 
 ### Who sets these rates?
 
@@ -214,7 +214,7 @@ The EH formula belongs on your formula sheet: the exam's formula page only has a
 :::
 
 ::: recap
-- The **term structure** (yield curve) is the set of spot rates by maturity; shapes: upward, flat, inverted, humped.
+- The **term structure** (yield curve) is the set of spot rates by maturity; shapes: upward-sloping, flat, inverted (or rising then falling).
 - The central bank sets the overnight rate; long rates are set by the market.
 - **EH:** \((1+r_{t,n})^n = (1+r_{t,1})(1+E_t r_{t+1,1})\cdots(1+E_t r_{t+n-1,1})\): long rates are geometric averages
   of expected short rates. Arithmetic average ≈ approximation.

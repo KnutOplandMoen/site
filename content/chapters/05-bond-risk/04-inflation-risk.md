@@ -102,8 +102,8 @@ same slide (5-year nominal ≈ 5.0%, real ≈ 2.7%); the numbers look stale. Lea
 :::
 
 :::: example Which bond should you buy? (L6 s.42)
-The 10-year breakeven inflation rate is **2.45%** (10-year nominal Treasury yield about 4.50%, 10-year TIPS yield about
-2.05%). You believe inflation will average **3%** a year over the next decade. Which bond do you buy, and which do you sell?
+The 10-year breakeven inflation rate is **2.45%** (illustrative numbers consistent with the slide's breakeven: 10-year
+nominal Treasury yield about 4.50%, 10-year TIPS yield about 2.05%). You believe inflation will average **3%** a year over the next decade. Which bond do you buy, and which do you sell?
 
 ::: solution
 **Buy TIPS (and sell or short nominal Treasuries).**

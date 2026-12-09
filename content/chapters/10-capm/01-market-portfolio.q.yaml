@@ -445,7 +445,7 @@
   answer: false
   solution: |
     False. The risk-free asset is in **zero net supply**: every dollar lent is borrowed by someone else, so the risk-free positions must sum to zero. If everyone lends, nobody borrows, which is impossible. If all investors became very risk-averse, prices would have to adjust (risky asset prices fall and the market risk premium rises) until enough investors want to hold at least 100% of their wealth in the market so that the borrowing and lending net out.
-  source: 'L13–14 s.11–12 (riskless column sums to zero)'
+  source: 'L13–14 s.11–12 (riskless column sums to zero); price-adjustment part derived from s.43 (see lesson)'
   tags: [zero-net-supply, equilibrium]
 
 - id: capm-market-portfolio-25
@@ -493,7 +493,7 @@
   answer: 2
   solution: |
     Supply of risky assets is fixed and the risk-free asset is in zero net supply, so everyone cannot lend more at once (first choice). The tangency **weights** stay common to all investors, so tilting (second choice) is not an equilibrium either. Instead there is excess supply of risky assets at current prices. Prices fall, which raises expected returns and the market risk premium until total desired risky holdings again equal the value of all risky assets. The last choice confuses the *composition* of the risky portfolio with the *amount* demanded: risk aversion changes the amount, and prices must adjust.
-  source: 'L13–14 s.10, optional s.43 (prices adjust)'
+  source: 'Derived (not on the slides): zero net supply (s.11–12) + price adjustment (optional s.43); see lesson'
   tags: [equilibrium, zero-net-supply]
 
 - id: capm-market-portfolio-28

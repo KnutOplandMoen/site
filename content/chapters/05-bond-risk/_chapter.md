@@ -12,7 +12,7 @@ objectives:
   - 'Apply the duration facts: zero-coupon bond \(D\) = maturity, coupon bond \(D\) < maturity, higher coupon means lower \(D\), perpetuity \(D = (1+y)/y\), portfolio \(D\) = value-weighted average.'
   - 'Immunize a liability by setting \(D^{A}P^{A} = D^{L}P^{L}\); choose weights in two bonds to hit a target duration, and explain why you must rebalance (SVB, S&Ls, GM pension).'
   - 'Convert nominal to real returns with \(1+r_{real} = (1+r_{nom})/(1+i)\); explain inflation risk, TIPS and breakeven inflation.'
-  - 'Price a defaultable zero-coupon bond with \(P = [p \times \$1 + (1-p)\times 0]/(1+r)\), distinguish promised yield from expected return, and know the rating categories.'
+  - 'Price a defaultable zero-coupon bond with \(P = [p \times \$1 + (1-p)\times 0]/(1+r)\), distinguish promised yield from expected return (derived from the slide formula), and know the rating categories.'
 ---
 In the previous chapter, [Bonds](/ch/bonds/), you learned to **price** a bond: discount each promised cash flow at the right
 spot rate, or equivalently at one yield to maturity. Pricing assumed that we knew today's rates. But rates move every

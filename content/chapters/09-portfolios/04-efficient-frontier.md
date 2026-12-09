@@ -6,7 +6,7 @@ minutes: 20
 ---
 
 ::: motivation
-Why not simply pick the best asset? Because **we don't know in advance which asset will do best** (L11 s.81). Portfolios reduce unnecessary risk and let each investor tune the risk–return trade-off. But with many assets there are infinitely many possible portfolios. Which one is "best"? To answer that we need two things: a description of **what investors want** (preferences), and a map of **what is achievable** (the feasible set and its frontier). This is the Markowitz portfolio-selection framework.
+Why not simply pick the best asset? Because **we don't know in advance which asset will do best** (L11 s.81). Portfolios reduce unnecessary risk and let each investor tune the risk–return trade-off. But with many assets there are infinitely many possible portfolios. Which one is "best"? To answer that we need two things: a description of **what investors want** (preferences), and a map of **what is achievable** (the feasible set and its frontier). This is the mean–variance portfolio-selection framework (Markowitz's, pictured on L11 s.89).
 :::
 
 ## What investors want: mean–variance preferences
@@ -43,7 +43,7 @@ An **indifference curve** is the set of (SD, expected return) combinations that 
 
 - The curves **slope upward**. To accept more risk, the investor needs more expected return.
 - They are **convex**. Each extra unit of risk requires a bigger return premium.
-- **Higher curves are better.** The intercept is \(U\), the certainty equivalent.
+- **Higher curves are better.** The intercept is \(U\): a risk-free return with the same utility (a "certainty equivalent"; interpretation, not on the slides).
 - **Higher \(\gamma\) means steeper curves.** The annotation: "the higher the γ, the higher the slope". A very risk-averse investor needs a large return premium to take a little more risk.
 
 The investor's problem (L11 s.83): **maximize expected return for a given amount of risk, or equivalently minimize risk for a given expected return**, and then pick the point on the **highest attainable indifference curve**.
@@ -162,7 +162,7 @@ Formally, each frontier portfolio solves: minimize \(\sum_i\sum_j w_iw_j\sigma_{
 :::
 
 ::: exam How this is tested
-Typical items: True/False about dominated portfolios and the efficient frontier ("only the upper part of the frontier is chosen", "adding assets cannot hurt", "efficient portfolios carry no diversifiable risk"). Expect PSet 3-1 Q1 ("would anyone invest in XYZ?"), locating the minimum-variance mix and the inefficient mixes in a table of computed portfolios (as on L11 s.70), and ranking portfolios with the utility function \(U = E - \frac{\gamma}{2}\sigma^2\) for a given \(\gamma\). Explain your reasoning in one or two sentences: the explanation earns the points.
+Typical items: True/False about dominated portfolios and the efficient frontier ("only the upper part of the frontier is chosen", "adding assets cannot hurt", "efficient portfolios carry no diversifiable risk"). Expect PSet 3-1 Q1 ("would anyone invest in XYZ?"), locating the minimum-variance mix and the inefficient mixes in a table of computed portfolios (as on L11 s.70), and possibly a short calculation ranking portfolios with \(U = E - \frac{\gamma}{2}\sigma^2\) for a given \(\gamma\) (the course shows this formula only as an annotation on L11 s.82–83, so it is lower priority). Explain your reasoning in one or two sentences: the explanation earns the points.
 :::
 
 ::: recap

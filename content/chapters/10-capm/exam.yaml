@@ -120,6 +120,7 @@ questions:
           - Investor 1 should shift her risky holdings toward stock K, the stock with the smallest weight.
           - The tangency portfolio stops being the market portfolio, and the CAPM no longer applies.
         answer: 1
+        source: 'Derived in the lesson (zero net supply + price adjustment, s.11–12 and optional s.43)'
         solution: |
           The risk-free asset is in zero net supply, so investor 1 cannot lend \$200bn unless someone borrows it. At current prices there is \$100bn of excess supply of risky assets and \$100bn of excess desired lending. Prices of risky assets fall (expected returns and the market risk premium rise) until total desired risky holdings again equal the value of risky assets and borrowing equals lending. Investor 1 keeps the **same** risky weights (third choice is wrong), and in the new equilibrium the tangency portfolio is again the market portfolio (last choice is wrong).
 

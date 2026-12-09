@@ -592,8 +592,8 @@
     upside.
   answer: false
   solution: |
-    False. The puts cost a premium; the forward costs nothing. With a forward price \(F\), the protective put gives
-    \(\max(S_T, K) - P\), which is **below** \(F\) unless the price rises above \(F + P\) (for \(K \le F\)). In low and
+    False. The puts cost a premium; the forward costs nothing. With a forward price \(F_{0,T}\), the protective put gives
+    \(\max(S_T, K) - P\), which is **below** \(F_{0,T}\) unless the price rises above \(F_{0,T} + P\) (for \(K \le F_{0,T}\)). In low and
     moderate states the forward is better; the puts pay off only after large price increases. Which is better depends
     on how much the firm values the upside, not on a free lunch.
   source: 'L17 s.27; L16 forwards'
@@ -677,12 +677,12 @@
   type: tf
   difficulty: 3
   prompt: |
-    A producer that sells its whole output forward at \(F\) and **also** buys puts on its whole output is doubly
+    A producer that sells its whole output forward at \(F_{0,T}\) and **also** buys puts on its whole output is doubly
     protected, and therefore even more fully hedged than with the forward alone.
   answer: false
   solution: |
-    False. The forward already removes all price risk: revenue \(= F\) in every state. Adding the puts gives
-    \(F + \max(K - S_T, 0) - P\): the revenue now **rises when prices fall**. The firm has gone from no exposure to a
+    False. The forward already removes all price risk: revenue \(= F_{0,T}\) in every state. Adding the puts gives
+    \(F_{0,T} + \max(K - S_T, 0) - P\): the revenue now **rises when prices fall**. The firm has gone from no exposure to a
     short exposure, i.e. a bearish speculation financed by the premium. Hedging means offsetting an exposure, not
     piling up instruments.
   source: 'L17 s.26 (stacking); L16 forwards'

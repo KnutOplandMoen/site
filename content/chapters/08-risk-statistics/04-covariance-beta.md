@@ -280,7 +280,7 @@ So asset returns are often correlated **with each other**, but mostly **uncorrel
 
 ::: exam How this shows up on the exam
 - The **GDP/S&P-style table**: compute \(\E\), \(\sigma\) for two variables, then Cov, \(\rho\), \(\beta\) (L20 s.24 lists exactly these
-  statistics). Expect 3–4 sub-parts worth 5 points each; show the deviation table.
+  statistics). Past exams use short sub-parts of about 5 points each; show the deviation table.
 - **Conversions**: \(\beta\) from \(\rho\) and the two SDs, \(\sigma_i\) from \(\beta\), \(\rho\) and \(\sigma_M\), or \(\beta\) from a covariance matrix
   (Problem Set 3-3: \(\beta_A = \Cov_{A,M}/\Var_M\)).
 - **T/F / interpretation**: what a correlation of −1 implies for diversification, why the scenario-model correlation (0.96) differs

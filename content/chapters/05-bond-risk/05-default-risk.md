@@ -33,6 +33,10 @@ probability \(p\) the issuer pays the full $1; with probability \(1-p\) it defau
 
 ### Promised yield vs. expected return
 
+*Derived (not on the slides):* L6 s.44 gives only the pricing formula. The promised yield, the spread and the
+implied default probability below each follow in one algebra step from that formula and the YTM of a zero
+(\(y = 1/P - 1\)).
+
 Bond markets quote the **yield to maturity** computed from the **promised** payments. For our bond:
 \[ \text{promised yield} = \frac{\$1}{P} - 1 = \frac{1+r}{p} - 1 \;>\; r \quad (\text{if } p < 1). \]
 The difference between the promised yield and the Treasury rate is the **yield spread** (or credit spread). In this
@@ -59,7 +63,8 @@ spread pays for the 5% chance of losing everything.
 
 <div data-q="bond-risk-default-risk-20"></div>
 
-You can also run the formula backwards. If the market price is known, the **implied** default probability is
+You can also run the formula backwards (again derived, not on the slides). If the market price is known, the
+**implied** default probability is
 \(1 - p = 1 - P(1+r)\). For example, a 1-year zero promising $1,000 that trades at $900 when \(r = 5\%\) implies
 \(p = 900 \times 1.05/1{,}000 = 0.945\), so the market prices in a 5.5% default probability.
 
@@ -85,7 +90,9 @@ issuer" (L6 s.45).
 | Substantial risk | Caa | CCC | CCC | Speculative ("junk") |
 
 ::: definition Investment grade vs. junk
-- **Investment grade:** Aaa to **Baa** (Moody's), AAA to **BBB** (S&P, Fitch). The cutoff is Baa3 / BBB−.
+- **Investment grade:** Aaa to **Baa** (Moody's), AAA to **BBB** (S&P, Fitch). The slide draws the line at the
+  category level. Notches (+/− or 1–3, like the slide's Aa1–Aa3) belong to their category, so BBB− (Baa3) is still
+  investment grade and BB+ (Ba1) is junk.
 - **Speculative grade ("junk", high-yield):** **Ba and below** (Moody's), **BB and below** (S&P, Fitch).
 :::
 
@@ -119,7 +126,7 @@ of expected future short rates. These risks add **premia** on top.
 - **Treating the promised yield as the expected return.** For a defaultable bond, YTM is computed from promised cash
   flows; the expected return is lower.
 - **Discounting the promised $1 instead of the expected payoff** in \(P = p/(1+r)\).
-- **Mixing up the rating cutoff.** BBB−/Baa3 is the lowest investment grade; BB+/Ba1 is the highest junk rating.
+- **Mixing up the rating cutoff.** Every BBB/Baa notch is investment grade; every BB/Ba notch is junk.
 - **"Government bonds have no risk."** U.S. Treasuries are treated as default-free, but they still carry
   interest-rate and inflation risk.
 :::

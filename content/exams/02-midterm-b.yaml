@@ -69,7 +69,8 @@ questions:
         solution: |
           **False.** \(\NPV_A = 130/1.08 - 100 = \$20.37\) and \(\NPV_B = 170/1.08^3 - 100 = \$34.95\), so **B** is
           better at 8%. IRR ignores **timing** (and scale). B's larger payoff arrives later, so B's NPV falls faster as
-          \(r\) rises. The NPV profiles cross at \((1+r)^2 = 170/130\), i.e. \(r \approx 14.4\%\). For mutually exclusive
+          \(r\) rises. The two NPVs are equal at the **incremental IRR**: the incremental cash flows B − A are −130 at
+          \(t=1\) and +170 at \(t=3\), so \((1+r)^2 = 170/130\), i.e. \(r \approx 14.4\%\); B wins at any cost of capital below it. For mutually exclusive
           projects, compare NPVs at the actual cost of capital.
         tags: [irr, npv-rule]
       - type: tf

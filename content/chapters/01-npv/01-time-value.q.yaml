@@ -70,7 +70,7 @@
   answer: 0
   solution: |
     You need \(1.06^t = 2\). Check: \(1.06^{12} = 2.012\), just above 2, and \(1.06^{11} = 1.898\). So it takes just under
-    12 years (exactly \(\ln 2/\ln 1.06 = 11.9\)).
+    12 years (11.9 with logarithms, a derived shortcut you do not need).
     - "About 16.7 years" is \(100\%/6\%\): simple interest, which ignores interest on interest.
     - "About 10 years" would need \(2^{1/10} - 1 = 7.2\%\) per year.
     - "About 8.3 years" would need about 8.7% per year.
@@ -232,10 +232,10 @@
     refer to the same number."**
   answer: true
   solution: |
-    True. The lecture uses them interchangeably (L1 s.20). The rate at which investors discount a cash flow is the
+    True. The lecture uses them interchangeably (L1 s.19). The rate at which investors discount a cash flow is the
     return they require, which is the return they expect at a fair price, which is the firm's cost of raising money
     for that risk.
-  source: 'L1 s.20'
+  source: 'L1 s.19'
   tags: [discount-rate]
 
 - id: npv-time-value-15

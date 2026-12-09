@@ -331,7 +331,7 @@
   difficulty: 2
   prompt: |
     Using the two-asset variance formula, explain why combining two risky assets reduces risk only when their
-    correlation is below one, and why this "free lunch" does not cost any expected return.
+    correlation is below one, and why this risk reduction does not cost any expected return.
   solution: |
     A good answer covers:
     - \(\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2\). With \(\rho = 1\) this equals
@@ -339,7 +339,7 @@
     - For \(\rho < 1\) (positive weights), the cross term is smaller, so \(\sigma_p < w_1\sigma_1 + w_2\sigma_2\).
       Part of each asset's swings is offset by the other's.
     - The expected return \(w_1E[r_1] + w_2E[r_2]\) does not depend on \(\rho\). Diversification lowers risk while
-      leaving the expected return a weighted average, so it is a "free lunch".
+      leaving the expected return a weighted average: risk falls at no cost in expected return.
     - Extreme case: \(\rho = -1\) allows a riskless mix (sunglasses/umbrellas).
   tags: [correlation, intuition]
 
@@ -412,28 +412,30 @@
   tags: [covariance-table]
 
 - id: portfolios-two-asset-19
-  type: mcq
+  type: multi
   difficulty: 3
   prompt: |
-    Asset 1 has \(\sigma_1 = 20\%\) and asset 2 has \(\sigma_2 = 40\%\). You hold only asset 1 and consider moving a
-    small fraction of your money into asset 2 (no short sales). For which correlations does this **lower** your
-    portfolio's standard deviation below 20%?
+    Asset 1 has \(\sigma_1 = 20\%\) and asset 2 has \(\sigma_2 = 40\%\). You hold only asset 1 and consider a
+    **90/10 mix** (90% asset 1, 10% asset 2, no short sales). For which of these correlations is the 90/10 mix
+    **less risky** than asset 1 alone? Select **all** that apply.
   choices:
-    - 'Only if \(\rho < 0.5\)'
-    - 'Whenever \(\rho < 1\)'
-    - 'Only if \(\rho < 0\)'
-    - 'Only if \(\rho < 0.25\)'
-  answer: 0
+    - '\(\rho = 0\)'
+    - '\(\rho = 0.3\)'
+    - '\(\rho = 0.45\)'
+    - '\(\rho = 0.6\)'
+  answer: [0, 1]
+  shuffle: false
   solution: |
-    Put \(w_1 = 1-\varepsilon\) in the variance formula and drop the tiny \(\varepsilon^2\) terms:
-    \[ \sigma_p^2 \approx \sigma_1^2 - 2\varepsilon(\sigma_1^2 - \sigma_{12}) . \]
-    The variance falls only if \(\sigma_{12} < \sigma_1^2\), i.e. \(\rho\sigma_1\sigma_2 < \sigma_1^2\), i.e.
-    \(\rho < \sigma_1/\sigma_2 = 0.20/0.40 = 0.5\). Check: with 5% in asset 2, \(\rho = 0.45\) gives 19.98% and
-    \(\rho = 0.6\) gives 20.26%.
-    - "Whenever \(\rho < 1\)" confuses two claims. \(\rho < 1\) guarantees an SD below the **weighted average** of
-      the SDs, not below the safer asset's SD.
-    - \(\rho < 0.25\) uses the ratio of the variances, \(\sigma_1^2/\sigma_2^2\), instead of the SDs.
-    - Negative correlation is sufficient but not necessary: any \(\rho\) below 0.5 works.
+    Compute and compare (L11 s.66 formula):
+    \[ \sigma_p^2 = 0.81(0.04) + 0.01(0.16) + 2(0.9)(0.1)\rho(0.20)(0.40) = 0.034 + 0.0144\rho . \]
+    - \(\rho = 0\): \(\sigma_p^2 = 0.03400\), \(\sigma_p = 18.44\% < 20\%\). Safer.
+    - \(\rho = 0.3\): \(0.03832\), \(\sigma_p = 19.58\% < 20\%\). Safer.
+    - \(\rho = 0.45\): \(0.04048\), \(\sigma_p = 20.12\% > 20\%\). Riskier, although \(\rho < 1\).
+    - \(\rho = 0.6\): \(0.04264\), \(\sigma_p = 20.65\% > 20\%\). Riskier.
+
+    \(\rho < 1\) only guarantees an SD below the **weighted average** of the SDs (here 22%), not below the safer asset's
+    20%. Negative correlation is not needed either: a low positive \(\rho\) is enough.
+  source: 'L11 s.66–67, s.70 (compute the mixes and compare)'
   tags: [correlation, variance]
 
 - id: portfolios-two-asset-20
@@ -441,14 +443,13 @@
   difficulty: 3
   prompt: |
     Stock L has \(\sigma = 20\%\) and stock H has \(\sigma = 40\%\); their correlation is 0.6. Because the
-    correlation is below 1, some portfolio with positive weights in both stocks has a lower standard deviation than
-    stock L alone.
+    correlation is below 1, a portfolio with 90% in L and 10% in H has a lower standard deviation than stock L alone.
   answer: false
   solution: |
-    False. A long-only mix can beat the safer stock only if \(\rho < \sigma_L/\sigma_H = 0.5\). Here
-    \(\rho = 0.6\), so \(\sigma_{LH} = 0.6(0.2)(0.4) = 0.048 > \sigma_L^2 = 0.04\): adding H always adds risk. E.g.
-    90/10: \(\sigma_p^2 = 0.81(0.04) + 0.01(0.16) + 2(0.9)(0.1)(0.048) = 0.04264\), so \(\sigma_p = 20.65\% > 20\%\).
-    \(\rho < 1\) only guarantees that the SD is below the weighted average of the SDs (here 22% for 90/10).
+    False. Compute it: \(\sigma_{LH} = 0.6(0.2)(0.4) = 0.048\) and
+    \[ \sigma_p^2 = 0.81(0.04) + 0.01(0.16) + 2(0.9)(0.1)(0.048) = 0.04264, \qquad \sigma_p = 20.65\% > 20\% . \]
+    \(\rho < 1\) only guarantees that the SD is below the **weighted average** of the SDs (here 22% for 90/10), not
+    below the safer stock's SD.
   tags: [correlation, variance]
 
 - id: portfolios-two-asset-21
@@ -505,8 +506,7 @@
   solution: |
     False. A positive but low correlation is enough. IBM and Merck have \(\rho \approx 0.16\), yet the 50/50 mix has an
     SD of about 5.58% per month, below both 7.69% and 6.98% (L11 s.70). What is needed is that the covariance is
-    small relative to the variances (for the safer stock: \(\rho < \sigma_{min}/\sigma_{max}\) to gain from adding a
-    little of the other), not that it is negative.
+    small enough relative to the variances, not that it is negative; you check it by computing the mix's SD.
   source: 'L11 s.69–70'
   tags: [correlation, lecture-example]
 

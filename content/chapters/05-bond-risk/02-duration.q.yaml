@@ -262,18 +262,31 @@
 - id: bond-risk-duration-14
   type: mcq
   difficulty: 3
-  prompt: 'All of the following bonds yield 8%. Which has the **longest** duration?'
+  prompt: |
+    All of the following bonds yield 8% and pay annual coupons (face $100). Which has the **longest** Macaulay
+    duration? (A five-row duration table is enough.)
   choices:
-    - 'A 10-year zero-coupon bond'
-    - 'A 10-year bond with a 3% annual coupon'
-    - 'A 20-year bond with an 8% annual coupon'
-    - 'A 10-year bond with an 8% annual coupon'
-  answer: 2
+    - 'A 4-year zero-coupon bond'
+    - 'A 5-year bond with a 12% annual coupon'
+    - 'A 5-year bond with a 20% annual coupon'
+    - 'A 3-year bond with a 2% annual coupon'
+  answer: 1
   solution: |
-    10-year zero: \(D = 10\). 10-year 3% coupon: \(D \approx 8.45\). 10-year 8% coupon: \(D \approx 7.25\). 20-year 8%
-    coupon: \(D \approx 10.60\). The 20-year coupon bond's cash flows are spread so far out that its average wait
-    exceeds 10 years, even though some value comes early. Maturity matters, but coupons pull duration below maturity,
-    so you have to compare carefully.
+    The zero's duration is its maturity, \(D = 4\). The 3-year bond has \(D < 3\) (about 2.94). The two 5-year bonds
+    need a table. For the 12% bond at \(y = 8\%\):
+
+    | \(t\) | CF | PV at 8% | \(t \times\) PV |
+    |---:|---:|---:|---:|
+    | 1 | 12 | 11.11 | 11.11 |
+    | 2 | 12 | 10.29 | 20.58 |
+    | 3 | 12 | 9.53 | 28.58 |
+    | 4 | 12 | 8.82 | 35.28 |
+    | 5 | 112 | 76.23 | 381.13 |
+    | Sum | | 115.97 | 476.67 |
+
+    \(D = 476.67/115.97 = 4.11\) years, longer than the 4-year zero. The same table with a 20% coupon gives
+    \(D = 567.59/147.91 = 3.84\): a higher coupon pulls more value forward, so its duration drops below 4.
+    "A zero always has the longest duration" is true only among bonds of the **same** maturity.
   tags: [duration-facts, compare-duration]
 
 - id: bond-risk-duration-15
@@ -496,7 +509,8 @@
     - 'Both durations are below 5 years because part of each bond''s value is paid before maturity.'
   answer: [0, 2, 4]
   solution: |
-    The lecture's illustration (L6 s.15): \(D_X = 4.70\), \(D_Y = 4.55\) years. The lower coupon puts more weight on
+    The lecture's illustration (L6 s.15) shows bars of about 4.7 and 4.5; at a 5% yield the exact values are
+    \(D_X = 4.70\), \(D_Y = 4.55\) years. The lower coupon puts more weight on
     year 5. \(MD_X = 4.702/1.05 = 4.48\) and \(MD_Y = 4.546/1.05 = 4.33\), so for \(\Delta y = 0.01\) the estimates are
     −4.48% and −4.33%. Trading at par does not make \(D = T\); only a zero has that. With the **same dollars**
     invested, the dollar loss is \(MD \times \Delta y \times \$1\text{M}\), so X (higher MD) loses **more**. The bond's

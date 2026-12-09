@@ -3,7 +3,7 @@
 - **Seniority:** debt > preferred stock > common stock (residual claim). Limited liability: max loss = amount invested.
 - **Primary market** (firm raises money): VC, IPO, SEO. **Secondary market** (investors trade): exchanges, OTC.
 - **Market capitalization** = number of shares × price per share (= market value of equity).
-- **Annual return incl. dividends:** \( R = \dfrac{P_1 - P_0 + D_1}{P_0} \). U.S. stocks 1926–2024: mean ≈ 11.7%, SD ≈ 20%.
+- **Annual return incl. dividends** (realized return, L10–11): \( R = \dfrac{P_1 - P_0 + D_1}{P_0} \). U.S. stocks 1926–2024: mean ≈ 11.7%, SD ≈ 20%.
 
 ## DCF valuation of equity
 

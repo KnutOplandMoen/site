@@ -11,7 +11,7 @@ The robo-advisor Betterment advertises that its optimized portfolios beat a naiv
 
 ## Step 1: any risky portfolio plus T-bills gives a straight line
 
-From [section 2](/ch/portfolios/shorting-riskfree/): if you put \(w\) in a risky portfolio \(P\) and \(1-w\) in the risk-free asset, the combinations lie on a straight line from \(r_f\) through \(P\). This line is often called a **capital allocation line (CAL)**. That is a standard textbook name; the slides just say "line from \(r_f\)" and reserve a name only for the best such line, the CML:
+From [section 2](/ch/portfolios/shorting-riskfree/): if you put \(w\) in a risky portfolio \(P\) and \(1-w\) in the risk-free asset, the combinations lie on a straight **line from \(r_f\) through \(P\)**. The slides give a name only to the best such line, the **CML** (below). (Textbooks call any such line a "capital allocation line", CAL; this site sticks to the course's "line from \(r_f\)".)
 
 \[ E[r] = r_f + \frac{E[r_P] - r_f}{\sigma_P}\,\sigma . \]
 
@@ -22,7 +22,7 @@ Its slope is the reward per unit of risk:
 A portfolio's **risk premium** (expected excess return over \(r_f\)) divided by its **volatility** (L11 s.92). Geometrically, it is the slope of the line from \(r_f\) to \(P\) in (SD, expected return) space.
 :::
 
-**A steeper line is better at every level of risk.** Two CALs start at the same point \(r_f\). The steeper one offers a higher expected return for **every** SD you might want, so every mean–variance investor prefers the CAL with the highest Sharpe ratio.
+**A steeper line is better at every level of risk.** Two lines from \(r_f\) start at the same point. The steeper one offers a higher expected return for **every** SD you might want, so every mean–variance investor prefers the line from \(r_f\) with the highest Sharpe ratio.
 
 <div data-q="portfolios-tangency-01"></div>
 
@@ -32,7 +32,7 @@ Which risky portfolio gives the steepest line? Pivot the line around \(r_f\) and
 
 ::: definition Tangency portfolio and Capital Market Line
 - The **tangency portfolio** \(T\) is the portfolio of risky assets with the **highest possible Sharpe ratio**. It lies on the efficient frontier where a line from \(r_f\) is tangent to it.
-- The **capital market line (CML)** is the CAL through \(T\), i.e. all combinations of the risk-free asset and \(T\) (L11 s.91):
+- The **capital market line (CML)** is the line from \(r_f\) through \(T\), i.e. all combinations of the risk-free asset and \(T\) (L11 s.91):
 \[ E[r_p] = r_f + \frac{E[r_T] - r_f}{\sigma_T}\,\sigma_p . \]
 Its slope is the maximum Sharpe ratio. Every portfolio on the CML has the **same** Sharpe ratio as \(T\).
 :::
@@ -60,9 +60,9 @@ Its slope is the maximum Sharpe ratio. Every portfolio on the CML has the **same
 <circle class="f3" cx="291.0" cy="143.1" r="3.5"/>
 <circle class="f3" cx="526.0" cy="58.4" r="3.5"/>
 <text x="322" y="65" text-anchor="end">CML: slope = max Sharpe ratio</text>
-<text x="588" y="118" text-anchor="end">CAL via asset 1 (lower slope)</text>
+<text x="588" y="118" text-anchor="end">line from rf via asset 1 (lower slope)</text>
 </svg>
-<figcaption>Two risky assets (8%/15% and 14%/30%, ρ = 0.1) with r<sub>f</sub> = 3%. The CAL through asset 1 has slope 0.33. The CML through the tangency portfolio T (64% asset 1, 36% asset 2) has the maximum slope, 0.47. Every portfolio below the CML is dominated (L11 s.90–91).</figcaption>
+<figcaption>Two risky assets (8%/15% and 14%/30%, ρ = 0.1) with r<sub>f</sub> = 3%. The line from r<sub>f</sub> through asset 1 has slope 0.33. The CML through the tangency portfolio T (64% asset 1, 36% asset 2) has the maximum slope, 0.47. Every portfolio below the CML is dominated (L11 s.90–91).</figcaption>
 </figure>
 
 :::: example Searching for the highest Sharpe ratio
@@ -90,7 +90,7 @@ In class (and in PSet 3-2's bonus), the tangency portfolio is found numerically:
 
 ## Step 3: everyone holds T; risk aversion only sets the mix
 
-Since the CML beats every other CAL and every frontier portfolio, **only portfolios on the CML can be someone's best choice** (L11 s.92). That gives the key result, called **two-fund separation**:
+Since the CML beats every other line from \(r_f\) and every frontier portfolio, **only portfolios on the CML can be someone's best choice** (L11 s.92). That gives the key result, called **two-fund separation** (the slides say investors put money "into only two pots", L13–14 s.9):
 
 1. **Which risky portfolio?** Everyone holds the same one, \(T\). It doesn't depend on risk aversion.
 2. **How much risk?** Each investor picks the point on the CML that touches their **highest indifference curve** (L11 s.90):
@@ -99,7 +99,7 @@ Since the CML beats every other CAL and every frontier portfolio, **only portfol
 
 <div data-widget="portfolios-tangency" data-title="Tangency portfolio and the CML"></div>
 
-Things to try in the widget: move the grey CAL around the frontier and check that it is always flatter than the CML. Change \(r_f\) and watch \(T\) move: a higher \(r_f\) pushes \(T\) toward riskier portfolios. Slide "your weight in T" and check that the Sharpe ratio never changes along the CML.
+Things to try in the widget: move the grey line from \(r_f\) around the frontier and check that it is always flatter than the CML. (Extra, not on the slides and not tested: change \(r_f\) and watch \(T\) move; the slides always work with one given \(r_f\).) Slide "your weight in T" and check that the Sharpe ratio never changes along the CML.
 
 :::: example PSet 3-2 bonus: the tangency portfolio of four stocks
 For the four stocks of [section 3](/ch/portfolios/limits-of-diversification/) (A 11%/25%, B 14.5%/35%, C 9%/30%, D 11.5%/32%) with \(r_f = 5\%\), Solver finds the Sharpe-maximizing weights (shorting allowed):
@@ -123,6 +123,13 @@ Any other portfolio with 15% volatility made from these assets has a lower expec
 
 With \(U = E - \frac{\gamma}{2}\sigma^2\) you can rank points on the CML directly.
 
+::: note Notation across the course
+- **Risk aversion:** \(\gamma\) here (the L11 annotation) is written \(A\) in L13–14 (\(U = E - \tfrac12 A\,\Var\)). Same thing.
+- **Weights:** this site writes \(w\) (section 2) or \(y\) (here) for the weight in the **risky** portfolio. The Risk & Return
+  recitation (Example 2) uses \(w\) for the weight in the **risk-free** asset. Always check which weight a problem defines.
+- **Market portfolio:** from the CAPM on, the market is written \(M\) or \(m\) (\(r_M\) = \(r_m\)); the slides use both.
+:::
+
 ::: example Two investors, one tangency portfolio
 \(r_f = 3\%\); \(T\) has \(E = 10\%\), \(\sigma = 20\%\). A portfolio with weight \(y\) in \(T\) has \(E = 3\% + 7\%\,y\) and \(\sigma = 20\%\,y\).
 
@@ -137,7 +144,7 @@ The cautious investor (\(\gamma = 4\)) prefers half in T-bills. The tolerant one
 :::
 
 ::: note Beyond the course: the optimal weight
-Maximizing \(U\) over \(y\) gives \(y^* = \dfrac{E[r_T] - r_f}{\gamma\,\sigma_T^2}\) (here \(0.07/(4 \times 0.04) = 0.44\) and \(0.07/(1 \times 0.04) = 1.75\)). This formula is not on the slides and won't be tested. Exam questions give you candidates to compare, or a target risk or return.
+Maximizing \(U\) over \(y\) gives \(y^* = \dfrac{E[r_T] - r_f}{\gamma\,\sigma_T^2}\) (here \(0.07/(4 \times 0.04) = 0.44\) and \(0.07/(1 \times 0.04) = 1.75\)). It appears only in the optional CAPM-derivation appendix (L13–14 s.44–45, where risk aversion is written \(A\) instead of \(\gamma\) and the weight in the market is \(w\)); no problem set, recitation or review slide uses it, so you won't need it on the exam. Exam questions give you candidates to compare, or a target risk or return.
 :::
 
 ## Reading the CML: a recitation-style problem

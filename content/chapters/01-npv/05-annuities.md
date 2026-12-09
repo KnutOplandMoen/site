@@ -77,7 +77,8 @@ Often the PV is known (the amount borrowed) and the payment is the unknown. Inve
 \[ A = \frac{\PV \times r}{1 - (1+r)^{-T}}. \]
 For example, a $25,000 loan repaid in 5 annual payments at 8% requires \(A = 25{,}000 \times 0.08/(1 - 1.08^{-5}) = \$6{,}261.41\)
 per year. Mortgages are the same calculation with monthly periods ([Mortgages](/ch/npv/mortgages/)). You can also
-solve for \(T\) with logarithms, or for \(r\) by trial and error (the PSet 1 car-dealer problem).
+solve for \(T\) or for \(r\) by trying values until the formula balances (the PSet 1 car-dealer problem does this
+for \(r\)). Logarithms give \(T\) directly, but that is a derived convenience the course does not use.
 
 ## The growing annuity
 

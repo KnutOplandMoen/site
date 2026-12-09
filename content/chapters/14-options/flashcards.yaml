@@ -81,23 +81,20 @@
   back: |
     +1 call \(K_1\), −2 calls \(K_2\), +1 call \(K_3\): tent peaking at \(K_2\). Limited-risk low-volatility bet.
     DraftQueens 20/30/40 at 5/2/1: cost \$2, profitable between \$22 and \$38, max profit \$8.
-- front: 'Long strangle'
-  back: |
-    Long put \(K_1\) + long call \(K_2 > K_1\): flat-bottomed V. Cheaper than a straddle, but needs a larger move.
 - front: 'How do you read the positions off a payoff diagram?'
   back: |
     At each strike, the slope change \(+n\) = long \(n\) options, \(-n\) = short \(n\). A far-left slope of −1 needs a
     put (or short asset). Then check the level (add a bond if needed).
 - front: 'You are short volatility. Which payoff hedges you?'
   back: |
-    A **long straddle** (or strangle): it gains on big moves either way. A long butterfly would add to your short-vol
+    A **long straddle**: it gains on big moves either way. A long butterfly would add to your short-vol
     exposure.
 - front: 'Risky debt as options'
   back: |
-    \(\min(V_T, F) = F - \max(F - V_T, 0)\): **safe bond minus a put** on firm assets with strike = face value.
+    \(\min(V_T, D) = D - \max(D - V_T, 0)\): **safe bond minus a put** on firm assets with strike = face value.
 - front: 'Equity as an option'
   back: |
-    \(\max(V_T - F, 0)\): a **call** on the firm's assets with strike = face value of debt. Limited liability = the put
+    \(\max(V_T - D, 0)\): a **call** on the firm's assets with strike = face value of debt. Limited liability = the put
     shareholders hold against lenders.
 - front: 'Why may shareholders of a distressed firm like risk?'
   back: |

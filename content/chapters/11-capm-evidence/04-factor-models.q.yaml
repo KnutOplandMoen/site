@@ -300,7 +300,7 @@
     - 'She should increase leverage on the market portfolio to raise its Sharpe ratio.'
   answer: 1
   solution: |
-    If some strategies earn predictable alpha, the market is no longer the tangency portfolio: adding positive-alpha strategies increases the Sharpe ratio. (The printed slide says "shift away from these strategies", but the logic is to shift toward positive alpha.) Leverage moves along the CAL **without** changing the Sharpe ratio, so "increase leverage on the market" cannot help. Holding only T-bills gives a Sharpe ratio of zero.
+    If some strategies earn predictable alpha, the market is no longer the tangency portfolio: adding positive-alpha strategies increases the Sharpe ratio. (The printed slide says "shift away from these strategies", but the logic is to shift toward positive alpha.) Leverage moves along the line from \(r_f\) through the market (the CML) **without** changing the Sharpe ratio, so "increase leverage on the market" cannot help. Holding only T-bills gives a Sharpe ratio of zero.
   source: 'L13–14 s.71'
   tags: [interpretation, sharpe]
 

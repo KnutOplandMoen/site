@@ -261,7 +261,6 @@
   solution: |
     **False.** 0.14 is slightly positive (a hint of momentum) but essentially zero: the scatter of this month vs next month is a
     round cloud, and the professor's conclusion is that it is "hard to use today's return to predict future returns" (L10 s.48).
-    A correlation of 0.14 explains only about 2% (\(0.14^2\)) of the variation in next month's return.
   source: 'L10 s.48'
   tags: [autocorrelation, tf]
 

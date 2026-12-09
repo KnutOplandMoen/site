@@ -48,8 +48,7 @@ dispersion at all: \(T - 1 = 0\).) The difference matters for short samples and 
 ::: pitfall Scenario tables vs data
 - **Scenario table (known probabilities):** weight by \(p_s\), no \(T - 1\): \(\sigma^2 = \sum_s p_s (r_s - \E[r])^2\).
 - **Historical sample (equally weighted observations):** \(\hat\sigma^2 = \frac{1}{T-1}\sum_t (r_t - \bar r)^2\).
-Do not divide a scenario-table variance by \(n - 1\), and do not use \(1/T\) for a historical sample unless the question says so
-(Excel's VAR.P / STDEV.P divide by \(T\)).
+Do not divide a scenario-table variance by \(n - 1\), and do not use \(1/T\) for a historical sample unless the question says so.
 :::
 
 :::: example Five years of returns
@@ -88,11 +87,13 @@ how to compute them.
 | **Kurtosis** | Does the distribution have fat tails? | **High** kurtosis: extreme outcomes (outliers) are more likely than under a normal distribution. |
 
 Bessembinder's lifetime stock returns ([Section 1](/ch/risk-statistics/why-diversify/)) are an extreme case of **positive skew**:
-median far below mean. Stock-market crashes are the classic example of **fat tails** and **negative skew** in index returns.
+median far below mean (putting the two s.32 bullets together: outliers pull the mean, and big gains are the outliers). Stock-market crashes are the classic example of **fat tails** and **negative skew** in index returns.
 
 ## A century of returns: risk and return go together
 
 The lecture's table of annual US returns since 1926 (L10 s.33). Excess return = mean return minus the mean return on T-bills (3.3%).
+L1 s.35 shows a slightly different vintage of this table (e.g. S&P 500 11.8% / 19.5%), used in [chapter 1](/ch/npv/time-value/);
+the numbers below are the L10 s.33 version.
 
 | Asset class | Mean | Standard deviation | Excess return over T-bills |
 |---|---:|---:|---:|

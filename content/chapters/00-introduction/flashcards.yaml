@@ -38,12 +38,13 @@
     bonds, VC, capital structure).
 - front: 'The three users of finance (syllabus)'
   back: |
-    Households (save, borrow, invest, insure), businesses (invest, finance, manage risk), and financial markets and
-    institutions (intermediate, pool risk, discover prices, monitor).
-- front: 'How do market prices "crowdsource" information?'
+    "Finance from the user's perspective": households, businesses, and financial markets and institutions. Households
+    save, borrow and invest; businesses decide what to invest in and how to finance it.
+- front: 'What does the course mean by "crowdsourcing" in finance?'
   back: |
-    Every trader acts on their own information and preferences, and the price balances them all. Interest rates
-    reflect a "consensus" discount rate (L1 s.21). Anyone who spots a mispricing has an incentive to trade it away.
+    Interest rates "should reflect 'consensus' average discount rate of individuals" (L1 s.21): the market rate pools
+    many savers' and borrowers' time preferences, so we discount at it. The course's other example is DARPA's
+    red-balloon challenge (L20 s.6).
 - front: 'Example of a contract that aligns incentives in a collaboration'
   back: |
     VC staged financing (option to abandon, founder motivated to hit milestones), convertible preferred stock,

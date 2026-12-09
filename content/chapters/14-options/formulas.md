@@ -26,7 +26,7 @@
 
 ## Building blocks and stacking
 
-- Asset: \(S_T\) (slope +1); short asset / natural short exposure: \(-S_T\); zero-coupon bond: face \(F\) (flat).
+- Asset: \(S_T\) (slope +1); short asset / natural short exposure: \(-S_T\); zero-coupon bond: face value \(B\) (flat at \(B\)).
 - **Up + Down = Flat; Up + Flat = Up; Down + Flat = Down; Flat + Flat = Flat** (slopes add).
 - Recipe: stack payoffs instrument by instrument, then shift **down** by premiums paid, **up** by premiums received.
 - Reading a diagram: slope change \(+n\) at a strike = long \(n\) options there, \(-n\) = short \(n\); the far-left slope
@@ -47,13 +47,13 @@
 | Bull spread | + call \(K_1\), − call \(K_2\) | \(\min(\max(S_T - K_1, 0), K_2 - K_1)\) | cost \(C_1 - C_2\); BE \(K_1 + \text{cost}\) (7; 57) |
 | Long straddle | + call \(K\), + put \(K\) | \(\lvert S_T - K\rvert\) | cost \(C + P\); BE \(K \pm (C + P)\) |
 | Short straddle | − call \(K\), − put \(K\) | \(-\lvert S_T - K\rvert\) | receive \(C + P\); unlimited loss |
-| Long strangle | + put \(K_1\), + call \(K_2\) | \(\max(K_1 - S_T, 0) + \max(S_T - K_2, 0)\) | BE \(K_1 - \text{cost}\), \(K_2 + \text{cost}\) |
 | Long butterfly | + call \(K_1\), − 2 calls \(K_2\), + call \(K_3\) | tent, peak \(K_2 - K_1\) at \(K_2\) | cost \(C_1 - 2C_2 + C_3\); BE \(K_1 + \text{cost}\), \(K_3 - \text{cost}\) (LQ 9.2: 2; 22, 38) |
 
 ## Options everywhere
 
-- Risky debt \(= \min(V_T, F) = F - \max(F - V_T, 0)\) = safe bond − put (strike = face value).
-- Equity \(= \max(V_T - F, 0)\) = call on firm assets (strike = face value of debt); debt + equity \(= V_T\).
+- \(D\) = face value of the firm's debt (promised repayment at \(T\)); \(V_T\) = value of the firm's assets at \(T\).
+- Risky debt \(= \min(V_T, D) = D - \max(D - V_T, 0)\) = safe bond − put (strike = face value).
+- Equity \(= \max(V_T - D, 0)\) = call on firm assets (strike = face value of debt); debt + equity \(= V_T\).
 - Convertible bond = bond + call on shares (held by bondholder); callable bond/prepayable mortgage: option held by issuer/borrower.
 - Prepayable mortgage = American put on interest rates (strike: initial rate net of refinancing costs).
 - Internship = European call on the full-time offer (strike: next-best job).

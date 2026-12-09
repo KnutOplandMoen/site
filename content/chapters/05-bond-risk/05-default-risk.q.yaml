@@ -409,4 +409,5 @@
     Promised yield \(= (1+r)/p - 1\). Since \(p < 1\), it exceeds \(r\). Spread \(= (1+r)/p - 1 - r = (1+r)(1/p - 1)
     = (1+r)(1-p)/p\), which is larger than \(1-p\) (e.g. \(r = 4\%\), \(p = 0.9\): 11.56 points, not 10). Expected
     payoff \(p\) over price \(p/(1+r)\) gives exactly \(1+r\). With \(p = 0.5\): promised yield \(= 2(1+r) - 1 = 1 + 2r > 100\%\).
+  source: 'Derived from L6 s.44 (promised yield and spread are derived, not on the slides)'
   tags: [promised-yield, spread, expected-return]

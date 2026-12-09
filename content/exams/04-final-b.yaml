@@ -134,23 +134,27 @@ questions:
           **False.** The best risk–return trade-off is on the capital market line: she should **borrow** at \(r_f\) and invest
           more than 100% in the tangency portfolio. Tilting toward high-beta stocks gives a portfolio off the efficient
           frontier: it carries idiosyncratic risk that is not rewarded, so it has a lower Sharpe ratio than the levered
-          tangency portfolio with the same expected return. (In practice, borrowing constraints are one explanation for
-          the flat empirical SML.)
+          tangency portfolio with the same expected return.
         tags: [cml, tangency, capm]
       - id: px-final-b-01-i
         type: tf
         points: 5
         difficulty: 2
         prompt: |
-          The corporate tax rate is 21%, there are no costs of financial distress, and a firm issues **\$100M** of permanent
-          debt (rolled over forever, with tax shields as risky as the debt) to buy back shares. **"The debt raises the
-          firm's value by \$21M, whether it pays 4% or 8% interest."**
-        answer: true
+          An all-equity firm with no growth has assets whose cost of capital is \(r_A = 10\%\). The corporate tax rate is
+          \(\tau = 21\%\) and there are no costs of financial distress. The firm borrows to buy back shares and from now on
+          keeps its debt at a **constant fraction of firm value**, which (with no growth) means about **\$100M** of debt
+          every year. **"The debt raises the firm's value by \(\tau D = \$21\)M, whether it pays 4% or 8% interest."**
+        answer: false
         solution: |
-          **True.** The annual tax shield is \(T_c\,r_D\,D\); discounted as a perpetuity at \(r_D\), its PV is
-          \(\frac{T_c\,r_D\,D}{r_D} = T_c D = 0.21 \times 100 = \$21\)M. A higher rate gives a larger shield but it is
-          discounted at the same higher rate, so the rate cancels (MM with taxes: \(V_L = V_U + T_c D\)). With distress
-          costs, the tradeoff theory would subtract their PV.
+          **False.** The annual interest tax shield is \(\tau\,r_D\,D\). With a constant \(D/V\), the debt and its tax
+          shields move with firm value, so they carry the assets' risk and are discounted at \(r_A\) (L9 s.38; WG Flower
+          Farm):
+          \[ PV(\text{ITS}) = \frac{\tau\,r_D\,D}{r_A} = \frac{0.21 \times 0.04 \times 100}{0.10} = \$8.4\text{M at 4\%},
+             \qquad \frac{0.21 \times 0.08 \times 100}{0.10} = \$16.8\text{M at 8\%}. \]
+          So \(V_L = V_U + PV(\text{ITS})\) rises by less than \$21M, and by an amount that depends on the interest rate.
+          The rate would cancel (giving \(\tau D\)) only if the shields were discounted at \(r_D\), which applies to debt
+          fixed in dollar terms (the APV method, beyond this course).
         tags: [tax-shield, mm-taxes, capital-structure]
 
   # ------------------------------------------------------------------ Q2 MM
@@ -220,7 +224,7 @@ questions:
         difficulty: 2
         prompt: |
           Now consider a different setting with corporate taxes and costs of financial distress. An all-equity firm, Orca,
-          is worth \(V_U = \$600\)M. Its CFO estimates the present values below for different amounts of permanent debt
+          is worth \(V_U = \$600\)M. Its CFO estimates the present values below for different amounts of debt
           (\$ millions):
 
           | Debt | PV(interest tax shields) | PV(expected costs of financial distress) |
@@ -259,7 +263,7 @@ questions:
           - 'Selling assets to a buyer who pays their full value even in bankruptcy'
         answer: 2
         solution: |
-          Intangible assets and growth options lose value in distress (lost customers, fire sales, underinvestment), so
+          Intangible assets and growth options lose value in distress (lost customers and suppliers, fire sales), so
           expected distress costs rise faster with debt and the optimum moves to less debt. A higher tax rate raises the
           value of the tax shields (more debt); stable cash flows lower default probability (more debt); assets that keep
           their value in bankruptcy lower distress costs (more debt).
@@ -687,8 +691,9 @@ questions:
         answer: true
         solution: |
           **True.** A larger forgone cash flow lowers the warehouse's value next year ex cash flow (e.g. a \$30M cash flow
-          gives 110 or 56), so the call pays less (10 instead of 30) and is worth less (\$4.09M), close to building now.
-          Forgone cash flows play the role of dividends on the underlying: they make waiting costly.
+          gives 110 or 56), so the call pays less (10 instead of 30) and is worth less (\$4.09M by the same replication),
+          close to the \$4M from building now. Waiting forgoes the cash flows from investing now, so the larger they are,
+          the more costly waiting becomes and the more attractive it is to invest early.
 
   # ------------------------------------------------------------------ Q8 first half
   - id: px-final-b-08
@@ -730,7 +735,7 @@ questions:
         tol: 0.03
         solution: |
           Every payment arrives one year earlier than in the first lease, so every PV is multiplied by 1.07
-          (an annuity due):
+          (shift the whole stream one year earlier: value \(= (1 + r) \times\) the end-of-year growing annuity):
           \(PV = 1.07 \times 17.5577 = \$18.79\)M. Equivalently: \(1.2 + \frac{1.2 \times 1.025}{0.07 - 0.025}\left[1 - \left(\tfrac{1.025}{1.07}\right)^{24}\right]\).
           (Using the formula unchanged, \$17.56M, ignores the timing shift; dividing by 1.07 instead of multiplying gives
           \$16.41M.)
@@ -778,13 +783,19 @@ questions:
       - type: numeric
         points: 2
         difficulty: 2
-        prompt: '(B) What is the present value of Pierline''s growth opportunities (PVGO) per share? Answer in dollars.'
+        prompt: |
+          (B) Suppose instead that Pierline paid out **all** of its earnings as dividends (no reinvestment, so no growth).
+          Its share price would then be \(EPS_1/r\). By how much does Pierline's actual 60% reinvestment policy raise its
+          share price above that full-payout price? Answer in dollars per share.
         answer: 11.6883
         unit: '$'
         tol: 0.05
         solution: |
-          No-growth value \(= EPS_1/r = 5.00/0.11 = \$45.45\). \(PVGO = 57.14 - 45.45 = \$11.69\) > 0, as expected since
-          \(ROE = 12.5\% > r = 11\%\): reinvesting creates value.
+          Full payout: \(b = 0\), \(g = 0\), so \(P_0 = EPS_1/r = 5.00/0.11 = \$45.45\) (the same as
+          \(\frac{ROE - g}{r - g}BV_0 = \frac{0.125}{0.11} \times 40\) with \(g = 0\)).
+          With 60% reinvestment the price is \$57.14, so reinvesting adds \(57.14 - 45.45 = \$11.69\) per share.
+          It adds value because \(ROE = 12.5\% > r = 11\%\): each retained dollar earns more than shareholders' opportunity
+          cost (L8 s.22). If ROE were below 11%, the same policy would **lower** the price.
       - type: numeric
         points: 2
         difficulty: 1

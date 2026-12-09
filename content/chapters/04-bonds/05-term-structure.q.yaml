@@ -297,7 +297,7 @@
     - type: tf
       difficulty: 2
       prompt: |
-        **"This humped curve (spot rates of about 1%, 5% and 4%) means that, under the EH, the market expects the
+        **"This curve (spot rates of about 1%, 5% and 4%) means that, under the EH, the market expects the
         1-year rate to jump next year and then fall sharply the year after."**
       answer: true
       solution: |

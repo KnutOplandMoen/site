@@ -34,7 +34,7 @@ the end of each year. \(F\) = face value, \(C\) = coupon = coupon rate × \(F\),
 | \(P = \dfrac{C}{y}\left[1 - \dfrac{1}{(1+y)^T}\right] + \dfrac{F}{(1+y)^T}\) | price given YTM (annuity + face) |
 | ZCB: \(y = r_T = (F/P)^{1/T} - 1\) | YTM of a zero = spot rate |
 | 2 periods: \(x = \dfrac{-C + \sqrt{C^2 + 4P(C+F)}}{2(C+F)}\), \(y = 1/x - 1\) | solves \(P = Cx + (C+F)x^2\), \(x = 1/(1+y)\) |
-| Coupon = \(y\) ⇒ \(P = F\) (par); coupon > \(y\) ⇒ premium; coupon < \(y\) ⇒ discount | price and yield move **inversely** |
+| Coupon = \(y\) ⇒ \(P = F\) (par); coupon > \(y\) ⇒ premium; coupon < \(y\) ⇒ discount | derived from the YTM formula (not on the slides); price and yield move **inversely** |
 | Up-sloping curve: coupon-bond \(y\) slightly < \(r_T\); inverted: slightly > \(r_T\); flat: \(y = r\) | YTM = blend of spot rates, weighted toward big payments |
 
 ### Term structure and the Expectations Hypothesis (4.5)

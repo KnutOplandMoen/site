@@ -7,8 +7,8 @@
   back: 'To understand the discount rate, we first need to understand diversification: only risk that survives diversification is priced.'
 - front: 'Bessembinder (2018): key finding'
   back: |
-    Lifetime returns of individual US stocks are extremely right-skewed: the most common outcome is about −100%, most stocks
-    underperform T-bills, and a few huge winners drive the market's return. Holding one stock is very risky.
+    Over a long enough window, most stocks are wiped out (L10 s.17): lifetime buy-and-hold returns of individual US stocks
+    peak at about −100%, with a long right tail of a few huge winners. Holding one stock is very risky.
 - front: 'Diversifiable (idiosyncratic) vs systematic risk'
   back: 'Diversifiable risk disappears in a portfolio and earns no premium; systematic (market) risk remains and is what investors are paid for.'
 - front: 'Realized return formula'
@@ -26,14 +26,14 @@
   back: '\(\sqrt{0.0225} = 15\%\), not 2.25%. Variance is in squared units; SD is in the units of the return.'
 - front: 'Sample variance from historical data'
   back: |
-    \(\hat\sigma^2 = \frac{1}{T-1}\sum_t (r_t - \bar r)^2\) (Excel VAR.S; SD = STDEV.S). Divide by \(T-1\) because deviations are
-    measured from the sample mean, fitted to the same data.
-- front: 'VAR.S vs VAR.P'
-  back: 'VAR.S divides by \(T-1\) (course convention); VAR.P divides by \(T\) and is smaller by the factor \((T-1)/T\).'
+    \(\hat\sigma^2 = \frac{1}{T-1}\sum_t (r_t - \bar r)^2\) (Excel VAR.S; SD = STDEV.S, L10 s.31). Always divide by \(T-1\) for
+    sample estimates from data (course convention).
+- front: 'Which Excel functions does the course use for historical data?'
+  back: 'AVERAGE, VAR.S and STDEV.S (L10 s.31): the sample versions, dividing by \(T-1\).'
 - front: '"Average annualized return is swamped by noise" means...'
   back: 'Return volatility is so large relative to the mean that a few years of data say little about the expected return.'
 - front: 'Skewness'
-  back: 'Asymmetry of the distribution. Negative skew: big losses more likely than big gains. Positive skew: big gains more likely (mean above median).'
+  back: 'Asymmetry of the distribution. Negative skew: big losses more likely than big gains. Positive skew: big gains more likely (so the mean tends to sit above the median; combining the two s.32 bullets).'
 - front: 'Kurtosis'
   back: 'Fatness of the tails. High kurtosis: extreme outcomes (outliers) are more likely than under a normal distribution.'
 - front: 'S&P 500, large stocks, small stocks, T-bills since 1926 (mean / SD)'

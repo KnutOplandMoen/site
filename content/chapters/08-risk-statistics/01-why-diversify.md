@@ -40,13 +40,18 @@ Most investors, and most managers deciding on a discount rate, have no such edge
 
 ### How risky is it to hold just one stock?
 
-Bessembinder (2018) studied the buy-and-hold returns of every US common stock since 1926 (L10 s.17). His key findings:
+Bessembinder (2018) studied the buy-and-hold returns of every US common stock since 1926 (L10 s.17). The slide's key finding:
 
-- The distribution of **lifetime** returns of individual stocks is extremely **skewed**. The most common outcome, the peak of the
-  histogram, is about **−100%**: the stock is eventually wiped out.
-- Most individual stocks earn less over their lifetime than one-month Treasury bills.
-- The stock market as a whole still beats T-bills, because a **small number of huge winners** produce almost all of the
-  aggregate gains.
+- **Over a long enough window, most stocks are wiped out** (a −100% return). The histogram of **lifetime** buy-and-hold returns
+  peaks at about **−100%** and has a long right tail of a few very large winners: the distribution is extremely **skewed**.
+- Yet the stock market as a whole has earned far more than T-bills (S&P 500 11.7% vs T-bills 3.3% a year since 1926, L10 s.33).
+  The two facts fit together only because the right tail of a few huge winners carries the average.
+
+::: note Beyond the course: more from Bessembinder's paper
+The paper itself goes further than the slide: it reports that most individual stocks earned less over their lifetime than
+one-month Treasury bills, and that a small number of stocks account for almost all of the market's aggregate gains. These
+details are not on L10 s.17 and are not tested here.
+:::
 
 <figure class="fig">
 <svg viewBox="0 0 640 230" width="100%" role="img" aria-label="Stylized skewed distribution of lifetime stock returns">
@@ -189,7 +194,7 @@ payoffs to **offset** state by state. Under no arbitrage, 100% of GLF plus two-t
 
 ::: exam How this shows up on the exam
 - **T/F items** on the intuition: "A stock with very volatile cash flows must have a high discount rate" (False: only non-diversifiable
-  risk is priced); "most individual stocks underperform T-bills" (True, Bessembinder).
+  risk is priced); "over a long window, most individual stocks are wiped out" (True, Bessembinder, L10 s.17).
 - **Short numericals** in the SGS/URU style: expected dividend, naive perpetuity value, value of the riskless combination, no-arbitrage
   value of one firm given the other's price.
 - The final-review deck (L20 s.24–25) lists diversification right before CAPM: expect the "diversifiable risk is not priced" logic to be
@@ -198,7 +203,7 @@ payoffs to **offset** state by state. Under no arbitrage, 100% of GLF plus two-t
 
 ::: recap
 - Part C asks where the discount rate comes from; the answer starts with diversification.
-- Single stocks are lottery-like: the most common lifetime outcome is about −100%, and a few winners drive the market (Bessembinder 2018).
+- Single stocks are lottery-like: over a long window most are wiped out (lifetime returns peak near −100%, with a long right tail of a few big winners; Bessembinder 2018, L10 s.17).
 - SGS/URU: each firm alone looks very risky (naive value $5M at 10%), but together they form a riskless perpetuity ($100M at 1%), so each is worth $50M.
 - Risk that can be diversified away is not priced; each firm is discounted at \(r_f\) in this extreme example.
 - What matters is how an asset moves **with other assets**, which is why we next learn to measure returns, volatility and co-movement.

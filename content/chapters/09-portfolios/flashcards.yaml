@@ -22,10 +22,10 @@
     Whenever \(\rho < 1\). Then \(\sigma_p < w_1\sigma_1 + w_2\sigma_2\) (long-only). With \(\rho = 1\) the SD is just
     the weighted average of SDs, so there is no benefit.
 
-- front: 'Why is diversification a "free lunch"?'
+- front: 'Why does diversification cost nothing in expected return?'
   back: |
     It lowers risk (the variance shrinks through the covariance term) while the expected return stays the weighted
-    average. You give up no expected return.
+    average. (Not to be confused with the course's "no free lunch" = CAPM alpha of zero, ch. 11.)
 
 - front: 'Riskless portfolio with \(\rho = -1\)'
   back: |
@@ -97,8 +97,8 @@
 
 - front: 'Mean–variance utility'
   back: |
-    \(U = E[R_p] - \frac{\gamma}{2}\Var(R_p)\), \(\gamma\) = risk aversion. \(U\) is a certainty equivalent: the risk-free
-    return the investor would accept instead.
+    \(U = E[R_p] - \frac{\gamma}{2}\Var(R_p)\), \(\gamma\) = risk aversion (written \(A\) in L13–14). Interpretation (not on
+    the slides): \(U\) is a certainty equivalent, the risk-free return the investor would accept instead.
 
 - front: 'Indifference curves: shape and risk aversion'
   back: |
@@ -120,10 +120,10 @@
     Yes. With \(\rho = 0.2\), mixing it in lowers portfolio risk: 90% ABC / 10% XYZ has SD 18.66% < 20%, and the
     lowest-SD mixes hold about a third in XYZ. What matters is an asset's contribution to the portfolio.
 
-- front: 'When is some long-only mix safer than the safer asset alone?'
+- front: 'Does \(\rho < 1\) guarantee that a long-only mix is safer than the safer asset alone?'
   back: |
-    Only if \(\rho < \sigma_1/\sigma_2\) (asset 1 = the safer one), i.e. \(\sigma_{12} < \sigma_1^2\). \(\rho < 1\) only
-    guarantees an SD below the *weighted average* of the SDs.
+    No. \(\rho < 1\) only guarantees an SD below the *weighted average* of the SDs. To know whether a mix beats the safer
+    asset, compute its SD and compare (as in the IBM–Merck table, L11 s.70).
 
 - front: '"tangency portfolio" on L11 s.84 vs the tangency portfolio T'
   back: |

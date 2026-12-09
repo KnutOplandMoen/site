@@ -362,7 +362,7 @@
   unit: '%'
   tol: 0.02
   solution: |
-    The certainty equivalent is \(U = 0.11 - 1.5(0.04) = 0.05\). A risk-free asset has utility \(r_f\), so she is
+    The portfolio's utility is \(U = 0.11 - 1.5(0.04) = 0.05\). T-bills have \(\Var = 0\), so their utility is just \(r_f\); she is
     indifferent at \(r_f = 5\%\). At a higher \(r_f\) she prefers T-bills; at a lower one, the risky portfolio.
   tags: [utility, certainty-equivalent]
 

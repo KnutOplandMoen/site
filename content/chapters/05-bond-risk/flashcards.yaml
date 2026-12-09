@@ -20,7 +20,7 @@
 
 - front: 'Price risk vs. reinvestment risk'
   back: |
-    Long bonds: big price risk (lose when rates rise), little reinvestment risk. T-bills: little price risk, big
+    Long zeros: big price risk (lose when rates rise), little reinvestment risk. T-bills: little price risk, big
     reinvestment risk (income falls when rates fall). The "safe" maturity depends on when you need the money.
 
 - front: 'Duration (Macaulay): definition and formula'
@@ -56,7 +56,7 @@
     Market-value-weighted average: \(D_p = \sum_i w_i D_i\). E.g. 30% in a 5-year ZCB + 70% in a 15-year ZCB ⇒
     \(D = 12\) years (recitation).
 
-- front: 'How accurate is the MD approximation? (convexity, qualitatively)'
+- front: 'How accurate is the MD approximation? (curvature, qualitatively)'
   back: |
     Excellent for small \(\Delta y\); poor for large moves. The true price–yield curve lies **above** the MD tangent, so
     MD overstates losses and understates gains. No convexity formula in this course.
@@ -121,8 +121,9 @@
 
 - front: 'Promised yield vs. expected return'
   back: |
-    Promised yield \(= 1/P - 1 = (1+r)/p - 1 > r\). The spread pays for expected default; expected return is only \(r\)
-    in the lecture model. E.g. \(p = 0.95\), \(r = 5\%\): \(P = 0.9048\), promised 10.53%.
+    Derived from the slide formula (not on the slides): promised yield \(= 1/P - 1 = (1+r)/p - 1 > r\). The spread
+    pays for expected default; expected return is only \(r\) in the lecture model. E.g. \(p = 0.95\), \(r = 5\%\):
+    \(P = 0.9048\), promised 10.53%.
 
 - front: 'Investment grade vs. junk'
   back: 'Investment grade: Aaa–Baa (Moody''s), AAA–BBB (S&P, Fitch). Speculative ("junk"): Ba / BB and below.'

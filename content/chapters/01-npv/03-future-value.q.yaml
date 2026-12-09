@@ -81,13 +81,17 @@
   type: numeric
   difficulty: 1
   prompt: |
-    A credit union quotes 12% APR, compounded monthly. What is the effective annual rate? (in %, 2 decimals)
-  answer: 12.68
-  unit: '%'
-  tol: 0.01
+    A savings account pays 6% APR, compounded monthly, so it credits 0.5% interest every month. You deposit $2,000
+    today and make no other deposits or withdrawals. How much is in the account after 3 years? (in $, 2 decimals)
+  answer: 2393.36
+  unit: '$'
+  tol: '0.1%'
   solution: |
-    \[ \text{EAR} = (1 + 0.12/12)^{12} - 1 = 1.01^{12} - 1 = 12.68\%. \]
-  tags: [apr-ear]
+    The rate per period is \(\text{APR}/12 = 0.5\%\) per month (L1 s.60), and 3 years are 36 months:
+    \[ \FV = 2{,}000 \times 1.005^{36} = 2{,}000 \times 1.196681 = \$2{,}393.36. \]
+    Using 6% a year for 3 years (\(2{,}000 \times 1.06^3 = \$2{,}382.03\)) ignores the monthly crediting.
+  source: 'L1 s.60 (rate per period = APR/12)'
+  tags: [fv, rate-per-period]
 
 - id: npv-future-value-07
   type: numeric
@@ -135,62 +139,67 @@
   type: mcq
   difficulty: 2
   prompt: |
-    (Extension: the lecture only converts APR → EAR.) An investment earns an effective annual rate of 6%. What is the
-    equivalent **monthly** rate?
+    You have $5,000 to save for 10 years. Option 1: deposit it today in an account paying 5% a year. Option 2: keep
+    the cash (earning nothing) for 2 years, then deposit it at 7% a year for the remaining 8 years. Both accounts
+    compound annually. Which option leaves more at the end of year 10?
   choices:
-    - '0.4868%'
-    - '0.5000%'
-    - '0.5140%'
-    - '0.0500%'
+    - 'Option 2: $8,590.93 vs $8,144.47'
+    - 'Option 1: $8,144.47 vs $7,800.00'
+    - 'Option 2: $9,835.76 vs $8,144.47'
+    - 'Option 1, because money invested earlier always grows to more'
   answer: 0
   solution: |
-    \[ r_{\text{month}} = (1.06)^{1/12} - 1 = 0.4868\%. \]
-    Check: \(1.004868^{12} = 1.06\).
-    - 0.5% is \(6\%/12\). Dividing works for an APR, not for an EAR: 0.5% a month compounds to
-      \(1.005^{12} - 1 = 6.17\%\) a year.
-    - 0.5140% is \(6.17\%/12\), the same mistake in the other direction.
-    - 0.05% is off by a factor of 10.
-  tags: [apr-ear, extension]
+    Compare the two balances at the same date, \(t = 10\):
+    - Option 1: \(5{,}000 \times 1.05^{10} = \$8{,}144.47\).
+    - Option 2: \(5{,}000 \times 1.07^{8} = \$8{,}590.93\).
+
+    **Option 2** wins: the higher rate more than makes up for the two idle years.
+    - $7,800 is simple interest at 7% for 8 years (\(5{,}000 \times 1.56\)); it ignores compounding.
+    - $9,835.76 compounds at 7% for 10 years, but the money is invested for only 8.
+    - Investing earlier helps only at the same rate. Here the rates differ, so you have to compute.
+  tags: [fv, compounding]
 
 - id: npv-future-value-11
   type: mcq
   difficulty: 2
   prompt: |
-    (Extension: the lecture only converts APR → EAR.) A lender wants to earn an effective annual rate of 10% on a loan
-    with monthly compounding. What APR should it quote?
+    An investment of $2,500 grows to $4,000 in 6 years. What annual rate of return, compounded annually, did it earn?
   choices:
-    - '9.569%'
-    - '10.000%'
-    - '10.471%'
-    - '0.833%'
+    - '8.15%'
+    - '10.00%'
+    - '6.95%'
+    - '9.86%'
   answer: 0
   solution: |
-    Monthly rate \(= 1.10^{1/12} - 1 = 0.79741\%\), so \(\text{APR} = 12 \times 0.79741\% = 9.569\%\). Check:
-    \((1 + 0.09569/12)^{12} - 1 = 10.00\%\).
-    - Quoting 10% APR would give an EAR of \((1 + 0.10/12)^{12} - 1 = 10.47\%\), more than the lender needs.
-    - 10.471% goes the wrong way: it is the EAR of a 10% APR.
-    - 0.833% is \(10\%/12\), a (wrong) monthly rate, not an APR.
-  tags: [apr-ear, extension]
+    Solve \(2{,}500(1+r)^6 = 4{,}000\):
+    \[ r = \left(\frac{4{,}000}{2{,}500}\right)^{1/6} - 1 = 1.6^{1/6} - 1 = 8.15\%. \]
+    Check: \(2{,}500 \times 1.0815^6 = 4{,}000\).
+    - 10.00% is the simple-interest answer (60% gain spread over 6 years). It ignores compounding.
+    - 6.95% uses 7 years (\(1.6^{1/7} - 1\)), and 9.86% uses 5 years (\(1.6^{1/5} - 1\)): miscounted periods.
+  tags: [fv, implied-rate]
 
 - id: npv-future-value-12
   type: mcq
   difficulty: 2
-  prompt: 'Which savings account offers the highest effective annual rate?'
+  prompt: |
+    Money earns 5% per year, compounded annually. Which of these deposit plans leaves you with the most money at the
+    end of year 5?
   choices:
-    - '9.80% APR, compounded daily (365 days)'
-    - '9.90% APR, compounded monthly'
-    - '10.00% APR, compounded semiannually'
-    - '9.85% APR, compounded quarterly'
-  answer: 1
+    - '$10,000 deposited today'
+    - '$6,000 deposited today and $5,000 at the end of year 3'
+    - '$2,400 deposited at the end of each year, years 1 to 5'
+    - '$13,000 received at the end of year 5'
+  answer: 2
   solution: |
-    Convert every quote to an EAR:
-    - daily: \((1 + 0.098/365)^{365} - 1 = 10.29\%\)
-    - monthly: \((1 + 0.099/12)^{12} - 1 = 10.36\%\)
-    - semiannual: \(1.05^2 - 1 = 10.25\%\)
-    - quarterly: \((1 + 0.0985/4)^4 - 1 = 10.22\%\)
+    Move everything to the same date, \(t = 5\):
+    - $10,000 today: \(10{,}000 \times 1.05^5 = \$12{,}762.82\).
+    - $6,000 today and $5,000 at year 3: \(6{,}000 \times 1.05^5 + 5{,}000 \times 1.05^2 = 7{,}657.69 + 5{,}512.50 = \$13{,}170.19\).
+    - $2,400 a year: \(2{,}400(1.05^4 + 1.05^3 + 1.05^2 + 1.05 + 1) = 2{,}400 \times 5.525631 = \$13{,}261.52\).
+    - $13,000 at year 5: $13,000.
 
-    The 9.90% monthly account wins, even though 10% is the highest quoted APR.
-  tags: [apr-ear]
+    The **$2,400 a year** plan wins. The $13,000 lump sum has the largest undiscounted total, but money deposited
+    earlier earns interest for longer, so totals at different dates cannot be compared directly.
+  tags: [fv, streams]
 
 - id: npv-future-value-13
   type: group
@@ -200,12 +209,13 @@
   parts:
     - type: numeric
       difficulty: 1
-      prompt: 'What is the card''s effective annual rate? (in %, 2 decimals)'
-      answer: 23.14
+      prompt: 'What interest rate does the card charge per month? (in %, 2 decimals)'
+      answer: 1.75
       unit: '%'
-      tol: 0.01
+      tol: 0.005
       solution: |
-        \((1 + 0.21/12)^{12} - 1 = 1.0175^{12} - 1 = 23.14\%\).
+        The rate per period is the APR divided by the number of periods per year (L1 s.60): \(21\%/12 = 1.75\%\) per
+        month.
     - type: numeric
       difficulty: 2
       prompt: 'How much do you owe after one year? (in $, 2 decimals)'
@@ -213,7 +223,8 @@
       unit: '$'
       tol: '0.1%'
       solution: |
-        \(5{,}000 \times 1.0175^{12} = \$6{,}157.20\), the same as \(5{,}000 \times 1.2314\).
+        Twelve months at 1.75%: \(5{,}000 \times 1.0175^{12} = \$6{,}157.20\). That is more than the
+        \(5{,}000 \times 1.21 = \$6{,}050\) you would owe if interest were charged once a year.
     - type: numeric
       difficulty: 2
       prompt: 'How much do you owe after three years? (in $, 2 decimals)'
@@ -223,32 +234,35 @@
       solution: |
         \(5{,}000 \times 1.0175^{36} = \$9{,}337.04\). The balance nearly doubles in three years. Using
         \(5{,}000 \times 1.21^3 = \$8{,}858\) would ignore monthly compounding.
-  tags: [apr-ear, fv]
+  tags: [rate-per-period, fv]
 
 - id: npv-future-value-14
   type: open
   difficulty: 2
   prompt: |
-    Explain in 2–4 sentences why the effective annual rate exceeds the APR when interest is compounded more than once a
-    year, and why it is dangerous to compare loans by their APRs alone.
+    The lecture values the $24 paid for Manhattan at 6% and at 7% over 400 years ($318 billion vs $13.6 trillion).
+    In 2–4 sentences, explain why one percentage point makes such a difference, and what this implies for valuing
+    long-horizon cash flows.
   solution: |
-    - The APR is just the per-period rate times the number of periods. It ignores that interest credited early in
-      the year itself earns interest for the rest of the year.
-    - The EAR, \((1 + \text{APR}/m)^m - 1\), includes this interest on interest, so it is larger whenever \(m > 1\) and
-      rises with \(m\).
-    - Two loans with the same APR but different compounding frequencies (or different APRs and frequencies) have
-      different true costs. Only EARs, or rates with the same compounding, are comparable.
-  tags: [apr-ear]
+    - Compounding is exponential: each year's interest earns interest in every later year, so the growth factor is
+      \((1+r)^T\), not \(1 + rT\).
+    - The ratio of the two answers is \((1.07/1.06)^{400} \approx 43\). A small difference per year is raised to the
+      power 400.
+    - The same holds in reverse for present values: the further away a cash flow, the more its PV depends on the
+      discount rate. Choosing the discount rate is never a detail for long-lived projects (L1 s.42–43).
+  source: 'L1 s.42–43'
+  tags: [fv, compounding, manhattan]
 
 - id: npv-future-value-15
   type: tf
   difficulty: 1
-  prompt: '**"Two loans with the same APR always have the same effective cost."**'
-  answer: false
+  prompt: '**"A loan quoted at 12% APR with monthly payments charges 1% interest per month."**'
+  answer: true
   solution: |
-    False. The effective cost depends on the compounding frequency. 12% APR compounded annually is a 12.00% EAR, while
-    compounded monthly it is 12.68%.
-  tags: [apr-ear]
+    True. By definition the APR is the per-period rate times the number of periods per year, so the monthly rate is
+    \(12\%/12 = 1\%\) (L1 s.60). Use 1% per month, with \(T\) counted in months, to discount the monthly payments.
+  source: 'L1 s.60'
+  tags: [rate-per-period]
 
 - id: npv-future-value-16
   type: group
@@ -308,13 +322,12 @@
   type: tf
   difficulty: 2
   prompt: |
-    **"Holding the APR fixed (and positive), compounding more frequently always increases the effective annual
-    rate."**
-  answer: true
+    **"At a fixed annual rate, leaving a deposit in the bank for twice as many years doubles its future value."**
+  answer: false
   solution: |
-    True. More frequent compounding means interest is credited earlier and earns interest for longer. For 12% APR:
-    12.00% annual, 12.36% semiannual, 12.55% quarterly, 12.68% monthly, 12.75% daily.
-  tags: [apr-ear]
+    False. The growth factor is \((1+r)^T\), so doubling the horizon **squares** it. At 8%, $1 grows to
+    \(1.08^{10} = \$2.16\) in 10 years but to \(1.08^{20} = 2.16^2 = \$4.66\) in 20 years, more than twice as much.
+  tags: [fv, compounding]
 
 - id: npv-future-value-19
   type: group
@@ -325,16 +338,16 @@
   parts:
     - type: mcq
       difficulty: 1
-      prompt: 'What effective annual rate does the account pay?'
+      prompt: 'What interest rate does the account credit each month?'
       choices:
-        - '6.17%'
-        - '6.00%'
         - '0.50%'
+        - '6.00%'
+        - '0.05%'
         - '72.00%'
       answer: 0
       solution: |
-        \((1 + 0.06/12)^{12} - 1 = 1.005^{12} - 1 = 6.17\%\). 6.00% is the quoted APR, which ignores monthly compounding;
-        0.50% is the monthly rate; 72% multiplies instead of dividing.
+        The rate per period is \(\text{APR}/12 = 6\%/12 = 0.50\%\) per month (L1 s.60). 6.00% is the annual quote, not
+        a monthly rate; 0.05% misplaces the decimal; 72% multiplies by 12 instead of dividing.
     - type: numeric
       difficulty: 3
       prompt: 'How much is in the account at the end of year 4? (in $, 2 decimals)'
@@ -344,8 +357,7 @@
       solution: |
         Compound each deposit monthly for the months left until \(t = 4\): 48 months for the first and 24 for the second.
         \[ \FV_4 = 20{,}000 \times 1.005^{48} + 10{,}000 \times 1.005^{24} = 25{,}409.78 + 11{,}271.60 = \$36{,}681.38. \]
-        Equivalently, use the EAR per year: \(20{,}000 \times 1.0617^4 + 10{,}000 \times 1.0617^2\). Compounding at 6% a
-        year (\(\$36{,}485.54\)) ignores the monthly compounding.
+        Compounding at 6% a year (\(\$36{,}485.54\)) ignores the monthly compounding.
     - type: numeric
       difficulty: 3
       prompt: |
@@ -358,7 +370,7 @@
         The shortfall at \(t = 4\) is \(45{,}000 - 36{,}681.38 = \$8{,}318.62\). A deposit at \(t = 3\) grows for 12 months, so
         \[ D = \frac{8{,}318.62}{1.005^{12}} = \frac{8{,}318.62}{1.061678} = \$7{,}835.35. \]
         Depositing the full $8,318.62 would overshoot: it forgets that the deposit earns a year of interest.
-  tags: [fv, apr-ear, savings-target]
+  tags: [fv, rate-per-period, savings-target]
 
 - id: npv-future-value-20
   type: group
@@ -441,7 +453,7 @@
     - 'The future value in \(T\) years of a cash flow today is \(CF_0(1+r)^T\).'
     - At 6% vs 7% for 400 years, the value of the $24 paid for Manhattan differs by a factor of about 43.
     - 'The future value of a stream of cash flows at date \(T\) equals its NPV today times \((1+r)^T\).'
-    - The effective annual rate of a loan equals its APR divided by the number of compounding periods per year.
+    - $1,000 at 10% a year, compounded annually, grows to $2,000 in 10 years.
     - Future values and present values can be added together as long as they come from the same project.
   answer: [0, 1, 2]
   solution: |
@@ -452,7 +464,7 @@
       by \((1+r)^T\).
 
     Wrong:
-    - \(\text{APR}/m\) is the **per-period** rate. The EAR is \((1 + \text{APR}/m)^m - 1\).
+    - $2,000 is simple interest. With compounding, \(1{,}000 \times 1.10^{10} = \$2{,}593.74\).
     - Values may be added only when they are measured **at the same date**.
   source: 'L1 s.38–43'
   tags: [fv, compounding]
@@ -461,25 +473,23 @@
   type: mcq
   difficulty: 3
   prompt: |
-    Four savings accounts advertise: (I) "12% a year, credited monthly", (II) "1% a month, compounded monthly",
-    (III) "12.6% effective annual rate", (IV) "6.1% every six months, compounded semiannually". Which pays the most
-    per year?
+    You want to triple your money in 10 years. Your fund will earn 4% a year (compounded annually) for the first
+    5 years. What annual return does it need over the last 5 years?
   choices:
-    - Accounts I and II tie for the highest
-    - Account III, because it has the highest quoted number
-    - Account IV, because 2 × 6.1% = 12.2% is earned in addition to compounding
-    - Account I alone, because annual quotes always beat monthly ones
+    - '19.78%'
+    - '19.22%'
+    - '11.61%'
+    - '20.00%'
   answer: 0
   solution: |
-    Convert every offer to an EAR:
-    - I: 12% APR compounded monthly is 1% a month, so \(1.01^{12} - 1 = 12.68\%\).
-    - II: 1% a month is exactly the same thing: 12.68%.
-    - III: 12.60%.
-    - IV: \(1.061^2 - 1 = 12.57\%\).
-
-    I and II are the same account described two ways, and they pay the most. A "12.6% EAR" sounds higher than "12%" but is
-    not, because the 12% is an APR.
-  tags: [apr-ear]
+    After 5 years the growth factor is \(1.04^5 = 1.21665\). The last 5 years must supply the rest:
+    \[ (1+r)^5 = \frac{3}{1.21665} = 2.46577 \quad\Rightarrow\quad r = 2.46577^{1/5} - 1 = 19.78\%. \]
+    Check: \(1.04^5 \times 1.1978^5 = 3.00\).
+    - 11.61% \(= 3^{1/10} - 1\) is the constant rate that triples money in 10 years. It ignores the slow start.
+    - 19.22% makes the **average** of 4% and \(r\) equal 11.61%. Averaging rates ignores compounding: it leaves you
+      with \(2.93\times\), not \(3\times\).
+    - 20.00% is simple interest (200% over 10 years), not the rate needed in years 6–10.
+  tags: [fv, implied-rate]
 
 - id: npv-future-value-25
   type: numeric

@@ -2,7 +2,7 @@ title: 'Practice Final A'
 kind: final
 minutes: 180
 covers: 'Cumulative · ~70% second half'
-description: 'Full 180-minute final: CAPM → relevered beta → WACC → NPV, portfolios and the CAL, forward and put-call-parity arbitrage, collars, a binomial put, plus capital budgeting and duration.'
+description: 'Full 180-minute final: CAPM → relevered beta → WACC → NPV, portfolios and the CML, forward and put-call-parity arbitrage, collars, a binomial put, plus capital budgeting and duration.'
 instructions: |
   Closed book. Two double-sided formula sheets and a calculator allowed. **Show your work**: answers without work
   receive no credit, and partially correct work earns partial credit. For each True/False statement, say whether it is
@@ -160,7 +160,7 @@ questions:
         answer: true
         solution: |
           **True.** Both options gain from higher volatility (their payoffs are asymmetric: bigger good outcomes help, bigger
-          bad outcomes cost nothing beyond zero). By put-call parity, \(C - P = S - K/(1+r)^T\) (or \(S - Ke^{-rT}\)),
+          bad outcomes cost nothing beyond zero). By put-call parity, \(C - P = S - K/(1+r)^T\),
           which does not depend on \(\sigma\). So \(C - P\) is unchanged, and any change in \(C\) must be matched by the
           same change in \(P\).
         tags: [black-scholes, put-call-parity]
@@ -417,7 +417,7 @@ questions:
   - id: px-final-a-05
     type: group
     prompt: |
-      **Question 5 (16 points). Two funds, the tangency portfolio and the CAL.**
+      **Question 5 (16 points). Two funds, the tangency portfolio and the CML.**
 
       | | Expected return | Volatility |
       |---|---:|---:|
@@ -463,8 +463,8 @@ questions:
         points: 4
         difficulty: 2
         prompt: |
-          An investor wants an expected return of **10%** and invests efficiently (on the capital allocation line through
-          the tangency portfolio). What is the volatility of her portfolio? In percent.
+          An investor wants an expected return of **10%** and invests efficiently (on the capital market line, CML: the line from
+          \(r_f\) through the tangency portfolio). What is the volatility of her portfolio? In percent.
         answer: 16.35
         unit: '%'
         tol: 0.06
@@ -472,7 +472,7 @@ questions:
           Put a fraction \(y\) of wealth in T and \(1 - y\) in the risk-free asset:
           \[ 3\% + y(8.5\% - 3\%) = 10\% \;\Rightarrow\; y = \frac{7}{5.5} = 1.273. \]
           \(y > 1\): she borrows 27.3% of her wealth at 3%. Volatility \(= y \times \sigma_T = 1.273 \times 12.85\% = 16.35\%\).
-          (Compare: to earn 9.5%, the CAL needs only \(6.5/0.428 = 15.18\%\) volatility, less than the 15.45% of the 70/30
+          (Compare: to earn 9.5%, the CML needs only \(6.5/0.428 = 15.18\%\) volatility, less than the 15.45% of the 70/30
           mix. The 70/30 portfolio is inefficient.)
       - type: numeric
         points: 3
@@ -484,7 +484,7 @@ questions:
         solution: |
           Borrowing \(= (y - 1) \times 200{,}000 = 0.2727 \times 200{,}000 = \$54{,}545\).
           She invests \(1.2727 \times 200{,}000 = \$254{,}545\) in T: \$127,273 in each fund.
-        tags: [portfolios, sharpe-ratio, tangency, cal]
+        tags: [portfolios, sharpe-ratio, tangency, cml]
 
   # ------------------------------------------------------------------ Q6 Forwards (13)
   - id: px-final-a-06

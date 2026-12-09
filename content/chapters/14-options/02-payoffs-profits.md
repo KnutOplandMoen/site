@@ -110,6 +110,10 @@ The net payoff is zero when \(S_T - 100 = 10.05\), i.e. **\(S_T = \$110.05\)**.
 **Break-even** (long or short, same price): call \(S_T = K + C\); put \(S_T = K - P\).
 :::
 
+::: note Slide typo: L20 s.37
+The review deck's long-call diagram (L20 s.37) labels the flat part of the **net payoff** "−K". It should be **−C**: below the strike the call expires worthless and you have lost only the premium. With \(K = 100\) and \(C = 10\), the net payoff for \(S_T \le 100\) is −\$10, not −\$100.
+:::
+
 ::: pitfall The buyer can still lose money when the option is in the money
 At \(S_T = 105\) the Apple call is in the money and you **should exercise**: exercising gives \$5, not exercising gives \$0. Yet your profit is \(5 - 10 = -\$5\). The premium is **sunk** at expiry, so the exercise decision depends only on \(S_T\) vs \(K\), never on the premium. "In the money" ≠ "profitable".
 :::
@@ -163,7 +167,7 @@ Pick a preset, or change strikes and prices, and move \(S_T\). The readout gives
 
 ## Payoff diagrams versus forwards
 
-A long forward at \(F\) pays \(S_T - F\): a straight line through \(F\) with slope +1, negative below \(F\). A long call is the same line with the negative part cut off. That missing downside is what the call premium buys. A short forward is a straight line with slope −1, and a long put is that line with its negative part cut off. Forwards are **linear** and options are **kinked**: this is why options can hedge one side of a risk only.
+A long forward at \(F_{0,T}\) pays \(S_T - F_{0,T}\): a straight line through \(F_{0,T}\) with slope +1, negative below \(F_{0,T}\). A long call is the same line with the negative part cut off. That missing downside is what the call premium buys. A short forward is a straight line with slope −1, and a long put is that line with its negative part cut off. Forwards are **linear** and options are **kinked**: this is why options can hedge one side of a risk only.
 
 ::: exam How this shows up
 - "Fill in the payoff table / draw the payoff and profit diagram of …" — label both axes, the strike, the premium level and the break-even.

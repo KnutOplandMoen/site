@@ -479,7 +479,7 @@
     - 4.41% scales that total by \(12/9\) (simple interest), ignoring compounding within the year.
     - 2.47% uses the exponent \(t = 0.75\) instead of \(1/t\), i.e. it shrinks the 9-month return instead of
       annualizing it.
-  source: 'L5 s.11 (annualizing sub-year maturities)'
+  source: 'Extension of L5 s.11 (annualizing sub-year maturities); the course''s own problems use whole years'
   tags: [annualizing]
 
 - id: bonds-zero-coupon-22
@@ -500,5 +500,5 @@
     \[ \NPV = -10.0 + 3.916 + 6.196 = +\$0.112\text{m} \approx +\$112\text{k} \]
     Common errors: discounting the $7m over 2 years (NPV ≈ +$265k) or 3 years (≈ −$37k) instead of 2.5 flips or
     distorts the answer. Fractional horizons are handled exactly like whole years: \((1+r_t)^t\) with \(t = 2.5\).
-  source: 'Variant of Problem Set 2, Problem 1 (fractional maturities as in L5 s.11)'
+  source: 'Variant of Problem Set 2, Problem 1; extension: fractional maturity (the course''s own problems use whole years)'
   tags: [spot-rates, npv, annualizing]

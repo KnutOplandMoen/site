@@ -524,6 +524,6 @@
   solution: |
     False. Correlations have risen (L11 s.79), so the benefit is **smaller** than it used to be, but any correlation
     below 1 still lowers the portfolio SD below the weighted average of the SDs. What has shrunk is the size of the
-    free lunch, not its existence.
+    risk reduction, not its existence.
   source: 'L11 s.79'
   tags: [international]

@@ -125,11 +125,15 @@ With perfect correlation the portfolio SD is exactly the weighted average of the
 
 \[ \rho < 1 \;\Longrightarrow\; \sigma_p < w_1\sigma_1 + w_2\sigma_2 . \]
 
-The expected return is still the weighted average. **Diversification lowers risk without lowering expected return.** That is why it is often called the only free lunch in finance.
+The expected return is still the weighted average. **Diversification reduces risk at no cost in expected return.** People sometimes call this a "free lunch"; careful, because the course uses "no free lunch" for a different idea, that alpha should be zero in the CAPM ([chapter 11](/ch/capm-evidence/no-free-lunch/)).
 
-**Below the average is not the same as below the safer asset.** \(\rho < 1\) guarantees that the portfolio SD is below the *weighted average* of the SDs. Whether some long-only mix is safer than the *safer* asset on its own is a stronger condition. Let asset 1 be the safer one (\(\sigma_1 < \sigma_2\)) and move a small fraction \(\varepsilon\) of the money into asset 2. Plugging \(w_1 = 1-\varepsilon\) into the variance formula and dropping the tiny \(\varepsilon^2\) terms gives
-\[ \sigma_p^2 \approx \sigma_1^2 - 2\varepsilon\,(\sigma_1^2 - \sigma_{12}) . \]
-The variance falls only if \(\sigma_{12} < \sigma_1^2\), i.e. \(\rho < \sigma_1/\sigma_2\). For ABC (20%) and XYZ (25%) in the example above, that threshold is 0.8, and \(\rho = 0.2\) is far below it. For a 20% stock and a 40% stock it is 0.5: with \(\rho = 0.6\), every long-only mix is riskier than the 20% stock, even though diversification still beats the weighted average.
+**Below the average is not the same as below the safer asset.** \(\rho < 1\) guarantees that the portfolio SD is below the *weighted average* of the SDs. It does **not** guarantee that a mix is safer than the *safer* asset on its own. The course's way to check is to compute and compare, as in the IBM–Merck table (L11 s.70). Example: a 20% stock and a 40% stock with \(\rho = 0.6\). The 90/10 mix has
+\[ \sigma_p^2 = 0.81(0.04) + 0.01(0.16) + 2(0.9)(0.1)(0.6)(0.2)(0.4) = 0.04264, \qquad \sigma_p = 20.65\% > 20\%, \]
+riskier than the 20% stock alone, even though it is below the weighted average (22%). With \(\rho = 0.3\) the same mix has \(\sigma_p = 19.58\%\), safer than the 20% stock.
+
+::: note Beyond the course: a threshold for the correlation
+Moving a small fraction \(\varepsilon\) from the safer asset 1 into asset 2 changes the variance by about \(-2\varepsilon(\sigma_1^2 - \sigma_{12})\), so some long-only mix beats asset 1 only if \(\rho < \sigma_1/\sigma_2\). This calculus shortcut is a corollary of the closed-form minimum-variance weight, which is not on the slides; it is not needed or tested. On the exam, compute the SDs and compare.
+:::
 
 <div data-q="portfolios-two-asset-19"></div>
 
@@ -265,6 +269,6 @@ The L20 review deck lists the two-asset mean and variance formulas as core final
 - Weights \(w_i = N_iP_i/V_p\) are market-value shares and sum to 1.
 - \(E[r_p] = w_1E[r_1] + w_2E[r_2]\): a weighted average.
 - \(\Var(r_p) = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2\). Equivalently, sum the cells of the weighted covariance table.
-- If \(\rho < 1\), the portfolio SD is below the weighted average of SDs, so diversification is a free lunch. If \(\rho = -1\), the mix \(w_1 = \sigma_2/(\sigma_1+\sigma_2)\) is riskless.
+- If \(\rho < 1\), the portfolio SD is below the weighted average of SDs: diversification reduces risk at no cost in expected return. (Whether a mix beats the *safer* asset: compute and compare.) If \(\rho = -1\), the mix \(w_1 = \sigma_2/(\sigma_1+\sigma_2)\) is riskless.
 - Target return: \(w_1 = (\bar\mu - E[r_2])/(E[r_1]-E[r_2])\).
 :::

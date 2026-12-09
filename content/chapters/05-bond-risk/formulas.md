@@ -46,6 +46,6 @@ true price lies **above** the MD line, so the approximation is poor for large \(
 | Quantity | Formula | Notes |
 |---|---|---|
 | Defaultable 1-year ZCB | \(P = \dfrac{p\times \$1 + (1-p)\times 0}{1+r}\) | PV of the **expected** payoff |
-| Promised yield | \(\dfrac{\$1}{P} - 1 = \dfrac{1+r}{p} - 1 > r\) | Expected return = \(r\) in this model |
-| Implied default probability | \(1 - p = 1 - P(1+r)\) | |
+| Promised yield | \(\dfrac{\$1}{P} - 1 = \dfrac{1+r}{p} - 1 > r\) | Derived from the slide formula and \(y = 1/P - 1\) (not on the slides). Expected return = \(r\) in this model |
+| Implied default probability | \(1 - p = 1 - P(1+r)\) | Derived (the slide formula run backwards; not on the slides) |
 | Ratings | Investment grade: Aaa–Baa / AAA–BBB; junk: Ba / BB and below | Moody's / S&P, Fitch |

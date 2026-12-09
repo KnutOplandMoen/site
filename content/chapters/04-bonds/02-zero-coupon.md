@@ -202,7 +202,7 @@ with no intermediate withdrawals.
 
 ## Where do zero-coupon Treasuries come from? STRIPS
 
-The Treasury itself issues mostly *coupon* notes and bonds; its only zero-coupon securities are short-term bills.
+Most Treasuries are issued as *coupon* notes and bonds (short-term bills are the exception).
 Long-maturity zeros are created by **stripping**: a coupon bond is split into pieces, and each coupon and the
 principal are sold as a separate zero-coupon security (L5 s.22). In the U.S. these are called **STRIPS**. A 10-year
 note with annual coupons becomes ten coupon STRIPS plus one principal STRIPS, each a ZCB with its own maturity.

@@ -1,6 +1,6 @@
 ---
 title: 'Who Uses Finance, and for What'
-summary: 'Households, businesses, and financial markets and institutions: the problems each one solves with finance, how markets crowdsource information, and a map of the whole course.'
+summary: 'Households, businesses, and financial markets and institutions: the problems each one solves with finance, what the course means by crowdsourcing and incentives, and a map of the whole course.'
 slides: 'Syllabus "Introduction" bullets; L1 s.21; L8 s.8, s.38; L20 s.6–7'
 minutes: 12
 ---
@@ -58,12 +58,12 @@ Markets make both possible at fair, consistent prices because competition remove
   <text x="140" y="286" text-anchor="end" style="font-size:15px">(debt, equity)</text>
   <text x="200" y="267" text-anchor="start" style="font-size:15px">interest,</text>
   <text x="200" y="286" text-anchor="start" style="font-size:15px">dividends</text>
-  <text x="170" y="400" text-anchor="middle" style="font-size:14px">Prices (interest rates, stock and bond</text>
-  <text x="170" y="419" text-anchor="middle" style="font-size:14px">prices) aggregate everyone’s information</text>
+  <text x="170" y="400" text-anchor="middle" style="font-size:14px">Market interest rates reflect a “consensus”</text>
+  <text x="170" y="419" text-anchor="middle" style="font-size:14px">discount rate of individuals (L1 s.21)</text>
 </svg>
 <figcaption>Savings flow from households through markets and institutions to businesses, which invest them. Cash
-flows from the investments come back as interest and dividends. Prices set along the way summarize the information
-and preferences of all participants.</figcaption>
+flows from the investments come back as interest and dividends. The interest rate at which savers and borrowers
+meet reflects a "consensus" discount rate of all of them (L1 s.21).</figcaption>
 </figure>
 
 ## Households
@@ -102,7 +102,9 @@ income has the same PV as that income. The market lets her move money between th
 
 ## Businesses
 
-A business faces three families of decisions. They give the course its structure (L8 s.38):
+A business faces three families of decisions. The split between investment and financing is on L8 s.18 ("previous
+units covered how to value projects … now turn to how to finance these projects"), and the three units of the course
+are on L8 s.38:
 
 1. **Investment (capital budgeting): which projects should we undertake?** Build the plant, launch the product, buy
    the competitor? The answer is the **NPV rule**: take projects whose cash flows are worth more than they cost
@@ -135,17 +137,24 @@ financial distress are what make financing matter in practice.
 ## Financial markets and institutions
 
 Between savers and businesses sit **financial markets** (stock exchanges, bond markets, derivatives markets) and
-**financial institutions** (banks, pension funds, insurers, mutual funds, venture capital funds). This list is
-general background; the course studies each job through the markets and contracts in the linked chapters:
+**financial institutions** (banks, pension funds, insurers, mutual funds, venture capital funds). The syllabus names
+them as the third user of finance but no slide lists what they do; the course studies them through the markets and
+contracts of later chapters: [equity markets](/ch/stocks/equity-markets/) (primary and secondary markets),
+[fixed-income markets](/ch/bonds/fixed-income-markets/), [portfolios](/ch/portfolios/),
+[risk management](/ch/risk-management/) and [venture capital](/ch/startups/).
+
+::: note Beyond the course: a textbook list of what markets and institutions do
+This list is general background, not slide content, and it is not tested.
 
 - **Intermediation across time.** Bond and stock markets let firms raise money directly from investors (primary
   market), and let investors trade with each other later (secondary market)
   ([Equity markets](/ch/stocks/equity-markets/), [Fixed-income markets](/ch/bonds/fixed-income-markets/)).
 - **Pooling and sharing risk.** A fund diversifies across hundreds of stocks ([Portfolios](/ch/portfolios/)).
   Futures and options let a farmer and a food company trade price risk ([Risk management](/ch/risk-management/)).
-- **Price discovery.** Market prices summarize what many participants know and want (next section).
+- **Price discovery.** Market prices summarize what many participants know and want.
 - **Screening, monitoring and incentives.** A VC fund evaluates hundreds of startups, funds a few, sits on their
   boards and releases money in stages ([Startups](/ch/startups/)).
+:::
 
 ## Crowdsourcing and incentives: why markets work
 
@@ -176,11 +185,12 @@ tested.
 
 Financial markets face the same problem all the time, and two ideas explain how they solve it.
 
-**1. Prices crowdsource information.** No single person knows the right discount rate or the right value of Apple.
-Each participant trades on what *they* know and how patient or risk averse *they* are. The market price summarizes
-all of it. The lecture makes the point for interest rates: they "should reflect 'consensus' average discount
-rate of individuals" (L1 s.21). Competition among many traders is also what makes arbitrage "close to nonexistent in
-the data" (L8 s.8). Whoever spots a mispricing has an incentive to trade on it, and trading on it corrects it. That
+**1. Market rates are a consensus.** The lecture's statement is about interest rates: they "should reflect
+'consensus' average discount rate of individuals" (L1 s.21). Patient savers lend, impatient borrowers and investing
+firms borrow, and the rate settles where the two sides balance, so it pools the time preferences of many people.
+(Reading this more broadly, as "market prices aggregate everyone's information", is our interpretation; the slides
+make the point only for interest rates.) Competition among many traders is also what makes arbitrage "close to
+nonexistent in the data" (L8 s.8). Whoever spots a mispricing has an incentive to trade on it, and trading on it corrects it. That
 is why, for most decisions in this course, we can take market rates and prices as given and use them to discount.
 The same slide adds that *your* own time value of money may differ from the market rate, a subtlety that "we'll
 often ignore" (L1 s.21). The market rate is what you can actually borrow or lend at, so it is the opportunity
@@ -232,8 +242,10 @@ calculations behind each user's problem are tested in the linked chapters.
   hedging).
 - **Households** save, borrow, invest and insure. Their problems are annuities, mortgages, inflation and portfolios.
 - **Businesses** make investment (NPV), financing (debt and equity) and risk-management decisions.
-- **Markets and institutions** intermediate, pool risk, discover prices and monitor.
-- Market prices **crowdsource** information and preferences. Contracts (equity, staging, covenants) align the
+- **Financial markets and institutions** connect savers with businesses. The course studies them through stocks,
+  bonds, portfolios, derivatives and venture capital.
+- Market interest rates reflect a **"consensus" discount rate** of many savers and borrowers (L1 s.21), and
+  competition makes arbitrage close to nonexistent (L8 s.8). Contracts (equity, staging, covenants) align the
   **incentives** of people who collaborate through finance. The course's emblem of this is DARPA's red-balloon
   challenge (L20 s.6): scattered information is only gathered when people have a reason to search and share.
 :::

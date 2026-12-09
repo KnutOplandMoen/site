@@ -273,8 +273,8 @@
     - The YTMs differ because each YTM is a **different blend** of the spot rates. With an upward-sloping curve,
       the low-coupon bond L has almost all its value at \(t = 3\), so its YTM is close to the (higher) 3-year spot
       rate. Bond H gets more value from early coupons discounted at lower short rates, so its YTM is lower.
-    - So a YTM difference between bonds of the same maturity can reflect only coupon size and curve shape (the
-      "coupon effect"), not a mispricing. To find a mispricing you must compare each price with its replication
+    - So a YTM difference between bonds of the same maturity can reflect only coupon size and curve shape, not a
+      mispricing. To find a mispricing you must compare each price with its replication
       value from zero-coupon prices.
   source: 'L5 s.25–26; L8 s.30'
   tags: [ytm-vs-spot]
@@ -413,8 +413,8 @@
     Prices: \(P_A = 2/1.03 + 2/1.04^2 + 102/1.05^3 = 91.91\) and \(P_B = 10/1.03 + 10/1.04^2 + 110/1.05^3 = 113.98\). Solving
     for the YTMs gives \(y_A = 4.97\%\) and \(y_B = 4.88\%\).
     A's value is concentrated at \(t = 3\) (discounted at 5%), so its YTM is closer to \(r_3\). B puts more weight on
-    the early coupons discounted at 3% and 4%, which pulls its YTM down. This is the "coupon effect": same maturity,
-    different YTMs, both fairly priced.
+    the early coupons discounted at 3% and 4%, which pulls its YTM down. Same maturity, different YTMs, both fairly
+    priced: the YTM is a blend of spot rates (L5 s.26, L8 s.30).
   tags: [ytm-vs-spot]
 
 - id: bonds-ytm-19

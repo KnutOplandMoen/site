@@ -40,7 +40,7 @@
 
 | Formula | Meaning |
 |---|---|
-| \(U = E[R_p] - \frac{\gamma}{2}\Var(R_p)\) | Mean–variance utility (decimals). \(\gamma\) = risk aversion. \(U\) = certainty equivalent. |
+| \(U = E[R_p] - \frac{\gamma}{2}\Var(R_p)\) | Mean–variance utility (decimals). \(\gamma\) = risk aversion (\(A\) in L13–14). \(U\) = certainty equivalent (interpretation, not on slides). |
 | Indifference curve: \(E = U + \frac{\gamma}{2}\sigma^2\) | Upward sloping and convex. Higher \(\gamma\) → steeper. |
 | Efficient frontier = upper part of the minimum-variance frontier (above the GMV portfolio) | Highest \(E\) for each \(\sigma\). Adding assets moves it north-west. |
 

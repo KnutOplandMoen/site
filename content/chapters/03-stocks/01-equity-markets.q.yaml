@@ -274,7 +274,7 @@
       solution: |
         \(r_{real} \approx 5.5\% - 7.5\% = -2.0\%\) per year. Ten years of holding stocks lost purchasing power.
         Long horizons do not make stocks safe.
-  source: 'L4 s.24–25'
+  source: 'L4 s.24–25; return formula from L10–11 (realized return)'
   tags: [returns, real-returns]
 
 - id: stocks-equity-markets-14
@@ -410,7 +410,7 @@
         sold at the $20 offer price, so they received $240M. Their remaining \(60 - 12 = 48\text{M}\) shares are now
         worth more on paper, but that is not cash. Only 18M of the 30M shares were Lumen's, so $780M mixes the
         firm's sale with the founders' sale and uses the wrong price.
-  source: 'Original; L4 s.20 (primary vs. secondary market, IPO)'
+  source: 'Original; extends L4 s.20 (primary vs. secondary market, IPO) + L7 dilution'
   tags: [ipo, primary-market, secondary-market]
 
 - id: stocks-equity-markets-19
@@ -496,7 +496,7 @@
     Year 2: \((-40\% + R_2)/2 = 10\%\), so \(R_2 = +60\%\). Wealth: \(\$1 \times 0.60 \times 1.60 = \$0.96\), a total
     return of **−4.0%**. The average return is +10% a year, yet you lost money. +20% adds the two returns, and
     +10% confuses the average with the outcome. To recover from a 40% loss you need \(1/0.60 - 1 = 66.7\%\), more
-    than 60%. (The market's 8% is not needed.) This is the lecture's 2008/09 point: averages of returns can be
-    misleading about what happens to your wealth.
-  source: 'Original; L4 s.24 (big swings do not cancel out)'
+    than 60%. (The market's 8% is not needed.) Using the lecture's 2008/09 numbers: averages of returns can be
+    misleading about what happens to your wealth (plain compounding, as in chapter 1).
+  source: 'Original; data from L4 s.24, compounding from L1'
   tags: [returns, compounding, distractor-data]

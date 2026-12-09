@@ -58,12 +58,14 @@ questions:
       - type: tf
         points: 5
         difficulty: 2
-        prompt: '**"For a coupon bond (cash flows held fixed), an increase in its yield to maturity lowers its duration."**'
-        answer: true
+        prompt: |
+          **"A perpetuity paying $50 a year never matures, so its duration is infinite: at a 4% yield, a small rise in
+          rates would wipe out almost all of its value."**
+        answer: false
         solution: |
-          True. A higher yield shrinks the PV of distant cash flows proportionally more than near ones, so the PV weights
-          shift toward early dates and the weighted-average time falls. (For a zero, \(D\) stays at maturity; for any
-          bond with intermediate payments it falls.)
+          False. Duration is the PV-weighted average time, and far-off payments have tiny PVs. For a perpetuity
+          \(D = (1+y)/y = 1.04/0.04 = 26\) years, so \(MD = 25\) and a 0.1-point rise in the yield cuts the price by
+          about \(25 \times 0.001 = 2.5\%\) (exact: \(0.04/0.041 - 1 = -2.44\%\)). Long, but finite.
       - type: tf
         points: 5
         difficulty: 2

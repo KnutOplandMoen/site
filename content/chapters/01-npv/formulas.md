@@ -9,7 +9,8 @@ cash flows).
 | \(\PV = \dfrac{CF_t}{(1+r)^t}\) | Today's value of a cash flow at \(t\); \(1/(1+r)^t\) is the discount factor |
 | \(\FV_T = CF_0(1+r)^T\) | Value at \(T\) of a cash flow today |
 | \(r = r_f + \text{risk premium}\) | Discount rate = expected = required return = cost of capital |
-| \(r = (CF_t/\PV)^{1/t} - 1\), \(t = \ln(CF_t/\PV)/\ln(1+r)\) | Implied rate, implied horizon |
+| \(r = (CF_t/\PV)^{1/t} - 1\) | Implied rate (as in L5 s.12) |
+| \(t = \ln(CF_t/\PV)/\ln(1+r)\) | Implied horizon: a derived convenience, not in the course (trying values of \(t\) works too) |
 | \(\NPV = \sum_{t=0}^{T} \dfrac{CF_t}{(1+r)^t}\) | Accept if \(> 0\); mutually exclusive: highest NPV |
 | \(\NPV(aCF) = a\NPV(CF)\); \(\NPV(X+Y) = \NPV(X)+\NPV(Y)\) | Scaling, additivity (no arbitrage) |
 | \(\NPV(CF_1..CF_T) = \NPV(CF_1..CF_j) + \NPV(CF_{j+1}..CF_T)\) | Breaking up by time (both in today's dollars) |
@@ -20,8 +21,7 @@ cash flows).
 | Formula | Meaning |
 |---|---|
 | \(r_{\text{period}} = \text{APR}/m\) | APR = per-period rate × periods per year |
-| \(\text{EAR} = (1 + \text{APR}/m)^m - 1\) | Effective annual rate (compare loans with this) |
-| \(\text{APR} = m[(1+\text{EAR})^{1/m} - 1]\) | Extension (the lecture only goes APR → EAR): back from EAR; monthly rate from EAR is \((1+\text{EAR})^{1/12} - 1\), not EAR/12 |
+| \(\text{EAR} = (1 + \text{APR}/m)^m - 1\) | Effective annual rate, to compare rates with different compounding (L1 s.66; lower priority) |
 
 ## Perpetuities and annuities (first payment at \(t = 1\); value at \(t = 0\))
 
@@ -53,10 +53,10 @@ cash flows).
 | Formula | Meaning |
 |---|---|
 | \(i = \text{CPI}_{t+1}/\text{CPI}_t - 1\) | Inflation |
-| \(1 + r_{real} = \dfrac{1 + r_{nom}}{1 + i}\), \(r_{real} \approx r_{nom} - i\) | Fisher relation |
+| \(1 + r_{real} = \dfrac{1 + r_{nom}}{1 + i}\), \(r_{real} \approx r_{nom} - i\) | Real vs nominal returns (L6 s.38; textbooks call it the Fisher relation) |
 | \(X_T/(1+i)^T\); \(Y(1+i)^T\) | Real value of nominal \(X_T\); nominal amount keeping real value \(Y\) |
 | \(1 + g_{nom} = (1 + g_{real})(1 + i)\) | Growth rates |
-| Nominal CFs at nominal \(r\); real CFs at real \(r\) | Same PV either way |
+| Nominal CFs at nominal \(r\); real CFs at real \(r\) | Same PV either way (derived from the L6 s.38 relation; not stated on the slides) |
 
 ## Valuing a business
 

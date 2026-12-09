@@ -6,7 +6,7 @@ minutes: 25
 ---
 
 ::: motivation
-If two stocks already lower risk, do 500 stocks remove it completely? Index investors hold thousands of stocks, yet the S&P 500 still fell almost 40% in 2008. Before the crisis, banks also believed that pooling thousands of mortgages into mortgage-backed securities had "diversified away" default risk. They found out otherwise when house prices fell **everywhere at once**. This section shows exactly how much risk diversification can remove and what is left. The leftover risk is the reason [the CAPM](/ch/capm/) prices beta, not volatility.
+If two stocks already lower risk, do 500 stocks remove it completely? Index investors hold thousands of stocks, yet the index still falls sharply in a crash such as 2008. Before the crisis, banks also believed that pooling thousands of mortgages into mortgage-backed securities had "diversified away" default risk. They found out otherwise when house prices fell **everywhere at once**. This section shows exactly how much risk diversification can remove and what is left. The leftover risk is the reason [the CAPM](/ch/capm/) prices beta, not volatility.
 :::
 
 ## Portfolios of N assets
@@ -165,7 +165,7 @@ Every cell carries the factor \(w_iw_j = 1/16\):
 ## International diversification and other limits
 
 - **International markets** (L11 s.79): correlations of international bond markets were near zero before 1985 but are around 0.7 today, and international stock-market correlations are around 0.6–0.8. Integrated markets share the same global shocks, so going abroad diversifies **less** than it used to.
-- **Correlations rise in crises.** Systematic shocks such as the 2008 housing collapse hit everything at once. That is exactly when diversification is needed most.
+- **Systematic shocks hit everything at once.** The 2008 house-price drop was systematic (L11 optional MBS slides), so pooling mortgages did not diversify it away. (A general observation, not on the slides: correlations tend to rise in crises, exactly when diversification is needed most.)
 
 ::: note Optional material (L11 s.95–98), not tested
 **Mortgage-backed securities.** An MBS pools thousands of mortgages so that individual defaults diversify away. In 2007–08 house prices fell nationwide. Defaults turned out to be highly *correlated* (systematic housing risk), so the pools did not behave like diversified portfolios. MBS defaulted or lost value, which hit Bear Stearns, Lehman, AIG, Fannie Mae and Freddie Mac.

@@ -157,7 +157,8 @@ distribution of annual returns (dividends included) on all U.S. stocks (NYSE/AME
 | 2022 | −19% |
 | 2023 | +25% |
 
-A return "including dividends" in a given year counts both the price change and the dividends received:
+A return "including dividends" in a given year counts both the price change and the dividends received (the
+realized-return formula of the risk-and-return lectures, L10–11):
 
 \[ R = \frac{P_1 - P_0 + D_1}{P_0} \]
 
@@ -172,7 +173,8 @@ Start with $100 invested at the beginning of 2008.
 \[ \$100 \times (1 - 0.38) \times (1 + 0.32) = \$100 \times 0.62 \times 1.32 = \$81.84 \]
 After two years the investor is still **down 18.2%**, even though the average of the two annual returns is
 \((-38\% + 32\%)/2 = -3\%\). A large loss needs an even larger gain to recover: after a 38% loss you need
-\(1/0.62 - 1 = 61.3\%\) just to break even. Wealth compounds, so averages of returns can be misleading about outcomes.
+\(1/0.62 - 1 = 61.3\%\) just to break even. Wealth compounds, so averages of returns can be misleading about outcomes. (The lecture shows the returns; the
+compounding point is plain chapter-1 arithmetic.)
 :::
 ::::
 

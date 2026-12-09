@@ -214,6 +214,21 @@ This matches the **life cycle** of a firm in the multi-stage growth model (L4 s.
 As competition erodes ROE toward \(r\), reinvestment adds less and less value, and the firm should pay out more.
 The [next section](/ch/stocks/multi-stage/) values firms whose growth changes between stages.
 
+::: note Derived (not on the slides): the P/E ratio from the Gordon model
+The start-up lecture says valuation ratios "can be linked to DCF using the Gordon growth model" (L7 s.60). Here is
+the one-step link. Divide the Gordon price by next year's earnings, using \(D_1 = (1-b)\,EPS_1\) and
+\(g = b \times ROE\):
+\[ \frac{P_0}{EPS_1} = \frac{1-b}{r-g} = \frac{1-b}{r - b \times ROE} \]
+- If **ROE = r**, this equals \(\frac{1-b}{r(1-b)} = \frac{1}{r}\) for every plowback ratio: payout policy does not
+  move the P/E.
+- If **ROE > r**, more plowback raises the P/E; if **ROE < r**, it lowers it. This is the same rule as above.
+
+Example: \(r = 10\%\), \(ROE = 15\%\), \(b = 0.4\) gives \(g = 6\%\) and \(P_0/EPS_1 = 0.6/0.04 = 15\), above
+\(1/r = 10\). Nothing new is needed on the exam: the formula is just Gordon divided by \(EPS_1\).
+:::
+
+<div data-q="stocks-growth-and-payout-23"></div>
+
 ::: note Beyond the course: PVGO
 Textbooks (BMAE ch. 4) write the same idea as \(P_0 = \frac{EPS_1}{r} + PVGO\): the value of the firm with no
 growth, plus the "present value of growth opportunities." Since \(EPS_1/r = \frac{ROE}{r} BV_0\), PVGO is positive

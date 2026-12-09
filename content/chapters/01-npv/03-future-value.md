@@ -71,7 +71,10 @@ Check via PV: \(\PV = 1{,}000 + 2{,}000/1.05 + 3{,}000/1.05^2 = 5{,}625.85\), an
 ## Compounding frequency: APR vs EAR
 
 Banks and lenders usually quote an **annual percentage rate (APR)** but compound more often than once a year: monthly
-for mortgages and credit cards, semiannually for some CDs and bonds. You must know how to convert.
+for mortgages and credit cards, semiannually for some CDs. (The course's bond problems use annual compounding; see
+[Fixed-income markets](/ch/bonds/fixed-income-markets/).) The must-know conversion is from the APR to the **rate per
+period** (APR/12 for monthly loans, L1 s.60). The effective annual rate is a shorter, lower-priority topic: L1 s.66
+asks for it once.
 
 ::: definition APR and EAR
 - **APR** (annual percentage rate, "stated" or "quoted" rate): the per-period rate times the number of periods per
@@ -79,10 +82,9 @@ for mortgages and credit cards, semiannually for some CDs and bonds. You must kn
 - **EAR** (effective annual rate): what you actually earn or pay over one year once compounding is included.
 :::
 
-::: formula Converting between APR and EAR
-With \(m\) compounding periods per year (the lecture only asks for APR → EAR, L1 s.66; the third formula, back from an
-EAR, is a convenience beyond the slides):
-\[ r_{\text{period}} = \frac{\text{APR}}{m}, \qquad \text{EAR} = \left(1 + \frac{\text{APR}}{m}\right)^m - 1, \qquad \text{APR} = m\left[(1+\text{EAR})^{1/m} - 1\right]. \]
+::: formula From an APR to the per-period rate and the EAR
+With \(m\) compounding periods per year (L1 s.60, s.66):
+\[ r_{\text{period}} = \frac{\text{APR}}{m}, \qquad \text{EAR} = \left(1 + \frac{\text{APR}}{m}\right)^m - 1. \]
 :::
 
 Why is EAR above APR? With monthly compounding, the interest credited in January earns interest for the remaining 11
@@ -130,26 +132,35 @@ The golden rule: **the discount rate must have the same period as the cash flows
 
 - Monthly payments: use the monthly rate \(\text{APR}/12\) and count \(T\) in months (car loans, mortgages; L1 s.60).
 - Annual cash flows but a rate quoted as an APR with monthly compounding: convert to the EAR first.
-- A monthly rate from an EAR: \((1 + \text{EAR})^{1/12} - 1\). **Not** \(\text{EAR}/12\).
+
+::: note Beyond the course: going back from an EAR
+The course only goes from an APR to the EAR. Going the other way, a monthly rate from an EAR is
+\((1 + \text{EAR})^{1/12} - 1\), not \(\text{EAR}/12\), and the matching APR is \(m\left[(1+\text{EAR})^{1/m} - 1\right]\).
+This inversion is not on the slides and is not tested.
+:::
 
 ::: pitfall Common mistakes
+- **Using the APR as if it were the monthly rate**, or annual periods for monthly payments. Divide the APR by 12 and
+  count months.
 - **Comparing APRs with different compounding frequencies.** Convert both to EARs first.
-- **Dividing an EAR by 12** to get a monthly rate. Dividing works only for an APR, by definition.
 - **Discounting annual cash flows at an APR** when compounding is more frequent. Use the EAR.
 - **Simple interest thinking.** Over 10 years at 10%, $1,000 grows to $2,594, not $2,000.
 :::
 
 ::: exam
-APR vs EAR has appeared in the True/False block of **both** past midterms: the e-bike loan "15% APR compounded
-monthly vs 16% EAR" (Spring 2025 Q1d; the monthly loan's EAR is 16.08%, so it is **not** cheaper) and the CD
-question above (Spring 2026 Q1c). Those items were masked "material not yet covered" in the posted versions, but in
-Fall 2026 L1 s.66 asks for the mortgage's EAR, and PSet 1 quotes its loans as APRs compounded monthly. Be ready for it. A one-line computation of the EAR is the
-whole justification.
+The core skill is the **rate per period**: PSet 1 and the mortgage slides quote loans as APRs compounded monthly and
+always work with APR/12 per month. APR vs EAR is **possible but low priority**. Both past midterms had an EAR
+True/False (the e-bike loan "15% APR compounded monthly vs 16% EAR", Spring 2025 Q1d, where the monthly loan's EAR is
+16.08% so it is **not** cheaper; and the CD question above, Spring 2026 Q1c), but both were stamped "material not
+(yet) covered" in the posted versions, and in Fall 2026 only L1 s.66 asks for an EAR. If it comes up, a one-line
+computation of the EAR is the whole justification.
 :::
 
 ::: recap
 - \(\FV_T = CF_0(1+r)^T\), the mirror image of PV. The FV of a stream equals NPV \(\times (1+r)^T\).
 - Compounding is exponential: $24 at 6% vs 7% over 400 years is $318 billion vs $13.6 trillion.
-- \(\text{APR} = m \times\) per-period rate; \(\text{EAR} = (1 + \text{APR}/m)^m - 1 \ge \text{APR}\).
-- Compare rates only as EARs. Match the rate's period to the cash flows' period.
+- \(\text{APR} = m \times\) per-period rate, so a monthly loan charges APR/12 per month. Match the rate's period to
+  the cash flows' period.
+- \(\text{EAR} = (1 + \text{APR}/m)^m - 1 \ge \text{APR}\) (L1 s.66, lower priority). Compare rates with different
+  compounding only as EARs.
 :::

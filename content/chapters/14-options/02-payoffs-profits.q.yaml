@@ -602,3 +602,17 @@
 
     The call works like the share with insurance: it gives up \$8 in every good state and caps the loss at \$8.
   tags: [profit, call, payoff-vs-profit]
+
+- id: options-payoffs-profits-33
+  type: tf
+  difficulty: 1
+  prompt: |
+    You buy a call with strike \$100 for a premium of \$10. If the stock ends at or below \$100, your net payoff
+    (profit) is −\$100.
+  answer: false
+  solution: |
+    False. Below the strike the call expires worthless, so you lose only the premium: net payoff \(= 0 - C = -\$10\).
+    The loss of a long call is capped at \(C\), never \(K\). (The L20 s.37 review slide mislabels this level "−K";
+    it should read "−C".)
+  source: 'L20 s.37 (slide label typo); L17 s.18–22'
+  tags: [profit, call, max-loss]

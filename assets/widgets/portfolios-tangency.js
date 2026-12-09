@@ -44,11 +44,11 @@ W.register('portfolios-tangency', (el, W) => {
       rows.push(['Tangency weights (asset 1 / 2)', `${W.pct(wt, 1)} / ${W.pct(1 - wt, 1)}`],
         ['T: E[r] / SD', `${W.pct(T[1], 2)} / ${W.pct(T[0], 2)}`],
         ['Max Sharpe ratio (CML slope)', W.num(sr, 3)],
-        ['Grey CAL Sharpe ratio', srC > 0 ? W.num(srC, 3) : 'n/a'],
+        ['Grey line Sharpe ratio', srC > 0 ? W.num(srC, 3) : 'n/a'],
         ['Your portfolio (gold): E[r] / SD', `${W.pct(P[1], 2)} / ${W.pct(P[0], 2)}`],
         ['Weight in T / in risk-free', `${W.pct(y, 0)} / ${W.pct(1 - y, 0)}`]);
       msg.textContent = (y > 1 ? 'You are borrowing at rf to hold more than 100% in T. ' : y < 1 ? 'You are lending: part of your money is in T-bills. ' : 'All your money is in T. ') +
-        'The gold point slides along the CML. Its Sharpe ratio is the same as T\'s for every weight. The grey line is the CAL through another frontier portfolio: it is always flatter.';
+        'The gold point slides along the CML. Its Sharpe ratio is the same as T\'s for every weight. The grey line is the line from rf through another frontier portfolio: it is always flatter.';
     } else {
       rows.push(['Tangency portfolio', 'not defined']);
       msg.textContent = 'With this risk-free rate (at or above the minimum-variance portfolio\'s expected return) no line from rf touches the upper frontier. Lower rf to see the tangency portfolio.';
@@ -58,6 +58,6 @@ W.register('portfolios-tangency', (el, W) => {
   const rfS = W.slider(c, { label: 'Risk-free rate rf', min: 0, max: 0.08, step: 0.0025, value: 0.03, fmt: (v) => W.pct(v, 2), onChange: draw });
   const rhoS = W.slider(c, { label: 'Correlation ρ', min: -0.9, max: 0.9, step: 0.05, value: 0.1, fmt: (v) => v.toFixed(2), onChange: draw });
   const yS = W.slider(c, { label: 'Your weight in T', min: 0, max: 2, step: 0.05, value: 0.5, fmt: (v) => W.pct(v, 0), onChange: draw });
-  const candS = W.slider(c, { label: 'Grey CAL: weight in asset 1', min: -0.3, max: 1.3, step: 0.05, value: 1, fmt: (v) => W.pct(v, 0), onChange: draw });
+  const candS = W.slider(c, { label: 'Grey line: weight in asset 1', min: -0.3, max: 1.3, step: 0.05, value: 1, fmt: (v) => W.pct(v, 0), onChange: draw });
   draw();
 });

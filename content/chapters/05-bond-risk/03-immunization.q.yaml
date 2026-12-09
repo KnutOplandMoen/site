@@ -442,7 +442,7 @@
   answer: 2
   solution: |
     The liabilities (pension promises, committed payments) are given, and rates are set by the market. The manager
-    chooses **what to invest in**, and therefore \(D^{A}\) (L6 s.30: "choose the duration of assets wisely").
+    chooses **what to invest in**, and therefore \(D^{A}\) (L6 s.29–30: "choose the duration of assets wisely").
   tags: [immunization]
 
 - id: bond-risk-immunization-24

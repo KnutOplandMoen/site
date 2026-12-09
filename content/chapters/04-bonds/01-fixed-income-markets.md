@@ -47,7 +47,7 @@ The lecture classifies bonds by three questions (L5 s.8): **Who is borrowing? Fo
 | Government (sovereign) debt | National governments | U.S. Treasury bills, notes and bonds; German Bunds; Japanese Government Bonds (JGBs); UK Gilts |
 | Federal agency securities | Government-sponsored agencies | Fannie Mae, Freddie Mac, Federal Home Loan Banks (FHLBs) |
 | Corporate securities | Companies | Commercial paper (CP), medium-term notes (MTNs), corporate bonds |
-| Municipal securities ("munis") | States, cities, school districts, … | General-obligation and revenue bonds |
+| Municipal securities ("munis") | States, cities, school districts, … | Bonds of states, cities and school districts |
 | Mortgage-backed (MBS) and other asset-backed securities (ABS) | Special-purpose vehicles that pool loans | Bonds paid from pools of mortgages, auto loans, credit-card receivables |
 
 A few points worth knowing:
@@ -69,7 +69,7 @@ According to the SIFMA data on L5 s.6, about **$49.8 trillion** of bonds were ou
 | Corporate | 11,778.5 | 23.6% |
 | Municipal | 4,414.5 | 8.9% |
 | Federal agency | 2,026.6 | 4.1% |
-| Other (unlabelled band) | 1,323.1 | 2.7% |
+| Other (unlabelled on the slide; computed residual) | 1,323.1 | 2.7% |
 | **Total** | **49,810.0** | **100%** |
 
 The Treasury market is by far the largest and most liquid. This matters for the rest of the chapter: Treasury prices
@@ -139,7 +139,7 @@ amounts today. The rest of this chapter is about the right way to add them up.
 ::: note Semi-annual coupons
 The 1979 note in the lecture paid a 9% coupon in two installments of $45 per $1,000 (February and August), which is
 how U.S. Treasuries actually pay. **This course always computes with annual coupons and annual compounding** unless
-a problem explicitly says otherwise, and none of the problem sets or exams do. Clean/dirty prices, accrued interest
+a problem explicitly says otherwise (the bond problems in the problem sets and past exams never do). Clean/dirty prices, accrued interest
 and day-count conventions are not part of the course.
 :::
 

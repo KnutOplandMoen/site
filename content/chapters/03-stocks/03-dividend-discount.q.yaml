@@ -421,7 +421,7 @@
     The fair value next year is \(P_1 = D_2/(r - g) = 2.50 \times 1.04/0.05 = \$52.00\).
     \[ R = \frac{D_1 + P_1 - P_{buy}}{P_{buy}} = \frac{2.50 + 52.00 - 45}{45} = 21.11\% \]
     Buying at the fair value of $50 would earn exactly \(r = 9\%\): \((2.50 + 52 - 50)/50 = 9\%\).
-  source: 'Original; L4 s.24 (return incl. dividends), s.44'
+  source: 'Original; L4 s.24, s.44; return formula from L10–11 (realized return)'
   tags: [gordon, returns]
 
 - id: stocks-dividend-discount-22

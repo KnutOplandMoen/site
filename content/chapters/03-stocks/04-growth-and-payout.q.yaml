@@ -561,7 +561,7 @@
     At \(b = 20\%\): \(0.8/(0.10 - 0.03) = 11.4\). At \(b = 60\%\): \(0.4/(0.10 - 0.09) = 40\). Because ROE > r, the
     firm that reinvests more has more valuable growth, and its P/E is higher. The P/E is the same for every \(b\)
     (equal to \(1/r\)) only when ROE = r.
-  source: 'Original; L8 s.22 (P0 = (ROE − g)/(r − g) × BV0)'
+  source: 'Original; L8 s.22; P/E from Gordon (derived note in the lesson, L7 s.60)'
   tags: [roe-vs-r, plowback, pe-ratio]
 
 - id: stocks-growth-and-payout-24
@@ -602,5 +602,5 @@
     Then \(b = 0.40\) and \(ROE = g/b = 5\%/0.40 = 12.5\%\). (Check: ROE > r, consistent with a P/E of 20 above
     \(1/r = 12.5\).) 8.3% divides \(g\) by the payout instead of the plowback. 5.0% is the growth rate (and the
     earnings yield \(1/20\)). 13.0% just adds \(r\) and \(g\).
-  source: 'Original; L4 s.48, L8 s.22'
+  source: 'Original; L4 s.48, L8 s.22; P/E from Gordon (derived note in the lesson)'
   tags: [roe, pe-ratio, sustainable-growth]

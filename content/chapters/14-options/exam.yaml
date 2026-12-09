@@ -70,7 +70,7 @@ questions:
           of its debt.
         answer: false
         solution: |
-          False. Equity pays \(\max(V_T - F, 0)\): a **call** on the firm's assets with strike = face value of debt
+          False. Equity pays \(\max(V_T - D, 0)\) (\(D\) = face value of the debt): a **call** on the firm's assets with strike = face value of debt
           (limited liability floors it at zero). The **put** appears in the debt: risky debt = safe bond − put.
 
   - id: options-exam-02

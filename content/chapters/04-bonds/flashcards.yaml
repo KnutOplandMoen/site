@@ -74,7 +74,8 @@
     (price falls as \(y\) rises).
 - front: 'Premium, par, discount'
   back: |
-    Coupon = YTM ⇒ par. Coupon > YTM ⇒ premium (price > face). Coupon < YTM ⇒ discount.
+    Coupon = YTM ⇒ par. Coupon > YTM ⇒ premium (price > face). Coupon < YTM ⇒ discount. (Derived from the YTM
+    formula; the slides show it in examples but do not state it as a rule.)
 - front: 'Price–yield relation'
   back: |
     Inverse: fixed cash flows discounted at a higher rate are worth less. Long bonds react more (duration, next
@@ -122,4 +123,4 @@
     preceded every U.S. recession since WWII, "though not written in stone".
 - front: 'Trap: equal ZCB prices or equal coupons'
   back: |
-    Equal ZCB prices ≠ equal rates (longer maturity ⇒ lower rate). Equal maturity ≠ equal YTM (coupon effect).
+    Equal ZCB prices ≠ equal rates (longer maturity ⇒ lower rate). Equal maturity ≠ equal YTM (different coupons blend the spot rates differently).

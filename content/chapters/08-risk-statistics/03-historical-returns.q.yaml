@@ -50,15 +50,18 @@
         \[ \hat\sigma^2 = 0.0038/5 = 0.00076, \qquad \hat\sigma = \sqrt{0.00076} = 2.76\% \text{ per month.} \]
     - type: numeric
       difficulty: 2
-      prompt: 'What would Excel''s STDEV.P (divide by \(T\)) report instead? Answer in percent, 2 decimals.'
+      prompt: |
+        Suppose instead that the same six numbers were **six equally likely scenarios** for next month's return (probability 1/6
+        each), not historical data. What standard deviation would you report? Answer in percent, 2 decimals.
       answer: 2.52
       unit: '%'
       tol: 0.02
       solution: |
-        \(\sqrt{0.0038/6} = \sqrt{0.000633} = 2.52\%\). Dividing by \(T\) understates dispersion because deviations are measured
-        from the sample mean, which is fitted to the same data. The course uses \(T - 1\) (STDEV.S).
-  source: 'L10 s.31'
-  tags: [sample-variance, excel]
+        A scenario table is weighted by its probabilities, with no \(T - 1\) correction (L10 s.26–27): mean \(= 1\%\), and
+        \[ \sigma^2 = \tfrac16 \times 0.0038 = 0.000633, \qquad \sigma = \sqrt{0.000633} = 2.52\%. \]
+        The \(T - 1\) divisor (VAR.S / STDEV.S, L10 s.31) is only for estimates from a historical sample.
+  source: 'L10 s.26–27, s.31'
+  tags: [sample-variance, excel, conventions]
 
 - id: risk-statistics-historical-returns-04
   type: mcq
@@ -66,14 +69,15 @@
   prompt: |
     You have 60 monthly returns in an Excel column and want the sample variance as defined in the lecture. Which function do you use?
   choices:
-    - 'VAR.P'
+    - 'STDEV.S'
     - 'VAR.S'
-    - 'STDEV.P'
+    - 'AVERAGE of the squared returns'
     - 'AVERAGE'
   answer: 1
   solution: |
     The lecture's estimator divides by \(T - 1\): \(\hat\sigma^2 = \frac{1}{T-1}\sum (r_t - \bar r)^2\), which is **VAR.S**
-    (L10 s.31). VAR.P divides by \(T\); STDEV.P is a standard deviation (and also divides by \(T\)); AVERAGE gives the mean.
+    (L10 s.31). STDEV.S is its square root (a standard deviation, not a variance); AVERAGE gives the mean; the average of the
+    squared returns ignores the deviations from the mean and divides by \(T\).
   source: 'L10 s.31'
   tags: [excel, sample-variance]
 
@@ -401,12 +405,15 @@
   type: tf
   difficulty: 1
   prompt: |
-    **True or false?** For the same data, Excel's VAR.P (divide by \(T\)) gives a **larger** variance estimate than VAR.S (divide by \(T-1\)).
+    **True or false?** An analyst lists five **equally likely scenarios** for next year's return. Because there are five numbers,
+    she should compute the variance by dividing the sum of squared deviations by \(5 - 1 = 4\), as VAR.S does.
   answer: false
   solution: |
-    **False.** Same numerator, larger denominator: VAR.P \(= \frac{T-1}{T}\) × VAR.S, which is **smaller**. The course uses VAR.S.
-  source: 'L10 s.31'
-  tags: [excel, tf]
+    **False.** A scenario table has known probabilities: \(\sigma^2 = \sum_s p_s (r_s - \E[r])^2\), here
+    \(\tfrac15 \times\) the sum of squared deviations (L10 s.26–27). The \(T - 1\) divisor of VAR.S is for estimates from a
+    historical **sample** (L10 s.31).
+  source: 'L10 s.26–27 vs s.31'
+  tags: [sample-variance, conventions, tf]
 
 - id: risk-statistics-historical-returns-20
   type: numeric

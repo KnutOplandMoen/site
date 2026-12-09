@@ -337,7 +337,7 @@
         change in rates: −24.75% versus −0.94% for the same 1-point rise. An investor who may sell before maturity
         bears this **interest-rate risk** (L5 s.27, s.40; measured with duration in the next chapter). Default-free
         is not the same as risk-free in market value.
-  source: 'L5 s.27, s.40, s.45 ("fixed income is not fixed price")'
+  source: 'L5 s.27, s.40, s.45'
   tags: [price-yield, concepts]
 
 - id: bonds-fixed-income-markets-17

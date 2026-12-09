@@ -168,7 +168,7 @@ long-dated pension promises.
 | | Price risk (value falls when rates rise) | Reinvestment risk (income falls when rates fall) |
 |---|---|---|
 | T-bills / short bonds | Very little | A lot |
-| Long-term bonds | A lot | Little |
+| Long-term zero-coupon bonds | A lot | Little (coupon bonds still reinvest their coupons) |
 
 There is no universally "safe" maturity. What is safe depends on **when you need the money**. This is the key insight
 behind duration matching.

@@ -1,6 +1,6 @@
 ---
 title: 'Speculative Strategies: Spreads, Straddles and Butterflies'
-summary: 'Option combinations without underlying exposure, used to bet on direction (bull spread) or on volatility (straddles, strangles, butterflies), and how to read the positions off any payoff diagram.'
+summary: 'Option combinations without underlying exposure, used to bet on direction (bull spread) or on volatility (straddles, butterflies), and how to read the positions off any payoff diagram.'
 slides: 'L17 s.33–37; LQ 9.1, 9.2'
 minutes: 26
 ---
@@ -86,7 +86,7 @@ Profit \(= 1{,}000 - |S_T - 19{,}000|\).
 - \(S_T = 19{,}500\): \(1{,}000 - 500 = +500\).
 - \(S_T = 16{,}000\): \(1{,}000 - 3{,}000 = -2{,}000\). The put writer must buy at 19,000 an index worth 16,000.
 
-**Break-evens:** \(19{,}000 \pm 1{,}000\), i.e. 18,000 and 20,000. Upside is capped at the premium collected; downside is (nearly) unlimited. Multiplied across thousands of contracts, and doubled down after the first losses, this is how one trader bankrupted a 233-year-old bank.
+**Break-evens:** \(19{,}000 \pm 1{,}000\), i.e. 18,000 and 20,000. Upside is capped at the premium collected; downside is (nearly) unlimited. Multiplied across thousands of contracts, this is how one trader brought down Barings.
 ::::
 
 <div data-q="options-speculative-strategies-02"></div>
@@ -124,13 +124,10 @@ So you profit if the price ends **between 22 and 38**. The maximum profit is \(1
 A butterfly can also be built with **puts**: buy a put at \(K_1\), write two puts at \(K_2\), buy a put at \(K_3\). Check the slopes: left of \(K_1\) the three puts contribute \(-1 + 2 - 1 = 0\), and at \(S_T = 0\) the payoff is \(K_1 - 2K_2 + K_3 = 0\) for equally spaced strikes; between \(K_1\) and \(K_2\) the slope is \(+2 - 1 = +1\); between \(K_2\) and \(K_3\) it is \(-1\); above \(K_3\) it is 0. Same tent. In LQ 9.1 either answer replicates the diagram. The call version is the standard one.
 :::
 
-## The strangle: a cheaper volatility bet
+::::: note Beyond the course: the strangle
+The **strangle** is not on the course slides and is not examined; it is shown here only because LQ 9.1 asks you to replicate a two-strike diagram with one option at each strike, and a strangle is one possible reading of diagram (a). That diagram was not reproduced in the course materials, so this reading is an inference. On the exam you would simply **name the positions** ("long put at \(K_1\), long call at \(K_2\)") from the slope changes, which the method below does without any new vocabulary.
 
-LQ 9.1 asks you to replicate a two-strike diagram with one option at each strike. A natural candidate is the **long strangle**: **buy a put at \(K_1\)** and **buy a call at \(K_2 > K_1\)**. It is a V with a flat bottom between the strikes. Like the straddle it is a volatility bet. It is cheaper, because both options are out of the money when you set it up, but the price has to move further before you profit.
-
-::: note Not on the L17 slides
-The strangle is not taught on the L17 slides. LQ 9.1's diagram (a) was not reproduced in the course materials (only the question text survives: one option at each of two strikes), so reading it as a strangle is an inference.
-:::
+A **long strangle** is a long put at \(K_1\) plus a long call at \(K_2 > K_1\): a V with a flat bottom between the strikes. Like the straddle it is a volatility bet. It is cheaper, because both options are out of the money when you set it up, but the price has to move further before you profit.
 
 <!--FIG ss-strangle-->
 <figure class="fig"><svg viewBox="0 0 560 250" width="100%" style="max-width:560px" role="img" aria-label="Long strangle: buy a put at K_1=90 ($5.50) and a call at K_2=110 ($6.50). A flat-bottomed V: cheaper than the 100-straddle (cost $12 vs $20) but the price must move further (break-evens 78 and 122 vs 80 and 120)."><clipPath id="clip-ss-strangle-0"><rect x="46" y="10" width="504" height="208"/></clipPath><line class="grid" x1="46" x2="548" y1="205.8" y2="205.8"/><text x="41" y="209.8" text-anchor="end">-12</text><text x="41" y="169" text-anchor="end">0</text><line class="grid" x1="46" x2="548" y1="97" y2="97"/><text x="41" y="101" text-anchor="end">20</text><line class="grid" x1="46" x2="548" y1="29" y2="29"/><text x="41" y="33" text-anchor="end">40</text><line class="axis" x1="46" x2="548" y1="165" y2="165"/><line class="axis" x1="46" x2="46" y1="12" y2="216"/><line class="axis" x1="46" x2="46" y1="162" y2="168"/><text x="46" y="231" text-anchor="middle">40</text><line class="axis" x1="129.7" x2="129.7" y1="162" y2="168"/><text x="129.7" y="231" text-anchor="middle">60</text><line class="axis" x1="205" x2="205" y1="162" y2="168"/><text x="205" y="231" text-anchor="middle">78</text><line class="axis" x1="255.2" x2="255.2" y1="162" y2="168"/><text x="255.2" y="231" text-anchor="middle">90</text><line class="axis" x1="338.8" x2="338.8" y1="162" y2="168"/><text x="338.8" y="231" text-anchor="middle">110</text><line class="axis" x1="389" x2="389" y1="162" y2="168"/><text x="389" y="231" text-anchor="middle">122</text><line class="axis" x1="464.3" x2="464.3" y1="162" y2="168"/><text x="464.3" y="231" text-anchor="middle">140</text><line class="axis" x1="548" x2="548" y1="162" y2="168"/><text x="548" y="231" text-anchor="middle">160</text><text x="548" y="246" text-anchor="end" font-size="11">Price at expiry S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-ss-strangle-0)" class="s1" d="M46 -5 L255.2 165 L338.8 165 L548 -5"/><path clip-path="url(#clip-ss-strangle-0)" class="s2 dash" d="M46 35.8 L255.2 205.8 L338.8 205.8 L548 35.8"/><circle cx="205" cy="165" r="3.5" class="f2"/><circle cx="389" cy="165" r="3.5" class="f2"/><line class="s1" x1="230" x2="252" y1="18" y2="18"/><text x="257" y="22" font-size="11">Payoff</text><line class="s2 dash" x1="230" x2="252" y1="34" y2="34"/><text x="257" y="38" font-size="11">Profit (net payoff)</text></svg><figcaption>Long strangle: buy a put at \(K_1=90\) ($5.50) and a call at \(K_2=110\) ($6.50). A flat-bottomed V: cheaper than the 100-straddle (cost $12 vs $20) but the price must move further (break-evens 78 and 122 vs 80 and 120).</figcaption></figure>
@@ -146,6 +143,7 @@ A stock trades at 100. Puts and calls are available: put \(K=90\) costs \$5.50, 
 
 **At \(S_T = 125\):** strangle profit \(= 15 - 12 = +\$3\); straddle profit \(= 25 - 20 = +\$5\). The straddle wins here: beyond the strikes it pays \$10 more than the strangle but costs only \$8 more. The strangle does better only if the price stays within \$8 of 100. At \(S_T = 100\) the strangle loses only \$12 against the straddle's \$20. That is the trade-off: the strangle costs less and loses less if the market stays quiet, but it needs a bigger move (78 / 122 vs 80 / 120) and earns less when the big move comes.
 ::::
+:::::
 
 <div data-q="options-speculative-strategies-03"></div>
 
@@ -177,13 +175,13 @@ Apply it to the classics:
 | −1, +1 (V) | +2 at \(K\), far-left −1 | long put + long call at \(K\) (**long straddle**) |
 | +1, −1 (Λ) | −2 at \(K\), far-left +1 | short put + short call at \(K\) (**short straddle**) |
 | 0, +1, 0 | +1 at \(K_1\), −1 at \(K_2\) | long call \(K_1\), short call \(K_2\) (**bull spread**) |
-| −1, 0, +1 | +1 at \(K_1\), +1 at \(K_2\), far-left −1 | long put \(K_1\), long call \(K_2\) (**long strangle**) |
+| −1, 0, +1 | +1 at \(K_1\), +1 at \(K_2\), far-left −1 | long put \(K_1\), long call \(K_2\) (a "strangle"; the name is beyond the course) |
 | 0, +1, −1, 0 | +1, −2, +1 | call \(K_1\), −2 calls \(K_2\), call \(K_3\) (**butterfly**) |
 
 <div data-q="options-speculative-strategies-28"></div>
 
 ::: exam The LQ 9.1 hedging question
-*"You are short volatility: you lose money if the market moves too much in either direction. Which payoff hedges you?"* You need a position that **gains on big moves both ways**: a **long straddle** (or a long strangle). A long butterfly is itself *short* volatility and would add to your exposure. A bull spread bets on direction, not on volatility.
+*"You are short volatility: you lose money if the market moves too much in either direction. Which payoff hedges you?"* You need a position that **gains on big moves both ways**: a **long straddle** (or any other combination of a long put and a long call). A long butterfly is itself *short* volatility and would add to your exposure. A bull spread bets on direction, not on volatility.
 :::
 
 ## Matching a view to a strategy
@@ -193,7 +191,7 @@ Apply it to the classics:
 | Strongly bullish | buy a call | lose at most \(C\); unlimited upside |
 | Moderately bullish, want it cheaper | **bull spread** (long call \(K_1\), short call \(K_2\)) | limited loss, limited gain |
 | Bearish | buy a put | lose at most \(P\); gain up to \(K - P\) |
-| Big move coming, direction unknown | **long straddle** (or strangle) | lose at most \(C + P\); large gains on big moves |
+| Big move coming, direction unknown | **long straddle** | lose at most \(C + P\); large gains on big moves |
 | Market will stay calm | short straddle (unlimited risk!) or **long butterfly** (limited risk) | small gains, large / limited losses |
 
 ## Practice: replicate the target
@@ -204,11 +202,11 @@ The widget draws a target payoff at expiry. Choose positions at each strike unti
 
 And to explore costs and profits of the strategies in this section:
 
-<div data-widget="options-payoff-builder" data-preset="bull-spread" data-presets="bull-spread,long-straddle,short-straddle,butterfly,long-strangle,empty" data-title="Speculative strategies: payoff, profit, break-evens"></div>
+<div data-widget="options-payoff-builder" data-preset="bull-spread" data-presets="bull-spread,long-straddle,short-straddle,butterfly,empty" data-title="Speculative strategies: payoff, profit, break-evens"></div>
 
 ::: pitfall Common mistakes
 - Forgetting to multiply the premium by the number of options: the butterfly's two written calls bring in \(2 \times 2 = \$4\), not \$2.
-- Giving only one break-even for a straddle, strangle or butterfly. Each has **two**.
+- Giving only one break-even for a straddle or a butterfly. Each has **two**.
 - Calling a short straddle "low risk" because it usually makes a small profit. The rare loss is unlimited (Barings).
 - Confusing the payoff (tent height 10) with the profit (max 8) in LQ 9.2.
 :::
@@ -217,6 +215,5 @@ And to explore costs and profits of the strategies in this section:
 - **Bull spread** (long call \(K_1\), short call \(K_2\)): capped bullish bet. Slide numbers: cost 7, max profit 3, max loss 7, break-even 57.
 - **Long straddle** (call + put at \(K\)): volatility bet, payoff \(|S_T - K|\), break-evens \(K \pm (C+P)\). **Short straddle** = Leeson's bet on calm markets, with unlimited loss.
 - **Butterfly** (+1, −2, +1 calls): limited-risk bet on low volatility. LQ 9.2: cost \$2, profit between \$22 and \$38, max profit \$8.
-- **Strangle** (put \(K_1\) + call \(K_2\)): cheaper volatility bet with wider break-evens.
 - Read any diagram with **slope changes at the strikes**: +n = long n options, −n = short n; the far-left slope tells you whether puts are needed; then check the level.
 :::

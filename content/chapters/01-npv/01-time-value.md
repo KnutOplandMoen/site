@@ -59,7 +59,7 @@ three years, so the two are equivalent at a 5% exchange rate.
 
 ::: definition Discount rate
 The discount rate \(r\) is the number such that you are **indifferent between $1 today and $\((1+r)\) one period
-from now** (L1 s.21). The course uses four names for it interchangeably (L1 s.20): **discount rate, expected rate of
+from now** (L1 s.21). The course uses four names for it interchangeably (L1 s.19): **discount rate, expected rate of
 return, required rate of return, cost of capital**.
 :::
 
@@ -96,6 +96,10 @@ assets of similar risk**" (L1 s.35). History gives a feel for the numbers (annua
 | S&P 500 | 11.8 | 19.5 | 8.4 |
 | Small stocks | 17.6 | 38.0 | 14.3 |
 
+*Source: L1 s.35.* The risk-and-return lecture shows a slightly different vintage of the same table (L10 s.33: e.g.
+long-term government bonds 5.7%, S&P 500 11.7%; see [Historical returns](/ch/risk-statistics/historical-returns/)).
+The numbers differ a little; the lesson does not. T-bills (3.3%) and large stocks (11.2%) are the same in both.
+
 How to measure the right premium for a given project (beta, CAPM) is Part C ([CAPM](/ch/capm/)). Until then, the
 discount rate will be given to you. Many examples use riskless cash flows to build intuition.
 
@@ -129,12 +133,16 @@ long horizons.
 
 The PV formula links four numbers: \(\PV\), \(CF_t\), \(r\) and \(t\). Knowing three, you can solve for the fourth.
 
-::: formula Implied rate and horizon
-\[ r = \left(\frac{CF_t}{\PV}\right)^{1/t} - 1, \qquad t = \frac{\ln(CF_t/\PV)}{\ln(1+r)} \]
+::: formula Implied rate
+\[ r = \left(\frac{CF_t}{\PV}\right)^{1/t} - 1 \]
+The same algebra gives a zero-coupon bond's yield from its price (L5 s.12).
 :::
 
 For example, $8,000 that grows to $10,000 in 4 years earned \(r = (10{,}000/8{,}000)^{1/4} - 1 = 5.74\%\) per year.
-At 6%, money doubles in \(t = \ln 2/\ln 1.06 = 11.9\) years.
+
+To find the **horizon** instead, try values of \(t\) in the growth factor \((1+r)^t\): at 6%, \(1.06^{11} = 1.90\)
+and \(1.06^{12} = 2.01\), so money doubles in about 12 years. (With logarithms, \(t = \ln(CF_t/\PV)/\ln(1+r)\),
+here \(\ln 2/\ln 1.06 = 11.9\) years. This is a derived convenience; no course problem solves for \(t\) this way.)
 
 ::: pitfall Common mistakes
 - **Mismatched periods.** If \(r\) is an annual rate, \(t\) must be measured in years. With monthly cash flows, use a
@@ -148,7 +156,8 @@ At 6%, money doubles in \(t = \ln 2/\ln 1.06 = 11.9\) years.
 ::: exam
 PV is the building block of every exam problem. Expect it inside larger questions (discounting a terminal value or a
 deferred annuity back to \(t = 0\)) and in T/F items such as "project A pays $100 in year 1 and B pays $100 in year 2;
-with zero inflation they have the same NPV" (**false**, it depends on the discount rate; Spring 2025 Q1a). Exams
+with zero inflation they have the same NPV" (**false**, it depends on the discount rate; Spring 2025 Q1a. The
+posted copy stamps "material not covered" over the inflation clause, but the point is core NPV). Exams
 provide power tables (e.g. \(1.10^{30} = 17.45\)), so be ready to compute \(1/(1+r)^t\) from them.
 :::
 
