@@ -1,15 +1,19 @@
 - id: stocks-growth-and-payout-01
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A firm retains 60% of its earnings and earns a constant ROE of 15% on its book equity. At what rate will its
-    book value, earnings and dividends grow? Answer in percent.
-  answer: 9
-  unit: '%'
-  tol: 0.02
+    book value, earnings and dividends grow?
+  choices:
+    - '9%'
+    - '6%'
+    - '15%'
+    - '4%'
+  answer: 0
   solution: |
     \(g = b \times ROE = 0.60 \times 15\% = 9\%\). With constant \(b\) and ROE, book value, EPS and dividends all
-    grow at this rate.
+    grow at this rate. 6% multiplies ROE by the **payout** ratio (40%) instead of the plowback. 15% would require
+    reinvesting everything. 4% divides the plowback by ROE.
   source: 'L4 s.48'
   tags: [sustainable-growth]
 
@@ -88,14 +92,19 @@
     **Organic growth.** A firm has book value of **$50 per share**, a constant ROE of **16%**, and a plowback ratio
     of **25%**. It issues no new shares.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What are earnings per share in year 1? Answer in dollars.'
-      answer: 8
-      unit: '$'
-      tol: 0.01
+      prompt: 'What are earnings per share in year 1?'
+      choices:
+        - '$8.00'
+        - '$8.32'
+        - '$6.00'
+        - '$2.00'
+      answer: 0
       solution: |
-        \(EPS_1 = ROE \times BV_0 = 0.16 \times 50 = \$8.00\). Earnings come from **beginning-of-year** book value.
+        \(EPS_1 = ROE \times BV_0 = 0.16 \times 50 = \$8.00\). Earnings come from **beginning-of-year** book value;
+        $8.32 uses the end-of-year book value of $52. $6.00 is the dividend and $2.00 the retained part of
+        earnings.
     - type: numeric
       difficulty: 1
       prompt: 'What is the year-1 dividend per share? Answer in dollars.'
@@ -132,14 +141,19 @@
     is **20%** and is expected to stay there. It has **400,000 shares** outstanding (constant), and the discount rate
     on its stock is **12%**. This year's dividend has already been paid.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'At what rate will earnings grow? Answer in percent.'
-      answer: 6
-      unit: '%'
-      tol: 0.02
+      prompt: 'At what rate will earnings grow?'
+      choices:
+        - '6%'
+        - '14%'
+        - '20%'
+        - '12%'
+      answer: 0
       solution: |
-        \(g = b \times ROE = 0.30 \times 20\% = 6\%\).
+        \(g = b \times ROE = 0.30 \times 20\% = 6\%\). 14% uses the payout ratio (70%) instead of the plowback. 20% is
+        the ROE itself (it would require retaining everything), and 12% is the discount rate, which plays no role
+        in growth.
     - type: numeric
       difficulty: 1
       prompt: 'What is next year''s dividend per share? Answer in dollars.'
@@ -168,7 +182,7 @@
     **Casa Verde**, a chain of restaurants, expects earnings of **$12 million** next year. Its current book value of
     equity is **$96 million**, and it has **3 million shares** outstanding (no new shares will be issued). Management
     sets the payout policy so that EPS grows at **4.5%** per year. The discount rate is **9%**. ROE and the discount
-    rate stay constant.
+    rate stay constant. Casa Verde's shares currently trade at **$52**, and it has **$40 million** of bank debt.
   parts:
     - type: numeric
       difficulty: 1

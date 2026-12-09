@@ -37,6 +37,12 @@ To measure alpha you must first specify what the *right* expected return is, i.e
 "Is the market truly inefficient, or are you missing one or several important sources of systematic risk?" (L20 s.28). Investors likely care about **multiple dimensions of risk**, such as losing their job in a recession, a business failing, or interest rates moving, not just the market's return. An asset that does badly exactly when those things happen should offer a higher expected return, even if its market beta is modest.
 :::
 
+**How to argue "alpha or missing risk factor?" in an exam answer.** A complete answer usually has four steps:
+1. Compute the alpha against the CAPM (and, if loadings are given, against Fama–French).
+2. State the joint-test problem: a nonzero alpha rejects "efficient market **and** this risk model" together, not market efficiency alone.
+3. Name the competing explanations: mispricing (investor mistakes or frictions), a missing systematic risk (poor model), or measurement problems (data issues), plus noise and the fact that past alpha need not persist.
+4. Say what evidence would tilt the answer. If the alpha disappears once size/value exposures are included, the return came from factor exposure, not manager skill. If the strategy tends to lose exactly in bad economic times (when jobs and business income are also at risk), that supports the risk story.
+
 <div data-q="capm-evidence-factor-models-05"></div>
 
 ## The Fama–French three-factor model (s.72–74)
@@ -165,7 +171,7 @@ So practice and academia diverge. Practitioners value the CAPM's simplicity, tra
 - Across all models, **idiosyncratic risk does not affect the discount rate** (L16 recap): diversifiable risk is never priced. What is debated is *which* systematic risks are priced.
 
 ::: note Optional supplementary material (s.79–89) — awareness only, not tested here
-The deck ends with bonus slides. In brief:
+The deck ends with bonus slides. (Only the one-line APT principle from the core slide s.74, "some factor model gives zero alpha, but the APT does not say which factors", is tested here.) In brief:
 - **APT (Ross).** Returns follow a factor model \(r_i - r_f = \alpha_i + \beta_{i,1} f_1 + \dots + \beta_{i,n} f_n + \varepsilon_i\). No-arbitrage then implies \(E(r_i) - r_f = \sum_k \beta_{i,k} \times (\text{premium on factor } k)\). Implementation: (1) identify the factors, (2) estimate the loadings, (3) estimate the factor premia. Strength: very general. Weakness: it **does not say what the right factors are**. The APT rests on no-arbitrage and a statistical model (little economic content); the CAPM is a full equilibrium model of investors' portfolio demand.
 - **Background risk.** Most households' largest "asset" is non-tradable **labor income** (labor is about 70–75% of U.S. national income). A mean-variance investor should evaluate portfolios together with this background risk. One implication: **it rarely makes sense to hold your employer's stock**, because it is correlated with your job. A two-factor model adds a labor-income factor: \(E[r_i] - r_f = \beta_{im}(E[r_m] - r_f) + \beta_{iy}(E[r_y] - r_f)\).
 - **Dynamic portfolio choice (Merton's ICAPM).** Long-lived investors care about changing investment opportunities (e.g. reinvestment-rate risk, recall the bonds chapter), which creates additional priced factors.
@@ -184,7 +190,7 @@ The deck ends with bonus slides. In brief:
 ::: exam How this is tested
 - **Formula application:** given loadings and premia, compute \(E(r_i)\) under Fama–French (and compare with the CAPM). Variants: back out a factor premium, compute a fund's FF alpha vs its CAPM alpha, or show how the cost of equity changes an NPV.
 - **"Alpha or missing risk factor?"** Explain the three interpretations and the joint-test problem (L20 s.28's "broader lesson").
-- **T/F:** "the CAPM is no longer used by firms" (false); "a positive historical alpha proves mispricing" (false); "on macro-announcement days, high-beta stocks earn much more than low-beta stocks" (true).
+- **T/F:** "the CAPM is no longer used by firms" (false); "a positive historical alpha proves mispricing" (false); "the APT tells you which factors to use" (false); "on macro-announcement days, high-beta stocks earn much more than low-beta stocks" (true).
 - **Sharpe-ratio arithmetic** on the Savor–Wilson table.
 :::
 

@@ -31,7 +31,7 @@ questions:
         difficulty: 2
         prompt: |
           Lakeside Pension Fund's liabilities have a present value of $500 million and a duration of 15 years. The fund
-          holds $500 million of 30-year zero-coupon Treasury bonds. **"Because Treasuries are default-free and the
+          holds $500 million of 30-year zero-coupon Treasury bonds; yields are currently about 4%. **"Because Treasuries are default-free and the
           assets equal the liabilities in value, the fund's surplus is protected against changes in interest rates."**
         answer: false
         solution: |

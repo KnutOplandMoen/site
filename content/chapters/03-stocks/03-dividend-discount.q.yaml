@@ -432,8 +432,8 @@
     price \(D_1/(r - g)\) is proportional to \(D_1\), the share price falls."**
   answer: false
   solution: |
-    False. The Gordon formula holds \(g\) fixed, but reinvesting the cut dividend **raises future dividends**, so
-    \(g\) rises too. Zero-NPV projects earn exactly the required return, so the PV of the extra future dividends
+    False. Plugging a lower \(D_1\) into the Gordon formula with the **same** later dividends assumes the cut buys
+    nothing. But the reinvested money **raises future dividends**. Zero-NPV projects earn exactly the required return, so the PV of the extra future dividends
     equals the dividend given up, and the price is **unchanged** (with ROE = r, \(P_0 = BV_0\) whatever the
     payout). The price falls only if the money goes into negative-NPV projects (ROE < r) and rises if ROE > r.
   source: 'L4 s.44; L8 s.22, s.24'

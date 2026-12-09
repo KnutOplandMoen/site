@@ -42,7 +42,7 @@
     Excess return over benchmark ≈ 3.4–3.6%/yr **before** hiring, ≈ 0.4–0.75% **after**, about the same as the average manager. Past alpha ≠ future alpha.
 - front: 'Berk and Green (2004)'
   back: |
-    Flows chase past returns, so successful funds grow. With diseconomies of scale their alpha shrinks until investors earn ≈ 0 alpha. The manager captures the skill through fees.
+    Success increases fund size: flows chase past returns, so successful funds grow. With diseconomies of scale, a bigger fund earns less alpha, so "you would expect alpha to go away", even if the manager is genuinely skilled.
 - front: 'Four interpretations of a positive estimated alpha'
   back: |
     (1) Small-sample noise / poor market proxy; (2) past α may not predict future α; (3) compensation for other risks; (4) mispricing.
@@ -88,6 +88,12 @@
 - front: 'How well does Fama–French fit?'
   back: |
     It explains most returns on size and B/M portfolios (high \(R^2\), small alphas): "brings order back to the world". Its general principle is the APT: some factor model gives zero alpha.
+- front: 'What does the APT say (and not say)?'
+  back: |
+    Ross's Arbitrage Pricing Theory, the principle behind multifactor models (s.74): there is *some* factor model of returns under which every investment has zero alpha. It does **not** say which factors those are; Fama–French chose size and B/M empirically as proxies.
+- front: 'Can an asset beat the market''s Sharpe ratio with zero alpha (under the CAPM)?'
+  back: |
+    No. With \(\alpha \le 0\), \(SR = \beta\,\text{MRP}/\sigma \le \text{MRP}/\sigma_m = SR_m\) because \(\sigma \ge \beta\sigma_m\). A Sharpe ratio far above the market's (Fairfield's 2.55) means a large claimed alpha.
 - front: 'Savor and Wilson (2014): macro-announcement days'
   back: |
     About 12% of days (1961–2014) earn more than half of the equity premium (Sharpe 0.54 vs 0.20). On announcement days returns rise steeply with beta ("the plain CAPM would hold"); the CAPM's failure comes from no-news days.

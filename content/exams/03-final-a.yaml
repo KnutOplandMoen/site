@@ -389,7 +389,7 @@ questions:
         prompt: 'What is the NPV of the venture? In $ millions. (Should Northwind invest?)'
         answer: 5.71
         unit: '$M'
-        tol: 0.15
+        tol: 0.25
         solution: |
           The unlevered FCF is a growing perpetuity; the tax benefit of debt is already in the WACC.
           \[ NPV = -50 + \frac{4.0}{0.0918 - 0.02} = -50 + \frac{4.0}{0.0718} = -50 + 55.71 = +\$5.71\text{M}. \]
