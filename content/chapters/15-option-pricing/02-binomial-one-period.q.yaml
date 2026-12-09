@@ -309,32 +309,33 @@
 
 - id: option-pricing-binomial-one-period-17
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     Redo the lecture's Intel example (\(S_0 = 50\), \(S_u = 75\), \(S_d = 25\), \(K = 50\)) but with a risk-free rate of
-    **0%** instead of 10%. What is the call price? Answer in dollars.
-  answer: 12.5
+    **5%** per period instead of 10%. What is the call price? Answer in dollars.
+  answer: 13.0952
   unit: '$'
   tol: 0.01
   solution: |
-    \(a = 25/50 = 0.5\) (unchanged); \(b = (0 - 0.5 \times 25)/1.0 = -12.5\).
-    \(C_0 = 25 - 12.5 = \$12.50\), lower than \$13.64 at 10%. A higher interest rate makes the borrowing in the
-    replicating portfolio cheaper in present-value terms, so the call is worth more.
+    \(a = 25/50 = 0.5\) (unchanged); \(b = (0 - 0.5 \times 25)/1.05 = -11.90\).
+    \(C_0 = 25 - 11.90 = \$13.10\): between \$12.50 (at 0%) and \$13.64 (at 10%). A higher interest rate lowers the
+    present value of the \$12.50 the replicating portfolio must repay, so the call is worth more.
   tags: [binomial, inputs]
 
 - id: option-pricing-binomial-one-period-18
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
-    Keep Intel at \(S_0 = 50\), \(K = 50\), \(r = 10\%\), but suppose the stock is **less volatile**: next period it is
-    worth $60 or $40. What is the call price now? Answer in dollars.
-  answer: 6.8182
+    Keep Intel at \(S_0 = 50\), \(K = 50\), \(r = 10\%\), but suppose next period the stock is worth $70 or $30
+    (between the lecture's \$75/\$25 tree and the less volatile \$60/\$40 tree). What is the call price? Answer in
+    dollars.
+  answer: 11.3636
   unit: '$'
   tol: 0.01
   solution: |
-    \(C_u = 10\), \(C_d = 0\); \(a = 10/20 = 0.5\); \(b = (0 - 0.5 \times 40)/1.1 = -18.18\).
-    \(C_0 = 25 - 18.18 = \$6.82\), roughly half of the \$13.64 with the \$75/\$25 tree. Less volatility means a
-    smaller upside for the call, while the downside is still capped at zero.
+    \(C_u = 20\), \(C_d = 0\); \(a = 20/40 = 0.5\); \(b = (0 - 0.5 \times 30)/1.1 = -13.64\).
+    \(C_0 = 25 - 13.64 = \$11.36\). The price rises with the spread of the moves: \$6.82 (\$60/\$40), \$11.36
+    (\$70/\$30), \$13.64 (\$75/\$25). The down state pays nothing in all three trees; only the upside grows.
   tags: [binomial, volatility]
 
 - id: option-pricing-binomial-one-period-19
@@ -365,3 +366,113 @@
     hedge needs no additional capital — it is the market maker's "production process".
   source: 'L18 s.29'
   tags: [binomial, delta-hedging]
+
+- id: option-pricing-binomial-one-period-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $50 and will be worth $60 or $40 next period. The risk-free rate is 5% per period. A client asks
+    for a one-period **straddle**: a long call plus a long put, both with strike $50. What is the straddle worth today?
+    Answer in dollars.
+  answer: 9.5238
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Payoffs: up \(\max(60 - 50, 0) + \max(50 - 60, 0) = 10\); down \(0 + (50 - 40) = 10\). The straddle pays \$10 in
+    **both** states, so it is riskless here:
+    \[ a = \frac{10 - 10}{60 - 40} = 0, \qquad b = \frac{10}{1.05} = 9.524, \qquad V_0 = \$9.52. \]
+    Check by pricing each leg: call \(a = 0.5\), \(b = -19.05\), \(C = 5.95\); put \(a = -0.5\), \(b = 28.57\),
+    \(P = 3.57\); \(5.95 + 3.57 = 9.52\). In a two-state world a straddle centred between the two prices is just a bond.
+  tags: [binomial, replication]
+
+- id: option-pricing-binomial-one-period-22
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $50 and will be worth $60 or $40 next period. A one-period European call with strike $50 trades
+    at $7.00, and you are told this price is arbitrage-free in the binomial model. What one-period risk-free rate does
+    the call price imply? Answer in percent, 2 decimals.
+  answer: 11.11
+  unit: '%'
+  tol: 0.02
+  solution: |
+    \(C_u = 10\), \(C_d = 0\), so \(a = 10/20 = 0.5\) whatever the rate. The bond position is
+    \(b = (0 - 0.5 \times 40)/(1 + r) = -20/(1 + r)\). Then
+    \[ C_0 = 0.5 \times 50 - \frac{20}{1 + r} = 7 \;\Rightarrow\; \frac{20}{1 + r} = 18 \;\Rightarrow\; 1 + r = 1.1111. \]
+    So \(r = 11.11\%\). Check \(d < 1 + r < u\): \(0.8 < 1.111 < 1.2\) ✓. A higher rate means a higher call price
+    (at 10% the call is worth \$6.82).
+  tags: [binomial, inputs]
+
+- id: option-pricing-binomial-one-period-23
+  type: group
+  difficulty: 3
+  prompt: |
+    A stock trades at $40 and will be worth $52 or $32 next period. The risk-free rate is 5% per period. A client wants a
+    one-period **bull spread**: long a call with strike $35 and short a call with strike $45.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What does the bull spread pay in the up state? Answer in dollars.'
+      answer: 10
+      unit: '$'
+      tol: 0.01
+      solution: |
+        \((52 - 35) - (52 - 45) = 17 - 7 = \$10\). In the down state both calls expire worthless: \$0.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the bull spread worth today? Answer in dollars.'
+      answer: 4.7619
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Replicate the payoffs \((10, 0)\) directly: \(a = 10/20 = 0.5\), \(b = (0 - 0.5 \times 32)/1.05 = -15.24\),
+        value \(= 0.5 \times 40 - 15.24 = \$4.76\). (Pricing the calls separately gives \(C_{35} = 8.10\) and
+        \(C_{45} = 3.33\); \(8.10 - 3.33 = 4.76\) ✓.)
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Now suppose the down-state price is $36 instead of $32 (the up-state price stays $52; \(S_0 = 40\), \(r = 5\%\)).
+        What is the bull spread worth? Answer in dollars.
+      answer: 4.1667
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Down state: the \$35 call now pays \(36 - 35 = 1\), the \$45 call pays 0, so the spread pays \$1. Up state: still
+        \$10. Replicate \((10, 1)\):
+        \[ a = \frac{10 - 1}{52 - 36} = 0.5625, \qquad b = \frac{1 - 0.5625 \times 36}{1.05} = -18.33, \]
+        value \(= 0.5625 \times 40 - 18.33 = 22.50 - 18.33 = \$4.17\). (Check \(d < 1 + r < u\): \(0.9 < 1.05 < 1.3\) ✓.)
+        The spread is worth **less** even though it now pays something in the down state: the narrower tree means less
+        volatility, and the long \$35 call loses more value than the short \$45 call.
+  tags: [binomial, replication, spreads]
+
+- id: option-pricing-binomial-one-period-24
+  type: tf
+  difficulty: 1
+  prompt: |
+    In a one-period binomial model, a call that finishes out of the money in both the up and the down state is worth
+    zero today.
+  answer: true
+  solution: |
+    True. Its payoffs are \(C_u = C_d = 0\), so the replicating portfolio is \(a = 0\), \(b = 0\) and \(C_0 = 0\). (In the
+    two-period Intel tree this happens at node d: the call is dead because even an up move cannot reach the strike.)
+  tags: [binomial, replication]
+
+- id: option-pricing-binomial-one-period-25
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A one-period binomial model has \(S_0 = \$100\), \(u = 1.1\) and \(d = 0.9\). Which per-period risk-free rate is
+    consistent with no arbitrage?
+  choices:
+    - '5%'
+    - '12%'
+    - '10%'
+    - 'Any rate, since the bond and the stock are different assets'
+  answer: 0
+  solution: |
+    No arbitrage requires \(d < 1 + r < u\), i.e. \(0.9 < 1 + r < 1.1\). Only 5% qualifies. At 12% the bond beats the
+    stock in both states (short the stock, buy bonds). At exactly 10% the bond pays the same as the stock in the up state
+    and more in the down state, so shorting the stock and buying bonds never loses and sometimes gains: still an
+    arbitrage.
+  source: 'L18 s.20'
+  tags: [binomial, no-arbitrage]

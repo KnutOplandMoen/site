@@ -113,7 +113,7 @@ But the pilot buys a **call**: the right, not the obligation, to invest \$50M (s
 - Success (40%): exercise, payoff \(\max(80 - 50, 0) = 30\).
 - Failure (60%): the full project would be worth less than \$50M, so do not exercise: payoff 0.
 
-Expected value of the option \(= 0.4 \times 30 = \$12\)M. Total \(= -2 + 12 = +\$10\)M > 0: **build the pilot**. The flexibility to walk away after learning is what creates the value. With an *obligation* to build the full plant, the bad state would be a loss, not 0. (Proper valuation would discount at the right rates or use the [binomial model](/ch/option-pricing/real-options/); the point here is the asymmetry.)
+Expected value of the option \(= 0.4 \times 30 = \$12\)M. Total \(= -2 + 12 = +\$10\)M > 0: **build the pilot**. The flexibility to walk away after learning is what creates the value. With an *obligation* to build the full plant, the bad state would be a loss, not 0. (Proper valuation would discount at the right rates or use the [binomial model](/ch/option-pricing/real-options/); the point here is the asymmetry. On the exam, a numerical real-option question would be solved with the binomial method of the next chapter, not with this expected-value shortcut.)
 ::::
 
 ::: intuition Two lessons from real options

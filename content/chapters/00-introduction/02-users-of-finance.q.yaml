@@ -135,19 +135,23 @@
     - type: mcq
       difficulty: 2
       prompt: |
-        One shareholder is very impatient. She wants cash now, not in future years. Does she want the firm to build
-        the warehouse?
+        The firm has enough cash in the bank to pay for the warehouse. Its CEO says: "We are using our own cash, so we
+        don't need an 8% hurdle; any project that pays back more than it costs is fine." Which discount rate should
+        the firm use to evaluate the warehouse?
       choices:
-        - No, because the warehouse's cash flows arrive in the future
-        - Yes, because building raises the value of her shares today, and she can sell shares or borrow to spend now
-        - Only if the firm pays for the warehouse with debt
-        - Only if her personal discount rate is below 8%
+        - 0%, because the firm already has the cash and pays no interest on it
+        - 8%, the return the money could earn elsewhere in the market on investments of the same risk
+        - The CEO's personal discount rate, because she makes the decision
+        - The rate on the firm's bank deposits, because that is where the cash sits now
       answer: 1
       solution: |
-        The NPV is an increase in value **today**. Her shares are worth more as soon as the decision is made.
-        Because she can sell shares or borrow against them in the market, she can turn that extra value into
-        cash now. Markets let every owner agree on "maximize NPV", whatever their patience. The financing choice
-        and her personal rate do not change that. The relevant rate is the market's opportunity cost of capital.
+        The discount rate is the **opportunity cost** of the money: what investors could earn in the market on
+        comparable investments. Cash on hand is not free; it could be invested at 8% elsewhere (or paid out to
+        shareholders, who could do so). Using 0% would accept projects that are worse than the market alternative.
+        A person's own time value of money may differ from the market's, but the lecture notes this is a subtlety
+        "we'll often ignore" (L1 s.21): the firm uses the market rate for this risk. The bank-deposit rate is a
+        riskless rate, which is too low for a project whose risk calls for 8%.
+  source: 'L1 s.21'
   tags: [users, businesses, npv]
 
 - id: introduction-users-of-finance-09
@@ -220,12 +224,11 @@
   type: group
   difficulty: 2
   prompt: |
-    Leo earns $25,000 this year and $52,000 next year, both certain. He can borrow or lend at 4% per year. He wants
-    to spend the same amount \(C\) this year and next year.
+    Leo earns $25,000 this year and $52,000 next year, both certain. He can borrow or lend any amount at 4% per year.
   parts:
     - type: numeric
       difficulty: 1
-      prompt: 'What is the present value of Leo''s income (in $)?'
+      prompt: 'What is the present value of Leo''s income (in $)? This is the most he could spend today.'
       answer: 75000
       unit: '$'
       tol: 1
@@ -233,20 +236,48 @@
         \(25{,}000 + 52{,}000/1.04 = 25{,}000 + 50{,}000 = \$75{,}000\).
     - type: numeric
       difficulty: 2
-      prompt: 'What equal amount \(C\) can he spend in each year (in $, 2 decimals)?'
-      answer: 38235.29
+      prompt: 'Leo spends $40,000 this year, borrowing the difference. How much can he spend next year (in $)?'
+      answer: 36400
       unit: '$'
-      tol: 0.5
+      tol: 1
       solution: |
-        The PV of spending must equal the PV of income:
-        \[ C + \frac{C}{1.04} = 75{,}000 \;\Rightarrow\; C = \frac{75{,}000}{1 + 1/1.04} = \$38{,}235.29. \]
+        He borrows \(40{,}000 - 25{,}000 = \$15{,}000\) and repays \(15{,}000 \times 1.04 = \$15{,}600\) next year,
+        leaving \(52{,}000 - 15{,}600 = \$36{,}400\).
+        Check: \(40{,}000 + 36{,}400/1.04 = 40{,}000 + 35{,}000 = \$75{,}000\), the PV of his income.
     - type: numeric
       difficulty: 2
-      prompt: 'How much does Leo borrow today (in $, 2 decimals)?'
-      answer: 13235.29
+      prompt: 'If instead Leo wants to spend $45,760 next year, what is the most he can spend this year (in $)?'
+      answer: 31000
       unit: '$'
-      tol: 0.5
+      tol: 1
       solution: |
-        He spends $38,235.29 but earns $25,000, so he borrows **$13,235.29**. Next year he repays
-        \(13{,}235.29 \times 1.04 = \$13{,}764.71\) and spends \(52{,}000 - 13{,}764.71 = \$38{,}235.29\), as planned.
+        Whatever he spends next year has to come out of his $75,000 budget in PV terms:
+        \[ 75{,}000 - \frac{45{,}760}{1.04} = 75{,}000 - 44{,}000 = \$31{,}000. \]
+        So he borrows $6,000 today, repays \(6{,}000 \times 1.04 = \$6{,}240\), and has
+        \(52{,}000 - 6{,}240 = \$45{,}760\) left next year.
   tags: [users, households, time-value]
+
+- id: introduction-users-of-finance-14
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The final review (L20 s.6) recalls DARPA's red-balloon challenge: 10 red balloons at fixed locations across the
+    U.S., displayed for two days, with a $40,000 prize for the first team to find all 10. Why does the course use it
+    as an example of **incentives for crowdsourcing and collaboration**?
+  choices:
+    - Because the information needed is scattered across many strangers around the country, and a team can only win by giving many people a reason to search and to report what they see
+    - Because a single well-funded team could search the whole country in two days, so crowdsourcing only lowers its costs
+    - Because the $40,000 is paid in the future, so each team must discount it at the market rate before entering
+    - Because no arbitrage guarantees that the first team to start searching finds all 10 balloons
+  answer: 0
+  solution: |
+    Nobody can cover a whole country in two days, yet thousands of people pass each balloon. The information exists,
+    but it is spread across strangers with no reason to look or to share it. The problem is to create **incentives**
+    so that many people search (crowdsourcing) and pass what they find to one team (collaboration), just as market
+    prices pull together information that no single trader has.
+
+    "A single team could do it alone" misses the point: the time limit and the size of the country make that
+    impossible. Discounting the prize is time value, not crowdsourcing. No arbitrage is about prices of identical
+    cash flows and says nothing about who finds balloons.
+  source: 'L20 s.6'
+  tags: [crowdsourcing, incentives]

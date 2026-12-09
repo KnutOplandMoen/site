@@ -110,7 +110,8 @@ The VC takes \(\max\big(\min(V, 4),\; 0.4\,V\big)\). The founders get the rest.
   <text x="252" y="222" font-size="11">convert above $10M</text>
   <text x="72" y="160" font-size="12">preference: $4M back first</text>
   <text x="430" y="150" font-size="12">40% as-converted</text>
-  <text x="420" y="205" font-size="11">dashed: plain 40% common</text>
+  <text x="236" y="216" text-anchor="end" font-size="11">plain 40% common</text>
+  <text x="236" y="228" text-anchor="end" font-size="11">(dashed)</text>
 </svg>
 <figcaption>A 1× non-participating preferred (solid) pays the VC like debt for low sale values and like 40% of the common for high ones. The gap below $10M is the VC's downside protection, and it comes out of the founders' payoff.</figcaption>
 </figure>
@@ -136,8 +137,14 @@ the Y Combinator sample has a 6% **non-cumulative** dividend (L7 s.54), and so d
 ::: case Strava's preferred dividend
 Strava's Series A preferred carries a 4% non-cumulative dividend on the $4.595M invested, which is 0.04 × 4,595,000 =
 **$183,800 per year**, if declared. Case question 3 asks whether this makes the preferred worth more than 39.19% of
-the common stock, and by how much. See the [Strava case guide](/ch/cases/strava/).
+the common stock, and by how much. A first pass values the dividend as a perpetuity at the case's 16% discount rate:
+\[ PV = \frac{183{,}800}{0.16} = \$1{,}148{,}750 \approx \$1.149\text{M} \]
+That is an **upper bound**. The dividend is non-cumulative and paid only if declared, so any skipped year is lost.
+A 5-year annuity gives about $0.602M. Both use only the perpetuity and annuity formulas from chapter 1. See the
+[Strava case guide](/ch/cases/strava/) for the refinements.
 :::
+
+<div data-q="startups-convertibles-covenants-20"></div>
 
 ## Covenants: who controls the firm, and when
 
@@ -154,6 +161,11 @@ must do, what they may not do without the investor's approval, and what happens 
 
 A memory aid: **financial** covenants are about *targets*, **negative** covenants are about things you *may not do*,
 and **affirmative** covenants are things you *must do*.
+
+How does a financial covenant bite? Suppose the VC holds 3M preferred shares convertible 1-to-1 and the founders hold
+7M common shares, so the VC owns 3/10 = 30% as converted. If a missed revenue target raises the conversion ratio to
+1.2, the same preferred converts into 3.6M common shares, and the VC owns 3.6/10.6 = 34.0%. Missing the target costs
+the founders about 4 percentage points of the company. That is the incentive.
 
 <div data-q="startups-convertibles-covenants-09"></div>
 

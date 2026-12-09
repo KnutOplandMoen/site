@@ -171,8 +171,9 @@
   unit: '$'
   tol: '0.1%'
   solution: |
-    \(0.04 \times 4{,}595{,}000 = \$183{,}800\) per year. Because it is non-cumulative and paid only if declared, it is
-    worth less than a guaranteed perpetuity of $183,800. The case guide values it.
+    \(0.04 \times 4{,}595{,}000 = \$183{,}800\) per year. At the case's 16% discount rate, a guaranteed perpetuity of
+    this amount would be worth \(183{,}800/0.16 = \$1.149\text{M}\). Because the dividend is non-cumulative and paid
+    only if declared, that is an **upper bound**. The [Strava case guide](/ch/cases/strava/) refines it.
   source: 'Case 2 Strava term sheet'
   tags: [dividends, strava]
 
@@ -357,3 +358,149 @@
     in a deemed liquidation).
   source: 'L7 s.54; Strava term sheet (qualitative)'
   tags: [liquidation-preference]
+
+- id: startups-convertibles-covenants-20
+  type: group
+  difficulty: 3
+  prompt: |
+    **What is a preferred dividend worth?** A VC buys **$6M** of convertible preferred with a **5% non-cumulative** dividend on the amount invested, payable if and when declared. Use a discount rate of **20%** a year, and treat the dividend as a level perpetuity with the first payment in one year unless told otherwise. (This is the first-pass method the Strava case suggests for its 4% dividend.)
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the annual dividend, in $ millions, if declared?'
+      answer: 0.3
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        \(5\% \times 6 = \$0.3\text{M}\) a year.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If it is paid every year forever, what is it worth today, in $ millions?'
+      answer: 1.5
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \[ PV = \frac{C}{r} = \frac{0.3}{0.20} = \$1.5\text{M} \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'Cash is tight, and the board will declare **no dividends in years 1–3**, then pay every year from year 4 on. What is the dividend stream worth today, in $ millions? Answer to three decimals.'
+      answer: 0.868
+      unit: '$M'
+      tol: 0.005
+      solution: |
+        Because the dividend is **non-cumulative**, the skipped years 1–3 are lost forever. The perpetuity starting in
+        year 4 is worth \(0.3/0.2 = 1.5\) at \(t = 3\), so today
+        \[ PV = \frac{1.5}{1.20^3} = \frac{1.5}{1.728} = \$0.868\text{M} \]
+        If the dividend were cumulative, the missed $0.9M would be owed to the VC (added to its preference) and would
+        not simply disappear.
+    - type: tf
+      difficulty: 2
+      prompt: '**True or false?** "For a non-cumulative dividend that is paid only if declared, the $1.5M perpetuity value in part b is an upper bound on what the dividend is worth."'
+      answer: true
+      solution: |
+        **True.** The perpetuity assumes every dividend is paid. A non-cumulative dividend can be skipped, and skipped
+        years are lost, so it can only be worth less (part c is an example). This is the logic of the Strava case: the
+        4% dividend is worth at most \(183{,}800/0.16 = \$1.149\text{M}\).
+  source: 'Original; Case 2 Strava Q3 method; perpetuities from chapter 1'
+  tags: [dividends, strava]
+
+- id: startups-convertibles-covenants-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A VC holds **2M shares of Series A preferred**, convertible **1-to-1**; the founders hold **6M common shares**. A financial covenant says that if 2027 revenue is below target, the conversion ratio rises to **1.25 common shares per preferred share**. Revenue misses the target. What percentage of the common stock does the VC now own **on an as-converted basis**? Answer to two decimals.
+  answer: 29.41
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Before: 2 / (2 + 6) = 25%. After: the 2M preferred convert into 2 × 1.25 = 2.5M common, so
+    \[ \frac{2.5}{2.5 + 6} = 29.41\% \]
+    The VC gains about 4.4 percentage points of ownership, taken from the founders. This is how a **financial
+    covenant** creates incentives (L7 s.50): missing the target costs the founders ownership, and often votes too.
+  source: 'Original; L7 s.50 (financial covenants)'
+  tags: [covenants]
+
+- id: startups-convertibles-covenants-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** "In Schoar's (2000) data, VCs end up controlling a **larger** share of the votes after failed contingencies in first rounds than in later rounds, because the increase is larger in first rounds (+20.4 pp versus +11.0 pp)."
+  answer: false
+  solution: |
+    **False.** Do not confuse the *change* with the *level*. After failed contingencies, VCs control 64.8% of the votes
+    in first rounds but **76.1%** in later rounds (L7 s.51). First rounds start from a much lower base (44.4% vs 65.1%),
+    so the jump is larger even though the level stays lower.
+  source: 'L7 s.51'
+  tags: [covenants, evidence]
+
+- id: startups-convertibles-covenants-23
+  type: open
+  difficulty: 3
+  prompt: |
+    A founder proposes replacing the VC's $5M of convertible preferred with a **$5M straight loan** at a fixed interest rate, "so that I keep all the equity". Using the lecture's list of advantages and risks of convertibles (L7 s.48), give two reasons the founder may be worse off and one reason the VC would refuse.
+  solution: |
+    Credit for:
+    - **Founder worse off (any two):** a loan requires fixed payments *now*, when cash flows are low or negative.
+      Convertibles have **no required repayment up front** (dividends accumulate). Missing a loan payment can mean
+      default and loss of the firm, while preferred only shifts control. With a loan, control does not pass back
+      to the founder in the good state, because the lender's claims stay until repaid.
+    - **VC refuses:** a loan caps the VC at principal plus interest, so it gets **no share of the upside** (an IPO),
+      the very thing that pays for the many failures in a VC portfolio. With asymmetric information, the VC also wants
+      **control rights when uncertainty is greatest**, which convertible preferred provides through veto rights and
+      covenants.
+  source: 'L7 s.46–48'
+  tags: [convertible]
+
+- id: startups-convertibles-covenants-24
+  type: multi
+  difficulty: 3
+  prompt: |
+    Which of the following term-sheet clauses are **negative covenants**? Select all that apply.
+  choices:
+    - The company may not acquire another business without Series A approval
+    - The company must deliver audited financial statements within 120 days of year-end
+    - If 2028 EBITDA is below $2M, the Series A conversion ratio rises to 1.2-to-1
+    - The company may not pay dividends on common stock without Series A approval
+    - Investors may include their shares in any registration statement the company files
+    - The company must maintain its patents and comply with all applicable laws
+    - The company may not issue any security senior to the Series A without Series A approval
+  answer: [0, 3, 6]
+  solution: |
+    **Negative** covenants *restrict* actions or make them subject to investor approval (L7 s.50): acquisitions,
+    dividends on common, new senior securities. Delivering financial statements and maintaining patents and legal
+    compliance are things the firm *must* do, so they are **affirmative** covenants (boilerplate). A conversion ratio that
+    moves with an EBITDA target is a **financial** covenant. Including investors' shares in a registration is
+    **piggy-back registration**, a registration right rather than a covenant.
+  source: 'L7 s.50, s.53'
+  tags: [covenants]
+
+- id: startups-convertibles-covenants-25
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A firm has a **$3M bank loan**. A VC holds **$5M** of 1× non-participating convertible preferred that converts into **25%** of the common. The founders hold the other 75%. The firm is sold, and the bank is repaid first. Above what **sale price** (in $ millions) does the VC convert?
+  answer: 23
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    After repaying the bank, \(V - 3\) is left for preferred and common. The VC converts when its as-converted share
+    beats its preference: \(0.25\,(V - 3) > 5 \iff V - 3 > 20 \iff V > \$23\text{M}\).
+    The common mistake is $20M, which forgets that debt ranks ahead of preferred. At a $15M sale, for example, the VC
+    takes its $5M preference out of the $12M left, and the founders get $7M.
+  source: 'Original illustration; L7 s.47 (seniority), s.54'
+  tags: [liquidation-preference]
+
+- id: startups-convertibles-covenants-26
+  type: numeric
+  difficulty: 3
+  prompt: |
+    For **$4M**, a VC would demand **40%** of the company as plain common stock. Because convertible preferred protects its downside, it accepts **32%** (as converted) for the same $4M. By how much (in $ millions) does the headline **pre-money** valuation rise when the founders offer convertible preferred?
+  answer: 2.5
+  unit: '$M'
+  tol: 0.01
+  solution: |
+    Plain common: post = 4/0.40 = $10M, pre = $6M. Convertible preferred: post = 4/0.32 = $12.5M, pre = $8.5M.
+    The pre-money valuation rises by **$2.5M**. This is the lecture's "entrepreneur gives up less equity up front"
+    (L7 s.48). The founders pay with the preference instead of with shares, so in a weak exit they receive less.
+  source: 'Original; L7 s.48 + pre/post-money from 6.2'
+  tags: [convertible, pre-post-money]

@@ -100,7 +100,7 @@ questions:
       Reported average returns are **gross** of fees.
     parts:
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 1
         prompt: 'What is Apex Growth''s Sharpe ratio (gross)? Answer to three decimals.'
         answer: 0.409
@@ -108,7 +108,7 @@ questions:
         solution: |
           \((11\% - 2\%)/22\% = 0.409\) (the market's is \(6/16 = 0.375\)).
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 1
         prompt: 'What is Bedrock Value''s Sharpe ratio (gross)? Answer to two decimals.'
         answer: 0.5
@@ -116,7 +116,7 @@ questions:
         solution: |
           \((9\% - 2\%)/14\% = 0.50\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is Apex Growth''s gross CAPM alpha? Answer in percent.'
         answer: 1.8
@@ -125,7 +125,7 @@ questions:
         solution: |
           Benchmark: \(2\% + 1.2 \times 6\% = 9.2\%\). \(\alpha = 11\% - 9.2\% = 1.8\%\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is Bedrock Value''s gross CAPM alpha? Answer in percent.'
         answer: 3.4
@@ -134,7 +134,7 @@ questions:
         solution: |
           Benchmark: \(2\% + 0.6 \times 6\% = 5.6\%\). \(\alpha = 9\% - 5.6\% = 3.4\%\).
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 2
         prompt: |
           The endowment could instead copy Bedrock's beta with an index fund and T-bills. What would that copycat portfolio have earned on average? Answer in percent.
@@ -152,6 +152,18 @@ questions:
         tol: 0.02
         solution: |
           \(3.4\% - 2.0\% = 1.4\%\). (Apex: \(1.8\% - 1.5\% = 0.3\%\).)
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          A consultant runs a Fama–French three-factor regression on Bedrock's gross returns and finds loadings \(\beta_m = 0.6\), \(\beta_{smb} = 0.1\), \(\beta_{hml} = 0.7\). Over the same ten years \(E(r_{smb}) = 2\%\) and \(E(r_{hml}) = 4\%\). What is Bedrock's Fama–French alpha **net of fees**? Answer in percent.
+        answer: -1.6
+        unit: '%'
+        tol: 0.02
+        solution: |
+          FF benchmark: \(2\% + 0.6 \times 6\% + 0.1 \times 2\% + 0.7 \times 4\% = 2\% + 3.6\% + 0.2\% + 2.8\% = 8.6\%\).
+          Gross FF alpha \(= 9\% - 8.6\% = 0.4\%\); net of the 2% fee: \(0.4\% - 2.0\% = -1.6\%\).
+          Almost all of Bedrock's 3.4% CAPM alpha (2.8 + 0.2 = 3.0 points) is exposure to the value and size factors, which could be bought through cheap index funds. "Alpha or missing risk factor?" in one number.
       - type: open
         points: 4
         difficulty: 3
@@ -159,19 +171,20 @@ questions:
           Which fund, if any, would you recommend to the endowment, and what caveats would you attach? (3–5 sentences.)
         solution: |
           Credit for:
-          - The endowment is diversified, so the relevant measure is **alpha** (return beyond the SML), not the stand-alone Sharpe ratio. Bedrock has the higher net alpha (1.4% vs 0.3%), so it is the better candidate (it also happens to have the higher Sharpe ratio).
-          - **Caveats:** past alpha is a weak predictor of future alpha (Carhart; Goyal–Wahal; Berk–Green inflows). Ten-year alphas are noisy. A "value" fund's CAPM alpha may reflect exposure to the HML factor (a missing risk factor) that could be bought more cheaply through a value index. Check its Fama–French alpha.
-          - A reasonable conclusion: Bedrock only if the alpha survives a factor-model check, and otherwise the index-plus-T-bills portfolio.
+          - The endowment is diversified, so the relevant measure is **alpha** (return beyond the SML), not the stand-alone Sharpe ratio. On CAPM alphas, Bedrock looks better (net 1.4% vs 0.3%; it also happens to have the higher Sharpe ratio).
+          - But Bedrock's CAPM alpha does **not** survive the factor-model check: its net Fama–French alpha is −1.6%. The endowment would pay 2% for value/size exposure it could get almost for free from index funds. Whether that factor return is a risk premium or a mispricing (joint-test problem), the manager is not the source of it.
+          - Apex's net alpha of 0.3% is small relative to the noise in a ten-year estimate. **Caveats:** past alpha is a weak predictor of future alpha (Carhart; Goyal–Wahal; Berk–Green inflows with diseconomies of scale).
+          - A reasonable conclusion: neither fund. Hold the index plus T-bills, adding a cheap value/size index fund if the endowment wants those factor exposures.
     source: 'Style of L13–14 s.51; PSet 3-4'
     tags: [alpha, sharpe, fees]
 
   - id: capm-evidence-exam-09
     type: group
     prompt: |
-      **Problem 2 (16 points) — Betting against a pundit.** A TV pundit's stock picks have a beta of 1.25 and an alpha of −2.7% a year. An inverse ETF delivers exactly the opposite of the picks' excess return (ignore fees and shorting costs), so it has a beta of −1.25 and an alpha of +2.7%. SPY (an S&P 500 ETF) has a beta of 1 and zero alpha. The risk-free rate is 4% and the market risk premium is 5%.
+      **Problem 2 (14 points) — Betting against a pundit.** A TV pundit's stock picks have a beta of 1.25 and an alpha of −2.7% a year. An inverse ETF delivers exactly the opposite of the picks' excess return (ignore fees and shorting costs), so it has a beta of −1.25 and an alpha of +2.7%. SPY (an S&P 500 ETF) has a beta of 1 and zero alpha. The risk-free rate is 4% and the market risk premium is 5%.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the beta of a portfolio that is 50% SPY and 50% inverse ETF? Answer to three decimals.'
         answer: -0.125
@@ -198,7 +211,7 @@ questions:
           \(\beta_p = 0\), \(\alpha_p = 0.4444 \times 2.7\% + 0.5556 \times 0 = 1.2\%\).
           \(E[r_p] = 4\% + 0 \times 5\% + 1.2\% = 5.2\%\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: |
           A hedge fund that pitches a similar "market-neutral" strategy reports an average return of 9% a year with a volatility of 1.5%. What Sharpe ratio is it claiming? Answer to two decimals.
@@ -212,10 +225,10 @@ questions:
   - id: capm-evidence-exam-10
     type: group
     prompt: |
-      **Problem 3 (18 points) — The flat SML.** The risk-free rate is 3% and the market risk premium is 6%. Over a long sample, a portfolio of the lowest-beta stocks (\(\beta = 0.6\)) earned an average return of 8.4% a year, and a portfolio of the highest-beta stocks (\(\beta = 1.5\)) earned 11.4%.
+      **Problem 3 (16 points) — The flat SML.** The risk-free rate is 3% and the market risk premium is 6%. Over a long sample, a portfolio of the lowest-beta stocks (\(\beta = 0.6\)) earned an average return of 8.4% a year, and a portfolio of the highest-beta stocks (\(\beta = 1.5\)) earned 11.4%.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the CAPM alpha of the low-beta portfolio? Answer in percent.'
         answer: 1.8
@@ -224,7 +237,7 @@ questions:
         solution: |
           \(8.4\% - (3\% + 0.6 \times 6\%) = 8.4\% - 6.6\% = 1.8\%\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the CAPM alpha of the high-beta portfolio? Answer in percent.'
         answer: -0.6
@@ -269,7 +282,7 @@ questions:
   - id: capm-evidence-exam-11
     type: group
     prompt: |
-      **Problem 4 (14 points) — Cost of equity with Fama–French.** An all-equity firm has loadings \(\beta_m = 0.9\), \(\beta_{smb} = 0.6\), \(\beta_{hml} = 0.7\). Use \(r_f = 4\%\), MRP = 6%, \(E(r_{smb}) = 2\%\), \(E(r_{hml}) = 3.5\%\). The firm considers an average-risk project costing $120M that yields $13M a year forever, starting in one year.
+      **Problem 4 (18 points) — Cost of equity with Fama–French.** An all-equity firm has loadings \(\beta_m = 0.9\), \(\beta_{smb} = 0.6\), \(\beta_{hml} = 0.7\). Use \(r_f = 4\%\), MRP = 6%, \(E(r_{smb}) = 2\%\), \(E(r_{hml}) = 3.5\%\). The firm considers an average-risk project costing $120M that yields $13M a year forever, starting in one year.
     parts:
       - type: numeric
         points: 3
@@ -281,7 +294,7 @@ questions:
         solution: |
           \(4\% + 0.9 \times 6\% = 9.4\%\). (The project's NPV at this rate is \(13/0.094 - 120 = +\$18.30\text{M}\).)
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the cost of equity under the Fama–French three-factor model? Answer in percent, to two decimals.'
         answer: 13.05
@@ -290,7 +303,7 @@ questions:
         solution: |
           \(4\% + 0.9 \times 6\% + 0.6 \times 2\% + 0.7 \times 3.5\% = 4\% + 5.4\% + 1.2\% + 2.45\% = 13.05\%\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the project''s NPV at the Fama–French cost of equity? Answer in $ millions.'
         answer: -20.38
@@ -310,5 +323,25 @@ questions:
         answer: 0
         solution: |
           Graham's survey: more than 80% of large firms use the CAPM, and many augment it with multifactor models. IGM: 27% of professors agree, 38% are uncertain, 36% disagree. No model, CAPM or multifactor, prices idiosyncratic risk. The CAPM remains the course's benchmark, but a gap as large as this one (9.4% vs 13.05%) calls for judgment about whether the value/size premia are risk or mispricing.
+      - type: tf
+        points: 3
+        difficulty: 3
+        prompt: |
+          Assume the firm's market loading is 0.9 in both models. True or false: If the Fama–French model correctly describes expected returns and the firm's stock is fairly priced, a CAPM regression on the stock's returns should be expected to show a **positive** alpha of about 3.65% a year.
+        answer: true
+        solution: |
+          **True.** The stock's expected return is the FF value, 13.05%, while the CAPM benchmark is 9.4%. The CAPM regression attributes the gap to alpha: \(13.05\% - 9.4\% = 3.65\% = 0.6 \times 2\% + 0.7 \times 3.5\%\), exactly the stock's size and value premia. A CAPM alpha can therefore appear with **no mispricing at all**, simply because the CAPM omits risk factors. This is the "alpha or missing risk factor?" question, and the reason a CAPM alpha alone cannot prove the market is inefficient.
+      - type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          A board member points out that the value premium is estimated imprecisely. Holding all other inputs fixed, what expected HML return \(E(r_{hml})\) would make the project's NPV exactly zero under the Fama–French model? Answer in percent, to two decimals.
+        answer: 0.33
+        unit: '%'
+        tol: 0.02
+        solution: |
+          Zero NPV on a perpetuity requires \(r_E = 13/120 = 10.833\%\).
+          \(4\% + 5.4\% + 1.2\% + 0.7 \times E(r_{hml}) = 10.833\% \Rightarrow 0.7 \times E(r_{hml}) = 0.233\% \Rightarrow E(r_{hml}) = 0.33\%\).
+          The project is acceptable under Fama–French only if the value premium is close to zero. So the accept/reject decision hinges on whether the value premium is a genuine, persistent risk premium, which is exactly what the joint-test problem leaves open.
     source: 'L13–14 s.72, s.77'
     tags: [fama-french, cost-of-capital]

@@ -44,6 +44,16 @@ A firm with a 10% cost of capital evaluates five projects (NPVs in $ millions):
 
 <div data-q="capital-budgeting-npv-rule-in-practice-01"></div>
 
+::: pitfall "Higher cash flows every year, so higher NPV"?
+A past midterm T/F (Spring 2026 Q1a) asked whether a project with the same outlay as another, but higher cash flows at every later date, must have the higher NPV. The answer depends on an assumption you should **state**:
+- **Same risk, same discount rate:** yes, at *any* rate. The extra cash is discounted, but a positive amount never becomes negative. A higher common rate shrinks the lead; it cannot reverse it.
+- **Different risk:** no. If the higher-cash-flow project is riskier and must be discounted at a higher rate, it can be worth less. Example: A = (−100, 55, 55) discounted at 6% has NPV +0.84; B = (−100, 58, 58), riskier and discounted at 14%, has NPV −4.49.
+
+The official answer ("False, it depends on the discount rate") is right only in the second sense. On an exam, write the assumption first, then the conclusion.
+:::
+
+<div data-q="capital-budgeting-npv-rule-in-practice-17"></div>
+
 The criteria are simple. All the difficulty sits in computing each NPV correctly, and that starts with the cash flows.
 
 ## Guidelines for implementing the NPV rule
@@ -171,7 +181,7 @@ Continuing is worth $2M more than selling, so finish the plant. The answer is th
 :::
 
 ::: exam How this shows up
-- **True/False** (Q1 of every midterm): sunk-cost statements ("the manager should abandon the project because the PV of future cash flows is below the amount already invested": false), and "choose the project with the higher IRR/return" (false: compare NPVs).
+- **True/False** (Q1 of every midterm): "higher cash flows every year means higher NPV" (state whether the discount rates are the same); sunk-cost statements ("the manager should abandon the project because the PV of future cash flows is below the amount already invested": false), and "choose the project with the higher IRR/return" (false: compare NPVs).
 - **Distractors in the cash-flow problem**: the 2026 midterm's solar-farm problem opened with "$3M already spent on a feasibility study and land survey". It is sunk and must not appear in your table. Expect at least one such sentence; say explicitly in your answer that you are ignoring it and why.
 :::
 

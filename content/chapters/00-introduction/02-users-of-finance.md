@@ -79,21 +79,22 @@ Households face finance problems throughout their lives. Most of them are NPV pr
 | How should I invest: stocks, bonds, T-bills? | Diversification, efficient portfolios | [Portfolios](/ch/portfolios/), [CAPM](/ch/capm/) |
 | Should I insure or hedge a risk? | Forwards, options | [Risk management](/ch/risk-management/), [Options](/ch/options/) |
 
-The key insight: borrowing and lending let a household **separate when it earns from when it spends**. The present
-value of its future income is its budget today.
+The key point: borrowing and lending let a household **separate when it earns from when it spends**. At the market
+rate, the present value of its income is what it can afford to spend today.
 
-:::: example Smoothing consumption with a loan
-Maya earns $30,000 this year and $52,500 next year, with certainty. She can borrow or lend at 5%. She wants to spend
-the same amount \(C\) in both years. What is \(C\), and how much does she borrow today?
+:::: example Borrowing against next year's income
+Maya earns $30,000 this year and $52,500 next year, with certainty. She can borrow or lend at 5%.
+(a) What is the most she could spend today? (b) She decides to spend $45,000 this year. How much does she borrow,
+and how much is left to spend next year?
 
 ::: solution
-Her lifetime budget in today's dollars is the PV of her income:
+(a) Borrowing against next year's income, the most she can spend today is the PV of her income:
 \[ \PV = 30{,}000 + \frac{52{,}500}{1.05} = 30{,}000 + 50{,}000 = \$80{,}000. \]
-Equal spending must have the same PV:
-\[ C + \frac{C}{1.05} = 80{,}000 \;\Rightarrow\; C = \frac{80{,}000}{1 + 1/1.05} = \$40{,}975.61. \]
-She spends $40,975.61 today while earning only $30,000, so she **borrows $10,975.61**. Next year she repays
-\(10{,}975.61 \times 1.05 = \$11{,}524.39\) and spends \(52{,}500 - 11{,}524.39 = \$40{,}975.61\). The market let
-her move money from next year to this year at the 5% exchange rate.
+(b) Spending $45,000 while earning $30,000 means she **borrows $15,000**. Next year she repays
+\(15{,}000 \times 1.05 = \$15{,}750\), which leaves \(52{,}500 - 15{,}750 = \$36{,}750\) to spend.
+
+Check with PVs: \(45{,}000 + 36{,}750/1.05 = 45{,}000 + 35{,}000 = \$80{,}000\). Any plan that spends all of her
+income has the same PV as that income. The market lets her move money between the two years at the 5% exchange rate.
 :::
 ::::
 
@@ -134,14 +135,14 @@ financial distress are what make financing matter in practice.
 ## Financial markets and institutions
 
 Between savers and businesses sit **financial markets** (stock exchanges, bond markets, derivatives markets) and
-**financial institutions** (banks, pension funds, insurers, mutual funds, venture capital funds). Their jobs:
+**financial institutions** (banks, pension funds, insurers, mutual funds, venture capital funds). This list is
+general background; the course studies each job through the markets and contracts in the linked chapters:
 
-- **Intermediation across time.** Banks turn short-term deposits into mortgages and business loans. Bond and stock
-  markets let firms raise money directly from investors (primary market), and let investors trade with each other
-  later (secondary market) ([Equity markets](/ch/stocks/equity-markets/),
-  [Fixed-income markets](/ch/bonds/fixed-income-markets/)).
-- **Pooling and sharing risk.** A mutual fund diversifies across hundreds of stocks. An insurer pools many
-  independent risks. Futures exchanges let a farmer and a food company trade price risk.
+- **Intermediation across time.** Bond and stock markets let firms raise money directly from investors (primary
+  market), and let investors trade with each other later (secondary market)
+  ([Equity markets](/ch/stocks/equity-markets/), [Fixed-income markets](/ch/bonds/fixed-income-markets/)).
+- **Pooling and sharing risk.** A fund diversifies across hundreds of stocks ([Portfolios](/ch/portfolios/)).
+  Futures and options let a farmer and a food company trade price risk ([Risk management](/ch/risk-management/)).
 - **Price discovery.** Market prices summarize what many participants know and want (next section).
 - **Screening, monitoring and incentives.** A VC fund evaluates hundreds of startups, funds a few, sits on their
   boards and releases money in stages ([Startups](/ch/startups/)).
@@ -150,7 +151,30 @@ Between savers and businesses sit **financial markets** (stock exchanges, bond m
 
 The syllabus's list of principles ("money today vs. tomorrow, risk aversion, absence of arbitrage, incentives for
 crowdsourcing and collaboration") differs from the slides' list in one item: instead of "more > less" it names
-"**incentives for crowdsourcing and collaboration**". Two ideas sit behind it.
+"**incentives for crowdsourcing and collaboration**".
+
+::: example The course's example: DARPA's red balloons (L20 s.6)
+When the final review looks back at "the big picture" of the introduction (L20 s.6), it recalls one challenge:
+**find 10 red balloons placed at fixed locations across the U.S.** DARPA planned to display the balloons for **two
+days**, and a **$40,000 prize** went to the first team to find all 10.
+
+Think about what that takes. No single team, however well funded, can search a whole country in two days. The
+information already exists: thousands of people walk or drive past each balloon. But it is scattered across
+strangers who have no reason to look up, let alone to tell anyone. Winning is a problem of **incentives**: getting
+many people to search (crowdsourcing) and to pass on what they know to one team (collaboration).
+:::
+
+::: note Beyond the course: how the challenge was won
+The slide gives only the three facts above. For the curious: the challenge ran in December 2009, and a team from
+MIT found all ten balloons in under nine hours. It promised a share of the prize not only to whoever spotted a
+balloon but also to the person who had recruited that finder, to that person's recruiter, and so on, so people had a
+reason to recruit others as well as to search. The details of this scheme are not part of the course and are not
+tested.
+:::
+
+<div data-q="introduction-users-of-finance-14"></div>
+
+Financial markets face the same problem all the time, and two ideas explain how they solve it.
 
 **1. Prices crowdsource information.** No single person knows the right discount rate or the right value of Apple.
 Each participant trades on what *they* know and how patient or risk averse *they* are. The market price summarizes
@@ -158,6 +182,15 @@ all of it. The lecture makes the point for interest rates: they "should reflect 
 rate of individuals" (L1 s.21). Competition among many traders is also what makes arbitrage "close to nonexistent in
 the data" (L8 s.8). Whoever spots a mispricing has an incentive to trade on it, and trading on it corrects it. That
 is why, for most decisions in this course, we can take market rates and prices as given and use them to discount.
+The same slide adds that *your* own time value of money may differ from the market rate, a subtlety that "we'll
+often ignore" (L1 s.21). The market rate is what you can actually borrow or lend at, so it is the opportunity
+cost of money.
+
+::: note Beyond the course: why owners with different patience agree on NPV
+Textbooks show that, because owners can borrow and lend at the market rate, an impatient and a patient shareholder
+both want the firm to maximize NPV at the market rate (the "Fisher separation" result). The course does not develop
+this argument and it is not tested; just use the market rate.
+:::
 
 **2. Collaboration needs aligned incentives.** Finance lets people who have money work with people who have ideas,
 but the two sides do not share the same information or the same interests. A founder knows more about the startup
@@ -201,5 +234,6 @@ calculations behind each user's problem are tested in the linked chapters.
 - **Businesses** make investment (NPV), financing (debt and equity) and risk-management decisions.
 - **Markets and institutions** intermediate, pool risk, discover prices and monitor.
 - Market prices **crowdsource** information and preferences. Contracts (equity, staging, covenants) align the
-  **incentives** of people who collaborate through finance.
+  **incentives** of people who collaborate through finance. The course's emblem of this is DARPA's red-balloon
+  challenge (L20 s.6): scattered information is only gathered when people have a reason to search and share.
 :::

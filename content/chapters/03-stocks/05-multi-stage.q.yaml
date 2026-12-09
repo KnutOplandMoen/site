@@ -5,14 +5,18 @@
     **Helix Devices** just paid a dividend of **$2.00**. Dividends are expected to grow **20%** per year for the next
     **3 years**, and then **4%** per year forever. The required return is **11%**.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What is the dividend expected in year 3, \(D_3\)? Answer in dollars.'
-      answer: 3.456
-      unit: '$'
-      tol: 0.005
+      prompt: 'What is the dividend expected in year 3, \(D_3\)?'
+      choices:
+        - '$3.456'
+        - '$2.880'
+        - '$3.200'
+        - '$4.147'
+      answer: 0
       solution: |
-        \(D_1 = 2.40\), \(D_2 = 2.88\), \(D_3 = 2.00 \times 1.2^3 = \$3.456\).
+        \(D_1 = 2.40\), \(D_2 = 2.88\), \(D_3 = 2.00 \times 1.2^3 = \$3.456\). $2.880 is \(D_2\) (it treats $2.00 as
+        \(D_1\)). $3.200 adds simple rather than compound growth (\(2 \times 1.6\)). $4.147 compounds four years.
     - type: numeric
       difficulty: 2
       prompt: 'What is the expected share price at the end of year 3, \(P_3\)? Answer in dollars.'
@@ -77,15 +81,19 @@
     **$150 million** with **1 million shares**. The cost of capital is **18%**. Growth is financed only by retained
     earnings. Plan: grow **12%** per year for **5 years**, then **6%** per year forever.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What plowback ratio does WG need during the first five years? Answer in percent.'
-      answer: 66.67
-      unit: '%'
-      tol: 0.1
+      prompt: 'What plowback ratio does WG need during the first five years?'
+      choices:
+        - '66.67%'
+        - '33.33%'
+        - '12.00%'
+        - '150.00%'
+      answer: 0
       solution: |
         \(b = g/ROE = 12\%/18\% = 2/3 = 66.67\%\). Check: \(EPS_1 = 27\), and growing BV from 150 to 168 requires
-        retaining 18, so \(18/27 = 2/3\).
+        retaining 18, so \(18/27 = 2/3\). 33.33% is the **payout** ratio. 12% is the growth rate itself, and 150%
+        inverts the ratio (\(ROE/g\)).
     - type: numeric
       difficulty: 1
       prompt: 'What is the dividend per share in year 1? Answer in dollars.'
@@ -125,14 +133,18 @@
     investment. Its cost of capital is **15%**. It plans to grow book value by **10%** per year for **3 years**, then
     by **5%** per year forever, financed only with retained earnings.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What plowback ratio does Prairie Mills use in years 1–3? Answer in percent.'
-      answer: 50
-      unit: '%'
-      tol: 0.05
+      prompt: 'What plowback ratio does Prairie Mills use in years 1–3?'
+      choices:
+        - '50%'
+        - '25%'
+        - '10%'
+        - '67%'
+      answer: 0
       solution: |
-        \(b_1 = g_1/ROE = 10\%/20\% = 50\%\).
+        \(b_1 = g_1/ROE = 10\%/20\% = 50\%\). 25% is the plowback for the 5% stage (\(5/20\)). 10% is the growth rate
+        itself. 67% divides growth by the cost of capital (\(10/15\)), but growth comes from reinvesting at the ROE.
     - type: numeric
       difficulty: 1
       prompt: 'What is the year-1 dividend per share? Answer in dollars.'
@@ -219,14 +231,19 @@
     **World Granary with better land.** Keep everything in the World Granary case (BV₀ = $150 per share, cost of
     capital 18%, retained-earnings financing) except that ROE is **20%** on current and new investment.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What is the share price with no expansion? Answer in dollars.'
-      answer: 166.67
-      unit: '$'
-      tol: 0.05
+      prompt: 'What is the share price with no expansion?'
+      choices:
+        - '$166.67'
+        - '$150.00'
+        - '$135.00'
+        - '$196.67'
+      answer: 0
       solution: |
-        \(b = 0\): \(D = EPS = 0.20 \times 150 = 30\) forever, so \(P_0 = 30/0.18 = \$166.67\).
+        \(b = 0\): \(D = EPS = 0.20 \times 150 = 30\) forever, so \(P_0 = 30/0.18 = \$166.67\). $150.00 is book value,
+        the price only when ROE = r. $135.00 inverts the ratio (\(150 \times 18/20\)). $196.67 grows the first
+        dividend by 18%, but with no expansion it is simply $30.
     - type: numeric
       difficulty: 2
       prompt: 'What is the share price if WG expands at 12% forever? Answer in dollars.'
@@ -253,17 +270,21 @@
   tags: [world-granary, roe-vs-r]
 
 - id: stocks-multi-stage-09
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A two-stage valuation gives a terminal value (price at the end of year 5) of $80 per share. The discount rate is
-    12%. What does this terminal value contribute to today's price? Answer in dollars.
-  answer: 45.39
-  unit: '$'
-  tol: '0.3%'
+    12%. What does this terminal value contribute to today's price?
+  choices:
+    - '$45.39'
+    - '$40.53'
+    - '$50.84'
+    - '$80.00'
+  answer: 0
   solution: |
     \(80/1.12^5 = 80/1.7623 = \$45.39\). The terminal value at date 5 is discounted five years, like any cash flow at
-    \(t = 5\).
+    \(t = 5\). $40.53 discounts six years (a "it uses \(D_6\)" slip), $50.84 only four, and $80.00 forgets to
+    discount at all.
   source: 'L8 s.20'
   tags: [terminal-value]
 
@@ -294,15 +315,17 @@
     **World Granary with poorer land.** Keep everything in the World Granary case (BV₀ = $150 per share, cost of
     capital 18%, retained-earnings financing) except that ROE is **15%** on current and new investment.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What is the share price with no expansion? Answer in dollars.'
-      answer: 125
-      unit: '$'
-      tol: 0.05
+      prompt: 'What is the share price with no expansion?'
+      choices:
+        - '$125.00'
+        - '$150.00'
+        - '$180.00'
+      answer: 0
       solution: |
         \(D = EPS = 0.15 \times 150 = 22.50\) forever, so \(P_0 = 22.50/0.18 = \$125\), below book value because
-        ROE < r.
+        ROE < r. $150.00 (book value) would require ROE = r. $180.00 inverts the ratio (\(150 \times 18/15\)).
     - type: numeric
       difficulty: 2
       prompt: 'What is the share price if WG expands at 12% forever? Answer in dollars.'
@@ -328,9 +351,10 @@
     - '\(\frac{D_1}{r - g_1} + \frac{D_{N+1}}{r - g_2}\)'
   answer: 0
   solution: |
-    The terminal value at date \(N\) is \(P_N = D_{N+1}/(r - g_2)\), and it is discounted \(N\) years. Option B
-    discounts it one year too many. Option C uses \(D_N\) instead of \(D_{N+1}\). Option D applies Gordon to stage 1
-    (which may have \(g_1 > r\)) and never discounts the terminal value.
+    The terminal value at date \(N\) is \(P_N = D_{N+1}/(r - g_2)\), and it is discounted \(N\) years. The expression
+    with \((1+r)^{N+1}\) discounts it one year too many. The one with \(D_N\) in the numerator uses the wrong
+    dividend. \(\frac{D_1}{r - g_1} + \frac{D_{N+1}}{r - g_2}\) applies Gordon to stage 1 (which may have
+    \(g_1 > r\)) and never discounts the terminal value.
   source: 'L8 s.20'
   tags: [multi-stage, timing]
 
@@ -395,16 +419,87 @@
   type: numeric
   difficulty: 3
   prompt: |
-    Return to World Granary with a higher ROE of **20%** (BV₀ = $150 per share, cost of capital 18%). Under the
-    two-stage plan (12% growth for 5 years, then 6% forever), what is the share price today? Answer in dollars.
-  answer: 180.74
+    Return to World Granary with a higher ROE of **20%** (BV₀ = $150 per share, cost of capital 18%,
+    retained-earnings financing). Management now plans 12% growth for only **3 years**, then 6% forever. What is the
+    share price today? Answer in dollars.
+  answer: 178.62
   unit: '$'
   tol: '0.3%'
   solution: |
     Stage 1: \(b = 12/20 = 0.6\), payout 0.4. \(BV_{t-1} = 150 \times 1.12^{t-1}\), \(D_t = 0.4 \times 0.20 \times BV_{t-1}\):
-    \(D_1, \dots, D_5\) = 12.00, 13.44, 15.05, 16.86, 18.88, with PV at 18% = 45.93.
-    Transition: \(BV_5 = 264.35\), \(EPS_6 = 52.87\), \(b = 6/20 = 0.3\), so \(D_6 = 0.7 \times 52.87 = 37.01\).
-    \(P_5 = 37.01/0.12 = 308.41\), PV \(= 308.41/1.18^5 = 134.81\).
-    \(P_0 = 45.93 + 134.81 = \$180.74\): above no growth ($166.67), below 12% forever ($200), because ROE > r.
+    \(D_1, D_2, D_3\) = 12.00, 13.44, 15.05, with PV at 18% = 10.17 + 9.65 + 9.16 = 28.98.
+    Transition: \(BV_3 = 150 \times 1.12^3 = 210.74\), \(EPS_4 = 0.20 \times 210.74 = 42.15\), \(b = 6/20 = 0.3\), so
+    \(D_4 = 0.7 \times 42.15 = 29.50\).
+    \(P_3 = 29.50/0.12 = 245.86\) (above \(BV_3\), because ROE > r), PV \(= 245.86/1.18^3 = 149.64\).
+    \(P_0 = 28.98 + 149.64 = \$178.62\). That is above no growth ($166.67) but below the five-year plan ($180.74)
+    and 12% forever ($200): with ROE > r, fewer years of fast growth means less value.
   source: 'Variant of L4 s.52–55 (World Granary) with ROE > r'
   tags: [world-granary, multi-stage, roe-vs-r]
+
+- id: stocks-multi-stage-17
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"In a two-stage growth plan financed with retained earnings at a constant ROE, the share price at the
+    transition date equals book value per share, \(P_N = BV_N\), because growth after date \(N\) is sustainable."**
+  answer: false
+  solution: |
+    False. At date \(N\) the firm is a constant-growth firm, so \(P_N = \frac{ROE - g_2}{r - g_2}BV_N\). That equals
+    \(BV_N\) only if ROE = r, as in World Granary. With ROE > r, \(P_N > BV_N\): in Prairie Mills (ROE 20%,
+    r = 15%), \(P_3 = \$199.65\) while \(BV_3 = \$133.10\). With ROE < r, \(P_N < BV_N\). "Sustainable" growth only
+    means \(g_2 < r\) forever; it says nothing about whether growth creates value.
+  source: 'L4 s.55; L8 s.22, s.24'
+  tags: [terminal-value, roe-vs-r, price-to-book]
+
+- id: stocks-multi-stage-18
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Quarry Labs has book value of **$50 per share** and earns a constant ROE of **20%** on current and new
+    investment. Its cost of capital is **14%**. It will grow book value **15%** per year for 2 years, then **10%** per
+    year for 2 years, then **4%** per year forever, financing growth only with retained earnings. What is a share
+    worth today? Answer in dollars.
+  answer: 88.97
+  unit: '$'
+  tol: '0.3%'
+  solution: |
+    Plowback in each stage, \(b = g/ROE\): 75%, then 50%, then 20%.
+
+    | \(t\) | \(BV_{t-1}\) | \(EPS_t = 0.2\,BV_{t-1}\) | \(b\) | \(D_t\) | PV at 14% |
+    |---:|---:|---:|---:|---:|---:|
+    | 1 | 50.000 | 10.000 | 75% | 2.5000 | 2.1930 |
+    | 2 | 57.500 | 11.500 | 75% | 2.8750 | 2.2122 |
+    | 3 | 66.125 | 13.225 | 50% | 6.6125 | 4.4632 |
+    | 4 | 72.738 | 14.548 | 50% | 7.2738 | 4.3066 |
+
+    \(BV_4 = 72.738 \times 1.10 = 80.011\), \(D_5 = 0.80 \times 0.20 \times 80.011 = 12.802\), so
+    \(P_4 = 12.802/(0.14 - 0.04) = 128.02\), with PV \(128.02/1.14^4 = 75.80\).
+    \[ P_0 = 2.193 + 2.212 + 4.463 + 4.307 + 75.797 = \$88.97 \]
+    The dividend jumps at **each** transition, because the payout ratio rises. Growing \(D_4\) by 4% instead of
+    recomputing \(D_5\) gives only $57.96.
+  source: 'Original; L4 s.50 (life cycle), s.52–55 (dividends from ROE and BV); L8 s.20'
+  tags: [multi-stage, transition, payout]
+
+- id: stocks-multi-stage-19
+  type: multi
+  difficulty: 3
+  prompt: |
+    World Granary (ROE = r = 18%, retained-earnings financing) switches from 12% growth in years 1–5 to 6% growth
+    from year 6 on. Which statements about the transition are correct? Select all that apply.
+  choices:
+    - 'The payout ratio doubles, from 1/3 to 2/3, starting in year 6.'
+    - 'EPS still grows 12% from year 5 to year 6, because year-6 earnings are earned on \(BV_5\), which grew 12% during year 5.'
+    - 'The year-6 dividend equals \(D_5 \times 1.06\).'
+    - 'The share price drops at the start of year 6, because investors get less growth from then on.'
+    - 'Book value grows 6% during year 6: \(BV_6 = 1.06 \times BV_5\).'
+  answer: [0, 1, 4]
+  solution: |
+    - Payout doubles: **true**. \(b\) falls from \(12/18 = 2/3\) to \(6/18 = 1/3\), so \(p\) rises from 1/3 to 2/3.
+    - EPS grows 12% into year 6: **true**. \(EPS_6 = 0.18 \times BV_5\) and \(EPS_5 = 0.18 \times BV_4\), and
+      \(BV_5 = 1.12\,BV_4\) (EPS: 42.49 → 47.58). EPS growth slows to 6% only from year 7 on.
+    - \(D_6 = D_5 \times 1.06\): **false**. The higher payout makes the dividend jump from $14.16 to $31.72.
+    - Price drops: **false**. The slowdown is part of the plan, so it is already in the price. With ROE = r,
+      \(P_t = BV_t\), which keeps rising.
+    - \(BV_6 = 1.06\,BV_5\): **true**. From year 6 the firm retains 1/3 of earnings at an 18% ROE.
+  source: 'L4 s.52–55 (World Granary)'
+  tags: [world-granary, transition, payout]

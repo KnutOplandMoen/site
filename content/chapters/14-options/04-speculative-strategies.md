@@ -24,7 +24,8 @@ Stacking left to right:
 - **\(S_T > 60\):** up + down = **flat at 10**. "Get a cap on payoff."
 
 ::: formula Bull spread (long call \(K_1\), short call \(K_2\), \(K_1 < K_2\))
-\[ \text{Payoff} = \max(S_T-K_1,0) - \max(S_T-K_2,0) = \begin{cases} 0 & S_T \le K_1 \\ S_T - K_1 & K_1 \le S_T \le K_2 \\ K_2 - K_1 & S_T \ge K_2 \end{cases} \]
+Payoff \(= \max(S_T-K_1,0) - \max(S_T-K_2,0)\), which by region is
+\[ \begin{cases} 0 & \text{if } S_T \le K_1 \\ S_T - K_1 & \text{if } K_1 \le S_T \le K_2 \\ K_2 - K_1 & \text{if } S_T \ge K_2 \end{cases} \]
 Net cost \(= C(K_1) - C(K_2) > 0\) (the lower-strike call is more expensive). Max profit \(= (K_2 - K_1) - \text{net cost}\); max loss = net cost; break-even \(= K_1 + \text{net cost}\).
 :::
 
@@ -127,6 +128,10 @@ A butterfly can also be built with **puts**: buy a put at \(K_1\), write two put
 
 LQ 9.1 asks you to replicate a two-strike diagram with one option at each strike. A natural candidate is the **long strangle**: **buy a put at \(K_1\)** and **buy a call at \(K_2 > K_1\)**. It is a V with a flat bottom between the strikes. Like the straddle it is a volatility bet. It is cheaper, because both options are out of the money when you set it up, but the price has to move further before you profit.
 
+::: note Not on the L17 slides
+The strangle is not taught on the L17 slides. LQ 9.1's diagram (a) was not reproduced in the course materials, so reading it as a strangle is an inference from its description (two strikes, slopes −1, 0, +1).
+:::
+
 <!--FIG ss-strangle-->
 <figure class="fig"><svg viewBox="0 0 560 250" width="100%" style="max-width:560px" role="img" aria-label="Long strangle: buy a put at K_1=90 ($5.50) and a call at K_2=110 ($6.50). A flat-bottomed V: cheaper than the 100-straddle (cost $12 vs $20) but the price must move further (break-evens 78 and 122 vs 80 and 120)."><clipPath id="clip-ss-strangle-0"><rect x="46" y="10" width="504" height="208"/></clipPath><line class="grid" x1="46" x2="548" y1="205.8" y2="205.8"/><text x="41" y="209.8" text-anchor="end">-12</text><text x="41" y="169" text-anchor="end">0</text><line class="grid" x1="46" x2="548" y1="97" y2="97"/><text x="41" y="101" text-anchor="end">20</text><line class="grid" x1="46" x2="548" y1="29" y2="29"/><text x="41" y="33" text-anchor="end">40</text><line class="axis" x1="46" x2="548" y1="165" y2="165"/><line class="axis" x1="46" x2="46" y1="12" y2="216"/><line class="axis" x1="46" x2="46" y1="162" y2="168"/><text x="46" y="231" text-anchor="middle">40</text><line class="axis" x1="129.7" x2="129.7" y1="162" y2="168"/><text x="129.7" y="231" text-anchor="middle">60</text><line class="axis" x1="205" x2="205" y1="162" y2="168"/><text x="205" y="231" text-anchor="middle">78</text><line class="axis" x1="255.2" x2="255.2" y1="162" y2="168"/><text x="255.2" y="231" text-anchor="middle">90</text><line class="axis" x1="338.8" x2="338.8" y1="162" y2="168"/><text x="338.8" y="231" text-anchor="middle">110</text><line class="axis" x1="389" x2="389" y1="162" y2="168"/><text x="389" y="231" text-anchor="middle">122</text><line class="axis" x1="464.3" x2="464.3" y1="162" y2="168"/><text x="464.3" y="231" text-anchor="middle">140</text><line class="axis" x1="548" x2="548" y1="162" y2="168"/><text x="548" y="231" text-anchor="middle">160</text><text x="548" y="246" text-anchor="end" font-size="11">Price at expiry S<tspan baseline-shift="sub" font-size="9">T</tspan></text><path clip-path="url(#clip-ss-strangle-0)" class="s1" d="M46 -5 L255.2 165 L338.8 165 L548 -5"/><path clip-path="url(#clip-ss-strangle-0)" class="s2 dash" d="M46 35.8 L255.2 205.8 L338.8 205.8 L548 35.8"/><circle cx="205" cy="165" r="3.5" class="f2"/><circle cx="389" cy="165" r="3.5" class="f2"/><line class="s1" x1="230" x2="252" y1="18" y2="18"/><text x="257" y="22" font-size="11">Payoff</text><line class="s2 dash" x1="230" x2="252" y1="34" y2="34"/><text x="257" y="38" font-size="11">Profit (net payoff)</text></svg><figcaption>Long strangle: buy a put at \(K_1=90\) ($5.50) and a call at \(K_2=110\) ($6.50). A flat-bottomed V: cheaper than the 100-straddle (cost $12 vs $20) but the price must move further (break-evens 78 and 122 vs 80 and 120).</figcaption></figure>
 <!--/FIG-->
@@ -151,7 +156,11 @@ This is the LQ 9.1 skill: given a diagram (with no labels other than the strikes
 ::: formula The slope-change method
 1. Mark the strikes (the kinks) and write the **slope** of each straight segment, from left to right.
 2. At each strike compute the **change in slope** (slope to the right − slope to the left). A change of \(+n\) means you are **long \(n\) options** at that strike; \(-n\) means **short \(n\)**. (A long call *and* a long put both bend the line upwards by +1 at their strike.)
-3. Decide calls vs puts with the **far-left slope**. Only puts (and the asset) have slope to the left of all strikes. If the far-left slope is −1, one of the long options at the lowest strike must be a put; if it is 0, use calls.
+3. Decide calls vs puts with the **far-left slope**. To the left of all strikes every call is flat, so only puts (slope −1 if long, +1 if short) and the asset (+1) can tilt the line there: **far-left slope = −(net number of long puts) (+1 per unit of the asset held)**. So:
+   - far-left slope **0**: use calls only (e.g. bull spread, butterfly);
+   - far-left slope **−1**: you are net **long one put**, at the lowest strike (e.g. long put, long straddle V);
+   - far-left slope **+1**: you are net **short one put** at the lowest strike (e.g. the short straddle Λ), or you hold the asset;
+   - fill the remaining slope changes with calls. A put and a call at the same strike bend the line the same way; swapping a long call for a long put keeps every slope change but tilts the whole line by −1 and shifts its level, which is why the far-left slope and the level (step 4) decide between them.
 4. **Check the level** at one point (e.g. \(S_T = 0\) or at a strike). If the shape is right but the level is off, the difference is a bond (or the premium, for profit diagrams).
 :::
 

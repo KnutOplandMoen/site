@@ -28,19 +28,24 @@
   tags: [equal-weights]
 
 - id: portfolios-limits-of-diversification-03
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     Stocks each have \(\sigma = 35\%\) and pairwise correlation \(\rho = 0.25\). What is the lowest standard
-    deviation an equally weighted portfolio can reach as the number of stocks goes to infinity? Answer in percent.
-  answer: 17.5
-  unit: '%'
-  tol: 0.05
+    deviation an equally weighted portfolio can reach as the number of stocks goes to infinity?
+  choices:
+    - '17.50%'
+    - '8.75%'
+    - '0%'
+    - '30.31%'
+  answer: 0
   solution: |
     The variance tends to the average covariance \(\rho\sigma^2 = 0.25 \times 0.1225 = 0.030625\), so
     \(\sigma_p \to \sqrt{0.030625} = 17.5\% = \sigma\sqrt{\rho}\).
-    A common mistake is \(\rho\sigma = 8.75\%\): the **variance** floor is \(\rho\sigma^2\), so the SD floor is
-    \(\sigma\sqrt\rho\).
+    - 8.75% \(= \rho\sigma\) is the classic mistake: the **variance** floor is \(\rho\sigma^2\), so the SD floor is
+      \(\sigma\sqrt\rho\).
+    - 0% would require uncorrelated stocks; with \(\rho > 0\) systematic risk remains.
+    - 30.31% \(= \sigma\sqrt{1-\rho}\) is the SD of the **idiosyncratic** part of one stock, the part that goes away.
   tags: [equal-weights, systematic-risk]
 
 - id: portfolios-limits-of-diversification-04
@@ -232,18 +237,24 @@
   tags: [equal-weights]
 
 - id: portfolios-limits-of-diversification-12
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     For stocks in a market, the average variance is 0.09 and the average covariance is 0.027. Roughly what fraction
     of a typical single stock's variance can be eliminated by holding a very large equally weighted portfolio?
-    Answer in percent.
-  answer: 70
-  unit: '%'
-  tol: 0.5
+  choices:
+    - '70%'
+    - '30%'
+    - '45%'
+    - '100%'
+  answer: 0
   solution: |
     Remaining variance \(\approx \overline{\Cov} = 0.027\). Eliminated share \(= 1 - 0.027/0.09 = 1 - 0.30 = 70\%\).
     That 70% is idiosyncratic risk; the remaining 30% is systematic.
+    - 30% is the share that **remains** (systematic), not the share eliminated.
+    - 45% compares SDs instead of variances: \(1 - \sqrt{0.027}/\sqrt{0.09} = 1 - 0.164/0.30 \approx 45\%\).
+      The question is about variance.
+    - 100% would require a zero average covariance.
   tags: [idiosyncratic-risk, systematic-risk]
 
 - id: portfolios-limits-of-diversification-13
@@ -374,3 +385,145 @@
         Systematic share \(= \overline{\Cov}/\overline{\Var} = \rho\sigma^2/\sigma^2 = \rho = 20\%\). The other 80% is
         idiosyncratic. Notice that 80% of the **variance** goes away, but the **SD** only falls from 50% to 22.4% (55%).
   tags: [equal-weights, systematic-risk]
+
+- id: portfolios-limits-of-diversification-20
+  type: group
+  difficulty: 3
+  prompt: |
+    **Diversifying across industries.** Every stock has \(\sigma = 30\%\). Two stocks from the **same** industry have
+    a correlation of 0.6; two stocks from **different** industries have a correlation of 0.1.
+    Portfolio *Narrow* holds 20 stocks from industry 1 in equal weights. Portfolio *Broad* holds 10 stocks from
+    industry 1 and 10 from industry 2, also in equal weights.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the standard deviation of Broad? Answer in percent, two decimals.'
+      answer: 18.25
+      unit: '%'
+      tol: 0.05
+      solution: |
+        The 20 × 20 table has 380 off-diagonal cells. Same-industry cells: \(2 \times 10 \times 9 = 180\) (correlation
+        0.6); cross-industry cells: \(2 \times 10 \times 10 = 200\) (correlation 0.1).
+        \[ \overline{\rho} = \frac{180(0.6) + 200(0.1)}{380} = \frac{128}{380} = 0.3368, \qquad \overline{\Cov} = 0.3368 \times 0.09 = 0.030316 \]
+        \[ \sigma_p^2 = \frac{1}{20}(0.09) + \frac{19}{20}(0.030316) = 0.0045 + 0.0288 = 0.0333, \qquad \sigma_p = 18.25\% \]
+        For comparison, Narrow has \(\overline{\Cov} = 0.6 \times 0.09 = 0.054\) and
+        \(\sigma_p = \sqrt{0.0045 + 0.95(0.054)} = 23.62\%\). Same number of stocks, much more risk.
+    - type: mcq
+      difficulty: 3
+      prompt: |
+        Broad keeps growing, always with half of its stocks in each industry. What SD does it approach as the
+        number of stocks goes to infinity?
+      choices:
+        - '17.75%'
+        - '9.49%'
+        - '23.24%'
+        - '18.25%'
+      answer: 0
+      solution: |
+        With many stocks, about half of the off-diagonal pairs are same-industry and half cross-industry, so the
+        average correlation tends to \((0.6 + 0.1)/2 = 0.35\) and the floor is \(\sqrt{0.35 \times 0.09} = 17.75\%\).
+        - 9.49% \(= \sqrt{0.1 \times 0.09}\) assumes only the cross-industry correlation matters.
+        - 23.24% \(= \sqrt{0.6 \times 0.09}\) is the floor of a one-industry portfolio like Narrow.
+        - 18.25% is Broad with 20 stocks; there is still a little idiosyncratic risk left to diversify.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        Spreading the portfolio equally over **three** such industries (same correlations: 0.6 within, 0.1 across)
+        would lower the floor further.
+      answer: true
+      solution: |
+        True. With three industries in equal shares, only about one third of the pairs are same-industry, so the
+        average correlation tends to \((0.6 + 2 \times 0.1)/3 = 0.267\) and the floor falls to
+        \(\sqrt{0.267 \times 0.09} = 15.49\%\). The floor is the average covariance, and spreading across less
+        correlated groups lowers it. This is why the **number** of stocks is not enough: diversification is about
+        holding assets that do not share the same shocks.
+  tags: [equal-weights, systematic-risk, n-assets]
+
+- id: portfolios-limits-of-diversification-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    All stocks have the same \(\sigma\) and the same pairwise correlation \(\rho\) (\(0 < \rho < 1\)). What is the
+    smallest equally weighted portfolio that removes at least 95% of a single stock's **idiosyncratic** (diversifiable)
+    variance?
+  choices:
+    - '20 stocks'
+    - '400 stocks'
+    - '95 stocks'
+    - '10 stocks'
+  answer: 0
+  solution: |
+    Rewrite the equal-weight formula as
+    \[ \sigma_p^2 = \rho\sigma^2 + \frac{(1-\rho)\sigma^2}{n} . \]
+    The first term is systematic. The second is the idiosyncratic variance left in the portfolio: a fraction
+    \(1/n\) of one stock's idiosyncratic variance \((1-\rho)\sigma^2\). Removing 95% needs \(1/n \le 0.05\), so
+    \(n = 20\), whatever \(\sigma\) and \(\rho\) are.
+    - 400 applies \(1/\sqrt n\) (an SD) to a statement about **variance**.
+    - 95 confuses the percentage with the number of stocks.
+    - 10 stocks remove 90%, not 95%.
+  tags: [equal-weights, idiosyncratic-risk]
+
+- id: portfolios-limits-of-diversification-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    Every stock has \(\sigma = 40\%\) and every pair has \(\rho = 0.3\). For equally weighted portfolios, going from 1
+    to 2 stocks lowers the portfolio SD by more than going from 2 to 100 stocks.
+  answer: false
+  solution: |
+    False. \(\sigma_p = 40\%\sqrt{1/n + (1 - 1/n)0.3}\): 40.00% for \(n = 1\), 32.25% for \(n = 2\), 22.16% for
+    \(n = 100\). The first step saves 7.75 points; the next 98 stocks save 10.09 points together. Each **single**
+    additional stock helps less and less, but many small steps still add up.
+  tags: [equal-weights]
+
+- id: portfolios-limits-of-diversification-23
+  type: multi
+  difficulty: 2
+  prompt: 'You form an equally weighted portfolio of 100 stocks. Select **all** true statements about its weighted covariance table.'
+  choices:
+    - 'It has 100 variance cells on the diagonal.'
+    - 'It has 9,900 covariance cells off the diagonal.'
+    - 'You need 4,950 distinct covariances.'
+    - 'Each cell is the corresponding variance or covariance multiplied by 1/100.'
+    - 'The diagonal cells together contribute about half of the portfolio variance.'
+  answer: [0, 1, 2]
+  solution: |
+    - True: \(N = 100\) variances.
+    - True: \(N^2 - N = 10{,}000 - 100 = 9{,}900\).
+    - True: each pair appears twice, so \(9{,}900/2 = 4{,}950\) distinct covariances (L11 s.74).
+    - False: each cell is multiplied by \(w_iw_j = (1/100)^2 = 1/10{,}000\).
+    - False: the diagonal contributes \(\frac{1}{100}\overline{\Var}\), a small share. With 100 stocks the
+      covariance cells dominate (L11 s.77–78).
+  tags: [n-assets, covariance-table]
+
+- id: portfolios-limits-of-diversification-24
+  type: mcq
+  difficulty: 3
+  prompt: |
+    In a stock universe the average variance is 0.10 and the average covariance is 0.02. An equally weighted
+    portfolio of \(n\) of these stocks has a variance of 0.028. What is \(n\)?
+  choices:
+    - '10'
+    - '13'
+    - '5'
+    - '20'
+  answer: 0
+  solution: |
+    \[ 0.028 = \frac{0.10}{n} + \Big(1 - \frac1n\Big)0.02 = 0.02 + \frac{0.08}{n} \;\Rightarrow\; \frac{0.08}{n} = 0.008 \;\Rightarrow\; n = 10 \]
+    - 13 comes from \(0.028 = 0.10/n + 0.02\), forgetting the \(1 - \frac1n\) factor on the covariance (\(n = 12.5\)).
+    - 5 and 20 do not satisfy the equation: they give variances of 0.036 and 0.024.
+  tags: [equal-weights]
+
+- id: portfolios-limits-of-diversification-25
+  type: tf
+  difficulty: 2
+  prompt: |
+    Because international stock markets now have correlations of about 0.6–0.8, adding foreign stocks to a purely
+    domestic portfolio no longer reduces risk at all.
+  answer: false
+  solution: |
+    False. Correlations have risen (L11 s.79), so the benefit is **smaller** than it used to be, but any correlation
+    below 1 still lowers the portfolio SD below the weighted average of the SDs. What has shrunk is the size of the
+    free lunch, not its existence.
+  source: 'L11 s.79'
+  tags: [international]

@@ -300,3 +300,185 @@
     positive, hence the name "discount bond".
   source: 'L5 s.11'
   tags: [cash-flows, zero-coupon]
+
+- id: bonds-fixed-income-markets-16
+  type: group
+  prompt: |
+    Two default-free Treasury securities, both quoted per $1 of face value: a **1-year** zero-coupon bill and a
+    **30-year** zero-coupon STRIP. Today the market discounts both at **5%** per year (annual compounding). One week
+    later, rates at all horizons have risen to **6%**. (Ignore the one week of time passing.)
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'By what percentage does the price of the 30-year STRIP change? Percent, two decimals (negative for a fall).'
+      answer: -24.75
+      unit: '%'
+      tol: 0.05
+      solution: |
+        The price is the PV of the single $1 payment:
+        \[ \frac{1/1.06^{30}}{1/1.05^{30}} - 1 = \left(\frac{1.05}{1.06}\right)^{30} - 1 = \frac{0.17411}{0.23138} - 1 = -24.75\% \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'By what percentage does the price of the 1-year bill change? Percent, two decimals (negative for a fall).'
+      answer: -0.94
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \[ \frac{1/1.06}{1/1.05} - 1 = \frac{1.05}{1.06} - 1 = -0.94\% \]
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"Both securities are default-free and promise a fixed payment, so for a pension fund that may have to sell
+        its holdings next month they are equally safe."**
+      answer: false
+      solution: |
+        False. "Fixed income" fixes the **cash flows**, not the **price**. Both will pay their $1 for sure, but the
+        market value today is the PV of that payment, and the PV of a payment 30 years away reacts far more to a
+        change in rates: −24.75% versus −0.94% for the same 1-point rise. An investor who may sell before maturity
+        bears this **interest-rate risk** (L5 s.27, s.40; measured with duration in the next chapter). Default-free
+        is not the same as risk-free in market value.
+  source: 'L5 s.27, s.40, s.45 ("fixed income is not fixed price")'
+  tags: [price-yield, concepts]
+
+- id: bonds-fixed-income-markets-17
+  type: group
+  prompt: |
+    Today you can buy two Treasury securities, both with face value **$1,000** and a **4.5%** annual coupon:
+
+    - a **30-year bond** issued 26 years ago, whose annual coupon for this year was paid yesterday;
+    - a **4-year note** issued today.
+
+    Coupons are paid once a year on the same date for both.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What cash flow does the 30-year bond pay 4 years from today, in dollars?'
+      answer: 1045
+      unit: '$'
+      tol: 0.01
+      solution: |
+        The bond has 30 − 26 = **4 years** left. Its remaining cash flows are $45 at the end of years 1–3 and
+        \(\$45 + \$1{,}000 = \$1{,}045\) at the end of year 4.
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which security has exactly the same remaining cash flows as the 30-year bond?'
+      choices:
+        - 'The new 4-year note'
+        - 'A 4-year zero-coupon Treasury with face value $1,180 (the same total promised cash)'
+        - 'A new 30-year Treasury bond with a 4.5% coupon'
+        - 'None: an old 30-year bond is a long-term security and a 4-year note is medium-term'
+      answer: 0
+      solution: |
+        Both pay $45, $45, $45 and $1,045 at the same dates, from the same borrower. What matters for an investor
+        today is the **remaining** cash-flow timeline, not the label ("bond", "note") the Treasury used when the
+        security was first issued.
+        - The 4-year zero promises the same **total** (4 × $45 + $1,000 = $1,180), but all at year 4: different timing,
+          different cash flows.
+        - A new 30-year bond pays for 30 more years.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"Because the 30-year bond was issued 26 years ago, when rates were different, it can trade at a different
+        price from the new 4-year note."**
+      answer: false
+      solution: |
+        False. Two securities with identical promised cash flows on identical dates, from the same default-free
+        borrower, must have the **same price** today (law of one price / no arbitrage, L8 s.7). If the old bond were
+        cheaper, you would buy it and sell the note short: you pocket the difference today, and every later payment
+        you owe on the note is covered by the bond. Today's price depends only on today's rates and the remaining
+        cash flows; the issue date and the rates of 26 years ago are irrelevant.
+  source: 'L5 s.8, s.14 (cash-flow timeline); L8 s.7 (no arbitrage)'
+  tags: [cash-flows, no-arbitrage]
+
+- id: bonds-fixed-income-markets-18
+  type: open
+  difficulty: 3
+  prompt: |
+    A CFO says: "We issued our 10-year bonds at par with a 5% coupon. So our debt costs us 5% for ten years, and the
+    bonds will keep trading at their $1,000 face value until we repay them." Which parts of this statement are right,
+    and which are wrong?
+  solution: |
+    - **Right:** the firm's *promised payments* are fixed: $50 a year and $1,000 at maturity. The coupon rate fixes
+      the size of the coupons and cannot change (L5 s.14).
+    - **Wrong:** the *market price* is not fixed. The bond is worth the PV of those fixed payments at **current**
+      market rates. If rates rise above what investors required at issue, the price falls below $1,000; if they fall,
+      the price rises above it (L5 s.27, s.45: "inverse relationship"). Only at maturity is the price pinned to face
+      value.
+    - The coupon rate is **not** a discount rate. Being issued at par just means that, *on the issue date*, the market's
+      rates happened to make the PV of the promised payments equal to $1,000.
+    - (For a corporate issuer, the price also moves with the market's view of default risk, next chapter.)
+  source: 'L5 s.14, s.27, s.45'
+  tags: [concepts, price-yield]
+
+- id: bonds-fixed-income-markets-19
+  type: multi
+  difficulty: 3
+  prompt: |
+    Which statements are correct? Select all that apply.
+  choices:
+    - 'A 3-month Treasury bill and a 30-year Treasury bond have the same answer to "who is borrowing?" but different answers to "for how long?".'
+    - 'Commercial paper is a fixed-income security even though it pays no coupon.'
+    - 'Because corporate bondholders are paid before shareholders, a corporate bond is free of default risk.'
+    - 'A Freddie Mac bond is a direct obligation of the U.S. Treasury, so it is sovereign debt.'
+    - 'A mortgage-backed security and an unsecured corporate bond can have the same maturity and coupon and still differ in the answer to "with what collateral?".'
+  answer: [0, 1, 4]
+  solution: |
+    - **Bill vs bond**: true. Same borrower (the U.S. Treasury), very different maturities.
+    - **Commercial paper**: true. A fixed-income security is defined by **promised fixed amounts at fixed dates**,
+      not by coupons. CP is short-term corporate borrowing that promises a fixed repayment (L5 s.8), just as a
+      zero-coupon bond does.
+    - **Corporate bonds default-free**: false. Seniority means bondholders are paid **before** shareholders, not that
+      they are paid in full. If the firm's assets fall short, bondholders lose too (default risk, next chapter).
+    - **Freddie Mac**: false. It is a government-sponsored agency, so its bonds are **federal agency securities**,
+      not Treasury debt (L5 s.8).
+    - **MBS vs unsecured bond**: true. The MBS is backed by a pool of mortgages; the unsecured bond only by the
+      issuer's general promise to pay.
+  source: 'L5 s.8; L8 s.26'
+  tags: [classification]
+
+- id: bonds-fixed-income-markets-20
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A student values a 3-year bond with face value $1,000 and a 6% annual coupon as
+    \(60/1.06 + 60/1.06^2 + 1{,}060/1.06^3 = \$1{,}000\), and concludes: "This proves a bond is always worth its face
+    value." What is the flaw?
+  choices:
+    - 'Discounting at the coupon rate returns the face value by construction; the market discounts each date at its own market rate, which need not be 6%'
+    - 'The face value should not be included in the last cash flow'
+    - 'The coupons should be discounted at 6% but the face value at 0%, since it is repaid for sure'
+    - 'There is no flaw: a default-free bond always trades at face value'
+  answer: 0
+  solution: |
+    If you discount a bond's own cash flows at its own coupon rate, you always get exactly the face value: it is an
+    identity, not a price. The **coupon rate only sets the size of the coupons** (L5 s.14); the market prices each
+    payment at the **market** rate for its date (the spot rate). With market rates above 6% the bond sells below
+    $1,000, and below 6% it sells above.
+    - The last cash flow **is** coupon + face, so dropping the face value is wrong.
+    - "Repaid for sure" does not make a future dollar worth a dollar today: risk-free payments are still discounted
+      at positive rates.
+    - The Treasury note in L5 s.27 traded anywhere from about $91 to about $100 per $100: prices are not fixed at par.
+  source: 'L5 s.14, s.27'
+  tags: [cash-flows, concepts]
+
+- id: bonds-fixed-income-markets-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Bond A is a 5-year Treasury with face value $1,000 and an 8% annual coupon. Bond B is a 5-year zero-coupon Treasury
+    with face value $1,400. Both promise $1,400 of cash in total. Assume a risk-free dollar received earlier is always
+    worth more than a risk-free dollar received later. Which statement is correct?
+  choices:
+    - 'They are worth the same, because they promise the same total cash'
+    - 'B is worth more, because its single payment is the largest'
+    - 'A is worth more, because part of its $1,400 arrives earlier'
+    - 'It cannot be determined without the coupon rate of B'
+  answer: 2
+  solution: |
+    A pays $80 in each of years 1–4 and $1,080 in year 5; B pays $1,400 in year 5. Both promise $1,400 in total, but A
+    delivers $320 of it in years 1–4 instead of year 5. With discount factors \(P_t\) that fall with \(t\):
+    \[ PV_A - PV_B = 80(P_1 + P_2 + P_3 + P_4) - 320P_5 = 80[(P_1 - P_5) + (P_2 - P_5) + (P_3 - P_5) + (P_4 - P_5)] > 0 \]
+    Adding up promised cash is **not** a valuation: the timing of the cash flows matters. (B has no coupon: it is a
+    zero, so "the coupon rate of B" is 0%.)
+  source: 'L5 s.14 (cash-flow timeline); L8 s.26'
+  tags: [cash-flows]

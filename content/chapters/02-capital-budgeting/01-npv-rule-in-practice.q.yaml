@@ -345,3 +345,121 @@
     Turbo-Widgets painting machine.
   source: 'Variant of L3 s.20–21 (Turbo-Widgets painting machine)'
   tags: [opportunity-cost, incremental]
+
+- id: capital-budgeting-npv-rule-in-practice-17
+  type: group
+  difficulty: 3
+  prompt: |
+    **Higher cash flows every year, higher NPV?** Two projects each require **$100M** today (\(t=0\)) and pay level
+    cash flows at \(t = 1\) and \(t = 2\), then nothing:
+
+    | $ millions | CF0 | CF1 | CF2 |
+    |---|---:|---:|---:|
+    | Project A | −100 | 60 | 60 |
+    | Project B | −100 | 62 | 62 |
+
+    B's cash flow is higher than A's at every date after \(t=0\).
+  parts:
+    - type: tf
+      difficulty: 2
+      prompt: |
+        Suppose A and B are equally risky, so the firm discounts **both at the same rate** \(r\) (any \(r > 0\)).
+        **"B has the higher NPV, whatever that common discount rate is."**
+      answer: true
+      solution: |
+        True. With the same outlay and the same rate,
+        \[ \NPV_B - \NPV_A = \frac{2}{1+r} + \frac{2}{(1+r)^2} > 0 \]
+        for every \(r > 0\) (indeed for every \(r > -100\%\)): each extra dollar is discounted, but it never turns
+        negative. A higher discount rate shrinks B's advantage; it cannot reverse it. (This is the clean version of a
+        past-midterm T/F. As usually phrased, without saying whether the two projects share a discount rate, the item is
+        ambiguous. The next part shows the case where the answer flips.)
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Now suppose B is a **riskier** project. A is discounted at **8%**, B at **12%**. What is \(\NPV_A - \NPV_B\)?
+        Answer in $ millions, to two decimals (positive if A is worth more).
+      answer: 2.21
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        \[ \NPV_A = -100 + \frac{60}{1.08} + \frac{60}{1.08^2} = -100 + 55.56 + 51.44 = 7.00 \]
+        \[ \NPV_B = -100 + \frac{62}{1.12} + \frac{62}{1.12^2} = -100 + 55.36 + 49.43 = 4.78 \]
+        \(\NPV_A - \NPV_B = 7.00 - 4.78 = +\$2.21\)M. The safer project is worth more even though it pays less at every
+        date: B's extra $2M a year does not make up for the higher discount rate its risk requires.
+    - type: mcq
+      difficulty: 3
+      prompt: |
+        A past midterm asked: "Project 1 and Project 2 have the same initial investment, and Project 1 has higher cash
+        flows in every later year. True or false: Project 1 must have the higher NPV." Which answer is best?
+      choices:
+        - 'True only if both projects are discounted at the same rate (equal risk); false if Project 1 is riskier and so has a sufficiently higher discount rate'
+        - 'True for any discount rates, because higher cash flows always mean higher value'
+        - 'False, because NPV falls as the discount rate rises, so at a high enough common rate Project 2 overtakes Project 1'
+        - 'False, because a project with higher cash flows always has a lower IRR'
+      answer: 0
+      solution: |
+        With a **common** rate, the higher cash flows win at every rate, as the first part showed. Both NPVs fall as
+        \(r\) rises, but the lead of the higher-cash-flow project never turns negative. So "a high enough common rate
+        reverses it" is wrong. The
+        statement fails only if the projects have **different** discount rates, as in the second part. The official
+        answer, "False, it depends on the discount rate", is defensible only in that sense. In an exam answer, state
+        your assumption ("if both have the same risk...") and then give the conclusion. Higher cash flows with the same
+        outlay mean a *higher* IRR, not a lower one.
+  source: 'Clarified variant of Midterm S26 Q1a (see map 01, open question 7)'
+  tags: [npv-rule, discount-rate]
+
+- id: capital-budgeting-npv-rule-in-practice-18
+  type: multi
+  difficulty: 3
+  prompt: |
+    A furniture maker is deciding whether to add a line of office chairs in one of its existing plants. Select **all**
+    items that belong in the incremental cash flows of the chair project.
+  choices:
+    - 'A spare CNC machine the chairs would use, which the firm could otherwise sell today for $400k after tax'
+    - 'The salary of the plant manager, who will also supervise the chair line, and whose pay will not change'
+    - 'The salary of a new production supervisor hired only for the chair line'
+    - 'Sales of the firm''s existing stools that the chairs will take, even though a rival''s chair, launching next month anyway, would have taken exactly those customers'
+    - 'A design fee owed under a contract signed last month, payable next month whether or not the chairs are launched'
+    - 'The tax saving from depreciating the new upholstery equipment bought for the line'
+  answer: [0, 2, 5]
+  solution: |
+    Ask "does this cash flow happen if we do **not** launch the chairs?" for each item.
+    - **Spare machine: include.** Its after-tax sale value is given up if the chairs use it, an opportunity cost.
+    - **Plant manager: exclude.** Paid the same with or without the project.
+    - **New supervisor: include.** Hired only because of the project.
+    - **Stool sales: exclude.** Cannibalization counts only if the sales would otherwise have been kept. Here the rival
+      takes them anyway, so "without" the chairs the firm loses them too. The difference between the two futures is zero.
+    - **Design fee: exclude.** It is already committed and payable either way, so it is effectively sunk, even though
+      the cash leaves next month.
+    - **Depreciation tax saving: include.** It exists only because the new equipment is bought.
+  source: 'L2 s.25 rules 3a–3d'
+  tags: [incremental, opportunity-cost, side-effects, sunk-cost]
+
+- id: capital-budgeting-npv-rule-in-practice-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    A firm owns an idle building that it could sell today for $2M after tax. A new 5-year project would use the building,
+    after which the firm expects to sell it for the same $2M after tax. The discount rate is 10%.
+    **"The project should be charged an opportunity cost of $2M at \(t=0\), and nothing else for the building."**
+  answer: false
+  solution: |
+    False. Using the building **delays** the sale; it does not lose it. With versus without: without the project the
+    firm gets $2M today; with it, the firm gets $2M in year 5. The incremental cash flows are −2 at \(t=0\) **and +2 at
+    \(t=5\)**, so the true cost in present value is \(2 - 2/1.1^5 = \$0.76\)M, the time value of waiting. Charging the
+    full $2M with no recovery would understate the NPV by \(2/1.1^5 = \$1.24\)M.
+  tags: [opportunity-cost]
+
+- id: capital-budgeting-npv-rule-in-practice-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    An analyst subtracts the (after-tax) interest on the project's loan from each year's cash flow, then discounts at the
+    firm's cost of capital, and finds a **positive** NPV. **"The correctly computed NPV is then also positive."**
+  answer: true
+  solution: |
+    True. The interest payments are positive costs that should not have been subtracted. Removing them raises every
+    year's cash flow, so the correct NPV is **higher** than the analyst's positive figure. (The reverse inference fails:
+    a negative NPV computed this way says nothing about the correct sign.) The error is double counting: the cost of
+    capital is already charged through the discount rate.
+  tags: [financing, incremental]

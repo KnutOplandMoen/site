@@ -161,14 +161,18 @@ logic gives \(P_5 = BV_5\) in the terminal value.
 
 ## When ROE ≠ r, the plans differ
 
+Before reading on, predict the answer to this question from the intuition above:
+
+<div data-q="stocks-multi-stage-03"></div>
+
 Keep WG's book value ($150), the 18% cost of capital and the three plans, but change the ROE (computed with the
 same year-by-year method):
 
 | ROE | No expansion | 12% for 5 years, then 6% | 12% forever |
 |---|---:|---:|---:|
-| 20% (> r) | $166.67 | $180.74 | $200.00 |
+| 22% (> r) | $183.33 | $211.48 | $250.00 |
 | **18% (= r)** | **$150.00** | **$150.00** | **$150.00** |
-| 15% (< r) | $125.00 | $103.89 | $75.00 |
+| 14% (< r) | $116.67 | $88.52 | $50.00 |
 
 - **ROE > r:** the more and the longer WG grows, the higher the price. Growth opportunities have positive NPV.
 - **ROE < r:** every extra year of growth **destroys** value. The best plan is no expansion (or even shrinking).
@@ -178,8 +182,6 @@ So the answer to "should we grow faster?" is never "yes, growth is good" by itse
 investment with the cost of capital. Use the widget to reproduce each row: set ROE, then vary the growth plan.
 
 <div data-widget="stocks-two-stage" data-title="Two-stage growth plan: dividends and price" data-bv="150"></div>
-
-<div data-q="stocks-multi-stage-03"></div>
 
 ::: pitfall Common mistakes
 - **Terminal-value timing:** \(P_N = D_{N+1}/(r - g_2)\), discounted by \((1+r)^N\). Using \(D_N\), or discounting
