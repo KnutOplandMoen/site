@@ -1,5 +1,5 @@
 title: 'Chapter 9 exam: Portfolios and the Efficient Frontier'
-minutes: 60
+minutes: 70
 instructions: |
   Closed book, calculator allowed. Work in decimals for variances and show the terms of every variance calculation.
   For True/False questions, the explanation earns most of the points.
@@ -7,10 +7,10 @@ questions:
   - id: portfolios-exam-01
     type: group
     prompt: |
-      **True or False? Explain your answer in one to three sentences.** (4 points each)
+      **True or False? Explain your answer in one to three sentences.** (3 points each)
     parts:
       - type: tf
-        points: 4
+        points: 3
         difficulty: 2
         prompt: |
           Adding a stock with a lower expected return and a higher standard deviation than every stock you already
@@ -21,7 +21,7 @@ questions:
           (or negative), mixing it in lowers portfolio risk, and the frontier moves north-west. At worst you give it a
           zero weight, so it can never hurt (PSet 3-1 "would anyone invest in XYZ?").
       - type: tf
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'The variance of an equally weighted portfolio of 1,000 stocks is approximately the average variance of those stocks.'
         answer: false
@@ -30,7 +30,7 @@ questions:
           term is negligible and the variance is approximately the **average covariance** (systematic risk), which
           is much smaller than the average variance.
       - type: tf
-        points: 4
+        points: 3
         difficulty: 2
         prompt: |
           Two investors with very different risk aversion, who agree on all expected returns and covariances and can
@@ -41,7 +41,7 @@ questions:
           portfolio. Risk aversion only changes how much they hold of it versus the risk-free asset (lending or
           borrowing).
       - type: tf
-        points: 4
+        points: 3
         difficulty: 1
         prompt: |
           Combining a risky stock with T-bills produces a curved set of risk–return combinations, because T-bills
@@ -51,7 +51,7 @@ questions:
           False. T-bills have zero SD and zero covariance with the stock, so \(\sigma_p = w\sigma_1\) and
           \(E[r_p] = r_f + w(E[r_1] - r_f)\): a **straight line**. T-bills dilute the risk; they do not diversify it.
       - type: tf
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'A portfolio on the capital market line with 80% in the tangency portfolio and 20% in T-bills has the same Sharpe ratio as the tangency portfolio.'
         answer: true
@@ -59,22 +59,46 @@ questions:
           True. Its excess return is \(0.8(E[r_T] - r_f)\) and its SD is \(0.8\sigma_T\); the ratio is unchanged. All
           CML portfolios share the maximum Sharpe ratio, the slope of the CML.
       - type: tf
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'If two stocks have a correlation of exactly −1, there is a portfolio with positive weights in both that has zero risk.'
         answer: true
         solution: |
           True. Then \(\sigma_p = |w_1\sigma_1 - w_2\sigma_2|\), which is zero for \(w_1 = \sigma_2/(\sigma_1 + \sigma_2)\),
           a weight strictly between 0 and 1. By no-arbitrage, that portfolio must earn \(r_f\).
+      - type: tf
+        points: 3
+        difficulty: 2
+        prompt: |
+          Stocks and bonds were negatively correlated for most of 2000–2020, so a 60/40 investor can count on bonds to
+          cushion stock losses in the future.
+        answer: false
+        solution: |
+          False. The stock–bond correlation is **not stable** (L11 s.68, Antolin-Diaz 2025): it was mostly positive from
+          the late 1960s to the late 1990s and turned positive again after 2022. When it is positive, bonds fall with
+          stocks and the 60/40 portfolio diversifies much less. Correlations estimated from the past can change.
+      - type: tf
+        points: 3
+        difficulty: 3
+        prompt: |
+          If two stocks have a correlation of 0.5, some portfolio with positive weights in both always has a lower
+          standard deviation than the less risky of the two stocks.
+        answer: false
+        solution: |
+          False. Moving a small fraction \(\varepsilon\) from the safer stock 1 into stock 2 changes the variance by about
+          \(-2\varepsilon(\sigma_1^2 - \sigma_{12})\), which is a reduction only if \(\rho < \sigma_1/\sigma_2\).
+          Counterexample: \(\sigma_1 = 15\%\), \(\sigma_2 = 40\%\), \(\rho = 0.5 > 0.375\). With 5% in stock 2,
+          \(\sigma_p = 15.35\% > 15\%\). \(\rho < 1\) only guarantees an SD below the **weighted average** of the SDs.
 
   - id: portfolios-exam-02
     type: group
     prompt: |
-      **Two stocks.** Alpha has an expected return of 12% and a standard deviation of 22%. Beta has an expected return of
-      7% and a standard deviation of 14%. The correlation between their returns is −0.2.
+      **Two stocks, with and without short sales.** Alpha has an expected return of 12% and a standard deviation of
+      22%. Beta has an expected return of 7% and a standard deviation of 14%. The correlation between their returns
+      is −0.2.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the expected return of a portfolio with 40% in Alpha and 60% in Beta? Answer in percent.'
         answer: 9
@@ -83,7 +107,7 @@ questions:
         solution: |
           \(0.4(12\%) + 0.6(7\%) = 4.8\% + 4.2\% = 9.0\%\).
       - type: numeric
-        points: 6
+        points: 5
         difficulty: 2
         prompt: 'What is the standard deviation of the 40/60 portfolio? Answer in percent, two decimals.'
         answer: 10.88
@@ -94,17 +118,7 @@ questions:
           \[ \sigma_p^2 = 0.16(0.0484) + 0.36(0.0196) + 2(0.4)(0.6)(-0.00616) = 0.007744 + 0.007056 - 0.002957 = 0.011843 \]
           \(\sigma_p = 10.88\%\), lower than Beta's 14% even though the expected return is 2 points higher.
       - type: numeric
-        points: 6
-        difficulty: 2
-        prompt: 'What weight in Alpha gives the global minimum-variance portfolio? Answer in percent, two decimals.'
-        answer: 32.07
-        unit: '%'
-        tol: 0.1
-        solution: |
-          \[ w_{Alpha} = \frac{\sigma_B^2 - \sigma_{AB}}{\sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}} = \frac{0.0196 + 0.00616}{0.0484 + 0.0196 + 0.01232} = \frac{0.02576}{0.08032} = 32.07\% \]
-          (Its SD is 10.65% and its expected return 8.60%.)
-      - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What weight in Alpha gives an expected return of 10%? Answer in percent.'
         answer: 60
@@ -112,15 +126,40 @@ questions:
         tol: 0.1
         solution: |
           \(w = (10 - 7)/(12 - 7) = 60\%\).
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          An aggressive investor shorts Beta for 30% of her equity and puts 130% in Alpha. What is the standard
+          deviation of her portfolio? Answer in percent, two decimals.
+        answer: 29.73
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Weights \(w_A = 1.3\), \(w_B = -0.3\) (expected return \(1.3(12\%) - 0.3(7\%) = 13.5\%\)).
+          \[ \sigma_p^2 = 1.69(0.0484) + 0.09(0.0196) + 2(1.3)(-0.3)(-0.00616) = 0.081796 + 0.001764 + 0.004805 = 0.088365 \]
+          \(\sigma_p = 29.73\%\).
       - type: tf
         points: 4
         difficulty: 3
-        prompt: 'The 40/60 portfolio from part (a) lies on the efficient frontier of these two stocks.'
+        prompt: |
+          In the previous part, the short position in Beta hedges part of the risk of the 130% Alpha position, so the
+          portfolio's SD is below \(1.3 \times 22\% = 28.6\%\).
+        answer: false
+        solution: |
+          False. The cross term \(2w_Aw_B\sigma_{AB} = 2(1.3)(-0.3)(-0.00616) = +0.0048\) is **positive**: Alpha and Beta
+          are negatively correlated, so shorting Beta means losing on the short exactly when Alpha falls. The SD is
+          29.73% > 28.6%. A short position hedges only an asset it is **positively** correlated with.
+      - type: tf
+        points: 4
+        difficulty: 3
+        prompt: 'Without short sales, the portfolio with 20% in Alpha and 80% in Beta is inefficient.'
         answer: true
         solution: |
-          True. The GMV portfolio has 32.07% in Alpha. Portfolios with **more** Alpha than that (up to 100%) form the
-          upper, efficient branch. 40% > 32.07%, so the 40/60 mix is efficient: no other mix of the two has the same
-          SD and a higher expected return.
+          True. Its expected return is \(0.2(12\%) + 0.8(7\%) = 8\%\) and
+          \(\sigma_p^2 = 0.04(0.0484) + 0.64(0.0196) + 2(0.2)(0.8)(-0.00616) = 0.001936 + 0.012544 - 0.001971 = 0.012509\),
+          so \(\sigma_p = 11.18\%\). The 40/60 portfolio from part (b) has a **lower** SD (10.88%) and a **higher**
+          expected return (9%), so it dominates the 20/80 mix, which lies on the inefficient lower branch.
 
   - id: portfolios-exam-03
     type: group
@@ -129,7 +168,7 @@ questions:
       The tangency portfolio T has an expected return of 11% and a standard deviation of 16%.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the Sharpe ratio of T? Answer to two decimals.'
         answer: 0.5
@@ -137,7 +176,7 @@ questions:
         solution: |
           \((11\% - 3\%)/16\% = 0.50\), which is the slope of the CML.
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'An investor wants an expected return of 15% and stays on the CML. What is her weight in the risk-free asset? Answer in percent.'
         answer: -50
@@ -146,7 +185,7 @@ questions:
         solution: |
           \(y = (15 - 3)/(11 - 3) = 1.5\) in T, so the risk-free weight is \(-50\%\): she borrows half of her wealth.
       - type: numeric
-        points: 5
+        points: 3
         difficulty: 1
         prompt: 'What is the standard deviation of her portfolio? Answer in percent.'
         answer: 24
@@ -155,7 +194,7 @@ questions:
         solution: |
           \(1.5 \times 16\% = 24\%\). Check with the CML: \(3\% + 0.5 \times 24\% = 15\%\).
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'This year T returns −10%. What is her realized return? Answer in percent.'
         answer: -16.5
@@ -165,7 +204,7 @@ questions:
           \(r_p = 1.5(-10\%) + (-0.5)(3\%) = -15\% - 1.5\% = -16.5\%\). Leverage magnifies the loss, and the loan's
           interest still has to be paid.
       - type: mcq
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'Stock X has an expected return of 9% and a standard deviation of 30%. Which statement is correct?'
         choices:
@@ -191,6 +230,24 @@ questions:
           \(U(y) = 0.03 + 0.08y - 1.5(0.16y)^2\).
           50%: \(0.07 - 0.0096 = 0.0604\); **100%: \(0.11 - 0.0384 = 0.0716\)**; 150%: \(0.15 - 0.0864 = 0.0636\).
           She holds exactly T, with no borrowing or lending.
+      - type: mcq
+        points: 5
+        difficulty: 3
+        prompt: |
+          Return to the first investor, who holds 150% in T and borrows 50%. What are her portfolio's correlation with T
+          and its beta measured against T?
+        choices:
+          - 'Correlation 1 and beta 1.5'
+          - 'Correlation 1.5 and beta 1.5'
+          - 'Correlation 1 and beta 1'
+          - 'Correlation 0.67 and beta 1.5'
+        answer: 0
+        solution: |
+          Her return is \(1.5\,r_T - 0.5\,r_f\): T scaled by 1.5 plus a constant. The correlation is exactly **1** (a
+          correlation can never exceed 1). The beta is \(\Cov(r_p, r_T)/\sigma_T^2 = 1.5\,\sigma_T^2/\sigma_T^2 = 1.5\).
+          - A correlation of 1.5 is impossible.
+          - Beta 1 ignores the leverage: her excess return moves 1.5 for 1 with T's.
+          - 0.67 inverts the leverage ratio; scaling does not change a correlation.
 
   - id: portfolios-exam-04
     type: group
@@ -199,7 +256,7 @@ questions:
       correlation between two stocks is 0.25. (Treat all stocks as identical for parts (a)–(c).)
     parts:
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'What is the standard deviation of an equally weighted portfolio of 5 stocks? Answer in percent, two decimals.'
         answer: 28.46
@@ -208,7 +265,7 @@ questions:
         solution: |
           \(\sigma_p^2 = 0.2025[0.2 + 0.8(0.25)] = 0.2025 \times 0.4 = 0.081\); \(\sigma_p = 28.46\%\).
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'What is the lowest standard deviation that equal-weight diversification can achieve in this market? Answer in percent.'
         answer: 22.5
@@ -217,7 +274,7 @@ questions:
         solution: |
           \(\sigma_p^2 \to \overline{\Cov} = 0.25 \times 0.2025 = 0.050625\), so \(\sigma_p \to 22.5\% = \sigma\sqrt\rho\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What percentage of a single stock''s variance is idiosyncratic? Answer in percent.'
         answer: 75
@@ -261,3 +318,15 @@ questions:
             Removing it costs nothing.
           - Since anyone can eliminate it for free, competition means nobody is paid for bearing it. Only systematic
             risk is priced, which leads to the CAPM and beta.
+      - type: tf
+        points: 4
+        difficulty: 3
+        prompt: |
+          A fund manager in this market (identical stocks, \(\sigma = 45\%\), \(\rho = 0.25\), equal weights) claims that
+          going from 5 stocks to 50 stocks cuts the portfolio's standard deviation by more than half.
+        answer: false
+        solution: |
+          False. With 5 stocks \(\sigma_p = 28.46\%\) (part a). With 50:
+          \(\sigma_p^2 = 0.2025[0.02 + 0.98(0.25)] = 0.2025 \times 0.265 = 0.05366\), so \(\sigma_p = 23.17\%\): a cut of
+          only about 19%. Most idiosyncratic risk is already gone with 5 stocks, and the floor is 22.5%: the remaining
+          systematic risk cannot be diversified away.

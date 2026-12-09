@@ -414,3 +414,276 @@
     floor rises to \$45 (at the price of a \$55 net ceiling).
   source: 'L17 s.30 concept check'
   tags: [collar, protective-put]
+
+- id: options-hedging-strategies-21
+  type: group
+  difficulty: 3
+  prompt: |
+    An oil producer will sell **1 million barrels** next year at the market price. It buys puts on only **600,000
+    barrels** (strike \$50, premium \$3 per barrel). Ignore interest. "Effective price" = (oil sales + put payoff −
+    premium) per barrel produced.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the effective price per barrel if oil ends at \$30? Answer in dollars.'
+      answer: 40.2
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Sales \(30 \times 1\text{M} = 30\)M; puts \((50 - 30) \times 0.6\text{M} = 12\)M; premium
+        \(3 \times 0.6\text{M} = 1.8\)M. Total \(40.2\)M, i.e. **\$40.20** per barrel. Not the \$47 floor of a full hedge:
+        40% of the output is unhedged.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the effective price per barrel if oil ends at \$70? Answer in dollars.'
+      answer: 68.2
+      unit: '$'
+      tol: 0.01
+      solution: |
+        The puts expire worthless: \(70 - 1.8\text{M}/1\text{M} = 70 - 1.80 = \$68.20\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        What fraction of its output would the producer have to cover with these puts to get an effective price of
+        exactly \$44 if oil ends at \$30? Answer in percent.
+      answer: 82.35
+      unit: '%'
+      tol: 0.05
+      solution: |
+        With a fraction \(h\) covered: \(30 + h\,(50 - 30) - 3h = 30 + 17h\). Setting \(30 + 17h = 44\):
+        \(h = 14/17 = 82.35\%\). Each covered barrel adds \(20 - 3 = 17\) at \(S_T = 30\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        With the 600,000-barrel hedge, what is the **lowest possible** effective price per barrel (whatever happens to
+        oil)? Answer in dollars.
+      answer: 28.2
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Effective price \(= S_T + 0.6\,\max(50 - S_T, 0) - 1.80\). Below 50 this is \(0.4\,S_T + 30 - 1.80\): it still
+        falls (slope 0.4, the unhedged 40%). The worst case is \(S_T = 0\): \(0.6 \times 50 - 1.80 = \$28.20\). A
+        partial hedge flattens the slope below the strike; it does not create a flat floor.
+  source: 'Extension of L17 s.26–29'
+  tags: [protective-put, partial-hedge]
+
+- id: options-hedging-strategies-22
+  type: group
+  difficulty: 3
+  prompt: |
+    Use the four policies of the oil producer's comparison figure in the lesson (per barrel, net of premiums):
+    unhedged \(S_T\); forward sale at \$50; asset + put \(K = 50\) (premium \$10); collar: put 50 (\$10) + written
+    call 60 (\$5).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Above which oil price does the collar give more revenue than the forward? Answer in dollars.'
+      answer: 55
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Collar: \(\min(\max(S_T, 50), 60) - 5\), between 45 and 55. It beats the fixed 50 when \(S_T - 5 > 50\), i.e.
+        \(S_T > \$55\). (The protective put, \(\max(S_T, 50) - 10\), beats the forward only above \$60.)
+    - type: numeric
+      difficulty: 3
+      prompt: 'Above which oil price does the protective put give more revenue than the collar? Answer in dollars.'
+      answer: 65
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Up to 60, the collar is ahead by the \$5 of premium it saves (both have the same \(\max(S_T, 50)\) payoff up to
+        60). Above 60 the collar is stuck at \(60 - 5 = 55\) while the put gives \(S_T - 10\). The put wins when
+        \(S_T - 10 > 55\), i.e. **\(S_T > \$65\)**. The collar is the better choice unless you think prices above 65
+        are likely (or matter a lot).
+  source: 'L17 s.27, 30; L16 s.50'
+  tags: [collar, protective-put, forwards]
+
+- id: options-hedging-strategies-23
+  type: group
+  difficulty: 3
+  prompt: |
+    A gold miner will sell 500,000 ounces next year. It buys puts with strike \$1,800/oz at \$40 and wants a
+    **zero-cost collar**. Calls available: strike \$1,950 at \$40, strike \$2,000 at \$25. Alternatively it could sell
+    forward at \$1,900/oz. Ignore interest.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Which call strike must it write to make the collar zero-cost? Answer in dollars.'
+      answer: 1950
+      unit: '$'
+      tol: 0.5
+      solution: |
+        Call premium = put premium = \$40: write the **1,950** calls. (The 2,000 calls bring in only \$25, leaving a
+        net cost of \$15/oz.)
+    - type: numeric
+      difficulty: 2
+      prompt: 'With the zero-cost collar, what is the miner''s revenue if gold ends at \$2,100? Answer in $ millions.'
+      answer: 975
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        Capped at the call strike: \(\min(\max(2{,}100, 1{,}800), 1{,}950) = 1{,}950\) per oz;
+        \(1{,}950 \times 0.5\text{M} = \$975\)M (vs \$950M with the forward, \$1,050M unhedged).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Below which gold price does the forward give **more** revenue than the zero-cost collar? Answer in dollars.
+      answer: 1900
+      unit: '$'
+      tol: 0.5
+      solution: |
+        Forward: \$1,900/oz always. Collar: 1,800 below 1,800, \(S_T\) between 1,800 and 1,950, 1,950 above.
+        The collar is below 1,900 exactly when \(S_T < 1{,}900\). So the forward wins below **\$1,900** (by up to
+        \$100/oz), the collar wins above (by up to \$50/oz). "Zero cost" does not mean "free": the collar trades
+        some downside for some upside relative to the forward.
+  source: 'Like L17 s.30 ("Can we reduce that cost?")'
+  tags: [collar, zero-cost, forwards]
+
+- id: options-hedging-strategies-24
+  type: group
+  difficulty: 3
+  prompt: |
+    A hedger holds one unit of an asset plus a put with strike \$80 and a written call with strike \$100. Its
+    **net** payoff (after option premiums) is flat at \$76.80 for \(S_T \le 80\) and flat at \$96.80 for
+    \(S_T \ge 100\). The premiums were not recorded.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What net premium (put premium − call premium) did the hedger pay? Answer in dollars.'
+      answer: 3.2
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Net floor \(= K_{put} - \text{net premium}\): \(80 - 76.80 = \$3.20\). The ceiling confirms it:
+        \(100 - 96.80 = 3.20\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which pair of quotes is consistent with the diagram?'
+      choices:
+        - 'Put 80 at \$5.10, call 100 at \$1.90'
+        - 'Put 80 at \$1.90, call 100 at \$5.10'
+        - 'Put 80 at \$4.20, call 100 at \$1.90'
+        - 'Put 80 at \$5.10, call 100 at \$3.20'
+      answer: 0
+      solution: |
+        The net premium paid must be \$3.20: \(5.10 - 1.90 = 3.20\). Swapping the quotes gives \(-3.20\): the hedger
+        would **receive** money and the net floor would be 83.20, above the strike. \(4.20 - 1.90 = 2.30\) and
+        \(5.10 - 3.20 = 1.90\) give the wrong net cost.
+  tags: [collar, diagram]
+
+- id: options-hedging-strategies-25
+  type: tf
+  difficulty: 2
+  prompt: |
+    A zero-cost collar is a cheaper hedge than a forward contract.
+  answer: false
+  solution: |
+    False. Both cost nothing to enter. They differ in payoff, not price: the forward fixes the price; the collar
+    leaves the price free between the strikes. Compared with a forward at a price between the strikes, the collar
+    does worse in low states and better in high states. Neither is "cheaper"; they share risk differently.
+  source: 'L17 s.30; L16 forwards'
+  tags: [collar, forwards]
+
+- id: options-hedging-strategies-26
+  type: tf
+  difficulty: 2
+  prompt: |
+    For a producer, hedging with puts is always better than hedging with a forward, because the puts keep the
+    upside.
+  answer: false
+  solution: |
+    False. The puts cost a premium; the forward costs nothing. With a forward price \(F\), the protective put gives
+    \(\max(S_T, K) - P\), which is **below** \(F\) unless the price rises above \(F + P\) (for \(K \le F\)). In low and
+    moderate states the forward is better; the puts pay off only after large price increases. Which is better depends
+    on how much the firm values the upside, not on a free lunch.
+  source: 'L17 s.27; L16 forwards'
+  tags: [protective-put, forwards]
+
+- id: options-hedging-strategies-27
+  type: tf
+  difficulty: 3
+  prompt: |
+    An airline (natural short exposure to fuel, payoff \(-S_T\)) that buys a call with strike \(K\) ends up with the
+    same payoff as a long put with strike \(K\) plus a fixed payment of \(K\) (i.e. \(-K + \max(K - S_T, 0)\)).
+  answer: true
+  solution: |
+    True. \(-S_T + \max(S_T - K, 0) = -\min(S_T, K)\). Check the two regions: if \(S_T \ge K\) both sides equal
+    \(-K\); if \(S_T < K\) both equal \(-K + (K - S_T) = -S_T\). The capped short exposure is the shape of a put,
+    shifted down by \(K\): the airline pays at most \(K\) and benefits from low prices.
+  source: 'L20 s.39; stacking rules L17 s.26'
+  tags: [cap, stacking]
+
+- id: options-hedging-strategies-28
+  type: numeric
+  difficulty: 3
+  prompt: |
+    An airline will buy 2 million gallons of fuel but buys calls on only **1.5 million** gallons (strike \$2.20,
+    premium \$0.15/gal). Ignore interest. If fuel ends at \$3.00/gal, what is the airline's all-in cost per gallon
+    bought (market purchases − call payoff + premium, divided by 2 million)? Answer in dollars, to 4 decimals.
+  answer: 2.5125
+  unit: '$'
+  tol: 0.0005
+  solution: |
+    Market purchases \(3.00 \times 2\text{M} = 6.0\)M. Call payoff \((3.00 - 2.20) \times 1.5\text{M} = 1.2\)M.
+    Premium \(0.15 \times 1.5\text{M} = 0.225\)M. All-in cost \(= 6.0 - 1.2 + 0.225 = 5.025\)M, or **\$2.5125/gal**.
+    The cap of \$2.35 applies only to the hedged 75%; the other 500,000 gallons pay the full market price.
+  source: 'Like L17 s.31–32'
+  tags: [cap, partial-hedge]
+
+- id: options-hedging-strategies-29
+  type: mcq
+  difficulty: 3
+  prompt: |
+    An airline that must buy fuel next year **buys a call** with strike \$2.40/gal and **writes a put** with strike
+    \$2.00/gal, with premiums that offset exactly. What is its all-in cost per gallon next year?
+  choices:
+    - 'Between \$2.00 and \$2.40 whatever the market price'
+    - 'At most \$2.40, and it falls one-for-one with the market price below \$2.00'
+    - 'Fixed at \$2.20, the midpoint of the strikes'
+    - 'The market price if it is between \$2.00 and \$2.40, otherwise unhedged'
+  answer: 0
+  solution: |
+    This is a collar for a short exposure. Stack \(-S_T + \max(S_T - 2.40, 0) - \max(2.00 - S_T, 0)\):
+    - above 2.40: \(-S_T + (S_T - 2.40) = -2.40\) (the call caps the cost);
+    - between: \(-S_T\) (market price);
+    - below 2.00: \(-S_T - (2.00 - S_T) = -2.00\) (the written put obliges the airline to buy at 2.00).
+
+    So the cost always lies between \$2.00 and \$2.40. "Falls one-for-one below \$2.00" ignores the written put:
+    the airline gives up the savings below \$2.00 to finance the cap.
+  source: 'L17 s.30–32 (collar idea applied to a short exposure)'
+  tags: [collar, cap, stacking]
+
+- id: options-hedging-strategies-30
+  type: open
+  difficulty: 3
+  prompt: |
+    A CFO of an oil producer proposes a "cheaper collar": buy puts with strike \$50 on the whole output, but finance
+    them by writing calls with strike \$60 on **twice** the output. Describe the payoff per barrel produced (slopes by
+    region) and explain why this is no longer a hedge at high prices.
+  solution: |
+    Stack asset (+1) + long put 50 + two short calls 60:
+    - \(S_T < 50\): up + down = **flat at 50** (the floor works).
+    - \(50 < S_T < 60\): **slope +1** (only the oil).
+    - \(S_T > 60\): \(+1 - 2 = \) **slope −1**: revenue \(= 60 - (S_T - 60) = 120 - S_T\). It falls as prices rise,
+      reaching 0 at \(S_T = 120\) and becoming negative above.
+
+    The extra written calls bring in more premium, but above 60 they create a net **short** oil position. The firm has
+    replaced "long oil" with "short oil" for high prices, a bet that prices will not rise much. A hedge should
+    reduce exposure to the price, not reverse it ("when you sell, you can lose your shirt").
+  source: 'Stacking rules L17 s.26; collar L17 s.30'
+  tags: [collar, stacking]
+
+- id: options-hedging-strategies-31
+  type: tf
+  difficulty: 3
+  prompt: |
+    A producer that sells its whole output forward at \(F\) and **also** buys puts on its whole output is doubly
+    protected, and therefore even more fully hedged than with the forward alone.
+  answer: false
+  solution: |
+    False. The forward already removes all price risk: revenue \(= F\) in every state. Adding the puts gives
+    \(F + \max(K - S_T, 0) - P\): the revenue now **rises when prices fall**. The firm has gone from no exposure to a
+    short exposure, i.e. a bearish speculation financed by the premium. Hedging means offsetting an exposure, not
+    piling up instruments.
+  source: 'L17 s.26 (stacking); L16 forwards'
+  tags: [hedge-choice, forwards, stacking]

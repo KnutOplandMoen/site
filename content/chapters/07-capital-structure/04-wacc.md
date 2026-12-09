@@ -40,7 +40,7 @@ Let's check the one-period logic (L9 s.55–56, optional). Next year the firm mu
 So \(V_0 = \frac{FCF_1 + V_1}{1 + r_{WACC}}\). Repeating this year after year (with \(D/V\), and so the WACC, constant) gives the DCF formula above. The tax shield has been "paid for" by lowering the after-tax cost of debt.
 
 ::: intuition The WACC is \(r_A\) minus a tax subsidy
-Combine the WACC with \(r_A = \frac{D}{V}r_D + \frac{E}{V}r_E\) (the pre-tax average, as in MM):
+This shortcut is not on the slides; it follows from L9 s.24 and s.37. Combine the WACC with \(r_A = \frac{D}{V}r_D + \frac{E}{V}r_E\) (the pre-tax average, as in MM):
 \[ r_{WACC} = r_A - \tau\,r_D\,\frac{D}{V}. \]
 Without taxes the WACC **is** \(r_A\), flat in leverage (MM). With taxes, each unit of leverage lowers it by the tax saving per dollar of value, \(\tau r_D\). Try it in the widget below with the Flower Farm numbers.
 :::

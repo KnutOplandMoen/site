@@ -15,19 +15,25 @@
   tags: [salvage]
 
 - id: capital-budgeting-project-valuation-02
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     Equipment bought for $500k is depreciated straight-line to zero over 5 years. After 3 years the project ends and
-    the equipment is sold for $150k. The tax rate is 25%. What is the after-tax salvage value? Answer in $ thousands.
-  answer: 162.5
-  unit: '$k'
-  tol: 0.1
+    the equipment is sold for $150k. The tax rate is 25%. What is the after-tax salvage value?
+  choices:
+    - '$112.5k'
+    - '$137.5k'
+    - '$150k'
+    - '$162.5k'
+  answer: 3
   solution: |
     Book value after 3 years \(= 500 - 3 \times 100 = 200\). The sale price is **below** book value: a loss of 50, which
     is tax-deductible.
     \[ 150 - 0.25 \times (150 - 200) = 150 + 12.5 = 162.5. \]
     You keep *more* than the sale price, because the loss saves \(0.25 \times 50 = 12.5\) in taxes.
+    - $112.5k \(= 150 \times 0.75\) treats the equipment as fully depreciated (book value 0).
+    - $137.5k gets the sign of the loss wrong (it taxes a loss).
+    - $150k ignores taxes on the sale altogether; that is right only when the sale price equals book value.
   tags: [salvage]
 
 - id: capital-budgeting-project-valuation-03
@@ -76,16 +82,19 @@
   tags: [tax-shield, turbo-widgets]
 
 - id: capital-budgeting-project-valuation-06
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A $750k asset is depreciated straight-line to zero over 5 years. What is its book value at the end of year 2?
-    Answer in $ thousands.
-  answer: 450
-  unit: '$k'
-  tol: 0.5
+  choices:
+    - '$300k'
+    - '$450k'
+    - '$600k'
+    - '$750k'
+  answer: 1
   solution: |
     Depreciation \(= 750/5 = 150\) a year. \(\text{BV}_2 = 750 - 2 \times 150 = 450\).
+    $300k is the accumulated depreciation, not what is left; $600k subtracts only one year; $750k is the original cost.
   tags: [depreciation, salvage]
 
 - id: capital-budgeting-project-valuation-07
@@ -97,14 +106,19 @@
     them at \(t=4\) for $50k. Operating revenue is **$520k** a year and operating costs **$440k** a year. The tax rate
     is **21%** and the discount rate **10%**. No working capital. Answer in $ thousands.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
       prompt: 'What is the annual depreciation?'
-      answer: 50
-      unit: '$k'
-      tol: 0.05
+      choices:
+        - '$62.5k'
+        - '$50k'
+        - '$200k'
+        - '$75k'
+      answer: 1
       solution: |
-        \((250 - 50)/4 = 50\) a year.
+        \((\text{Cost} - \text{Salvage})/n = (250 - 50)/4 = 50\) a year. $62.5k \(= 250/4\) depreciates to zero although the
+        drones are depreciated only down to their $50k salvage value. $200k is the total depreciation over the 4 years.
+        $75k \(= (250 + 50)/4\) adds the salvage value instead of subtracting it.
     - type: numeric
       difficulty: 2
       prompt: 'What is the free cash flow in each of years 1–3?'
@@ -263,15 +277,21 @@
       tol: 0.05
       solution: |
         A 4-year annuity of 3.75: \(3.75 \times \frac{1}{0.1}\left[1 - 1.1^{-4}\right] = 3.75 \times 3.1699 = 11.89\).
-    - type: numeric
+    - type: mcq
       difficulty: 2
-      prompt: 'In the table method, what terminal value at \(t=4\) captures all cash flows from year 5 on?'
-      answer: 82.5
-      unit: '$M'
-      tol: 0.05
+      prompt: 'You lay out the cash flows for years 0–4 in a table. Which terminal value captures all cash flows from year 5 on, and in which column does it go?'
+      choices:
+        - '82.5, in the \(t=5\) column'
+        - '120 \(= 12/0.10\), in the \(t=4\) column'
+        - '82.5 \(= 8.25/0.10\), in the \(t=4\) column'
+        - '75 \(= 82.5/1.1\), in the \(t=4\) column'
+      answer: 2
       solution: |
-        From year 5 on there is no tax shield: \(CF = 8.25\) forever, starting at \(t=5\). Valued one period earlier:
-        \(TV_4 = 8.25/0.10 = 82.5\).
+        From year 5 on there is no tax shield: \(CF = 8.25\) forever, starting at \(t=5\). A perpetuity formula values it
+        one period before its first payment: \(TV_4 = 8.25/0.10 = 82.5\), in the \(t=4\) column, discounted by \(1.1^4\).
+        - Putting 82.5 at \(t=5\) discounts it one year too many.
+        - 120 uses the year-1 cash flow, which includes a tax shield that stops after year 4.
+        - 75 discounts the perpetuity value an extra year before placing it at \(t=4\).
     - type: numeric
       difficulty: 3
       prompt: 'What is the NPV of the data center?'
@@ -353,18 +373,24 @@
   tags: [project-npv, side-effects, salvage, turbo-widgets]
 
 - id: capital-budgeting-project-valuation-12
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     A problem states that equipment "will be sold at the end of year 5 for an expected after-tax value of $5M". The tax
     rate is 20% and the discount rate 10%. A student taxes the $5M again (using $4M in year 5). By how much does the
-    student **understate** the NPV? Answer in $ millions.
-  answer: 0.62
-  unit: '$M'
-  tol: 0.01
+    student **understate** the NPV?
+  choices:
+    - 'By $1.00M'
+    - 'By $3.10M'
+    - 'By $0.62M'
+    - 'Not at all: the tax is paid either way'
+  answer: 2
   solution: |
     The student loses \(0.2 \times 5 = 1\) in year 5, worth \(1/1.1^5 = 0.621\) today. "After-tax" means the tax has
     already been taken out. Use the $5M as given.
+    - $1.00M forgets to discount the year-5 error.
+    - $3.10M \(= 5/1.1^5\) is the PV of the whole salvage, as if the student had dropped it.
+    - The tax is *not* paid twice in reality; the student's table pays it twice.
   source: 'Trap in Midterm S26 Q3'
   tags: [salvage]
 
@@ -493,3 +519,108 @@
     \[ \Delta \text{Sales} = \frac{89.94}{6.0088} = 14.97 \;\Rightarrow\; \text{Sales} = 360 + 14.97 = \$374.97\text{k}. \]
     About 4% more sales would make the project break even. The decision is close.
   tags: [turbo-widgets, breakeven]
+
+- id: capital-budgeting-project-valuation-21
+  type: multi
+  difficulty: 3
+  prompt: |
+    **Find the errors.** PolarFresh has already spent $1.5M on a feasibility study. A cold-storage unit costs **$40M** at
+    \(t=0\), depreciated straight-line to zero over **4 years**, and operates for **5 years**. At \(t=5\) it is sold for
+    **$6M** (pre-tax). Working capital of **$4M** is set aside at \(t=0\) and recovered at \(t=5\). EBITDA is **$15M** a
+    year; tax 25%; discount rate 10%. A student hands in this table ($M):
+
+    | Row | 0 | 1 | 2 | 3 | 4 | 5 |
+    |---|---:|---:|---:|---:|---:|---:|
+    | (i) \((1-\tau)\) EBITDA | | 11.25 | 11.25 | 11.25 | 11.25 | 11.25 |
+    | (ii) \(+\tau\) × Dep | | 2.5 | 2.5 | 2.5 | 2.5 | 2.5 |
+    | (iii) − CapEx | −40 | | | | | |
+    | (iv) − Feasibility study | −1.5 | | | | | |
+    | (v) − Change in WC | −4 | 0 | 0 | 0 | 0 | +4 |
+    | (vi) + After-tax salvage | | | | | | 6 |
+
+    Select **all** rows that contain an error.
+  choices:
+    - 'Row (i)'
+    - 'Row (ii)'
+    - 'Row (iii)'
+    - 'Row (iv)'
+    - 'Row (v)'
+    - 'Row (vi)'
+  answer: [1, 3, 5]
+  solution: |
+    - (i) Correct: \(0.75 \times 15 = 11.25\) in every operating year.
+    - **(ii) Wrong in year 5.** Depreciation is \(40/4 = 10\) a year for 4 years only, so the shield of 2.5 stops after
+      year 4. Year 5 should be 0.
+    - (iii) Correct.
+    - **(iv) Wrong.** The study is sunk; the row should not exist.
+    - (v) Correct: −4 at the start, recovered (untaxed) at the end, nothing in between.
+    - **(vi) Wrong.** Book value at \(t=5\) is 0, so the whole sale price is a taxable gain:
+      \(6 - 0.25 \times 6 = 4.5\), not 6.
+
+    Corrected cash flows: \(-44,\ 13.75,\ 13.75,\ 13.75,\ 13.75,\ 19.75\) (\(= 11.25 + 4 + 4.5\)), giving
+    \(\NPV = -44 + 13.75 \times 3.1699 + 19.75/1.1^5 = -44 + 43.59 + 12.26 = +\$11.85\)M.
+  source: 'Style of Midterm S26 Q3 (table rows)'
+  tags: [project-npv, salvage, tax-shield, sunk-cost]
+
+- id: capital-budgeting-project-valuation-22
+  type: multi
+  difficulty: 3
+  prompt: |
+    Turbo-Widgets has NPV \(= -\$89.9\)k at 10% (IRR 9.30%). Which of the following changes, **each on its own**, would
+    make its NPV positive? (Select all that apply. All other facts as in the lecture: sales $360k, operating costs $35k,
+    cannibalization $20k, machine $2M depreciated over 10 years and used for 15, salvage $50k, WC $250k, tax 21%.)
+  choices:
+    - 'The cost of capital is 9% instead of 10%'
+    - 'Cannibalization is halved, to $10k a year'
+    - 'The machine''s salvage value at year 15 doubles, to $100k'
+    - 'The project needs no working capital at all'
+    - 'Annual sales are 3% higher ($370.8k)'
+    - 'The machine is depreciated over 15 years instead of 10'
+  answer: [0, 3]
+  solution: |
+    Use the NPV changes (all computed at 10% unless stated; \(\text{AF}_{15} = 7.6061\)):
+    - **9% cost of capital:** the IRR (9.30%) exceeds 9%, so the NPV is positive (+41.2).
+    - Cannibalization halved: \(+0.79 \times 10 \times 7.6061 = +60.1\), NPV \(\approx -29.9\). Still negative.
+    - Salvage doubled: \(+0.79 \times 50/1.1^{15} = +9.5\), NPV \(\approx -80.5\).
+    - **No working capital:** saves \(250 - 250/1.1^{15} = 190.2\) of value, NPV \(\approx +100.2\). Tying up $250k for
+      15 years is very costly.
+    - Sales +3%: \(+0.79 \times 10.8 \times 7.6061 = +64.9\), NPV \(\approx -25.0\). Breakeven sales are $374.97k (about
+      +4.2%).
+    - Depreciation over 15 years: the same total shield arrives later, so NPV *falls* to about −135.0.
+  source: 'L3 s.19–25 (Turbo-Widgets), sensitivity'
+  tags: [turbo-widgets, sensitivity]
+
+- id: capital-budgeting-project-valuation-23
+  type: mcq
+  difficulty: 3
+  prompt: |
+    In the **last** year (\(t=5\)) of a project: EBITDA is $18M; the machine (cost $40M) was depreciated straight-line to
+    zero over its 4-year tax life; it is now sold for $7M (pre-tax); the $5M of working capital set aside at \(t=0\) is
+    recovered. The tax rate is 20%. What is the year-5 free cash flow?
+  choices:
+    - '$27.0M'
+    - '$24.0M'
+    - '$26.4M'
+    - '$25.0M'
+  answer: 3
+  solution: |
+    \[ CF_5 = \underbrace{0.8 \times 18}_{14.4} + \underbrace{0}_{\text{no shield after yr 4}} + \underbrace{7 - 0.2 \times (7 - 0)}_{5.6} + \underbrace{5}_{\text{WC, untaxed}} = 25.0. \]
+    - $27.0M keeps the tax shield (\(0.2 \times 10 = 2\)) in year 5, beyond the tax life.
+    - $24.0M taxes the working-capital recovery (\(0.8 \times 5 = 4\)).
+    - $26.4M forgets the tax on the salvage (book value is 0, so the whole $7M is a gain).
+  tags: [salvage, working-capital, tax-shield]
+
+- id: capital-budgeting-project-valuation-24
+  type: tf
+  difficulty: 3
+  prompt: |
+    A machine with 2 years of tax depreciation left (book value $300k) is sold when the project ends early.
+    **"Because the firm will never take the remaining $300k of depreciation, it loses those tax shields, and the NPV
+    analysis should subtract their present value from the after-tax sale proceeds."**
+  answer: false
+  solution: |
+    False. The remaining book value is deducted **at the sale**: the taxable gain is only \(S - \text{BV}\). Rewriting
+    \[ S - \tau(S - \text{BV}) = (1-\tau)S + \tau \times \text{BV}, \]
+    the term \(\tau \times \text{BV} = \tau \times 300\) *is* the remaining tax shield, received all at once at the sale
+    date. Nothing is lost (it even arrives sooner). Subtracting the shields again would double-count.
+  tags: [salvage, tax-shield]

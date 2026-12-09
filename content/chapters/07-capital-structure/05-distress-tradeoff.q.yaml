@@ -228,6 +228,7 @@
   solution: |
     Value \(= V_U + PV(\text{ITS}) - PV(\text{distress})\) is maximized where the derivative is zero: the marginal benefit of
     the tax shield equals the marginal expected distress cost (L9 s.40, "optimal capital structure").
+    The other answers are wrong:
     - \(r_D = r_E\) has no special meaning.
     - Maximizing the rating would mean (almost) no debt and forgoing the tax shields.
     - 100% debt is the taxes-only answer.
@@ -405,3 +406,152 @@
     tighten terms, management is distracted, and risk-shifting incentives appear. Investors price this in through higher
     \(r_D\) and \(r_E\) (L9 s.39: "beyond some point, a firm will have a higher cost of capital").
   tags: [distress-costs]
+
+- id: capital-structure-distress-tradeoff-23
+  type: group
+  difficulty: 3
+  prompt: |
+    **Larkspur Media: rating-consistent leverage (Buffett-case style).** Larkspur earns EBIT of $60M per year forever and
+    its all-equity free cash flow is $45M per year forever. The tax rate is 25%. The board is choosing between a target
+    \(D/V\) of 30% and of 50%. The cost of equity would be 12.0% at 30% and 14.2% at 50%. Ratings follow interest
+    coverage (EBIT / interest), and each rating has a current 10-year yield:
+
+    | Rating | EBIT / interest | Yield |
+    |---|---|---:|
+    | AA | 10.5–16 | 4.6% |
+    | A | 7.5–10.5 | 5.0% |
+    | BBB | 5.25–7.5 | 5.8% |
+    | BB | 3.5–5.25 | 7.0% |
+    | B | 1.75–3.5 | 8.8% |
+
+    Round answers to 2 decimals.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Assume Larkspur is rated A at 30% debt. What is its WACC? (%)'
+      answer: 9.53
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_{WACC} = 0.3 \times 5.0\% \times 0.75 + 0.7 \times 12\% = 1.125\% + 8.40\% = 9.525\%\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What interest coverage (EBIT / interest) does that valuation imply? Is the A rating consistent?'
+      answer: 8.47
+      unit: 'x'
+      tol: 0.05
+      solution: |
+        \(V = 45/0.09525 = 472.44\), \(D = 0.3 \times 472.44 = 141.73\), interest \(= 5\% \times 141.73 = 7.087\).
+        Coverage \(= 60/7.087 = 8.47\), which is inside the A band (7.5–10.5). The assumption is consistent.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        For the 50% target, an analyst assumes a BBB rating (5.8%). What interest coverage does **her own** valuation
+        imply?
+      answer: 4.26
+      unit: 'x'
+      tol: 0.05
+      solution: |
+        \(r_{WACC} = 0.5 \times 5.8\% \times 0.75 + 0.5 \times 14.2\% = 2.175\% + 7.10\% = 9.275\%\).
+        \(V = 45/0.09275 = 485.18\), \(D = 242.59\), interest \(= 5.8\% \times 242.59 = 14.07\).
+        Coverage \(= 60/14.07 = 4.26\). That is in the **BB** band (3.5–5.25), not BBB: the assumed rating is
+        inconsistent with the debt it implies. Redoing it with the BB yield of 7% gives WACC \(= 2.625\% + 7.10\% = 9.725\%\),
+        \(V = 462.72\), interest \(= 7\% \times 231.36 = 16.20\) and coverage \(3.70\), still BB, so BB is the consistent
+        rating.
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which target leverage should Larkspur choose?'
+      choices:
+        - '30%: once the 50% target is priced at the BB yield its coverage implies, its WACC (9.73%) is above the 30% WACC (9.53%), so value is higher at 30%'
+        - '50%: its WACC of 9.28% is the lowest of the options'
+        - '50%: more debt always means more tax shields and so more value'
+        - 'Either one: by MM, leverage does not affect value'
+      answer: 0
+      solution: |
+        Value \(= FCF/r_{WACC}\): \(472.44\) at 30% versus \(462.72\) at 50% with the consistent BB rating. Choose 30%.
+        - The 9.28% WACC uses the BBB yield, which the 50% leverage cannot support. With the inconsistent rating, 50%
+          wrongly looks best (value 485.18). This is exactly the trap the Buffett case warns about.
+        - "More debt always adds value" ignores the higher \(r_D\) and \(r_E\) that come with distress risk.
+        - MM irrelevance does not hold with taxes and distress costs.
+  source: 'Style of Buffett case Q1 (coverage table from the case guidance)'
+  tags: [tradeoff, ratings, wacc]
+
+- id: capital-structure-distress-tradeoff-24
+  type: group
+  difficulty: 3
+  prompt: |
+    **Marginal analysis.** A CFO adds debt in $100M tranches. For each tranche she estimates the PV of the extra tax shields
+    and the PV of the extra expected distress costs (in $M). The tax rate is 25%.
+
+    | Tranche | 1st | 2nd | 3rd | 4th | 5th |
+    |---|---:|---:|---:|---:|---:|
+    | Added PV(tax shields) | 20 | 20 | 20 | 20 | 20 |
+    | Added PV(distress costs) | 2 | 6 | 14 | 26 | 40 |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much debt (in $M) maximizes firm value?'
+      answer: 300
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        Add a tranche while its marginal benefit exceeds its marginal cost: \(20 > 2\), \(20 > 6\), \(20 > 14\), but
+        \(20 < 26\). Stop after the 3rd tranche: \(D = \$300\)M, adding \(18 + 14 + 6 = \$38\)M of value.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        The corporate tax rate is cut from 25% to 15%. The distress-cost estimates do not change. What is the new
+        value-maximizing amount of debt (in $M)?
+      answer: 200
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        Each tranche's tax shield is proportional to \(\tau\), so it falls to \(20 \times 15/25 = 12\). Now \(12 > 2\) and
+        \(12 > 6\), but \(12 < 14\): stop after the 2nd tranche, \(D = \$200\)M. A lower tax rate lowers the marginal
+        benefit of debt, so the optimum moves to less debt (tradeoff theory, L9 s.40).
+  source: 'L9 s.40 logic'
+  tags: [tradeoff]
+
+- id: capital-structure-distress-tradeoff-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"When a firm is close to default, its shareholders may refuse to fund a positive-NPV project, even though the
+    project would raise the total value of the firm."**
+  answer: true
+  solution: |
+    True. Shareholders would pay the whole cost of the project, but much of its payoff would go to repairing the
+    creditors' claim. If their own share of the gain is smaller than what they put in, they say no, and value is lost.
+    This underinvestment is the mirror image of gambling for resurrection: both are bad incentives created by
+    distress, and both are indirect costs of debt.
+  tags: [distress-costs, gambling]
+
+- id: capital-structure-distress-tradeoff-26
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"According to the tradeoff theory, a steadily profitable, taxpaying firm with no debt at all is almost certainly
+    below its optimal leverage."**
+  answer: true
+  solution: |
+    True. At zero debt, the first dollar borrowed brings a full tax saving, while the chance of distress, and so the
+    marginal expected distress cost, is close to zero. Marginal benefit exceeds marginal cost, so some debt raises value.
+    The optimum is interior: for a volatile or intangible-asset firm it may be small, but not zero, as long as the firm
+    pays taxes. (Firms with no taxable income are the exception: for them the benefit side is missing.)
+  tags: [tradeoff]
+
+- id: capital-structure-distress-tradeoff-27
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"The surge in long-term debt raised by Meta, Amazon, Oracle, Alphabet, SpaceX and CoreWeave in 2025–26 (L10 s.11),
+    together with the rise in several of these firms' CDS spreads (L10 s.12), is consistent with the tradeoff theory's
+    prediction that the marginal expected cost of distress rises as firms add debt."**
+  answer: true
+  solution: |
+    True. The chart shows quarterly debt raised jumping to well over $100B in 2026, far above earlier years. As the
+    debt piled up relative to cash flow (plus off-balance-sheet data-center leases), the market charged more to insure it:
+    Oracle and SpaceX reached junk-like CDS levels. Rising CDS spreads are the market's signal that the probability, and
+    so the expected cost, of distress grows with leverage, which is the cost side of the tradeoff.
+  source: 'L10 s.11–12'
+  tags: [tradeoff, cds]

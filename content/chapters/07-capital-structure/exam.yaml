@@ -33,14 +33,18 @@ questions:
           not 100%.
       - type: tf
         points: 4
-        difficulty: 2
+        difficulty: 3
         prompt: |
-          **"A diversified conglomerate should evaluate projects in all of its divisions using its company-wide WACC."**
+          **"With corporate taxes but no distress costs, an all-equity firm announces a permanent debt-financed share
+          repurchase. The shareholders who keep their shares capture the tax-shield gain, while those who sell their shares
+          in the buyback miss out on it."**
         answer: false
         solution: |
-          False. The WACC is the right rate only for cash flows with the same risk as the firm's average business (L20 s.20).
-          Divisions with different systematic risk need their own cost of capital, built from pure-play asset betas
-          relevered at the division's leverage. Using one WACC overinvests in risky divisions and underinvests in safe ones.
+          False. The share price jumps at the **announcement** to \(V_L/N_0 = (V_U + PV(\text{ITS}))/N_0\), before any
+          shares are bought. The buyback is then done at that higher price, so sellers receive their full share of the
+          tax-shield gain in cash, and holders keep shares still worth that price. Both groups gain \(PV(\text{ITS})/N_0\)
+          per share. If the firm could buy back at the old price, holders would gain at sellers' expense, but no informed
+          shareholder would sell at that price.
       - type: tf
         points: 4
         difficulty: 3
@@ -139,20 +143,29 @@ questions:
           Debt raised: \(40/1.04 = 38.46\); equity invests \(60 - 38.46 = 21.54\). Equity receives \(50\) or \(0\), expected 25.
           Her NPV: \(-21.54 + 25/1.12 = -21.54 + 22.32 = +0.78\). It looks positive, but it is wrong.
       - type: numeric
-        points: 5
+        points: 3
         difficulty: 3
         prompt: |
-          What is the correct cost of the levered equity in the analyst's financing plan (%, using MM II)? Using it, what is the
-          true NPV to shareholders? Enter the cost of equity.
+          What is the correct cost of the levered equity in the analyst's financing plan? Use MM II. (%)
         answer: 27.72
         unit: '%'
         tol: 0.05
         solution: |
           The project is worth \(58.04\) however it is financed, so the levered equity is worth \(E = 58.04 - 38.46 = 19.57\).
           \[ r_E = 12\% + \frac{38.46}{19.57}(12\% - 4\%) = 12\% + 1.965 \times 8\% = 27.72\% \]
-          (Check: \(25/19.57 - 1 = 27.7\%\).) The true NPV is \(-21.54 + 25/1.2772 = -21.54 + 19.57 = -1.96\), the same as
-          all-equity. The analyst's error is discounting the much riskier levered equity at the unlevered 12%. Financing does
-          not change the project's NPV (L9 s.27–31).
+          (Check: \(25/19.57 - 1 = 27.7\%\).) Using \(D/V = 38.46/58.04\) instead of \(D/E\) would give only 17.3%.
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: |
+          Using that cost of equity, what is the true NPV to the shareholders of the levered product line, in $M?
+        answer: -1.96
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          \(-21.54 + 25/1.2772 = -21.54 + 19.57 = -1.96\), the same as the all-equity NPV. The analyst's error was
+          discounting the much riskier levered equity at the unlevered 12%. Financing does not change the project's NPV
+          (L9 s.27–31), so the product line should be rejected.
 
   - id: capital-structure-exam-03
     type: group
@@ -175,22 +188,15 @@ questions:
           \(r_{WACC} = 0.4 \times 6\% \times 0.75 + 0.6 \times 11.5\% = 1.8\% + 6.9\% = 8.7\%\).
       - type: numeric
         points: 4
-        difficulty: 1
-        prompt: 'What is the annual free cash flow on an all-equity basis, in $M?'
-        answer: 13.5
-        unit: '$M'
-        tol: 0.02
-        solution: |
-          \(FCF = (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} - \Delta WC = 0.75 \times 18 + 0 = 13.5\), because depreciation
-          offsets capex. No interest is subtracted: the WACC handles the tax shield.
-      - type: numeric
-        points: 4
         difficulty: 2
         prompt: 'What is the NPV of the warehouse using the WACC, in $M?'
         answer: 5.17
         unit: '$M'
         tol: 0.05
         solution: |
+          Free cash flow on an all-equity basis: \(FCF = (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} - \Delta WC =
+          0.75 \times 18 + 0 = 13.5\), because depreciation offsets capex. No interest is subtracted: the WACC handles the
+          tax shield.
           \(V_L = 13.5/0.087 = 155.17\); \(\NPV = 155.17 - 150 = +5.17\). Accept.
       - type: numeric
         points: 4
@@ -214,6 +220,21 @@ questions:
           \(D = 0.4 \times 155.17 = 62.07\). Annual ITS \(= 0.25 \times 6\% \times 62.07 = 0.931\). With constant \(D/V\),
           discount at \(r_A\): \(0.931/0.093 = 10.01\). And \(V_U + PV(\text{ITS}) = 145.16 + 10.01 = 155.17 = V_L\) ✓.
           The project is positive-NPV only because of the tax benefit of debt.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          The CFO considers 60% debt instead of 40%. Assume lenders still require 6%, the warehouse's asset risk is
+          unchanged, and shareholders' required return follows MM II. What would the NPV be, in $M?
+        answer: 10.71
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          \(r_A = 9.3\%\) does not change. At 60% debt, \(D/E = 1.5\), so
+          \(r_E = 9.3\% + 1.5 \times (9.3\% - 6\%) = 14.25\%\) (not 11.5%: equity is now riskier).
+          \[ r_{WACC} = 0.6 \times 6\% \times 0.75 + 0.4 \times 14.25\% = 2.7\% + 5.7\% = 8.4\% \]
+          (Check: \(9.3\% - 0.25 \times 6\% \times 0.6 = 8.4\%\).) \(V_L = 13.5/0.084 = 160.71\), so \(\NPV = +10.71\).
+          Keeping \(r_E = 11.5\%\) at 60% debt would give a WACC of 7.3% and a far too high NPV of 34.93.
       - type: tf
         points: 4
         difficulty: 2
@@ -243,22 +264,15 @@ questions:
     parts:
       - type: numeric
         points: 4
-        difficulty: 1
-        prompt: 'What is the asset beta of BattC?'
-        answer: 1.2
-        unit: ''
-        tol: 0.005
-        solution: |
-          \(\beta_A = \frac{E}{V}\beta_E = 0.6 \times 2.00 = 1.20\).
-      - type: numeric
-        points: 4
         difficulty: 2
         prompt: 'What is the average asset beta of the three comparables?'
         answer: 1.19
         unit: ''
         tol: 0.005
         solution: |
-          BattA: \(0.7 \times 1.60 = 1.12\); BattB: 1.25; BattC: 1.20. Average \(= 3.57/3 = 1.19\).
+          Unlever each with its own leverage (\(\beta_A = \frac{E}{V}\beta_E\) with \(\beta_D = 0\)):
+          BattA \(0.7 \times 1.60 = 1.12\); BattB 1.25; BattC \(0.6 \times 2.00 = 1.20\). Average \(= 3.57/3 = 1.19\).
+          Averaging the equity betas instead (1.62) would mix in the comparables' financing risk.
       - type: numeric
         points: 4
         difficulty: 2

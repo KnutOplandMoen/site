@@ -436,3 +436,89 @@
     is not subtracted from the cash flow available to all investors.
   source: 'L9 s.36'
   tags: [fcf-levered]
+
+- id: capital-structure-tax-shield-23
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A no-growth firm keeps its debt-to-value ratio constant, so its debt stays at about \(D\) every year. Its debt costs
+    \(r_D\), its equity \(r_E\), its assets \(r_A\), and its tax rate is \(\tau\). Under the course's conventions, which
+    expression gives the present value of its interest tax shields?
+  choices:
+    - '\(\tau D\)'
+    - '\(\tau\, r_D D / r_A\)'
+    - '\(\tau\, r_D D / r_E\)'
+    - '\(\tau\, r_D D / r_{WACC}\)'
+  answer: 1
+  solution: |
+    The annual shield is \(\tau r_D D\), a perpetuity. With constant \(D/V\), the debt moves with firm value, so the
+    shields carry the **asset** risk and are discounted at \(r_A\) (L9 s.38): \(PV = \tau r_D D / r_A\).
+    - \(\tau D = \tau r_D D / r_D\) discounts at \(r_D\). That is the fixed-debt (APV) case, not constant \(D/V\).
+    - \(r_E\) is the return on the levered equity, which is riskier than the tax shields.
+    - Dividing by the WACC double counts: the WACC already contains the tax benefit.
+    Example: \(D = 400\), \(r_D = 5\%\), \(\tau = 25\%\), \(r_A = 10\%\) gives \(PV(\text{ITS}) = 5/0.10 = 50\), not
+    \(\tau D = 100\).
+  source: 'L9 s.38'
+  tags: [pv-its]
+
+- id: capital-structure-tax-shield-24
+  type: group
+  difficulty: 3
+  prompt: |
+    **Sable Networks: a growing firm adopts a debt policy.** Sable is all-equity, with 20 million shares. Its free cash
+    flow (all-equity basis) will be $40M next year and will grow at 2% per year forever. Its assets' cost of capital is
+    \(r_A = 10\%\). Sable announces that it will borrow and repurchase shares to reach \(D/V = 40\%\), and keep that ratio
+    forever. At that leverage, \(r_D = 4\%\) and \(r_E = 14\%\). The tax rate is 25%. Ignore distress costs. Round answers
+    to 2 decimals.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Using the WACC, what is Sable''s value \(V_L\) under the new policy, in $M?'
+      answer: 526.32
+      unit: '$M'
+      tol: 0.5
+      solution: |
+        \(r_{WACC} = 0.4 \times 4\% \times 0.75 + 0.6 \times 14\% = 1.2\% + 8.4\% = 9.6\%\).
+        \[ V_L = \frac{40}{0.096 - 0.02} = \frac{40}{0.076} = 526.32 \]
+        For comparison, all-equity: \(V_U = 40/(0.10 - 0.02) = 500\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Now value the tax shields directly. Debt today is 40% of \(V_L\), and it grows with the firm at 2% per year.
+        What is \(PV(\text{ITS})\), in $M?
+      answer: 26.32
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        \(D_0 = 0.4 \times 526.32 = 210.53\). Next year's shield is \(\tau r_D D_0 = 0.25 \times 4\% \times 210.53 = 2.105\).
+        Because \(D/V\) is constant, the debt and its shields grow with the firm at 2% and carry the asset risk. They form a
+        growing perpetuity discounted at \(r_A\):
+        \[ PV(\text{ITS}) = \frac{2.105}{0.10 - 0.02} = 26.32 \]
+        Check: \(V_U + PV(\text{ITS}) = 500 + 26.32 = 526.32 = V_L\) ✓. Forgetting the growth (\(2.105/0.10 = 21.05\))
+        breaks the identity.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is Sable''s share price when the policy is announced, before any shares are repurchased? ($)'
+      answer: 26.32
+      unit: '$'
+      tol: 0.02
+      solution: |
+        Before the announcement the shares are worth \(500/20 = \$25\). At the announcement the firm becomes worth
+        \(V_L = 526.32\), all of it owned by the 20M existing shares: \(526.32/20 = \$26.32\). The jump of $1.32 per
+        share is \(PV(\text{ITS})/N_0 = 26.32/20\). The buyback of \(D_0 = 210.53\) at $26.32 then retires exactly 8M
+        shares (40% of them), leaving 12M shares worth \(526.32 - 210.53 = 315.79\).
+  tags: [pv-its, mm-taxes, growth]
+
+- id: capital-structure-tax-shield-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Interest tax shields only create value if the firm's debt is risk-free."**
+  answer: false
+  solution: |
+    False. The tax deduction applies to whatever interest the firm pays, safe or risky. Risky debt pays a higher
+    \(r_D\), so its shields are even larger per dollar of debt. The risk of the debt (and of the shields) affects the
+    **rate** at which we discount them: with constant \(D/V\) they are discounted at \(r_A\) in any case. What does
+    destroy their value is having no taxable income to deduct the interest from, and, at high leverage, the expected
+    costs of distress that come with the debt (Section 5).
+  tags: [its, pv-its]

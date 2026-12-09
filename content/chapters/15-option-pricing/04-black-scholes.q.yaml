@@ -468,3 +468,24 @@
     \(Ke^{-rT} = 100 \times e^{-0.05} = 100 \times 0.95123 = \$95.12\). Black-Scholes uses continuous compounding; the
     annual-compounding value \(100/1.05 = 95.24\) would be (slightly) wrong here.
   tags: [black-scholes, units]
+
+- id: option-pricing-black-scholes-26
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A one-year European call on a non-dividend-paying stock (\(S = \$100\), \(K = \$100\), \(r = 5\%\) continuously
+    compounded) is worth $8.00 according to Black-Scholes, with delta \(N(x) = 0.60\). A dealer wants to replicate the
+    European **put** with the same strike and maturity using the stock and the risk-free bond. How much must the put's
+    replicating portfolio **lend**? Answer in dollars.
+  answer: 43.1229
+  unit: '$'
+  tol: 0.03
+  solution: |
+    Parity: \(P = C - S + Ke^{-rT}\), so the put = long call + short one share + lend \(Ke^{-rT}\). The call itself is
+    \(N(x) = 0.60\) shares minus borrowing of \(S\,N(x) - C = 60 - 8 = 52\). Combining:
+    - shares: \(0.60 - 1 = -0.40\) (short 0.4 shares — the put's delta is \(N(x) - 1\));
+    - bonds: \(-52 + Ke^{-rT} = -52 + 100e^{-0.05} = -52 + 95.12 = +43.12\): **lend \$43.12**.
+
+    Check: put value \(= -0.40 \times 100 + 43.12 = \$3.12\), and parity gives \(8.00 + 95.12 - 100 = 3.12\) ✓.
+  source: 'Interpretation of L18 s.43 with parity'
+  tags: [black-scholes, put-call-parity, replication]

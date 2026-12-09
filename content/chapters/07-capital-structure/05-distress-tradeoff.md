@@ -37,6 +37,8 @@ Near default, shareholders capture the upside of risky bets while creditors bear
 :::
 ::::
 
+The same conflict also works in reverse. Near default, shareholders may **refuse to fund a good project**: they would pay its full cost, but much of its payoff would go to repaying the creditors. A positive-NPV investment is passed up, and the pie shrinks again. Both behaviors are the "bad incentives" the slide lists among the indirect costs, and both are reasons investors charge a distressed firm more.
+
 <div data-q="capital-structure-distress-tradeoff-06"></div>
 
 ## How markets measure default risk
@@ -48,7 +50,7 @@ Where can we see the market's view of distress risk? First, in **credit ratings*
 | Category | Moody's | S&P / Fitch |
 |---|---|---|
 | Highest grade | Aaa | AAA |
-| Very high grade | Aa1–Aa3 | AA+, AA, AA− |
+| Very high grade | Aa | AA |
 | High grade | A | A |
 | Good grade | Baa | BBB |
 | *Speculative ("junk", high-yield)* | Ba | BB |
@@ -150,6 +152,8 @@ You can also see the tradeoff in discount rates. Lenders and shareholders of a h
 | **WACC** | **10.00%** | **9.71%** | **9.48%** | **11.25%** |
 
 For example, at 40%: \(0.4 \times 6\% \times 0.75 + 0.6 \times 12.8\% = 1.80\% + 7.68\% = 9.48\%\). For given cash flows, the lowest WACC gives the highest value. Here that is at 40%. This is how the Buffett case works: compute the WACC at several target leverage ratios, using a cost of debt consistent with the rating each ratio implies.
+
+The catch is that the rating and the cost of debt depend on each other. Ratings are set largely by **interest coverage**, EBIT / interest. So you assume a rating, take its yield as \(r_D\), compute the WACC and the firm value \(V\), then the debt \(D = (D/V) \times V\), the interest \(r_D \times D\) and the coverage. If the coverage falls in a different rating band than the one you assumed, switch to that band's yield and recompute until the two agree. Assuming too good a rating makes high leverage look cheaper than it is.
 
 <div data-q="capital-structure-distress-tradeoff-08"></div>
 

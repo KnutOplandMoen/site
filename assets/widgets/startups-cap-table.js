@@ -40,6 +40,11 @@ W.register('startups-cap-table', (el, W) => {
     ch.clear(g);
     const bw = 0.42;
     snaps.forEach((sh, i) => {
+      // skip the bar of a round that is not used (it would duplicate the previous bar)
+      if (i > 0 && rounds[i - 1][0] <= 0) {
+        ch.text(g, i, 0.5, 'not used', { 'font-size': 11, 'text-anchor': 'middle', opacity: 0.6 });
+        return;
+      }
       const tot = sh.reduce((a, b) => a + b, 0);
       let y0 = 0;
       sh.forEach((s, j) => {

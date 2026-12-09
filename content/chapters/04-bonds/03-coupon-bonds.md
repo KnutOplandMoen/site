@@ -87,7 +87,9 @@ Lecture 1) is what makes every formula in this chapter hold.
 
 Use the widget to check two things. (1) The bond's price is the sum of the PV column, whatever shape the spot curve
 has. (2) The single rate that reproduces that price (the **yield to maturity**, dashed line) always lies within the
-range of the spot rates and is pulled toward the spot rate at maturity, where most of the value is paid.
+range of the spot rates and is pulled toward the spot rate at maturity, where most of the value is paid. The
+"Lecture curve" button loads the 09/29/26 Treasury zero prices: with the 6% coupon and 3 years it reproduces the
+L5 s.20 price of $1,027.68 per $1,000 face.
 
 ## Going backwards: bootstrapping spot rates
 

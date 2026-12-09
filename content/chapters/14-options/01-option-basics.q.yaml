@@ -347,3 +347,210 @@
     holder walked away.
   source: 'L17 s.18–20'
   tags: [exercise]
+
+- id: options-option-basics-20
+  type: group
+  difficulty: 3
+  prompt: |
+    A stock trades at \$50. You have \$10,000 to invest for one month. You can buy **200 shares**, or **4,000
+    one-month calls** with strike \$50 at \$2.50 each (one call = one share). Ignore interest and dividends. Returns
+    are measured on the \$10,000 invested.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the return of the call strategy if the stock ends at \$55 (+10%)? Answer in percent.'
+      answer: 100
+      unit: '%'
+      tol: 0.5
+      solution: |
+        Payoff \(4{,}000 \times (55 - 50) = \$20{,}000\); profit \(20{,}000 - 10{,}000 = \$10{,}000\): **+100%**,
+        against +10% for the shares (\(200 \times 5 = \$1{,}000\)).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the return of the call strategy if the stock ends at \$51.50 (+3%)? Answer in percent.'
+      answer: -40
+      unit: '%'
+      tol: 0.5
+      solution: |
+        Payoff \(4{,}000 \times 1.50 = \$6{,}000\); profit \(6{,}000 - 10{,}000 = -\$4{,}000\): **−40%**. The stock
+        rose 3% and the shares earned +3%, yet the call strategy lost 40%. The stock must rise above the break-even
+        \(50 + 2.50 = 52.50\) before the calls make any profit.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        At what stock price at expiry do the two strategies earn exactly the same profit? Answer in dollars, to 2
+        decimals.
+      answer: 52.63
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Below 50 the calls lose everything (−10,000) while the shares lose \(200 \times (50 - S_T)\), at most \$10,000
+        at \(S_T = 0\); so the shares are better for every \(S_T < 50\). Above 50, set the profits equal:
+        \[ 200\,(S_T - 50) = 4{,}000\,(S_T - 50) - 10{,}000 \;\Rightarrow\; 3{,}800\,(S_T - 50) = 10{,}000
+        \;\Rightarrow\; S_T = 50 + 2.63 = \$52.63. \]
+        Above \$52.63 the calls win (20 times the exposure); below it the shares win.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        Putting the \$10,000 into the calls instead of the shares gives you the stock's upside with less risk, because
+        the most an option buyer can lose is the premium.
+      answer: false
+      solution: |
+        False. The premium here **is** the whole \$10,000: the call strategy loses 100% whenever \(S_T \le 50\), i.e.
+        even if the stock does not move at all, while the shares would lose only 4% at \(S_T = 48\). "Limited loss per
+        option" is not "low risk": \$10,000 of calls is a concentrated, highly levered bet on 4,000 shares (20 times
+        the exposure of the share strategy). This is why retail option buyers lose money on average (L17 s.37).
+  source: 'L17 s.37 (concentrated exposure)'
+  tags: [leverage, call, speculation]
+
+- id: options-option-basics-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    Options are a zero-sum game between buyers and writers. Therefore option buyers as a group must break even on
+    average.
+  answer: false
+  solution: |
+    False. Zero-sum means that, contract by contract, the buyer's profit is exactly the writer's loss: the **sum**
+    is zero. It says nothing about how that sum is split on average. One side can win systematically, e.g. if
+    options are priced so that writers earn a premium for bearing risk, or if one side trades on worse information.
+    Studies of retail investors find that option **buyers** lose money on average (L17 s.37).
+  source: 'L17 s.21, 37'
+  tags: [zero-sum, speculation]
+
+- id: options-option-basics-22
+  type: group
+  difficulty: 3
+  prompt: |
+    A country expects to export 200 million barrels of oil next year. It buys put options on 200 million barrels
+    with strike \$49 per barrel, paying **\$1 billion** in total premiums (in the spirit of the Hacienda hedge). Ignore
+    interest.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        If oil ends the year at \$25, what is the hedge's net payout (put payoff minus premium)? Answer in **\$
+        billions**.
+      answer: 3.8
+      unit: '$B'
+      tol: 0.01
+      solution: |
+        Put payoff \((49 - 25) \times 200\text{M} = \$4.8\)B; minus the \$1B premium: **\$3.8B**. (Per barrel the
+        premium is \(1\text{B} / 200\text{M} = \$5\).)
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Below which oil price does the hedge **more than pay for itself** (put payoff larger than the premium)?
+        Answer in dollars per barrel.
+      answer: 44
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Payoff > premium \(\iff (49 - S_T) \times 200\text{M} > 1\text{B} \iff 49 - S_T > 5 \iff S_T < \$44\). This is
+        also the country's net floor: oil sales plus put payoff minus premium is \(\max(S_T, 49) - 5\), at least
+        \(49 - 5 = \$44\) per barrel.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Instead of buying the puts, the country could sell its oil forward at \$52 per barrel (no upfront cost).
+        Above which oil price would the put strategy give the country more total revenue (net of the premium) than
+        the forward? Answer in dollars per barrel.
+      answer: 57
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Forward: \$52 per barrel in every state. Puts: \(\max(S_T, 49) - 5\) per barrel. Below 49 the puts give 44 < 52.
+        Above 49, \(S_T - 5 > 52 \iff S_T > \$57\). So the forward is better for any price below \$57 and the puts
+        are better above: the premium buys the upside, but only pays off if prices rise more than \$5 above the
+        forward price.
+  source: 'Like the Hacienda hedge, L17 s.28–29; forwards from L16'
+  tags: [hacienda, hedging, forwards]
+
+- id: options-option-basics-23
+  type: tf
+  difficulty: 3
+  prompt: |
+    If you buy a European call and write a European put on the same stock, with the same strike \(K\) and the same
+    expiry, you have taken on an obligation, even though you only traded options.
+  answer: true
+  solution: |
+    True. At expiry the package pays \(\max(S_T - K, 0) - \max(K - S_T, 0) = S_T - K\) in **every** state: above
+    \(K\) you exercise your call, below \(K\) the put holder exercises against you and you must buy at \(K\). That is
+    the payoff of a long forward with delivery price \(K\): you end up buying at \(K\) whatever happens. The right
+    (long call) plus the obligation (written put) adds up to an obligation.
+  source: 'L17 s.13, 24–26 (stacking)'
+  tags: [definitions, forwards, stacking]
+
+- id: options-option-basics-24
+  type: group
+  difficulty: 3
+  prompt: |
+    An options dealer **writes** 2,000 put contracts (100 shares each) on a stock-index ETF that trades at \$400. The
+    strike is \$380 and the premium is \$6 per share. Ignore interest.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the notional value of the position, measured at today''s ETF price? Answer in $ millions.'
+      answer: 80
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(2{,}000 \times 100 = 200{,}000\) shares; \(200{,}000 \times 400 = \$80\)M. The premium collected is only
+        \(200{,}000 \times 6 = \$1.2\)M, 1.5% of notional (notional ≫ market value, L17 s.10–11).
+    - type: numeric
+      difficulty: 2
+      prompt: 'If the ETF ends at \$340, what is the dealer''s profit? Answer in $ millions (negative for a loss).'
+      answer: -6.8
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        The puts are exercised: the dealer pays \((380 - 340) \times 200{,}000 = \$8\)M. Profit \(= 1.2 - 8 = -\$6.8\)M,
+        more than 5 times the premium collected.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        The dealer's risk limit is a loss of \$5 million. Below which ETF price at expiry is the limit breached?
+        Answer in dollars.
+      answer: 349
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Loss \(= (380 - S_T) \times 200{,}000 - 1.2\text{M} > 5\text{M} \iff 380 - S_T > 31 \iff S_T < \$349\), a fall
+        of only 12.75% from \$400. The writer collects a small, certain premium and bears a large tail loss ("when
+        you sell, you can lose your shirt", L17 s.21).
+  source: 'Like L17 s.10–11, 21'
+  tags: [short-put, notional, max-loss]
+
+- id: options-option-basics-25
+  type: open
+  difficulty: 3
+  prompt: |
+    A gold miner and a hedge fund each buy the same put option on gold (same strike, same expiry, same premium). Explain
+    why the same contract reduces the miner's risk but increases the fund's, and what this says about the lecture's
+    claim that options allow "flexible risk management (and speculation)".
+  solution: |
+    - Risk is a property of the **whole position**, not of one contract. The miner is naturally **long** gold (its
+      revenue is \(\approx S_T\) per ounce). Adding a long put stacks "up + down = flat" below the strike: a floor on
+      revenue. Its total payoff becomes less sensitive to the gold price: a **hedge** (protective put).
+    - The fund has no gold exposure. The put alone pays \(\max(K - S_T, 0)\): it gains if gold falls and loses the
+      premium otherwise. Its wealth becomes **more** sensitive to the gold price: a **speculative** bearish bet.
+    - Same instrument, opposite effect on risk: options let each party reshape its payoff, toward less risk (hedging)
+      or more (speculation). Whether an option trade is a hedge depends on the exposure it is added to.
+  source: 'L17 s.7, 26–27'
+  tags: [motivation, hedging, speculation]
+
+- id: options-option-basics-26
+  type: tf
+  difficulty: 3
+  prompt: |
+    In a year in which oil prices rise and Mexico's put options expire worthless, the roughly \$1 billion premium was
+    wasted, so the Hacienda hedge destroyed value that year.
+  answer: false
+  solution: |
+    False. The premium buys insurance **before** the outcome is known. Judging it ex post is like calling a fire
+    insurance premium wasted because the house did not burn. In the bad states the puts pay billions exactly when the budget
+    needs it ($5.1B in 2009, $6.4B in 2015, L17 s.29). That protection against costly shortfalls is the
+    reason to hedge. Whether the hedge was worth its price depends on the premium relative to the value of that
+    protection, not on which state happened.
+  source: 'L17 s.28–29; risk management (why hedge)'
+  tags: [hacienda, hedging]

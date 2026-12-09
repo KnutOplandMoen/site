@@ -110,7 +110,7 @@ L20 s.32 cites the "newspaper beta in the Media General case" as the example of 
 - A.H. Belo: \(\beta_E = 1.49\) with no debt, so \(\beta_A = 1.49\);
 - Gannett: \(\beta_E = 2.11\) at \(D/V = 41\%\), so \(\beta_A = 0.59 \times 2.11 = 1.24\) (with \(\beta_D = 0\)).
 
-Their average newspaper asset beta is about **1.37**. Media General itself (\(\beta_E = 2.29\) at 84% debt) is a poor comparable: its equity is distorted by distress, and its debt is far from risk-free. The case then relevers at 10/20/30% target leverage. See [the case guide](/ch/cases/buffett/).
+Their average newspaper asset beta is about **1.37**. (Exhibit 12's \(D/V\) uses **book** debt over book debt plus market equity, so these leverage ratios only approximate market values. That is the best the case data allow.) Media General itself (\(\beta_E = 2.29\) at 84% debt) is a poor comparable: its equity is distorted by distress, and its debt is far from risk-free. The case then relevers at 10/20/30% target leverage. See [the case guide](/ch/cases/buffett/).
 :::
 
 ## When debt is risky

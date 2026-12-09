@@ -311,3 +311,172 @@
     short-term debt. Liabilities are subtracted, so "they should be added" is wrong. Depreciation has nothing to do with WC.
   source: 'L8 s.15; accounting glossary (NWC)'
   tags: [working-capital, accounting]
+
+- id: capital-budgeting-working-capital-17
+  type: group
+  difficulty: 3
+  prompt: |
+    **SnackBox smart vending (exam style).** SnackBox has already spent **$30k** on a location study. The project needs
+    machines costing **$400k** at \(t=0\), depreciated straight-line to zero over 4 years, with no salvage value. It runs
+    for 4 years with these revenues ($k):
+
+    | Year | 1 | 2 | 3 | 4 |
+    |---|---:|---:|---:|---:|
+    | Revenue | 500 | 600 | 700 | 400 |
+
+    Operating costs (excluding depreciation) are **60% of revenue**. Working capital (stock in the machines) must be in
+    place **at the start of each year equal to 15% of that year's revenue**, so \(\text{WC}_0\) supports year 1. It is
+    fully released when the project ends at \(t=4\). The tax rate is **25%** and the discount rate **10%**. Answer in
+    $ thousands.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the cash flow at \(t=0\)?'
+      answer: -475
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        CapEx 400 plus \(\text{WC}_0 = 0.15 \times 500 = 75\): \(CF_0 = -400 - 75 = -475\). The $30k study is sunk.
+    - type: mcq
+      difficulty: 2
+      prompt: 'What is the working-capital cash flow at \(t=3\)?'
+      choices:
+        - '−45: working capital changes by 45'
+        - '+45: working capital falls from 105 to 60'
+        - '−105: the working capital in place during year 3'
+        - '+60: the year-4 working capital is released'
+      answer: 1
+      solution: |
+        \(\text{WC}_2 = 0.15 \times 700 = 105\) (supports year 3) and \(\text{WC}_3 = 0.15 \times 400 = 60\) (supports year 4).
+        \(\Delta\text{WC}_3 = 60 - 105 = -45\), so the cash-flow effect is \(-\Delta\text{WC}_3 = +45\): sales are about to fall,
+        and cash is released. "−45" gets the sign wrong; "−105" uses a level instead of a change; the last 60 is released
+        only at \(t=4\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the free cash flow in year 4?'
+      answer: 205
+      unit: '$k'
+      tol: 0.5
+      solution: |
+        EBITDA \(= 0.4 \times 400 = 160\); \((1-\tau)\text{EBITDA} = 120\). Tax shield \(= 0.25 \times 100 = 25\) (year 4 is
+        still within the 4-year tax life). The project ends, so \(\text{WC}_4 = 0\) and \(\Delta\text{WC}_4 = -60\): **+60**,
+        not taxed.
+        \(CF_4 = 120 + 25 + 60 = 205\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the NPV of the project?'
+      answer: 177.87
+      unit: '$k'
+      tol: 0.3
+      solution: |
+        | $k | 0 | 1 | 2 | 3 | 4 |
+        |---|---:|---:|---:|---:|---:|
+        | EBITDA | | 200 | 240 | 280 | 160 |
+        | \((1-\tau)\) EBITDA | | 150 | 180 | 210 | 120 |
+        | \(+\tau\) Dep | | 25 | 25 | 25 | 25 |
+        | − CapEx | −400 | | | | |
+        | WC level | 75 | 90 | 105 | 60 | 0 |
+        | \(-\Delta\)WC | −75 | −15 | −15 | +45 | +60 |
+        | **CF** | **−475** | **160** | **190** | **280** | **205** |
+
+        \[ \NPV = -475 + \frac{160}{1.1} + \frac{190}{1.1^2} + \frac{280}{1.1^3} + \frac{205}{1.1^4} = -475 + 145.45 + 157.02 + 210.37 + 140.02 = +\$177.87\text{k}. \]
+        Invest.
+    - type: mcq
+      difficulty: 3
+      prompt: 'By how much does working capital reduce the NPV, compared with the same project needing no working capital?'
+      choices:
+        - 'By $0k: all of it is recovered by \(t=4\)'
+        - 'By $75k: the initial investment in working capital'
+        - 'By about $26.2k: the PV of the working-capital flows'
+        - 'By about $34.0k: \(75\) minus the PV of the final release, \(60/1.1^4\)'
+      answer: 2
+      solution: |
+        The working-capital flows are −75, −15, −15, +45, +60. They sum to zero, but their PV is
+        \[ -75 - \frac{15}{1.1} - \frac{15}{1.21} + \frac{45}{1.331} + \frac{60}{1.4641} = -75 - 13.64 - 12.40 + 33.81 + 40.98 = -26.24. \]
+        Without working capital the NPV would be \(177.87 + 26.24 = 204.11\). "$0" ignores the time value of the cash
+        that sits in the machines; "$75k" ignores the recovery; "$34.0k" forgets the build-up in years 1–2 and the
+        partial release at \(t=3\).
+  source: 'Style of Midterm S26 Q3; WC as % of revenue (L2 s.34–40)'
+  tags: [working-capital, fcf-formula, project-npv]
+
+- id: capital-budgeting-working-capital-18
+  type: tf
+  difficulty: 3
+  prompt: |
+    A company expects to operate forever. Its sales grow 5% a year, and its working capital is always 20% of sales.
+    **"Its working-capital investments do not reduce the company's value, because working capital is just cash parked
+    in the business and is eventually recovered."**
+  answer: false
+  solution: |
+    False. Working capital is recovered only when operations **end**, and a going concern never ends. Each year sales
+    grow, so working capital grows (\(\Delta\text{WC} = 0.20 \times \Delta\text{Sales} > 0\)), a cash outflow every year,
+    forever. These outflows reduce free cash flow and value. Only a shrinking or closing business gets its working
+    capital back.
+  tags: [working-capital, perpetuity]
+
+- id: capital-budgeting-working-capital-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    Recall the sweater example: buy 1,000,000 sweaters at $30 in Q0, sell 500,000 in each of Q1 and Q2 at $60, tax
+    20%. Suppose the supplier now lets the chain **pay for the sweaters one quarter after delivery** (in Q1). Profits
+    are unchanged. **"Total cash flow is unchanged at $24M, so the NPV of the operation is unchanged."**
+  answer: false
+  solution: |
+    False. Total cash flow is indeed still 24, but its **timing** improves. With supplier credit, Q0 inventory (+30) is
+    matched by accounts payable (+30), so \(\Delta\text{WC} = 0\) and \(CF_0 = 0\). In Q1 the payable is paid while half the
+    inventory is sold: \(\Delta\text{WC} = -15 + 30 = +15\), \(CF_1 = 12 - 15 = -3\). Q2 is unchanged at 27.
+    Cash flows move from \((-30, 27, 27)\) to \((0, -3, 27)\): the outflow is pushed later, so the NPV is **higher** at
+    any positive rate (at 3% a quarter: 22.54 vs 21.66, in $ millions).
+  source: 'Variant of L2 s.36 (sweaters)'
+  tags: [working-capital, payables]
+
+- id: capital-budgeting-working-capital-20
+  type: multi
+  difficulty: 3
+  prompt: |
+    Which of the following **raise** a firm's free cash flow this year, all else equal? (Select all that apply.)
+  choices:
+    - 'A software firm persuades more customers to pay annual subscriptions in advance'
+    - 'A retailer whose working capital is 15% of sales grows its sales by 10%'
+    - 'A key supplier switches from 60-day payment terms to cash on delivery'
+    - 'A football club whose working capital is −58% of revenue grows its revenue'
+    - 'A manufacturer cuts its inventory from 60 to 45 days of (unchanged) sales'
+    - 'Customers start paying their invoices more slowly'
+  answer: [0, 3, 4]
+  solution: |
+    Use \(CF = \dots - \Delta\text{WC}\) with \(\text{WC} = \text{Inv} + \text{AR} - \text{AP}\) (minus deferred revenue).
+    - **Prepaid subscriptions: raise.** Deferred revenue (a liability) rises, so WC falls.
+    - **Retailer growth with positive WC: lowers.** WC rises with sales.
+    - **Cash on delivery: lowers.** Payables fall, so WC rises.
+    - **Club growth with negative WC: raises.** WC becomes more negative, so \(\Delta\text{WC} < 0\) (Tottenham).
+    - **Less inventory: raises.** WC falls and cash is released.
+    - **Slower-paying customers: lowers.** Receivables rise.
+  source: 'L2 s.35, 39; Case 1 (Tottenham)'
+  tags: [working-capital]
+
+- id: capital-budgeting-working-capital-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Sweater example again (buy 1,000,000 at $30 in Q0 and pay cash; sell 500,000 in each of Q1 and Q2 at $60; tax 20%
+    paid in the quarter). Now customers pay **one quarter after** they buy. What is the cash flow in **Q1**, in
+    $ millions?
+  choices:
+    - '−3'
+    - '27'
+    - '12'
+    - '−18'
+  answer: 0
+  solution: |
+    Q1 after-tax profit is still \(0.8 \times (30 - 15) = 12\). Working capital: inventory falls by 15 (from 30 to 15), but
+    receivables rise by 30 (none of Q1's sales is collected yet). \(\Delta\text{WC} = -15 + 30 = +15\), so
+    \[ CF_1 = 12 - 15 = -3. \]
+    Check in cash: nothing is collected and 3 of tax is paid, so \(-3\). Q2: profit 12, inventory −15, receivables
+    unchanged (Q1's are collected, Q2's are new), so \(CF_2 = 27\). Q3: receivables of 30 collected, \(CF_3 = 30\).
+    The total is still 24.
+    - "27" ignores the receivables (the cash-sale case).
+    - "12" is the accounting profit.
+    - "−18" counts the receivable build-up but forgets that inventory was released.
+  source: 'Variant of L2 s.36 (sweaters)'
+  tags: [working-capital, receivables]

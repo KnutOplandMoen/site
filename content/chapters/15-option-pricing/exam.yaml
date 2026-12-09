@@ -1,5 +1,5 @@
 title: 'Chapter 15 exam: Pricing Options'
-minutes: 60
+minutes: 65
 instructions: |
   Closed book, calculator allowed. Show your reasoning: write down replicating-portfolio equations, state what
   \(a\) and \(b\) mean, and justify every True/False answer — the explanation is worth most of the points.
@@ -74,25 +74,28 @@ questions:
           volatilities), showing the model is only an approximation.
       - type: tf
         points: 4
-        difficulty: 2
+        difficulty: 3
         prompt: |
-          A project with a negative static NPV today should always be rejected.
+          A mining company can open a mine now, with a static NPV of −$8M, or wait one year until the metal price is
+          known. Valued as a call on the mine (strike = the investment cost), the option to wait is worth $12M. So the
+          investment opportunity, with flexibility, is worth \(-8 + 12 = \$4\)M.
         answer: false
         solution: |
-          False. If the project carries real options (to wait, to make follow-on investments, to abandon), its value is
-          static NPV + option value, which can be positive. Example: a pilot with negative NPV that opens a valuable
-          follow-on opportunity.
+          False. For the option to wait, the call **is** the whole opportunity (the right to pay the investment cost later
+          and receive the mine), so the opportunity is worth \$12M. Adding the static NPV counts the project twice.
+          Compared with opening now (−\$8M), waiting adds \(12 - (-8) = \$20\)M. "Static NPV + option value" applies to
+          add-on options, e.g. the right to expand or abandon a project the firm undertakes anyway.
 
   - id: option-pricing-exam-02
     type: group
     prompt: |
-      **Part 2 — One-period replication and parity.** (24 points)
+      **Part 2 — One-period replication and parity.** (22 points)
 
       A stock trades at $60 today. In one year it will be worth either $75 or $48. The one-year risk-free rate is 5% (annual
       compounding). Consider one-year European options with strike $62.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'How many shares are in the portfolio that replicates one call (the delta)? Answer to 4 decimals.'
         answer: 0.4815
@@ -109,7 +112,7 @@ questions:
         solution: |
           \(b = (0 - 0.4815 \times 48)/1.05 = -22.01\) (borrow \$22.01). \(C_0 = 0.4815 \times 60 - 22.01 = 28.89 - 22.01 = \$6.88\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'Use put-call parity to price the European put with strike $62. Answer in dollars.'
         answer: 5.9259
@@ -118,7 +121,7 @@ questions:
         solution: |
           \(P = C + K/(1+r) - S = 6.88 + 62/1.05 - 60 = 6.88 + 59.05 - 60 = \$5.93\).
       - type: mcq
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'The call trades in the market at $9.00. Which strategy is an arbitrage?'
         choices:
@@ -129,9 +132,11 @@ questions:
         answer: 1
         solution: |
           The call is overpriced (\$9.00 > \$6.88): sell it and buy its replicating portfolio (0.4815 shares financed partly
-          by borrowing \$22.01). The positions offset exactly next year.
+          by borrowing \$22.01). The positions offset exactly next year. Buying the overpriced call is the reverse trade;
+          writing the call and buying the put is not riskless; holding the replicating portfolio without selling the call
+          is just a position in the stock and bond.
       - type: numeric
-        points: 4
+        points: 2
         difficulty: 2
         prompt: 'How much riskless profit per call does that strategy lock in today? Answer in dollars.'
         answer: 2.1217
@@ -140,7 +145,7 @@ questions:
         solution: |
           \(9.00 - 6.88 = \$2.12\): you receive \$9.00 and the hedge costs \(28.89 - 22.01 = 6.88\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'A market maker sells 200 of these calls at the fair price and delta-hedges. How much must she borrow in total? Answer in dollars.'
         answer: 4402.12
@@ -149,17 +154,29 @@ questions:
         solution: |
           She buys \(200 \times 0.4815 = 96.30\) shares (\$5,777.78), paid by the premium \(200 \times 6.88 = \$1{,}375.66\)
           plus borrowing \(200 \times 22.01 = \$4{,}402.12\). No capital beyond the premium is needed.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: 'Keep \(S_0 = 60\), \(S_u = 75\), \(S_d = 48\) and \(K = 62\). What one-year risk-free rate would make the fair call price exactly $7.50? Answer in percent, 2 decimals.'
+        answer: 8.05
+        unit: '%'
+        tol: 0.05
+        solution: |
+          The delta does not depend on \(r\): \(a = 0.4815\). The bond position is
+          \(b = -0.4815 \times 48/(1 + r) = -23.11/(1 + r)\). Set \(C_0 = 28.89 - 23.11/(1 + r) = 7.50\):
+          \(1 + r = 23.11/21.39 = 1.0805\), so \(r = 8.05\%\). Check \(d < 1 + r < u\): \(0.8 < 1.0805 < 1.25\) ✓. A higher
+          call price requires a higher rate, because the PV of the borrowing falls as \(r\) rises.
 
   - id: option-pricing-exam-03
     type: group
     prompt: |
-      **Part 3 — Two-period tree, American put.** (24 points)
+      **Part 3 — Two-period tree, American put.** (25 points)
 
       A stock trades at $100. Each period it rises by 25% (\(u = 1.25\)) or falls by 20% (\(d = 0.8\)). The risk-free rate is
       6% per period. Consider two-period puts with strike $100.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'At the down node at \(t = 1\) (\(S = 80\)), what is the put worth **if held** (replication value)? Answer in dollars.'
         answer: 14.3396
@@ -169,15 +186,15 @@ questions:
           From \(S = 80\): \(S_{du} = 100\) (payoff 0), \(S_{dd} = 64\) (payoff 36). \(a = (0 - 36)/(100 - 64) = -1\);
           \(b = (0 + 100)/1.06 = 94.34\). Value \(= -80 + 94.34 = \$14.34\).
       - type: tf
-        points: 3
-        difficulty: 2
+        points: 2
+        difficulty: 1
         prompt: 'If the put is American, it should be exercised at that node.'
         answer: true
         solution: |
           True. Exercise value \(100 - 80 = \$20 > \$14.34\).
       - type: numeric
-        points: 5
-        difficulty: 3
+        points: 4
+        difficulty: 2
         prompt: 'What is the **European** put worth today? Answer in dollars.'
         answer: 5.7118
         unit: '$'
@@ -197,7 +214,7 @@ questions:
           Use \(P_d = 20\) (exercised). \(a = (0 - 20)/45 = -0.4444\); \(b = (0 + 0.4444 \times 125)/1.06 = 52.41\).
           \(P_0 = -44.44 + 52.41 = \$7.97\) > exercise value at \(t = 0\) (\$0), so hold today.
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'Use put-call parity to find the value of the two-period European call with strike $100. Answer in dollars.'
         answer: 16.7122
@@ -216,7 +233,24 @@ questions:
           - 'Long 1 share and lend $94.34'
         answer: 1
         solution: |
-          \(a = -0.4444\) (short 0.44 shares), \(b = +52.41\) (lend). The third choice is the European put's portfolio.
+          \(a = -0.4444\) (short 0.44 shares), \(b = +52.41\) (lend). "Short 0.32 shares and lend \$37.58" is the
+          **European** put's portfolio; a put is never replicated with a long stock position.
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          A dealer who **wrote** this American put holds its \(t = 0\) replicating portfolio. The stock falls to $80 at
+          \(t = 1\) and the put holder exercises immediately. What is the dealer's portfolio worth at that moment, before
+          she pays the holder? Answer in dollars.
+        answer: 20
+        unit: '$'
+        tol: 0.03
+        solution: |
+          Short 0.4444 shares: \(-0.4444 \times 80 = -35.56\). Lending grew to \(52.41 \times 1.06 = 55.56\). Value
+          \(= 55.56 - 35.56 = \$20.00\): exactly the \(100 - 80 = \$20\) the dealer owes on exercise. Because the hedge
+          replicated the **American** values \((P_u, P_d) = (0, 20)\), it covers early exercise. A hedge built from the
+          European portfolio (short 0.3187 shares, lend 37.58) would be worth only \(-25.50 + 39.84 = \$14.34\), leaving
+          the dealer \$5.66 short.
 
   - id: option-pricing-exam-04
     type: group
@@ -227,7 +261,7 @@ questions:
       year and the continuously compounded risk-free rate is 3%. You may use \(N(0.4384) = 0.6694\) and \(N(0.1555) = 0.5618\).
     parts:
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 2
         prompt: 'Compute \(x\). Answer to 4 decimals.'
         answer: 0.4384
@@ -245,7 +279,7 @@ questions:
         solution: |
           \(Ke^{-rT} = 70e^{-0.015} = 68.96\). \(C = 75 \times 0.6694 - 68.96 \times 0.5618 = 50.21 - 38.74 = \$11.46\).
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 2
         prompt: 'How much does the call''s replicating portfolio borrow? Answer in dollars.'
         answer: 38.7405
@@ -263,7 +297,7 @@ questions:
         solution: |
           \(P = C + Ke^{-rT} - S = 11.46 + 68.96 - 75 = \$5.42\).
       - type: mcq
-        points: 2
+        points: 1
         difficulty: 1
         prompt: 'If the maturity were 9 months instead of 6 (all else equal), the call would be worth:'
         choices:
@@ -273,11 +307,25 @@ questions:
         answer: 0
         solution: |
           The call value increases with maturity: more time for the stock to rise, and the strike is paid later (L18 s.44).
+      - type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          Forget the \(N(\cdot)\) values. A dealer quotes this call at $5.50. Using only no-arbitrage reasoning, what is the
+          minimum riskless profit per call you can lock in today? Answer in dollars.
+        answer: 0.5422
+        unit: '$'
+        tol: 0.02
+        solution: |
+          Parity and \(P \ge 0\) give \(C \ge S - Ke^{-rT} = 75 - 68.96 = 6.04\) for any volatility, so \$5.50 is too
+          cheap. Buy the call (−5.50), short one share (+75) and lend \(Ke^{-rT}\) (−68.96): \(+\$0.54\) today. At maturity
+          the loan pays \$70 and you return the share: if \(S_T > 70\) the call pays \(S_T - 70\) and the net is 0; if
+          \(S_T \le 70\) the net is \(70 - S_T \ge 0\).
 
   - id: option-pricing-exam-05
     type: group
     prompt: |
-      **Part 5 — A real option.** (10 points)
+      **Part 5 — Real options.** (11 points)
 
       A retailer can open a new store for $85M. The store's future cash flows are worth $80M today, so opening it now has an
       NPV of −$5M. If the retailer waits one year, it will know whether the neighbourhood develops: the store will then be
@@ -285,7 +333,7 @@ questions:
       value can be replicated with traded assets.
     parts:
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'What is the value today of the opportunity to open the store next year? Answer in $ millions.'
         answer: 11.4286
@@ -295,7 +343,7 @@ questions:
           Call with strike 85: payoffs \(110 - 85 = 25\) or 0. \(a = 25/50 = 0.5\); \(b = (0 - 0.5 \times 60)/1.05 = -28.57\).
           Value \(= 0.5 \times 80 - 28.57 = 40 - 28.57 = \$11.43\)M. Wait rather than invest now (−\$5M).
       - type: mcq
-        points: 2
+        points: 1
         difficulty: 1
         prompt: 'In this real option, which quantity plays the role of the strike price?'
         choices:
@@ -307,7 +355,7 @@ questions:
         solution: |
           Underlying = value of the project; strike = investment cost (L20 s.43).
       - type: tf
-        points: 3
+        points: 2
         difficulty: 2
         prompt: 'If the outcomes next year were $130M or $40M instead (store still worth $80M today), the option to wait would be worth more.'
         answer: true
@@ -315,3 +363,19 @@ questions:
           True. More uncertainty raises option value: payoffs become 45 or 0; \(a = 45/90 = 0.5\),
           \(b = -0.5 \times 40/1.05 = -19.05\); value \(= 40 - 19.05 = \$20.95\)M > \$11.43M. The worse bad state does not
           matter because the store is not opened then.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          Back to the original outcomes ($110M or $60M next year). Suppose instead the retailer opens the store **now**
+          (cost $85M) but can close it next year and sell the lease and fittings for $70M. What is this abandonment option
+          worth today? Answer in $ millions.
+        answer: 4.9524
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          Abandonment is a put on the store with strike \$70M: payoffs \(\max(70 - 110, 0) = 0\) and
+          \(\max(70 - 60, 0) = 10\). \(a = (0 - 10)/(110 - 60) = -0.2\); \(b = (0 + 0.2 \times 110)/1.05 = 20.95\).
+          Value \(= -0.2 \times 80 + 20.95 = \$4.95\)M. As an add-on to opening now: \(-5 + 4.95 = -\$0.05\)M — still
+          negative and far below the \$11.43M from waiting. Here the option to wait is worth more than the option to
+          abandon.

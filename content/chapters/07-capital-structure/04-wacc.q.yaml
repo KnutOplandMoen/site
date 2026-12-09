@@ -255,8 +255,9 @@
     - 'The cost of equity is usually estimated with the CAPM'
   answer: [0, 1, 2, 4]
   solution: |
-    Choices 1, 2, 3 and 5 are the caveats listed on L9 s.38 and L20 s.20. The weights must be **market** values, so the
-    fourth choice is wrong: book equity can be far from what investors actually hold.
+    Tax benefit but no distress costs, constant \(D/V\), project risk and the CAPM for \(r_E\) are the caveats listed on
+    L9 s.38 and L20 s.20. The weights must be **market** values, so the statement about book values is wrong: book
+    equity can be far from what investors actually hold.
   source: 'L9 s.38; L20 s.20'
   tags: [wacc-validity]
 
@@ -314,8 +315,8 @@
   type: group
   difficulty: 2
   prompt: |
-    **Northwind Logistics: DCF with a terminal value.** Northwind's all-equity free cash flows are expected to be $20M (year 1),
-    $22M (year 2) and $24M (year 3). After year 3 they grow at 2% per year forever. Northwind keeps a constant leverage ratio
+    **Brightwater Logistics: DCF with a terminal value.** Brightwater's all-equity free cash flows are expected to be $20M (year 1),
+    $22M (year 2) and $24M (year 3). After year 3 they grow at 2% per year forever. Brightwater keeps a constant leverage ratio
     and its WACC is 9%. It has $150M of debt. Round answers to 2 decimals ($M).
   parts:
     - type: numeric
@@ -328,7 +329,7 @@
         \(TV_3 = \frac{FCF_4}{r_{WACC} - g} = \frac{24 \times 1.02}{0.09 - 0.02} = \frac{24.48}{0.07} = 349.71\).
     - type: numeric
       difficulty: 2
-      prompt: 'What is Northwind''s enterprise value today, in $M?'
+      prompt: 'What is Brightwater''s enterprise value today, in $M?'
       answer: 325.44
       unit: '$M'
       tol: 0.2
@@ -336,7 +337,7 @@
         \[ V_0 = \frac{20}{1.09} + \frac{22}{1.09^2} + \frac{24 + 349.71}{1.09^3} = 18.35 + 18.52 + 288.57 = 325.44 \]
     - type: numeric
       difficulty: 2
-      prompt: 'What is the value of Northwind''s equity, in $M?'
+      prompt: 'What is the value of Brightwater''s equity, in $M?'
       answer: 175.44
       unit: '$M'
       tol: 0.2
@@ -453,8 +454,15 @@
     - '9.30%'
   answer: 1
   solution: |
-    First recover \(r_A\): \(r_{WACC} = r_A - \tau r_D \frac{D}{V} \Rightarrow r_A = 9\% + 0.25 \times 6\% \times 0.2 = 9.3\%\).
-    New WACC \(= 9.3\% - 0.25 \times 6\% \times 0.4 = 8.70\%\).
+    **Long route (slide formulas only).**
+    1. Back out today's cost of equity from the WACC: \(9\% = 0.2 \times 6\% \times 0.75 + 0.8\,r_E\), so
+       \(r_E = (9\% - 0.9\%)/0.8 = 10.125\%\).
+    2. Pre-tax average (L9 s.24): \(r_A = 0.2 \times 6\% + 0.8 \times 10.125\% = 1.2\% + 8.1\% = 9.3\%\).
+    3. MM II at 40% (\(D/E = 0.4/0.6\)): \(r_E = 9.3\% + 0.667 \times (9.3\% - 6\%) = 11.5\%\).
+    4. New WACC (L9 s.37): \(0.4 \times 6\% \times 0.75 + 0.6 \times 11.5\% = 1.8\% + 6.9\% = 8.70\%\).
+
+    **Shortcut.** Using \(r_{WACC} = r_A - \tau r_D \frac{D}{V}\): \(r_A = 9\% + 0.25 \times 6\% \times 0.2 = 9.3\%\), and
+    the new WACC \(= 9.3\% - 0.25 \times 6\% \times 0.4 = 8.70\%\).
     - 9.00% would be right without taxes, but here the tax shield grows with debt.
     - 9.30% is \(r_A\), the pre-tax average.
     - 8.40% double counts the change, subtracting the full tax subsidy at 40% from the old WACC.
@@ -492,3 +500,63 @@
     Algebraically, \(V = \frac{FCF}{r_A - \tau r_D D/V}\) solves \(V = \frac{FCF}{r_A} + \frac{\tau r_D (D/V) V}{r_A}\).
   source: 'L9 s.38, s.49'
   tags: [wacc, pv-its]
+
+- id: capital-structure-wacc-27
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Corran Industries has 30 million shares trading at $20 and debt with a market value of $400M. Its balance sheet
+    shows book equity of $200M and book debt of $500M. Its debt yields 6%, its cost of equity is 12% and its tax rate is
+    25%. Four analysts report four different WACCs. Which one is right?
+  choices:
+    - '9.00%'
+    - '7.00%'
+    - '6.64%'
+    - '9.60%'
+  answer: 0
+  solution: |
+    Market values: \(E = 30 \times 20 = 600\), \(D = 400\), \(V = 1{,}000\), so \(D/V = 40\%\):
+    \[ r_{WACC} = 0.4 \times 6\% \times 0.75 + 0.6 \times 12\% = 1.8\% + 7.2\% = 9.00\%. \]
+    The other three each contain a classic error:
+    - **7.00%** uses \(D/E = 0.667\) as the debt weight (and \(1 - 0.667\) for equity):
+      \(0.667 \times 4.5\% + 0.333 \times 12\% = 7.0\%\). The weights must be \(D/V\) and \(E/V\).
+    - **6.64%** uses book weights (\(500/700 = 71.4\%\) debt): \(0.714 \times 4.5\% + 0.286 \times 12\% = 6.64\%\).
+    - **9.60%** forgets the tax deduction (pre-tax \(r_D\)): \(0.4 \times 6\% + 0.6 \times 12\% = 9.6\%\). That is
+      \(r_A\), not the after-tax WACC.
+  tags: [wacc, market-weights, leverage-ratio]
+
+- id: capital-structure-wacc-28
+  type: open
+  difficulty: 3
+  prompt: |
+    L9 s.38 says that, with a constant debt-to-value ratio, discounting the all-equity free cash flows at the WACC gives
+    the same value as discounting them at \(r_A\) and adding the tax shields, also discounted at \(r_A\). Explain why, for
+    a no-growth perpetuity, and say what goes wrong if the debt is instead fixed in dollars.
+  solution: |
+    Credit-worthy points:
+    - **Why \(r_A\) for the shields:** with constant \(D/V\), debt is rebalanced with firm value, so next year's debt,
+      interest and tax shield rise and fall with the firm. The shields carry the asset risk and are discounted at \(r_A\).
+    - **The algebra:** the annual shield is \(\tau r_D (D/V)\,V\), so
+      \(V = \frac{FCF}{r_A} + \frac{\tau r_D (D/V)\,V}{r_A}\). Solving for \(V\) gives
+      \(V = \frac{FCF}{r_A - \tau r_D D/V}\).
+    - **Link to the WACC:** combining the WACC formula with \(r_A = \frac{D}{V}r_D + \frac{E}{V}r_E\) gives
+      \(r_{WACC} = r_A - \tau r_D \frac{D}{V}\). So \(V = FCF/r_{WACC}\): the \((1-\tau)\) on \(r_D\) lowers the discount
+      rate by exactly the value of the tax shields. Flower Farm: \(17.775/0.084735 = 209.77 = 188.10 + 21.67\).
+    - **Fixed debt:** \(D/V\) drifts, so a single WACC is wrong, and the shields are about as safe as the debt and
+      should be discounted at \(r_D\) (APV, beyond this course).
+  source: 'L9 s.38, s.49'
+  tags: [wacc, pv-its, wacc-validity]
+
+- id: capital-structure-wacc-29
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A firm should accept any project whose IRR exceeds the firm's WACC."**
+  answer: false
+  solution: |
+    False. The firm's WACC is the right hurdle only for projects with the **same risk** as the firm's average business,
+    financed at the firm's target leverage (L20 s.20). A risky project needs a higher hurdle (built from its own industry's
+    asset beta), and a safe one a lower one. Using one company-wide WACC makes the firm accept too many risky projects and
+    reject good safe ones. (The usual IRR caveats from capital budgeting, such as multiple IRRs, also apply.)
+  source: 'L20 s.20'
+  tags: [wacc-validity, project-risk]

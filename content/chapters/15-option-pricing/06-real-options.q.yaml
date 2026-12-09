@@ -69,7 +69,7 @@
 
 - id: option-pricing-real-options-05
   type: mcq
-  difficulty: 2
+  difficulty: 1
   prompt: |
     When an option to delay an investment is analysed as a call option, which quantities play the roles of the stock
     price and the strike?
@@ -95,6 +95,8 @@
   solution: |
     True. An option is a right, not an obligation: in every state the manager can still follow the original plan, so
     value with flexibility = static NPV + option value ≥ static NPV. (Exercising the option is only done when it pays.)
+    This additive formula fits an add-on option such as abandonment. For the option to wait, the call on the project is
+    itself the value of the opportunity, and it is at least the NPV of investing now.
   tags: [real-options]
 
 - id: option-pricing-real-options-07
@@ -236,7 +238,7 @@
 
 - id: option-pricing-real-options-13
   type: mcq
-  difficulty: 2
+  difficulty: 1
   prompt: |
     The lecture describes a summer internship as an option on a full-time job offer. Which description fits best?
   choices:
@@ -286,7 +288,7 @@
 
 - id: option-pricing-real-options-16
   type: mcq
-  difficulty: 2
+  difficulty: 1
   prompt: |
     An electric utility builds a plant that can burn either natural gas or oil, whichever is cheaper at the time. It costs
     more than a gas-only plant. Which real option justifies the extra cost?
@@ -301,3 +303,149 @@
     prices are uncertain; even if gas stays cheaper, the option had value ex ante — like an unexercised insurance policy.
   source: 'L20 s.43'
   tags: [real-options]
+
+- id: option-pricing-real-options-17
+  type: group
+  difficulty: 3
+  prompt: |
+    A project costs $103M today and its cash flows are worth $100M (static NPV = −$3M). Each year the project's value
+    rises by 25% (\(u = 1.25\)) or falls by 20% (\(d = 0.8\)); it pays no cash flows before \(t = 2\). The firm may
+    abandon the project at \(t = 1\) **or** at \(t = 2\) and sell its assets for $90M (the same amount at either date).
+    The risk-free rate is 5%. Assume the project value can be replicated with traded assets. (Project values:
+    \(t = 1\): 125 or 80; \(t = 2\): 156.25, 100 or 64.)
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'At \(t = 1\) after a down move (\(V = 80\)), what is the abandonment option worth if the firm keeps it alive until \(t = 2\)? Answer in $ millions.'
+      answer: 11.0053
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        From \(V = 80\) the project ends at 100 or 64. Abandonment (a put with strike 90) then pays
+        \(\max(90 - 100, 0) = 0\) or \(\max(90 - 64, 0) = 26\).
+        \(a = (0 - 26)/(100 - 64) = -0.7222\); \(b = (0 + 0.7222 \times 100)/1.05 = 68.78\).
+        Value \(= -0.7222 \times 80 + 68.78 = -57.78 + 68.78 = \$11.01\)M.
+    - type: tf
+      difficulty: 3
+      prompt: 'At that node the project is worth only $80M, less than the $90M salvage value, so the firm should abandon immediately.'
+      answer: false
+      solution: |
+        False. Abandoning now gains \(90 - 80 = \$10\)M. Keeping the option alive is worth \$11.01M: the firm keeps the
+        chance that the project recovers to \$100M, while the \$90M salvage value still protects it if the project
+        falls to \$64M. Like an American put, the abandonment option is exercised early only when the exercise value
+        beats the value of waiting — here it does not. The firm abandons only at \(t = 2\) in the down-down state.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the abandonment option worth today? Answer in $ millions.'
+      answer: 4.6583
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        At \(t = 1\): up node (\(V = 125\)): both later payoffs are 0, so the option is worth 0. Down node: \$11.01M
+        (held, as in the previous parts). Replicate \((0, 11.01)\):
+        \(a = (0 - 11.01)/(125 - 80) = -0.2446\); \(b = (0 + 0.2446 \times 125)/1.05 = 29.11\).
+        Value \(= -0.2446 \times 100 + 29.11 = -24.46 + 29.11 = \$4.66\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the project''s NPV including the abandonment option? Answer in $ millions.'
+      answer: 1.6583
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        Abandonment is an add-on option to a project the firm would otherwise run as planned:
+        \(-3 + 4.66 = +\$1.66\)M. Accept the project.
+  tags: [real-options, abandon, binomial, american]
+
+- id: option-pricing-real-options-18
+  type: group
+  difficulty: 3
+  prompt: |
+    A base project costs $110M today and its cash flows are worth $100M (static NPV = −$10M). Next year the project will
+    be worth $140M or $70M. At that point the firm can **expand** the project by 50%: pay $40M to receive additional cash
+    flows worth 50% of the project's value at that time. The risk-free rate is 5%. Assume the project value can be
+    replicated with traded assets.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What does the expansion option pay in the good state? Answer in $ millions.'
+      answer: 30
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(\max(0.5 \times 140 - 40, 0) = 70 - 40 = \$30\)M. In the bad state \(0.5 \times 70 = 35 < 40\): don't expand, payoff 0.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expansion option worth today? Answer in $ millions.'
+      answer: 14.2857
+      unit: '$M'
+      tol: 0.03
+      solution: |
+        Replicate \((30, 0)\) with \(a\) units of project value: \(a = 30/(140 - 70) = 0.4286\),
+        \(b = (0 - 0.4286 \times 70)/1.05 = -28.57\). Value \(= 42.86 - 28.57 = \$14.29\)M. With the option the base
+        project is worth \(-10 + 14.29 = +\$4.29\)M: accept.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the **highest** expansion cost (instead of $40M) at which the firm would still accept the base project? Answer in $ millions.'
+      answer: 49
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        For a cost \(X\) between 35 and 70, the option pays \(70 - X\) in the good state and 0 in the bad state:
+        \(a = (70 - X)/70\), \(b = -a \times 70/1.05 = -66.67a\), value \(= 100a - 66.67a = 33.33a = 0.4762(70 - X)\).
+        Accept if the option is worth at least \$10M: \(0.4762(70 - X) \ge 10 \Rightarrow 70 - X \ge 21 \Rightarrow
+        X \le \$49\)M. (Check: \(X = 49\) gives \(a = 0.3\), value \(30 - 20 = 10\).)
+  source: 'Follow-on investment option, L20 s.43'
+  tags: [real-options, expand, binomial]
+
+- id: option-pricing-real-options-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    A firm can build a plant now (static NPV = −$5M) or wait one year. Valued as a call on the plant with strike equal to
+    the investment cost, the option to wait is worth $21.43M. So the investment opportunity, with flexibility, is worth
+    \(-5 + 21.43 = \$16.43\)M.
+  answer: false
+  solution: |
+    False. For the option to wait, the call **is** the whole opportunity: it is the right to pay the investment cost
+    later and receive the plant. Its \$21.43M already is the value with flexibility. Adding the static NPV counts the
+    project twice. Compared with investing now (−\$5M), waiting adds \(21.43 - (-5) = \$26.43\)M. The "static NPV +
+    option value" formula is for add-on options, such as the right to expand or abandon a project you undertake anyway.
+  tags: [real-options, option-to-wait]
+
+- id: option-pricing-real-options-20
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A firm's assets are worth $120M today and will be worth $180M or $72M in one year, when its zero-coupon debt with face
+    value $100M matures. The risk-free rate is 4%. Value the equity as a call on the assets, then find the debt's value.
+    What **promised yield** (yield to maturity) does the debt offer? Answer in percent, 2 decimals.
+  answer: 21.37
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Equity pays \(\max(V - 100, 0)\): 80 or 0. \(a = 80/(180 - 72) = 0.7407\);
+    \(b = (0 - 0.7407 \times 72)/1.04 = -51.28\). \(E = 0.7407 \times 120 - 51.28 = 88.89 - 51.28 = \$37.61\)M.
+    Debt \(= 120 - 37.61 = \$82.39\)M. (Check: debt pays \(\min(V, 100)\) = 100 or 72, and replicating it gives the
+    same \$82.39M.) Promised yield \(= 100/82.39 - 1 = 21.37\%\), far above the 4% risk-free rate: debtholders have
+    sold shareholders a put (the right to default), and the high promised yield compensates for it.
+  tags: [equity-as-call, risky-debt, binomial]
+
+- id: option-pricing-real-options-21
+  type: mcq
+  difficulty: 1
+  prompt: |
+    A software company builds a platform that barely breaks even on its own. If users adopt it, the company can later
+    launch paid add-ons on top of it. Which real option does the platform contain?
+  choices:
+    - 'The option to make follow-on investments (expand)'
+    - 'The option to abandon'
+    - 'The option to vary output or production methods'
+    - 'No option, because the add-ons are not yet planned'
+  answer: 0
+  solution: |
+    Building the platform buys the right, not the obligation, to invest more later if the first stage succeeds: a
+    follow-on (growth) option, a call on the add-on business with strike equal to its development cost (L20 s.43). It is
+    not an abandonment option (nothing is sold off) or a switching option. Unplanned future opportunities are exactly
+    what a static DCF misses.
+  source: 'L20 s.43'
+  tags: [real-options, expand]

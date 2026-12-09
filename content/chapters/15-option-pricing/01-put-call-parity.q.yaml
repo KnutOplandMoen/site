@@ -499,3 +499,22 @@
     at \(K\) and the short call a cap at \(K\) (a collar with equal strikes). A sure payment of \(K\) at \(T\) is worth
     \(K/(1+r)^T\), which is parity rearranged: \(S + P - C = K/(1+r)^T\).
   tags: [put-call-parity, synthetic]
+
+- id: option-pricing-put-call-parity-26
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $52 and pays no dividends. A one-year European put with strike $60 is offered at $3.00. The one-year
+    risk-free rate is 5% (annual compounding). No call price is available. What is the minimum riskless profit per put
+    you can lock in **today**? Answer in dollars.
+  answer: 2.1429
+  unit: '$'
+  tol: 0.02
+  solution: |
+    Parity gives \(P = C + K/(1+r)^T - S\), and \(C \ge 0\), so a European put is worth at least
+    \(K/(1+r)^T - S = 60/1.05 - 52 = 57.14 - 52 = 5.14\). The quote of \$3.00 is too low.
+    **Buy the put** (−3.00), **buy the share** (−52.00) and **borrow** \(60/1.05 = 57.14\) (+57.14): cash today
+    \(+\$2.14\). At maturity you owe \$60. If \(S_T < 60\), exercise the put: sell the share for \$60 and repay, net 0.
+    If \(S_T \ge 60\), sell the share for \(S_T\) and repay \$60, net \(S_T - 60 \ge 0\). You never lose later, so \$2.14
+    is the minimum profit (you also keep a free call-like payoff).
+  tags: [put-call-parity, arbitrage]

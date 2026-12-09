@@ -57,15 +57,19 @@ questions:
           holding long bonds, which are riskier if you must sell before maturity (L5 s.40).
       - type: tf
         points: 4
-        difficulty: 1
+        difficulty: 2
         prompt: |
-          **"Because coupons and principal of Treasuries can be stripped and traded as separate zero-coupon bonds, the
-          price of a coupon Treasury cannot stay far from the total value of its stripped pieces."**
-        answer: true
+          A 20-year Treasury bond with a 6% annual coupon was issued 17 years ago (this year's coupon was paid
+          yesterday). Today the Treasury issues a new 3-year note with a 6% annual coupon, paying on the same dates.
+          Both have $1,000 face. **"The old bond is a long-term security and the new note a medium-term one, so their
+          prices today can differ."**
+        answer: false
         solution: |
-          True. The coupon bond and the bundle of STRIPS have identical cash flows. If the prices differed, traders would
-          buy the cheaper one and sell the more expensive one for a riskless profit, which pushes prices back together
-          (law of one price / no arbitrage).
+          False. Write the remaining cash-flow timelines: both pay $60 at the end of years 1 and 2 and
+          $60 + $1,000 = $1,060 at the end of year 3, from the same default-free borrower. Identical cash flows must have
+          identical prices (law of one price): otherwise buy the cheaper one and short the dearer one for a riskless
+          profit. The labels "bond" and "note" refer to the **original** maturity; what an investor buys today is the
+          remaining 3 years of payments.
       - type: tf
         points: 4
         difficulty: 3
@@ -225,14 +229,18 @@ questions:
           \(6 \times 0.9434 = \$5.66\) at \(t = 1\); cancel it by **shorting** \(5.66/103 = 0.0550\) units of X.
       - type: numeric
         points: 4
-        difficulty: 2
-        prompt: 'How many units of bond Y do you buy per zero sold? Four decimals.'
-        answer: 0.9434
+        difficulty: 3
+        prompt: |
+          In your arbitrage, what is your position in bond **X** per zero sold to the dealer? Enter units, four
+          decimals, **negative** for a short position.
+        answer: -0.0550
         unit: 'units'
         tol: 0.0005
         solution: |
-          At \(t = 2\) only Y pays: \(106q_Y = 100 \Rightarrow q_Y = 0.9434\). Then \(103q_X + 6(0.9434) = 0 \Rightarrow q_X = -0.0550\).
-          Cost of the replica: \(0.9434 \times 102.80 - 0.0550 \times 99.52 = \$91.51\).
+          Replicate the zero you sold, starting from the last date. At \(t = 2\) only Y pays:
+          \(106q_Y = 100 \Rightarrow q_Y = 0.9434\) (buy). At \(t = 1\) the replica must pay nothing:
+          \(103q_X + 6(0.9434) = 0 \Rightarrow q_X = -5.660/103 = -0.0550\): **short** 0.0550 units of X.
+          Cost of the replica: \(0.9434 \times 102.80 - 0.0550 \times 99.52 = 96.98 - 5.47 = \$91.51\).
       - type: numeric
         points: 4
         difficulty: 2
@@ -269,13 +277,18 @@ questions:
           \( 1 + E_t(r_{t+2,1}) = 1.04^3/1.042^2 = 1.124864/1.085764 = 1.036012 \Rightarrow 3.60\% \)
       - type: numeric
         points: 3
-        difficulty: 1
-        prompt: 'Using the arithmetic approximation \(E_t(r_{t+1,1}) \approx 2r_{t,2} - r_{t,1}\), what is the expected rate one year from now? Percent.'
-        answer: 3.90
+        difficulty: 3
+        prompt: 'What is the yield to maturity of a 2-year Treasury with a 5% annual coupon and $100 face? Percent, three decimals.'
+        answer: 4.207
         unit: '%'
-        tol: 0.01
+        tol: 0.005
         solution: |
-          \( 2(4.2\%) - 4.5\% = 3.9\% \), essentially the exact answer.
+          Price first, from the spot rates: \(P = 5/1.045 + 105/1.042^2 = 4.785 + 96.706 = \$101.491\).
+          Then solve \(101.491 = 5/(1+y) + 105/(1+y)^2\). With \(x = 1/(1+y)\): \(105x^2 + 5x - 101.491 = 0\),
+          \[ x = \frac{-5 + \sqrt{25 + 4(105)(101.491)}}{210} = 0.959626 \;\Rightarrow\; y = 4.207\% \]
+          The YTM lies between the spot rates and just **above** \(r_2 = 4.2\%\): the curve is inverted, so the $5 coupon
+          is discounted at the higher 1-year rate. Answering 4.2% (the spot rate) or 5% (the coupon) misses the point
+          that a coupon bond's YTM blends the spot rates.
       - type: numeric
         points: 4
         difficulty: 1

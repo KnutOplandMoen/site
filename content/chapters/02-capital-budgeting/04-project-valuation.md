@@ -83,12 +83,12 @@ Recall the facts from [Section 2.1](../npv-rule-in-practice/): R&D of $1M alread
 | $ thousands | 0 | 1–10 | 11–14 | 15 |
 |---|---:|---:|---:|---:|
 | Sales | | 360 | 360 | 360 |
-| − Operating expenses (35 + 20 cannibalization) | | 55 | 55 | 55 |
+| − Op. costs (35 + 20 cannib.) | | 55 | 55 | 55 |
 | EBITDA | | 305 | 305 | 305 |
 | \((1-\tau)\) × EBITDA (×0.79) | | 240.95 | 240.95 | 240.95 |
-| + \(\tau\) × Depreciation (0.21 × 200) | | 42 | 0 | 0 |
+| + \(\tau\) × Dep (0.21 × 200) | | 42 | 0 | 0 |
 | − New machine (CapEx) | −2,000 | | | |
-| + After-tax asset sale | | | | 39.5 |
+| + After-tax sale | | | | 39.5 |
 | − Change in WC | −250 | | | +250 |
 | **Cash flow** | **−2,250** | **282.95** | **240.95** | **530.45** |
 
@@ -107,11 +107,13 @@ How much each "rule" mattered:
 | Include the sunk $1M R&D | −1,089.9 | reject (badly wrong value) |
 | Forget the tax on salvage | −87.4 | reject |
 
-The decision flips on the side effect, which is why the with-versus-without principle matters.
+The decision flips on the side effect, which is why the with-versus-without principle matters. ("Cannib." is cannibalization; on a phone, swipe the tables sideways to see all the years.)
 :::
 ::::
 
 <div data-q="capital-budgeting-project-valuation-05"></div>
+
+<div data-q="capital-budgeting-project-valuation-22"></div>
 
 :::: example SunVale solar farm: an exam-style table (in the style of Midterm S26 Q3)
 SunVale Energy has spent **$2M** on a site survey. Building a solar farm costs **$60M** at \(t=0\), depreciated straight-line to zero over **5 years**. The farm operates in years 1–5 and the equipment is then sold for **$5M** (pre-tax). Working capital of **$3M** is set aside at \(t=0\) and fully recovered at \(t=5\). Revenues are $22M a year and operating costs $6M a year. The tax rate is 20% and the discount rate 10%. Use \(1.1^2 = 1.21\), \(1.1^3 = 1.33\), \(1.1^4 = 1.46\), \(1.1^5 = 1.61\). Should SunVale build?
@@ -125,13 +127,16 @@ Sunk: the $2M survey, ignored. Depreciation \(= 60/5 = 12\); tax shield \(= 0.2 
 | Costs | | 6 | 6 | 6 | 6 | 6 |
 | EBITDA | | 16 | 16 | 16 | 16 | 16 |
 | \((1-t)\) × EBITDA | | 12.8 | 12.8 | 12.8 | 12.8 | 12.8 |
-| Depreciation (tax shield 2.4) | | 12 | 12 | 12 | 12 | 12 |
+| Depreciation (memo, not cash) | | 12 | 12 | 12 | 12 | 12 |
+| + \(\tau\) × Dep (0.2 × 12) | | 2.4 | 2.4 | 2.4 | 2.4 | 2.4 |
 | CapEx | −60 | | | | | |
 | Working capital | 3 | 3 | 3 | 3 | 3 | 0 |
 | Change in WC (cash flow) | −3 | 0 | 0 | 0 | 0 | +3 |
 | After-tax salvage | | | | | | 4 |
 | **CF** | **−63** | **15.2** | **15.2** | **15.2** | **15.2** | **22.2** |
 | Discounted CF | −63 | 13.82 | 12.56 | 11.43 | 10.41 | 13.79 |
+
+Reading the CF row: years 1–4 are \(12.8 + 2.4 = 15.2\); year 5 adds the working-capital recovery and the after-tax salvage, \(15.2 + 3 + 4 = 22.2\). The depreciation row itself is only a memo line: what enters the cash flow is the shield \(\tau \times \text{Dep}\).
 
 \[ \NPV \approx -63 + 13.82 + 12.56 + 11.43 + 10.41 + 13.79 = -\$0.99\text{M} \]
 with the rounded power table (exactly, −$1.03M: \(-63 + 15.2 \times 3.7908 + 7/1.1^5\)).
