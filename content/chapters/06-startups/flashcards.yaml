@@ -125,3 +125,16 @@
   back: |
     Firms with similar expected **payout, risk and growth**: same industry, business model and life-cycle stage. Law of
     One Price holds only approximately.
+- front: 'Unicorn'
+  back: |
+    A private, venture-backed start-up valued at **$1 billion or more**. L7 s.34 shows recent Sloan "unicorn"
+    candidates with mixed fates (Beepi folded, Klaviyo IPO, Solstice sold).
+- front: 'Multiple of invested capital vs IRR'
+  back: |
+    The multiple (value returned ÷ invested) ignores **timing**: 2× in 4 years beats 2× in 12 years. IRR accounts for
+    when cash goes in and out. Drawdowns (calling capital only when needed) and early or partial exits raise LPs'
+    returns for a given multiple.
+- front: 'Value of a preferred dividend (Strava first pass)'
+  back: |
+    Perpetuity: \( PV = C/r \). Strava: \(0.04 \times 4{,}595{,}000 = \$183{,}800\); \(183{,}800/0.16 = \$1.149\)M.
+    An **upper bound**, because the dividend is non-cumulative and paid only if declared.

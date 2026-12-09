@@ -367,3 +367,104 @@
     \( r_{t,3} \approx (1\% + 2\% + 3\%)/3 = 2.0\% \). The exact geometric average is
     \([(1.01)(1.02)(1.03)]^{1/3} - 1 = 1.997\%\), very close.
   tags: [expectations-hypothesis]
+
+- id: bonds-term-structure-19
+  type: group
+  prompt: |
+    Two Treasuries with $100 face and annual coupons trade today. No zero-coupon bonds are quoted.
+
+    | Bond | Maturity | Coupon | Price |
+    |---|---:|---:|---:|
+    | X | 1 year | 5% | $101.20 |
+    | Y | 2 years | 2% | $96.90 |
+
+    Assume the Expectations Hypothesis holds.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the 1-year spot rate \(r_{t,1}\)? Percent, two decimals.'
+      answer: 3.75
+      unit: '%'
+      tol: 0.02
+      solution: |
+        X pays only $105 at \(t = 1\): \(P_1 = 101.20/105 = 0.963810\), so \(r_{t,1} = 105/101.20 - 1 = 3.75\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Bootstrap the 2-year spot rate \(r_{t,2}\). Percent, two decimals.'
+      answer: 3.63
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Y pays $2 at \(t = 1\) and $102 at \(t = 2\):
+        \[ 96.90 = 2(0.963810) + 102P_2 \Rightarrow P_2 = \frac{96.90 - 1.9276}{102} = 0.931102 \]
+        \[ r_{t,2} = (1/0.931102)^{1/2} - 1 = 3.63\% \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What 1-year rate does the market expect one year from now, \(E_t(r_{t+1,1})\)? Percent, two decimals (exact formula).'
+      answer: 3.51
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \[ 1 + E_t(r_{t+1,1}) = \frac{P_1}{P_2} = \frac{0.963810}{0.931102} = 1.035128 \;\Rightarrow\; 3.51\% \]
+        Equivalently \((1.036338)^2/1.037549 = 1.035128\). (Arithmetic check: \(2(3.63\%) - 3.75\% \approx 3.51\%\).)
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"Bond Y trades well below its face value, which tells us that the market expects interest rates to rise."**
+      answer: false
+      solution: |
+        False. Y sells below par because its **coupon** (2%) is below its yield (about 3.64%): that is a statement about
+        the coupon, not about the slope of the curve. Expectations come from comparing spot rates across maturities:
+        \(r_{t,2} = 3.63\% < r_{t,1} = 3.75\%\), a slightly **inverted** curve, so under the EH the market expects the
+        1-year rate to **fall**, to 3.51%.
+  source: 'Chains L5 s.23 (bootstrapping) and L5 s.36 (EH); style of Spring 2026 Q1e'
+  tags: [bootstrapping, implied-rates, curve-shapes]
+
+- id: bonds-term-structure-20
+  type: group
+  prompt: |
+    The central bank holds the 1-year rate at **2.5%**. The 2-year spot rate is **3.5%**. Every investor has a 2-year
+    horizon and expects next year's 1-year rate to be **4.0%**. Use the indifference logic of the Expectations
+    Hypothesis (L5 s.37).
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'At today''s rates, which strategy do investors prefer?'
+      choices:
+        - 'Buy and hold the 2-year bond'
+        - 'Buy a 1-year bond and roll it over into another 1-year bond next year'
+        - 'Neither: the two strategies are equally attractive'
+      answer: 0
+      solution: |
+        Per $1 invested: the 2-year bond grows to \(1.035^2 = 1.071225\); rolling over is expected to give
+        \(1.025 \times 1.040 = 1.066\). The 2-year bond wins.
+    - type: numeric
+      difficulty: 3
+      prompt: 'If the 1-year rate stays at 2.5% and expectations do not change, what 2-year spot rate restores equilibrium? Percent, two decimals.'
+      answer: 3.25
+      unit: '%'
+      tol: 0.01
+      solution: |
+        Investors buy 2-year bonds, pushing their price up and the 2-year rate down, until the two strategies are
+        equivalent:
+        \[ (1 + r_{t,2})^2 = 1.025 \times 1.040 = 1.066 \;\Rightarrow\; r_{t,2} = 1.066^{1/2} - 1 = 3.25\% \]
+        The arithmetic approximation, \(\tfrac12(2.5\% + 4.0\%) = 3.25\%\), agrees.
+  source: 'L5 s.37 (indifference argument), numeric variant'
+  tags: [expectations-hypothesis]
+
+- id: bonds-term-structure-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    A 1-year Treasury zero yields 3.5%. A 2-year Treasury with an 8% annual coupon has a yield to maturity of 4.0%.
+    **"To find the EH-implied 1-year rate for next year, plug 4.0% into \((1+r_{t,2})^2 = (1+r_{t,1})(1+E_t r_{t+1,1})\),
+    because for a 2-year bond the YTM and the 2-year spot rate are the same thing."**
+  answer: false
+  solution: |
+    False. The EH relation is written in **spot** rates (zero-coupon yields). The YTM of a coupon bond blends the 1- and
+    2-year spot rates, so it is not \(r_{t,2}\). Bootstrap first: price \(= 8/1.04 + 108/1.04^2 = 107.544\), so
+    \(108P_2 = 107.544 - 8/1.035\), \(P_2 = 0.924212\) and \(r_{t,2} = 4.02\%\). Then
+    \(1 + E_t(r_{t+1,1}) = 1.0402^2/1.035\), i.e. **4.54%**, not the 4.50% you get by plugging in the YTM. Here the gap is
+    small, but with bigger coupons or steeper curves it grows. Only for a **zero** is YTM = spot rate.
+  source: 'L5 s.25 (YTM = spot only for a ZCB); L5 s.36 (EH)'
+  tags: [implied-rates, ytm-vs-spot]
