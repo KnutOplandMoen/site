@@ -196,6 +196,8 @@ The weights are **market values**, not face values. Example (recitation): 30% of
 15-year ZCB gives \(D = 0.3\times 5 + 0.7 \times 15 = 12\) years.
 :::
 
+<div data-q="bond-risk-duration-26"></div>
+
 The lecture illustrates the coupon effect with two 5-year bonds. At a 5% yield, the 3%-coupon bond has \(D \approx 4.70\)
 years and the 5%-coupon bond \(D \approx 4.55\) years. L6 s.17 shows it in the data: weekly returns on a 30-year 6% bond
 are far more volatile than on a 5-year 6% bond, and a 30-year **zero** is more volatile still. "Longer maturity and/or

@@ -96,7 +96,8 @@ is the company worth, and what is a share worth?
 
 ::: solution
 Next year's income is the first cash flow, so
-\[ \PV = \frac{8.8}{0.09 - 0.04} = \frac{8.8}{0.05} = \$176 \text{ billion}, \qquad \frac{\$176\text{bn}}{708\text{m}} \approx \$248 \text{ per share}. \]
+\[ \PV = \frac{8.8}{0.09 - 0.04} = \frac{8.8}{0.05} = \$176 \text{ billion}, \qquad \frac{\$176\text{bn}}{708\text{m}} = \$248.6 \text{ per share}. \]
+The slide reports this as $248.
 :::
 ::::
 

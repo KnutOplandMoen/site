@@ -56,6 +56,8 @@ The CAPM line on the slide implies a market risk premium of about 7% (it passes 
 :::
 ::::
 
+The lecture also posts an Excel file on Canvas with the ten beta-sorted portfolios, as an optional exercise: compute each portfolio's CAPM prediction and see how far the realized returns are from it. The widget below lets you do the same thing visually.
+
 <div data-widget="capm-evidence-flat-sml" data-title="The flat SML: beta-sorted portfolios vs the CAPM"></div>
 
 <div data-q="capm-evidence-limits-of-capm-07"></div>
@@ -150,7 +152,9 @@ A manager might buy value and low-beta stocks (levered) and short growth and hig
 
 ## Why it matters for managers
 
-| Evidence | What it means for practice |
+The table below is our own reading of what the evidence *could* mean for corporate practice. It is interpretation, not slide content, and it is not tested.
+
+| Evidence | A possible implication for practice (interpretation) |
 |---|---|
 | Flat SML (low β above, high β below) | Taken literally, CAPM hurdle rates may be too **low** for low-beta projects and too **high** for high-beta ones, relative to what investors have historically earned. |
 | Value effect | A mature, high-B/M firm may face a higher cost of equity than its beta suggests. A glamorous growth firm may face a lower one. |
@@ -165,6 +169,7 @@ Even so, as the [factor-models section](/ch/capm-evidence/factor-models/) shows,
 - **"Beta is unrelated to returns."** Too strong. Early tests found a significant positive relation; the problem is that it is **flatter** than predicted.
 - **Reading the SML in excess returns.** When the y-axis is the *excess* return, the CAPM line goes through the **origin**, not through \(r_f\).
 - **Ignoring leverage when evaluating a levered low-beta strategy.** Leverage multiplies beta *and* alpha by the same factor.
+- **Forgetting the borrowing rate.** The levered low-beta trade beats the market only if you can borrow at (close to) \(r_f\). At a higher borrowing rate, each extra point of borrowing cost on the borrowed amount comes straight out of the return (a friction, s.71).
 :::
 
 ::: exam How this is tested

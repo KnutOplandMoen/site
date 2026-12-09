@@ -447,3 +447,91 @@
     \(\dfrac{60 \times 2 + x \times 21}{60 + x} = 6 \Rightarrow 120 + 21x = 360 + 6x \Rightarrow x = 16\).
     Invest $16M (the portfolio is then $76M with \(D = (120 + 336)/76 = 6\)).
   tags: [portfolio-duration, perpetuity]
+
+- id: bond-risk-duration-26
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"At the same yield, any bond with a finite maturity has a shorter duration than a perpetuity, because the
+    perpetuity's payments go on forever."**
+  answer: false
+  solution: |
+    False. A perpetuity's duration is finite, \(D = (1+y)/y\) (L6 s.26): 11 years at \(y = 10\%\). A zero-coupon bond's
+    duration equals its maturity, so a 20-year zero at 10% has \(D = 20 > 11\). The perpetuity's distant payments carry
+    almost no PV weight, while the zero puts 100% of its weight on year 20.
+  tags: [duration-facts, perpetuity, tf]
+
+- id: bond-risk-duration-27
+  type: mcq
+  difficulty: 3
+  prompt: |
+    The yield curve is flat at 5%. You hold **$30 million** of a 2-year zero-coupon bond and **$70 million** of a
+    perpetuity (constant payments). Rates rise by 10 basis points (parallel shift). Using modified duration, what is
+    the approximate **dollar** loss on your $100 million portfolio?
+  choices:
+    - '$1.10 million'
+    - '$1.46 million'
+    - '$1.53 million'
+    - '$14.57 million'
+  answer: 1
+  solution: |
+    Perpetuity: \(D = 1.05/0.05 = 21\) years. Portfolio (market-value weights): \(D_p = 0.3 \times 2 + 0.7 \times 21 = 15.3\)
+    years, so \(MD_p = 15.3/1.05 = 14.571\).
+    \[ \Delta P \approx -14.571 \times 0.001 \times \$100\text{M} = -\$1.46\text{M}. \]
+    $1.53M uses \(D\) instead of \(MD\). $14.57M treats 10 bp as 0.01. $1.10M uses the simple average of the two
+    durations, \((2 + 21)/2\), instead of value weights.
+  tags: [portfolio-duration, perpetuity, dollar-change]
+
+- id: bond-risk-duration-28
+  type: multi
+  difficulty: 2
+  prompt: |
+    Two 5-year bonds with $100 face value both yield 5%: bond X pays a **3%** annual coupon (price $91.34) and bond Y
+    pays a **5%** annual coupon (price $100). Select **all** correct statements.
+  choices:
+    - 'X has the longer duration (about 4.70 vs. 4.55 years).'
+    - 'Y trades at par, so its duration equals its maturity, 5 years.'
+    - 'If yields rise by 1 point, MD predicts that X falls by about 4.48% and Y by about 4.33%.'
+    - 'Because X is cheaper, $1 million invested in X loses fewer dollars than $1 million invested in Y when yields rise.'
+    - 'Both durations are below 5 years because part of each bond''s value is paid before maturity.'
+  answer: [0, 2, 4]
+  solution: |
+    The lecture's illustration (L6 s.15): \(D_X = 4.70\), \(D_Y = 4.55\) years. The lower coupon puts more weight on
+    year 5. \(MD_X = 4.702/1.05 = 4.48\) and \(MD_Y = 4.546/1.05 = 4.33\), so for \(\Delta y = 0.01\) the estimates are
+    −4.48% and −4.33%. Trading at par does not make \(D = T\); only a zero has that. With the **same dollars**
+    invested, the dollar loss is \(MD \times \Delta y \times \$1\text{M}\), so X (higher MD) loses **more**. The bond's
+    price per $100 of face is irrelevant.
+  source: 'L6 s.15 illustration (5-year 3% vs. 5% bonds)'
+  tags: [duration-facts, modified-duration, compare-duration]
+
+- id: bond-risk-duration-29
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If bond A has a higher modified duration than bond B, then for any parallel rise in yields an investor's
+    position in A loses more dollars than her position in B."**
+  answer: false
+  solution: |
+    False. MD gives the **percentage** change. The dollar change is \(\Delta P \approx -MD \times \Delta y \times P\),
+    which also depends on how many dollars are invested. For example, $1M in A with \(MD = 8\) loses about $0.08M for a
+    1-point rise, while $10M in B with \(MD = 3\) loses about $0.30M. This is why immunization matches
+    \(D \times P\), not just \(D\).
+  tags: [dollar-duration, modified-duration, tf]
+
+- id: bond-risk-duration-30
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A bond's price falls from $1,000 to $985 when its yield rises from 4.00% to 4.25%. Using the MD approximation in
+    reverse, estimate the bond's **Macaulay** duration.
+  choices:
+    - '6.00 years'
+    - '5.77 years'
+    - '6.24 years'
+    - '0.06 years'
+  answer: 2
+  solution: |
+    \(\Delta P/P = -15/1{,}000 = -1.5\%\) and \(\Delta y = 0.0025\), so \(MD \approx 0.015/0.0025 = 6.0\). Macaulay
+    duration is \(D = MD \times (1+y) = 6.0 \times 1.04 = 6.24\) years. 6.00 is the modified duration. 5.77 divides by
+    \(1+y\) instead of multiplying. 0.06 forgets to divide by \(\Delta y\).
+  tags: [modified-duration, price-change]

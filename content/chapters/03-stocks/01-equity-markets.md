@@ -129,7 +129,9 @@ investment banks):
 ::: pitfall "Secondary offering" vs. "secondary market"
 The names are confusing. A **secondary (seasoned) offering** is a **primary-market** transaction: the firm sells new
 shares and raises money. The **secondary market** is where investors trade existing shares with each other. Test
-yourself: *does the firm receive cash?* If yes, it is the primary market.
+yourself: *does the firm receive cash?* If yes, it is the primary market. The same test sorts out IPOs in which
+founders or early investors also sell some of their **existing** shares: the firm receives the money only for the
+newly issued shares, and the rest goes to the selling shareholders.
 :::
 
 The primary market is where the firm raises capital. That is the issuer's perspective this part of the course

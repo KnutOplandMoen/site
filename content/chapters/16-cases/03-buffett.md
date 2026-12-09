@@ -154,14 +154,19 @@ The difference is immaterial.)
 
 <div data-q="cases-buffett-05"></div>
 
+<div data-q="cases-buffett-24"></div>
+
 ::: intuition Why value rises with leverage here, and where it stops
 From 10% to 30%, \(r_E\) rises (MM II: equity gets riskier), but each extra dollar of debt is cheap: 2.5–2.9% before
 tax, about 1.6–1.9% after tax, because the rating stays investment grade. The tax shield wins and WACC falls. Push leverage
-further and coverage falls into BB/B territory, where \(r_D\) jumps to 6–7% and expected distress costs rise. That is
-the **trade-off theory** in one table. (At 30%, BBB and BB are also self-consistent "fixed points" with *lower* values,
+further and coverage falls into BB/B territory, where \(r_D\) jumps to 6–7% and expected distress costs rise. For
+example, at 40% D/V with \(r_E = 16.2\%\) (extending the table's pattern), the loop slides AAA → BBB → BB → B, and
+\(V\) drops to about \$173M, below the \$186M at 30%. That is the **trade-off theory** in one table. (At 30%, BBB and BB are also self-consistent "fixed points" with *lower* values,
 which is why you start the loop from an optimistic guess and report the best consistent rating.) Answer to "which
 leverage?": **30% of the three**, because it is the most tax-efficient level that keeps an A rating.
 :::
+
+<div data-q="cases-buffett-21"></div>
 
 ::: exam Where the cost-of-equity table comes from (pure-play betas)
 The case hands you \(r_E\) at each D/V. On an exam you may have to build it with the **pure-play** method that the final
@@ -195,7 +200,9 @@ gives a somewhat higher value (see below). State your choice.
 barely matter.
 \[ \text{Warrants} \approx 4.65\text{M} \times (P - 0.01) = \$14.6\text{M at } P = \$3.14 \;(\text{or } \$19.4\text{M at } \$4.18). \]
 The \$4.18 post-announcement price already includes the market's view of the deal, *including* the dilution from these
-warrants. The pre-announcement \$3.14 is the cleaner "before" value.
+warrants. The pre-announcement \$3.14 is the cleaner "before" value. This first pass ignores dilution: exercising
+warrants on 19.9% more shares would lower the price per share somewhat, which the simple shares × (price − strike)
+formula does not capture. The course does not ask you to adjust for it.
 
 <div data-q="cases-buffett-10"></div>
 

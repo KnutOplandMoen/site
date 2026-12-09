@@ -96,13 +96,15 @@ Plot each size and B/M portfolio's **Fama–French predicted** excess return aga
 Broader lessons (s.74):
 - The model explains most of the returns on B/M and size portfolios: good fit (**high \(R^2\)**) and **small alphas**. The final-review deck adds that it "explains CAPM alphas on the book-to-market and size portfolios, as well as many other alphas on other assets".
 - Other researchers propose other factors, but the intuition is the same: **include proxies for all the sources of systematic risk**.
-- The general principle is the **Arbitrage Pricing Theory (APT)** of Stephen Ross (former MIT Sloan faculty): there is *some* statistical factor model of returns under which every investment has zero alpha.
+- The general principle is the **Arbitrage Pricing Theory (APT)** of Stephen Ross (former MIT Sloan faculty): there is *some* statistical factor model of returns under which every investment has zero alpha. Note what the APT does **not** do: it does not tell you which factors those are. Fama and French picked size and B/M empirically, as proxies, which is why other researchers can propose other factors.
+
+<div data-q="capm-evidence-factor-models-23"></div>
 
 <div data-q="capm-evidence-factor-models-09"></div>
 
 ## Macroeconomic announcements: when the CAPM works (s.75–76)
 
-Savor and Wilson (2014) split trading days into days with **scheduled macroeconomic announcements** (inflation, unemployment, FOMC decisions; "a-days") and all other days ("n-days"):
+Savor and Wilson (2014) split trading days into days with **scheduled macroeconomic announcements** ("a-days") and all other days ("n-days"):
 
 | 1961–2014 | Days/yr | Mean excess return | St. dev. | Sharpe ratio |
 |---|---:|---:|---:|---:|

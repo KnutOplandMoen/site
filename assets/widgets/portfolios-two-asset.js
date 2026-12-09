@@ -15,7 +15,7 @@ W.register('portfolios-two-asset', (el, W) => {
   el.appendChild(box);
   const out = W.readout(el);
   const note = W.el('p', { class: 'widget-out', style: 'font-size:0.82rem;margin:8px 0 0' },
-    'Solid curve: long-only mixes (0–100%). Dashed: short sales (−50% to 150%). Dotted straight line: what you would get with ρ = +1.');
+    'Solid curve: long-only mixes (0–100%). Dashed: short sales (−50% to 150%). Dotted straight line: what you would get with ρ = +1. The red dot is the lowest-risk mix without short sales; at 100% or 0% it means no long-only mix beats the safer asset.');
   el.appendChild(note);
 
   let P = PRESETS.ibm, ch, g;
@@ -48,7 +48,9 @@ W.register('portfolios-two-asset', (el, W) => {
     // GMV
     const c12 = rho * P.s1 * P.s2;
     const den = P.s1 * P.s1 + P.s2 * P.s2 - 2 * c12;
-    const wg = den > 1e-12 ? (P.s2 * P.s2 - c12) / den : 0.5;
+    // lowest-SD long-only mix: the variance is convex in w, so clamp the unconstrained minimum to [0, 1]
+    const wu = den > 1e-12 ? (P.s2 * P.s2 - c12) / den : (P.s1 <= P.s2 ? 1 : 0);
+    const wg = Math.min(1, Math.max(0, wu));
     const gp = stats(wg, rho);
     if (inside(gp)) ch.dot(g, gp[0], gp[1], 4, 'f4');
     ch.dot(g, P.s1, P.E1, 5, 'f3');
@@ -63,12 +65,12 @@ W.register('portfolios-two-asset', (el, W) => {
       ['Portfolio E[r]', W.pct(cur[1], d)],
       ['Portfolio SD', W.pct(cur[0], d)],
       ['Weighted avg of SDs', W.pct(w * P.s1 + (1 - w) * P.s2, d)],
-      ['Min-variance mix (red dot)', `${W.pct(wg, 1)} ${P.n1}, SD ${W.pct(gp[0], d)}`],
+      ['Lowest-SD long-only mix (red dot)', `${W.pct(wg, 1)} ${P.n1}, SD ${W.pct(gp[0], d)}`],
     ]);
   };
   const rhoS = W.slider(c, { label: 'Correlation ρ', min: -1, max: 1, step: 0.01, value: P.rho, fmt: (v) => v.toFixed(2), onChange: draw });
   const wS = W.slider(c, { label: 'Weight in asset 1', min: -0.5, max: 1.5, step: 0.01, value: 0.5, fmt: (v) => W.pct(v, 0), onChange: draw });
-  sel.addEventListener('change', () => { P = PRESETS[sel.value]; rhoS.set(P.rho); build(); draw(); });
+  sel.addEventListener('change', () => { P = PRESETS[sel.value]; build(); rhoS.set(P.rho); draw(); });
   build();
   draw();
 });

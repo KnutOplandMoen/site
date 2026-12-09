@@ -14,7 +14,7 @@
 | \(\rho = 1 \Rightarrow \sigma_p = w_1\sigma_1 + w_2\sigma_2\); \(\;\rho < 1 \Rightarrow \sigma_p < w_1\sigma_1 + w_2\sigma_2\) | Diversification helps iff \(\rho < 1\) (long-only weights). |
 | \(\rho = -1\): \(w_1 = \dfrac{\sigma_2}{\sigma_1 + \sigma_2} \Rightarrow \sigma_p = 0\) | Perfect hedge. A riskless portfolio must earn \(r_f\). |
 | \(w_1 = \dfrac{\bar\mu - E[r_2]}{E[r_1] - E[r_2]}\) | Weight for a target expected return \(\bar\mu\). |
-| \(w_1^{GMV} = \dfrac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}}\) | Global minimum-variance mix. |
+| GMV mix: the lowest \(\sigma_p\) in a table of computed mixes (L11 s.70) | How the course locates the minimum-variance portfolio (Solver with many assets). A closed form exists but is beyond the course. |
 
 ## Risk-free asset, short sales, leverage
 

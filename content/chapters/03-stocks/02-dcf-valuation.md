@@ -267,6 +267,8 @@ The market may also be pricing value drivers that a car-company model leaves out
 autonomy). It may simply be too optimistic. A DCF does not settle the question by itself. It makes you state
 explicitly what you would have to believe to justify the market price.
 
+<div data-q="stocks-dcf-valuation-20"></div>
+
 :::: example Reverse-engineering the market's view (based on L4 s.39)
 Tesla's market cap is $1.14 trillion, with $44.1B of cash and $14.7B of debt. What enterprise value is the market
 assigning to Tesla's operations? How does it compare with Scenario 1?

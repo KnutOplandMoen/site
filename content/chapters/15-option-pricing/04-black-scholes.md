@@ -119,10 +119,11 @@ The course gives no separate put formula — use **put-call parity with continuo
 | Strike \(K\) | ↓ | less likely to exercise; you pay more when you do |
 | Time to maturity \(T\) | ↑ | more time for the stock to move up (and \(K\) is paid later) |
 | Volatility \(\sigma\) | ↑ | bigger upside, while the downside is capped at zero |
-| Interest rate \(r\) | ↑ | the strike is paid later in PV terms (not on the slide; seen in the binomial model) |
+| Interest rate \(r\) | ↑ | the strike is paid later in PV terms (not on the slide; see the \(r = 0\) Intel example in the [one-period section](/ch/option-pricing/binomial-one-period/): \$12.50 vs \$13.64) |
 
-For a European **put**: ↓ in \(S\), ↑ in \(K\), ↑ in \(\sigma\), ↓ in \(r\). (The effect of \(T\) on a European put is
-ambiguous; you will not need it.)
+For a European **put**, the slides state only that it rises with \(\sigma\) (L18 s.50). Beyond the slides, a put
+also falls with \(S\), rises with \(K\) and falls with \(r\). (The effect of \(T\) on a European put is ambiguous;
+you will not need it.)
 
 ### Why volatility raises option value
 
@@ -134,7 +135,8 @@ undiversified stockholder, yet it is *good* for an option holder. The lecture's 
 
 More volatility spreads the outcomes in both directions; the option keeps the extra upside and is shielded from the
 extra downside. The same asymmetry holds for a put (in mirror image). Hence **both calls and puts are more valuable
-when volatility is high** (L18 s.50). You saw this in the binomial model: Intel with \$60/\$40 moves gave a call worth
+when volatility is high** (L18 s.50). You saw this in the
+[one-period binomial section](/ch/option-pricing/binomial-one-period/): Intel with \$60/\$40 moves gave a call worth
 \$6.82; with \$75/\$25 moves, \$13.64.
 
 <div data-q="option-pricing-black-scholes-02"></div>

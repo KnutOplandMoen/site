@@ -64,7 +64,7 @@
     - 'The finding is meaningless because 60 years is too short a sample.'
   answer: 1
   solution: |
-    Alpha is measured **relative to a model** of expected returns. A significant alpha therefore rejects the **joint** hypothesis "markets are efficient **and** the CAPM is the right risk model". "Is the market truly inefficient, or are you missing one or several important sources of systematic risk?" (L20 s.28). Options 1 and 3 each pick one side without justification. Sixty years is a long sample (option 4).
+    Alpha is measured **relative to a model** of expected returns. A significant alpha therefore rejects the **joint** hypothesis "markets are efficient **and** the CAPM is the right risk model". "Is the market truly inefficient, or are you missing one or several important sources of systematic risk?" (L20 s.28). "The market must be inefficient" and "the CAPM must be correct" each pick one side without justification. "Meaningless because 60 years is too short" fails because sixty years is a long sample.
   source: 'L13–14 s.74; L20 s.28'
   tags: [joint-test]
 
@@ -86,7 +86,7 @@
 
 - id: capm-evidence-factor-models-07
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     A portfolio has an expected excess return \(E(r) - r_f\) of 8%. Its loadings are \(\beta_m = 1.0\), \(\beta_{smb} = 0\), \(\beta_{hml} = 0.5\), and the MRP is 6%. If the Fama–French model holds exactly, what is the implied expected HML return? Answer in percent.
   answer: 4
@@ -144,7 +144,7 @@
         - 'CFOs never use the CAPM.'
       answer: 0
       solution: |
-        If size and value loadings proxy for **real** systematic risks (interpretation 2), they belong in the opportunity cost of capital, and 12.7% is the right hurdle. If instead the premium is **mispricing** (interpretation 1), the stock is simply cheap and the true required return is closer to the CAPM's 8.9%, so option 2 argues *against* the higher rate. Fama–French is not always higher: negative SMB/HML loadings lower it (option 3). More than 80% of large-firm CFOs do use the CAPM (option 4).
+        If size and value loadings proxy for **real** systematic risks (interpretation 2), they belong in the opportunity cost of capital, and 12.7% is the right hurdle. If instead the premium is **mispricing** (interpretation 1), the stock is simply cheap and the true required return is closer to the CAPM's 8.9%, so the "mispricing" choice argues *against* the higher rate. Fama–French is not always higher: negative SMB/HML loadings lower it, so "always more conservative" is wrong. And more than 80% of large-firm CFOs do use the CAPM, so "CFOs never use the CAPM" is false.
   source: 'L13–14 s.72, s.77; L20 s.28'
   tags: [fama-french, cost-of-capital, npv]
 
@@ -260,7 +260,7 @@
     - 'Everybody was uncertain.'
   answer: 1
   solution: |
-    Professors are divided: 0% strongly agree, 27% agree, 38% uncertain, 33% disagree, 3% strongly disagree. Contrast this with CFO practice (> 80% use the CAPM). The 80% figure belongs to the CFO survey, not to the professors (option 1).
+    Professors are divided: 0% strongly agree, 27% agree, 38% uncertain, 33% disagree, 3% strongly disagree. Contrast this with CFO practice (> 80% use the CAPM). The "over 80% agree" figure belongs to the CFO survey, not to the professors.
   source: 'L13–14 s.77'
   tags: [practice]
 
@@ -300,7 +300,7 @@
     - 'She should increase leverage on the market portfolio to raise its Sharpe ratio.'
   answer: 1
   solution: |
-    If some strategies earn predictable alpha, the market is no longer the tangency portfolio: adding positive-alpha strategies increases the Sharpe ratio. (The printed slide says "shift away from these strategies", but the logic is to shift toward positive alpha.) Leverage moves along the CAL **without** changing the Sharpe ratio (option 4).
+    If some strategies earn predictable alpha, the market is no longer the tangency portfolio: adding positive-alpha strategies increases the Sharpe ratio. (The printed slide says "shift away from these strategies", but the logic is to shift toward positive alpha.) Leverage moves along the CAL **without** changing the Sharpe ratio, so "increase leverage on the market" cannot help. Holding only T-bills gives a Sharpe ratio of zero.
   source: 'L13–14 s.71'
   tags: [interpretation, sharpe]
 
@@ -330,7 +330,7 @@
     - 'Worse than the CAPM, because adding factors increases estimation error.'
   answer: 1
   solution: |
-    The three-factor model explains most of the returns on B/M and size portfolios: good fit (high \(R^2\)) and small alphas. The lecture's verdict: "brings order back to the world!" The fit is not perfect (option 3), and the CAPM's large value alphas are what the model removes (option 1).
+    The three-factor model explains most of the returns on B/M and size portfolios: good fit (high \(R^2\)) and small alphas. The lecture's verdict: "brings order back to the world!" The fit is not perfect ("every portfolio has exactly zero alpha" overstates it), and the CAPM's large value alphas are precisely what the model removes ("no better than the CAPM" is wrong).
   source: 'L13–14 s.73–74'
   tags: [fama-french, evidence]
 
@@ -344,3 +344,91 @@
     **True.** "Across all models: idiosyncratic risks do not affect the discount rate" (L16 recap). Multifactor models add more **systematic** risk factors, but diversifiable risk is never rewarded with a higher expected return.
   source: 'L16 s.3; L13–14 s.78'
   tags: [practice]
+
+- id: capm-evidence-factor-models-22
+  type: group
+  prompt: |
+    **Alpha or missing risk factor?** "Old Economy Partners", a long-only fund that buys small, cheap (high book-to-market) stocks, earned an average return of 13.4% a year over 15 years. Over the same period \(r_f = 3\%\), the market risk premium was 6%, \(E(r_{smb}) = 2.5\%\) and \(E(r_{hml}) = 4\%\) (sample averages).
+
+    | Regression | Market loading | SMB loading | HML loading |
+    |---|---:|---:|---:|
+    | CAPM (market only) | 0.9 | — | — |
+    | Fama–French three-factor | 1.0 | 0.4 | 0.9 |
+
+    (Adding factors to a regression changes the market loading a little; use each model's own loadings.) The manager markets the fund on its "5% alpha".
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the fund''s CAPM alpha? Answer in percent.'
+      answer: 5
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(13.4\% - (3\% + 0.9 \times 6\%) = 13.4\% - 8.4\% = 5.0\%\). That is the manager's headline number.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the fund''s Fama–French alpha? Answer in percent.'
+      answer: -0.2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        FF benchmark: \(3\% + 1.0 \times 6\% + 0.4 \times 2.5\% + 0.9 \times 4\% = 3\% + 6\% + 1.0\% + 3.6\% = 13.6\%\).
+        \(\alpha_{FF} = 13.4\% - 13.6\% = -0.2\%\). Once size and value exposures are priced, the "alpha" is gone.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Factor premia are themselves estimated with error. For what value of \(E(r_{hml})\) (keeping everything else unchanged) would the fund's Fama–French alpha be exactly zero? Answer in percent, to two decimals.
+      answer: 3.78
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(13.4\% = 3\% + 6\% + 1.0\% + 0.9 \times E(r_{hml}) \Rightarrow 0.9 \times E(r_{hml}) = 3.4\% \Rightarrow E(r_{hml}) = 3.78\%\).
+        Any HML premium above about 3.8% makes the FF alpha negative, and anything below makes it positive. Whether a "small" alpha is positive or negative depends on noisy premium estimates, another reason not to read too much into a single alpha.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        True or false: Because the fund's Fama–French alpha is about zero, its investors earned nothing beyond what the CAPM said they should earn for the fund's market risk.
+      answer: false
+      solution: |
+        **False.** They earned about 5% a year **more** than the CAPM benchmark. What the near-zero FF alpha says is *where* that extra return came from: exposure to the size and value factors (\(0.4 \times 2.5\% + 0.9 \times 4\% = 4.6\%\), plus a slightly higher market loading). The manager added no return beyond those factor exposures, which investors could have bought cheaply through small-cap and value index funds. So the fund showed no manager skill, but its investors did earn the factor premia.
+    - type: mcq
+      difficulty: 3
+      prompt: |
+        The manager replies: "The value premium is a mispricing that other investors leave on the table, so my 5% is genuine alpha." A consultant answers: "No, value stocks are riskier in ways the CAPM misses, so the 5% is a risk premium." Which statement about this debate is correct?
+      choices:
+        - 'The data cannot settle it. A CAPM alpha only rejects the joint hypothesis "the market is efficient and the CAPM is the right risk model"; the same 5% is consistent with mispricing and with a missing risk factor.'
+        - 'The consultant is right: the near-zero Fama–French alpha proves that value stocks are riskier.'
+        - 'The manager is right: a 5% alpha sustained for 15 years cannot be compensation for risk.'
+        - 'Neither: a 15-year sample is too short to measure any alpha, so the evidence says nothing at all.'
+      answer: 0
+      solution: |
+        This is the **joint-test problem** (s.74; L20 s.28): "Is the market truly inefficient, or are you missing important sources of systematic risk?" Alpha is always measured relative to a model, so the 5% could be mispricing (interpretation 1) or a premium for risk that market beta misses (interpretation 2).
+        A good Fama–French fit does **not** prove the risk story: size and B/M are *proxies* chosen because they predict returns, and a mispricing that is correlated with B/M would be "explained" just as well. Persistence alone cannot rule out risk either, because a genuine risk premium is supposed to persist. Fifteen years is noisy, but the evidence is not empty: it clearly shows the fund's return lines up with its factor exposures.
+    - type: mcq
+      difficulty: 3
+      prompt: |
+        Which pairing of a (hypothetical) piece of evidence with the lecture's interpretation of CAPM failures (s.71) is correct?
+      choices:
+        - 'The fund''s value stocks lose most in deep recessions, exactly when many investors also lose jobs or business income → poor model: market beta misses a systematic risk investors care about.'
+        - 'Investors systematically overpay for glamorous growth firms → data issues.'
+        - 'The CAPM alpha shrinks to about zero when beta is measured against a broader market proxy and allowed to vary over time → investor mistakes.'
+        - 'The strategy requires costly short positions in small, illiquid stocks that few investors can implement → poor model: missing risk factor.'
+      answer: 0
+      solution: |
+        - **Losses concentrated in recessions** are a systematic risk beyond market beta (investors care about "multiple dimensions of risk", s.74): **interpretation 2, poor model**. This pairing is correct.
+        - **Overpaying for glamour stocks** is a behavioral bias, so it belongs to **interpretation 1, investor mistakes**, not data issues.
+        - **Alpha that disappears with a better market proxy and time-varying betas** points to **interpretation 3, data issues**, not investor mistakes.
+        - **Costly implementation** is a **friction**, which the slide lists under **interpretation 1** (money left on the table because it is costly to collect), not a missing risk factor.
+  source: 'L13–14 s.71–74; L20 s.28 ("alpha or missing risk factor?")'
+  tags: [joint-test, fama-french, interpretation, alpha]
+
+- id: capm-evidence-factor-models-23
+  type: tf
+  difficulty: 2
+  prompt: |
+    True or false: The Arbitrage Pricing Theory (APT) of Stephen Ross tells us which risk factors to use; for example, it implies that size and book-to-market are the right factors to add to the market.
+  answer: false
+  solution: |
+    **False.** The APT, the general principle behind multifactor models (s.74), says only that there is *some* statistical factor model of returns under which every investment has zero alpha. It does **not** say what the right factors are. Fama and French chose size and B/M empirically, as **proxies** for whatever risks investors care about, because those characteristics predict returns. This is why other researchers propose other factors and the "best" multifactor model is still debated (s.78).
+  source: 'L13–14 s.74 (and s.81, optional)'
+  tags: [apt, fama-french]

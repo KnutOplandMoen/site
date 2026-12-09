@@ -6,7 +6,7 @@ minutes: 22
 ---
 
 ::: motivation
-A friend tells you about a fund that has returned about 11% a year for almost two decades. It has barely ever had a down month, and it has almost no correlation with the stock market. Its manager is a respected former chairman of NASDAQ, and the fund is hard to get into. Would you invest? Thousands of sophisticated investors did, and lost billions: the fund was Fairfield Sentry, and the manager was Bernard Madoff. The CAPM's core message, **no return without risk**, gives you the tools to see that this was too good to be true. The same message tells you what to think of TV stock tips and of managers with great track records.
+A friend tells you about a fund that has returned about 11% a year for almost two decades. It has barely ever had a down month, and it has almost no correlation with the stock market. Would you invest? Thousands of sophisticated investors did, and lost billions: the fund was Fairfield Sentry, and the manager was Bernard Madoff. The CAPM's core message, **no return without risk**, gives you the tools to see that this was too good to be true. The same message tells you what to think of TV stock tips and of managers with great track records.
 :::
 
 ## Success 2: "no return without risk" — the Fairfield Sentry case
@@ -45,7 +45,7 @@ Use the long-run U.S. data the course uses ("Recall" table, annualized since 192
 
 ## Success 3: Jim Cramer's *Mad Money*
 
-Jim Cramer hosts CNBC's *Mad Money*, a show with energetic buy/sell recommendations. Do his picks have alpha? Engelberg, Sasseville and Williams (*Management Science*, 2012) designed a clean test (L13–14 s.58–59). They buy each recommended stock at the market close at 4 pm, *before* the 6 pm show airs, and hold it for \(h\) = 50, 100, 150, 200 or 250 trading days. Then they run the CAPM regression
+Jim Cramer hosts CNBC's *Mad Money*, a show with energetic buy/sell recommendations. Do his picks have alpha? Engelberg, Sasseville and Williams (*Management Science*, 2012) designed a clean test (L13–14 s.58–59). They buy each recommended stock at the market close at 4 pm, *before* the 6 pm show airs, and hold it for \(h\) = 50, 100, 150, 200 or 250 days. Then they run the CAPM regression
 
 \[ r_{t+h} - r_{f,t} = \alpha + \beta\,(r_{m,t+h} - r_{f,t}) + \varepsilon_{t+h}. \]
 
@@ -62,7 +62,7 @@ Results for July 2005 – February 2009 (standard errors in brackets):
 **How to read it.** Every alpha is tiny compared with its standard error (for example, 0.104 vs. 3.882), so the alphas are **statistically indistinguishable from zero**. The betas are close to **1**, and at longer horizons the \(R^2\) approaches 0.9. A portfolio of Cramer's picks behaves like the market with some noise added, so "you might as well just buy the S&P 500!" Later evidence is worse. Hartley and Olson (2018), using his picks since 2001, find an alpha of about **−2.4% a year**, with beta still about 1.
 
 ::: note Reading a standard error
-The course does not require formal t-tests. A useful rule of thumb: an estimate within about two standard errors of zero is "indistinguishable from zero". Alpha of 0.990 with SE 1.729 is well within that range. Beta of 1.004 with SE 0.023 is very precisely estimated and very close to 1.
+The course does not require formal t-tests. All you need is to compare an estimate with its standard error, as the lecture does: an alpha of 0.990 with a standard error of 1.729 is smaller than its own uncertainty, so it is "indistinguishable from zero". A beta of 1.004 with a standard error of 0.023 is very precisely estimated and very close to 1. (Beyond the course: statisticians often use "more than about two standard errors from zero" as the cut-off for "significant".)
 :::
 
 <div data-q="capm-evidence-no-free-lunch-07"></div>
@@ -109,12 +109,18 @@ Goyal and Wahal (2008) studied **8,755 hiring decisions by 3,400 pension-plan sp
 Before being hired, managers beat their benchmarks by about **3.5% a year**. After being hired, they earn about **0.6%**, roughly what the average manager earns (0.64%, value-weighted). Fees of about 0.5–0.7% a year eat almost all of that. **Past alpha is not predictive of future alpha.** This is consistent with [Carhart's mutual-fund evidence](/ch/capm-evidence/evaluating-managers/) that winners revert to the mean.
 
 ::: intuition Why alpha disappears: Berk and Green (2004)
-Even a genuinely skilled manager's alpha may not last. Investors chase returns, so a successful fund attracts **inflows** and grows. With **diseconomies of scale** (large trades move prices, good ideas are limited), a bigger fund earns a lower alpha. Flows keep coming until the expected alpha investors receive is about zero. The *manager* captures the value of her skill through fees on a larger fund. The *investors* get no free lunch.
+The lecture gives one reason (s.63). Success **increases fund size**: investors chase returns, so a fund with a good record attracts **inflows** and grows. With **diseconomies of scale** (large trades move prices, good ideas are limited), a bigger fund finds it harder to earn alpha, so "you would expect alpha to go away". Note that this works even if the manager is genuinely skilled: past alpha fails to predict future alpha because the fund's size changes, not because the skill was fake.
+:::
+
+::: note Beyond the course
+In Berk and Green's full model, flows continue until investors' expected alpha net of fees is about zero, and the skilled manager collects the value of her skill as fees on a larger fund. This equilibrium detail is not on the slide and is not tested here.
 :::
 
 Two other reasons past alpha misleads: **luck** (with thousands of managers, some will have great track records purely by chance) and **noise** (alphas are estimated with large standard errors, as the Cramer table shows).
 
 <div data-q="capm-evidence-no-free-lunch-13"></div>
+
+<div data-q="capm-evidence-no-free-lunch-14"></div>
 
 ## Why this matters beyond investing
 

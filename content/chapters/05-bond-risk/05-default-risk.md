@@ -57,6 +57,8 @@ spread pays for the 5% chance of losing everything.
 
 <div data-q="bond-risk-default-risk-02"></div>
 
+<div data-q="bond-risk-default-risk-20"></div>
+
 You can also run the formula backwards. If the market price is known, the **implied** default probability is
 \(1 - p = 1 - P(1+r)\). For example, a 1-year zero promising $1,000 that trades at $900 when \(r = 5\%\) implies
 \(p = 900 \times 1.05/1{,}000 = 0.945\), so the market prices in a 5.5% default probability.

@@ -6,12 +6,12 @@ minutes: 25
 ---
 
 ::: motivation
-A robo-advisor such as Betterment (L11 s.93) asks a cautious retiree and an aggressive 25-year-old the same questions about risk tolerance. Then it gives them **the same optimized mix of risky funds**. The only difference is how much of it each holds versus safe bonds. Is that lazy, or optimal? This section shows it is optimal. With a risk-free asset, the best risky portfolio is the same for everyone: the **tangency portfolio**. Risk preferences only decide how much of it to hold. This result, together with "everyone agrees", is the bridge to the [CAPM](/ch/capm/).
+The robo-advisor Betterment advertises that its optimized portfolios beat a naive mix of the S&P 500 and a bond index (AGG) at every level of risk (L11 s.93): its frontier sits above the naive one. Why can optimization do that? And does each client, from a cautious retiree to an aggressive 25-year-old, need a different risky portfolio? This section gives the theory. Once investors can borrow and lend at the risk-free rate, the best risky portfolio is the same for everyone: the **tangency portfolio**, the one with the highest reward per unit of risk. Risk preferences only decide how much of it to hold versus the risk-free asset. This result is called **two-fund separation** (it is the theory; real robo-advisors also change the stock–bond split, and bonds are risky). Together with "everyone agrees", it is the bridge to the [CAPM](/ch/capm/).
 :::
 
 ## Step 1: any risky portfolio plus T-bills gives a straight line
 
-From [section 2](/ch/portfolios/shorting-riskfree/): if you put \(w\) in a risky portfolio \(P\) and \(1-w\) in the risk-free asset, the combinations lie on a straight line from \(r_f\) through \(P\). This line is called a **capital allocation line (CAL)**:
+From [section 2](/ch/portfolios/shorting-riskfree/): if you put \(w\) in a risky portfolio \(P\) and \(1-w\) in the risk-free asset, the combinations lie on a straight line from \(r_f\) through \(P\). This line is often called a **capital allocation line (CAL)**. That is a standard textbook name; the slides just say "line from \(r_f\)" and reserve a name only for the best such line, the CML:
 
 \[ E[r] = r_f + \frac{E[r_P] - r_f}{\sigma_P}\,\sigma . \]
 

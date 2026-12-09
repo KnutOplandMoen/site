@@ -23,6 +23,8 @@
 | Equity = PV(FCF) + TV PV + cash after financing; stake = \(\alpha \times\) equity | Case Q1 (WACC 16%) |
 | Dividend: \(D/r\) (perpetuity) or \(\frac{D}{r}\left[1-(1+r)^{-T}\right]\) (annuity) | Upper bounds if non-cumulative; \(D = 4\% \times 4.595\)M |
 | Preferred in a sale: \(\max\{\min(V, P),\ \alpha V\}\) | Converts iff \(V > P/\alpha\) = post-money |
+| Participating, capped at \(2P\): \(\max\{\min[P + \alpha(V-P),\ 2P],\ \alpha V\}\) | Cap binds from \(V = P + P/\alpha\); converts iff \(V > 2P/\alpha\) |
+| Effective pre-money = existing shares × price per share | Excludes the new option pool (Strava: \$6.25M vs headline \$7.13M) |
 | LTV \(= m\,\dfrac{1+r}{r + (1-\rho)} - \text{CAC}\) (first margin at \(t=0\)) | Discounted lifetime value; renewal \(\rho\) acts as \(g = \rho - 1\) |
 
 ### Buffett / Media General: WACC, ratings, loan, warrants

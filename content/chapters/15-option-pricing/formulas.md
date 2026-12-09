@@ -46,15 +46,15 @@ Hedge is dynamic and self-financing (up move: borrow \$11.36 more, buy 0.15 shar
 | \(P = C + Ke^{-rT} - S\) | European put via parity |
 
 Units: \(T\) in years (days/365), \(r\) continuously compounded, \(\sigma\) annual, all as decimals. \(N(\cdot)\) is given on the exam.
-Comparative statics (call): ↑\(S\), ↓\(K\), ↑\(T\), ↑\(\sigma\), ↑\(r\). Put: ↓\(S\), ↑\(K\), ↑\(\sigma\), ↓\(r\). Both calls and puts ↑ with \(\sigma\).
+Comparative statics (call): ↑\(S\), ↓\(K\), ↑\(T\), ↑\(\sigma\); also ↑\(r\) (not on the slides; Intel at \(r = 0\): \$12.50 vs \$13.64). Both calls and puts ↑ with \(\sigma\) (put in \(S\), \(K\), \(r\): beyond the slides).
 Microsoft (L18 s.45): \(S = 424.82\), \(K = 440\), \(T = 32/365\), \(\sigma = 39.95\%\), \(r = 3.67\%\) ⇒ \(x = -0.2105\), \(C = 14.21\).
 
 ### Implied volatility
 
 | Concept | Meaning |
 |---|---|
-| Implied volatility | the \(\sigma\) at which Black-Scholes = market price (unique: price ↑ in \(\sigma\)) |
-| VIX | implied volatility of one-month S&P 500 options (annualized %); monthly s.d. ≈ VIX\(/\sqrt{12}\) |
+| Implied volatility | the \(\sigma\) at which Black-Scholes = market price (unique: price ↑ in \(\sigma\)); market price above the model price at \(\sigma_0\) ⇔ implied vol above \(\sigma_0\) |
+| VIX | implied volatility of one-month S&P 500 options (annualized %); the "fear gauge", forward-looking |
 | Smile / skew | since 1987 implied vol is higher for low strikes (OTM puts expensive); under Black-Scholes it would be flat |
 
 ### Real options
@@ -64,5 +64,5 @@ Microsoft (L18 s.45): \(S = 424.82\), \(K = 440\), \(T = 32/365\), \(\sigma = 39
 | Wait / follow-on (expand) | call on project value; strike = investment cost |
 | Abandon | put on project value; strike = salvage value |
 | Vary output / production methods | combination of options |
-| Value with flexibility | static NPV + option value \(\ge\) static NPV; ↑ with uncertainty |
+| Value with flexibility | add-on options (expand, abandon): static NPV + option value \(\ge\) static NPV; option to wait: the call value itself is the value of the opportunity (compare with NPV of investing now); ↑ with uncertainty |
 | Equity / risky debt | equity = call on assets with strike = debt face value; risky debt = safe bond − put |

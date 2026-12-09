@@ -82,7 +82,7 @@
       answer: 1
       solution: |
         "No return without risk… so assume that high returns are alpha at your own risk!" A Sharpe ratio about 8× the market's with \(\beta \approx 0\) is the Fairfield/Madoff pattern. The plausible explanations are hidden risks, illiquid or mis-marked assets, or fraud, and all of them call for verification.
-        The CAPM applies to every asset, including low-beta ones, so option 3 is wrong. A low \(R^2\) (option 4) only says that most of the risk is idiosyncratic. It does not make an implausibly high alpha more credible.
+        The CAPM applies to every asset, including low-beta ones, so "the CAPM does not apply to it" is wrong. A low \(R^2\) only says that most of the risk is idiosyncratic. It does not make an implausibly high alpha more credible.
   source: 'Variant of L13–14 s.53 (Fairfield Sentry)'
   tags: [madoff, sharpe, alpha]
 
@@ -115,7 +115,7 @@
   answer: 1
   solution: |
     The alpha is tiny relative to its standard error (−0.163 vs 1.902), so it is **statistically zero**. The beta of 1.004 is precisely estimated and essentially 1. The \(R^2\) of 0.88 says that most of the variation is market-driven. Conclusion: "might as well just buy the S&P!"
-    Option 1 treats noise as a significant finding. Option 3: 1.004 is not meaningfully above 1. Option 4: an \(R^2\) of 0.88 is high, and no regression on real data has \(R^2 = 1\).
+    "Significantly underperform" treats noise as a significant finding. "Much riskier than the market" fails because 1.004 is not meaningfully above 1. "Uninformative because \(R^2\) is below 1" fails because an \(R^2\) of 0.88 is high, and no regression on real data has \(R^2 = 1\).
   source: 'L13–14 s.59'
   tags: [cramer, regression]
 
@@ -144,7 +144,7 @@
 
 - id: capm-evidence-no-free-lunch-09
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     You hold 60% in SPY (beta 1.0) and 40% in an inverse ETF whose beta is −0.95. What is the portfolio beta? Answer to two decimals.
   answer: 0.22
@@ -226,7 +226,7 @@
         - 'Fees rise after hiring, which lowers gross returns.'
       answer: 1
       solution: |
-        Berk–Green: flows chase past returns, so the fund grows, and size makes alpha harder to earn (diseconomies of scale). Alpha is competed away until investors earn about zero. The numbers above are **gross** of fees, so fees cannot explain the drop in gross returns (option 4). The other options are not the lecture's argument.
+        Berk–Green: flows chase past returns, so the fund grows, and size makes alpha harder to earn (diseconomies of scale). Alpha is competed away until investors earn about zero. The numbers above are **gross** of fees, so rising fees cannot explain the drop in gross returns. Lazy managers and wrong benchmarks are not the lecture's argument.
   source: 'L13–14 s.63'
   tags: [persistence, berk-green]
 
@@ -242,20 +242,15 @@
   tags: [persistence]
 
 - id: capm-evidence-no-free-lunch-14
-  type: mcq
+  type: tf
   difficulty: 2
   prompt: |
-    A manager truly has stock-picking skill. According to Berk and Green's argument, who ends up capturing the value of that skill in equilibrium?
-  choices:
-    - 'The fund''s investors, through a persistently positive net alpha.'
-    - 'The manager, through fees on a fund that has grown until investors'' expected net alpha is about zero.'
-    - 'Nobody: skill does not exist.'
-    - 'The market index, through higher prices.'
-  answer: 1
+    True or false: The Berk and Green (2004) explanation in the lecture says that past alpha does not persist because successful managers never had any skill: their good track records were pure luck.
+  answer: false
   solution: |
-    Inflows enlarge the fund until diseconomies of scale push the investors' alpha to about zero. The manager's skill is real, but it shows up as **fee revenue on a larger fund**, not as a free lunch for investors. This explains why skill and zero investor alpha can coexist. The argument does *not* say skill doesn't exist.
+    **False.** The mechanism on s.63 works even if the manager is genuinely skilled. Success attracts **inflows** (flows chase returns), so the fund grows, and with **diseconomies of scale** a larger fund earns a lower alpha: "you would expect alpha to go away". Luck and estimation noise are *separate* reasons why past alpha misleads.
   source: 'L13–14 s.63'
-  tags: [berk-green]
+  tags: [berk-green, persistence]
 
 - id: capm-evidence-no-free-lunch-15
   type: open
@@ -282,8 +277,8 @@
     - 'Returns above the S&P 500''s in some individual years.'
   answer: [0, 1, 2]
   solution: |
-    Options 1–3 each say the same thing: a large return with almost no risk, i.e. a huge free lunch, far above what any stock–T-bill combination achieved.
-    Beating the S&P 500 in *some* years (option 4) is unremarkable: many funds do so by luck or by taking more risk. It is not a red flag by itself.
+    The Sharpe ratio, the tiny beta and the smooth, low-volatility NAV each say the same thing: a large return with almost no risk, i.e. a huge free lunch, far above what any stock–T-bill combination achieved.
+    Beating the S&P 500 in *some* years is unremarkable: many funds do so by luck or by taking more risk. It is not a red flag by itself.
   source: 'L13–14 s.53–56'
   tags: [madoff]
 
@@ -338,3 +333,99 @@
     Market-neutral means the dollar betas cancel: \(600 \times 1 + X \times (-1.2) = 0 \Rightarrow X = 600/1.2 = 500\), i.e. $500,000.
     Check with weights: total $1,100k, so \(w_{SPY} = 54.5\%\) and \(\beta_p = 0.545 \times 1 + 0.455 \times (-1.2) = 0\).
   tags: [portfolio-beta]
+
+- id: capm-evidence-no-free-lunch-21
+  type: group
+  prompt: |
+    You hold $540,000 in SPY (beta 1, alpha 0; ignore its tiny fee). You believe a TV pundit's picks have \(\beta = 1.2\) and \(\alpha = -2.4\%\) a year, and you want to bet against them **without** taking extra market risk. An inverse ETF delivers exactly the opposite of the picks' excess return, so before its fee it has \(\beta = -1.2\) and \(\alpha = +2.4\%\). The ETF charges a fee of 0.95% a year. The risk-free rate is 4% and the market risk premium is 6%. You add the ETF position with new money (you do not sell any SPY).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much must you invest in the inverse ETF to make your total position exactly market-neutral? Answer in thousands of dollars.'
+      answer: 450
+      unit: '$ thousands'
+      tol: '0.5%'
+      solution: |
+        Dollar betas must cancel: \(540 \times 1 + X \times (-1.2) = 0 \Rightarrow X = 540/1.2 = 450\), i.e. $450,000. The total position is $990,000.
+    - type: numeric
+      difficulty: 3
+      prompt: 'Ignoring the ETF''s fee, what is the expected dollar return of the total position over one year? Answer in thousands of dollars.'
+      answer: 50.4
+      unit: '$ thousands'
+      tol: '0.5%'
+      solution: |
+        With \(\beta_p = 0\) the position is expected to earn \(r_f\) on every dollar plus the alpha of each piece:
+        \[ 990 \times 4\% + 540 \times 0 + 450 \times 2.4\% = 39.6 + 10.8 = 50.4, \]
+        i.e. $50,400.
+        The market premium contributes nothing, because the $540k of positive market exposure is exactly offset by the ETF's $450k \(\times\) (−1.2).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Including the ETF''s 0.95% fee, what is the expected dollar return over one year? Answer in thousands of dollars, to two decimals.'
+      answer: 46.13
+      unit: '$ thousands'
+      tol: '0.5%'
+      solution: |
+        The fee is charged only on the ETF position: \(450 \times 0.95\% = 4.275\). Expected return \(= 50.4 - 4.275 = 46.125 \approx 46.13\) thousand dollars.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        More generally, how negative must the picks' alpha be (in % a year) for this hedged position, after the ETF's fee, to be expected to earn **more** than simply putting the whole $990,000 in T-bills? Give the break-even alpha of the picks in percent (a negative number).
+      answer: -0.95
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Relative to T-bills, the only extra expected return comes from the ETF: \(450 \times (-\alpha_{\text{picks}} - 0.95\%)\). SPY has zero alpha and the betas cancel.
+        This is positive only if \(-\alpha_{\text{picks}} > 0.95\%\), i.e. \(\alpha_{\text{picks}} < -0.95\%\). The pundit has to be bad by more than the ETF's fee, and if his picks have zero alpha (as in the 2005–2009 regressions) the hedged trade loses the fee.
+  source: 'Extends L13–14 s.62 (inverse-Cramer ETF) with Hartley–Olson alpha (s.60)'
+  tags: [portfolio-beta, alpha, cramer, fees]
+
+- id: capm-evidence-no-free-lunch-22
+  type: group
+  prompt: |
+    Screening with the Sharpe ratio. Assume the CAPM holds for every asset that has zero alpha. The market's long-run expected excess return is 8.4% and its volatility 19.7% (Sharpe ratio about 0.43). Recall that an asset's variance is \(\sigma_i^2 = \beta_i^2\sigma_m^2 + \sigma_\varepsilon^2\), so \(\sigma_i \ge |\beta_i|\,\sigma_m\).
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        What is the **highest** Sharpe ratio that a zero-alpha asset with \(\beta = 0.06\) can have? Answer to two decimals.
+      answer: 0.43
+      tol: 0.005
+      solution: |
+        A zero-alpha asset has expected excess return \(0.06 \times 8.4\% = 0.504\%\). Its volatility is at least \(0.06 \times 19.7\% = 1.182\%\) (no idiosyncratic risk at all). So
+        \[ SR \le \frac{0.504}{1.182} = 0.43, \]
+        exactly the market's Sharpe ratio. Any idiosyncratic risk only lowers it.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        True or false: Under these assumptions, any asset or fund with a positive beta whose Sharpe ratio is well above the market's must have a positive alpha, whatever its beta.
+      answer: true
+      solution: |
+        **True.** Write \(SR = (\alpha + \beta\,\text{MRP})/\sigma\) with \(\sigma \ge \beta\sigma_m\). If \(\alpha \le 0\), then \(SR \le \beta\,\text{MRP}/(\beta\sigma_m) = \text{MRP}/\sigma_m = SR_m\). So a Sharpe ratio above the market's is possible **only** with positive alpha. This is the CAPM's "the market is the tangency portfolio" in screening form, and it is why Fairfield's Sharpe ratio of 2.55 alone signalled a huge claimed alpha.
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        A fund reports a Sharpe ratio of 2.55, a volatility of 2.6% and a beta of 0.06. What CAPM alpha is it implicitly claiming? Answer in percent, to two decimals.
+      answer: 6.13
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Excess return \(= 2.55 \times 2.6\% = 6.63\%\). CAPM premium \(= 0.06 \times 8.4\% = 0.504\%\).
+        \(\alpha = 6.63\% - 0.504\% = 6.13\%\) a year, nearly riskless. That is the Fairfield/Madoff profile.
+  source: 'L13–14 s.53 (market Sharpe ratio, Fairfield statistics); variance decomposition from Session 13'
+  tags: [sharpe, alpha, madoff]
+
+- id: capm-evidence-no-free-lunch-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A TV pundit's picks have \(\beta = 1.2\) and \(\alpha = -2.4\%\) a year. An inverse ETF delivers exactly the opposite of the picks' excess return (ignore fees). You copy the lecture's idea and put **50% in SPY and 50% in the inverse ETF**. With \(r_f = 4\%\) and a market risk premium of 6%, what is the portfolio's expected return? Answer in percent.
+  answer: 4.6
+  unit: '%'
+  tol: 0.02
+  solution: |
+    The inverse ETF has \(\beta = -1.2\) and \(\alpha = +2.4\%\). The 50/50 portfolio is **not** market-neutral here:
+    \[ \beta_p = 0.5 \times 1 + 0.5 \times (-1.2) = -0.1, \qquad \alpha_p = 0.5 \times 0 + 0.5 \times 2.4\% = 1.2\%. \]
+    \[ E[r_p] = 4\% + (-0.1) \times 6\% + 1.2\% = 4\% - 0.6\% + 1.2\% = 4.6\%. \]
+    The 50/50 rule from s.62 works only when the picks' beta is exactly 1. With \(\beta = 1.2\) the portfolio is slightly **short** the market and gives up 0.6% of expected return for that.
+  source: 'Variant of L13–14 s.62'
+  tags: [portfolio-beta, cramer, alpha]

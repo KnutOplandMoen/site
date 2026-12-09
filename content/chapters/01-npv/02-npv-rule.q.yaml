@@ -31,7 +31,7 @@
   type: numeric
   difficulty: 2
   prompt: |
-    Same as before but for Strategy B at **8%**: −$200M at \(t=0\), −$200M at \(t=1\), +$300M at \(t=2\) and \(t=3\).
+    The lecture's AI example again, now for Strategy B at **8%**: −$200M at \(t=0\), −$200M at \(t=1\), +$300M at \(t=2\) and \(t=3\).
     What is the NPV of Strategy B? (in $ millions, 2 decimals)
   answer: 110.17
   unit: '$M'

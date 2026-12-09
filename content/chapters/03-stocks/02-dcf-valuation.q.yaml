@@ -13,14 +13,18 @@
       tol: '0.5%'
       solution: |
         \[ \text{Equity} = EV + \text{excess cash} - \text{debt} = 500 + 60 - 180 = \$380\text{M} \]
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What is the DCF value per share? Answer in dollars.'
-      answer: 19
-      unit: '$'
-      tol: 0.02
+      prompt: 'What is the DCF value per share?'
+      choices:
+        - '$19.00'
+        - '$25.00'
+        - '$28.00'
+        - '$16.00'
+      answer: 0
       solution: |
-        \(380 / 20 = \$19.00\) per share.
+        \(380 / 20 = \$19.00\) per share. $25.00 is EV per share (it ignores cash and debt). $28.00 adds the cash but
+        forgets the debt, and $16.00 subtracts the debt but forgets the cash.
     - type: mcq
       difficulty: 2
       prompt: 'Kestrel''s shares trade at $25. Which statement is the best interpretation?'
@@ -32,8 +36,9 @@
       answer: 1
       solution: |
         Market cap = 20M × $25 = **$500M**, and it must be compared with the DCF **equity** value of $380M, not with
-        EV. The first choice makes exactly that mistake: the match with EV is a coincidence that means nothing.
-        The last choice gets the rule backwards. The gap of $120M means the market's forecast or discount rate
+        EV. Reading "20 × $25 = $500M equals the EV" as agreement makes exactly that mistake: the match with EV is a
+        coincidence that means nothing. Saying that market cap should be compared with EV gets the rule backwards.
+        "Cheap because $25 is below EV per share plus cash" mixes up the same two values. The gap of $120M means the market's forecast or discount rate
         differs from yours, or the stock is mispriced. A DCF makes you ask which.
   source: 'Like L4 s.32 (four-step DCF process)'
   tags: [ev-bridge, market-cap]
@@ -146,33 +151,43 @@
   tags: [ev-bridge, debt, cash]
 
 - id: stocks-dcf-valuation-07
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A firm's free cash flow in year 5 is $40M. From then on it grows 3% per year forever, and the discount rate is
-    9%. What is the terminal value at the end of year 5? Answer in $ millions.
-  answer: 686.67
-  unit: '$M'
-  tol: '0.3%'
+    9%. What is the terminal value at the end of year 5?
+  choices:
+    - '$686.67M'
+    - '$666.67M'
+    - '$446.29M'
+    - '$457.78M'
+  answer: 0
   solution: |
     \[ TV_5 = \frac{FCF_6}{r - g} = \frac{40 \times 1.03}{0.09 - 0.03} = \frac{41.2}{0.06} = \$686.67\text{M} \]
-    Using \(FCF_5\) instead of \(FCF_6\) would give 666.67, the most common timing mistake.
+    $666.67M uses \(FCF_5\) instead of \(FCF_6\), the most common timing mistake. $446.29M discounts the TV back to
+    today, but the question asks for its value **at** the end of year 5. $457.78M divides by \(r\) and ignores the
+    growth.
   source: 'L8 s.10 (terminal value)'
   tags: [terminal-value]
 
 - id: stocks-dcf-valuation-08
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     Following the Tesla method, CapEx is "backed out" from the forecast path of fixed assets. A firm's fixed assets
     are $200M at the end of year 1 and are forecast at $230M at the end of year 2. Depreciation in year 2 is $25M.
-    What is CapEx in year 2? Answer in $ millions.
-  answer: 55
-  unit: '$M'
-  tol: '0.5%'
+    What is CapEx in year 2?
+  choices:
+    - '$55M'
+    - '$30M'
+    - '$5M'
+    - '$25M'
+  answer: 0
   solution: |
     \[ CapEx_2 = FA_2 - FA_1 + Dep_2 = 230 - 200 + 25 = \$55\text{M} \]
-    The firm must replace the $25M of capital that wore out **and** fund $30M of net growth in fixed assets.
+    The firm must replace the $25M of capital that wore out **and** fund $30M of net growth in fixed assets. $30M
+    forgets the replacement of worn-out capital, $5M subtracts depreciation instead of adding it, and $25M covers
+    only the replacement.
   source: 'L4 s.38 (CapEx rule)'
   tags: [capex, fcf, tesla]
 
@@ -279,17 +294,21 @@
   tags: [tesla, terminal-value, steady-state]
 
 - id: stocks-dcf-valuation-13
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     Tesla's market cap was about $1.14 trillion, with $44.1B of cash and $14.7B of debt. What **enterprise value**
-    is the market implicitly assigning to Tesla's operations? Answer in $ billions.
-  answer: 1110.6
-  unit: '$B'
-  tol: '0.3%'
+    is the market implicitly assigning to Tesla's operations?
+  choices:
+    - '$1,110.6B'
+    - '$1,169.4B'
+    - '$1,140.0B'
+    - '$1,081.2B'
+  answer: 0
   solution: |
     Reverse the bridge: \(EV = \text{Equity} - \text{Cash} + \text{Debt} = 1{,}140 - 44.1 + 14.7 = \$1{,}110.6\text{B}\),
-    about 9.3 times the Scenario 1 DCF EV of $118.8B.
+    about 9.3 times the Scenario 1 DCF EV of $118.8B. $1,169.4B runs the bridge in the wrong direction (adds cash,
+    subtracts debt). $1,140.0B treats market cap as EV. $1,081.2B subtracts both cash and debt.
   source: 'L4 s.37, s.39'
   tags: [tesla, ev-bridge]
 
@@ -406,3 +425,83 @@
     unchanged at $20. The bridge tracks who holds the claims on the same operations.
   source: 'Original; L4 s.28, s.37 (equity = EV + cash − debt)'
   tags: [ev-bridge, debt, dividends]
+
+- id: stocks-dcf-valuation-20
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An analyst values a regional food-delivery firm by assuming that its current 25% operating margin will last
+    forever, even though two well-funded rivals have just entered its cities with lower prices. Which of the
+    lecture's key issues in estimating NPV does this forecast most directly ignore?
+  choices:
+    - 'Competitive response'
+    - 'Capital rationing (limits to the scale of the firm)'
+    - 'The terminal-value timing convention'
+    - 'The distinction between excess cash and operating cash'
+  answer: 0
+  solution: |
+    The rivals' entry will likely push prices and margins down. Cash-flow forecasts should include how
+    competitors respond (L4 s.41), so a 25% margin forever is not believable here. Capital rationing asks whether
+    there is a limit to how big the firm can become, which the scenario does not raise. Terminal-value timing and
+    excess cash are mechanics of the DCF, not the "key issues" behind the cash-flow forecast.
+  source: 'L4 s.41 (key issues in estimating NPV)'
+  tags: [npv-issues, competitive-response]
+
+- id: stocks-dcf-valuation-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A firm whose high margins come from being first to market with a popular product should keep those margins
+    in the cash flow behind its terminal value. The only requirement for a valid terminal value is a growth rate
+    below \(r\)."**
+  answer: false
+  solution: |
+    False. \(g < r\) is a mathematical requirement, not a reason to believe the cash flows. Being first to market
+    ("right place at the right time") is a **short-run** competitive advantage: rivals will enter and compete the
+    margins down. Only **long-run** advantages (patents, technology, economies of scale) can justify above-normal
+    cash flows forever (L4 s.41). Since the terminal value is usually most of the value, this mistake can inflate
+    the valuation enormously.
+  source: 'L4 s.41 (source of positive NPV)'
+  tags: [npv-issues, terminal-value]
+
+- id: stocks-dcf-valuation-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    An analyst bases the terminal value on the last forecast year's free cash flow: \(TV_5 = FCF_5(1+g)/(r-g)\). In
+    year 5 the firm is finishing a new plant, so its CapEx that year is twice its normal steady-state level.
+    **"This choice biases the DCF value upward."**
+  answer: false
+  solution: |
+    False, it biases the value **downward**. Unusually high CapEx makes \(FCF_5\) temporarily **low**, and the
+    terminal value repeats that depressed cash flow (growing) forever. The terminal value must be based on a
+    **steady-state** year with normal investment. Tesla's Scenario 1 is the mirror image: investment is unusually
+    low until 2031, so basing the TV on 2031 would overstate it, which is why the lecture uses 2032.
+  source: 'L4 s.38–39 (steady state for the terminal value)'
+  tags: [terminal-value, steady-state]
+
+- id: stocks-dcf-valuation-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Use the lecture's timing for Tesla's Scenario 1 (2026 is \(t = 0\), so 2031 is \(t = 5\)) and its free cash flows
+    ($ millions): 1,760 (2026), 3,075 (2027), 4,917 (2028), 7,443 (2029), 10,848 (2030) and 15,380 (2031). Keep the
+    2032 FCF at 7,059 and \(r = 10\%\), but treat the perpetual growth rate after 2031 as unknown, so that
+    \(TV_{2031} = 7{,}059/(r - g)\). Tesla's market cap is $1,140B, it has $44.1B of cash (all excess) and $14.7B of
+    debt, and it has 3.7B shares. What perpetual growth rate makes the DCF enterprise value equal to the value the
+    market assigns to Tesla's operations? Answer in percent (two decimals).
+  answer: 9.59
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Market EV \(= 1{,}140{,}000 - 44{,}100 + 14{,}700 = 1{,}110{,}600\) ($M).
+    PV of the 2026–2031 FCFs with the slide's timing:
+    \[ 1{,}760 + \frac{3{,}075}{1.1} + \frac{4{,}917}{1.1^2} + \frac{7{,}443}{1.1^3} + \frac{10{,}848}{1.1^4} + \frac{15{,}380}{1.1^5} = 31{,}170 \]
+    So the terminal value must be worth \(1{,}110{,}600 - 31{,}170 = 1{,}079{,}430\) today, i.e.
+    \(TV_{2031} = 1{,}079{,}430 \times 1.1^5 = 1{,}738{,}432\) at the end of 2031. Then
+    \[ \frac{7{,}059}{0.10 - g} = 1{,}738{,}432 \Rightarrow 0.10 - g = 0.00406 \Rightarrow g = 9.59\% \]
+    The market price requires Tesla's cash flows to grow at almost the discount rate **forever**, which is not
+    believable. A more plausible reading is that the market expects much **larger** cash flows (margins, scale,
+    other businesses) than Scenario 1. The share count is not needed.
+  source: 'Original; L4 s.39 (reverse-engineering the market value)'
+  tags: [tesla, implied-growth, ev-bridge, distractor-data]

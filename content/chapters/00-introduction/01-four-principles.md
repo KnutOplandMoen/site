@@ -52,9 +52,9 @@ next chapter ([Time value of money](/ch/npv/time-value/)):
 
 ::: pitfall Time value is not the same as inflation
 Even with **zero inflation**, $100 in year 2 is worth less than $100 in year 1 whenever \(r > 0\). You could invest
-the earlier $100 and earn interest for a year. A past midterm T/F (Spring 2025 Q1a) asked exactly this: "if inflation
-is zero, a project paying $100 in year 1 and one paying $100 in year 2 have the same NPV". **False.** It depends on the
-discount rate. Inflation is treated in [Real vs nominal](/ch/npv/real-nominal/).
+the earlier $100 and earn interest for a year. A past midterm T/F (Spring 2025 Q1a) asked, in essence, whether a
+project paying $100 in year 1 and one paying $100 in year 2 have the same NPV when inflation is zero. **False.** It
+depends on the discount rate. Inflation is treated in [Real vs nominal](/ch/npv/real-nominal/).
 :::
 
 ### Principle 3: investors are risk averse
@@ -66,9 +66,10 @@ Faced with a sure payoff and a risky payoff **with the same expected value**, a 
 In the lecture's lottery, B pays $2,000 or $0 with equal probability. Its expected value is
 \(0.5 \times \$2{,}000 + 0.5 \times \$0 = \$1{,}000\), exactly the sure amount in A. A risk-averse investor still picks A.
 
-The consequence is not that people refuse all risk. They **demand compensation** for bearing it. A risky asset must
-be priced *below* the present value of its expected payoff at the risk-free rate, so that it offers a higher expected
-return. That extra expected return is the **risk premium**. This is why the discount rate for risky cash flows is
+The consequence is not that people refuse all risk. They **demand compensation** for bearing it. A typical risky
+asset is therefore priced *below* the present value of its expected payoff at the risk-free rate, so that it offers a
+higher expected return. (Which risks earn a premium, and how large, is refined in the [CAPM](/ch/capm/) chapter, where
+some assets turn out to deserve little or even a negative premium.) That extra expected return is the **risk premium**. This is why the discount rate for risky cash flows is
 (L1 s.34):
 \[ \text{discount rate} = \text{risk-free rate} + \text{risk premium} \]
 Historically, U.S. short-term government debt has averaged about 3.3% per year and large stocks about 11.2% (L1 s.35).
@@ -135,6 +136,12 @@ lose anything and keep $5 today. Competition drives the price to $365.
 This is exactly how coupon bonds are priced from zero-coupon bonds in [Coupon bonds](/ch/bonds/coupon-bonds/).
 :::
 ::::
+
+The same argument works when the market quotes **interest rates** instead of prices of $1 claims. If you can borrow
+or lend risklessly for \(t\) years at \(r_t\) per year, a riskless $1 at date \(t\) costs \(1/(1+r_t)^t\) today.
+Borrowing that amount today is the same as selling a date-\(t\) claim, since you owe exactly $1 at date \(t\), and
+depositing it is the same as buying one. So "sell the expensive side, buy the cheap side" can always be carried out
+with loans and deposits.
 
 Value additivity is what lets us write the NPV of a stream as the sum of present values of its cash flows. It also
 gives the annuity formula as "perpetuity minus a perpetuity starting later"

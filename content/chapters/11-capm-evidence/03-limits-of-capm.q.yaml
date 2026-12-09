@@ -12,7 +12,7 @@
 
 - id: capm-evidence-limits-of-capm-02
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     The low-beta portfolio from the previous question (\(\beta = 0.55\), MRP = 6%) actually earned an average excess return of 7.0% a year. What is its CAPM alpha? Answer in percent.
   answer: 3.7
@@ -24,7 +24,7 @@
 
 - id: capm-evidence-limits-of-capm-03
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     A high-beta portfolio (\(\beta = 1.65\)) earned an average excess return of 9.2% a year. With an MRP of 6%, what is its CAPM alpha? Answer in percent.
   answer: -0.7
@@ -80,7 +80,7 @@
     - 'Beta-sorted portfolios all have the same beta.'
   answer: 1
   solution: |
-    A flatter line through the data starts **above** the SML at low betas and ends **below** it at high betas. Low-β portfolios earn more than the CAPM requires (\(\alpha > 0\)), high-β less (\(\alpha < 0\)). Option 1 describes a *steeper* line. Option 3 would shift the line up, not flatten it. Sorting on beta *creates* a spread in betas, so option 4 is wrong.
+    A flatter line through the data starts **above** the SML at low betas and ends **below** it at high betas. Low-β portfolios earn more than the CAPM requires (\(\alpha > 0\)), high-β less (\(\alpha < 0\)). "Low-beta negative, high-beta positive" describes a *steeper* line. "All portfolios have positive alphas" contradicts the flat-line picture, in which the high-beta portfolios fall *below* the SML. Sorting on beta *creates* a spread in betas, so "all have the same beta" is wrong.
   source: 'L13–14 s.66–67'
   tags: [flat-sml, alpha]
 
@@ -132,7 +132,7 @@
         - 'Under the CAPM it would earn even more than computed above.'
       answer: 1
       solution: |
-        The extra return comes from L's positive alpha, i.e. from the empirical failure of the CAPM (the flat SML), plus cheap, stable leverage. If the CAPM held, \(\alpha_L = 0\) and the levered portfolio would simply earn the market's 9% (option 4 is the reverse). Leverage does **not** change the Sharpe ratio of a portfolio combined with the risk-free asset (option 1). The levered beta is 1 by construction (option 3).
+        The extra return comes from L's positive alpha, i.e. from the empirical failure of the CAPM (the flat SML), plus cheap, stable leverage. If the CAPM held, \(\alpha_L = 0\) and the levered portfolio would simply earn the market's 9%, so "under the CAPM it would earn even more" is the reverse of the truth. Leverage at \(r_f\) does **not** change the Sharpe ratio of a portfolio combined with the risk-free asset, so "leverage always lowers the Sharpe ratio" is wrong. The levered beta is 1 by construction, so "its beta is too low" is wrong too.
   source: 'L13–14 s.64, s.67 ("Buffett: leverage + low-beta stocks")'
   tags: [buffett, leverage, flat-sml]
 
@@ -213,7 +213,7 @@
     - 'Berkshire had a very high beta, so the CAPM correctly predicted its high returns.'
   answer: [0, 1, 2]
   solution: |
-    The slide lists luck, "good but not perfect approximation", and the mechanism (leverage + low-beta stocks; "Buffett's Alpha"). Option 4 is wrong: Berkshire bought **low**-beta stocks and had similar or lower volatility. Its outperformance is not explained by a high beta.
+    The slide lists luck, "good but not perfect approximation", and the mechanism (leverage + low-beta stocks; "Buffett's Alpha"). "A very high beta" is wrong: Berkshire bought **low**-beta stocks and had similar or lower volatility. Its outperformance is not explained by a high beta.
   source: 'L13–14 s.64'
   tags: [buffett]
 
@@ -330,6 +330,110 @@
     - 'intercept 5% and slope 3.4%: the data match the CAPM'
   answer: 0
   solution: |
-    For **excess** returns, the CAPM line is \(\beta \times \text{MRP}\): it goes through the origin with slope MRP. A 5% intercept means zero-beta stocks earned a sizable premium, and a slope of about half the MRP means the line is too flat. Option 2 confuses the excess-return form with the raw-return form (intercept \(r_f\)) and also gets the slope wrong.
+    For **excess** returns, the CAPM line is \(\beta \times \text{MRP}\): it goes through the origin with slope MRP. A 5% intercept means zero-beta stocks earned a sizable premium, and a slope of about half the MRP means the line is too flat. "Intercept \(r_f\) and slope 0" confuses the excess-return form with the raw-return form (intercept \(r_f\)) and also gets the slope wrong.
   source: 'L13–14 s.67'
   tags: [flat-sml]
+
+- id: capm-evidence-limits-of-capm-22
+  type: group
+  prompt: |
+    The "frictions" caveat in numbers. The risk-free rate is 2% and the market risk premium is 6% (so the market is expected to earn 8%). A diversified low-beta portfolio L has \(\beta_L = 0.5\) and, extrapolating the flat-SML evidence, an expected return of 7.5% a year. You want a position with a beta of 1.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What percentage of your own capital must you invest in L to reach a beta of 1 (borrowing the rest)? Answer in percent.'
+      answer: 200
+      unit: '%'
+      tol: 0.5
+      solution: |
+        \(w \times 0.5 = 1 \Rightarrow w = 200\%\): invest twice your capital in L, borrowing an amount equal to 100% of your capital.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If you can borrow at the risk-free rate, what is the expected return of the levered position? Answer in percent.'
+      answer: 13
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(E[r] = 2 \times 7.5\% - 1 \times 2\% = 13\%\), or equivalently \(r_f + 2 \times (7.5\% - 2\%) = 13\%\). That beats the market's 8% at the same beta by 5 points (L's alpha of \(7.5 - 5 = 2.5\%\), doubled by the leverage).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Now suppose, like most individual investors, you can only borrow at 5%. What is the expected return of the levered position? Answer in percent.'
+      answer: 10
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(E[r] = 2 \times 7.5\% - 1 \times 5\% = 15\% - 5\% = 10\%\). The 3-point borrowing spread on 100% of your capital costs 3 points of return, so the edge over the market shrinks from 5 to 2 points.
+    - type: numeric
+      difficulty: 3
+      prompt: 'At what borrowing rate would the levered low-beta position expect exactly the market''s 8%? Answer in percent.'
+      answer: 7
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(2 \times 7.5\% - r_b = 8\% \Rightarrow r_b = 7\%\). Above that borrowing rate, simply buying the market is better. This is why the lecture's caveat about frictions matters: an alpha that requires cheap, stable leverage may not be available to everyone, which is one reason it can survive (interpretation 1, "frictions").
+  source: 'L13–14 s.64, s.67 (Buffett: leverage + low-beta stocks); s.49 (borrow at r_f); s.71 (frictions)'
+  tags: [leverage, flat-sml, frictions, buffett]
+
+- id: capm-evidence-limits-of-capm-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A regression of ten beta-sorted portfolios' average **excess** returns on their betas gives an intercept of 5% and a slope of 3.4% (as in the lecture's 1963–2024 data). The CAPM line in the same chart has intercept 0 and slope 7%.
+    At what beta does the empirical line cross the CAPM line, i.e. where is the fitted CAPM alpha zero? Answer to two decimals.
+  answer: 1.39
+  tol: 0.01
+  solution: |
+    Fitted alpha as a function of beta: \(\alpha(\beta) = (5\% + 3.4\%\,\beta) - 7\%\,\beta = 5\% - 3.6\%\,\beta\).
+    Setting it to zero: \(\beta = 5/3.6 = 1.39\).
+    Portfolios with \(\beta < 1.39\) plot above the SML (positive alphas), and those above 1.39 below it. At \(\beta = 0.6\) the fitted alpha is \(5 - 2.16 = +2.84\%\), and at \(\beta = 1.6\) it is \(5 - 5.76 = -0.76\%\).
+  source: 'L13–14 s.67 (approximate readings)'
+  tags: [flat-sml, alpha]
+
+- id: capm-evidence-limits-of-capm-24
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A hedge fund manager acts on the flat SML. Use the approximate s.67 numbers: the lowest-beta portfolio has \(\beta = 0.6\) and a CAPM alpha of +2.9% a year; the highest-beta portfolio has \(\beta = 1.6\) and an alpha of −1.8%.
+    Per $1 of capital, the fund buys $1 of the low-beta portfolio, **short-sells** just enough of the high-beta portfolio to make the position market-neutral, and keeps the short-sale proceeds in T-bills. What is the position's CAPM alpha? Answer in percent, to two decimals.
+  answer: 3.58
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Short amount \(x\): \(0.6 - 1.6x = 0 \Rightarrow x = 0.375\), i.e. short $0.375 of the high-beta portfolio.
+    Alphas add with the position weights, and shorting flips the sign:
+    \[ \alpha_p = 1 \times 2.9\% - 0.375 \times (-1.8\%) = 2.9\% + 0.675\% = 3.575\% \approx 3.58\%. \]
+    With \(\beta_p = 0\), the CAPM says the position should earn only about \(r_f\) on the capital. Historically it would have earned about 3.6 points more, which is the flat SML turned into a trading strategy. Whether that is a free lunch or compensation for a risk the CAPM misses is the question of the next section.
+  source: 'L13–14 s.67, s.69 ("If you were a hedge fund manager…"); long–short beta arithmetic from s.62'
+  tags: [flat-sml, portfolio-beta, alpha]
+
+- id: capm-evidence-limits-of-capm-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    True or false: In a chart of average **excess** returns against beta, if a straight line fitted through the beta-sorted portfolios lies above the SML at the lowest betas and below it at the highest betas, then that fitted line must have a positive intercept.
+  answer: true
+  solution: |
+    **True.** In excess-return form the SML is \(\text{MRP} \times \beta\), through the origin. A fitted line \(a + b\beta\) that is above the SML at low betas and below it at high betas is flatter (\(b < \text{MRP}\)) and crosses the SML at some \(\beta^* > 0\) (all portfolio betas are positive). At the crossing, \(a + b\beta^* = \text{MRP}\,\beta^*\), so \(a = (\text{MRP} - b)\,\beta^* > 0\). That is why the empirical line in the 1963–2024 data has a sizable intercept (about 5%) where the CAPM predicts 0: zero-beta stocks appear to earn a risk premium.
+  source: 'L13–14 s.66–67'
+  tags: [flat-sml]
+
+- id: capm-evidence-limits-of-capm-26
+  type: multi
+  difficulty: 3
+  prompt: |
+    Based on the lecture's evidence (flat SML since 1963; Fama–French value effect), which of the following positions would have had a **positive** historical CAPM alpha? Select all that apply.
+  choices:
+    - 'The lowest-beta decile, levered up to a beta of 1 by borrowing at the risk-free rate.'
+    - 'The highest-beta decile, held unlevered.'
+    - 'Long the highest-B/M (value) decile and short the lowest-B/M (growth) decile.'
+    - 'Long the highest-beta decile and short enough of the lowest-beta decile to make the position market-neutral.'
+    - 'The lowest-B/M (growth) decile, levered up by borrowing at the risk-free rate.'
+  answer: [0, 2]
+  solution: |
+    - **Levered lowest-beta decile:** positive. Low-beta portfolios plot above the SML, and leverage at \(r_f\) scales their positive alpha up.
+    - **Long value / short growth:** positive. Value deciles have large positive CAPM alphas, while growth deciles have alphas of about zero or slightly negative, so shorting them takes nothing away (or adds a little). The CAPM even predicts value should earn *less*, because growth has the higher beta.
+    - **Highest-beta decile:** negative alpha (it falls below the SML).
+    - **Long high-beta, short low-beta, market-neutral:** negative. It is long a negative-alpha portfolio and short a positive-alpha one, so both pieces lower the alpha. It is the mirror image of the flat-SML trade.
+    - **Levered growth decile:** about zero or negative. Growth portfolios plot near the SML with high betas, and leverage scales whatever alpha they have (about zero).
+  source: 'L13–14 s.67, s.69'
+  tags: [flat-sml, value, leverage, alpha]

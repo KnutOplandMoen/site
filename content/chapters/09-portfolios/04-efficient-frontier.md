@@ -18,7 +18,7 @@ The course assumes investors care about two numbers of their **total** portfolio
 \(\gamma > 0\) is the **coefficient of risk aversion**. Higher \(\gamma\) means variance hurts more. Use decimals: \(E = 0.10\), \(\Var = 0.20^2 = 0.04\).
 :::
 
-\(U\) works like a risk-adjusted return. It is the return you would accept *for sure* in exchange for the risky portfolio: a **certainty equivalent**. A risk-free asset has \(\Var = 0\), so its utility is just \(r_f\).
+\(U\) works like a risk-adjusted return. It is the return you would accept *for sure* in exchange for the risky portfolio: a **certainty equivalent** (an interpretation, not on the slides, that follows directly from the formula). A risk-free asset has \(\Var = 0\), so its utility is just \(r_f\).
 
 :::: example Choosing among three portfolios
 A: \(E = 8\%\), \(\sigma = 10\%\). B: \(E = 12\%\), \(\sigma = 20\%\). C: \(E = 15\%\), \(\sigma = 30\%\).
@@ -77,9 +77,9 @@ With two risky assets, the achievable portfolios form a single curve (the hyperb
 <path class="s2 dash" d="M56.0 160.4 L63.8 160.4 L71.7 160.3 L79.5 160.0 L87.3 159.7 L95.2 159.3 L103.0 158.8 L110.8 158.2 L118.7 157.5 L126.5 156.7 L134.3 155.8 L142.2 154.9 L150.0 153.8 L157.8 152.6 L165.7 151.4 L173.5 150.1 L181.3 148.6 L189.2 147.1 L197.0 145.5 L204.8 143.8 L212.7 142.0 L220.5 140.1 L228.3 138.1 L236.2 136.0 L244.0 133.9 L251.8 131.6 L259.7 129.2 L267.5 126.8 L275.3 124.3 L283.2 121.6 L291.0 118.9 L298.8 116.1 L306.7 113.2 L314.5 110.2 L322.3 107.1 L330.2 103.9 L338.0 100.6 L345.8 97.3 L353.7 93.8 L361.5 90.2 L369.3 86.6 L377.2 82.9 L385.0 79.0 L392.8 75.1 L400.7 71.1 L408.5 67.0 L416.3 62.8 L424.2 58.5 L432.0 54.1 L439.8 49.6 L447.7 45.1 L455.5 40.4 L463.3 35.6 L471.2 30.8 L479.0 25.9 L486.8 20.8"/>
 <circle class="f2" cx="318.5" cy="130.8" r="5.5"/>
 <circle class="f4" cx="274.0" cy="162.9" r="4.5"/>
-<text x="283.4" y="174.0" >GMV</text>
+<text x="266" y="170" text-anchor="end">GMV</text>
 <circle class="f3" cx="291.0" cy="182.2" r="4"/>
-<text x="303.5" y="187.7" >Asset 1</text>
+<text x="286" y="207" text-anchor="middle">Asset 1</text>
 <circle class="f3" cx="526.0" cy="71.4" r="4"/>
 <text x="534" y="58" text-anchor="start">Asset 2</text>
 <text x="526.0" y="123.1" text-anchor="middle">Efficient frontier</text>
@@ -94,33 +94,37 @@ With two risky assets, the achievable portfolios form a single curve (the hyperb
 
 <div data-q="portfolios-efficient-frontier-05"></div>
 
-### Finding the GMV portfolio with two assets
+### Locating the GMV portfolio: read it off a table
 
-Minimizing \(w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\sigma_{12}\) over \(w\) (set the derivative to zero) gives:
-
-::: formula Global minimum-variance weight (two risky assets)
-\[ w_1^{GMV} = \frac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}}, \qquad w_2^{GMV} = 1 - w_1^{GMV} \]
-With \(\rho = -1\) this reduces to \(w_1 = \sigma_2/(\sigma_1+\sigma_2)\) and the GMV portfolio is riskless.
-:::
+The course finds the frontier the way the lecture does on L11 s.70: **compute the mean and SD for a grid of weights, then look**. The row with the lowest SD is (close to) the GMV portfolio. Rows on one side of it form the efficient branch, and rows on the other side are inefficient. With many assets the same search is done with Excel Solver (L11 s.99). You can also slide the weight in the [two-asset widget](/ch/portfolios/two-asset/) and watch the SD.
 
 :::: example Would anyone invest in a dominated stock? (PSet 3-1 Q1)
 ABC: \(E[r] = 20\%\), \(\sigma = 20\%\). XYZ: \(E[r] = 15\%\), \(\sigma = 25\%\). \(\rho = 0.2\). ABC has a higher expected return **and** lower risk. Would any mean–variance investor hold XYZ?
 
 ::: solution
-**Yes.** Compute the GMV portfolio. \(\sigma_{12} = 0.2(0.2)(0.25) = 0.01\):
-\[ w_{ABC} = \frac{0.0625 - 0.01}{0.04 + 0.0625 - 2(0.01)} = \frac{0.0525}{0.0825} = 63.6\%, \qquad w_{XYZ} = 36.4\% . \]
-\(\sigma_{GMV}^2 = 0.636^2(0.04) + 0.364^2(0.0625) + 2(0.636)(0.364)(0.01) = 0.01618 + 0.00826 + 0.00463 = 0.02909\), so \(\sigma_{GMV} = 17.06\%\), with \(E = 0.636(20\%) + 0.364(15\%) = 18.18\%\).
+**Yes.** With \(\sigma_{12} = 0.2(0.2)(0.25) = 0.01\), compute a few mixes with the two-asset formulas of [section 1](/ch/portfolios/two-asset/):
 
-That is far less risk than ABC alone (20%). A cautious investor prefers it, and every frontier portfolio between the GMV and ABC contains some XYZ. XYZ is **dominated as a stand-alone asset**, but its low correlation with ABC makes it **useful in a portfolio**. Investors care about the risk and return of the total portfolio, not of each asset in isolation.
+| Weight in ABC | 100% | 90% | 80% | 70% | 60% | 50% | 40% |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| \(E[r_p]\) | 20.00% | 19.50% | 19.00% | 18.50% | 18.00% | 17.50% | 17.00% |
+| \(\sigma_p\) | 20.00% | 18.66% | 17.69% | 17.15% | 17.09% | 17.50% | 18.36% |
+
+Moving from 100% ABC to 90% ABC costs 0.5 percentage points of expected return but cuts the SD from 20% to 18.66%. The SD keeps falling until about 60–70% ABC (lowest in the table: 17.09% at 60%) and then rises again. So the GMV portfolio holds roughly a third of its money in XYZ, and every frontier portfolio between the GMV and ABC contains some XYZ. A cautious investor prefers these mixes to ABC alone.
+
+XYZ is **dominated as a stand-alone asset**, but its low correlation with ABC makes it **useful in a portfolio**. Investors care about the risk and return of the total portfolio, not of each asset in isolation. Notice also the rows at 50% and 40% ABC: each has a *higher* SD and a *lower* expected return than the 60% row. They are on the inefficient branch.
 :::
 ::::
 
 <div data-q="portfolios-efficient-frontier-08"></div>
 
-::: example IBM and Merck (L11 s.84)
-With the monthly statistics of section 1 (\(\sigma_{IBM}^2 = 0.005914\), \(\sigma_{Merck}^2 = 0.004872\), \(\sigma_{12} = 0.000848\)):
-\[ w_{IBM}^{GMV} = \frac{0.004872 - 0.000848}{0.005914 + 0.004872 - 2(0.000848)} = \frac{0.004024}{0.009090} = 44.3\% \]
-The GMV portfolio has \(\sigma = 5.56\%\) and mean 0.927% per month. Every mix with **less** than 44.3% IBM lies on the inefficient lower branch. For example, 10% IBM (mean 0.91%, SD 6.45%) is beaten by 80% IBM (mean 0.95%, SD 6.52%): almost the same risk, clearly more return.
+::: example IBM and Merck (L11 s.70 and s.84)
+The lecture's table (section 1) gives the SD for weights of 0%, 10%, …, 100% IBM. The SD is lowest at 40% IBM (5.57%) and almost the same at 50% (5.58%), so the GMV portfolio lies between 40% and 50% IBM. A finer grid (or Solver) puts it at about 44% IBM, with \(\sigma \approx 5.56\%\) and a mean of about 0.927% per month.
+
+Every mix with **less** IBM than that lies on the inefficient lower branch. Take 10% IBM (mean 0.91%, SD 6.45%). On the upper branch, a mix with about 79% IBM has exactly the same SD of 6.45% and a mean of about 0.947%. Same risk, more return: the 10% mix is dominated. (The table's 80% row, mean 0.95% and SD 6.52%, is almost the same point.)
+:::
+
+::: note Beyond the course: a closed form for the two-asset GMV weight
+Setting the derivative of \(w^2\sigma_1^2 + (1-w)^2\sigma_2^2 + 2w(1-w)\sigma_{12}\) to zero gives \(w_1^{GMV} = \dfrac{\sigma_2^2 - \sigma_{12}}{\sigma_1^2 + \sigma_2^2 - 2\sigma_{12}}\) (e.g. 63.6% ABC above, 44.3% IBM). This formula is not on the slides and is not tested. On the exam, locate the minimum-variance mix from computed portfolios, as in the tables above. The special case \(\rho = -1\), where \(w_1 = \sigma_2/(\sigma_1+\sigma_2)\) makes the portfolio riskless, follows from L11 s.67 and *is* course material ([section 1](/ch/portfolios/two-asset/)).
 :::
 
 ## More assets push the frontier north-west
@@ -139,8 +143,12 @@ Suppose a portfolio still carried some idiosyncratic risk. You could diversify t
 
 Without a risk-free asset, the investor's best portfolio is where the **highest indifference curve touches the efficient frontier** (L11 s.84; the gold point in the figure above). A risk-averse investor (steep curves) chooses a point near the GMV portfolio. A risk-tolerant investor (flat curves) moves up the frontier toward riskier, higher-return portfolios. So **different investors hold different risky portfolios**. The [next section](/ch/portfolios/tangency/) shows how adding a risk-free asset changes this.
 
-::: note Beyond the course: how the frontier is computed
-Formally (L11 s.99, optional), each frontier portfolio solves: minimize \(\sum_i\sum_j w_iw_j\sigma_{ij}\) subject to \(\sum_i w_i = 1\) and \(\sum_i w_iE[r_i] = \bar\mu\). Equivalently, maximize expected return for a given variance. With many assets this is done numerically (Excel Solver; see the "Efficient Frontier Excel Guide" on Canvas). You will not be asked to solve it by hand beyond the two-asset GMV case.
+::: pitfall "Tangency" on L11 s.84 is not the tangency portfolio T
+The professor's annotation on L11 s.84 labels this utility-maximizing point "(tangency portfolio)". That refers to the **tangency between the indifference curve and the frontier**, and the point depends on each investor's \(\gamma\). It is *not* the tangency portfolio \(T\) of the [next section](/ch/portfolios/tangency/), which is the maximum-Sharpe-ratio portfolio, needs a risk-free asset, and is the same for every investor.
+:::
+
+::: note Optional (L11 s.99): how the frontier is computed
+Formally, each frontier portfolio solves: minimize \(\sum_i\sum_j w_iw_j\sigma_{ij}\) subject to \(\sum_i w_i = 1\) and \(\sum_i w_iE[r_i] = \bar\mu\). Equivalently, maximize expected return for a given variance. With many assets this is done numerically (Excel Solver; see the "Efficient Frontier Excel Guide" on Canvas). Slide 99 is optional material. On the exam you work with portfolios whose means and SDs you can compute, and read the frontier from them.
 :::
 
 ::: pitfall Common mistakes
@@ -152,13 +160,13 @@ Formally (L11 s.99, optional), each frontier portfolio solves: minimize \(\sum_i
 :::
 
 ::: exam How this is tested
-Typical items: True/False about dominated portfolios and the efficient frontier ("only the upper part of the frontier is chosen", "adding assets cannot hurt", "efficient portfolios carry no diversifiable risk"). Expect PSet 3-1 Q1 ("would anyone invest in XYZ?"), the GMV weight for two assets, and ranking portfolios with the utility function \(U = E - \frac{\gamma}{2}\sigma^2\) for a given \(\gamma\). Explain your reasoning in one or two sentences: the explanation earns the points.
+Typical items: True/False about dominated portfolios and the efficient frontier ("only the upper part of the frontier is chosen", "adding assets cannot hurt", "efficient portfolios carry no diversifiable risk"). Expect PSet 3-1 Q1 ("would anyone invest in XYZ?"), locating the minimum-variance mix and the inefficient mixes in a table of computed portfolios (as on L11 s.70), and ranking portfolios with the utility function \(U = E - \frac{\gamma}{2}\sigma^2\) for a given \(\gamma\). Explain your reasoning in one or two sentences: the explanation earns the points.
 :::
 
 ::: recap
 - Mean–variance investors maximize \(U = E[R_p] - \frac{\gamma}{2}\Var(R_p)\). Indifference curves slope upward, and higher \(\gamma\) makes them steeper.
 - With 3+ assets the feasible set is an area. Its left boundary is the minimum-variance frontier, and its upper half (above the GMV portfolio) is the efficient frontier.
-- Two-asset GMV weight: \(w_1 = (\sigma_2^2 - \sigma_{12})/(\sigma_1^2 + \sigma_2^2 - 2\sigma_{12})\).
+- Find the GMV portfolio as the lowest-SD mix in a table of computed portfolios. Mixes on its inefficient side are dominated: another mix has the same SD and a higher return.
 - Adding assets never hurts: the frontier moves north-west.
 - Efficient portfolios carry no diversifiable risk. Without a risk-free asset, each investor picks the frontier point on their highest indifference curve.
 :::

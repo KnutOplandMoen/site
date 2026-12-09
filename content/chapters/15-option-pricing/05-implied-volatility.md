@@ -32,7 +32,8 @@ Because the price rises with \(\sigma\), comparisons are easy:
 - market price **below** it ⇒ implied volatility **below** 30%.
 
 There is no closed-form solution for \(\sigma\); in practice a computer (or Excel's Goal Seek) tries volatilities
-until the formula matches the price. On the exam you would at most be asked to bracket or interpolate.
+until the formula matches the price. The course treats implied volatility conceptually: on the exam you would at most
+be asked to **bracket** it (is the implied volatility above or below a given level?).
 
 ### Microsoft: where the 39.95% came from
 
@@ -47,7 +48,7 @@ formula fit the price. As the lecture puts it, implied volatility is the volatil
 Black-Scholes model; if the model is missing something (for instance dividends), that shows up in the implied
 volatility.
 
-:::: example Bracketing and interpolating an implied volatility
+:::: example Bracketing an implied volatility
 A six-month at-the-money call (\(S = K = 100\), \(T = 0.5\), \(r = 4\%\)) trades at \$9.00. Black-Scholes prices at
 several volatilities are:
 
@@ -55,28 +56,22 @@ several volatilities are:
 |---|---:|---:|---:|---:|---:|
 | \(C\) | 6.63 | 8.01 | 9.39 | 10.77 | 12.15 |
 
-Find the implied volatility approximately.
+Between which two volatilities in the table does the implied volatility lie? Is it above or below 30%?
 
 ::: solution Show the solution
-\$9.00 lies between \$8.01 (25%) and \$9.39 (30%), so the implied volatility is between 25% and 30%. Linear
-interpolation:
-\[ \sigma \approx 25\% + 5\% \times \frac{9.00 - 8.01}{9.39 - 8.01} = 25\% + 5\% \times 0.72 = 28.6\%. \]
-(An exact numerical solution gives 28.59% — for at-the-money options the price is almost linear in \(\sigma\).)
+The Black-Scholes price rises with \(\sigma\). \$9.00 lies between \$8.01 (25%) and \$9.39 (30%), so the implied
+volatility is **between 25% and 30%**, i.e. below 30%. The market is pricing the option as if the stock will be a
+little less volatile than 30% per year.
 :::
 ::::
 
-:::: example Implied volatility in a one-period binomial tree (new)
-The same idea works in the binomial model, where "volatility" is the size of the up/down move. Let
-\(S_0 = K = \$100\), \(r = 5\%\), and suppose the stock moves to \(100(1+s)\) or \(100(1-s)\). A one-period call trades
-at \$9.00. What move size \(s\) does the market price imply?
-
-::: solution Show the solution
-\(C_u = 100s\), \(C_d = 0\), so \(\Delta = 100s/(200s) = 0.5\) and \(b = -0.5 \times 100(1-s)/1.05\).
-\[ C_0 = 50 - \frac{50(1-s)}{1.05} = \frac{50(0.05 + s)}{1.05}. \]
-Set \(C_0 = 9\): \(0.05 + s = 9 \times 1.05/50 = 0.189\), so \(s = 0.139\): the price implies ±13.9% moves. A higher
-option price would imply larger moves — exactly the logic of implied volatility.
+::: note Beyond the course: getting a number
+If you want a point estimate, linear interpolation between the two bracketing rows gives
+\(\sigma \approx 25\% + 5\% \times (9.00 - 8.01)/(9.39 - 8.01) \approx 28.6\%\) (an exact numerical solution gives
+28.59%). The same logic works in a one-period binomial tree with moves \(S_0(1 \pm s)\): a higher call price implies
+a larger move size \(s\). Both are illustrations only; the lecture does not ask you to compute an implied
+volatility.
 :::
-::::
 
 <div data-q="option-pricing-implied-volatility-01"></div>
 
@@ -95,8 +90,11 @@ before 12/29/1989), quoted in annualized percent. A VIX of 20 means option price
 for the index over the next month.
 :::
 
-Since \(\sigma\sqrt{T}\) measures the standard deviation over a horizon \(T\), a VIX of 20 corresponds to roughly
-\(20\%/\sqrt{12} \approx 5.8\%\) over one month.
+::: note Beyond the course: from annual to monthly
+The VIX is quoted as an annual volatility. Because \(\sigma\sqrt{T}\) is the standard deviation over a horizon \(T\),
+a VIX of 20 corresponds to roughly \(20\%/\sqrt{12} \approx 5.8\%\) over one month. This conversion is an
+illustration and is not tested.
+:::
 
 The VIX spikes when investors are frightened and rush to buy protection (puts), driving option prices up (L18 s.48):
 Black Monday 1987 (about 150), the 1998 Russian crisis, the dot-com collapse, 9/11, the Lehman bankruptcy in 2008
@@ -130,7 +128,8 @@ crash insurance — are much more expensive than Black-Scholes with a single vol
 for protection against large drops ("The Big Short" theme).
 
 <figure class="fig">
-<svg viewBox="0 0 560 230" width="100%" role="img" aria-label="Implied volatility falls as the strike rises: volatility skew">
+<svg viewBox="-26 0 586 230" width="100%" role="img" aria-label="Implied volatility falls as the strike rises: volatility skew">
+  <text x="-10" y="105" text-anchor="middle" transform="rotate(-90 -10 105)">Implied volatility</text>
   <line class="axis" x1="60" y1="190" x2="530" y2="190"/><line class="axis" x1="60" y1="190" x2="60" y2="20"/>
   <line class="grid" x1="60" y1="140" x2="530" y2="140"/><line class="grid" x1="60" y1="90" x2="530" y2="90"/><line class="grid" x1="60" y1="40" x2="530" y2="40"/>
   <text x="52" y="194" text-anchor="end">12%</text><text x="52" y="144" text-anchor="end">13.5%</text><text x="52" y="94" text-anchor="end">15%</text><text x="52" y="44" text-anchor="end">16.5%</text>
@@ -151,7 +150,8 @@ common language, even if nobody believes it is literally true.
 
 ## Try it: solve for the implied volatility
 
-Type a market price into the box. The calculator finds the volatility at which Black-Scholes matches it. With the
+Type a market price into the box. The calculator finds the volatility at which Black-Scholes matches it (this is
+what traders' software does; you will not have to do it by hand). With the
 Microsoft preset, enter 14.00 and compare with 39.95%; then raise the price and watch the implied volatility rise.
 
 <div data-widget="option-pricing-bs" data-title="Implied volatility solver" data-preset="msft" data-iv="14.00"></div>
@@ -163,7 +163,8 @@ Microsoft preset, enter 14.00 and compare with 39.95%; then raise the price and 
   volatility is computed from past returns.
 - **A perfect fit proves nothing.** Implied volatility always makes the formula match the price; it is model-dependent.
 - **Direction.** Higher option price ⇔ higher implied volatility (for both calls and puts).
-- **VIX units.** The VIX is an *annualized* volatility in percent; scale by \(\sqrt{T}\) for shorter horizons.
+- **VIX units.** The VIX is an *annualized* volatility in percent (a VIX of 20 means about 20% per year). It is
+  not a forecast of how far the index will fall.
 :::
 
 ::: exam How this is tested

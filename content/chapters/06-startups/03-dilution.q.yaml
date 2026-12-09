@@ -292,8 +292,8 @@
     - The post-money valuation is $18M and the investor owns 33.3%
   answer: 1
   solution: |
-    Post-money = 24 + 6 = **$30M**. Investor = 6/30 = **20%**. Choice C mixes the right post-money value with 6/24,
-    which divides by the pre-money value. Choice D subtracts the investment instead of adding it.
+    Post-money = 24 + 6 = **$30M**. Investor = 6/30 = **20%**. "$30M and 25%" mixes the right post-money value with
+    6/24, which divides by the pre-money value. "$18M and 33.3%" subtracts the investment instead of adding it.
   source: 'L7 s.40 method'
   tags: [pre-post-money]
 

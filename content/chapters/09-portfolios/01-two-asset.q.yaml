@@ -15,17 +15,23 @@
   tags: [weights]
 
 - id: portfolios-two-asset-02
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A portfolio has 30% in a stock fund with expected return 12% and 70% in a bond fund with expected return 6%.
-    What is the portfolio's expected return? Answer in percent.
-  answer: 7.8
-  unit: '%'
-  tol: 0.02
+    What is the portfolio's expected return?
+  choices:
+    - '7.8%'
+    - '9.0%'
+    - '10.2%'
+    - 'It cannot be computed without the correlation between the funds.'
+  answer: 0
   solution: |
     \[ E[r_p] = 0.3(12\%) + 0.7(6\%) = 3.6\% + 4.2\% = 7.8\% \]
     The expected return is always the weighted average of the assets' expected returns, whatever the correlation.
+    - 9.0% is the simple average; it ignores that 70% of the money is in bonds.
+    - 10.2% swaps the weights: \(0.7(12\%) + 0.3(6\%)\).
+    - The correlation matters for the **variance**, not for the expected return.
   tags: [expected-return]
 
 - id: portfolios-two-asset-03
@@ -310,12 +316,14 @@
     - 'The portfolio variance equals \(w_1^2\sigma_1^2 + w_2^2\sigma_2^2\) regardless of the correlation.'
   answer: [0, 1, 3]
   solution: |
-    - (A) True: a weighted average with positive weights lies between its inputs.
-    - (B) True: \(\sigma_p \le w_1\sigma_1 + w_2\sigma_2\), with equality only when \(\rho = 1\).
-    - (C) False: it *can* be lower than both (e.g. IBM–Merck 50/50), but not always. With \(\rho = 1\), or with
-      a weight close to the riskier asset, it is not.
-    - (D) True: \(w_1 = \sigma_2/(\sigma_1+\sigma_2)\) gives \(\sigma_p = 0\).
-    - (E) False: that formula only holds when \(\rho = 0\). Generally there is a \(2w_1w_2\sigma_{12}\) term.
+    - Expected return between the two: true. A weighted average with positive weights lies between its inputs.
+    - SD at most the weighted average of the SDs: true. \(\sigma_p \le w_1\sigma_1 + w_2\sigma_2\), with equality
+      only when \(\rho = 1\).
+    - SD below the smaller SD: false. It *can* be lower than both (e.g. IBM–Merck 50/50), but not always. With
+      \(\rho = 1\), or with a weight close to the riskier asset, it is not.
+    - Riskless mix when \(\rho = -1\): true. \(w_1 = \sigma_2/(\sigma_1+\sigma_2)\) gives \(\sigma_p = 0\).
+    - Variance \(w_1^2\sigma_1^2 + w_2^2\sigma_2^2\) regardless of correlation: false. That only holds when
+      \(\rho = 0\). Generally there is a \(2w_1w_2\sigma_{12}\) term.
   tags: [variance, correlation]
 
 - id: portfolios-two-asset-15
@@ -402,3 +410,160 @@
     \(w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\sigma_{12}\). Summing only the diagonal would assume zero covariance.
   source: 'L11 s.66'
   tags: [covariance-table]
+
+- id: portfolios-two-asset-19
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Asset 1 has \(\sigma_1 = 20\%\) and asset 2 has \(\sigma_2 = 40\%\). You hold only asset 1 and consider moving a
+    small fraction of your money into asset 2 (no short sales). For which correlations does this **lower** your
+    portfolio's standard deviation below 20%?
+  choices:
+    - 'Only if \(\rho < 0.5\)'
+    - 'Whenever \(\rho < 1\)'
+    - 'Only if \(\rho < 0\)'
+    - 'Only if \(\rho < 0.25\)'
+  answer: 0
+  solution: |
+    Put \(w_1 = 1-\varepsilon\) in the variance formula and drop the tiny \(\varepsilon^2\) terms:
+    \[ \sigma_p^2 \approx \sigma_1^2 - 2\varepsilon(\sigma_1^2 - \sigma_{12}) . \]
+    The variance falls only if \(\sigma_{12} < \sigma_1^2\), i.e. \(\rho\sigma_1\sigma_2 < \sigma_1^2\), i.e.
+    \(\rho < \sigma_1/\sigma_2 = 0.20/0.40 = 0.5\). Check: with 5% in asset 2, \(\rho = 0.45\) gives 19.98% and
+    \(\rho = 0.6\) gives 20.26%.
+    - "Whenever \(\rho < 1\)" confuses two claims. \(\rho < 1\) guarantees an SD below the **weighted average** of
+      the SDs, not below the safer asset's SD.
+    - \(\rho < 0.25\) uses the ratio of the variances, \(\sigma_1^2/\sigma_2^2\), instead of the SDs.
+    - Negative correlation is sufficient but not necessary: any \(\rho\) below 0.5 works.
+  tags: [correlation, variance]
+
+- id: portfolios-two-asset-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    Stock L has \(\sigma = 20\%\) and stock H has \(\sigma = 40\%\); their correlation is 0.6. Because the
+    correlation is below 1, some portfolio with positive weights in both stocks has a lower standard deviation than
+    stock L alone.
+  answer: false
+  solution: |
+    False. A long-only mix can beat the safer stock only if \(\rho < \sigma_L/\sigma_H = 0.5\). Here
+    \(\rho = 0.6\), so \(\sigma_{LH} = 0.6(0.2)(0.4) = 0.048 > \sigma_L^2 = 0.04\): adding H always adds risk. E.g.
+    90/10: \(\sigma_p^2 = 0.81(0.04) + 0.01(0.16) + 2(0.9)(0.1)(0.048) = 0.04264\), so \(\sigma_p = 20.65\% > 20\%\).
+    \(\rho < 1\) only guarantees that the SD is below the weighted average of the SDs (here 22% for 90/10).
+  tags: [correlation, variance]
+
+- id: portfolios-two-asset-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A portfolio holds 60% in stock 1 (\(\sigma_1 = 25\%\)) and 40% in stock 2 (\(\sigma_2 = 15\%\)). Its standard
+    deviation is 17%. What is the correlation between the two stocks?
+  choices:
+    - '0.16'
+    - '0.31'
+    - '0.0058'
+    - 'It cannot be determined without the expected returns.'
+  answer: 0
+  solution: |
+    Solve the variance formula for the covariance:
+    \[ 0.17^2 = 0.36(0.0625) + 0.16(0.0225) + 2(0.6)(0.4)\sigma_{12} \;\Rightarrow\; 0.0289 = 0.0225 + 0.0036 + 0.48\,\sigma_{12} \]
+    so \(\sigma_{12} = 0.0028/0.48 = 0.005833\) and \(\rho = 0.005833/(0.25 \times 0.15) = 0.156 \approx 0.16\).
+    - 0.31 forgets the factor 2 in \(2w_1w_2\sigma_{12}\).
+    - 0.0058 is the **covariance**, not the correlation; you still have to divide by \(\sigma_1\sigma_2\).
+    - Expected returns play no role in the variance.
+  tags: [variance, correlation]
+
+- id: portfolios-two-asset-22
+  type: multi
+  difficulty: 3
+  prompt: |
+    Asset A has \(E[r] = 10\%\), \(\sigma = 20\%\); asset B has \(E[r] = 6\%\), \(\sigma = 10\%\). Short sales are
+    allowed. Select **all** true statements.
+  choices:
+    - 'If \(\rho = +1\), every long-only mix has an SD equal to the weighted average of the two SDs.'
+    - 'If \(\rho = +1\), a portfolio that is short A and long more than 100% in B has zero risk.'
+    - 'If \(\rho = 0\), the 50/50 portfolio has an SD of 15%.'
+    - 'If \(\rho = -1\), the riskless long-only portfolio holds one third of the money in A.'
+    - 'Lowering the correlation raises the expected return of the 50/50 portfolio.'
+  answer: [0, 1, 3]
+  solution: |
+    - True. With \(\rho = 1\), \(\sigma_p^2 = (w_A\sigma_A + w_B\sigma_B)^2\), so \(\sigma_p\) is the weighted average.
+    - True. With \(\rho = 1\), \(\sigma_p = |w_A(0.20) + (1-w_A)(0.10)|\), which is zero at \(w_A = -100\%\),
+      \(w_B = 200\%\). Perfectly correlated assets can hedge each other, but only with a short position (L11 s.71).
+    - False. 15% is the weighted average of the SDs. With \(\rho = 0\):
+      \(\sigma_p = \sqrt{0.25(0.04) + 0.25(0.01)} = 11.18\%\).
+    - True. \(w_A = \sigma_B/(\sigma_A + \sigma_B) = 0.10/0.30 = 1/3\), which gives \(\sigma_p = |\tfrac13(0.20) - \tfrac23(0.10)| = 0\).
+    - False. The expected return \(0.5(10\%) + 0.5(6\%) = 8\%\) does not depend on \(\rho\); only the risk does.
+  tags: [correlation, short-selling, riskless-portfolio]
+
+- id: portfolios-two-asset-23
+  type: tf
+  difficulty: 3
+  prompt: |
+    If an equally weighted portfolio of two stocks has a lower standard deviation than **each** of the two stocks,
+    their correlation must be negative.
+  answer: false
+  solution: |
+    False. A positive but low correlation is enough. IBM and Merck have \(\rho \approx 0.16\), yet the 50/50 mix has an
+    SD of about 5.58% per month, below both 7.69% and 6.98% (L11 s.70). What is needed is that the covariance is
+    small relative to the variances (for the safer stock: \(\rho < \sigma_{min}/\sigma_{max}\) to gain from adding a
+    little of the other), not that it is negative.
+  source: 'L11 s.69–70'
+  tags: [correlation, lecture-example]
+
+- id: portfolios-two-asset-24
+  type: group
+  difficulty: 3
+  prompt: |
+    **A 60/40 portfolio when the stock–bond correlation flips (L11 s.68).** Stocks: \(E[r] = 8\%\), \(\sigma = 16\%\).
+    Bonds: \(E[r] = 3\%\), \(\sigma = 6\%\). You hold 60% stocks and 40% bonds. The risk-free rate is 2%.
+  source: 'Built on L11 s.68 (Antolin-Diaz 2025: the stock–bond correlation is not stable)'
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the portfolio SD if the stock–bond correlation is −0.3? Answer in percent, two decimals.'
+      answer: 9.17
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma_{SB} = -0.3(0.16)(0.06) = -0.00288\).
+        \[ \sigma_p^2 = 0.36(0.0256) + 0.16(0.0036) + 2(0.6)(0.4)(-0.00288) = 0.009216 + 0.000576 - 0.001382 = 0.008410 \]
+        \(\sigma_p = 9.17\%\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'The correlation then switches to +0.5, as it did in some decades. What is the SD of the same 60/40 portfolio now?'
+      choices:
+        - '11.00%'
+        - '10.46%'
+        - '12.00%'
+        - '9.17%, because correlation only affects the expected return'
+      answer: 0
+      solution: |
+        \(\sigma_{SB} = 0.5(0.16)(0.06) = 0.0048\);
+        \(\sigma_p^2 = 0.009216 + 0.000576 + 0.48(0.0048) = 0.012096\), so \(\sigma_p = 11.00\%\).
+        - 10.46% uses the covariance term only once (forgets the 2).
+        - 12.00% is the weighted average of the SDs, valid only for \(\rho = 1\).
+        - Correlation affects the **risk**, not the expected return; the SD changes.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        Since the 60/40 portfolio's expected return (6%) does not depend on the correlation, the switch from −0.3 to
+        +0.5 leaves its Sharpe ratio unchanged.
+      answer: false
+      solution: |
+        False. The excess return stays \(6\% - 2\% = 4\%\), but the SD rises from 9.17% to 11.00%, so the Sharpe ratio
+        falls from \(4/9.17 = 0.44\) to \(4/11.00 = 0.36\). The same 60/40 allocation is a worse risk–return deal
+        when stocks and bonds move together. That is why the lecture stresses "ρ is not stable!!".
+  tags: [correlation, stock-bond]
+
+- id: portfolios-two-asset-25
+  type: tf
+  difficulty: 2
+  prompt: |
+    Keep the weights and the correlation fixed. If both stocks become twice as volatile (both SDs double), the
+    portfolio standard deviation also exactly doubles.
+  answer: true
+  solution: |
+    True. Every term of \(w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2\) is a product of two SDs, so
+    each term is multiplied by 4. The variance quadruples and the SD doubles. The diversification benefit, as a
+    fraction of risk, depends on the weights and \(\rho\), not on the level of volatility.
+  tags: [variance]

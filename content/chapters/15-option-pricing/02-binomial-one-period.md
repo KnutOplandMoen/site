@@ -39,20 +39,20 @@ short the stock and buy bonds for a free lunch. If \(1 + r \le d\), the stock be
 borrow and buy stock. Neither can survive in a market without arbitrage.
 
 <figure class="fig">
-<svg viewBox="0 0 680 170" width="100%" role="img" aria-label="One-period trees for Intel stock, the bond and the call">
-  <text x="60" y="18" text-anchor="middle">Stock</text>
-  <line class="s3" x1="60" y1="90" x2="170" y2="45"/><line class="s3" x1="60" y1="90" x2="170" y2="135"/>
-  <circle class="f3" cx="60" cy="90" r="4"/><text x="52" y="85" text-anchor="end">50</text>
-  <text x="178" y="49">S<tspan baseline-shift="sub" font-size="9">u</tspan> = 75</text><text x="178" y="139">S<tspan baseline-shift="sub" font-size="9">d</tspan> = 25</text>
-  <text x="300" y="18" text-anchor="middle">Bond</text>
-  <line class="s2" x1="300" y1="90" x2="410" y2="45"/><line class="s2" x1="300" y1="90" x2="410" y2="135"/>
-  <circle class="f2" cx="300" cy="90" r="4"/><text x="292" y="85" text-anchor="end">1</text>
-  <text x="418" y="49">1.10</text><text x="418" y="139">1.10</text>
-  <text x="520" y="18" text-anchor="middle">Call, K = 50</text>
-  <line class="s1" x1="520" y1="90" x2="610" y2="45"/><line class="s1" x1="520" y1="90" x2="610" y2="135"/>
-  <circle class="f1" cx="520" cy="90" r="4"/><text x="512" y="85" text-anchor="end">C₀ = ?</text>
-  <text x="618" y="49">25</text><text x="618" y="139">0</text>
-  <text x="340" y="165" text-anchor="middle">t = 0  →  t = 1 (one period, r = 10%)</text>
+<svg viewBox="0 0 480 175" width="100%" style="max-width:600px" role="img" aria-label="One-period trees for Intel stock, the bond and the call">
+  <text x="90" y="18" text-anchor="middle" style="font-size:15px;font-weight:700">Stock</text>
+  <line class="s3" x1="58" y1="90" x2="118" y2="45"/><line class="s3" x1="58" y1="90" x2="118" y2="135"/>
+  <circle class="f3" cx="58" cy="90" r="4"/><text x="50" y="95" text-anchor="end" style="font-size:15px">50</text>
+  <text x="124" y="50" style="font-size:15px">75</text><text x="124" y="140" style="font-size:15px">25</text>
+  <text x="250" y="18" text-anchor="middle" style="font-size:15px;font-weight:700">Bond</text>
+  <line class="s2" x1="218" y1="90" x2="278" y2="45"/><line class="s2" x1="218" y1="90" x2="278" y2="135"/>
+  <circle class="f2" cx="218" cy="90" r="4"/><text x="210" y="95" text-anchor="end" style="font-size:15px">1</text>
+  <text x="284" y="50" style="font-size:15px">1.10</text><text x="284" y="140" style="font-size:15px">1.10</text>
+  <text x="410" y="18" text-anchor="middle" style="font-size:15px;font-weight:700">Call, K = 50</text>
+  <line class="s1" x1="386" y1="90" x2="440" y2="45"/><line class="s1" x1="386" y1="90" x2="440" y2="135"/>
+  <circle class="f1" cx="386" cy="90" r="4"/><text x="378" y="95" text-anchor="end" style="font-size:15px">C₀ = ?</text>
+  <text x="446" y="50" style="font-size:15px">25</text><text x="446" y="140" style="font-size:15px">0</text>
+  <text x="240" y="170" text-anchor="middle" style="font-size:14px">up state on top, down state below; r = 10% per period</text>
 </svg>
 <figcaption>The lecture's Intel example (L18 s.22–23): stock at $50 goes to $75 or $25; the bond grows from $1 to $1.10 in both states; a call with \(K = \$50\) pays $25 or $0.</figcaption>
 </figure>
@@ -200,6 +200,47 @@ probabilities we never needed.
 
 <div data-q="option-pricing-binomial-one-period-03"></div>
 
+## What moves the price? Volatility and the interest rate
+
+The five determinants (L18 s.21) are not just a list: you can watch two of them at work by re-running the Intel
+example with one input changed. Keep \(S_0 = \$50\) and \(K = \$50\) throughout. The later sections (Black-Scholes)
+refer back to these two numbers.
+
+:::: example Less volatility: a \$60/\$40 tree
+Suppose Intel is **less volatile**: next period it is worth \$60 or \$40 instead of \$75 or \$25. \(r = 10\%\).
+Price the call.
+
+::: solution Show the solution
+\(C_u = 60 - 50 = 10\), \(C_d = 0\).
+\[ a = \frac{10 - 0}{60 - 40} = 0.5, \qquad b = \frac{0 - 0.5 \times 40}{1.1} = -18.18, \qquad C_0 = 0.5 \times 50 - 18.18 = \$6.82. \]
+With \$75/\$25 moves the call was worth \$13.64; with \$60/\$40 moves it is worth only \$6.82. In both trees the call
+pays nothing in the down state, so the bigger drop to \$25 costs the call holder nothing. The bigger rise to \$75,
+though, raises the up-state payoff from \$10 to \$25. **Wider moves mean more volatility, and more volatility means a
+more valuable option.**
+:::
+::::
+
+:::: example A zero interest rate
+Back to the \$75/\$25 tree, but now the risk-free rate is **0%** instead of 10%. Price the call.
+
+::: solution Show the solution
+\(C_u = 25\), \(C_d = 0\), so \(a = 25/50 = 0.5\) as before. The bond now pays \(B_u = B_d = 1\):
+\[ b = \frac{0 - 0.5 \times 25}{1.0} = -12.50, \qquad C_0 = 0.5 \times 50 - 12.50 = \$12.50. \]
+At \(r = 10\%\) the call was worth \$13.64. The replicating portfolio must repay \$12.50 next period in both states.
+At 10% that repayment is worth only \(12.50/1.1 = \$11.36\) today; at 0% it is worth the full \$12.50. **A higher
+interest rate lowers the present value of the borrowing (in effect, of the strike), so the call is worth more.** The
+slides do not state the effect of \(r\); this example shows it with the course's own replication method.
+:::
+::::
+
+| Intel call, \(S_0 = K = \$50\) | \(S_u\) / \(S_d\) | \(r\) | \(C_0\) |
+|---|---:|---:|---:|
+| Lecture example | \$75 / \$25 | 10% | \$13.64 |
+| Less volatile stock | \$60 / \$40 | 10% | \$6.82 |
+| Zero interest rate | \$75 / \$25 | 0% | \$12.50 |
+
+<div data-q="option-pricing-binomial-one-period-18"></div>
+
 ## Explore the tree
 
 Set one period and change the inputs. Watch how \(\Delta\) is the slope \((C_u - C_d)/(S_u - S_d)\), how \(b\) turns
@@ -230,4 +271,5 @@ call price" (false within the model). Always write down both equations and state
 - \(a = \Delta = (C_u - C_d)/(S_u - S_d)\) is the hedge ratio; calls: long stock + borrow; puts: short stock + lend.
 - A market maker who writes a call and holds the replicating portfolio is perfectly hedged using only the premium.
 - Probabilities, expected returns and risk aversion do not enter; volatility (the spread of \(S_u, S_d\)) does.
+  Narrower Intel moves (\$60/\$40) cut the call from \$13.64 to \$6.82; a 0% rate cuts it to \$12.50.
 :::

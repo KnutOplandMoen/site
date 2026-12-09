@@ -69,3 +69,43 @@
   back: |
     It avoids MEG's default on the May 25 deadline and the deadweight **costs of financial distress**. The value created
     is shared: Berkshire's deal NPV ≈ +\$80M (mostly financing), and MEG's stock rose 33% on a down market day.
+- front: 'Pre-money vs post-money: the classic trap'
+  back: |
+    A VC investing \(I\) for a stake \(\alpha\) of the post-money equity implies post \(= I/\alpha\) and pre \(= I/\alpha - I\).
+    \$3M for 25% means \$12M post and \$9M pre, not \$12M pre. The post-money includes the VC's own cash.
+- front: 'Why does a 1× non-participating preferred convert exactly above the post-money valuation?'
+  back: |
+    It gets \(\max\{\min(V, P),\ \alpha V\}\), and \(\alpha V > P \iff V > P/\alpha\), which is the post-money. Below
+    that, the preference pays more than conversion; above it, the preferred behaves like common.
+- front: 'Strava: the "participate up to 2×" reading of the preference'
+  back: |
+    Preferred gets \(\min\{P + \alpha(V - P),\ 2P\}\), or converts if \(\alpha V\) is larger (\(V > 2P/\alpha \approx \$23.4\)M).
+    In an \$8M sale: \(4.595 + 0.3919 \times 3.405 = \$5.93\)M. More valuable to Sigma than the non-participating
+    reading in every middle outcome; either reading is fine if stated.
+- front: 'Option pool: headline vs effective pre-money (Strava)'
+  back: |
+    Headline pre-money \$7.13M includes the new 7.5% pool (\$0.88M at \$0.3234 a share). The existing holders' shares
+    are worth only 19.33M × \$0.3234 ≈ \$6.25M. The pool dilutes the founders, not the VC.
+- front: 'Expected vs best-case cash flows (striker, start-up projections)'
+  back: |
+    NPV discounts **expected** cash flows: \(p \times\) boost for the striker, probability-weighted scenarios for a
+    start-up. A VC price far below the DCF of the founders' plan can be read as a probability of success (≈ 4–11% for
+    Strava), not as a reason to inflate \(r\).
+- front: 'Lender''s yield on a loan sold at a discount (OID) vs its coupon'
+  back: |
+    The coupon is paid on face (\$400M), but the lender invests only the proceeds (\$354M), so the yield exceeds the
+    coupon: 12.82% APR vs 10.5% for Berkshire. NPV = PV at the market yield − proceeds paid (not − face).
+- front: 'Promised yield vs expected return on risky debt'
+  back: |
+    A yield computed from promised payments (12.82%, or CCC+ 10.26%) is earned only without default. The expected
+    return is lower. Compare promised with promised: discount promised payments at the promised yield of
+    comparable debt.
+- front: 'Tampa Tribune: value what you buy'
+  back: |
+    Exhibit 10 includes Tampa, but the \$142M purchase excludes it. Subtract Tampa (≈ \$30M) from the DCF value before
+    comparing with the price: \(186.3 - 30 - 142 \approx +\$14\)M at \(g = 0\), 30% D/V.
+- front: 'Why can the rating loop have several "fixed points", and which one do you report?'
+  back: |
+    A worse rating raises \(r_D\) → more interest → lower coverage → worse rating, so pessimistic guesses can confirm
+    themselves (BBB and BB at 30% D/V). Start from an optimistic guess and report the first rating that reproduces
+    itself. At 40% D/V the loop slides to B and value falls (≈ \$173M): the trade-off theory.

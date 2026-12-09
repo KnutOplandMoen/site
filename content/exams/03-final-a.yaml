@@ -15,7 +15,7 @@ instructions: |
     diagrams).
   - You will not need to compute \(N(\cdot)\).
   - Values you may use: \(1.07^2 = 1.1449\), \(1.12^2 = 1.2544\), \(1.12^3 = 1.4049\), \(1.05^2 = 1.1025\), \(1.05^3 = 1.1576\),
-    \(1.05^4 = 1.2155\), \(1.05^5 = 1.2763\), \(1.05^{0.5} = 1.0247\), \(\sqrt{0.0165} = 0.12845\), \(\sqrt{0.02386} = 0.15447\).
+    \(1.05^4 = 1.2155\), \(1.05^5 = 1.2763\), \(1.05^{0.5} = 1.0247\).
   - The usual formula page applies: perpetuity \(A/r\), growing perpetuity \(A/(r-g)\), annuity
     \(\frac{A}{r}\left[1-\frac{1}{(1+r)^T}\right]\), growing annuity \(\frac{A}{r-g}\left[1-\left(\frac{1+g}{1+r}\right)^T\right]\).
 questions:
@@ -271,7 +271,7 @@ questions:
         points: 4
         difficulty: 2
         prompt: 'What is its Macaulay duration? In years, to 2 decimals.'
-        answer: 4.415
+        answer: 4.41
         unit: 'years'
         tol: 0.02
         solution: |
@@ -430,7 +430,7 @@ questions:
         points: 3
         difficulty: 1
         prompt: 'What is the volatility of a portfolio with 70% in S and 30% in B? In percent.'
-        answer: 15.447
+        answer: 15.45
         unit: '%'
         tol: 0.05
         solution: |
@@ -441,7 +441,7 @@ questions:
         points: 3
         difficulty: 1
         prompt: 'What is the Sharpe ratio of the 70/30 portfolio? To 3 decimals.'
-        answer: 0.4208
+        answer: 0.421
         tol: 0.003
         solution: |
           \[ SR = \frac{9.5\% - 3\%}{15.45\%} = 0.421. \]
@@ -451,7 +451,7 @@ questions:
         points: 3
         difficulty: 2
         prompt: 'Your analyst tells you that the tangency portfolio of the two funds is 50% S / 50% B. What is its Sharpe ratio? To 3 decimals.'
-        answer: 0.4282
+        answer: 0.428
         tol: 0.003
         solution: |
           \(E[r_T] = 0.5 \times 11\% + 0.5 \times 6\% = 8.5\%\).

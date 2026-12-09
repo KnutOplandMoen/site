@@ -1,7 +1,7 @@
 ---
 title: 'Diversification II: Portfolios and the Efficient Frontier'
 short: 'Portfolios'
-lectures: 'L11 (Session 11)'
+lectures: 'L11 s.61–99; L20 s.24–27'
 bmae: 'Ch. 7–8'
 instructor: 'Prof. Taillard'
 summary: 'How combining assets changes risk and return, how much risk diversification can remove, and which portfolio a rational investor should hold once a risk-free asset is available.'

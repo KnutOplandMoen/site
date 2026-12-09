@@ -464,3 +464,198 @@
     ability to pay in weak years, so the first forecast year is a defensible, conservative choice. State it either
     way. 2011 actual EBIT is distorted (a 2.1% margin), and EBITDA is not the table's definition.
   tags: [credit-rating, buffett]
+
+- id: cases-buffett-21
+  type: group
+  difficulty: 3
+  prompt: |
+    **Pushing leverage to 40% (\(g = 0\)).** Suppose the cost of equity at \(D/V = 40\%\) is 16.2% (extending the
+    guidance table's pattern). Coverage uses 2012F EBIT of \$14.2M; tax 35%. Yields: AAA 2.51%, AA 2.66%, A 2.86%,
+    BBB 3.71%, BB 6.26%, B 7.01%. Rating by EBIT/interest: AAA > 16; AA 10.5–16; A 7.5–10.5; BBB 5.25–7.5;
+    BB 3.5–5.25; B 1.75–3.5; CCC < 1.75. Your spreadsheet gives the value \(V\) of the business (incl. Tampa) at the
+    WACC implied by each rating at 40% leverage:
+
+    | Assumed rating | AAA | A | BBB | BB |
+    |---|---:|---:|---:|---:|
+    | \(V\) (\$M) | 192.14 | 190.52 | 186.70 | 176.13 |
+
+    The 2016 FCF is \$19.20M; at the B-rated WACC, the PV of the 2012–2016 FCFs is \$76.92M.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the WACC if you first guess that the debt is rated AAA? Answer in percent.'
+      answer: 10.37
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(WACC = 0.4 \times 0.65 \times 2.51\% + 0.6 \times 16.2\% = 0.653\% + 9.720\% = 10.37\%\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'Run the rating-consistency loop from the AAA guess. What happens?'
+      choices:
+        - 'AAA → A, and A is consistent'
+        - 'AAA → BBB, and BBB is consistent'
+        - 'AAA → BBB → BB → B, and B is consistent'
+        - 'AAA is consistent'
+      answer: 2
+      solution: |
+        AAA: \(D = 0.4 \times 192.14 = 76.86\), interest \(= 0.0251 \times 76.86 = 1.93\), coverage \(= 7.36\) → **BBB**.
+        BBB: \(D = 74.68\), interest \(= 2.77\), coverage \(= 5.13\) → **BB**.
+        BB: \(D = 70.45\), interest \(= 4.41\), coverage \(= 3.22\) → **B**.
+        B: with \(D \approx 69\)–70 and 7.01%, interest is about 4.9 and coverage about 2.9, inside the B band →
+        consistent. Each step down raises \(r_D\), which raises interest, which lowers coverage again: the
+        downward spiral of the circularity.
+    - type: numeric
+      difficulty: 3
+      prompt: 'Compute the B-rated WACC and the value \(V\) of the business (incl. Tampa) at that WACC, in \$ millions.'
+      answer: 173.25
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        \(WACC_B = 0.4 \times 0.65 \times 7.01\% + 0.6 \times 16.2\% = 1.823\% + 9.720\% = 11.543\%\).
+        \(TV_{2016} = 19.20/0.11543 = 166.34\); \(1.11543^5 = 1.7266\), so \(PV(TV) = 96.34\).
+        \(V = 76.92 + 96.34 = 173.25\). Check: \(D = 69.30\), interest \(= 4.86\), coverage \(= 2.92\) → B. Consistent.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Management would like the 40% debt to be rated A. Using the A-rated value in the table, what is the **minimum**
+        EBIT for which an A rating reproduces itself, in \$ millions?
+      answer: 16.35
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        At A: \(D = 0.4 \times 190.52 = 76.21\), interest \(= 0.0286 \times 76.21 = 2.180\). An A rating needs coverage
+        of at least 7.5: \(EBIT \ge 7.5 \times 2.180 = 16.35\). The 2012F EBIT of \$14.2M falls short. (With 2016F
+        EBIT of \$30M it would pass easily, which is why the choice of EBIT year must be stated.)
+    - type: tf
+      difficulty: 3
+      prompt: |
+        Moving from 30% leverage (A rating, \(V = \$186.3\)M) to 40% leverage raises the value of the newspapers
+        further, because the interest tax shield grows with the amount of debt.
+      answer: false
+      solution: |
+        **False.** At 40% the consistent rating is B and \(V\) falls to about \$173.3M, \$13M **less** than at 30%. The
+        extra tax shield is swamped by the jump in \(r_D\) (2.86% → 7.01%) and the higher \(r_E\). This is the
+        trade-off theory in numbers: value peaks at the highest leverage that keeps the rating investment grade.
+  source: 'Buffett case Q1 (rating-consistent WACC); trade-off theory'
+  tags: [credit-rating, wacc, circularity, tradeoff, buffett]
+
+- id: cases-buffett-22
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Berkshire's loan: \$400M face, 10.5% coupon paid quarterly (\$10.5M a quarter), 8 years, \$354M paid today. Suppose
+    you read the CCC+ yield of 10.26% as an **effective annual** rate (the Bonds chapters' convention) instead of an
+    APR. What is the loan's NPV to Berkshire?
+  choices:
+    - '+$51.2M'
+    - '+$13.4M'
+    - '+$59.4M'
+    - '$0, because a loan priced at the market yield has zero NPV'
+  answer: 2
+  solution: |
+    The quarterly rate is \(1.1026^{1/4} - 1 = 2.472\%\). Over 32 quarters the annuity factor is 21.936 and the
+    discount factor is 0.45778, so
+    \[ PV = 10.5 \times 21.936 + 400 \times 0.45778 = 230.33 + 183.11 = 413.44, \qquad \NPV = 413.44 - 354 = +59.4. \]
+    +\$51.2M is the APR reading (quarterly rate 2.565%). An effective 10.26% is a lower quarterly rate, hence a
+    higher PV. +\$13.4M compares the PV with the \$400M face instead of the \$354M actually paid. The zero-NPV
+    choice confuses the market *value* of the loan with the *price* Berkshire pays: NPV = value − price paid.
+  tags: [bond-pricing, oid, compounding, buffett]
+
+- id: cases-buffett-23
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Media General's own equity beta is 2.29 at a D/V of 84%. Unlevering with \(\beta_D = 0\) gives an asset beta of
+    0.37. Suppose instead that MEG's CCC+ debt has a beta of 0.8 (hypothetical). What asset beta do you get?
+  choices:
+    - '0.37'
+    - '1.92'
+    - '1.04'
+    - '2.29'
+  answer: 2
+  solution: |
+    \[ \beta_A = \tfrac{E}{V}\beta_E + \tfrac{D}{V}\beta_D = 0.16 \times 2.29 + 0.84 \times 0.8 = 0.366 + 0.672 = 1.04. \]
+    Near distress, debt carries much of the firm's risk, so assuming \(\beta_D = 0\) wildly understates \(\beta_A\)
+    (0.37). 1.92 is \(0.84 \times 2.29\) (the weights swapped). 2.29 does not unlever at all. Even 1.04 is not a clean
+    newspaper beta, because MEG also owns TV stations, and \(\beta_D\) is a guess. That is why the guide uses
+    pure-play newspapers (Belo, Gannett).
+  tags: [levering-beta, pure-play, default-risk, buffett]
+
+- id: cases-buffett-24
+  type: numeric
+  difficulty: 3
+  prompt: |
+    At 30% leverage (WACC 10.708%, \(1.10708^5 = 1.6630\)), the PV of the 2012–2016 FCFs is \$78.49M and the 2016 FCF
+    is \$19.20M. Berkshire pays \$142M, and the Tampa Tribune (\$30M, included in the forecast) is excluded from the
+    purchase. What constant long-run growth rate \(g\) after 2016 makes the newspaper purchase exactly zero-NPV?
+    Answer in percent (negative for a decline).
+  answer: -1.46
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Zero NPV needs \(V = 142 + 30 = 172\), so \(PV(TV) = 172 - 78.49 = 93.51\) and \(TV_{2016} = 93.51 \times 1.6630 = 155.51\).
+    \[ \frac{19.20\,(1+g)}{0.10708 - g} = 155.51 \;\Rightarrow\; g = \frac{155.51 \times 0.10708 - 19.20}{19.20 + 155.51}
+       = \frac{-2.548}{174.71} = -1.46\%. \]
+    The purchase is positive-NPV as long as the papers decline by less than about 1.5% a year forever. That is a more
+    useful way to present the growth judgement than a single base case.
+  tags: [terminal-value, negative-growth, sensitivity, buffett]
+
+- id: cases-buffett-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    If MEG pays every coupon and the principal, Berkshire earns 12.82% APR on the loan. Therefore Berkshire's
+    **expected** return on the loan is 12.82%.
+  answer: false
+  solution: |
+    **False.** 12.82% is the **promised** yield, earned only if MEG never defaults. MEG is CCC+, so there is a real
+    chance of default with partial recovery, and the expected return is below the promised yield. The loan is still
+    attractive because its promised yield (12.82%) is well above the promised yield the market demands for the same
+    risk (10.26%): compare promised with promised, as in the PV calculation.
+  tags: [default-risk, ytm, buffett]
+
+- id: cases-buffett-26
+  type: group
+  difficulty: 3
+  prompt: |
+    **Who gains from the deal?** Media General has about 23.1 million shares. On the announcement day its stock rose
+    from \$3.14 to \$4.18. Take the illustrative deal NPV for Berkshire of +\$80.1M (newspapers +14.3, loan +51.2,
+    warrants +14.6).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'By how much did the market value of MEG''s equity change on the announcement day, in \$ millions?'
+      answer: 24.02
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        \(23.1 \times (4.18 - 3.14) = 23.1 \times 1.04 = +\$24.0\)M, on a day the S&P 500 fell 1.5%.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Treat both numbers as real gains. What is the **minimum** total value the deal creates, in \$ millions?
+      answer: 104.1
+      unit: '$M'
+      tol: '1%'
+      solution: |
+        Total gain \(\ge 80.1 + 24.0 = \$104.1\)M. The \$24M is MEG shareholders' gain **after** paying for the
+        expensive loan, the warrants and the cheap sale of the papers, so the two gains add up. It is a minimum
+        because other claimants also gain: MEG's existing creditors now face less default risk.
+    - type: mcq
+      difficulty: 3
+      prompt: 'Where does this value most plausibly come from?'
+      choices:
+        - 'Berkshire''s low cost of capital, which makes the newspapers worth more in its hands'
+        - 'Avoiding default on May 25 and the deadweight costs of financial distress (legal costs, lost advertisers, fire sales)'
+        - 'Nowhere: one side''s gain must be the other side''s loss, so the market reaction is a mistake'
+        - 'The interest tax shield on the new $400M loan, which MEG can deduct'
+      answer: 1
+      solution: |
+        Value is created by removing **distress costs**. MEG faced default within days, and default would have
+        destroyed value (legal costs, lost advertisers, forced asset sales). Berkshire's own cost of capital is
+        irrelevant: the discount rate follows the risk of the cash flows. The deal is not zero-sum, because the pie
+        grows. The tax shield is a weak explanation: MEG has large losses and tax-loss carry-forwards and expects to
+        pay no cash taxes for years, so extra interest deductions are worth little to it.
+  source: 'Buffett case Q3 (both sides of the deal); MEG stock reaction'
+  tags: [distress, deal-npv, buffett]

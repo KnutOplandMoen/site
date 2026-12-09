@@ -110,14 +110,25 @@
     Minimum-variance frontier: lowest SD for each expected return (left edge of the feasible set). Efficient frontier:
     its **upper** part, above the GMV portfolio. The lower branch is dominated.
 
-- front: 'GMV weight (two assets)'
+- front: 'How does the course locate the GMV portfolio of two assets?'
   back: |
-    \(w_1 = (\sigma_2^2 - \sigma_{12})/(\sigma_1^2 + \sigma_2^2 - 2\sigma_{12})\).
+    Compute \(\sigma_p\) for a grid of weights (as in the IBM–Merck table, L11 s.70) and pick the lowest; with many
+    assets, use Solver (s.99). IBM–Merck: lowest SD near 40–45% IBM. (A closed-form weight exists but is not tested.)
 
 - front: 'Would anyone hold a dominated stock (PSet 3-1: XYZ)?'
   back: |
-    Yes. With \(\rho < 1\), mixing it in lowers portfolio risk: the GMV mix has 36.4% XYZ and SD 17.06% < 20%.
-    What matters is an asset's contribution to the portfolio.
+    Yes. With \(\rho = 0.2\), mixing it in lowers portfolio risk: 90% ABC / 10% XYZ has SD 18.66% < 20%, and the
+    lowest-SD mixes hold about a third in XYZ. What matters is an asset's contribution to the portfolio.
+
+- front: 'When is some long-only mix safer than the safer asset alone?'
+  back: |
+    Only if \(\rho < \sigma_1/\sigma_2\) (asset 1 = the safer one), i.e. \(\sigma_{12} < \sigma_1^2\). \(\rho < 1\) only
+    guarantees an SD below the *weighted average* of the SDs.
+
+- front: '"tangency portfolio" on L11 s.84 vs the tangency portfolio T'
+  back: |
+    On s.84 it means the point where an investor's indifference curve touches the frontier (no risk-free asset;
+    depends on \(\gamma\)). \(T\) is the maximum-Sharpe portfolio found with a risk-free asset, the same for everyone.
 
 - front: 'Why can adding an asset never hurt the frontier?'
   back: |

@@ -44,12 +44,17 @@ questions:
       - type: tf
         points: 5
         difficulty: 3
-        prompt: '**"TIPS protect their holders against both inflation risk and interest-rate risk."**'
+        prompt: |
+          **"A pension fund that must pay $50 million in 10 years, and holds 30-year zero-coupon Treasuries to fund
+          it, bears no interest-rate risk, because Treasuries cannot default and the fund will simply hold the bonds
+          for 10 years."**
         answer: false
         solution: |
-          False. TIPS remove **inflation** risk: payments are indexed to the CPI, so they are risk-free in real terms if
-          held to maturity. But their price is the PV of those payments at the **real** yield. If real yields rise before
-          you sell, a long TIPS loses value. It still has a duration.
+          False. The bonds mature 20 years **after** the payment date, so in 10 years the fund must sell them as 20-year
+          zeros at whatever the 20-year rate is then. Its assets have duration 30 and its liability duration 10. If
+          rates rise, the assets lose far more value than the liability (e.g. flat rates rising from 5% to 6% cut the
+          sale price per $1 of face from \(1/1.05^{20} = 0.377\) to \(1/1.06^{20} = 0.312\), −17%). Holding to maturity
+          removes price risk only if the bond matures when the cash is needed.
       - type: tf
         points: 5
         difficulty: 2
@@ -73,20 +78,21 @@ questions:
   - id: bond-risk-exam-02
     type: group
     prompt: |
-      **Question 2 (25 points): Duration and price sensitivity.** A 3-year Treasury bond pays a **5% annual coupon** on
-      a **$1,000** face value. Its yield to maturity is **6%**.
+      **Question 2 (28 points): Holding-period returns, duration and price sensitivity.** The Treasury yield curve is
+      flat at **6%**. A 3-year Treasury bond pays a **5% annual coupon** on a **$1,000** face value, so its yield to
+      maturity is **6%**. A 3-year **zero-coupon** Treasury with face value $1,000 is also available.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
-        prompt: 'What is the bond''s price? Round to the cent.'
+        prompt: 'What is the coupon bond''s price? Round to the cent.'
         answer: 973.27
         unit: '$'
         tol: 0.05
         solution: |
           \(50/1.06 + 50/1.06^2 + 1{,}050/1.06^3 = 47.17 + 44.50 + 881.60 = \$973.27\).
       - type: numeric
-        points: 6
+        points: 5
         difficulty: 2
         prompt: 'What is its (Macaulay) duration? Years, three decimals.'
         answer: 2.857
@@ -102,7 +108,7 @@ questions:
 
           \(D = 2{,}780.97/973.27 = 2.857\) years.
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 1
         prompt: 'What is its modified duration? Three decimals.'
         answer: 2.696
@@ -110,9 +116,9 @@ questions:
         solution: |
           \(MD = 2.857/1.06 = 2.696\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
-        prompt: 'Use MD to estimate the percentage price change if the yield rises by 75 basis points. Percent, two decimals, with sign.'
+        prompt: 'Use MD to estimate the percentage price change of the coupon bond if its yield rises by 75 basis points. Percent, two decimals, with sign.'
         answer: -2.02
         unit: '%'
         tol: 0.02
@@ -128,9 +134,9 @@ questions:
         solution: |
           \(\Delta P \approx -0.02022 \times 973.27 = -\$19.68\); estimated new price ≈ $953.59.
       - type: mcq
-        points: 5
+        points: 4
         difficulty: 3
-        prompt: 'The exact price at a 6.75% yield is $953.86. Which statement is correct?'
+        prompt: 'The coupon bond''s exact price at a 6.75% yield is $953.86. Which statement is correct?'
         choices:
           - 'The MD estimate ($953.59) is slightly below the exact price because the price–yield curve is convex; the gap would be negligible for a 5-basis-point move and larger for a 3-point move.'
           - 'The MD estimate is above the exact price, so MD understates the loss from rising yields.'
@@ -141,16 +147,42 @@ questions:
           \(953.59 < 953.86\): MD slightly **overstates** the loss. The tangent line lies below the convex price–yield curve
           (L6 s.21–22), and the error grows with \(|\Delta y|\). The duration is correct; a linear approximation cannot be
           exact for finite changes. Reinvestment of coupons does not enter today's price.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          You buy the 3-year **zero** today and sell it one year later, when the 2-year spot rate is **6.75%**. What is
+          your one-year holding-period return? Percent, two decimals, with sign.
+        answer: 4.52
+        unit: '%'
+        tol: 0.03
+        solution: |
+          Buy: \(P_{t,3} = 1{,}000/1.06^{3} = \$839.62\). Sell a 2-year zero: \(P_{t+1,2} = 1{,}000/1.0675^{2} = \$877.53\).
+          \[ R_{t,t+1} = \frac{877.53}{839.62} - 1 = 4.52\%. \]
+          Below the 6% yield because rates rose, but still positive: the bond rolled one year closer to maturity.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          What 2-year spot rate one year from now would make that one-year holding-period return on the zero exactly
+          **zero**? Percent, two decimals.
+        answer: 9.13
+        unit: '%'
+        tol: 0.03
+        solution: |
+          Zero return means the sale price equals the purchase price: \(1/(1+r)^{2} = 1/1.06^{3}\), so
+          \(1+r = 1.06^{3/2} = 1.09134\) and \(r = 9.13\%\). Rates would have to rise by more than 3 points to wipe out a
+          year's interest on this short bond; for a 30-year zero a much smaller rise would do it.
 
   - id: bond-risk-exam-03
     type: group
     prompt: |
-      **Question 3 (25 points): Immunization.** An insurance company must pay **$30 million in 8 years** and another
+      **Question 3 (22 points): Immunization.** An insurance company must pay **$30 million in 8 years** and another
       **$30 million in 16 years**. The term structure is flat at **4%**. The company sets aside assets equal to the PV of
       these liabilities and can invest only in **2-year** and **20-year** zero-coupon Treasuries.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the PV of the liabilities? In $ millions, two decimals.'
         answer: 37.94
@@ -159,7 +191,7 @@ questions:
         solution: |
           \(30/1.04^{8} + 30/1.04^{16} = 21.921 + 16.017 = \$37.94\)M.
       - type: numeric
-        points: 6
+        points: 5
         difficulty: 2
         prompt: 'What is the duration of the liabilities? Years, two decimals.'
         answer: 11.38
@@ -177,7 +209,7 @@ questions:
         solution: |
           \(20w + 2(1-w) = 11.378 \Rightarrow w = 9.378/18 = 52.10\%\) (47.90% in the 2-year zero).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'How many dollars go into the 20-year zero? In $ millions, two decimals.'
         answer: 19.76
@@ -209,7 +241,7 @@ questions:
       **97%** and nothing otherwise. Use the 5% nominal Treasury rate to discount its expected payoff.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the 1-year breakeven inflation rate? Percent.'
         answer: 3
@@ -218,7 +250,7 @@ questions:
         solution: |
           \(5\% - 2\% = 3\%\) (L6 s.41).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'Inflation turns out to be 4%. What real return did the nominal Treasury earn (exact formula)? Percent, two decimals.'
         answer: 0.96
@@ -227,7 +259,7 @@ questions:
         solution: |
           \(1.05/1.04 - 1 = 0.96\%\), less than the TIPS's 2% because inflation exceeded the breakeven.
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the price of the corporate bond? Round to the cent.'
         answer: 923.81
@@ -236,7 +268,7 @@ questions:
         solution: |
           \(P = 0.97 \times 1{,}000/1.05 = 970/1.05 = \$923.81\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is its promised yield? Percent, two decimals.'
         answer: 8.25
@@ -255,3 +287,17 @@ questions:
             **expected** return is \(970/923.81 - 1 = 5\%\), the same as the Treasury.
           - The 3.25-point spread just compensates for expected default losses. In addition, the corporate bond
             has more risk (defaults cluster in recessions), so it is not "better" on a risk-adjusted basis.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          Suppose inflation will be 4% (as in part b) whether or not the firm defaults. What is the corporate bond's
+          **expected real** return if you buy it at the price from part (c)? Percent, two decimals.
+        answer: 0.96
+        unit: '%'
+        tol: 0.02
+        solution: |
+          Expected nominal payoff \(= 0.97 \times 1{,}000 = \$970\), so the expected nominal return is
+          \(970/923.81 - 1 = 5\%\). In real terms: \(1.05/1.04 - 1 = 0.96\%\), exactly the Treasury's real return from
+          part (b). The 8.25% promised yield is irrelevant for the expected return: the bond carries default risk **and**
+          the same inflation risk as the nominal Treasury, and only the TIPS is risk-free in real terms.

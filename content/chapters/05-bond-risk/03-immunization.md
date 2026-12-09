@@ -167,7 +167,9 @@ in cash and can invest only in 1-year and 3-year risk-free ZCBs. Immunize.
 \(D^{L} = 20.951/9.234 = 2.269\) years.
 
 **Assets ≠ liabilities.** You have only $8M, less than the $9.234M PV. To make the **dollar** changes equal, use
-\(D^{A}P^{A} = D^{L}P^{L}\):
+\(D^{A}P^{A} = D^{L}P^{L}\). (The curve here is not flat. Strictly, each side's \(\Delta P\) carries its own
+\(1/(1+y)\) factor, and the factors cancel only if assets and liabilities share the same yield. We follow the
+recitation and ignore them, using the simplified condition.) Solving for the asset duration:
 \[ D^{A} = \frac{2.269 \times 9.234}{8} = 2.619 \text{ years}. \]
 With weight \(w\) in the 1-year ZCB: \(1\cdot w + 3(1-w) = 2.619 \Rightarrow w = 19.1\%\), so **$1.52M** in 1-year
 and **$6.48M** in 3-year ZCBs.
@@ -191,6 +193,14 @@ than the liabilities to move as many dollars.
 - **Large moves** ⇒ the MD approximation itself degrades (section 2).
 
 Immunization is therefore a **process**, not a one-time trade.
+
+<div data-q="bond-risk-immunization-27"></div>
+
+::: note Beyond the course
+If a bond exists whose payments exactly replicate the liability (for GM, a 15-year zero with $100M face), buying it
+hedges the liability for any rate change without rebalancing. This is called **cash-flow matching**. The course does
+not cover it and it is not tested; the lecture's tool is duration matching with the bonds available.
+:::
 
 ::: pitfall Common mistakes
 - **"Short-term T-bills are the safest asset for a pension fund."** Not if the liabilities are long. Safety is about

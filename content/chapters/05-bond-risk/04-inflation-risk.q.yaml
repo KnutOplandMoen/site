@@ -157,20 +157,6 @@
     slope; it depends on expected future short rates.
   tags: [term-premium, inflation-risk]
 
-- id: bond-risk-inflation-risk-10
-  type: numeric
-  difficulty: 1
-  prompt: |
-    A TIPS with $1,000 original principal was issued when the CPI was 250. At the next payment date the CPI is 265.
-    What is the inflation-adjusted principal? Round to the dollar.
-  answer: 1060
-  unit: '$'
-  tol: 0.5
-  solution: |
-    Principal is scaled by the change in the CPI since issuance: \(1{,}000 \times 265/250 = \$1{,}060\). Coupons are
-    paid on this adjusted principal, so the payments keep their purchasing power.
-  tags: [tips]
-
 - id: bond-risk-inflation-risk-11
   type: tf
   difficulty: 3
@@ -317,3 +303,94 @@
     \[ \frac{1.06 \times 1.02}{216.3/200} - 1 = \frac{1.0812}{1.0815} - 1 = -0.03\%. \]
     The fund's nominal wealth grew 8.12%, but its purchasing power is essentially unchanged.
   tags: [real-return, cpi]
+
+- id: bond-risk-inflation-risk-20
+  type: group
+  difficulty: 3
+  prompt: |
+    Two years ago an investor chose between a **2-year nominal zero-coupon Treasury** yielding **4.5%** a year and a
+    **2-year TIPS** with a real yield of **1.5%** a year. Either bond would be held to maturity. Since then the CPI has
+    gone from **250** to **260** (after one year) to **275** (after two years).
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What **annual** real return did the nominal zero deliver over the two years (exact formula)? Percent, two decimals, with sign.'
+      answer: -0.36
+      unit: '%'
+      tol: 0.03
+      solution: |
+        Nominal growth: \(1.045^2 = 1.092025\). Cumulative inflation: \(275/250 = 1.10\) (10%).
+        \[ 1 + r_{real,\,2y} = \frac{1.092025}{1.10} = 0.99275, \qquad r_{real} = 0.99275^{1/2} - 1 = -0.36\% \text{ a year}. \]
+        (Year by year: inflation was 4.00% and then 5.77%, an average of about 4.88% a year.)
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which statement is correct?'
+      choices:
+        - 'The nominal Treasury did better, because its 4.5% yield is three times the TIPS yield of 1.5%.'
+        - 'Both did equally well, because both are default-free Treasuries held to maturity.'
+        - 'Breakeven inflation at purchase was about 3% a year; realized inflation averaged about 4.9% a year, above breakeven, so the TIPS (1.5% real a year) did better.'
+        - 'The TIPS did better only because inflation was higher in year 2 than in year 1; with the order reversed, the nominal bond would have won.'
+      answer: 2
+      solution: |
+        Breakeven \(\approx 4.5\% - 1.5\% = 3\%\). Realized inflation (about 4.9% a year) exceeded it, so the nominal
+        bond's real return (−0.36% a year) fell below the TIPS's fixed 1.5% real. Comparing a nominal with a real yield
+        mixes units. Default-freedom says nothing about real returns. Only cumulative inflation (10%) matters for a
+        2-year zero held to maturity, not the order of the two years.
+    - type: tf
+      difficulty: 2
+      prompt: |
+        **"By holding the nominal zero to maturity, the investor removed its interest-rate (price) risk at her
+        horizon, but not its inflation risk."**
+      answer: true
+      solution: |
+        True. Holding to maturity locks in the nominal 4.5% a year whatever happens to rates. The **real** value of the
+        fixed dollar payoff still depends on realized inflation, which here pushed the real return below zero.
+  source: 'Original; combines L6 s.38–39 (real returns, inflation risk) and s.41 (TIPS, breakeven)'
+  tags: [real-return, breakeven, tips, inflation-risk]
+
+- id: bond-risk-inflation-risk-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If inflation turns out higher than expected, a company that issued long-term fixed-rate bonds gains in real
+    terms."**
+  answer: true
+  solution: |
+    True. The company owes a fixed number of **dollars**. Unexpectedly high inflation shrinks the real value
+    (purchasing power) of those payments, so the real burden of its debt falls. The bondholders bear the mirror-image
+    loss: this is the inflation risk of nominal bonds (L6 s.39), seen from the issuer's side.
+  tags: [inflation-risk, tf]
+
+- id: bond-risk-inflation-risk-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"An investor who expects inflation to equal exactly the breakeven rate expects the same real return from nominal
+    Treasuries and from TIPS of that maturity, so she should be indifferent between them even if her future spending
+    needs are fixed in real terms."**
+  answer: false
+  solution: |
+    False. Her **expected** real returns are (about) the same, but the risks are not. The nominal bond's real return
+    depends on realized inflation, which is uncertain (L6 s.39). TIPS are risk-free in real terms. With spending needs
+    fixed in real terms, TIPS match her liabilities and the nominal bond adds inflation risk, so she should prefer TIPS.
+  tags: [tips, breakeven, inflation-risk, tf]
+
+- id: bond-risk-inflation-risk-23
+  type: multi
+  difficulty: 2
+  prompt: |
+    The 10-year nominal Treasury yields **4.4%** and the 10-year TIPS yields **1.9%**. You expect inflation to average
+    **2.0%** a year over the next 10 years. Select **all** correct statements.
+  choices:
+    - 'The 10-year breakeven inflation rate is about 2.5%.'
+    - 'Your view favours buying nominal Treasuries and selling TIPS.'
+    - 'Because you expect positive inflation, TIPS are the better buy.'
+    - 'If you are right, the nominal bond earns about 2.4% real a year, versus 1.9% on TIPS.'
+    - 'The trade is riskless: you are guaranteed about 0.5 point a year more than on TIPS.'
+  answer: [0, 1, 3]
+  solution: |
+    Breakeven \(\approx 4.4\% - 1.9\% = 2.5\%\). You expect inflation **below** breakeven, so nominal bonds should win:
+    real return \(\approx 4.4\% - 2.0\% = 2.4\%\) vs. 1.9%. What matters is inflation relative to the breakeven, not
+    whether it is positive. The trade is a bet on inflation: if inflation comes in above 2.5%, it loses.
+  source: 'Mirror image of L6 s.42'
+  tags: [breakeven, tips]

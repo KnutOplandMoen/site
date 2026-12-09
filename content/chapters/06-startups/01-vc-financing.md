@@ -188,13 +188,29 @@ money. This is the pattern "most funded firms fail, with some spectacular winner
 
 <div data-q="startups-vc-financing-08"></div>
 
+### Multiple versus timing
+
+The multiple of invested capital answers "how many times my money?" but not "how fast?". A fund that turns $1 into
+$2 in four years has done much better than one that takes twelve years to do the same. That is why VCs also look at
+the **IRR** (42% of the surveyed VCs, L7 s.57), the annual rate that accounts for when the cash goes in and comes out.
+Two features of the fund structure improve the LPs' return on a given multiple:
+
+- **Drawdowns.** Capital is called only when a deal needs it, so LPs do not hand over money that would sit idle.
+- **Early or partial exits.** Selling part of a stake at an IPO returns cash sooner, so the same multiple is earned
+  over a shorter period.
+
+You will not be asked to compute a multi-period fund IRR here. Know the direction of these effects.
+
+<div data-q="startups-vc-financing-22"></div>
+
 ## MIT and start-ups (context)
 
 The lecture also shows MIT's start-up record (L7 s.34–35). In 2015, active companies founded by MIT alumni employed
 about 4.6 million people and had about $1.9 trillion in annual revenue. MIT ranks third in PitchBook's graduate
-rankings for VC-backed founders (behind Stanford and Harvard) despite a much smaller alumni base. Recent Sloan start-ups
-had mixed fates: Beepi folded, Klaviyo went public, Solstice was sold. Treat these numbers as background, not as
-exam material.
+rankings for VC-backed founders (behind Stanford and Harvard) despite a much smaller alumni base. The lecture shows
+recent Sloan "**unicorn**" candidates. A **unicorn** is a private, venture-backed start-up valued at **$1 billion or
+more**. The name says how rare such firms are. These candidates had mixed fates: Beepi folded, Klaviyo went public,
+Solstice was sold. Treat these numbers as background, not as exam material.
 
 ## Which VC funds perform best? (time permitting)
 

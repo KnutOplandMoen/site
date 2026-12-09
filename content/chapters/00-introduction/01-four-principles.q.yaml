@@ -220,8 +220,8 @@
 
     "All assets must offer the same expected return" is wrong. Different risks command different expected returns.
 
-    "Risky assets must be priced below the risk-free PV of their expected payoff" is a consequence of
-    **risk aversion**, not of no arbitrage. A risk-neutral world would also
+    "Risky assets must be priced below the risk-free PV of their expected payoff" is (for typical assets with a
+    positive risk premium) a consequence of **risk aversion**, not of no arbitrage. A risk-neutral world would also
     have no arbitrage, but its risky assets would sell at the risk-free PV of their expected payoffs.
   tags: [no-arbitrage]
 

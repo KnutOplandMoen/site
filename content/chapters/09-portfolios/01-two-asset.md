@@ -127,6 +127,12 @@ With perfect correlation the portfolio SD is exactly the weighted average of the
 
 The expected return is still the weighted average. **Diversification lowers risk without lowering expected return.** That is why it is often called the only free lunch in finance.
 
+**Below the average is not the same as below the safer asset.** \(\rho < 1\) guarantees that the portfolio SD is below the *weighted average* of the SDs. Whether some long-only mix is safer than the *safer* asset on its own is a stronger condition. Let asset 1 be the safer one (\(\sigma_1 < \sigma_2\)) and move a small fraction \(\varepsilon\) of the money into asset 2. Plugging \(w_1 = 1-\varepsilon\) into the variance formula and dropping the tiny \(\varepsilon^2\) terms gives
+\[ \sigma_p^2 \approx \sigma_1^2 - 2\varepsilon\,(\sigma_1^2 - \sigma_{12}) . \]
+The variance falls only if \(\sigma_{12} < \sigma_1^2\), i.e. \(\rho < \sigma_1/\sigma_2\). For ABC (20%) and XYZ (25%) in the example above, that threshold is 0.8, and \(\rho = 0.2\) is far below it. For a 20% stock and a 40% stock it is 0.5: with \(\rho = 0.6\), every long-only mix is riskier than the 20% stock, even though diversification still beats the weighted average.
+
+<div data-q="portfolios-two-asset-19"></div>
+
 ::: example The lecture's picture (L11 s.67)
 Two assets have the same expected return and the same SD of 15%. For a 50/50 portfolio,
 \(\sigma_p^2 = 0.25(0.0225) + 0.25(0.0225) + 2(0.25)\rho(0.0225) = 0.01125(1+\rho)\):
@@ -155,11 +161,13 @@ Two assets have the same expected return and the same SD of 15%. For a 50/50 por
 <path class="s3" d="M56.0 31.0 L84.2 42.0 L112.4 52.3 L140.6 61.8 L168.8 70.5 L197.0 78.1 L225.2 84.6 L253.4 89.9 L281.6 93.8 L309.8 96.1 L338.0 96.9 L366.2 96.1 L394.4 93.8 L422.6 89.9 L450.8 84.6 L479.0 78.1 L507.2 70.5 L535.4 61.8 L563.6 52.3 L591.8 42.0 L620.0 31.0"/>
 <path class="s1" d="M56.0 31.0 L84.2 47.6 L112.4 63.8 L140.6 79.2 L168.8 93.8 L197.0 107.2 L225.2 119.1 L253.4 129.2 L281.6 136.9 L309.8 141.8 L338.0 143.5 L366.2 141.8 L394.4 136.9 L422.6 129.2 L450.8 119.1 L479.0 107.2 L507.2 93.8 L535.4 79.2 L563.6 63.8 L591.8 47.6 L620.0 31.0"/>
 <path class="muted" d="M56.0 31.0 L84.2 53.5 L112.4 76.0 L140.6 98.5 L168.8 121.0 L197.0 143.5 L225.2 166.0 L253.4 188.5 L281.6 211.0 L309.8 233.5 L338.0 256.0 L366.2 233.5 L394.4 211.0 L422.6 188.5 L450.8 166.0 L479.0 143.5 L507.2 121.0 L535.4 98.5 L563.6 76.0 L591.8 53.5 L620.0 31.0"/>
+<path class="s2 dash" d="M56.0 31.0 L84.2 50.6 L112.4 69.8 L140.6 88.6 L168.8 106.8 L197.0 124.1 L225.2 140.2 L253.4 154.4 L281.6 166.0 L309.8 173.7 L338.0 176.5 L366.2 173.7 L394.4 166.0 L422.6 154.4 L450.8 140.2 L479.0 124.1 L507.2 106.8 L535.4 88.6 L563.6 69.8 L591.8 50.6 L620.0 31.0"/>
 <text x="338.0" y="26.5" text-anchor="middle">ρ = +1 (no diversification)</text>
-<text x="338.0" y="56" text-anchor="middle">ρ = 0.5</text>
-<text x="338.0" y="92" text-anchor="middle">ρ = 0</text>
-<text x="338.0" y="138" text-anchor="middle">ρ = −0.5</text>
-<text x="356" y="240" text-anchor="start">ρ = −1: zero risk at w = 50%</text>
+<text x="338.0" y="48" text-anchor="middle">ρ = 0.5</text>
+<text x="338.0" y="84" text-anchor="middle">ρ = 0</text>
+<text x="338.0" y="130" text-anchor="middle">ρ = −0.5</text>
+<text x="338.0" y="166" text-anchor="middle">ρ = −0.75</text>
+<text x="374" y="252" text-anchor="start">ρ = −1: zero risk at w = 50%</text>
 </svg>
 <figcaption>Portfolio SD as a function of the weight in asset 1, for two assets with σ = 15% each (L11 s.67). Only with ρ = +1 is there no diversification. The lower the correlation, the deeper the "smile". With ρ = −1 a 50/50 mix is riskless.</figcaption>
 </figure>
@@ -212,7 +220,7 @@ The full table from the slide shows the typical shape:
 | Mean (monthly) | 0.90% | 0.91% | 0.92% | 0.93% | 0.94% | 0.95% | 0.96% |
 | SD (monthly) | 6.98% | 6.02% | 5.57% | 5.58% | 5.76% | 6.52% | 7.69% |
 
-The mean moves in a straight line with the weight. The SD first **falls** below both stocks' SDs, reaches a minimum near 40–45% IBM, and then rises again. In a mean–SD diagram the combinations trace a curve that bulges to the left (a hyperbola). [Section 4](/ch/portfolios/efficient-frontier/) builds on this curve.
+The mean moves in a straight line with the weight. The SD first **falls** below both stocks' SDs, reaches a minimum near 40–45% IBM (the lowest SD in the table, 5.57% at 40%), and then rises again. Reading the minimum off a table like this is how the course locates the minimum-variance mix. In a mean–SD diagram the combinations trace a curve that bulges to the left (a hyperbola). [Section 4](/ch/portfolios/efficient-frontier/) builds on this curve.
 
 <div data-widget="portfolios-two-asset" data-title="Two-asset frontier: play with the correlation"></div>
 

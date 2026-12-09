@@ -290,7 +290,170 @@
   answer: 1
   solution: |
     LPs **commit** capital when the fund is raised but hand it over only when the GPs **draw it down** for a specific
-    investment (L7 s.29, step 3). Choice A is the hedge-fund or portfolio meaning of "drawdown", not the VC meaning.
+    investment (L7 s.29, step 3). A loss in value when a company fails is the hedge-fund or portfolio meaning of "drawdown", not the VC meaning.
     LPs generally cannot withdraw early: VC funds are illiquid, long-horizon commitments.
   source: 'L7 s.29'
   tags: [fund-structure]
+
+- id: startups-vc-financing-18
+  type: group
+  difficulty: 3
+  prompt: |
+    **Redwood Ventures Fund II.** LPs commit **$250M**. Over its first three years the GPs make drawdowns of **$60M, $80M and $40M** and invest the money equally in **18 start-ups** ($10M each). Ignore fees. The exits play out as follows:
+
+    | Year | Event | Cash to the fund ($M) |
+    |---|---|---:|
+    | 5 | Two companies are acquired, each for 3× the fund's cost | 60 |
+    | 6 | One company goes public; the fund sells **half** its stake | 90 |
+    | 7 | The fund sells the **other half** of that stake | 120 |
+    | 8 | Five companies are sold, each returning exactly its cost | 50 |
+    | — | The other ten companies fail | 0 |
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How much of the LPs'' commitment (in $ millions) is still uncalled?'
+      answer: 70
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Drawn: \(60 + 80 + 40 = 180\). Uncalled: \(250 - 180 = \$70\text{M}\). That money stays with the LPs until (and
+        unless) the GPs call it.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the fund''s multiple of invested capital on the capital drawn? Answer to two decimals.'
+      answer: 1.78
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        Total distributions: \(60 + 90 + 120 + 50 + 0 = \$320\text{M}\).
+        \[ \text{Multiple} = \frac{320}{180} = 1.78\times \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What percentage of all the cash returned comes from the single IPO company? Answer in percent, to one decimal.'
+      answer: 65.6
+      unit: '%'
+      tol: 0.2
+      solution: |
+        The IPO company returned \(90 + 120 = \$210\text{M}\), or 21× its $10M cost. Its share: \(210/320 = 65.6\%\).
+        Without it the fund would have returned \(110/180 = 0.61\times\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Keep every other outcome as in the table. How many times its $10M cost would the IPO company have had to return in total for the fund to reach a multiple of **2.5×** on the capital drawn?'
+      answer: 34
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        Target distributions: \(2.5 \times 180 = \$450\text{M}\). The other 17 companies return \(60 + 50 = \$110\text{M}\).
+        The IPO company must return \(450 - 110 = \$340\text{M}\), which is **34×** its cost. One company has to carry
+        the whole fund. This is why VCs only back firms that could plausibly return the fund on their own.
+    - type: open
+      difficulty: 3
+      prompt: 'A rival fund also reports a 1.78× multiple of invested capital, but it drew all $180M at closing and received most of its cash in years 10–12. Explain why Redwood''s LPs were better off, even though the two multiples are equal. Use the drawdown structure and the timing of the exits.'
+      solution: |
+        A strong answer (qualitative):
+        - The **multiple of invested capital ignores time**. $1.78 back per $1 is worth more if it arrives in years 5–8
+          than in years 10–12, because LPs can reinvest it sooner. On a time-value basis (IRR, the second most popular
+          VC metric in L7 s.57), Redwood's return is higher.
+        - **Drawdowns** help too. Redwood called the money in three tranches as it found deals, so the LPs kept the
+          uncalled money invested elsewhere. A fund that takes all the money at closing makes LPs hold idle capital, which
+          lowers their return on every dollar committed.
+        - Partial exits (selling half the IPO stake in year 6) return cash early. Same multiple, shorter holding
+          period, so a higher annual return.
+  source: 'Original; L7 s.29 (drawdowns), s.57 (multiple vs IRR), L20 s.21 (skewed outcomes)'
+  tags: [fund-structure, vc-returns]
+
+- id: startups-vc-financing-19
+  type: group
+  difficulty: 3
+  prompt: |
+    **The funnel and the home run.** A seed fund receives **1,500 business plans** a year and, like the lecture's average VC (L7 s.33), funds about **1 in 100**. It invests the same amount in each funded company. Its experience is that **50%** of funded companies return nothing, **25%** return 1× their cost, **20%** return 3×, and the remaining **5%** are "home runs".
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How many companies does the fund back from one year''s plans?'
+      answer: 15
+      unit: 'firms'
+      tol: 0.01
+      solution: |
+        \(1{,}500 \times 1\% = 15\) companies.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What multiple must each home run return for the fund''s overall (gross) multiple of invested capital to be **3×**?'
+      answer: 43
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        Per dollar invested, the average multiple is
+        \(0.50 \times 0 + 0.25 \times 1 + 0.20 \times 3 + 0.05 \times H = 0.85 + 0.05H\).
+        Setting this equal to 3: \(0.05H = 2.15\), so \(H = 43\times\). The 95% of companies that are not home runs
+        return only 0.85/0.95 = 0.89× on average, so the fund's entire profit comes from the top 5%.
+    - type: numeric
+      difficulty: 3
+      prompt: 'Suppose instead that home runs return only **30×**, while 25% still return 1× and 20% return 3×; the remaining companies fail. What percentage of companies must be home runs for the fund to reach 3×? Answer in percent, to two decimals.'
+      answer: 7.17
+      unit: '%'
+      tol: 0.03
+      solution: |
+        With a home-run share \(h\), failures are \(0.55 - h\) and return nothing:
+        \[ 0.25 \times 1 + 0.20 \times 3 + 30h = 3 \;\Rightarrow\; 30h = 2.15 \;\Rightarrow\; h = 7.17\% \]
+        A smaller home run needs to happen more often: about 1 company in 14 instead of 1 in 20.
+    - type: tf
+      difficulty: 2
+      prompt: '**True or false?** "Since 75% of the funded companies return at most their cost, this fund cannot earn a high multiple of invested capital."'
+      answer: false
+      solution: |
+        **False.** VC returns are extremely skewed. The fund's multiple is an *average* weighted by dollars returned,
+        and a few home runs can more than pay for many failures (L20 s.21: "most funded firms fail, with some
+        spectacular winners to compensate"). The typical company tells you little about the fund.
+  source: 'Original; L7 s.33, s.70; L20 s.21'
+  tags: [vc-returns]
+
+- id: startups-vc-financing-20
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Of the companies first funded by VCs in 1991–2000, **14%** went public and **33%** were acquired (L7 s.33). The lecture's summary says that only about **25%** of funded firms achieve a *successful* exit. If every IPO counts as successful, what percentage of the **acquisitions** must have been unsuccessful (e.g. fire sales or acqui-hires)? Answer in percent, to one decimal.
+  answer: 66.7
+  unit: '%'
+  tol: 0.2
+  solution: |
+    Successful exits are 25% of funded firms, and IPOs account for 14 of those percentage points. So successful
+    acquisitions are \(25\% - 14\% = 11\%\) of funded firms. Acquisitions are 33% of funded firms, so the unsuccessful
+    share of acquisitions is
+    \[ \frac{33 - 11}{33} = \frac{22}{33} = 66.7\% \]
+    About two acquisitions in three are not successes. "Acquired" is not the same as "won", which is why
+    "fewer than 50%, closer to 25%" is lower than IPOs plus acquisitions (47%).
+  source: 'L7 s.33, s.70 data'
+  tags: [vc-returns]
+
+- id: startups-vc-financing-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    In 2025, AI and machine-learning deals were **65.4%** of US VC deal **value** but only **39.4%** of deal **count** (L7 s.32). By what factor was the average AI deal larger than the average non-AI deal? Answer as a multiple, to two decimals.
+  answer: 2.91
+  unit: 'x'
+  tol: 0.03
+  solution: |
+    Average deal size is proportional to (share of value) ÷ (share of count):
+    - AI: \(0.654 / 0.394 = 1.660\)
+    - Non-AI: \(0.346 / 0.606 = 0.571\)
+    \[ \frac{1.660}{0.571} = 2.91\times \]
+    The trap is \(0.654/0.394 = 1.66\), which compares AI deals with the average of *all* deals, AI included.
+    The many "mega-rounds" of $100M+ explain the gap.
+  source: 'L7 s.32 data'
+  tags: [vc-market]
+
+- id: startups-vc-financing-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** "Two VC funds make exactly the same investments with exactly the same exits. Fund P calls the LPs' committed capital only when it needs it for a deal; Fund Q collects all commitments at closing and holds the cash until it invests. The LPs' annual return (IRR) on the money they hand over is the same in both funds, because the investments are identical."
+  answer: false
+  solution: |
+    **False.** In Fund Q the LPs hand over money earlier and it sits idle as cash, earning little, before it is
+    invested. The same exit proceeds then come back on more dollar-years of LP capital, so the IRR is lower. This is
+    why VC funds use **drawdowns** (L7 s.29): committed capital stays with the LPs until a deal needs it. The
+    multiple of invested capital also ignores this timing, which is why VCs look at IRR as well (L7 s.57).
+  source: 'L7 s.29, s.57'
+  tags: [fund-structure, vc-returns]

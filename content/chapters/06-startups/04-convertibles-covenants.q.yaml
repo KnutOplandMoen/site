@@ -299,9 +299,10 @@
   answer: 2
   solution: |
     L7 s.48 lists two risks: **pressure to obtain very large liquidity events** (mediocre exits mostly go to the
-    preferred) and **the entrepreneur bearing a large fraction of the residual risk**. Choice A is wrong because the VC
-    converts and shares the upside. Choice B is wrong because there is no required repayment up front. Choice D is
-    wrong because the VC has the *most* control before conversion.
+    preferred) and **the entrepreneur bearing a large fraction of the residual risk**. "No share of the upside" is wrong
+    because the VC converts and shares the upside. "Large fixed interest payments" is wrong because there is no
+    required repayment up front. "Loses all control rights before conversion" is wrong because the VC has the *most*
+    control before conversion.
   source: 'L7 s.48'
   tags: [convertible]
 

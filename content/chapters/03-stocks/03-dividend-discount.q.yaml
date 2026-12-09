@@ -47,16 +47,21 @@
   tags: [implied-r, dividend-yield]
 
 - id: stocks-dividend-discount-04
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A stock is expected to pay a dividend of $2.50 next year. Dividends grow at 4% per year forever, and the discount
-    rate is 9%. What is the stock price? Answer in dollars.
-  answer: 50
-  unit: '$'
-  tol: 0.05
+    rate is 9%. What is the stock price?
+  choices:
+    - '$50.00'
+    - '$27.78'
+    - '$52.00'
+    - '$62.50'
+  answer: 0
   solution: |
     \[ P_0 = \frac{D_1}{r-g} = \frac{2.50}{0.09 - 0.04} = \frac{2.50}{0.05} = \$50.00 \]
+    $27.78 ignores growth (\(2.50/0.09\)). $52.00 grows the dividend once more (\(2.60/0.05\)), but $2.50 is
+    already next year's dividend. $62.50 divides by \(g\) instead of \(r - g\).
   source: 'L4 s.44'
   tags: [gordon]
 
@@ -126,17 +131,21 @@
   tags: [gordon, future-price, timing]
 
 - id: stocks-dividend-discount-09
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A stock trades at $40. Its next dividend is expected to be $1.60, and dividends are expected to grow at 6% per
-    year forever. What is the expected rate of return on the stock? Answer in percent.
-  answer: 10
-  unit: '%'
-  tol: 0.02
+    year forever. What is the expected rate of return on the stock?
+  choices:
+    - '10.00%'
+    - '4.00%'
+    - '6.00%'
+    - '10.24%'
+  answer: 0
   solution: |
     \[ r = \frac{D_1}{P_0} + g = \frac{1.60}{40} + 6\% = 4\% + 6\% = 10\% \]
-    The dividend yield is 4% and the expected capital gain is 6%.
+    The dividend yield is 4% and the expected capital gain is 6%; each alone is only one component of the return.
+    10.24% grows the $1.60 by another 6%, but it is already next year's dividend.
   source: 'L4 s.45'
   tags: [implied-r]
 
@@ -185,14 +194,18 @@
     **Lakeside Water** is a regulated utility. It **has just paid** its annual dividend of **$2.40** per share.
     Dividends are expected to grow at **2.5%** per year forever. Investors require **7.5%** per year on the stock.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'What is next year''s expected dividend \(D_1\)? Answer in dollars.'
-      answer: 2.46
-      unit: '$'
-      tol: 0.005
+      prompt: 'What is next year''s expected dividend \(D_1\)?'
+      choices:
+        - '$2.46'
+        - '$2.40'
+        - '$2.58'
+        - '$2.34'
+      answer: 0
       solution: |
-        \(D_1 = D_0(1+g) = 2.40 \times 1.025 = \$2.46\).
+        \(D_1 = D_0(1+g) = 2.40 \times 1.025 = \$2.46\). $2.40 is the dividend already paid (\(D_0\)). $2.58 grows it
+        at the required return instead of \(g\), and $2.34 divides by 1.025 instead of multiplying.
     - type: numeric
       difficulty: 2
       prompt: 'What is the share price today? Answer in dollars.'
@@ -299,10 +312,12 @@
     - 'The Gordon model can be used for any firm as long as \(D_1 > 0\).'
   answer: [0, 2, 3]
   solution: |
-    A) True: \(P_t\) is ex-dividend by the lecture's convention. B) False: she also receives \(P_2\), which equals
-    the PV of all later dividends, so her holding period does not change the value. C) True: \(r_t\) is a
-    risk-adjusted discount rate. D) True: a constant perpetual dividend is a perpetuity, \(D/r\). E) False:
-    Gordon also needs **constant** growth forever with \(g < r\).
+    - Ex-dividend price: **true**, by the lecture's convention.
+    - Sell after two years, so use only two dividends: **false**. She also receives \(P_2\), which equals the PV of
+      all later dividends, so her holding period does not change the value.
+    - Discount rate reflects risk: **true**. \(r_t\) is a risk-adjusted discount rate.
+    - Fixed $6 preferred dividend worth $6/r: **true**. A constant perpetual dividend is a perpetuity, \(D/r\).
+    - Gordon for any firm with \(D_1 > 0\): **false**. Gordon also needs **constant** growth forever with \(g < r\).
   source: 'L4 s.43–44; L8 s.9'
   tags: [ddm, definitions]
 
@@ -354,17 +369,21 @@
   tags: [gordon, future-price, implied-growth]
 
 - id: stocks-dividend-discount-19
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A preferred stock pays a fixed dividend of $6.00 per year forever, starting next year. Investors require 7.5%.
-    What is it worth? Answer in dollars.
-  answer: 80
-  unit: '$'
-  tol: 0.05
+    What is it worth?
+  choices:
+    - '$80.00'
+    - '$74.42'
+    - '$86.00'
+    - 'It cannot be valued without a growth rate.'
+  answer: 0
   solution: |
     A no-growth perpetuity: \(P_0 = D/r = 6/0.075 = \$80\). Preferred stock's pre-set dividend makes it the simplest
-    DDM case (\(g = 0\)).
+    DDM case (\(g = 0\)). $74.42 discounts the perpetuity one extra year. $86.00 adds a dividend paid today, but
+    the first dividend arrives next year. The growth rate is known: it is zero.
   source: 'L4 s.19 (preferred, pre-set dividend); L8 s.9 (perpetuity)'
   tags: [preferred, perpetuity]
 
@@ -404,3 +423,78 @@
     Buying at the fair value of $50 would earn exactly \(r = 9\%\): \((2.50 + 52 - 50)/50 = 9\%\).
   source: 'Original; L4 s.24 (return incl. dividends), s.44'
   tags: [gordon, returns]
+
+- id: stocks-dividend-discount-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A firm cuts next year's dividend in half and invests the money in projects with zero NPV. Since the Gordon
+    price \(D_1/(r - g)\) is proportional to \(D_1\), the share price falls."**
+  answer: false
+  solution: |
+    False. The Gordon formula holds \(g\) fixed, but reinvesting the cut dividend **raises future dividends**, so
+    \(g\) rises too. Zero-NPV projects earn exactly the required return, so the PV of the extra future dividends
+    equals the dividend given up, and the price is **unchanged** (with ROE = r, \(P_0 = BV_0\) whatever the
+    payout). The price falls only if the money goes into negative-NPV projects (ROE < r) and rises if ROE > r.
+  source: 'L4 s.44; L8 s.22, s.24'
+  tags: [gordon, payout-policy, roe-vs-r]
+
+- id: stocks-dividend-discount-23
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A stock is expected to pay $3.00 next year. Investors require 9%, and dividends are expected to grow 4% per year
+    forever. News of higher expected inflation raises the required return to **10%** and the long-run (nominal)
+    dividend growth forecast to **4.5%**. Next year's dividend stays at $3.00. What happens to the price?
+  choices:
+    - 'It falls from $60.00 to $54.55 (−9.1%).'
+    - 'It falls from $60.00 to $50.00 (−16.7%).'
+    - 'It stays at $60.00, because \(r\) and \(g\) both rise.'
+    - 'It rises from $60.00 to $66.67 (+11.1%).'
+  answer: 0
+  solution: |
+    Only \(r - g\) matters: it goes from \(9\% - 4\% = 5\%\) to \(10\% - 4.5\% = 5.5\%\). So \(P_0\) goes from
+    \(3/0.05 = \$60.00\) to \(3/0.055 = \$54.55\), a fall of 9.1%. $50.00 applies only the higher \(r\) and forgets
+    that \(g\) also rose. The price would stay at $60.00 only if \(r\) and \(g\) rose by the **same** amount.
+    $66.67 applies only the higher \(g\).
+  source: 'Original; L4 s.44 (sensitivity of the Gordon price)'
+  tags: [gordon, sensitivity]
+
+- id: stocks-dividend-discount-24
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Tern Airlines **has just paid** its annual dividend of $2.00. Just before the announcement below, its stock
+    traded at $34.33. To rebuild its balance sheet, Tern announces that it will pay **no dividend in years 1 and 2**.
+    In year 3 it will resume with a dividend of **$2.20**, which will then grow at **3%** per year forever. The
+    required return is **9%**. What is a share worth after the announcement? Answer in dollars.
+  answer: 30.86
+  unit: '$'
+  tol: '0.3%'
+  solution: |
+    The dividends from year 3 on form a growing perpetuity whose first payment is at \(t = 3\), so its value sits at
+    \(t = 2\):
+    \[ P_2 = \frac{D_3}{r - g} = \frac{2.20}{0.09 - 0.03} = \$36.67, \qquad P_0 = \frac{36.67}{1.09^2} = \$30.86 \]
+    Discounting \(P_2\) three years gives $28.31, the usual timing slip. The old price of $34.33 is not needed: it
+    is what the stock was worth with uninterrupted dividends (\(2.06/0.06\)).
+  source: 'Original; L4 s.44, L8 s.20 (Gordon at a later date)'
+  tags: [gordon, timing, distractor-data]
+
+- id: stocks-dividend-discount-25
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Vale Utilities **has just paid** its annual dividend of $2.00 and now trades at $53.00. One year ago, just after
+    the previous dividend, it traded at $50.00. Its book value is $31 per share. Assume the market priced the
+    stock with the Gordon model in both years, with the same required return and growth rate. What required
+    return does the market price imply? Answer in percent.
+  answer: 10
+  unit: '%'
+  tol: 0.02
+  solution: |
+    In the Gordon model the (ex-dividend) price grows at \(g\): \(g = 53/50 - 1 = 6\%\). The quoted dividend is
+    \(D_0\), so \(D_1 = 2.00 \times 1.06 = 2.12\) and
+    \[ r = \frac{D_1}{P_0} + g = \frac{2.12}{53} + 6\% = 4\% + 6\% = 10\% \]
+    Using \(D_0/P_0\) gives 9.77%. Dividing by last year's price gives 10.24%. Book value is not needed.
+  source: 'Original; L4 s.45 (implied cost of capital), s.44–45 (price grows at g)'
+  tags: [implied-r, gordon, distractor-data]

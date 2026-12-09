@@ -140,32 +140,42 @@
   tags: [voting, governance]
 
 - id: stocks-equity-markets-10
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A company has 3.2 billion shares outstanding, and they trade at $45 per share. What is its market
-    capitalization? Answer in **$ billions**.
-  answer: 144
-  unit: '$B'
-  tol: '0.5%'
+    capitalization?
+  choices:
+    - '$144 billion'
+    - '$14.1 billion'
+    - '$1.44 trillion'
+    - 'It cannot be computed without the book value of equity.'
+  answer: 0
   solution: |
     Market cap = number of shares × price per share = 3.2B × $45 = **$144 billion**. This is the market value of
     the firm's equity. It is the number to compare with a DCF **equity** value, not with enterprise value.
+    $14.1 billion divides the price by the number of shares, and $1.44 trillion slips a decimal place. Book value
+    is an accounting number and plays no role in market capitalization.
   source: 'L4 s.32, s.37'
   tags: [market-cap]
 
 - id: stocks-equity-markets-11
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     You buy 2,000 shares of a start-up airline at $30 per share. Two years later it goes bankrupt with debts far
-    larger than its assets. What is the **maximum** amount you can lose? Answer in dollars.
-  answer: 60000
-  unit: '$'
-  tol: '0.5%'
+    larger than its assets. What is the **maximum** amount you can lose?
+  choices:
+    - '$60,000'
+    - '$60,000 plus your share of the debts that the assets cannot cover'
+    - 'Nothing, because in bankruptcy the creditors bear all the losses'
+    - 'There is no limit, because shareholders own the firm'
+  answer: 0
   solution: |
-    Limited liability: you can lose at most what you invested, \(2{,}000 \times \$30 = \$60{,}000\). The creditors
-    absorb the rest of the shortfall.
+    Limited liability: you can lose at most what you invested, \(2{,}000 \times \$30 = \$60{,}000\). Your shares can
+    fall to zero, but the creditors cannot claim your other wealth, so they absorb the rest of the shortfall.
+    Owning the firm does not make you liable for its debts, and the creditors bear losses only **after** the
+    shareholders have been wiped out.
   source: 'L4 s.19'
   tags: [limited-liability]
 
@@ -255,8 +265,8 @@
     - type: numeric
       difficulty: 2
       prompt: |
-        Over a 10-year window in the late 1970s, the S&P 500 earned an average nominal return of about 5.5% per
-        year while realized CPI inflation averaged 7.5% per year. Using the lecture's approximation (real =
+        Suppose that over a 10-year window in the late 1970s the S&P 500 earned an average nominal return of about
+        5.5% per year while realized CPI inflation averaged about 7.5% per year (illustrative numbers). Using the lecture's approximation (real =
         nominal − inflation), what was the average real return? Answer in percent.
       answer: -2
       unit: '%'
@@ -324,14 +334,14 @@
 
 - id: stocks-equity-markets-17
   type: group
-  difficulty: 3
+  difficulty: 2
   prompt: |
     **Delta Robotics** is liquidated. Its assets fetch **$160 million**. It owes **$100 million** to bondholders. It
     has **2 million preferred shares**, each with a **$20** liquidation preference, and **5 million common shares**.
     You bought common shares at **$8** each.
   parts:
     - type: numeric
-      difficulty: 3
+      difficulty: 2
       prompt: 'How much does each common share receive in the liquidation? Answer in dollars per share.'
       answer: 4
       unit: '$'
@@ -340,7 +350,7 @@
         Bondholders: $100M, leaving $60M. Preferred: 2M × $20 = $40M, paid in full, leaving $20M for common.
         Per common share: \(20/5 = \$4.00\).
     - type: numeric
-      difficulty: 3
+      difficulty: 2
       prompt: 'What is your percentage return on the common shares? Answer in percent (negative for a loss).'
       answer: -50
       unit: '%'
@@ -350,3 +360,143 @@
         residual claimant, you absorb the loss, but limited liability caps it at your $8 per share.
   source: 'Original; L4 s.19 (seniority, preferred, limited liability)'
   tags: [waterfall, preferred, seniority]
+
+- id: stocks-equity-markets-18
+  type: group
+  difficulty: 3
+  prompt: |
+    **Lumen Health goes public.** Before the IPO, Lumen has **60 million** shares, all held by its founders and early
+    investors. In the IPO, **30 million** shares are sold to the public at **$20** each: **18 million** are newly
+    issued by Lumen, and **12 million** are existing shares sold by the founders. Lumen's book value of equity
+    before the IPO is **$150 million**. Ignore underwriting fees.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much cash does **Lumen (the company)** raise in the IPO? Answer in $ millions.'
+      answer: 360
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        Only the **newly issued** shares are a primary-market sale: \(18\text{M} \times \$20 = \$360\text{M}\) goes to
+        Lumen. The founders' 12M shares already existed, so the \(12\text{M} \times \$20 = \$240\text{M}\) paid for them
+        goes to the founders, not to the firm. Answering $600M (all 30M shares) is the trap. The $150M book value
+        is not needed.
+    - type: mcq
+      difficulty: 3
+      prompt: 'What fraction of Lumen do public investors own right after the IPO?'
+      choices:
+        - '38.5%'
+        - '33.3%'
+        - '50.0%'
+        - '23.1%'
+      answer: 0
+      solution: |
+        Shares outstanding after the IPO = 60M existing + 18M new = **78M**. The founders' 12M shares change hands
+        but are not new. Public investors hold all 30M shares sold, so they own \(30/78 = 38.5\%\).
+        33.3% treats all 30M shares as new (\(30/90\)). 50% divides by the pre-IPO share count (\(30/60\)). 23.1%
+        counts only the new shares (\(18/78\)), but the public also bought the founders' 12M.
+    - type: mcq
+      difficulty: 3
+      prompt: 'On its first day of trading, Lumen''s stock closes at **$26**. Which statement is correct?'
+      choices:
+        - 'Lumen receives another $6 × 18M = $108M, because its new shares are now worth $26.'
+        - 'Lumen''s cash raised stays at $360M. First-day trades are secondary-market trades between investors, so neither Lumen nor the founders receive cash from them, although the shares the founders kept are now worth more.'
+        - 'The founders receive $26 × 12M = $312M, because their shares were sold on the first day of trading.'
+        - 'Lumen must count $26 × 30M = $780M as its IPO proceeds.'
+      answer: 1
+      solution: |
+        The firm is paid only once, at the offer price, for the new shares it sells. Once the shares trade on the
+        exchange, buyers pay sellers: that is the **secondary market**, and Lumen receives nothing. The founders
+        sold at the $20 offer price, so they received $240M. Their remaining \(60 - 12 = 48\text{M}\) shares are now
+        worth more on paper, but that is not cash. Only 18M of the 30M shares were Lumen's, so $780M mixes the
+        firm's sale with the founders' sale and uses the wrong price.
+  source: 'Original; L4 s.20 (primary vs. secondary market, IPO)'
+  tags: [ipo, primary-market, secondary-market]
+
+- id: stocks-equity-markets-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Because preferred dividends are fixed in advance, a firm's decision to issue new debt, which ranks ahead of
+    its preferred stock, cannot hurt the existing preferred stockholders."**
+  answer: false
+  solution: |
+    False. In liquidation, preferred holders are paid only after **all** debt. New debt adds a claim ahead of them,
+    so in bad states they recover less. Example: liquidation value $100M, debt $60M, preferred claim $40M, so the
+    preferred holders are paid in full. If the firm borrows another $30M and pays it out to common shareholders
+    (assets still fetch $100M), debt is $90M and the preferred holders get only $10M. A fixed dividend is a
+    promise the firm keeps only if it can. It does not move preferred up the seniority ladder.
+  source: 'Original; L4 s.19 (seniority of claims)'
+  tags: [preferred, seniority, debt]
+
+- id: stocks-equity-markets-20
+  type: group
+  difficulty: 3
+  prompt: |
+    **Cobalt Mining is being wound down.** It owes **$120 million** to bondholders. It has **3 million preferred
+    shares**, each with a **$25** liquidation preference, and **10 million common shares**. The book value of its
+    assets is **$260 million**, but the assets will be sold for whatever buyers will pay. You bought common shares
+    at **$3.00** each.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Above what sale price of the assets do the common shareholders start to receive anything? Answer in
+        $ millions.
+      answer: 195
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        Common is paid only after every senior claim is paid in full: bonds $120M plus preferred
+        \(3\text{M} \times \$25 = \$75\text{M}\). So common receives something only if the assets fetch more than
+        \(120 + 75 = \$195\text{M}\). The $260M book value is irrelevant: what matters is what the assets sell for.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        At what sale price of the assets would you exactly break even on your common shares? Answer in
+        $ millions.
+      answer: 225
+      unit: '$M'
+      tol: '0.5%'
+      solution: |
+        You break even if each common share receives $3.00, i.e. common as a class receives
+        \(10\text{M} \times \$3 = \$30\text{M}\). That requires asset proceeds of \(195 + 30 = \$225\text{M}\). Even
+        though the assets are on the books at $260M, a sale at $225M or less leaves you with a loss.
+    - type: mcq
+      difficulty: 2
+      prompt: 'The assets fetch **$180 million**. How much does each **preferred** share receive?'
+      choices:
+        - '$20.00'
+        - '$25.00'
+        - '$4.62'
+        - '$0'
+      answer: 0
+      solution: |
+        Bondholders take $120M first, leaving $60M. That is less than the $75M preferred claim, so the preferred
+        holders get all of it: \(60/3 = \$20.00\) per share. Common receives nothing. $25.00 ignores the shortfall.
+        $4.62 splits the $60M pro rata over all 13M preferred and common shares, but the classes do not share:
+        preferred is senior to common. $0 would be right only if the bonds took everything.
+  source: 'Original; L4 s.19 (seniority, preferred, limited liability)'
+  tags: [waterfall, preferred, seniority, distractor-data]
+
+- id: stocks-equity-markets-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A stock that pays no dividends falls **40%** in year 1. In year 2 it earns exactly the return that makes the
+    **average of the two annual returns equal to +10%**. Over the same two years the market returned 8% per year.
+    What is your total return over the two years?
+  choices:
+    - '−4.0%'
+    - '+20.0%'
+    - '+10.0%'
+    - '0.0%: the year-2 gain exactly recovers the loss'
+  answer: 0
+  solution: |
+    Year 2: \((-40\% + R_2)/2 = 10\%\), so \(R_2 = +60\%\). Wealth: \(\$1 \times 0.60 \times 1.60 = \$0.96\), a total
+    return of **−4.0%**. The average return is +10% a year, yet you lost money. +20% adds the two returns, and
+    +10% confuses the average with the outcome. To recover from a 40% loss you need \(1/0.60 - 1 = 66.7\%\), more
+    than 60%. (The market's 8% is not needed.) This is the lecture's 2008/09 point: averages of returns can be
+    misleading about what happens to your wealth.
+  source: 'Original; L4 s.24 (big swings do not cancel out)'
+  tags: [returns, compounding, distractor-data]

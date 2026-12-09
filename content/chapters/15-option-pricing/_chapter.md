@@ -1,7 +1,7 @@
 ---
 title: 'Options II: Pricing Options'
 short: 'Option Pricing'
-lectures: 'L18/L19'
+lectures: 'L18/L19; L20 s.40–43'
 bmae: 'Ch. 21–22'
 instructor: 'Prof. Taillard'
 summary: 'How much is an option worth today? Build it from stocks and bonds, and no arbitrage pins down its price: put-call parity, the binomial model, Black-Scholes, and real options.'

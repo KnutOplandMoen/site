@@ -11,9 +11,9 @@ instructions: |
 
   You may use these values (not all are needed):
 
-  | \(1.06^{30}\) | \(1.07^{2}\) | \(1.07^{3}\) | \(1.07^{25}\) | \(\left(\tfrac{1.025}{1.07}\right)^{25}\) | \(1.04^{2}\) |
-  |---:|---:|---:|---:|---:|---:|
-  | 5.7435 | 1.1449 | 1.2250 | 5.4274 | 0.3416 | 1.0816 |
+  | \(1.06^{30}\) | \(1.10^{5}\) | \(1.07^{25}\) | \(\left(\tfrac{1.025}{1.07}\right)^{25}\) | \(1.04^{2}\) |
+  |---:|---:|---:|---:|---:|
+  | 5.7435 | 1.6105 | 5.4274 | 0.3416 | 1.0816 |
 
   Useful formulas: perpetuity \(A/r\); growing perpetuity \(A/(r-g)\); annuity \(\frac{A}{r}\left[1-\frac{1}{(1+r)^T}\right]\);
   growing annuity \(\frac{A}{r-g}\left[1-\left(\frac{1+g}{1+r}\right)^T\right]\) (first payment \(A\) at \(t = 1\)).
@@ -29,29 +29,30 @@ questions:
         points: 5
         difficulty: 1
         prompt: |
-          **"A retailer is deciding whether to convert a warehouse it bought ten years ago, and which now stands empty,
-          into a data center. Because the warehouse has already been paid for, it should enter the project's cash flows
-          at a cost of zero."**
+          A five-year project requires **\$10M** of inventory at \(t = 0\). The inventory will be sold off and the \$10M
+          fully recovered when the project ends at \(t = 5\). The cost of capital is 10%. **"Because the working capital
+          is recovered in full, it does not affect the project's NPV."**
         answer: false
         solution: |
-          **False.** The purchase price paid ten years ago is a sunk cost and is indeed irrelevant, but the warehouse is not
-          free: using it means giving up what it could earn otherwise (sale price or rent). That **opportunity cost** must be
-          charged to the project (L2 "with vs without": include opportunity costs of existing facilities).
-        tags: [capital-budgeting, opportunity-cost]
+          **False.** The \$10M is tied up for five years and comes back only at \(t = 5\), so it costs the time value of
+          money: \(-10 + 10/1.10^5 = -10 + 6.21 = -\$3.79\)M of NPV. Working-capital investment is a cash outflow when it
+          builds up (\(\Delta NWC > 0\)) and an inflow when it is released; the timing difference lowers the NPV.
+        tags: [capital-budgeting, working-capital]
       - id: px-final-b-01-b
         type: tf
         points: 5
         difficulty: 2
         prompt: |
-          **"A pension fund whose liabilities have a duration of 12 years can immunize its funded position against small
-          parallel shifts in interest rates even if it can only buy 5-year and 20-year zero-coupon bonds."**
-        answer: true
+          **"A 20-year U.S. Treasury bond has no default risk, so it is a riskless investment for any investor who buys
+          it today."**
+        answer: false
         solution: |
-          **True.** Immunization requires matching the (value-weighted) duration of assets to that of liabilities (with equal
-          values). A portfolio's duration is the value-weighted average of the bonds' durations, so the fund needs
-          \(5w + 20(1-w) = 12\Rightarrow w = 8/15 \approx 53.3\%\) of its assets in the 5-year zero and 46.7% in the 20-year
-          zero. (The match must be re-done as time passes and rates move.)
-        tags: [duration, immunization]
+          **False.** Default-free does not mean riskless. (i) **Interest-rate risk**: a 20-year bond has a long duration,
+          so if yields rise its price falls (\(\Delta P/P \approx -\frac{D}{1+y}\Delta y\)); an investor who must sell
+          before maturity can lose a lot (SVB). (ii) **Inflation risk**: even held to maturity, its fixed nominal payments
+          buy less if inflation turns out higher than expected. It is (nearly) riskless only for an investor with a
+          20-year horizon who cares about nominal dollars.
+        tags: [interest-rate-risk, inflation-risk, duration]
       - id: px-final-b-01-c
         type: tf
         points: 5
@@ -139,17 +140,18 @@ questions:
       - id: px-final-b-01-i
         type: tf
         points: 5
-        difficulty: 3
+        difficulty: 2
         prompt: |
-          **"Shareholders of a firm close to default may gain from switching to a riskier strategy even if the switch has
-          a negative NPV for the firm as a whole."**
+          The corporate tax rate is 21%, there are no costs of financial distress, and a firm issues **\$100M** of permanent
+          debt (rolled over forever, with tax shields as risky as the debt) to buy back shares. **"The debt raises the
+          firm's value by \$21M, whether it pays 4% or 8% interest."**
         answer: true
         solution: |
-          **True.** Equity is like a call option on the firm's assets with strike equal to the face value of debt. A call
-          gains value when volatility rises. Near default, shareholders capture the upside of a gamble while debtholders
-          bear most of the downside ("gambling for resurrection"). The wealth transfer from creditors can exceed the
-          negative NPV. This is an indirect cost of financial distress.
-        tags: [real-options, financial-distress, equity-as-call]
+          **True.** The annual tax shield is \(T_c\,r_D\,D\); discounted as a perpetuity at \(r_D\), its PV is
+          \(\frac{T_c\,r_D\,D}{r_D} = T_c D = 0.21 \times 100 = \$21\)M. A higher rate gives a larger shield but it is
+          discounted at the same higher rate, so the rate cancels (MM with taxes: \(V_L = V_U + T_c D\)). With distress
+          costs, the tradeoff theory would subtract their PV.
+        tags: [tax-shield, mm-taxes, capital-structure]
 
   # ------------------------------------------------------------------ Q2 MM
   - id: px-final-b-02
@@ -199,8 +201,9 @@ questions:
           **Homemade leverage.** Lynx's equity = Ursa's assets minus a risk-free loan. Holding 5% of Lynx's equity is
           therefore equivalent to holding 5% of Ursa (pays 58 or 30) financed by borrowing 5% of Lynx's debt,
           \(0.05 \times 300 = \$15\)M (repay \(15 \times 1.05 = 15.75\)). Payoffs: \(58 - 15.75 = 42.25\) or \(30 - 15.75 = 14.25\),
-          exactly \(5\% \times 845\) and \(5\% \times 285\). Lending (third choice) would undo leverage rather than recreate it;
-          buying more Ursa shares while keeping Lynx (first choice) changes your risk.
+          exactly \(5\% \times 845\) and \(5\% \times 285\). Lending \$15M would undo leverage rather than recreate it;
+          buying Ursa shares while keeping the Lynx stake doubles your exposure and costs cash; and Lynx's bonds pay a fixed
+          amount, not the equity's payoffs.
       - type: numeric
         points: 3
         difficulty: 2
@@ -417,15 +420,15 @@ questions:
         prompt: 'Which statement about Xenon is correct?'
         choices:
           - 'Xenon beat the market by 3.5% a year before fees, which shows that its manager is skilled'
-          - 'Xenon''s Sharpe ratio is above the market''s, so it lies above the capital market line'
+          - 'Xenon''s Sharpe ratio after fees is above the market''s, so investors should hold it instead of the index'
           - 'Most of Xenon''s excess return over the market is compensation for its beta; after fees, an index fund levered to a beta of 1.4 would have done as well'
           - 'Xenon''s high volatility of 24% means its CAPM required return should be higher than 11.4%'
         answer: 2
         solution: |
           Xenon's beta of 1.4 explains 11.4% of its 12.5%; investing 140% in the index (borrowing 40% at \(r_f\)) gives
-          11.4% at almost no cost, which beats Xenon's 11.3% net. Its Sharpe ratio \((12.5 - 3)/24 = 0.40\) is barely above
-          the market's 0.375 before fees and below it after fees (0.35); the raw 3.5% outperformance ignores risk; and the
-          CAPM prices beta, not total volatility.
+          11.4% at almost no cost, which beats Xenon's 11.3% net. Its Sharpe ratio is barely above the market's 0.375 before
+          fees (\((12.5 - 3)/24 = 0.40\)) and **below** it after fees (\((11.3 - 3)/24 = 0.35\)); the raw 3.5% outperformance
+          ignores risk; and the CAPM prices beta, not total volatility.
       - type: numeric
         points: 2
         difficulty: 2
@@ -621,9 +624,9 @@ questions:
         solution: |
           The dealer owes the put's payoff, so she buys the portfolio that produces it: \(a = -0.4495\) (short 0.45 shares,
           raising \$35.96) and \(b = +45.16\) (lend). Net cost \(45.16 - 35.96 = \$9.20\), exactly the premium she received:
-          no extra capital is needed. The second choice replicates the **European** put; the fourth is the **hold** portfolio at
-          node d (irrelevant there, since the holder exercises); the first is the mirror image, which would double her
-          exposure instead of hedging it.
+          no extra capital is needed. Short 0.37 shares with \$37.77 lent replicates the **European** put; short 1 share with
+          \$76.92 lent is the **hold** portfolio at node d (irrelevant there, since the holder exercises); long 0.45 shares
+          financed by borrowing is the mirror image, which would double her exposure instead of hedging it.
 
   # ------------------------------------------------------------------ Q7 real option
   - id: px-final-b-07
@@ -697,11 +700,11 @@ questions:
       growing at **2.5%** a year (last payment at \(t = 25\)). The farmer's discount rate is **7%**. Alternatively, the
       developer would buy the land outright for **\$18M** today.
 
-      **B. Harbor Logistics** has book equity of **\$40 per share** today and expects earnings of **\$5.00 per share** next
+      **B. Pierline Logistics** has book equity of **\$40 per share** today and expects earnings of **\$5.00 per share** next
       year. It reinvests **60%** of its earnings every year, its ROE is constant, it never issues shares, and its cost of
       equity is **11%**.
 
-      **C. Lumen Bio.** The founders of Lumen own 100% of the company and need **\$12M** of venture funding. Today's
+      **C. Aster Bio.** The founders of Aster own 100% of the company and need **\$12M** of venture funding. Today's
       pre-money valuation is **\$18M**. They can raise all \$12M now, or stage it: **\$4M now** at the \$18M pre-money
       valuation and **\$8M in 18 months**.
     parts:
@@ -719,32 +722,36 @@ questions:
         points: 3
         difficulty: 2
         prompt: |
-          (A) The developer offers a third alternative: a lease that lasts **forever**, with the first payment of \$1.2M at the
-          end of year **3**, growing at 2.5% a year after that. What is it worth today? Answer in $ millions, two decimals.
-        answer: 23.2917
+          (A) The developer offers a third alternative: the same 25 growing payments, but each paid at the **start** of the
+          year instead of the end (first payment of \$1.2M **today**, growing at 2.5% a year, last payment at \(t = 24\)).
+          What is this lease worth today? Answer in $ millions, two decimals.
+        answer: 18.7867
         unit: '$M'
         tol: 0.03
         solution: |
-          The growing-perpetuity formula values the stream one period before the first payment, i.e. at \(t = 2\):
-          \(PV_2 = 1.2/(0.07 - 0.025) = 26.667\). Discount two years: \(PV_0 = 26.667/1.07^2 = 26.667/1.1449 = \$23.29\)M.
-          (Discounting by \(1.07^3\) is the classic timing mistake: \$21.77M.)
+          Every payment arrives one year earlier than in the first lease, so every PV is multiplied by 1.07
+          (an annuity due):
+          \(PV = 1.07 \times 17.5577 = \$18.79\)M. Equivalently: \(1.2 + \frac{1.2 \times 1.025}{0.07 - 0.025}\left[1 - \left(\tfrac{1.025}{1.07}\right)^{24}\right]\).
+          (Using the formula unchanged, \$17.56M, ignores the timing shift; dividing by 1.07 instead of multiplying gives
+          \$16.41M.)
       - type: mcq
         points: 2
         difficulty: 1
         prompt: '(A) Which offer should the farmer accept?'
         choices:
-          - 'The 25-year lease, because it pays the most in total'
+          - 'The lease paid at the end of each year, because its payments total far more than $18M'
           - 'The $18M sale, because it is paid today'
-          - 'The perpetual lease starting in year 3'
+          - 'The lease paid at the start of each year'
           - 'She is indifferent, because all three are worth about $18M'
         answer: 2
         solution: |
-          PVs: 25-year lease \$17.56M < sale \$18M < perpetual lease \$23.29M. She should take the **perpetual lease**: the
-          two-year delay costs less than the value of the payments after year 25. Undiscounted totals are irrelevant.
+          PVs: end-of-year lease \$17.56M < sale \$18M < start-of-year lease \$18.79M. She should take the
+          **start-of-year lease**; it beats the sale by about \$0.79M. Undiscounted totals are irrelevant, and a difference
+          of \$0.8–1.2M is not "indifference".
       - type: numeric
         points: 2
         difficulty: 1
-        prompt: '(B) What is Harbor''s ROE? Answer in percent.'
+        prompt: '(B) What is Pierline''s ROE? Answer in percent.'
         answer: 12.5
         unit: '%'
         tol: 0.05
@@ -753,7 +760,7 @@ questions:
       - type: numeric
         points: 2
         difficulty: 1
-        prompt: '(B) At what rate will Harbor''s dividends grow? Answer in percent.'
+        prompt: '(B) At what rate will Pierline''s dividends grow? Answer in percent.'
         answer: 7.5
         unit: '%'
         tol: 0.05
@@ -762,7 +769,7 @@ questions:
       - type: numeric
         points: 2
         difficulty: 2
-        prompt: '(B) What is Harbor''s share price today according to the Gordon model? Answer in dollars.'
+        prompt: '(B) What is Pierline''s share price today according to the Gordon model? Answer in dollars.'
         answer: 57.1429
         unit: '$'
         tol: 0.05
@@ -771,7 +778,7 @@ questions:
       - type: numeric
         points: 2
         difficulty: 2
-        prompt: '(B) What is the present value of Harbor''s growth opportunities (PVGO) per share? Answer in dollars.'
+        prompt: '(B) What is the present value of Pierline''s growth opportunities (PVGO) per share? Answer in dollars.'
         answer: 11.6883
         unit: '$'
         tol: 0.05
@@ -781,7 +788,7 @@ questions:
       - type: numeric
         points: 2
         difficulty: 1
-        prompt: '(C) If the founders raise all $12M now, what fraction of Lumen do they keep? Answer in percent.'
+        prompt: '(C) If the founders raise all $12M now, what fraction of Aster do they keep? Answer in percent.'
         answer: 60
         unit: '%'
         tol: 0.05

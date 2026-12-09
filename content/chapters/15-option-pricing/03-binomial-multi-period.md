@@ -38,7 +38,8 @@ You will have a **different replicating portfolio at each node**.
 ::: formula One step of backward induction
 At a node with stock price \(S\), whose two successor nodes have stock prices \(Su\), \(Sd\) and option values
 \(V_{\text{up}}\), \(V_{\text{down}}\):
-\[ a = \frac{V_{\text{up}} - V_{\text{down}}}{Su - Sd}, \qquad b = \frac{V_{\text{up}} - a\,Su}{1+r}, \qquad V = aS + b \]
+\[ a = \frac{V_{\text{up}} - V_{\text{down}}}{Su - Sd}, \qquad b = \frac{V_{\text{up}} - a\,Su}{1+r} \]
+\[ V = aS + b \]
 \(r\) is the risk-free rate **per period**; each step discounts by one period only.
 :::
 
@@ -67,18 +68,19 @@ The two-period call is worth more than the one-period call (\$13.64): more time 
 ::::
 
 <figure class="fig">
-<svg viewBox="0 0 680 230" width="100%" role="img" aria-label="Two-period Intel call tree">
-  <line class="s1" x1="110" y1="115" x2="300" y2="60"/><line class="s1" x1="110" y1="115" x2="300" y2="170"/>
-  <line class="s1" x1="420" y1="60" x2="560" y2="25"/><line class="s1" x1="420" y1="60" x2="560" y2="115"/>
-  <line class="s1" x1="420" y1="170" x2="560" y2="115"/><line class="s1" x1="420" y1="170" x2="560" y2="205"/>
-  <text x="20" y="110">S = 50</text><text x="20" y="126" font-weight="700">C = 18.60</text><text x="20" y="142">a = 0.68, b = −15.50</text>
-  <text x="305" y="45">S = 75</text><text x="305" y="61" font-weight="700">C = 34.09</text><text x="305" y="77">a = 0.83, b = −28.41</text>
-  <text x="305" y="160">S = 25</text><text x="305" y="176" font-weight="700">C = 0</text><text x="305" y="192">a = 0, b = 0</text>
-  <text x="566" y="24">S = 112.5</text><text x="566" y="40" font-weight="700">C = 62.5</text>
-  <text x="566" y="114">S = 37.5</text><text x="566" y="130" font-weight="700">C = 0</text>
-  <text x="566" y="204">S = 12.5</text><text x="566" y="220" font-weight="700">C = 0</text>
+<svg viewBox="0 0 430 250" width="100%" style="max-width:540px" role="img" aria-label="Two-period Intel call tree">
+  <line class="s1" x1="88" y1="118" x2="172" y2="66"/><line class="s1" x1="88" y1="118" x2="172" y2="172"/>
+  <line class="s1" x1="258" y1="66" x2="330" y2="34"/><line class="s1" x1="258" y1="66" x2="330" y2="122"/>
+  <line class="s1" x1="258" y1="172" x2="330" y2="122"/><line class="s1" x1="258" y1="172" x2="330" y2="210"/>
+  <text x="6" y="112" style="font-size:15px">S = 50</text><text x="6" y="131" style="font-size:15px;font-weight:700">C = 18.60</text>
+  <text x="178" y="60" style="font-size:15px">S = 75</text><text x="178" y="79" style="font-size:15px;font-weight:700">C = 34.09</text>
+  <text x="178" y="166" style="font-size:15px">S = 25</text><text x="178" y="185" style="font-size:15px;font-weight:700">C = 0</text>
+  <text x="336" y="28" style="font-size:15px">S = 112.5</text><text x="336" y="47" style="font-size:15px;font-weight:700">C = 62.5</text>
+  <text x="336" y="116" style="font-size:15px">S = 37.5</text><text x="336" y="135" style="font-size:15px;font-weight:700">C = 0</text>
+  <text x="336" y="204" style="font-size:15px">S = 12.5</text><text x="336" y="223" style="font-size:15px;font-weight:700">C = 0</text>
+  <text x="44" y="246" text-anchor="middle" style="font-size:13px">t = 0</text><text x="214" y="246" text-anchor="middle" style="font-size:13px">t = 1</text><text x="372" y="246" text-anchor="middle" style="font-size:13px">t = 2</text>
 </svg>
-<figcaption>Backward induction for the two-period Intel call (\(K = 50\), \(r = 10\%\) per period): payoffs at \(t = 2\), then node values and replicating portfolios at \(t = 1\) and \(t = 0\).</figcaption>
+<figcaption>Backward induction for the two-period Intel call (\(K = 50\), \(r = 10\%\) per period): payoffs at \(t = 2\), then node values at \(t = 1\) and \(t = 0\). The replicating portfolios are \(a = 0.8333,\ b = -28.41\) at the up node, \(a = b = 0\) at the down node and \(a = 0.6818,\ b = -15.50\) at \(t = 0\) (see the solution above).</figcaption>
 </figure>
 
 <div data-q="option-pricing-binomial-multi-period-01"></div>

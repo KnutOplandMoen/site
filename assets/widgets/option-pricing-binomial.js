@@ -65,15 +65,15 @@ W.register('option-pricing-binomial', (el, W) => {
     const nm = type === 'call' ? 'C' : 'P';
     out.set([
       [`${nm}₀ (${am ? 'American' : 'European'})`, W.money(root.V, 2)],
-      ['Δ = a at t = 0', f2(root.a)],
-      ['b at t = 0', (root.b < 0 ? 'borrow ' : 'lend ') + W.money(Math.abs(root.b), 2)],
+      ['Δ = a at t = 0', root.early ? '— (exercise now)' : f2(root.a)],
+      ['b at t = 0', root.early ? '— (exercise now)' : (root.b < 0 ? 'borrow ' : 'lend ') + W.money(Math.abs(root.b), 2)],
       ['No-arbitrage: d < 1 + r < u', `${dn.toFixed(2)} < ${(1 + r).toFixed(3)} < ${u.toFixed(2)} ${dn < 1 + r && 1 + r < u ? '✓' : '✗'}`],
     ]);
     const msgs = [];
     if (!(dn < 1 + r && 1 + r < u)) msgs.push('<b class="bad">Arbitrage in the model:</b> the risk-free return 1 + r must lie strictly between d and u. Prices below are meaningless.');
     const earlyNodes = [];
     lv.forEach((L, t) => L.forEach((x, j) => { if (x.early) earlyNodes.push(`t=${t}, S=${W.num(x.S, 2)}`); }));
-    if (am) msgs.push(earlyNodes.length ? `Early exercise is optimal at: ${earlyNodes.join('; ')} (red nodes: exercise value beats the replicating-portfolio value).` : 'No node where early exercise beats holding on: American value = European value.');
+    if (am) msgs.push(earlyNodes.length ? `Early exercise is optimal at: ${earlyNodes.join('; ')} (red nodes: exercise value beats the replicating-portfolio value; the node shows the exercise value and, for comparison, the value if held).` : 'No node where early exercise beats holding on: American value = European value.');
     msgs.push(`Each node shows the stock price S, the option value, and (before maturity) the replicating portfolio: a shares and b dollars of bonds (b < 0 = borrow). Recombining tree: an up-then-down move gives the same price as down-then-up.`);
     note.innerHTML = msgs.join('<br>');
 
@@ -104,7 +104,11 @@ W.register('option-pricing-binomial', (el, W) => {
       add('rect', { x: X, y: Y, width: BW, height: h, rx: 6, style: `fill:var(--surface-2);stroke:${x.early ? 'var(--red)' : 'var(--rule-strong)'};stroke-width:${x.early ? 2 : 1}` });
       add('text', { x: X + 8, y: Y + 17, style: 'font-size:13px' }, `S = ${W.num(x.S, 2)}`);
       add('text', { x: X + 8, y: Y + 34, style: `font-size:13px;font-weight:700;fill:${x.early ? 'var(--red)' : 'var(--accent-ink, var(--ink))'}` }, `${nm} = ${f2(x.V)}${x.early ? ' (exercise)' : ''}`);
-      if (!terminal) {
+      if (!terminal && x.early) {
+        // exercised: the option is gone, so no replicating portfolio is held here
+        add('text', { x: X + 8, y: Y + 51, style: 'font-size:12.5px' }, `if held: ${f2(x.cont)}`);
+        add('text', { x: X + 8, y: Y + 67, style: 'font-size:12.5px' }, '(no a, b: exercised)');
+      } else if (!terminal) {
         add('text', { x: X + 8, y: Y + 51, style: 'font-size:12.5px' }, `a = ${x.a.toFixed(4)}`);
         add('text', { x: X + 8, y: Y + 67, style: 'font-size:12.5px' }, `b = ${f2(x.b)}`);
       }

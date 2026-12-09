@@ -46,9 +46,16 @@ to refinance. Venture capitalists stage their investments to keep the option to 
 ## Why flexibility has value — and why uncertainty helps
 
 An option lets you take the good outcomes and walk away from the bad ones. Static NPV assumes you are committed to the
-plan in every state; with an option you commit only in the states where it pays. So the value of a project with
-flexibility is
+plan in every state; with an option you commit only in the states where it pays. When the option is an **add-on** to
+a project you would otherwise take as planned (the right to expand it later, or to abandon it), the value of the
+project with flexibility is
 \[ \text{value with flexibility} = \text{static NPV} + \text{value of the real option(s)} \;\ge\; \text{static NPV}. \]
+
+::: pitfall The option to wait is different
+For the **option to wait**, the call *is* the whole investment opportunity: it is the right to pay the investment cost
+later and receive the project. Its value is already the value with flexibility; do **not** add the static NPV to it.
+Compare it with the static NPV of investing now: the difference is what the flexibility adds. (Worked example below.)
+:::
 
 And exactly as for financial options (L18 s.50), **more uncertainty makes the real option more valuable**: if the
 market turns out terrible you do not invest (or you abandon), so the bad tail is cut off, while a great market is
@@ -78,19 +85,22 @@ Value \(= 0.5 \times 100 - 28.57 = \$21.43\)M.
 
 So the opportunity is worth \$21.43M if the firm keeps the flexibility, versus \(-\$5\)M if it commits today. **Wait**,
 and build only if demand is strong. Investing now would "kill" an option worth \$21.43M to collect an NPV of −\$5M.
+
+Here the call is the whole investment opportunity, so \$21.43M is already the value with flexibility (not
+\(-5 + 21.43 = 16.43\)). Measured against investing now, the flexibility adds \(21.43 - (-5) = \$26.43\)M.
 :::
 ::::
 
 <figure class="fig">
-<svg viewBox="0 0 600 190" width="100%" role="img" aria-label="Option to wait as a binomial tree">
-  <line class="s1" x1="150" y1="95" x2="330" y2="45"/><line class="s1" x1="150" y1="95" x2="330" y2="145"/>
-  <circle class="f1" cx="150" cy="95" r="5"/>
-  <text x="140" y="80" text-anchor="end">Today: V₀ = 100</text>
-  <text x="140" y="98" text-anchor="end">invest now: NPV = −5</text>
-  <text x="140" y="116" text-anchor="end" font-weight="700">wait: worth 21.43</text>
-  <text x="340" y="40">Strong demand: V = 150</text><text x="340" y="58">→ build: 150 − 105 = 45</text>
-  <text x="340" y="140">Weak demand: V = 60</text><text x="340" y="158">→ don't build: 0</text>
-  <text x="240" y="185" text-anchor="middle">one year, r = 5%</text>
+<svg viewBox="0 0 440 215" width="100%" style="max-width:560px" role="img" aria-label="Option to wait as a binomial tree">
+  <text x="6" y="22" style="font-size:15px">Today: V₀ = 100, I = 105</text>
+  <text x="6" y="98" style="font-size:15px">invest now:</text><text x="6" y="117" style="font-size:15px">NPV = −5</text>
+  <text x="6" y="150" style="font-size:15px;font-weight:700">wait: 21.43</text>
+  <line class="s1" x1="130" y1="112" x2="230" y2="58"/><line class="s1" x1="130" y1="112" x2="230" y2="166"/>
+  <circle class="f1" cx="130" cy="112" r="5"/>
+  <text x="238" y="52" style="font-size:15px">Strong: V = 150</text><text x="238" y="71" style="font-size:15px">build: 45</text>
+  <text x="238" y="162" style="font-size:15px">Weak: V = 60</text><text x="238" y="181" style="font-size:15px">don't build: 0</text>
+  <text x="220" y="210" text-anchor="middle" style="font-size:13px">one year later, r = 5%</text>
 </svg>
 <figcaption>The option to wait is a call on the project value with strike equal to the investment cost. Its value comes from being able to skip the investment in the bad state.</figcaption>
 </figure>
@@ -167,6 +177,9 @@ incentive behind the costs of financial distress in the [capital structure chapt
 - **Treating a negative static NPV as final.** If the project carries options (to wait, expand, abandon), value them.
 - **Killing an option.** Investing today when you could wait gives up the option; the true cost of investing now
   includes the option value you destroy.
+- **Double-counting with the option to wait.** The call on the project already is the value of the opportunity
+  (\$21.43M in the example). Writing "−5 + 21.43 = 16.43" adds the static NPV twice. The "static NPV + option value"
+  formula is for add-on options such as expansion and abandonment.
 - **Using the wrong option type.** Waiting and expanding are **calls** (strike = investment); abandonment is a **put**
   (strike = salvage value).
 - **Thinking uncertainty lowers the value of flexibility.** It raises it — the bad states are cut off.
@@ -184,7 +197,9 @@ one-period binomial tree on the project value, exactly as in the examples above.
 ::: recap Key takeaways
 - A real option is a right to adjust a real investment after learning more: wait, expand, abandon, vary output.
 - Underlying = value of the project; strike = investment cost (calls) or salvage value (puts).
-- Value with flexibility = static NPV + option value ≥ static NPV; more uncertainty ⇒ more option value.
+- Add-on options (expand, abandon): value with flexibility = static NPV + option value ≥ static NPV. Option to wait:
+  the call value itself is the value of the opportunity; compare it with the NPV of investing now.
+- More uncertainty ⇒ more option value.
 - Simple real options can be valued with one-period binomial replication on the project value.
 - Equity is a call on the firm's assets; risky debt = safe debt − put; convertibles and warrants embed calls.
 :::

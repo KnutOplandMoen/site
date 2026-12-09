@@ -65,6 +65,8 @@ because of interest-rate risk (duration risk) **and** inflation risk" (L6 s.39).
 
 <div data-q="bond-risk-inflation-risk-05"></div>
 
+<div data-q="bond-risk-inflation-risk-21"></div>
+
 ## TIPS: bonds that are safe in real terms
 
 ::: definition TIPS (L6 s.41)
@@ -73,9 +75,12 @@ adjusted for inflation, as measured by the change in the CPI between issuance an
 **risk-free in real terms**: their yield is a **real** yield.
 :::
 
-A simple illustration of the indexation: a TIPS with $1,000 principal is issued when the CPI is 250. If the CPI is 265
-at a payment date (6% cumulative inflation), the inflation-adjusted principal is \(1{,}000 \times 265/250 = \$1{,}060\),
-and the coupon is paid on that adjusted amount. Whatever inflation turns out to be, you get the same purchasing power.
+::: note Beyond the course
+The lecture gives only the definition above. For intuition about the indexation: a TIPS with $1,000 principal is
+issued when the CPI is 250. If the CPI is 265 at a payment date (6% cumulative inflation), the inflation-adjusted
+principal is \(1{,}000 \times 265/250 = \$1{,}060\), and the coupon is paid on that adjusted amount. Whatever inflation
+turns out to be, you get the same purchasing power. You will not be asked to compute TIPS payments.
+:::
 
 On October 6, 2026, the U.S. nominal Treasury curve ran from about 4.1% (short) to about 5.7% (20 years), and the
 TIPS (real) curve from about 2.7% (5 years) to about 3.35% (30 years) (L6 s.41).

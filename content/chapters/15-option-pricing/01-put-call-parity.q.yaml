@@ -117,9 +117,11 @@
     - 'Parity pins down the price of the call without any model of the stock.'
   answer: [0, 1, 3]
   solution: |
-    (1) is parity rearranged. (2): with \(K = S(1+r)^T\), \(S - K/(1+r)^T = 0\). (4) is the lecture's "you know
-    \(C\) → you know \(P\)". (3) is false: with a high strike (\(K > S(1+r)^T\)) the put is worth more. (5) is false:
-    parity is a *relative* relation — you still need a model (binomial, Black-Scholes) for \(C\) itself.
+    \(C - P = S - K/(1+r)^T\) is parity rearranged. If \(K = S(1+r)^T\), then \(S - K/(1+r)^T = 0\), so \(C = P\).
+    "Only one arbitrage-free put price given \(C\)" is the lecture's "you know \(C\) → you know \(P\)".
+    "A call is always worth more than a put" is false: with a high strike (\(K > S(1+r)^T\)) the put is worth more.
+    "Parity pins down the call without a model" is false: parity is a *relative* relation, and you still need a model
+    (binomial, Black-Scholes) for \(C\) itself.
   tags: [put-call-parity]
 
 - id: option-pricing-put-call-parity-09
@@ -149,7 +151,9 @@
       solution: |
         Call + bond (\$55.45) is more expensive than put + stock (\$54.00) although both pay \(\max(S_T, 50)\).
         Sell the expensive side (write the call, "sell the bond" = borrow \$45.45) and buy the cheap side (buy the
-        put and the share). The first choice is the reverse trade and would *lose* \$1.45.
+        put and the share). Buying the call, lending, selling the put and shorting the share is the reverse trade and
+        would *lose* \$1.45. A straddle is a bet on volatility, not an arbitrage, and positive costs do not rule out
+        an arbitrage: what matters is that two portfolios with the same payoff have different prices.
     - type: numeric
       difficulty: 2
       prompt: 'What riskless profit does the arbitrage generate **today** (per share)? Answer in dollars.'
@@ -186,7 +190,7 @@
       solution: |
         \(8.00 + 100/1.05 = 8.00 + 95.24 = \$103.24\).
     - type: numeric
-      difficulty: 2
+      difficulty: 1
       prompt: 'Recipe 2 is "put with strike $100 + one share". What must the put cost for no arbitrage? Answer in dollars.'
       answer: 8.2381
       unit: '$'
@@ -206,7 +210,7 @@
 
 - id: option-pricing-put-call-parity-11
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     In the lecture's one-period Intel example, \(S_0 = \$50\), \(K = \$50\), the one-period risk-free rate is 10%,
     and the one-period European call is worth $13.64. Use put-call parity to find the one-period European put with
@@ -263,7 +267,7 @@
 
 - id: option-pricing-put-call-parity-15
   type: mcq
-  difficulty: 2
+  difficulty: 1
   prompt: |
     Holding \(S\), \(K\), \(T\) and \(r\) fixed, news causes the price of a European put to rise by $1.00. According to
     put-call parity, the European call with the same strike and maturity must:
@@ -333,8 +337,9 @@
       answer: 1
       solution: |
         Put + stock costs \(11.80 + 120 = 131.80\); call + bond costs \(9.40 + 119.655 = 129.05\). Sell the expensive
-        side (write put, short stock) and buy the cheap side (buy call, lend PV of 125). The partial trades in the
-        last two choices leave you exposed to the stock price.
+        side (write put, short stock) and buy the cheap side (buy call, lend PV of 125). Buying the put, buying the
+        stock, writing the call and borrowing is the reverse trade and loses \$2.75. The partial trades ("buy the put and
+        write the call only", "buy the call and lend only") leave you exposed to the stock price.
     - type: numeric
       difficulty: 2
       prompt: 'How much riskless profit (per share) does this lock in today? Answer in dollars.'
