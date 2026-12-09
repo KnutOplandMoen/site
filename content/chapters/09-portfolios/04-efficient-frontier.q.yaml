@@ -315,9 +315,9 @@
     - 'Neither is efficient, because only the minimum-variance portfolio is efficient.'
   answer: 1
   solution: |
-    Mixes with less IBM than the GMV weight (≈ 44%) lie on the lower branch. The 10% mix is dominated, e.g. by the
-    80% mix with 0.04 percentage points more monthly return for only 0.07 points more SD. On the true frontier, some
-    mix with about 75–80% IBM has exactly 6.45% SD and an even higher mean.
+    Mixes with less IBM than the GMV weight (≈ 44%) lie on the lower branch. The 10% mix is dominated: the mix with
+    about 79% IBM has exactly the same SD (6.45%) and a higher mean (≈ 0.947% vs 0.91%). The 80% mix in the table is
+    almost the same point: 0.04 percentage points more monthly return for only 0.07 points more SD.
     - Similar SDs don't make both efficient; the return matters too.
     - A higher SD alone doesn't make the 80% mix inefficient; it is on the upper branch.
     - The whole upper branch is efficient, not just the GMV point.

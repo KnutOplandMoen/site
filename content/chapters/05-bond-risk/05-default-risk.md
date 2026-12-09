@@ -123,7 +123,7 @@ of expected future short rates. These risks add **premia** on top.
 :::
 
 ::: exam How this is tested
-Default risk has not yet appeared as a computation on the past midterms (map 03), but it is listed among the bond
+Default risk has not yet appeared as a computation on the past midterms, but it is listed among the bond
 risks on the review slides (L8 s.26, s.31). Expect T/F or short questions: price with \(p/(1+r)\), promised yield vs.
 expected return, investment-grade vs. junk cutoffs, and the "three risks" explanation of why long yields exceed
 short ones.

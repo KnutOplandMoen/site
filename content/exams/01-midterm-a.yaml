@@ -1,0 +1,458 @@
+title: 'Practice Midterm A'
+kind: midterm
+minutes: 80
+covers: 'Sessions 1–7 · NPV, capital budgeting, stocks, bonds, start-ups'
+description: 'Warehouse with a growing perpetual tail, MBA vs job with a deferred start, spot-rate arbitrage, plowback when ROE < r.'
+instructions: |
+  Closed book. One letter-sized, double-sided formula sheet and a simple calculator are allowed. The exam lasts
+  **80 minutes** and has **100 points**. Show your work: answers without work receive no credit, and partially correct
+  work can earn partial credit. For True/False items, give the one- or two-sentence explanation a grader expects.
+  Cash flows occur at the end of each year and rates are annual with annual compounding, unless stated otherwise.
+  Power tables are printed inside each question.
+
+  **A few useful formulas** (first payment at \(t=1\)):
+
+  - Perpetuity: \(PV = \dfrac{A}{r}\). Growing perpetuity: \(PV = \dfrac{A}{r-g}\).
+  - Annuity: \(PV = \dfrac{A}{r}\left[1 - \dfrac{1}{(1+r)^T}\right]\). Growing annuity:
+    \(PV = \dfrac{A}{r-g}\left[1 - \left(\dfrac{1+g}{1+r}\right)^T\right]\).
+questions:
+  # ------------------------------------------------------------------ Q1 True/False
+  - id: px-midterm-a-01
+    type: group
+    prompt: |
+      **Question 1 (25 points). True or False?** Decide whether each statement in bold is true or false, and briefly
+      explain or qualify your answer (5 points each).
+    parts:
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"A savings account paying 4.9% APR compounded daily (365 days a year) earns more over one year than an
+          account paying 5.0% APR compounded once a year."**
+        answer: true
+        solution: |
+          **True.** Compare effective annual rates. Daily compounding:
+          \[ EAR = \left(1 + \frac{0.049}{365}\right)^{365} - 1 = 5.02\% \]
+          Annual compounding: \(EAR = 5.00\%\). Compounding 365 times a year more than makes up for the 0.1-point
+          lower APR, so the daily account earns more. An APR is only comparable across accounts with the same
+          compounding frequency.
+        tags: [apr-ear]
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Two mutually exclusive one-year projects have the same risk, and the cost of capital is 10%. Project S costs
+          $1M today and pays $1.25M in one year (IRR = 25%). Project L costs $10M today and pays $11.5M in one year
+          (IRR = 15%). **"The firm should choose Project S, because it earns a higher return on every dollar invested."**
+        answer: false
+        solution: |
+          **False.** IRR ignores **scale**. Compare NPVs at 10%:
+          \[ NPV_S = -1 + \frac{1.25}{1.10} = +\$0.136\text{M}, \qquad NPV_L = -10 + \frac{11.5}{1.10} = +\$0.455\text{M} \]
+          L adds more value. Equivalently, the incremental project L − S (−$9M today, +$10.25M in one year) has an IRR
+          of 13.9% > 10%, so the extra $9M is worth investing. With mutually exclusive projects, pick the highest NPV.
+        tags: [irr, scale]
+      - type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          Zero-coupon Treasury prices per $1 of face value are $0.96 (1 year), $0.92 (2 years) and $0.88 (3 years).
+          Assume the Expectations Hypothesis holds. **"The market expects the one-year rate two years from now (from
+          \(t=2\) to \(t=3\)) to be higher than the one-year rate one year from now (from \(t=1\) to \(t=2\))."**
+        answer: true
+        solution: |
+          **True.** Under the EH the expected one-year rate from \(t\) to \(t+1\) is the ratio of consecutive zero
+          prices minus 1:
+          \[ E[r_{1,2}] = \frac{P_1}{P_2} - 1 = \frac{0.96}{0.92} - 1 = 4.35\%, \qquad
+             E[r_{2,3}] = \frac{P_2}{P_3} - 1 = \frac{0.92}{0.88} - 1 = 4.55\% \]
+          The prices fall by the same $0.04 each year, but each drop is a larger *percentage* of a smaller price, so the
+          implied future short rates rise. The spot curve is upward sloping (4.17%, 4.26%, 4.35%), consistent with
+          rising expected short rates.
+        tags: [expectations-hypothesis, spot-rates]
+      - type: tf
+        points: 5
+        difficulty: 1
+        prompt: |
+          Last year a retailer paid consultants $2M for a study recommending a new distribution center. The center would
+          be built in a warehouse the retailer already owns and currently rents out to another company.
+          **"The project's NPV should include the $2M study cost but no cost for the warehouse, since the warehouse is
+          already paid for."**
+        answer: false
+        solution: |
+          **False on both counts.** The $2M study is a **sunk cost**: it has been paid whether or not the center is
+          built, so it is not incremental and must be left out. The warehouse is **not free**: using it means giving
+          up the rent (or its sale value). That forgone rent is an **opportunity cost** and must be subtracted.
+        tags: [sunk-cost, opportunity-cost]
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          The founders of a start-up own 100% of the company and need $6M in total. Plan 1 raises all $6M today at an
+          $8M pre-money valuation. Plan 2 raises $2M today at an $8M pre-money valuation and $4M in 18 months at a
+          $16M pre-money valuation (the expected value of the whole company just before that round).
+          **"Under Plan 2 the founders end up owning 60% of the company, because they give up 20% in each round."**
+        answer: false
+        solution: |
+          **False.** Each round scales *all* existing stakes, including the round-1 investor's, by Pre/Post:
+          \[ \text{Founders} = \frac{8}{8+2} \times \frac{16}{16+4} = 0.8 \times 0.8 = 64\% \]
+          The round-1 investor's 20% is diluted to 16% by round 2, so in total the founders give up 36%, not 40%. Under
+          Plan 1 they keep only \(8/14 = 57.1\%\). Staging leads to less dilution, but only if the higher later
+          valuation actually materializes.
+        tags: [startups, staging, dilution]
+
+  # ------------------------------------------------------------------ Q2 Capital budgeting
+  - id: px-midterm-a-02
+    type: group
+    prompt: |
+      **Question 2 (25 points). Capital budgeting: a cold-storage warehouse that runs forever.**
+
+      NordFrost Logistics is considering a refrigerated warehouse. All amounts are in $ millions.
+
+      - Last year NordFrost spent **$1.5M** on a site and engineering study.
+      - Construction costs **$60M** at \(t=0\). For taxes, the building is depreciated straight-line over **4 years**
+        (\(t=1\) to \(4\)), although it will operate **forever**.
+      - The warehouse will be built on land NordFrost already owns. The land is unused today and could be sold now for
+        **$6M after taxes**. If the warehouse is built, the land is not sold.
+      - Working capital of **$3M** is needed at \(t=0\) and stays at that level forever.
+      - In year 1, revenues are **$14M** and operating costs (excluding depreciation) are **$6M**. Both grow at **2%** per
+        year forever.
+      - NordFrost will finance construction partly with a $40M bank loan at 6% (interest of $2.4M a year).
+      - The tax rate is **25%**, the discount rate (cost of capital) is **10%**, and NordFrost is profitable enough to
+        use all of its tax deductions.
+
+      Useful values: \(1.10^4 = 1.4641\), \(1.10^5 = 1.6105\), \(1.02^3 = 1.0612\), \(1.02^4 = 1.0824\),
+      annuity factors \(AF(4\text{ yrs}, 10\%) = 3.1699\) and \(AF(8\text{ yrs}, 10\%) = 5.3349\).
+
+      You may use this table:
+
+      | | \(t=0\) | 1 | 2 | 3 | 4 |
+      |---|---:|---:|---:|---:|---:|
+      | EBITDA | | | | | |
+      | \((1-\tau)\)EBITDA | | | | | |
+      | \(\tau \times\) Depreciation | | | | | |
+      | CapEx and other \(t=0\) items | | | | | |
+      | \(\Delta\)WC | | | | | |
+      | Free cash flow | | | | | |
+      | Terminal value | | | | | |
+      | Discounted cash flow | | | | | |
+    parts:
+      - type: multi
+        points: 4
+        difficulty: 2
+        prompt: 'Which of the following belong in the project''s cash flow at \(t=0\)? Select all that apply.'
+        choices:
+          - 'The $60M construction cost'
+          - 'The $1.5M site and engineering study'
+          - 'The $6M after-tax value of the land, forgone'
+          - 'The $3M investment in working capital'
+          - 'The bank loan''s $2.4M annual interest'
+        answer: [0, 2, 3]
+        solution: |
+          **Include** the $60M CapEx, the $6M land (an **opportunity cost**: building means not selling it) and the $3M
+          working capital. \(CF_0 = -60 - 6 - 3 = -\$69\)M.
+
+          **Exclude** the $1.5M study: it is **sunk** (paid last year whatever NordFrost decides). **Exclude** interest:
+          it is a **financing** flow. Project cash flows are measured as if the project were all-equity financed, and
+          the cost of financing is captured by the discount rate. Subtracting interest *and* discounting at 10% would
+          count the cost of money twice.
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 1? ($ millions, two decimals)'
+        answer: 9.75
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          \[ CF = (1-\tau)\,\text{EBITDA} + \tau \times \text{Dep} - \text{CapEx} - \Delta\text{WC} \]
+          EBITDA\(_1 = 14 - 6 = 8\); depreciation \(= 60/4 = 15\) per year for 4 years.
+          \[ CF_1 = 0.75 \times 8 + 0.25 \times 15 - 0 - 0 = 6.00 + 3.75 = \$9.75\text{M} \]
+          Depreciation is not a cash cost. It matters only through the tax shield \(\tau \times \text{Dep} = 3.75\).
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          Lay the cash flows out explicitly for \(t = 0\) to \(4\). What terminal value at \(t=4\) captures all cash flows
+          from year 5 onward? ($ millions, two decimals)
+        answer: 81.18
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          From year 5 on the depreciation tax shield is gone (the building is fully depreciated after year 4) and
+          \(\Delta\)WC = 0, so the cash flow is just after-tax EBITDA, growing at 2%:
+          \[ CF_5 = 0.75 \times 8 \times 1.02^4 = 6 \times 1.0824 = 6.494 \]
+          A growing perpetuity whose first payment is at \(t=5\) is valued one period earlier, at \(t=4\):
+          \[ TV_4 = \frac{CF_5}{r-g} = \frac{6.494}{0.10 - 0.02} = \$81.18\text{M} \]
+          Common errors: using \(CF_4\) (which still includes the 3.75 tax shield) as the numerator, or forgetting the
+          growth to year 5.
+      - type: numeric
+        points: 8
+        difficulty: 3
+        prompt: 'What is the NPV of the warehouse? ($ millions, two decimals) Should NordFrost build it?'
+        answer: 17.89
+        unit: '$M'
+        tol: 0.15
+        solution: |
+          After-tax EBITDA \(= 6 \times 1.02^{t-1}\); tax shield \(= 3.75\) in years 1–4.
+
+          | | \(t=0\) | 1 | 2 | 3 | 4 |
+          |---|---:|---:|---:|---:|---:|
+          | EBITDA | | 8.000 | 8.160 | 8.323 | 8.490 |
+          | \((1-\tau)\)EBITDA | | 6.000 | 6.120 | 6.242 | 6.367 |
+          | \(\tau \times\) Dep | | 3.750 | 3.750 | 3.750 | 3.750 |
+          | CapEx + land | −66.000 | | | | |
+          | \(\Delta\)WC | −3.000 | 0 | 0 | 0 | 0 |
+          | Free cash flow | −69.000 | 9.750 | 9.870 | 9.992 | 10.117 |
+          | Terminal value | | | | | 81.182 |
+          | Discounted CF | −69.000 | 8.864 | 8.157 | 7.507 | 62.359 |
+
+          \[ NPV = -69 + 8.864 + 8.157 + 7.507 + \frac{10.117 + 81.182}{1.4641} = +\$17.89\text{M} \]
+
+          **Shortcut check (value additivity):** a growing perpetuity of after-tax EBITDA plus a 4-year annuity of tax
+          shields:
+          \[ NPV = -69 + \frac{6}{0.10 - 0.02} + 3.75 \times 3.1699 = -69 + 75.00 + 11.89 = +\$17.89\text{M} \]
+
+          **Recommendation: build**, since NPV > 0. (Answers from about 17.7 to 18.0 are fine, depending on rounding.)
+          The traps change the answer: adding the sunk study gives 16.39, ignoring the land gives 23.89, and treating
+          the tail as a perpetuity without growth gives only 2.89.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          Suppose the tax authority instead required the building to be depreciated straight-line over **8 years**
+          (everything else unchanged). What would the NPV be? ($ millions, two decimals)
+        answer: 16.00
+        unit: '$M'
+        tol: 0.1
+        solution: |
+          Only the tax shields change. With 8-year depreciation the shield is \(0.25 \times 60/8 = 1.875\) a year for 8
+          years:
+          \[ PV_{\text{shield}} = 1.875 \times 5.3349 = 10.00 \quad\text{vs}\quad 3.75 \times 3.1699 = 11.89 \]
+          \[ NPV = 17.89 - (11.89 - 10.00) = +\$16.00\text{M} \]
+          The total amount deducted is the same ($60M), but it arrives later, so it is worth less in PV.
+          **Faster depreciation is more valuable**, and the tax-depreciation life, not the economic life, sets the
+          timing of the shield.
+
+  # ------------------------------------------------------------------ Q3 MBA vs job
+  - id: px-midterm-a-03
+    type: group
+    prompt: |
+      **Question 3 (20 points). Should Priya do the MBA?**
+
+      Priya is 30 today (\(t=0\)) and will retire at 65 (\(t=35\)). Salaries are paid at the end of each year, and her
+      discount rate is **7%**.
+
+      - **Stay in her job:** salary of **$120,000** at \(t=1\), growing **3%** per year, with the last salary at \(t=35\).
+      - **Two-year full-time MBA:** tuition of **$75,000** is paid at the **start** of each program year (\(t=0\) and
+        \(t=1\)). She earns no salary during the program. At graduation (\(t=2\)) she receives a **$30,000** signing
+        bonus. Her new salary is **$180,000** at \(t=3\), growing **4%** per year, with the last salary at \(t=35\).
+
+      Useful values: \((1.03/1.07)^{35} = 0.2636\), \((1.03/1.07)^{33} = 0.2844\), \((1.04/1.07)^{35} = 0.3696\),
+      \((1.04/1.07)^{33} = 0.3912\), \(1.07^2 = 1.1449\), \(1.07^3 = 1.2250\).
+    parts:
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'What is the present value at \(t=0\) of staying in her job? (in $, nearest dollar)'
+        answer: 2209336
+        unit: '$'
+        tol: '0.2%'
+        solution: |
+          35 growing payments starting at \(t=1\):
+          \[ PV_{\text{job}} = \frac{120{,}000}{0.07 - 0.03}\left[1 - \left(\frac{1.03}{1.07}\right)^{35}\right]
+             = 3{,}000{,}000 \times (1 - 0.2636) = \$2{,}209{,}336 \]
+          (With the rounded table value: $2,209,200. Both are fine.)
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          Value the post-MBA salary stream (from \(t=3\) to \(t=35\)) **at \(t=2\)**. (in $, nearest dollar)
+        answer: 3652602
+        unit: '$'
+        tol: '0.2%'
+        solution: |
+          From \(t=3\) to \(t=35\) there are \(35 - 3 + 1 = 33\) payments. The growing-annuity formula values a stream
+          whose first payment comes one period later, so applied to this stream it gives a value at \(t=2\):
+          \[ V_2 = \frac{180{,}000}{0.07 - 0.04}\left[1 - \left(\frac{1.04}{1.07}\right)^{33}\right]
+             = 6{,}000{,}000 \times (1 - 0.3912) = \$3{,}652{,}602 \]
+          Common errors: using 35 or 38 payments, or the 0.3696 power (\(T = 35\)).
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: |
+          What is the present value at \(t=0\) of the MBA path (tuition, bonus and salaries)? (in $, nearest dollar)
+          Which path should Priya choose, and by how much does it beat the other?
+        answer: 3071433
+        unit: '$'
+        tol: '0.2%'
+        solution: |
+          Tuition is paid at the **start** of each year (\(t=0\) and \(t=1\)). The bonus arrives at \(t=2\). The salary
+          stream is discounted from \(t=2\):
+          \[ PV_{\text{MBA}} = -75{,}000 - \frac{75{,}000}{1.07} + \frac{30{,}000}{1.1449} + \frac{3{,}652{,}602}{1.1449} \]
+          \[ = -75{,}000 - 70{,}093 + 26{,}203 + 3{,}190{,}324 = \$3{,}071{,}433 \]
+          **Choose the MBA:** it is worth \(3{,}071{,}433 - 2{,}209{,}336 \approx \$862{,}000\) more in PV. The forgone
+          salary is already counted, because the job path is the alternative. Do not subtract it again from the MBA path.
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          Keeping everything else unchanged, what first post-MBA salary (paid at \(t=3\)) would make Priya exactly
+          indifferent between the two paths? (in $, nearest dollar)
+        answer: 131360
+        unit: '$'
+        tol: '0.3%'
+        solution: |
+          The PV of the salary stream is proportional to the first salary \(X\). One dollar of first salary is worth, at
+          \(t=0\):
+          \[ \frac{1}{1.1449} \times \frac{1}{0.03}\left[1 - 0.3912\right] = \frac{20.292}{1.1449} = 17.724 \]
+          Set \(PV_{\text{MBA}}(X) = PV_{\text{job}}\):
+          \[ -75{,}000 - 70{,}093 + 26{,}203 + 17.724\,X = 2{,}209{,}336
+             \;\Rightarrow\; X = \frac{2{,}328{,}226}{17.724} = \$131{,}360 \]
+          (With the rounded table value 0.3912 you get about $131,350. Both are fine.) The MBA pays off as long as the
+          post-MBA salary starts above about $131,000, well below the expected $180,000.
+
+  # ------------------------------------------------------------------ Q4 Bonds
+  - id: px-midterm-a-04
+    type: group
+    prompt: |
+      **Question 4 (20 points). Spot rates, replication and arbitrage.**
+
+      The following default-free Treasuries trade today. All pay annual coupons, and the next coupon is one year away.
+
+      | Bond | Maturity | Face | Coupon rate | Price |
+      |---|---:|---:|---:|---:|
+      | A | 1 year | $100 | 0% | $96.15 |
+      | B | 2 years | $100 | 6% | $101.91 |
+      | C | 3 years | $100 | 0% | $85.16 |
+
+      A dealer quotes bond **D**, a 3-year Treasury with **$1,000** face and a **7%** annual coupon, at **$1,050.00**. You
+      can buy or short-sell every bond at the quoted prices, fractional units are allowed, and there are no transaction
+      costs. Use the quoted prices exactly.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the 3-year spot rate \(s_3\)? (percent, two decimals)'
+        answer: 5.50
+        unit: '%'
+        tol: 0.02
+        solution: |
+          C is a zero:
+          \[ 85.16 = \frac{100}{(1+s_3)^3} \;\Rightarrow\; s_3 = \left(\frac{100}{85.16}\right)^{1/3} - 1 = 5.50\% \]
+          Likewise, from A: \(s_1 = 100/96.15 - 1 = 4.00\%\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'Bootstrap the 2-year spot rate \(s_2\) from bonds A and B. (percent, two decimals)'
+        answer: 5.00
+        unit: '%'
+        tol: 0.02
+        solution: |
+          B pays $6 at \(t=1\) and $106 at \(t=2\). Value the year-1 coupon with A's discount factor (0.9615), then
+          solve for the 2-year rate:
+          \[ 101.91 = 6 \times 0.9615 + \frac{106}{(1+s_2)^2} \;\Rightarrow\; \frac{106}{(1+s_2)^2} = 96.141
+             \;\Rightarrow\; (1+s_2)^2 = 1.10255 \;\Rightarrow\; s_2 = 5.00\% \]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the no-arbitrage price of bond D? (in $, two decimals)'
+        answer: 1042.01
+        unit: '$'
+        tol: 0.15
+        solution: |
+          D pays $70, $70 and $1,070. Discount each payment at its own spot rate:
+          With the discount factors implied by the quotes (\(d_1 = 0.9615\), \(d_2 = 96.141/106 = 0.9070\),
+          \(d_3 = 0.8516\)):
+          \[ P_D = 70 \times 0.9615 + 70 \times 0.9070 + 1{,}070 \times 0.8516 = 67.31 + 63.49 + 911.21 = \$1{,}042.01 \]
+          Equivalently, \(70/1.04 + 70/1.05^2 + 1{,}070/1.055^3 \approx 1{,}042.03\) with the rounded spot rates. Both are fine.
+      - type: mcq
+        points: 3
+        difficulty: 3
+        prompt: 'Which portfolio of A, B and C replicates the cash flows of **one** bond D?'
+        choices:
+          - '0.70 units of A, 0.70 units of B, 10.00 units of C'
+          - '0.70 units of A, 0.6604 units of B, 10.70 units of C'
+          - '0.6604 units of A, 0.6604 units of B, 10.70 units of C'
+          - '0.70 units of A, 0.70 units of B, 10.70 units of C'
+        answer: 2
+        solution: |
+          Match the cash flows from the **last** date backward:
+          - \(t=3\): D pays 1,070. Only C pays at \(t=3\) (100 per unit), so hold \(1{,}070/100 = 10.70\) C.
+          - \(t=2\): D pays 70. Only B pays at \(t=2\) (106 per unit), so hold \(70/106 = 0.6604\) B.
+          - \(t=1\): D pays 70, but the B position already pays \(0.6604 \times 6 = 3.96\). The rest, \(66.04\), comes
+            from \(0.6604\) A.
+
+          Cost: \(0.6604 \times 96.15 + 0.6604 \times 101.91 + 10.70 \times 85.16 = 63.50 + 67.30 + 911.21 = 1{,}042.01\),
+          the same as part (c), as it must be. The choice with 0.70 A forgets B's year-1 coupon. The ones with 0.70 B
+          treat B as if it paid 100 at \(t=2\). The one with 10.00 C forgets D's final coupon.
+      - type: mcq
+        points: 3
+        difficulty: 2
+        prompt: 'Given the dealer''s quote of $1,050.00 for D, what is the arbitrage strategy?'
+        choices:
+          - 'Buy D at $1,050 and short-sell the replicating portfolio'
+          - 'Short-sell D at $1,050 and buy the replicating portfolio of A, B and C'
+          - 'There is no arbitrage. D trades above face value only because its 7% coupon exceeds the spot rates.'
+          - 'Buy D and hold it to maturity, because its coupon rate is higher than every spot rate'
+        answer: 1
+        solution: |
+          D is **overpriced** ($1,050 > $1,042.01). Sell what is expensive and buy what is cheap: short D and buy the
+          replicating portfolio. The portfolio's cash flows at \(t = 1, 2, 3\) exactly cover the payments owed on the
+          short D, so the future net cash flows are zero and the profit is locked in today.
+          The premium over face value is indeed explained by the high coupon, but only up to $1,042.01. The extra
+          $7.99 is the mispricing. Buying D would lock in a *loss*.
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What riskless profit does the strategy earn today per bond D? (in $, two decimals)'
+        answer: 7.99
+        unit: '$'
+        tol: 0.1
+        solution: |
+          \[ \text{Profit}_0 = 1{,}050.00 - 1{,}042.01 = \$7.99 \text{ per bond D} \]
+          It is collected at \(t=0\), with zero net cash flows at \(t = 1, 2, 3\), so it is a pure arbitrage. Scaling up
+          the trade scales the profit, which is why such a quote cannot survive in a competitive market.
+
+  # ------------------------------------------------------------------ Q5 Stocks
+  - id: px-midterm-a-05
+    type: group
+    prompt: |
+      **Question 5 (10 points). Growth that destroys value.**
+
+      Cedar Grove Utilities expects earnings per share of **$3.60** next year (last year's EPS was $3.45). Its book
+      value of equity is **$40 per share** today. The firm earns a constant ROE on existing and new investment, pays
+      out **50%** of earnings as dividends, and never issues new shares. Its cost of equity is **10%**.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the growth rate of dividends \(g\)? (percent, two decimals)'
+        answer: 4.50
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \[ ROE = \frac{EPS_1}{BV_0} = \frac{3.60}{40} = 9\% \qquad g = b \times ROE = 0.5 \times 9\% = 4.50\% \]
+          Last year's EPS ($3.45) is not needed. ROE uses next year's earnings on today's book value.
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the share price today according to the Gordon growth model? (in $, two decimals)'
+        answer: 32.73
+        unit: '$'
+        tol: 0.03
+        solution: |
+          \[ D_1 = 0.5 \times 3.60 = 1.80, \qquad P_0 = \frac{D_1}{r-g} = \frac{1.80}{0.10 - 0.045} = \$32.73 \]
+          Check: \(P_0 = \frac{ROE - g}{r - g} BV_0 = \frac{0.09 - 0.045}{0.055} \times 40 = 32.73\).
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          Management proposes raising the plowback ratio to **70%** to "accelerate growth". What would the share price
+          be? (in $, two decimals) Should shareholders support the plan?
+        answer: 29.19
+        unit: '$'
+        tol: 0.03
+        solution: |
+          \[ g = 0.7 \times 9\% = 6.3\%, \quad D_1 = 0.3 \times 3.60 = 1.08, \quad P_0 = \frac{1.08}{0.10 - 0.063} = \$29.19 \]
+          Growth rises, but the price **falls** (from $32.73 to $29.19). Reinvestment earns ROE = 9%, less than the
+          10% shareholders require, so every retained dollar is worth less than a dollar paid out. Growth raises the
+          price only if ROE > r. **Shareholders should oppose the plan.** The firm should pay out more: with 100%
+          payout, \(P_0 = 3.60/0.10 = \$36\).

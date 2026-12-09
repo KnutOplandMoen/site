@@ -442,3 +442,124 @@
     investor.
   source: 'L10 s.16–22'
   tags: [diversification, tf]
+
+- id: risk-statistics-why-diversify-22
+  type: group
+  difficulty: 3
+  prompt: |
+    Next year will be sunny (50%), cloudy (30%) or rainy (20%), and the same pattern repeats every year forever. Sunglass firm SGS pays
+    a dividend of $2M if sunny, $1M if cloudy and $0 if rainy. Umbrella firm URU pays $0, $1M and $2M in the same three states. The
+    risk-free rate is 2% per year.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'Expected annual dividend of SGS, in $ millions?'
+      answer: 1.3
+      tol: 0.01
+      solution: '\(0.5(2) + 0.3(1) + 0.2(0) = \$1.3\)M.'
+    - type: numeric
+      difficulty: 3
+      prompt: 'Standard deviation of the SGS dividend, in $ millions? Give 2 decimals.'
+      answer: 0.78
+      tol: 0.01
+      solution: |
+        Deviations from 1.3: \(+0.7, -0.3, -1.3\).
+        \[ \sigma^2 = 0.5(0.49) + 0.3(0.09) + 0.2(1.69) = 0.245 + 0.027 + 0.338 = 0.61, \qquad \sigma = \$0.78\text{M}. \]
+    - type: numeric
+      difficulty: 2
+      prompt: 'What must one share of SGS plus one share of URU (100% of each firm) be worth together, in $ millions?'
+      answer: 100
+      tol: 0.5
+      solution: |
+        The pair pays \(2+0 = 1+1 = 0+2 = \$2\)M in every state: a riskless perpetuity. Discount at the risk-free rate:
+        \(2/0.02 = \$100\)M. Any other price is an arbitrage.
+    - type: numeric
+      difficulty: 2
+      prompt: 'URU trades at $40M. What must SGS be worth, in $ millions?'
+      answer: 60
+      tol: 0.5
+      solution: 'The pair must cost $100M, so \(V_{SGS} = 100 - 40 = \$60\)M.'
+    - type: numeric
+      difficulty: 3
+      prompt: 'At that price, what discount rate (expected return) does the market apply to SGS? Answer in percent, 2 decimals.'
+      answer: 2.17
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Perpetuity: \(r_{SGS} = \E[D]/V = 1.3/60 = 2.17\%\). (URU: \(\E[D] = 0.3 + 0.4 = 0.7\), so \(r_{URU} = 0.7/40 = 1.75\%\).)
+        Unlike the lecture's symmetric case the two rates need not both equal \(r_f\); only the **pair** must earn exactly 2%. Neither
+        rate is anywhere near what each firm's large stand-alone volatility would suggest.
+  source: 'Like L10 s.18–22 (SGS/URU with three states)'
+  tags: [sgs-uru, no-arbitrage, expected-return]
+
+- id: risk-statistics-why-diversify-23
+  type: group
+  difficulty: 3
+  prompt: |
+    As in the lesson, ski resort SKI pays $3M in a snowy winter and $0 otherwise, and golf course GLF pays $2M in a dry winter and $0
+    otherwise, every year forever. The risk-free rate is 2%. GLF trades at $60M.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What must 100% of SKI be worth, in $ millions?'
+      answer: 60
+      tol: 0.5
+      solution: |
+        100% of GLF plus \(2/3\) of SKI pays $2M in every winter, so it is worth \(2/0.02 = \$100\)M. Then
+        \(\tfrac23 V_{SKI} = 100 - 60 = 40\), so \(V_{SKI} = \$60\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: 'If the probability of a snowy winter is 40%, what discount rate does the market apply to SKI? Answer in percent.'
+      answer: 2
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(\E[D_{SKI}] = 0.4 \times 3 = \$1.2\)M, so \(r_{SKI} = 1.2/60 = 2\%\), the risk-free rate, even though SKI alone pays nothing
+        in 60% of years. (GLF: \(0.6 \times 2/60 = 2\%\) too.) Its risk can be hedged away completely, so it earns no premium.
+  source: 'Like L10 s.18–22'
+  tags: [no-arbitrage, hedging, discount-rate]
+
+- id: risk-statistics-why-diversify-24
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Three unrelated firms each pay a dividend of $1M or $0 with equal probability, independently of each other. You own one-third of
+    each firm. List the eight equally likely combinations of outcomes and compute the standard deviation of your total dividend, in
+    $ millions. (For comparison, owning 100% of one firm gives an SD of $0.5M.) Give 3 decimals.
+  answer: 0.289
+  tol: 0.002
+  solution: |
+    Your dividend is \(k/3\) where \(k\) = number of firms that pay. Probabilities: \(k = 0, 1, 2, 3\) with \(1/8, 3/8, 3/8, 1/8\).
+    Payoffs 0, 1/3, 2/3, 1 ($M); mean \(= 0.5\).
+    \[ \sigma^2 = \tfrac18(0.25) + \tfrac38(\tfrac1{36}) + \tfrac38(\tfrac1{36}) + \tfrac18(0.25) = 0.0833, \qquad \sigma = \$0.289\text{M}. \]
+    Same expected dividend as one whole firm, about 42% less risk. Unlike SGS/URU the risk does not vanish, because the firms are
+    unrelated rather than perfectly offsetting; with more firms it keeps shrinking.
+  source: 'Like L10 s.21–22 (diversifying unrelated risks)'
+  tags: [diversification, variance]
+
+- id: risk-statistics-why-diversify-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** In the lecture's SGS/URU world (each pays $1M or $0 with equal probability, risk-free rate 1%), if both firms
+    traded at the "naive" price of $5M each, an investor could earn a riskless 9 percentage points per year above the risk-free rate.
+  answer: true
+  solution: |
+    **True.** Buying both costs $10M and pays exactly $1M every year: a riskless 10% return against a 1% risk-free rate. That is an
+    arbitrage, so buying pressure pushes prices up until the pair costs $100M (yield 1%).
+  source: 'L10 s.20–22'
+  tags: [sgs-uru, no-arbitrage, tf]
+
+- id: risk-statistics-why-diversify-26
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** In the lecture's SGS/URU equilibrium (each firm worth $50M, risk-free rate 1%), an investor who holds only SGS
+    bears a lot of risk, so she should expect a return well above 1% on her SGS shares.
+  answer: false
+  solution: |
+    **False.** The price is set by investors who can hold both firms. At $50M, SGS's expected return is \(0.5/50 = 1\%\) whoever
+    holds it. The concentrated investor bears diversifiable risk that the market does not pay for: she gets the same 1% with far
+    more risk.
+  source: 'L10 s.22'
+  tags: [sgs-uru, diversifiable-risk, tf]

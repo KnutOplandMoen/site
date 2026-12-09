@@ -28,7 +28,7 @@ Find the weights, the expected return and the SD.
 **Expected return.** \(E[r_p] = 1.5(12\%) + (-0.5)(8\%) = 18\% - 4\% = 14\%\). That is above the 12% of the best stock.
 
 **Variance.** Same formula with a negative weight:
-\[ \sigma_p^2 = 1.5^2(0.04) + (-0.5)^2(0.0225) + 2(1.5)(-0.5)(0.5)(0.20)(0.15) = 0.09 + 0.005625 - 0.0225 = 0.073125 \]
+\[ \begin{aligned} \sigma_p^2 &= 1.5^2(0.04) + (-0.5)^2(0.0225) + 2(1.5)(-0.5)(0.5)(0.20)(0.15) \\ &= 0.09 + 0.005625 - 0.0225 = 0.073125 \end{aligned} \]
 \(\sigma_p = 27.04\%\), well above both stocks.
 
 **Interpretation.** Shorting B *adds* expected return because you pay B's 8% and earn A's 12% on the proceeds. The cross term is now **negative**: since A and B are positively correlated, part of the short B position hedges the extra A exposure. Even so, the leverage makes the portfolio riskier than either stock.
@@ -41,7 +41,7 @@ Find the weights, the expected return and the SD.
 
 With long-only weights, the IBM–Merck curve stops at the two stocks. Allowing a negative weight on one stock and more than 100% on the other **extends the curve beyond the endpoints**. For example, 150% IBM and −50% Merck gives
 
-\[ E[r_p] = 1.5(0.96\%) - 0.5(0.90\%) = 0.99\%, \qquad \sigma_p = \sqrt{2.25(0.005914) + 0.25(0.004872) - 1.5(0.000848)} = 11.51\% \]
+\[ \begin{aligned} E[r_p] &= 1.5(0.96\%) - 0.5(0.90\%) = 0.99\%, \\ \sigma_p &= \sqrt{2.25(0.005914) + 0.25(0.004872) - 1.5(0.000848)} = 11.51\% \end{aligned} \]
 
 per month. The expected return is above IBM's 0.96%, but the volatility rises fast. The lecture's annotation calls this an "extension of your portfolio set if shorting is allowed". You can see it as the dashed part of the curve in the [two-asset widget](/ch/portfolios/two-asset/).
 

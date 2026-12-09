@@ -322,7 +322,7 @@
         cost to rule out arbitrage? Dollars, two decimals.
       answer: 929.04
       unit: '$'
-      tol: 0.05
+      tol: 0.15
       solution: |
         Price of the replica:
         \[ 0.961538 \times 1{,}005 - 0.038462 \times 970 = 966.35 - 37.31 = \$929.04 \]

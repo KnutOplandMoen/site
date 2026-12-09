@@ -6,7 +6,7 @@ minutes: 18
 ---
 ::: motivation
 Suppose a VC invests $4M in your start-up for 40% of the shares, and a year later the company is sold for only $6M.
-With plain common stock, the VC would get 40% × $6M = $2.4M and lose most of its money while you collected $3.6M. No
+With plain common stock, the VC would get 40% × $6M = $2.4M and lose $1.6M of its $4M while you collected $3.6M. No
 VC will accept that, given asymmetric information: you know more about how likely a bad outcome is. But a pure loan
 does not work either. A start-up with negative cash flows cannot pay interest, and a lender gets none of the upside
 if you become the next Google. The VC's answer is a **hybrid security**, which is used in about **95% of US VC

@@ -67,7 +67,7 @@ The same formula holds for realized returns, scenario-by-scenario returns, and h
 
 Risk behaves differently. Write the portfolio's deviation from its mean as the weighted sum of the assets' deviations, \(r_p - \bar r_p = w_1(r_1-\bar r_1) + w_2(r_2 - \bar r_2)\). Square it and take the expectation:
 
-\[ \Var(r_p) = E\big[(w_1(r_1-\bar r_1) + w_2(r_2-\bar r_2))^2\big] = w_1^2 \underbrace{E[(r_1-\bar r_1)^2]}_{\Var(r_1)} + w_2^2 \underbrace{E[(r_2-\bar r_2)^2]}_{\Var(r_2)} + 2w_1w_2\underbrace{E[(r_1-\bar r_1)(r_2-\bar r_2)]}_{\Cov(r_1,r_2)} . \]
+\[ \begin{aligned} \Var(r_p) &= E\big[(w_1(r_1-\bar r_1) + w_2(r_2-\bar r_2))^2\big] \\ &= w_1^2 \underbrace{E[(r_1-\bar r_1)^2]}_{\Var(r_1)} + w_2^2 \underbrace{E[(r_2-\bar r_2)^2]}_{\Var(r_2)} + 2w_1w_2\underbrace{E[(r_1-\bar r_1)(r_2-\bar r_2)]}_{\Cov(r_1,r_2)} . \end{aligned} \]
 
 This is the algebra \((a+b)^2 = a^2 + b^2 + 2ab\). The cross term is the **covariance**, which measures whether the two assets tend to be above their means at the same time. (Covariance and correlation are defined in [Diversification I](/ch/risk-statistics/covariance-beta/).)
 
@@ -230,7 +230,7 @@ With ABC (20%, 20%) and XYZ (15%, 25%), \(\rho = 0.2\), what weights give an exp
 ::: solution
 \(w_{ABC} = (19.5 - 15)/(20 - 15) = 0.9\), so 90% ABC and 10% XYZ.
 
-\[ \sigma_p^2 = 0.81(0.04) + 0.01(0.0625) + 2(0.9)(0.1)(0.01) = 0.0324 + 0.000625 + 0.0018 = 0.034825, \quad \sigma_p = 18.66\% . \]
+\[ \begin{aligned} \sigma_p^2 &= 0.81(0.04) + 0.01(0.0625) + 2(0.9)(0.1)(0.01) \\ &= 0.0324 + 0.000625 + 0.0018 = 0.034825, \qquad \sigma_p = 18.66\% . \end{aligned} \]
 Putting 10% in XYZ, the "worse" stock, gives a portfolio *less* risky than ABC alone (18.66% < 20%) while losing only 0.5 percentage points of expected return.
 :::
 ::::

@@ -60,5 +60,6 @@ example, so the most likely items are:
   preferred, the covenant types, the four term-sheet elements, or equity-vs-EV multiples.
 
 The lecture contains no VC-method valuation, no liquidation-preference waterfall and no option-pool or SAFE
-arithmetic. This chapter explains those terms in words, but its practice questions only calculate what the course
-calculates.
+arithmetic. This chapter explains those terms in words. Apart from a few clearly labelled illustrations (a simple 1×
+liquidation-preference payoff and accumulated cumulative dividends in section 6.4), its practice questions only
+calculate what the course calculates.

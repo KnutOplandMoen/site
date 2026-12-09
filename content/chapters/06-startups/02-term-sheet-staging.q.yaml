@@ -197,7 +197,7 @@
     A founder needs $15M in total. Today's pre-money value is $20M. She considers raising **$5M now** (at $20M pre-money) and the remaining **$10M later**. What is the **minimum** later pre-money valuation (in $ millions) at which this staged plan leaves her with at least as much of the company as raising all $15M now?
   answer: 25
   unit: '$M'
-  tol: 0.01
+  tol: 0.1
   solution: |
     All now: founders keep 20/35 = 57.14%.
     Staged with later pre-money \(V_L\): founders keep \(\frac{20}{25}\times\frac{V_L}{V_L+10}\). Setting the two equal:
@@ -363,7 +363,8 @@
   solution: |
     Nothing vests before the 1-year cliff. At 12 months, 12/48 = 25% vests at once, and then 1/48 vests each month.
     At 18 months: 18/48 = **37.5%**. Vesting means "founders and employees get less compensation if they leave
-    early" (L7 s.55), which ties the team to the firm.
+    early" (L7 s.55), which ties the team to the firm. (The slide only names the schedule; reading "1-year cliff,
+    then monthly" this way is the standard market convention, not a course formula.)
   source: 'L7 s.55'
   tags: [term-sheet-terms]
 

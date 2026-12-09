@@ -69,7 +69,9 @@ Its slope is the maximum Sharpe ratio. Every portfolio on the CML has the **same
 Asset 1: \(E = 8\%\), \(\sigma = 15\%\). Asset 2: \(E = 14\%\), \(\sigma = 30\%\). \(\rho = 0.1\), \(r_f = 3\%\). Compute the Sharpe ratio of several mixes.
 
 ::: solution
-For each weight \(w\) in asset 1: \(E = w(8\%) + (1-w)(14\%)\), \(\sigma = \sqrt{w^2(0.0225) + (1-w)^2(0.09) + 2w(1-w)(0.1)(0.15)(0.30)}\), and \(SR = (E - 3\%)/\sigma\).
+For each weight \(w\) in asset 1: \(E = w(8\%) + (1-w)(14\%)\),
+\[ \sigma = \sqrt{w^2(0.0225) + (1-w)^2(0.09) + 2w(1-w)(0.1)(0.15)(0.30)}, \]
+and \(SR = (E - 3\%)/\sigma\).
 
 | \(w\) in asset 1 | 100% | 80% | **64%** | 50% | 30% | 0% |
 |---|---:|---:|---:|---:|---:|---:|
@@ -158,7 +160,7 @@ Maximizing \(U\) over \(y\) gives \(y^* = \dfrac{E[r_T] - r_f}{\gamma\,\sigma_T^
 
 ## Nothing beats the tangency portfolio's Sharpe ratio
 
-Because \(T\) has the **maximum** Sharpe ratio, no asset or portfolio can lie **above** the CML. Individual stocks lie **below** it (L20 s.25–27; the lecture plots Alphabet, Meta and Apple far to the right). They carry idiosyncratic risk that earns no reward, so their Sharpe ratios are low. This gives a quick consistency check (PSet 3-5 style, with \(T\) = the market under the CAPM):
+Because \(T\) has the **maximum** Sharpe ratio, no asset or portfolio can lie **above** the CML. Individual stocks lie **below** it (L20 s.25–27; the Session 13 recap, L13–14 s.5, plots Alphabet, Meta and Apple as a "cloud of points" to the right of the frontier). They carry idiosyncratic risk that earns no reward, so their Sharpe ratios are low. This gives a quick consistency check (PSet 3-5 style, with \(T\) = the market under the CAPM):
 
 - Asset A: \(E = 9\%\), \(\sigma = 35\%\); tangency portfolio: \(E = 7\%\), \(\sigma = 35\%\). **Inconsistent.** A would have a higher Sharpe ratio than \(T\) for any \(r_f\) (same SD, higher return). \(T\) could not be the tangency portfolio.
 - Asset A: \(E = 11\%\), \(\sigma = 35\%\); \(T\): \(E = 12\%\), \(\sigma = 20\%\); \(r_f = 2\%\). \(SR_A = 9/35 = 0.257 < SR_T = 10/20 = 0.50\). **Consistent.** A lies below the CML, as individual assets should.

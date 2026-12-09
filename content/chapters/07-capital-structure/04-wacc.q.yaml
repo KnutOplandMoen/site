@@ -98,7 +98,7 @@
     all-equity FCF is $17.775M per year forever. What would the project's NPV be, in $M? Round to 2 decimals.
   answer: 1.01
   unit: '$M'
-  tol: 0.05
+  tol: 0.1
   solution: |
     \[ r_{WACC} = 0.4 \times 7.25\% \times 0.79 + 0.6 \times 10.92\% = 2.291\% + 6.552\% = 8.843\% \]
     \[ \NPV = -200 + \frac{17.775}{0.08843} = -200 + 201.01 = +\$1.01\text{M} \]
@@ -403,7 +403,7 @@
     Round to 2 decimals.
   answer: -4.47
   unit: '$M'
-  tol: 0.05
+  tol: 0.15
   solution: |
     \(r_{WACC} = 7.75\% \times 0.70 \times 0.6 + 12\% \times 0.4 = 3.255\% + 4.80\% = 8.055\%\) (lower than 8.47%).
     But FCF is also lower: \(0.70 \times 22.5 = 15.75\).
@@ -488,7 +488,7 @@
     as discounting it at \(r_A\) and adding the PV of the tax shields, also discounted at \(r_A\)."**
   answer: true
   solution: |
-    True. This is the point of L9 s.38 and the Flower Farm reconciliation: \(17.775/0.0847 = 209.77 = 188.10 + 21.67\).
+    True. This is the point of L9 s.38 and the Flower Farm reconciliation: \(17.775/0.084735 = 209.77 = 188.10 + 21.67\).
     Algebraically, \(V = \frac{FCF}{r_A - \tau r_D D/V}\) solves \(V = \frac{FCF}{r_A} + \frac{\tau r_D (D/V) V}{r_A}\).
   source: 'L9 s.38, s.49'
   tags: [wacc, pv-its]

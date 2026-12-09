@@ -1,0 +1,492 @@
+title: 'Practice Midterm B'
+kind: midterm
+minutes: 80
+covers: 'Midterm scope: sessions 1–7 (NPV, capital budgeting, stocks, bonds, startups)'
+description: 'Working-capital build-up and after-tax salvage, retirement saving in real terms, bond duration, ROE-driven growth and a two-round dilution.'
+instructions: |
+  Closed book. One letter-sized, double-sided formula sheet and a simple calculator are allowed. The exam lasts
+  **80 minutes** and has **100 points**. Show your work: answers without work receive no credit, and partially correct
+  work earns partial credit. For the True/False items, state True or False **and** briefly explain or qualify; the
+  explanation carries the credit. Cash flows occur at the end of each year and compounding is annual unless stated
+  otherwise. Each problem lists the power and discount-factor values it needs.
+
+  **A few useful formulas** (first payment at \(t = 1\)):
+
+  | | Present value |
+  |---|---|
+  | Perpetuity | \(\dfrac{A}{r}\) |
+  | Growing perpetuity | \(\dfrac{A}{r-g}\) |
+  | Annuity, \(T\) payments | \(\dfrac{A}{r}\left[1-\dfrac{1}{(1+r)^T}\right]\) |
+  | Growing annuity, \(T\) payments | \(\dfrac{A}{r-g}\left[1-\dfrac{(1+g)^T}{(1+r)^T}\right]\) |
+questions:
+  # ------------------------------------------------------------------ Q1 True/False (25)
+  - id: px-midterm-b-01
+    type: group
+    prompt: |
+      **Question 1 (25 points). True or False?** Decide whether each statement in bold is true or false, and briefly
+      explain or qualify your answer (5 points each).
+    parts:
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Lakeside Pension Fund's liabilities have a present value of $500 million and a duration of 15 years. The fund
+          holds $500 million of 30-year zero-coupon Treasury bonds. **"Because Treasuries are default-free and the
+          assets equal the liabilities in value, the fund's surplus is protected against changes in interest rates."**
+        answer: false
+        solution: |
+          **False.** Matching *values* is not enough; immunization needs matched **durations**
+          (\(D^{A}P^{A} = D^{L}P^{L}\), L8 s.37). Here \(D^{A} = 30\) (a zero's duration is its maturity), twice
+          \(D^{L} = 15\). If yields of about 4% rise by 1 point, the assets lose about \(30/1.04 \approx 28.8\%\) and the
+          liabilities only about \(15/1.04 \approx 14.4\%\), so the surplus falls by roughly
+          \(500 \times (28.8\% - 14.4\%) \approx \$72\)M. With \(D^{A} > D^{L}\), the fund is betting that rates will not
+          rise (the SVB pattern). To immunize, it could hold 15-year zeros, or a mix of short and long bonds with an
+          average duration of 15 years.
+        tags: [immunization, duration]
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Ardent Properties has signed a 10-year lease under which a tenant pays it a fixed $2 million at the end of each
+          year. **"If expected inflation rises from 2% to 4% and nominal interest rates rise by the same amount, the
+          present value of the lease payments is unchanged, because the real interest rate has not changed."**
+        answer: false
+        solution: |
+          **False.** The payments are fixed in **nominal** dollars, so they must be discounted at the nominal rate, and
+          that rate has gone up. Their PV falls; equivalently, each fixed payment buys less when inflation is higher.
+          With a 2% real rate, the nominal rate goes from \(1.02 \times 1.02 - 1 = 4.04\%\) to
+          \(1.02 \times 1.04 - 1 = 6.08\%\), and the PV falls from about $16.19M to $14.66M (−9.4%). The value would stay
+          the same only if the cash flows were fixed in **real** terms, i.e. indexed to inflation.
+        tags: [inflation, real-nominal]
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          Projects A and B are mutually exclusive and equally risky, and each costs $100 today. A pays $130 in year 1 and
+          nothing after. B pays $170 in year 3 and nothing before or after. The cost of capital is 8%.
+          **"A's IRR (30%) is higher than B's (19.35%), so A also has the higher NPV at 8%."**
+        answer: false
+        solution: |
+          **False.** \(\NPV_A = 130/1.08 - 100 = \$20.37\) and \(\NPV_B = 170/1.08^3 - 100 = \$34.95\), so **B** is
+          better at 8%. IRR ignores **timing** (and scale). B's larger payoff arrives later, so B's NPV falls faster as
+          \(r\) rises. The NPV profiles cross at \((1+r)^2 = 170/130\), i.e. \(r \approx 14.4\%\). For mutually exclusive
+          projects, compare NPVs at the actual cost of capital.
+        tags: [irr, npv-rule]
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          A project costs $1,000 today and pays $400 at the end of each of the next 3 years. The firm accepts any project
+          whose payback period is 3 years or less, and its cost of capital is 12%.
+          **"The project passes the payback test, and the NPV rule agrees with accepting it."**
+        answer: false
+        solution: |
+          **False.** Payback is 2.5 years (400 + 400 + half of the third 400), so the project passes the 3-year cutoff. But
+          \(\NPV = 400 \times \frac{1}{0.12}\left[1 - \frac{1}{1.12^3}\right] - 1{,}000 = 400 \times 2.4018 - 1{,}000 =
+          -\$39.27 < 0\), so the NPV rule **rejects** it. Payback ignores the time value of money: the discounted cash
+          flows sum to only $960.73, so the project never pays back in discounted terms.
+        tags: [payback, npv-rule]
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"Once a VC's convertible preferred stock converts into common stock at an IPO, the VC keeps its liquidation
+          preference and veto rights. That is why convertible preferred protects the VC mainly in good states of the
+          world."**
+        answer: false
+        solution: |
+          **False.** The debt-like features (seniority in liquidation, priority and cumulative dividends, veto rights)
+          apply **before** conversion. They protect the VC in **bad** states, when uncertainty is greatest. Conversion,
+          triggered by events such as an IPO or an acquisition, turns the security into common stock: the liquidation
+          priority and the special voting rights fall away. The VC converts to share in the upside, and the entrepreneur
+          regains control once the firm is successful (L7 s.47–48).
+        tags: [convertibles, term-sheet]
+
+  # ------------------------------------------------------------------ Q2 Capital budgeting (25)
+  - id: px-midterm-b-02
+    type: group
+    prompt: |
+      **Question 2 (25 points). Capital budgeting: Aldridge Foods' snack line.** Aldridge Foods is considering a new
+      plant-based snack line. All figures are in **$ millions**.
+
+      - Last year Aldridge spent **$1.2M** on a pilot study of the product.
+      - New equipment costs **$40M** at \(t = 0\). For taxes it is depreciated straight-line to zero over **5 years**,
+        but the project lasts only **4 years** (\(t = 1\) to \(4\)). At the end of year 4 the equipment will be sold for
+        **$10M** (before tax).
+      - The line will use a warehouse that Aldridge owns and that is currently empty. If the project is rejected, the
+        warehouse will be sold **today** for **$6M after tax**. If the project goes ahead, the warehouse will be sold at
+        the end of year 4 for **$4M after tax**.
+      - Revenues are expected to be:
+
+        | Year | 1 | 2 | 3 | 4 |
+        |---|---:|---:|---:|---:|
+        | Revenue | 40 | 50 | 60 | 50 |
+
+      - Variable costs are **50%** of revenue, and fixed cash operating costs are **$10M** a year.
+      - Working capital must be in place at the **start** of each year and equal **12%** of that year's revenue. So the
+        working capital held at \(t = 0\) is 12% of year-1 revenue, the working capital held at \(t = 1\) is 12% of
+        year-2 revenue, and so on. All working capital is recovered at the end of year 4.
+      - The tax rate is **25%** and the discount rate is **10%**. Aldridge is profitable overall, so it can use any tax
+        losses or credits immediately.
+
+      Discount factors at 10%: \(1/1.1 = 0.9091\), \(1/1.1^2 = 0.8264\), \(1/1.1^3 = 0.7513\), \(1/1.1^4 = 0.6830\),
+      \(1/1.1^5 = 0.6209\).
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the project''s total cash flow at \(t = 0\)? In $ millions, with sign.'
+        answer: -50.8
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \[ CF_0 = \underbrace{-40}_{\text{CapEx}} \; \underbrace{-\,4.8}_{\Delta WC = 12\% \times 40} \;
+          \underbrace{-\,6}_{\text{forgone warehouse sale}} = -50.8 \]
+          The $1.2M pilot study is **sunk** and is ignored. The warehouse is not free: using it means giving up $6M after
+          tax today, an **opportunity cost**.
+        tags: [capital-budgeting, opportunity-cost, working-capital]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 1? In $ millions.'
+        answer: 8.3
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \(\text{EBITDA}_1 = 40 - 0.5 \times 40 - 10 = 10\). Depreciation \(= 40/5 = 8\) a year (5-year tax schedule),
+          so the tax shield is \(0.25 \times 8 = 2\).
+          Working capital rises from 4.8 (12% of 40) to 6.0 (12% of 50), so \(\Delta WC_1 = +1.2\).
+          \[ CF_1 = (1 - 0.25) \times 10 + 0.25 \times 8 - 1.2 = 7.5 + 2 - 1.2 = 8.3 \]
+        tags: [free-cash-flow, depreciation-tax-shield, working-capital]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 3? In $ millions.'
+        answer: 18.2
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \(\text{EBITDA}_3 = 60 - 30 - 10 = 20\). Working capital **falls** from 7.2 (12% of 60) to 6.0 (12% of
+          year-4 revenue of 50), so \(\Delta WC_3 = -1.2\), which **releases** cash.
+          \[ CF_3 = 0.75 \times 20 + 0.25 \times 8 - (-1.2) = 15 + 2 + 1.2 = 18.2 \]
+        tags: [free-cash-flow, working-capital]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the after-tax cash flow from selling the equipment at the end of year 4? In $ millions.'
+        answer: 9.5
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          After 4 years of depreciation at $8M, the book value is \(40 - 4 \times 8 = 8\). Only the **gain over book
+          value** is taxed:
+          \[ \text{After-tax salvage} = S - \tau(S - BV) = 10 - 0.25 \times (10 - 8) = 9.5 \]
+          Common errors: taxing the full $10M (7.5) or ignoring the tax (10).
+        tags: [salvage-value]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the total cash flow in year 4, including all terminal items? In $ millions.'
+        answer: 32.75
+        unit: '$M'
+        tol: 0.01
+        solution: |
+          \(\text{EBITDA}_4 = 50 - 25 - 10 = 15\). The remaining working capital of 6.0 is recovered (\(\Delta WC_4 = -6\)).
+          \[ CF_4 = \underbrace{0.75 \times 15 + 0.25 \times 8}_{13.25} + \underbrace{6}_{\text{WC recovery}} +
+          \underbrace{9.5}_{\text{after-tax salvage}} + \underbrace{4}_{\text{warehouse sale}} = 32.75 \]
+          With the project, the warehouse is sold in year 4 instead of today, so the $4M belongs to the project's cash
+          flows.
+        tags: [free-cash-flow, working-capital, salvage-value, opportunity-cost]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the NPV of the project? In $ millions, two decimals. Should Aldridge launch the snack line?'
+        answer: 2.75
+        unit: '$M'
+        tol: 0.03
+        solution: |
+          Year 2: \(\text{EBITDA}_2 = 50 - 25 - 10 = 15\), \(\Delta WC_2 = 7.2 - 6.0 = 1.2\), so
+          \(CF_2 = 11.25 + 2 - 1.2 = 12.05\).
+
+          | | 0 | 1 | 2 | 3 | 4 |
+          |---|---:|---:|---:|---:|---:|
+          | Revenue | | 40 | 50 | 60 | 50 |
+          | EBITDA | | 10 | 15 | 20 | 15 |
+          | \((1-\tau)\)EBITDA | | 7.50 | 11.25 | 15.00 | 11.25 |
+          | \(\tau \times\) Dep (Dep = 8) | | 2.00 | 2.00 | 2.00 | 2.00 |
+          | CapEx | −40 | | | | |
+          | WC level | 4.8 | 6.0 | 7.2 | 6.0 | 0 |
+          | −ΔWC | −4.8 | −1.2 | −1.2 | +1.2 | +6.0 |
+          | After-tax salvage | | | | | +9.5 |
+          | Warehouse (opportunity cost) | −6 | | | | +4 |
+          | **CF** | **−50.8** | **8.30** | **12.05** | **18.20** | **32.75** |
+          | Discounted CF | −50.80 | 7.55 | 9.96 | 13.67 | 22.37 |
+
+          \[ \NPV = -50.8 + 8.3(0.9091) + 12.05(0.8264) + 18.2(0.7513) + 32.75(0.6830) \approx +\$2.75\text{M} \]
+          NPV > 0, so **launch the line**. (The IRR is about 12.0%.) The margin is thin: forgetting the final
+          working-capital recovery would give \(-1.35\) and flip the decision, while ignoring the warehouse would overstate
+          the NPV at \(6.01\). Answers between 2.72 and 2.78 (rounding) receive full credit.
+        tags: [npv-rule, capital-budgeting]
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'By how much does using the warehouse, instead of selling it today, change the project''s NPV? In $ millions, with sign.'
+        answer: -3.27
+        unit: '$M'
+        tol: 0.02
+        solution: |
+          \(-6 + 4/1.1^4 = -6 + 4 \times 0.6830 = -3.27\). Leaving out this opportunity cost would overstate the NPV by
+          $3.27M (6.01 instead of 2.75).
+        tags: [opportunity-cost]
+
+  # ------------------------------------------------------------------ Q3 Retirement, real vs nominal (20)
+  - id: px-midterm-b-03
+    type: group
+    prompt: |
+      **Question 3 (20 points). Saving for a retirement income that keeps its purchasing power.** Maya is 30 today
+      (\(t = 0\)).
+
+      - She will make deposits at the end of each year from \(t = 1\) to \(t = 35\) (age 65). The deposits grow at
+        **3%** a year in nominal terms, in line with her salary.
+      - After that, she wants to withdraw an amount at the end of each year from \(t = 36\) to \(t = 60\) (**25
+        withdrawals**). Each withdrawal must buy what **$80,000 buys today**, i.e. it is constant in real terms.
+      - Her savings earn a **7%** nominal return per year, and inflation is expected to be **2.5%** a year forever.
+
+      Useful values: \(1.025^{25} = 1.8539\), \(1.025^{35} = 2.3732\), \(1.03^{35} = 2.8139\), \(1.07^{25} = 5.4274\),
+      \(1.07^{35} = 10.6766\), \(1.07^{60} = 57.9464\), \((1.07/1.025)^{25} = 2.9275\).
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the exact real rate of return on Maya''s savings? Percent, two decimals.'
+        answer: 4.39
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \[ 1 + r_{real} = \frac{1 + r_{nom}}{1 + i} = \frac{1.07}{1.025} = 1.04390 \Rightarrow r_{real} = 4.39\% \]
+          The shortcut \(7\% - 2.5\% = 4.5\%\) is only an approximation and is not accepted here.
+        tags: [real-nominal]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          What is the value at \(t = 35\) of all 25 withdrawals, expressed in **today's dollars** (real terms)? Round to
+          the nearest dollar.
+        answer: 1199774
+        unit: '$'
+        tol: '0.5%'
+        solution: |
+          In real terms the withdrawals are a level annuity of $80,000, discounted at the real rate:
+          \[ \frac{80{,}000}{0.043902}\left[1 - \frac{1}{2.9275}\right] = 1{,}822{,}222 \times 0.65841 \approx \$1{,}199{,}774 \]
+          (in \(t = 0\) purchasing power, valued as of \(t = 35\)). Real cash flows go with the real rate.
+        tags: [annuities, real-nominal]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'How large must her account be at \(t = 35\) in **nominal** dollars? Round to the nearest dollar.'
+        answer: 2847309
+        unit: '$'
+        tol: '0.5%'
+        solution: |
+          Convert the real amount into \(t = 35\) dollars:
+          \[ 1{,}199{,}774 \times 1.025^{35} = 1{,}199{,}774 \times 2.3732 \approx \$2{,}847{,}309 \]
+          **Check with nominal cash flows at the nominal rate.** The first withdrawal is
+          \(80{,}000 \times 1.025^{36} = \$194{,}603\), and the withdrawals then grow at 2.5%:
+          \[ \frac{194{,}603}{0.07 - 0.025}\left[1 - \left(\frac{1.025}{1.07}\right)^{25}\right] = 4{,}324{,}507 \times
+          (1 - 0.34159) \approx \$2{,}847{,}309 \]
+          Both methods agree, as they must when they are applied consistently.
+        tags: [growing-annuity, real-nominal]
+      - type: numeric
+        points: 6
+        difficulty: 3
+        prompt: 'What must her first deposit (at \(t = 1\)) be? Round to the nearest dollar.'
+        answer: 14485
+        unit: '$'
+        tol: '0.5%'
+        solution: |
+          The deposits form a 35-year growing annuity (\(g = 3\%\), \(r = 7\%\)). Its **future** value at \(t = 35\) must
+          equal the target:
+          \[ X \cdot \frac{1.07^{35} - 1.03^{35}}{0.07 - 0.03} = X \cdot \frac{10.6766 - 2.8139}{0.04} = 196.57\,X
+          = 2{,}847{,}309 \]
+          \[ X \approx \$14{,}485 \]
+          Equivalently: PV of the target \(= 2{,}847{,}309/10.6766 = 266{,}687\), and
+          \(X = 266{,}687 \big/ \left\{\frac{1}{0.04}\left[1 - \frac{2.8139}{10.6766}\right]\right\} = 266{,}687/18.411\).
+        tags: [growing-annuity, future-value]
+      - type: mcq
+        points: 3
+        difficulty: 2
+        prompt: |
+          Maya's brother says: "You are overcomplicating this. Just plan for $80,000 a year for 25 years and discount at
+          7%. That needs only about $932,000 at age 65." Which statement is correct?
+        choices:
+          - 'He is right: the 7% nominal rate already includes inflation, so discounting $80,000 at 7% accounts for it.'
+          - 'He is wrong: he discounts a real amount ($80,000 of today''s purchasing power) at a nominal rate. In nominal dollars the first withdrawal is about $194,600 and later ones keep growing, so she needs about $2.85 million.'
+          - 'He is wrong only because he should discount at the real rate of 4.39%; the $80,000 per year itself is correct, so she needs about $1.2 million in nominal dollars at age 65.'
+          - 'He is right if inflation stays below the 3% growth rate of her deposits.'
+        answer: 1
+        solution: |
+          The amounts and the rate must be in the same units. His $80,000 is in today's dollars, but 7% is a nominal
+          rate. A flat $80,000 nominal would be worth only \(80{,}000/1.025^{60} \approx \$18{,}200\) of today's money by
+          the last withdrawal. Choice 3 gets the real valuation right ($1.2M) but forgets that it is measured in
+          **today's** dollars; the account balance at \(t = 35\) is in nominal dollars, so it must be multiplied by
+          \(1.025^{35}\). The growth rate of her deposits is irrelevant to this mistake.
+        tags: [real-nominal]
+
+  # ------------------------------------------------------------------ Q4 Bond duration (15)
+  - id: px-midterm-b-04
+    type: group
+    prompt: |
+      **Question 4 (15 points). Pricing and interest-rate risk of a coupon bond.** Ridgeway Utilities has a 4-year bond
+      outstanding with a **6% annual coupon** and **$1,000** face value. Its yield to maturity is **4.5%**. Assume the
+      bond is default-free.
+
+      Useful values: \(1.045^{2} = 1.0920\), \(1.045^{3} = 1.1412\), \(1.045^{4} = 1.1925\), \(1.045^{5} = 1.2462\).
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is the bond''s price? Round to the cent.'
+        answer: 1053.81
+        unit: '$'
+        tol: 0.3
+        solution: |
+          \[ P = \frac{60}{1.045} + \frac{60}{1.045^2} + \frac{60}{1.045^3} + \frac{1{,}060}{1.045^4} = 57.42 + 54.94 + 52.58
+          + 888.88 = \$1{,}053.81 \]
+          It trades at a premium because its coupon rate (6%) exceeds its yield (4.5%).
+        tags: [bond-pricing, ytm]
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the bond''s (Macaulay) duration? Years, three decimals.'
+        answer: 3.682
+        unit: 'years'
+        tol: 0.005
+        solution: |
+          | \(t\) | \(CF_t\) | \(PV\) at 4.5% | \(t \times PV\) |
+          |---:|---:|---:|---:|
+          | 1 | 60 | 57.416 | 57.416 |
+          | 2 | 60 | 54.944 | 109.888 |
+          | 3 | 60 | 52.578 | 157.733 |
+          | 4 | 1,060 | 888.875 | 3,555.500 |
+          | Sum | | 1,053.813 | 3,880.537 |
+
+          \[ D = \frac{3{,}880.54}{1{,}053.81} = 3.682 \text{ years} \]
+          This is less than the 4-year maturity because the coupons pay back part of the value early.
+        tags: [duration]
+      - type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is its modified duration? Three decimals.'
+        answer: 3.524
+        tol: 0.005
+        solution: |
+          \(MD = D/(1+y) = 3.682/1.045 = 3.524\).
+        tags: [duration]
+      - type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          Use the modified duration to estimate the percentage change in the bond's price if its yield rises by
+          **80 basis points**. Percent, two decimals, with sign.
+        answer: -2.82
+        unit: '%'
+        tol: 0.02
+        solution: |
+          \[ \frac{\Delta P}{P} \approx -MD \times \Delta y = -3.524 \times 0.008 = -2.82\% \]
+        tags: [duration, interest-rate-risk]
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the estimated new price after the 80-basis-point rise? Round to the cent.'
+        answer: 1024.11
+        unit: '$'
+        tol: 0.4
+        solution: |
+          \(1{,}053.81 \times (1 - 0.02819) = \$1{,}024.11\) (a drop of about $29.71). Exact repricing at 5.3% gives
+          $1,024.65; the small gap is the curvature of the price–yield curve, which the duration rule ignores. For
+          comparison, a 4-year **zero** at the same yield has \(MD = 4/1.045 = 3.83\) and would fall about 3.06%: lower
+          coupons mean longer duration and more interest-rate risk.
+        tags: [duration, interest-rate-risk]
+
+  # ------------------------------------------------------------------ Q5 Stocks + startup (15)
+  - id: px-midterm-b-05
+    type: group
+    prompt: |
+      **Question 5 (15 points). Growth, payout and dilution.**
+
+      **Halvorsen Instruments** expects earnings of **$36 million** next year. Its book value of equity today is
+      **$240 million**, and it has **12 million** shares outstanding (no new shares will be issued). Halvorsen earns a
+      constant ROE on existing and new investment, plows back **40%** of its earnings, and has a cost of equity of
+      **12%**. Last year it paid a dividend of $1.70 per share, and its shares currently trade at $33.
+
+      **Fjord Robotics**, a start-up founded by two former Halvorsen engineers, has **6 million** shares, all owned by
+      the founders. It raises a **seed** round of **$3M** at a **$9M pre-money** valuation. A year later it raises a
+      **Series A** of **$10M** at a **$30M pre-money** valuation. The seed investor does not invest in the Series A.
+    parts:
+      - type: numeric
+        points: 3
+        difficulty: 1
+        prompt: 'What is Halvorsen''s sustainable growth rate of dividends? Percent, two decimals.'
+        answer: 6
+        unit: '%'
+        tol: 0.01
+        solution: |
+          \(ROE = EPS_1/BV_0 = 36/240 = 15\%\) (per share: \(3.00/20.00\)).
+          \[ g = b \times ROE = 0.40 \times 15\% = 6\% \]
+        tags: [roe, growth, plowback]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What should Halvorsen''s share price be today, according to the constant-growth (Gordon) model? Round to the cent.'
+        answer: 30
+        unit: '$'
+        tol: 0.05
+        solution: |
+          \(EPS_1 = 36/12 = \$3.00\), so \(D_1 = (1 - 0.40) \times 3.00 = \$1.80\).
+          \[ P_0 = \frac{D_1}{r - g} = \frac{1.80}{0.12 - 0.06} = \$30.00 \]
+          Check: \(P_0 = \frac{ROE - g}{r - g} BV_0 = \frac{0.15 - 0.06}{0.06} \times 20 = \$30\). The $33 market price
+          and last year's $1.70 dividend are not needed (\(D_1\) comes from next year's earnings and the payout ratio).
+        tags: [gordon-growth, dividend-discount]
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: |
+          Management proposes raising the plowback ratio to **60%**, with ROE unchanged. What would the share price be?
+          Round to the cent. Does reinvesting more create value here, and why?
+        answer: 40
+        unit: '$'
+        tol: 0.05
+        solution: |
+          \(g = 0.60 \times 15\% = 9\%\) and \(D_1 = 0.40 \times 3.00 = \$1.20\).
+          \[ P_0 = \frac{1.20}{0.12 - 0.09} = \$40.00 \]
+          The price **rises** (from $30 to $40), even though next year's dividend is lower, because \(ROE = 15\% > r = 12\%\):
+          each retained dollar earns more than shareholders require. Growth raises price **if and only if**
+          \(ROE > r\) (L8 s.22). If \(ROE\) were 12%, the price would equal book value ($20) whatever the plowback.
+        tags: [growth, plowback, roe]
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'At what price per share are Fjord''s Series A shares sold? Round to the cent.'
+        answer: 3.75
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Seed: price \(= 9/6 = \$1.50\), so the seed investor receives \(3/1.50 = 2\)M new shares. There are 8M shares
+          before the Series A.
+          Series A: price \(= \text{Pre-money}/\text{shares outstanding} = 30/8 = \$3.75\) (and \(10/3.75 = 2.667\)M new
+          shares are issued).
+        tags: [dilution, pre-post-money]
+      - type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What percentage of Fjord do the founders own after the Series A? Percent, two decimals.'
+        answer: 56.25
+        unit: '%'
+        tol: 0.02
+        solution: |
+          Each round multiplies the existing holders' stakes by Pre/Post:
+          \[ \frac{9}{9 + 3} \times \frac{30}{30 + 10} = 0.75 \times 0.75 = 56.25\% \]
+          Check with shares: \(6/(6 + 2 + 2.667) = 6/10.667 = 56.25\%\). The seed investor now holds
+          \(25\% \times 0.75 = 18.75\%\) and the Series A investor 25%. Adding the rounds' percentages (25% + 25%) and
+          subtracting from 100% would give 50%, which is wrong because the seed investor is diluted too.
+        tags: [dilution, staging]

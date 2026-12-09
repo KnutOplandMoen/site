@@ -74,14 +74,14 @@ Work through four steps: (1) compute the WACC; (2) find the free cash flow and t
 \[ r_{WACC} = 7.75\% \times (1 - 0.21) \times 0.6 + 12\% \times 0.4 = 3.67\% + 4.80\% = 8.47\%. \]
 
 **Step 2 — free cash flow and NPV** (L9 s.48). With no depreciation, capex or working capital, \(FCF = (1-\tau)\text{EBIT} = 0.79 \times 22.5 = \$17.775\)M per year, forever. This is the all-equity FCF: no interest, no tax shield.
-\[ \NPV = -200 + \frac{17.775}{0.0847} = -200 + 209.77 = +\$9.77\text{M}. \]
-**Accept**, with the proposed financing.
+\[ \NPV = -200 + \frac{17.775}{0.084735} = -200 + 209.77 = +\$9.77\text{M}. \]
+**Accept**, with the proposed financing. (The slide divides by the unrounded WACC, 8.4735%. If you divide by the rounded 8.47% you get 209.86 and an NPV of 9.86, which is fine on an exam.)
 
 **Step 3 — all-equity financing.**
 \[ \NPV = -200 + \frac{17.775}{0.0945} = -200 + 188.10 = -\$11.90\text{M}. \]
 **Reject**, if financed with equity only. Where does \(r_A = 9.45\%\) come from? It is the pre-tax weighted average: \(0.6 \times 7.75\% + 0.4 \times 12\% = 4.65\% + 4.80\% = 9.45\%\).
 
-**Step 4 — reconcile the $21.67M difference** (L9 s.49). The value with debt is \(V_L = 209.77\). Debt is 60% of it: \(D = 0.6 \times 209.77 = \$125.9\)M. (The slide shows 125.91 because it rounds the WACC to 8.47% before dividing.) The annual interest tax shield is
+**Step 4 — reconcile the $21.67M difference** (L9 s.49). The value with debt is \(V_L = 209.77\). Debt is 60% of it: \(D = 0.6 \times 209.77 = \$125.9\)M. (The slide shows 125.91 because at this step it uses the rounded WACC, \(0.6 \times 209.86\).) The annual interest tax shield is
 \[ \text{ITS} = \tau\, r_D\, D = 0.21 \times 7.75\% \times 125.9 = \$2.05\text{M}. \]
 With constant \(D/V\), discount it at \(r_A\): \(PV(\text{ITS}) = 2.05/0.0945 = \$21.67\)M. And indeed
 \[ V_L = V_U + PV(\text{ITS}) = 188.10 + 21.67 = 209.77. \]

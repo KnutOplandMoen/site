@@ -352,6 +352,7 @@
     **True.** Participating preferred gets its 1× back **and** a pro-rata share of the remainder, while
     non-participating must *choose* between the two. For any sale value, preference + share of the remainder ≥ the larger
     of the two. Example from the lesson: at a $20M sale with $4M for 40%, participating gives $10.4M vs $8M. The extra
-    comes out of the founders' common. This is why Strava's term sheet caps participation at 2×.
+    comes out of the founders' common. Term sheets therefore often cap participation (Strava's caps the total at 2×
+    in a deemed liquidation).
   source: 'L7 s.54; Strava term sheet (qualitative)'
   tags: [liquidation-preference]
