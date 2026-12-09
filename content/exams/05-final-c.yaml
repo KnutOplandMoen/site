@@ -1,0 +1,957 @@
+title: 'Practice Final C'
+kind: final
+minutes: 180
+covers: 'Cumulative · ~70% second half'
+description: 'The hardest of the three finals: a Buffett-style deal (FCF, pure-play betas, WACC, rating check, discounted loan), CML with shorting, regression output and Fama–French, an airline hedge, butterflies and Black-Scholes, plus spot rates and IRR vs NPV.'
+instructions: |
+  Closed book. Two double-sided formula sheets and a calculator are allowed. **150 points, 180 minutes.**
+  Show your work: numbers without reasoning earn little credit. For True/False items the explanation is what earns the
+  points. Cash flows occur at year-end and rates are annually compounded unless a question says otherwise.
+
+  Values you may need (you will not be asked to compute \(N(\cdot)\)):
+
+  | Quantity | Value |
+  |---|---:|
+  | \(N(x)\) for the 3-month, $50-strike option in Question 8 | 0.5563 |
+  | \(N(x - \sigma\sqrt{T})\) for the same option | 0.4967 |
+  | \(e^{-0.04 \times 0.25} = e^{-0.01}\) | 0.99005 |
+  | \(1.055^{10}\) | 1.7081 |
+
+  Suggested time: about 1.2 minutes per point. Do not get stuck on one part: later parts often only need the
+  *method*, so state any number you could not compute and carry on.
+questions:
+  # ------------------------------------------------------------------ Q1 True/False
+  - id: px-final-c-01
+    type: group
+    prompt: |
+      **Question 1 (40 points). True or False?** Decide whether each statement in bold is true or false and briefly
+      explain or qualify your answer (5 points each).
+    parts:
+      - id: px-final-c-01-a
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          A stream of cash flows grows at a constant rate \(g > 0\) forever. **"Doubling the discount rate (for
+          example from 6% to 12%) cuts the present value of this growing perpetuity exactly in half."**
+        answer: false
+        solution: |
+          **False.** \(PV = C_1/(r - g)\), and doubling \(r\) more than doubles the denominator when \(g > 0\). With
+          \(g = 2\%\): \(PV\) goes from \(C_1/0.04 = 25\,C_1\) to \(C_1/0.10 = 10\,C_1\), a fall of **60%**, not 50%.
+          The PV halves exactly only when \(g = 0\) (a plain perpetuity \(C/r\)). Growing streams put more weight on
+          distant cash flows, which are the most sensitive to the discount rate.
+        tags: [perpetuity, growing-perpetuity]
+      - id: px-final-c-01-b
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          A profitable firm buys a $300K machine for a project. **"Depreciating the machine for tax purposes
+          straight-line over 3 years instead of over 5 years leaves the project's NPV unchanged, because the total
+          depreciation deducted is $300K either way."**
+        answer: false
+        solution: |
+          **False.** Depreciation matters only through its tax shield \(\tau_c \times Dep\). The undiscounted total
+          shield is the same (\(\tau_c \times 300\)), but the 3-year schedule delivers it **sooner**, so its PV is
+          higher and the NPV rises. With \(\tau_c = 25\%\) and \(r = 10\%\): 3 years gives
+          \(25 \times 2.4869 = \$62.17\)K; 5 years gives \(15 \times 3.7908 = \$56.86\)K. Faster depreciation adds
+          about \$5.3K of NPV. (The cash flows from operations are unchanged; only the timing of taxes moves.)
+        tags: [depreciation-tax-shield, capital-budgeting]
+      - id: px-final-c-01-c
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          A one-year zero-coupon bond issued by a struggling retailer has a face value of $100 and trades at $90, so
+          its yield to maturity is 11.1%. **"An investor who buys this bond and holds it to maturity can expect to earn
+          11.1%."**
+        answer: false
+        solution: |
+          **False.** 11.1% is the **promised** yield: it assumes the \$100 is paid in full. If there is any chance of
+          default, the expected payoff is below \$100 and the expected return is below the YTM. Example: a 4% default
+          probability with 50% recovery gives \(E[\text{payoff}] = 0.96 \times 100 + 0.04 \times 50 = 98\), so the
+          expected return is \(98/90 - 1 = 8.9\%\). The yield spread over Treasuries compensates partly for expected
+          default losses and partly for (systematic) default risk.
+        tags: [default-risk, ytm]
+      - id: px-final-c-01-d
+        type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          No taxes, no distress costs. **"If a firm's debt becomes risky as it borrows more (so \(r_D\) rises above
+          \(r_f\)), its cost of equity rises more slowly with \(D/E\) than it would if the debt stayed risk-free."**
+        answer: true
+        solution: |
+          **True.** MM II: \(r_E = r_A + \frac{D}{E}(r_A - r_D)\). The slope with respect to \(D/E\) is
+          \((r_A - r_D)\), which is smaller when \(r_D\) is higher. Example with \(r_A = 10\%\), \(D/E = 1\): riskless
+          debt at 4% gives \(r_E = 16\%\); risky debt at 6% gives \(r_E = 14\%\). Equivalently,
+          \(\beta_E = \beta_A + (\beta_A - \beta_D)\frac{D}{E}\): once \(\beta_D > 0\) the debtholders carry part of the
+          asset risk, so less of it is loaded onto the equity. The WACC stays \(r_A\) in both cases.
+        tags: [mm-ii, risky-debt, levering]
+      - id: px-final-c-01-e
+        type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          The risk-free rate is 3%. The market portfolio has an expected return of 9% and a volatility of 20%. Stock Z
+          has an expected return of 16% and a volatility of 40%. **"This is consistent with the CAPM, provided Z's
+          beta is high enough."**
+        answer: false
+        solution: |
+          **False.** To lie on the SML, Z needs \(\beta_Z = (16 - 3)/(9 - 3) = 2.17\). But
+          \(\beta_Z = \rho_{ZM}\,\sigma_Z/\sigma_M = \rho_{ZM} \times 2\), which would require \(\rho_{ZM} = 1.08 > 1\):
+          impossible. Equivalently, under the CAPM \(SR_Z = \rho_{ZM}\,SR_M \le SR_M\), but here
+          \(SR_Z = 13/40 = 0.325 > SR_M = 6/20 = 0.30\). Z would lie **above** the CML, so the market could not be the
+          tangency portfolio. Z must have a positive alpha whatever its beta.
+        tags: [capm, sharpe-ratio, cml-sml]
+      - id: px-final-c-01-f
+        type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          A small-cap value fund reports a CAPM alpha of +3% a year. **"Its Fama–French three-factor alpha is likely
+          to be smaller than 3%."**
+        answer: true
+        solution: |
+          **True.** Small-value stocks load positively on SMB and HML, and both factors have had positive average
+          returns. The three-factor benchmark \(r_f + \beta_m\,\text{MRP} + \beta_{smb}E(r_{smb}) + \beta_{hml}E(r_{hml})\)
+          is therefore higher than the CAPM benchmark, and the measured alpha shrinks. Much of the "alpha" is
+          compensation for size and value exposure that investors could buy cheaply through factor funds: the
+          "alpha or missing risk factor?" question of the final review.
+        tags: [fama-french, alpha, performance-evaluation]
+      - id: px-final-c-01-g
+        type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          **"A European put on a non-dividend-paying stock can trade below its exercise value \(K - S_0\) without
+          creating an arbitrage opportunity."**
+        answer: true
+        solution: |
+          **True.** A European put cannot be exercised today, so \(K - S_0\) is not available now. Parity gives
+          \(P = C + K/(1+r)^T - S_0\). For a deep in-the-money put the call is almost worthless, so
+          \(P \approx K/(1+r)^T - S_0 < K - S_0\). Example: \(S_0 = 20\), \(K = 50\), \(r = 5\%\), \(T = 1\):
+          \(P \approx 47.62 - 20 = 27.62 < 30\). The holder must wait a year to receive \(K\), and waiting costs
+          interest. (An **American** put could never trade below \(K - S_0\).)
+        tags: [put-call-parity, european-put]
+      - id: px-final-c-01-h
+        type: tf
+        points: 5
+        difficulty: 3
+        prompt: |
+          A firm owes $100M of debt due in one year, and its assets are worth only $80M. **"Its shareholders may gain
+          from a negative-NPV project that makes the firm's asset value much more volatile."**
+        answer: true
+        solution: |
+          **True.** Equity is like a **call option on the firm's assets** with a strike equal to the face value of the
+          debt (L20 s.43). The call is out of the money (80 < 100), and a call's value increases with volatility:
+          shareholders keep the upside if the gamble pays off, while debtholders bear most of the downside. A project
+          that destroys some total value can still raise the value of equity by transferring value from the
+          debtholders. This is one reason lenders write covenants.
+        tags: [equity-as-call, volatility, real-options]
+
+  # ------------------------------------------------------------------ Q2 Term structure
+  - id: px-final-c-02
+    type: group
+    prompt: |
+      **Question 2 (12 points). Spot rates and the Expectations Hypothesis.** The following default-free Treasuries
+      (face value $100, annual coupons, the next coupon in exactly one year) trade today:
+
+      | Bond | Maturity | Coupon rate | Price |
+      |---|---:|---:|---:|
+      | A | 1 year | 0% | $96.15 |
+      | B | 2 years | 6% | $102.84 |
+      | C | 3 years | 4% | $97.35 |
+
+      The 1-year spot rate is \(s_1 = 100/96.15 - 1 = 4.00\%\). Prices are rounded to the cent, so answers within a
+      couple of basis points are fine.
+    parts:
+      - id: px-final-c-02-a
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Bootstrap the 2-year spot rate \(s_2\). Answer in percent, two decimals.'
+        answer: 4.50
+        unit: '%'
+        tol: 0.03
+        solution: |
+          Bond B pays 6 at \(t=1\) and 106 at \(t=2\). Strip off the first coupon at \(s_1\):
+          \[ 102.84 = \frac{6}{1.04} + \frac{106}{(1+s_2)^2} \Rightarrow \frac{106}{(1+s_2)^2} = 102.84 - 5.769 = 97.071 \]
+          \[ (1+s_2)^2 = 106/97.071 = 1.0920 \Rightarrow s_2 = 4.50\%. \]
+        tags: [spot-rates, bootstrapping]
+      - id: px-final-c-02-b
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Bootstrap the 3-year spot rate \(s_3\). Answer in percent, two decimals.'
+        answer: 5.00
+        unit: '%'
+        tol: 0.03
+        solution: |
+          Bond C pays 4, 4, 104:
+          \[ 97.35 = \frac{4}{1.04} + \frac{4}{1.045^2} + \frac{104}{(1+s_3)^3} = 3.846 + 3.663 + \frac{104}{(1+s_3)^3} \]
+          \[ \frac{104}{(1+s_3)^3} = 89.841 \Rightarrow (1+s_3)^3 = 1.1576 \Rightarrow s_3 = 5.00\%. \]
+          The yield curve is upward sloping: 4.0%, 4.5%, 5.0%.
+        tags: [spot-rates, bootstrapping]
+      - id: px-final-c-02-c
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          Assume the Expectations Hypothesis holds. What one-year interest rate does the market expect to prevail
+          **two years from now** (from \(t=2\) to \(t=3\))? Answer in percent, two decimals.
+        answer: 6.01
+        unit: '%'
+        tol: 0.04
+        solution: |
+          Under the EH, investing for 3 years at \(s_3\) must give the same expected result as investing for 2 years
+          at \(s_2\) and then rolling over for one year:
+          \[ (1+s_3)^3 = (1+s_2)^2\,(1 + E[r_{2,1}]) \Rightarrow 1 + E[r_{2,1}] = \frac{1.05^3}{1.045^2} = \frac{1.15763}{1.09203} = 1.0601. \]
+          \(E[r_{2,1}] = 6.01\%\). The rising curve means the market expects short rates to keep rising (4% → about
+          5% → about 6%).
+        tags: [expectations-hypothesis, term-structure]
+      - id: px-final-c-02-d
+        type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          Still under the EH: what **two-year** spot rate (annualized) does the market expect to see **one year from
+          now** (covering \(t=1\) to \(t=3\))? Answer in percent, two decimals.
+        answer: 5.50
+        unit: '%'
+        tol: 0.04
+        solution: |
+          Investing 3 years now must equal, in expectation, 1 year at \(s_1\) followed by a 2-year investment at next
+          year's 2-year rate:
+          \[ (1+s_3)^3 = (1+s_1)\,(1 + E[r_{1,2}])^2 \Rightarrow (1 + E[r_{1,2}])^2 = \frac{1.15763}{1.04} = 1.11310 \]
+          \(E[r_{1,2}] = \sqrt{1.11310} - 1 = 5.50\%\). Check: it is roughly the average of the expected one-year
+          rates for years 2 and 3 (about 5.0% and 6.0%). Common error: dividing by \((1+s_2)^2\) instead of
+          \((1+s_1)\), which gives the 1-year rate in part (c).
+        tags: [expectations-hypothesis, term-structure]
+
+  # ------------------------------------------------------------------ Q3 IRR vs NPV
+  - id: px-final-c-03
+    type: group
+    prompt: |
+      **Question 3 (14 points). Mutually exclusive projects: IRR vs NPV.** Harborview Properties owns one waterfront
+      lot and can develop it in one of two ways ($ thousands). Last year it paid 50 for a zoning study that applies
+      to both plans. The cost of capital is 8% for both plans (same risk).
+
+      | Plan | \(t=0\) | \(t=1\) | \(t=2\) |
+      |---|---:|---:|---:|
+      | K: food kiosks | −400 | 300 | 250 |
+      | S: boutique store | −1,000 | 150 | 1,150 |
+
+      Harborview's CFO notes that plan K has an IRR of exactly 25%.
+    parts:
+      - id: px-final-c-03-a
+        type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is the NPV of plan K? Answer in $ thousands, two decimals.'
+        answer: 92.11
+        unit: '$K'
+        tol: '0.5%'
+        solution: |
+          \[ NPV_K = -400 + \frac{300}{1.08} + \frac{250}{1.08^2} = -400 + 277.78 + 214.33 = 92.11. \]
+          The 50 zoning study is sunk and common to both plans: ignore it.
+        tags: [npv]
+      - id: px-final-c-03-b
+        type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is the NPV of plan S? Answer in $ thousands, two decimals.'
+        answer: 124.83
+        unit: '$K'
+        tol: '0.5%'
+        solution: |
+          \[ NPV_S = -1{,}000 + \frac{150}{1.08} + \frac{1{,}150}{1.08^2} = -1{,}000 + 138.89 + 985.94 = 124.83. \]
+        tags: [npv]
+      - id: px-final-c-03-c
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          What is the IRR of plan S? (Hint: with two future cash flows, the IRR solves a quadratic in \(y = 1 + IRR\).)
+          Answer in percent.
+        answer: 15
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \(-1{,}000 + 150/y + 1{,}150/y^2 = 0 \Rightarrow 1{,}000y^2 - 150y - 1{,}150 = 0\).
+          \[ y = \frac{150 + \sqrt{150^2 + 4 \times 1{,}000 \times 1{,}150}}{2{,}000} = \frac{150 + 2{,}150}{2{,}000} = 1.15. \]
+          \(IRR_S = 15\%\) (the other root is negative and meaningless).
+        tags: [irr]
+      - id: px-final-c-03-d
+        type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          At what cost of capital would Harborview be indifferent between the two plans (equal NPVs)? Answer in
+          percent, two decimals.
+        answer: 10.61
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Equal NPVs means the **incremental** cash flows S − K have zero NPV: \(-600,\ -150,\ +900\).
+          \[ -600 - \frac{150}{y} + \frac{900}{y^2} = 0 \Rightarrow 600y^2 + 150y - 900 = 0 \Rightarrow 4y^2 + y - 6 = 0 \]
+          \[ y = \frac{-1 + \sqrt{1 + 96}}{8} = \frac{-1 + 9.849}{8} = 1.1061 \]
+          The crossover rate is **10.61%**. Below it, S has the higher NPV; above it, K does.
+        tags: [irr, crossover, mutually-exclusive]
+      - id: px-final-c-03-e
+        type: open
+        points: 4
+        difficulty: 2
+        prompt: |
+          The CFO wants plan K: "It has the higher IRR (25% vs 15%) and the higher profitability index, and IRR does
+          not depend on guessing a discount rate." Which plan should Harborview choose, and why is the CFO's argument
+          wrong? Would your answer change if the cost of capital were 12%?
+        solution: |
+          Credit for:
+          - **Choose S**: it has the higher NPV at 8% (124.83 vs 92.11). For mutually exclusive projects, pick the
+            highest positive NPV. That is the plan that adds the most value.
+          - IRR and PI ignore **scale**. S invests 600 more, and that extra investment earns 10.61% (the incremental
+            IRR), above the 8% cost of capital, so it is worth doing. PI\(_K\) = 492.11/400 = 1.23 >
+            PI\(_S\) = 1,124.83/1,000 = 1.12 for the same reason.
+          - "IRR needs no discount rate" is false in practice: you still need the cost of capital as the hurdle, and
+            the ranking flips at 10.61%, so the choice depends on \(r\) anyway.
+          - **At 12%** (above the crossover) K wins: \(NPV_K = 67.16\) vs \(NPV_S = 50.70\). Both remain positive.
+          - The 50 zoning study is sunk and irrelevant to the choice.
+        tags: [irr, npv-rule, mutually-exclusive, profitability-index]
+
+  # ------------------------------------------------------------------ Q4 Buffett-style deal
+  - id: px-final-c-04
+    type: group
+    prompt: |
+      **Question 4 (24 points). A Buffett-style newspaper deal.** Hollis Capital, a cash-rich conglomerate, offers
+      **$160M** for the regional newspaper division of Meridian Media. As in the Media General case, the offer comes
+      with a loan to Meridian. All figures are in $ millions. The tax rate is 35%.
+
+      **Forecast for the newspaper division** (year 0 is the year just ended):
+
+      | | Year 0 | Year 1 | Year 2 | Year 3 | Year 4 |
+      |---|---:|---:|---:|---:|---:|
+      | Revenue | 410 | 395 | 388 | 384 | 380 |
+      | EBIT | | 26 | 30 | 33 | 33 |
+      | Depreciation & amortization | | 18 | 15 | 12 | 10 |
+      | Capital expenditures | | 8 | 9 | 10 | 10 |
+      | Net working capital (level) | 20.0 | 19.0 | 18.5 | 18.25 | 18.0 |
+
+      Year 4 is the first steady-state year: from year 4 on, free cash flow **shrinks by 3% a year forever**. The
+      forecast includes the flagship *Capital City Daily*, which is **excluded** from the sale; an analyst values it at
+      $20M.
+
+      **Comparable firms** (market values; assume all debt has \(\beta_D = 0\)):
+
+      | Company | Business | Equity beta | D/V |
+      |---|---|---:|---:|
+      | Gazette Holdings | newspapers only | 1.50 | 20% |
+      | Tribune Partners | newspapers only | 1.75 | 40% |
+      | Kestrel Broadcasting | radio and TV | 1.10 | 55% |
+
+      **Market data:** the current risk-free rate is 3.0% (the average T-bill rate over the past 20 years was 1.6%);
+      the market risk premium is 6%. Hollis will run the division as a stand-alone subsidiary with a target
+      \(D/V = 25\%\). Ten-year corporate yields and interest-coverage bands by rating:
+
+      | Rating | AAA | AA | A | BBB | BB | B | CCC |
+      |---|---:|---:|---:|---:|---:|---:|---:|
+      | Yield | 3.5% | 3.8% | 4.2% | 5.0% | 7.0% | 8.5% | 11.0% |
+      | EBIT / interest | > 16 | 10.5–16 | 7.5–10.5 | 5.25–7.5 | 3.5–5.25 | 1.75–3.5 | < 1.75 |
+    parts:
+      - id: px-final-c-04-a
+        type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is the division''s free cash flow in year 1?'
+        answer: 27.9
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(FCF = (1-\tau)EBIT + D\&A - CapEx - \Delta NWC\), with \(\Delta NWC_1 = 19.0 - 20.0 = -1.0\) (a release of
+          cash):
+          \[ FCF_1 = 0.65 \times 26 + 18 - 8 + 1.0 = 16.9 + 18 - 8 + 1 = 27.9. \]
+        tags: [free-cash-flow]
+      - id: px-final-c-04-b
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the free cash flow in year 3?'
+        answer: 23.7
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          \(\Delta NWC_3 = 18.25 - 18.5 = -0.25\):
+          \[ FCF_3 = 0.65 \times 33 + 12 - 10 + 0.25 = 21.45 + 2 + 0.25 = 23.70. \]
+          (For later use: \(FCF_2 = 19.5 + 15 - 9 + 0.5 = 26.0\) and \(FCF_4 = 21.45 + 10 - 10 + 0.25 = 21.70\).)
+          FCF falls even though EBIT rises, because D&A shrinks toward capex. Revenue is not needed.
+        tags: [free-cash-flow]
+      - id: px-final-c-04-c
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Estimate the asset beta of the newspaper business. Answer to three decimals.'
+        answer: 1.125
+        tol: 0.005
+        solution: |
+          Use **pure plays** only (Kestrel is radio/TV, a different business). Unlever with \(\beta_D = 0\):
+          \(\beta_A = \frac{E}{V}\beta_E\).
+          - Gazette: \(0.80 \times 1.50 = 1.20\)
+          - Tribune: \(0.60 \times 1.75 = 1.05\)
+
+          Industry asset beta \(= (1.20 + 1.05)/2 = 1.125\). (Including Kestrel, \(0.45 \times 1.10 = 0.495\), would
+          drag the average down to 0.915 and understate the risk of newspapers.)
+        tags: [pure-play, unlevering, asset-beta]
+      - id: px-final-c-04-d
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What is the subsidiary''s cost of equity at its target leverage? Answer in percent.'
+        answer: 12.0
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Relever at \(D/V = 25\%\), so \(D/E = 25/75 = 1/3\):
+          \[ \beta_E = \beta_A\left(1 + \tfrac{D}{E}\right) = 1.125 \times \tfrac{4}{3} = 1.50 \]
+          \[ r_E = r_f + \beta_E \times MRP = 3.0\% + 1.50 \times 6\% = 12.0\%. \]
+          Use the **current** risk-free rate, not the historical T-bill average.
+        tags: [relevering, capm, cost-of-equity]
+      - id: px-final-c-04-e
+        type: mcq
+        points: 3
+        difficulty: 3
+        prompt: |
+          For the rating check, use debt of $50M (25% of a preliminary value of about $200M) and year-1 EBIT. Which
+          rating is self-consistent (the rating implied by coverage gives back the same yield)?
+        choices:
+          - 'AAA'
+          - 'AA'
+          - 'A'
+          - 'BBB'
+          - 'BB'
+        answer: 1
+        solution: |
+          Try ratings and check the coverage they imply:
+          - AAA: interest \(= 0.035 \times 50 = 1.75\); coverage \(= 26/1.75 = 14.9\), which is AA, so AAA is
+            inconsistent.
+          - **AA**: interest \(= 0.038 \times 50 = 1.90\); coverage \(= 26/1.90 = 13.7\), in the AA band (10.5–16).
+            **Consistent.**
+          - A: interest 2.10; coverage 12.4 → AA (inconsistent). BBB: interest 2.50; coverage 10.4 → A (inconsistent).
+          - BB: interest 3.50; coverage 7.4 → BBB (inconsistent).
+
+          Starting from any rating, the loop converges to AA, so \(r_D = 3.8\%\). This is the circularity of the
+          Buffett case: the rate sets the interest, the interest sets coverage, and coverage sets the rating.
+        tags: [credit-rating, interest-coverage]
+      - id: px-final-c-04-f
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the subsidiary''s WACC? Answer in percent, three decimals.'
+        answer: 9.618
+        unit: '%'
+        tol: 0.01
+        solution: |
+          \[ r_{WACC} = \tfrac{D}{V}(1-\tau)r_D + \tfrac{E}{V}r_E = 0.25 \times 0.65 \times 3.8\% + 0.75 \times 12\% = 0.6175\% + 9.00\% = 9.6175\%. \]
+        tags: [wacc]
+      - id: px-final-c-04-g
+        type: numeric
+        points: 4
+        difficulty: 3
+        prompt: 'What is the value today of the whole newspaper division (including *Capital City Daily*)?'
+        answer: 195.65
+        unit: '$M'
+        tol: '0.5%'
+        solution: |
+          From year 4 on, FCF is a perpetuity declining at 3%, starting with \(FCF_4 = 21.70\). Its value **at
+          \(t=3\)** is
+          \[ TV_3 = \frac{FCF_4}{r_{WACC} - g} = \frac{21.70}{0.096175 - (-0.03)} = \frac{21.70}{0.126175} = 171.98. \]
+          \[ V_0 = \frac{27.9}{1.096175} + \frac{26.0}{1.096175^2} + \frac{23.70 + 171.98}{1.096175^3} = 25.45 + 21.64 + \frac{195.68}{1.31716} = 25.45 + 21.64 + 148.56 = 195.65. \]
+          Traps: the terminal value sits at \(t=3\) (one year before its first cash flow), and you must not grow
+          \(FCF_3\) (which still contains D&A above capex) into the perpetuity. With \(g < 0\) the denominator is
+          \(r + 3\%\). The terminal value is about two thirds of the total, so the decline assumption drives the answer.
+        tags: [dcf, terminal-value, wacc]
+      - id: px-final-c-04-h
+        type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          The loan: Hollis lends Meridian **$300M face** for 5 years at a **10% coupon (APR) paid semiannually**, issued
+          at a **10% discount to face** (Meridian receives $270M). Meridian's existing debt is rated CCC, and comparable
+          CCC loans yield 11% (APR, semiannual compounding). What is the NPV of the loan to Hollis?
+        answer: 18.69
+        unit: '$M'
+        tol: '1%'
+        solution: |
+          Semiannual coupon \(= 0.10/2 \times 300 = 15\) for 10 periods; discount at \(11\%/2 = 5.5\%\) per period:
+          \[ PV = 15 \times \frac{1 - 1.055^{-10}}{0.055} + \frac{300}{1.055^{10}} = 15 \times 7.5376 + \frac{300}{1.7081} = 113.06 + 175.63 = 288.69. \]
+          \(NPV = 288.69 - 270 = +18.69\). The coupon alone is **below** the market yield (the loan is worth less than
+          face), but the 10% original-issue discount more than compensates. Hollis effectively earns about a 12.8% APR.
+        tags: [bond-pricing, loan-valuation, buffett-case]
+      - id: px-final-c-04-i
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: |
+          Hollis also receives penny warrants (strike $0.01) on 5 million Meridian shares, which trade at $2.40. What is
+          the total NPV of the deal for Hollis (asset purchase + loan + warrants)?
+        answer: 46.30
+        unit: '$M'
+        tol: '1%'
+        solution: |
+          - Asset purchase: Hollis buys the division **without** *Capital City Daily*: \(195.65 - 20 = 175.65\),
+            for 160, so NPV \(= +15.65\).
+          - Loan: \(+18.69\).
+          - Warrants: \(5 \times (2.40 - 0.01) = 11.95\) (a deep in-the-money call is worth about the share price).
+
+          Total \(\approx 15.65 + 18.69 + 11.95 = \$46.3\)M. As in the case, most of the value comes from the
+          **financing side** ("financial engineering"). The asset purchase is only mildly positive and hinges on the
+          −3% decline assumption. Recommendation: Hollis should do the deal. Meridian accepts expensive financing and
+          dilution, presumably to avoid a default.
+        tags: [deal-npv, warrants, buffett-case]
+
+  # ------------------------------------------------------------------ Q5 CML and short selling
+  - id: px-final-c-05
+    type: group
+    prompt: |
+      **Question 5 (14 points). Two funds, short selling and the CML.** Investors can borrow and lend at
+      \(r_f = 4\%\) and can sell short. Two risky funds are available:
+
+      | Fund | Expected return | Volatility |
+      |---|---:|---:|
+      | X (global equity) | 13% | 20% |
+      | Y (real assets) | 7% | 12% |
+
+      The correlation between X and Y is 0.2. A Solver run shows that the tangency portfolio \(T\) is **60% X and 40%
+      Y**.
+    parts:
+      - id: px-final-c-05-a
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          An aggressive investor puts 150% of her wealth in X, financed by **short selling** Y (−50%). What is the
+          volatility of her portfolio P? Answer in percent, two decimals.
+        answer: 29.39
+        unit: '%'
+        tol: 0.05
+        solution: |
+          \[ \sigma_P^2 = 1.5^2(0.20)^2 + (-0.5)^2(0.12)^2 + 2(1.5)(-0.5)(0.2)(0.20)(0.12) = 0.0900 + 0.0036 - 0.0072 = 0.0864 \]
+          \(\sigma_P = 29.39\%\). Its expected return is \(1.5 \times 13\% - 0.5 \times 7\% = 16\%\). The covariance
+          term is negative because she is short a positively correlated asset.
+        tags: [short-selling, portfolio-variance]
+      - id: px-final-c-05-b
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What is the Sharpe ratio of the tangency portfolio \(T\)? Answer to three decimals.'
+        answer: 0.479
+        tol: 0.003
+        solution: |
+          \(E[r_T] = 0.6 \times 13\% + 0.4 \times 7\% = 10.6\%\).
+          \(\sigma_T^2 = 0.36(0.04) + 0.16(0.0144) + 2(0.6)(0.4)(0.2)(0.20)(0.12) = 0.0144 + 0.002304 + 0.002304 = 0.019008\),
+          so \(\sigma_T = 13.79\%\).
+          \[ SR_T = \frac{10.6\% - 4\%}{13.79\%} = 0.479. \]
+          Compare: X alone 0.45, Y alone 0.25, portfolio P \((16 - 4)/29.39 = 0.408\). \(T\) beats them all, as the
+          tangency portfolio must.
+        tags: [sharpe-ratio, tangency]
+      - id: px-final-c-05-c
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          A cautious investor has $800,000 and wants a portfolio volatility of 10%, using the best possible portfolio.
+          How many dollars should she invest in fund Y? Answer in dollars (nearest $100 is fine).
+        answer: 232103
+        unit: '$'
+        tol: 300
+        solution: |
+          She should be on the CML: weight in \(T\) \(= 10\%/13.787\% = 0.7253\), and 27.47% in T-bills.
+          Dollars in \(T = 0.7253 \times 800{,}000 = \$580{,}259\), of which 40% in Y:
+          \(0.4 \times 580{,}259 = \$232{,}103\). (X gets \$348,155 and T-bills \$219,741.)
+          Expected return \(= 4\% + 0.7253 \times 6.6\% = 8.79\%\).
+        tags: [cml, asset-allocation]
+      - id: px-final-c-05-d
+        type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          The aggressive investor from part (a) wants the same 16% expected return but switches to the CML (holding
+          \(T\) and borrowing at 4%). What is her new portfolio volatility? Answer in percent, two decimals.
+        answer: 25.07
+        unit: '%'
+        tol: 0.06
+        solution: |
+          Weight in \(T\): \(4\% + y(10.6\% - 4\%) = 16\% \Rightarrow y = 12/6.6 = 1.818\), i.e. she borrows 81.8% of
+          her wealth. \(\sigma = 1.818 \times 13.787\% = 25.07\%\). Check: \(4\% + 0.479 \times 25.07\% = 16\%\).
+          Same expected return as P with 4.3 points less volatility. Leverage through borrowing at \(r_f\) dominates
+          leverage through shorting Y, because it keeps the best Sharpe ratio.
+        tags: [cml, leverage, borrowing]
+      - id: px-final-c-05-e
+        type: mcq
+        points: 2
+        difficulty: 2
+        prompt: |
+          Suppose instead that investors could neither borrow nor sell short (lending at 4% is still allowed). What
+          could the aggressive investor do?
+        choices:
+          - 'Reach 16% by holding more of T than before'
+          - 'Reach 16% by holding only X'
+          - 'Not reach 16%: the most she can expect is 13%, by holding 100% X'
+          - 'Reach 16% with lower risk, since short-selling constraints reduce volatility'
+        answer: 2
+        solution: |
+          Without borrowing or shorting, every weight lies between 0 and 1, so the expected return is at most that of
+          the best asset, X (13%). 16% is out of reach. Her best choice is the efficient frontier near 100% X, with
+          a Sharpe ratio of only 0.45. Constraints can only shrink the opportunity set, never improve it.
+        tags: [short-selling, borrowing, efficient-frontier]
+
+  # ------------------------------------------------------------------ Q6 Beta regression and Fama-French
+  - id: px-final-c-06
+    type: group
+    prompt: |
+      **Question 6 (14 points). Reading a beta regression.** An analyst regresses 60 months of excess returns of
+      Helio Dynamics (a solar-equipment maker) on the market's excess returns:
+      \(r_{i,t} - r_{f,t} = \alpha_i + \beta_i(r_{m,t} - r_{f,t}) + \varepsilon_{i,t}\). The output:
+
+      | Statistic | Estimate | 95% confidence interval |
+      |---|---:|---:|
+      | \(\hat\alpha\) (per month) | 0.45% | −0.40% to 1.30% |
+      | \(\hat\beta\) | 1.30 | 0.95 to 1.65 |
+      | \(R^2\) | 0.32 | |
+
+      Over the same period, the market's annualized volatility was 16%. Today the 1-month T-bill yields 4.0%; the
+      average T-bill rate over the 60 months was 2.0%. Use a market risk premium of 6%.
+    parts:
+      - id: px-final-c-06-a
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What is Helio''s total (annualized) return volatility implied by the regression? Answer in percent, two decimals.'
+        answer: 36.77
+        unit: '%'
+        tol: 0.06
+        solution: |
+          \(R^2 = \beta^2\sigma_m^2/\sigma_i^2\), so
+          \[ \sigma_i = \frac{\beta\,\sigma_m}{\sqrt{R^2}} = \frac{1.30 \times 16\%}{\sqrt{0.32}} = \frac{20.8\%}{0.5657} = 36.77\%. \]
+        tags: [r-squared, variance-decomposition]
+      - id: px-final-c-06-b
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'What is Helio''s idiosyncratic (residual) volatility? Answer in percent, two decimals.'
+        answer: 30.32
+        unit: '%'
+        tol: 0.06
+        solution: |
+          \[ \sigma_\varepsilon = \sqrt{\sigma_i^2 - \beta^2\sigma_m^2} = \sqrt{0.13520 - 0.04326} = \sqrt{0.09194} = 30.32\% \]
+          (equivalently \(\sigma_i\sqrt{1 - R^2} = 36.77\% \times 0.8246\)). 68% of Helio's variance is firm-specific
+          and earns no risk premium.
+        tags: [idiosyncratic-risk, variance-decomposition]
+      - id: px-final-c-06-c
+        type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'What is Helio''s CAPM cost of equity? Answer in percent.'
+        answer: 11.8
+        unit: '%'
+        tol: 0.03
+        solution: |
+          \(r_E = 4.0\% + 1.30 \times 6\% = 11.8\%\). Use the **current** T-bill rate (4.0%), not the sample average
+          (2.0%). The large idiosyncratic risk from part (b) does not enter.
+        tags: [capm, cost-of-equity]
+      - id: px-final-c-06-d
+        type: mcq
+        points: 2
+        difficulty: 2
+        prompt: 'How should the analyst interpret \(\hat\alpha = 0.45\%\) per month?'
+        choices:
+          - 'Helio is underpriced: it will beat its CAPM return by about 5.4% a year going forward'
+          - 'Helio beat its CAPM benchmark over the sample, but the confidence interval includes zero, so there is no reliable evidence of a nonzero alpha'
+          - 'The CAPM is rejected for Helio, because the alpha is positive'
+          - 'The alpha shows that the beta of 1.30 is underestimated'
+        answer: 1
+        solution: |
+          0.45% a month (about 5.4% a year) is a **past** average abnormal return, and the CI (−0.40% to 1.30%) contains
+          zero: it is statistically indistinguishable from zero, consistent with "no free lunch". Even a significant
+          past alpha would not guarantee future outperformance (it could reflect luck or a missing risk factor).
+          Alpha and beta are separate estimates: a positive intercept says nothing about bias in the slope.
+        tags: [alpha, regression-interpretation]
+      - id: px-final-c-06-e
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: |
+          A Fama–French regression gives Helio loadings \(\beta_m = 1.10\), \(\beta_{smb} = 0.80\) and
+          \(\beta_{hml} = -0.50\). The average SMB return is 2.5% a year and the average HML return is 3.0% a year.
+          What is Helio's expected return under the three-factor model? Answer in percent.
+        answer: 11.1
+        unit: '%'
+        tol: 0.03
+        solution: |
+          \[ E(r) = r_f + \beta_m\,MRP + \beta_{smb}E(r_{smb}) + \beta_{hml}E(r_{hml}) = 4\% + 1.10(6\%) + 0.80(2.5\%) - 0.50(3.0\%) \]
+          \[ = 4\% + 6.6\% + 2.0\% - 1.5\% = 11.1\%. \]
+          Helio behaves like a small **growth** stock: the size premium adds, the negative HML loading subtracts. SMB
+          and HML are long-short returns, so no \(r_f\) is subtracted from them. The market loading (1.10) differs from
+          the CAPM beta (1.30) because the factors are correlated with the market.
+        tags: [fama-french, expected-return]
+      - id: px-final-c-06-f
+        type: numeric
+        points: 2
+        difficulty: 3
+        prompt: |
+          Suppose 40 stocks each have Helio's beta and residual volatility, with residuals uncorrelated across stocks.
+          What would the \(R^2\) of an equally weighted portfolio of the 40 stocks be? Answer in percent, one decimal.
+        answer: 95.0
+        unit: '%'
+        tol: 0.3
+        solution: |
+          Systematic variance is unchanged: \(\beta^2\sigma_m^2 = (1.30 \times 0.16)^2 = 0.04326\). Residual variance
+          is divided by 40: \(0.09194/40 = 0.00230\).
+          \[ R^2 = \frac{0.04326}{0.04326 + 0.00230} = 0.950 = 95.0\%. \]
+          Diversification removes most idiosyncratic risk, which is why portfolio regressions have \(R^2\) near 1
+          while single stocks have low \(R^2\).
+        tags: [diversification, r-squared]
+
+  # ------------------------------------------------------------------ Q7 Airline hedge
+  - id: px-final-c-07
+    type: group
+    prompt: |
+      **Question 7 (14 points). An airline hedges jet fuel.** Skyward Airlines will buy **30 million gallons** of jet
+      fuel in six months. Today:
+      - spot price: $2.40 per gallon;
+      - six-month forward price: $2.50 per gallon;
+      - six-month European call on jet fuel, strike $2.50: premium $0.12 per gallon, **paid today**;
+      - six-month risk-free rate: 2% (for the six months). Carry the premium forward to month 6 at this rate when
+        computing all-in costs.
+    parts:
+      - id: px-final-c-07-a
+        type: mcq
+        points: 2
+        difficulty: 2
+        prompt: 'Skyward could hedge with exchange-traded jet-fuel **futures** instead of an OTC forward. Which statement is correct?'
+        choices:
+          - 'Futures hedge only the downside, so Skyward keeps the benefit of falling fuel prices'
+          - 'Because futures are marked to market daily, Skyward would have to pay cash into its margin account if fuel prices fell before month 6, even though the hedge is working as intended'
+          - 'Futures expose Skyward to more counterparty risk than a bilateral forward with a bank'
+          - 'The futures price is the best forecast of the spot price in six months, so futures remove all risk of overpaying'
+        answer: 1
+        solution: |
+          Futures are standardized, exchange-traded and guaranteed by the clearing house, with gains and losses
+          **settled daily** through margin. A long hedger pays variation margin when prices fall. The cash comes out
+          now, while the offsetting saving on fuel arrives only when the fuel is bought: a liquidity cost, not an
+          economic loss. Futures, like forwards, lock in the price in both directions (option A is wrong). They have
+          **less** counterparty risk (C is wrong). The futures price is what you can lock in, not a reliable forecast
+          (D is wrong; WTI 2014–2016).
+        tags: [futures-vs-forwards, marking-to-market]
+      - id: px-final-c-07-b
+        type: numeric
+        points: 2
+        difficulty: 1
+        prompt: 'Skyward hedges with a long forward on all 30M gallons. If the spot price in six months is $2.10, what is its total fuel cost including the forward? Answer in $ millions.'
+        answer: 75
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          Fuel bought at spot: \(30 \times 2.10 = 63\). Long forward payoff: \(30 \times (2.10 - 2.50) = -12\).
+          Total cost \(= 63 + 12 = \$75\)M \(= 30 \times 2.50\): the forward locks in \$2.50 whatever happens. Skyward
+          gives up the \$12M saving from cheaper fuel.
+        tags: [hedging-with-forwards]
+      - id: px-final-c-07-c
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: 'Skyward instead buys the calls on all 30M gallons. If the spot price in six months is $2.90, what is its all-in fuel cost? Answer in $ millions, three decimals.'
+        answer: 78.672
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          Premium carried to month 6: \(0.12 \times 1.02 = 0.1224\) per gallon. At \$2.90 the calls pay
+          \(2.90 - 2.50 = 0.40\), capping the price at \$2.50:
+          \[ 30 \times (2.90 - 0.40 + 0.1224) = 30 \times 2.6224 = \$78.672\text{M}. \]
+          The cap (\$2.6224 all-in) is above the forward price by exactly the carried premium. Unhedged, the bill
+          would be \$87M.
+        tags: [protective-call, cap]
+      - id: px-final-c-07-d
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'With the calls, what is the all-in fuel cost if the spot price in six months is $2.10? Answer in $ millions, three decimals.'
+        answer: 66.672
+        unit: '$M'
+        tol: 0.05
+        solution: |
+          The calls expire worthless; Skyward buys at spot and has paid the premium:
+          \(30 \times (2.10 + 0.1224) = \$66.672\)M, versus \$75M with the forward. The call hedge keeps the upside from
+          falling prices.
+        tags: [protective-call]
+      - id: px-final-c-07-e
+        type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          Below what spot price in six months does the call strategy end up cheaper than the forward hedge? Answer in
+          dollars per gallon, four decimals.
+        answer: 2.3776
+        unit: '$'
+        tol: 0.002
+        solution: |
+          For \(S_T \ge 2.50\) the call hedge costs \(2.6224 > 2.50\): always worse than the forward. For
+          \(S_T < 2.50\) it costs \(S_T + 0.1224\), which is below \(2.50\) when
+          \[ S_T < 2.50 - 0.1224 = \$2.3776. \]
+          Below about \$2.38 the call hedge wins; above it the forward wins. The premium is the price of keeping the
+          downside-price benefit.
+        tags: [forwards-vs-options, hedging]
+      - id: px-final-c-07-f
+        type: open
+        points: 2
+        difficulty: 2
+        prompt: |
+          After fuel prices fall, Skyward's CEO says: "We got burned by our forward hedge last year. From now on we
+          won't make those bets." Evaluate the statement, and say which type of firm would naturally take the other
+          side of Skyward's forward.
+        solution: |
+          Credit for:
+          - The CEO has it **backwards** (L16, Delta's CEO in 2016): the forward **removes** a bet on fuel prices. Not
+            hedging is the bet. An ex-post loss on the forward is offset by cheaper fuel; total cost was locked in.
+          - Whether to hedge depends on frictions (distress costs, financing needs, undiversified stakeholders), not on
+            last year's price move. If Skyward wants to keep the benefit of falling prices, it can buy calls (a cap)
+            and pay the premium.
+          - Natural counterparty: a **producer** (oil producer or refiner) that is naturally long fuel and hedges with a
+            **short** forward, locking in its revenue.
+        tags: [hedging, risk-management]
+
+  # ------------------------------------------------------------------ Q8 Option strategies and Black-Scholes
+  - id: px-final-c-08
+    type: group
+    prompt: |
+      **Question 8 (18 points). Option strategies and Black-Scholes.** Nimbus Inc. (no dividends) trades at
+      **$50**. Market prices of three-month European options on Nimbus:
+
+      | Option | Call K = 45 | Call K = 50 | Call K = 55 | Put K = 50 |
+      |---|---:|---:|---:|---:|
+      | Price | $6.60 | $3.60 | $1.70 | $3.10 |
+
+      For strategy profits, ignore interest on premiums (profit = payoff at expiry − net premium). For Black-Scholes,
+      the continuously compounded risk-free rate is 4% a year; \(T = 0.25\). The \(N(\cdot)\) values are in the
+      instructions.
+    parts:
+      - id: px-final-c-08-a
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: |
+          A trader who expects Nimbus to stay near $50 buys a **call butterfly**: buy one 45-call, write two 50-calls,
+          buy one 55-call. What is the net premium paid? Answer in dollars.
+        answer: 1.10
+        unit: '$'
+        tol: 0.01
+        solution: |
+          \(6.60 - 2 \times 3.60 + 1.70 = \$1.10\) paid.
+        tags: [butterfly]
+      - id: px-final-c-08-b
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the butterfly''s maximum profit? Answer in dollars.'
+        answer: 3.90
+        unit: '$'
+        tol: 0.01
+        solution: |
+          The payoff peaks at \(S_T = 50\): the 45-call pays 5 and everything else expires worthless. Maximum profit
+          \(= 5 - 1.10 = \$3.90\). The maximum loss is the \$1.10 premium, for \(S_T \le 45\) or \(S_T \ge 55\).
+        tags: [butterfly, payoff]
+      - id: px-final-c-08-c
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'What is the butterfly''s **upper** break-even stock price? Answer in dollars.'
+        answer: 53.90
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Between 50 and 55 the payoff is \((S_T - 45) - 2(S_T - 50) = 55 - S_T\). Profit is zero when
+          \(55 - S_T = 1.10\), so \(S_T = \$53.90\). (Lower break-even: \(S_T - 45 = 1.10 \Rightarrow \$46.10\).)
+          The trader profits for \(46.10 < S_T < 53.90\).
+        tags: [butterfly, break-even]
+      - id: px-final-c-08-d
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: |
+          A second trader expects a big move but doesn't know the direction, and buys a **straddle** at K = 50. What is
+          its **lower** break-even stock price? Answer in dollars.
+        answer: 43.30
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Cost \(= 3.60 + 3.10 = 6.70\). Payoff \(|S_T - 50|\). Break-evens \(50 \pm 6.70\): lower **\$43.30**, upper
+          \$56.70. The stock must move more than 13.4% either way. The straddle is the mirror image of the
+          butterfly's view: long volatility instead of short volatility.
+        tags: [straddle, break-even]
+      - id: px-final-c-08-e
+        type: numeric
+        points: 3
+        difficulty: 2
+        prompt: |
+          An analyst values the 50-call with Black-Scholes using a volatility of 30%, which gives
+          \(N(x) = 0.5563\) and \(N(x - \sigma\sqrt{T}) = 0.4967\). What value does she get? Answer in dollars.
+        answer: 3.23
+        unit: '$'
+        tol: 0.02
+        solution: |
+          \(Ke^{-rT} = 50 \times 0.99005 = 49.5025\).
+          \[ C = S\,N(x) - Ke^{-rT}N(x - \sigma\sqrt{T}) = 50 \times 0.5563 - 49.5025 \times 0.4967 = 27.815 - 24.588 = \$3.23. \]
+          The replicating portfolio holds 0.5563 shares (\$27.82) financed partly by borrowing \$24.59.
+        tags: [black-scholes]
+      - id: px-final-c-08-f
+        type: numeric
+        points: 2
+        difficulty: 2
+        prompt: 'At the same 30% volatility, what is the 50-put worth? Answer in dollars.'
+        answer: 2.73
+        unit: '$'
+        tol: 0.02
+        solution: |
+          Put-call parity (continuous compounding): \(P = C + Ke^{-rT} - S = 3.227 + 49.5025 - 50 = \$2.73\).
+          The market put (\$3.10) and call (\$3.60) satisfy parity with each other (\(3.60 - 3.10 = 0.50 \approx
+          50 - 49.50\)), so both are priced above the 30%-volatility values.
+        tags: [put-call-parity, black-scholes]
+      - id: px-final-c-08-g
+        type: mcq
+        points: 2
+        difficulty: 3
+        prompt: 'The 50-call trades at $3.60, not at the analyst''s value. What does this imply?'
+        choices:
+          - 'The market''s implied volatility is above 30%: option traders expect Nimbus to be more volatile than the analyst assumed'
+          - 'The implied volatility is below 30%, because a higher price means less uncertainty'
+          - 'There is a riskless arbitrage: write the call and buy the put'
+          - 'Traders expect a higher return on Nimbus stock than the analyst does'
+        answer: 0
+        solution: |
+          The call value increases with \(\sigma\). \$3.60 > \$3.23, so the volatility that equates the BS value to the
+          market price (the **implied volatility**) is above 30% (about 34%). It is a forward-looking market
+          estimate (VIX logic), conditional on the BS model being right. It is not an arbitrage: the analyst's 30%
+          is just an input, and the market's call and put are consistent with parity. The stock's expected return
+          does not enter the formula.
+        tags: [implied-volatility]
+      - id: px-final-c-08-h
+        type: multi
+        points: 3
+        difficulty: 2
+        prompt: 'Holding everything else fixed, which of the following changes would **raise** the value of the option named? Select all that apply.'
+        choices:
+          - 'Higher volatility of Nimbus raises the value of the 50-call'
+          - 'Higher volatility of Nimbus lowers the value of the 50-put, because puts are insurance'
+          - 'A longer maturity (six months instead of three) raises the value of the 50-call'
+          - 'A rise in Nimbus''s price to $52 raises the value of the 50-put'
+          - 'A higher strike (55 instead of 50) raises the value of the call'
+          - 'Analysts turning more bullish on Nimbus''s expected return (price unchanged) raises the value of the call'
+        answer: [0, 2]
+        solution: |
+          - **Volatility raises call value** (and put value too, so choice 2 is wrong). Bad outcomes are capped at zero
+            while good ones pay more (L18 s.44).
+          - **Longer maturity raises the call's value** (no dividends): more time to finish in the money, and the
+            strike is paid later.
+          - A higher \(S\) **lowers** the put, and a higher \(K\) **lowers** the call.
+          - The expected return is not a Black-Scholes input. Replication prices the option relative to \(S\)
+            whatever investors expect.
+        tags: [black-scholes, comparative-statics]

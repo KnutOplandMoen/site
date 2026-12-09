@@ -17,11 +17,11 @@ questions:
           False. All CAPM investors hold the **same** risky portfolio, the market (tangency) portfolio, in the same proportions. Risk aversion only determines how much of total wealth goes into that portfolio versus T-bills (where on the CML the investor sits). Her overall portfolio beta is lower, but not because she tilts away from high-beta stocks.
       - type: tf
         points: 4
-        difficulty: 1
-        prompt: 'Stock X has a return volatility of 50% and stock Y a volatility of 25%. If both have the same beta, the CAPM predicts the same expected return for both.'
-        answer: true
+        difficulty: 3
+        prompt: 'If the CAPM holds and stock A has a higher beta than stock B, then A must also have a higher Sharpe ratio than B.'
+        answer: false
         solution: |
-          True. The CAPM expected return depends only on beta: \(r_f + \beta\,\text{MRP}\). X's extra volatility must be idiosyncratic (same beta ⇒ same systematic risk). Idiosyncratic risk is diversifiable and earns no premium.
+          False. Under the CAPM, \(\frac{E[r_i]-r_f}{\sigma_i} = \frac{\beta_i\,\text{MRP}}{\sigma_i} = \rho_{im}\,\frac{\text{MRP}}{\sigma_m}\): a stock's Sharpe ratio depends on its **correlation** with the market, not its beta. Example with \(\sigma_m = 16\%\): A has \(\beta = 1.5\), \(\sigma = 60\%\), \(\rho = 0.4\); B has \(\beta = 0.8\), \(\sigma = 16\%\), \(\rho = 0.8\). A has the higher beta (and expected return) but half of B's Sharpe ratio, because most of A's volatility is unrewarded idiosyncratic risk.
       - type: tf
         points: 4
         difficulty: 2

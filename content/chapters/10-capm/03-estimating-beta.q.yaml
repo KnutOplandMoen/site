@@ -348,3 +348,209 @@
   solution: |
     \(14.4\% = 4\% + 1.3 \times \text{MRP} \Rightarrow \text{MRP} = 10.4\%/1.3 = 8\%\).
   tags: [capm-inputs]
+
+- id: capm-estimating-beta-23
+  type: group
+  difficulty: 3
+  prompt: |
+    A CAPM regression of stock K's annual excess returns on the market's gives \(\hat\beta = 1.2\) and \(R^2 = 0.36\). The market's volatility is 16% per year.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is K''s total volatility? Answer in percent.'
+      answer: 32
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(R^2 = \beta^2\sigma_m^2/\sigma_K^2 \Rightarrow \sigma_K = \beta\sigma_m/\sqrt{R^2} = 1.2 \times 16\%/0.6 = 32\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is K''s idiosyncratic (residual) volatility? Answer in percent.'
+      answer: 25.6
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\sigma_\varepsilon = \sigma_K\sqrt{1-R^2} = 32\% \times 0.8 = 25.6\%\). Check: \(\sqrt{0.1024 - 0.0369} = \sqrt{0.0655} = 25.6\%\) (systematic variance \(= (1.2 \times 0.16)^2 = 0.036864\)).
+    - type: numeric
+      difficulty: 3
+      prompt: 'You form an equally weighted portfolio of 25 stocks that each look exactly like K (same beta, same residual volatility), with residuals uncorrelated across stocks. What is the portfolio''s idiosyncratic volatility? Answer in percent.'
+      answer: 5.12
+      unit: '%'
+      tol: 0.02
+      solution: |
+        With independent residuals and weights \(1/N\), residual variance \(= \sigma_\varepsilon^2/N\), so residual volatility \(= \sigma_\varepsilon/\sqrt{N} = 25.6\%/5 = 5.12\%\). The portfolio beta is still 1.2: diversification removes idiosyncratic risk, not systematic risk.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the \(R^2\) of the portfolio''s CAPM regression? Answer in percent.'
+      answer: 93.36
+      unit: '%'
+      tol: 0.1
+      solution: |
+        Systematic variance \(= (1.2 \times 16\%)^2 = 0.036864\). Residual variance \(= 0.0512^2 = 0.002621\).
+        \[ R^2 = \frac{0.036864}{0.036864 + 0.002621} = \frac{0.036864}{0.039485} = 93.36\%. \]
+        This is why a diversified fund's regression has an \(R^2\) near 1, while each single stock in it has only 0.36. Both have the same beta and the same CAPM expected return.
+  source: 'Original; L13–14 s.38 (variance decomposition) + limits of diversification'
+  tags: [variance-decomposition, r-squared, idiosyncratic-risk]
+
+- id: capm-estimating-beta-24
+  type: group
+  difficulty: 3
+  prompt: |
+    Six months of excess returns (in % per month):
+
+    | Month | 1 | 2 | 3 | 4 | 5 | 6 |
+    |---|---:|---:|---:|---:|---:|---:|
+    | Market (x) | 2 | −3 | 4 | 1 | −2 | 4 |
+    | Stock (y) | −2.5 | −4 | 4.5 | 2 | −0.5 | 12.5 |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Estimate the stock''s beta by OLS. (2 decimals)'
+      answer: 1.5
+      tol: 0.005
+      solution: |
+        Means: \(\bar x = 6/6 = 1\), \(\bar y = 12/6 = 2\). Deviations: \(x\): \(1, -4, 3, 0, -3, 3\); \(y\): \(-4.5, -6, 2.5, 0, -2.5, 10.5\).
+        \[ \sum(x-\bar x)(y-\bar y) = -4.5 + 24 + 7.5 + 0 + 7.5 + 31.5 = 66, \qquad \sum(x-\bar x)^2 = 1+16+9+0+9+9 = 44. \]
+        \(\hat\beta = 66/44 = 1.50\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Estimate the alpha (intercept), in % per month.'
+      answer: 0.5
+      unit: '%'
+      tol: 0.01
+      solution: |
+        \(\hat\alpha = \bar y - \hat\beta\,\bar x = 2 - 1.5 \times 1 = 0.50\%\) per month.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the regression''s \(R^2\)? Answer in percent.'
+      answer: 55.31
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(\sum(y-\bar y)^2 = 20.25 + 36 + 6.25 + 0 + 6.25 + 110.25 = 179\).
+        Systematic sum of squares \(= \hat\beta^2\sum(x-\bar x)^2 = 2.25 \times 44 = 99\), so \(R^2 = 99/179 = 55.31\%\).
+        (Equivalently, the residuals are \(-6, 0, -2, 0, 2, 6\), so \(SSE = 80\) and \(R^2 = 1 - 80/179\).)
+    - type: numeric
+      difficulty: 3
+      prompt: 'A colleague types the Excel arguments the wrong way round, =SLOPE(market, stock). What number does he get? (3 decimals)'
+      answer: 0.369
+      tol: 0.002
+      solution: |
+        Reversing the arguments regresses the market on the stock: \(\Cov(x, y)/\Var(y) = 66/179 = 0.369\), not 1.50. Same covariance, wrong variance in the denominator. That is the professor's "be careful, y variable goes first!" (s.33). The two slopes multiply to \(R^2\): \(1.5 \times 0.369 = 0.553\).
+  source: 'Original; L13–14 s.32–33 (OLS by hand, Excel SLOPE)'
+  tags: [regression, r-squared, excel]
+
+- id: capm-estimating-beta-25
+  type: group
+  difficulty: 2
+  prompt: |
+    Three observations of excess returns (in %): \((x, y) = (-2, -2),\ (0, 1),\ (2, 2)\), where \(x\) is the market and \(y\) the stock.
+  parts:
+    - type: mcq
+      difficulty: 1
+      prompt: 'What does OLS choose \(\hat\alpha\) and \(\hat\beta\) to minimize?'
+      choices:
+        - The sum of the residuals
+        - The sum of the absolute residuals
+        - The sum of the squared residuals (SSE)
+        - The variance of the stock's return
+      answer: 2
+      solution: |
+        OLS minimizes \(SSE = \sum_t \varepsilon_t^2 = \sum_t (y_t - \hat\alpha - \hat\beta x_t)^2\) (s.32). The plain sum of residuals is zero for the OLS line but also for many other lines, so it cannot pin the line down. Absolute residuals define a different estimator. The stock's variance is data and does not depend on the line.
+    - type: numeric
+      difficulty: 2
+      prompt: 'An analyst draws the line \(y = 0.5 + 1.0\,x\). What is its SSE?'
+      answer: 0.75
+      tol: 0.005
+      solution: |
+        Fitted values: \(-1.5, 0.5, 2.5\). Residuals: \(-0.5, 0.5, -0.5\). \(SSE = 0.25 + 0.25 + 0.25 = 0.75\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the SSE of the OLS line? (3 decimals)'
+      answer: 0.667
+      tol: 0.003
+      solution: |
+        \(\bar x = 0\), \(\bar y = 1/3\). \(\hat\beta = \frac{(-2)(-7/3) + 0 + 2(5/3)}{4 + 0 + 4} = \frac{8}{8} = 1\), \(\hat\alpha = 1/3 - 1 \times 0 = 0.333\).
+        Residuals: \(-2 - (-1.667) = -0.333\), \(1 - 0.333 = 0.667\), \(2 - 2.333 = -0.333\).
+        \(SSE = 0.111 + 0.444 + 0.111 = 0.667 < 0.75\). Same slope as the analyst's line, but a better intercept. No other line does better.
+  source: 'L13–14 s.32–33 (SSE demo)'
+  tags: [regression, ols]
+
+- id: capm-estimating-beta-26
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The lecture's analogy compares alpha and beta to two job offers. A fund manager earned 14% a year while the market earned 10%. A regression shows her fund's beta was 1.5 and its alpha zero (\(r_f = 2\%\)). Which job offer is her performance like?
+  choices:
+    - 'Twice the pay for exactly the same role: she earned a genuine extra return.'
+    - 'Twice the pay for twice the hours: the extra return is compensation for bearing more market risk.'
+    - 'Neither: a beta above 1 means the manager underperformed.'
+    - 'Both: half of the extra 4% is alpha and half is beta.'
+  answer: 1
+  solution: |
+    CAPM benchmark: \(2\% + 1.5 \times (10\% - 2\%) = 14\%\). Her whole outperformance of the market is **beta compensation**: more return for more exposure to market risk ("twice the hours"). Alpha, the "same role, more pay" offer, is zero. Investors could get the same 14% by holding the market with 50% leverage.
+  source: 'L13–14 s.39 (job-offer analogy)'
+  tags: [alpha, beta]
+
+- id: capm-estimating-beta-27
+  type: tf
+  difficulty: 3
+  prompt: |
+    Estimating beta from 20 years of monthly data instead of 5 years always gives a better estimate of the beta to use in next year's cost of capital, because more data reduce sampling noise.
+  answer: false
+  solution: |
+    False. More data do reduce sampling noise, but a regression helps only "as long as the past is representative of the future". Over 20 years a firm's business and leverage, and hence its beta, can change a lot. That is why the course's best practice is a 3–5-year window of weekly or monthly data, checked against sector betas (Zoom example, s.40).
+  source: 'L13–14 s.33 annotation, s.40'
+  tags: [beta-estimation]
+
+- id: capm-estimating-beta-28
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Stock N has a volatility of 40% and a correlation of 0.45 with the market, whose volatility is 20%. You hold 50% in N and 50% in the market portfolio. What is the \(R^2\) of your portfolio's CAPM regression? Answer in percent.
+  answer: 53.09
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \(\beta_N = 0.45 \times 40/20 = 0.9\), so \(\beta_p = 0.5 \times 0.9 + 0.5 \times 1 = 0.95\).
+    Portfolio variance: \(\Cov(N, M) = 0.45 \times 0.4 \times 0.2 = 0.036\), so
+    \[ \sigma_p^2 = 0.25(0.16) + 0.25(0.04) + 2(0.25)(0.036) = 0.04 + 0.01 + 0.018 = 0.068. \]
+    Systematic variance \(= 0.95^2 \times 0.04 = 0.0361\). \(R^2 = 0.0361/0.068 = 53.09\%\).
+    Note that \(R^2\) is **not** the average of N's \(R^2\) (\(0.45^2 = 20.25\%\)) and the market's (100%).
+  source: 'Original; L13–14 s.25, s.38'
+  tags: [r-squared, portfolio-beta, variance-decomposition]
+
+- id: capm-estimating-beta-29
+  type: multi
+  difficulty: 3
+  prompt: |
+    Stock A has \(\hat\beta = 1.5\) and \(R^2 = 0.10\). Stock B has \(\hat\beta = 0.8\) and \(R^2 = 0.60\). Both regressions use the same market index. Which statements are correct? (Select all that apply.)
+  choices:
+    - Under the CAPM, A has the higher expected return.
+    - A's total volatility is more than four times the market's.
+    - B's idiosyncratic variance is smaller than its systematic variance.
+    - Because its \(R^2\) is so low, A's cost of equity should be based on its total volatility rather than its beta.
+    - A's correlation with the market is 0.10.
+  answer: [0, 1, 2]
+  solution: |
+    - **1st: correct.** Expected returns rank by beta (MRP > 0).
+    - **2nd: correct.** \(\sigma_A = \beta\sigma_m/\sqrt{R^2} = 1.5/\sqrt{0.10}\,\sigma_m = 4.74\,\sigma_m\).
+    - **3rd: correct.** \(R^2 = 0.60 > 0.5\): 60% of B's variance is systematic and 40% idiosyncratic.
+    - **4th: wrong.** A low \(R^2\) means most of A's risk is idiosyncratic, and that part is unpriced. Beta remains the measure of priced risk.
+    - **5th: wrong.** \(R^2 = \rho^2\), so \(\rho_A = \sqrt{0.10} = 0.32\).
+  source: 'L13–14 s.38'
+  tags: [r-squared, beta]
+
+- id: capm-estimating-beta-30
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock's CAPM regression has an \(R^2\) of 0.25, and its residual (idiosyncratic) volatility is 30% per year. The market's volatility is 20% per year. What is the stock's beta? (2 decimals)
+  answer: 0.87
+  tol: 0.006
+  solution: |
+    Residual variance is the share \(1 - R^2\) of total variance: \(\sigma_i^2 = 0.09/0.75 = 0.12\) (\(\sigma_i = 34.64\%\)).
+    Systematic variance \(= 0.25 \times 0.12 = 0.03 = \beta^2\sigma_m^2 \Rightarrow \beta = \sqrt{0.03}/0.20 = 0.1732/0.20 = 0.87\).
+    A tempting shortcut, \(\beta = \sqrt{R^2} = 0.5\), confuses beta with correlation.
+  source: 'Original; reverse of PSet 3-4 Q2 and s.38'
+  tags: [variance-decomposition, r-squared]

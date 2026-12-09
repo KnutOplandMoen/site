@@ -253,6 +253,7 @@ details.reveal[open] { border-style: solid; }
 .widget-readout div { background: var(--surface-2); border-radius: 8px; padding: 6px 12px; font-size: 0.85rem; }
 .widget-readout b { display: block; font-family: var(--mono); font-size: 1.05rem; color: var(--ink); }
 .widget svg text { font-family: var(--sans); fill: var(--muted); font-size: 11px; }
+@media (max-width: 600px) { .widget svg text { font-size: 16px; } }
 .widget svg .axis { stroke: var(--rule-strong); }
 .widget svg .grid { stroke: var(--rule); }
 .widget svg .s1 { stroke: var(--accent); fill: none; stroke-width: 2.4; }

@@ -334,11 +334,11 @@
   prompt: |
     Why does the free-cash-flow formula used in capital budgeting **not** subtract interest expense?
   choices:
-    - Because interest is not tax-deductible
     - Because the cost of financing is reflected in the discount rate; subtracting interest too would double-count it
+    - Because interest is not tax-deductible
     - Because interest is a sunk cost
     - Because projects are always financed entirely with equity
-  answer: 1
+  answer: 0
   solution: |
     Free cash flows are **unlevered**: they measure the cash the project produces for *all* investors. What those
     investors require, the cost of capital, enters through the discount rate. The lecture: "supposing there are no

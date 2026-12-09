@@ -46,5 +46,6 @@ and [options](/ch/options/) (insure a price). This chapter is the *why*. Those c
 charge. Expect True/False-with-explanation statements ("Diversified shareholders always benefit from hedging",
 "Fair insurance has zero NPV", "Hedging reduces the risk of loss and also the upside") and a short numeric problem:
 redo the fire-insurance table with new numbers and find the **value of hedging = probability × deadweight cost
-avoided** (minus any premium above the fair price). The survey and market-size statistics are illustrations and are
+avoided** (minus any premium above the fair price), or say which forward position hedges a natural exposure (a
+producer sells forward, an airline buys forward) and what it gives up. The survey and market-size statistics are illustrations and are
 unlikely to be tested numerically.

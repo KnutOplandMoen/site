@@ -363,3 +363,84 @@
     \(r_{t+1,1} = 1.04^2 - 1 = 8.16\%\). The 1-year rate would have to roughly double to wipe out the first year's
     return. 8.00% ignores compounding. 4% would give a 4% return.
   tags: [one-period-return]
+
+- id: bond-risk-interest-rate-risk-21
+  type: group
+  difficulty: 3
+  prompt: |
+    Today the yield curve is flat at **4%**. You buy a **5-year** and a **20-year** zero-coupon Treasury, each with face
+    value $1,000. One year later the whole curve is flat at **5.5%**, and you sell both bonds. Annual compounding.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is your one-year (holding-period) return on the 20-year zero? Percent, two decimals, with sign.'
+      answer: -20.77
+      unit: '%'
+      tol: 0.05
+      solution: |
+        Buy: \(P_{t,20} = 1{,}000/1.04^{20} = \$456.39\). Sell a 19-year zero: \(P_{t+1,19} = 1{,}000/1.055^{19} = \$361.58\).
+        \[ R_{t,t+1} = \frac{361.58}{456.39} - 1 = -20.77\%. \]
+    - type: mcq
+      difficulty: 3
+      prompt: |
+        Over the same year the 5-year zero returned only −1.79% (\(807.22/821.93 - 1\)). Which explanation of the gap
+        is correct?
+      choices:
+        - 'The 20-year zero was bought at a higher yield, so it was the riskier bond.'
+        - 'The 20-year zero is more likely to default before maturity.'
+        - 'At the sale date the 20-year zero''s only payment is 19 years away, so the 1.5-point rate rise is compounded 19 times; for the 5-year zero it is compounded only 4 times. Its duration (20 vs. 5 years) measures exactly this.'
+        - 'Both bonds lost the same amount per year of remaining maturity; the 20-year zero simply has more years left.'
+      answer: 2
+      solution: |
+        Both bonds were bought at the same 4% yield and are default-free, so the first two choices are wrong. A ZCB's
+        price is \(1/(1+r)^n\): a rate change hits the discount factor once per year of waiting, so the longer the wait
+        (the duration), the bigger the percentage move (L6 s.13; L8 s.36). The last choice is false: per year of
+        remaining maturity the loss is about 1.09% for the 20-year zero (20.77/19) but only 0.45% for the 5-year zero
+        (1.79/4).
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"A 20-year Treasury paying a 6% annual coupon, bought at the same 4% yield, would have lost at least as much
+        over the year as the 20-year zero, because both bonds mature in 20 years."**
+      answer: false
+      solution: |
+        False. Interest-rate exposure depends on **duration**, not maturity. The coupon bond returns much of its value
+        early, so its duration at 4% is only about 13.1 years (vs. 20 for the zero). Its price falls from $1,271.81 to
+        $1,058.04, and with the $60 coupon its one-year return is about −12.1%, much better than the zero's −20.8%.
+  source: 'Original; one-period returns (L6 s.11–13) combined with the duration idea (L6 s.15–17)'
+  tags: [one-period-return, maturity, duration-preview]
+
+- id: bond-risk-interest-rate-risk-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Two investors buy the same 10-year zero-coupon Treasury at a 5% yield. Right after they buy, all rates jump to
+    6% and stay there. Both see the bond's market value drop by about 9%. Yet investor A, who holds it to maturity,
+    still earns exactly 5% a year, while investor B, who sells after one year, earns much less than 5%."**
+  answer: true
+  solution: |
+    True. The market value falls by \((1.05/1.06)^{10} - 1 = -9.04\%\) for both. A still receives the promised $1 in
+    10 years, so her hold-to-maturity return is \((1/P_{t,10})^{1/10} - 1 = 5\%\) a year: it was locked in at
+    purchase. B sells a 9-year zero at 6%: \(R = 1.05^{10}/1.06^{9} - 1 = -3.59\%\). Interest-rate risk hurts those who
+    must sell, or mark to market, before maturity. That is why the **horizon** matters (and why SVB's
+    "hold-to-maturity" securities still hurt it once depositors forced it to sell).
+  tags: [hold-to-maturity, one-period-return, tf]
+
+- id: bond-risk-interest-rate-risk-23
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Overnight, the 1-year spot rate rises from 4% to 6%, while the 30-year spot rate **falls** from 4% to 3.5%. What
+    happens to the prices of a 1-year and a 30-year zero-coupon Treasury?
+  choices:
+    - 'Both fall, because rates rose on average.'
+    - 'The 1-year zero loses more than the 30-year zero gains, because its rate moved four times as much.'
+    - 'Neither changes much, because the average of the two rate changes is close to zero.'
+    - 'The 1-year zero loses about 1.9% and the 30-year zero gains about 15.6%; the small fall in the long rate dominates because it compounds over 30 years.'
+  answer: 3
+  solution: |
+    Each zero is priced at the spot rate for its own maturity. 1-year: \(1.04/1.06 - 1 = -1.89\%\). 30-year:
+    \((1.04/1.035)^{30} - 1 = +15.56\%\). A 2-point move compounded once matters far less than a 0.5-point move
+    compounded 30 times. The lesson: "rates went up" is not a complete description when the curve changes shape. The
+    duration formula of the next section assumes a **parallel** shift (L6 s.16) for exactly this reason.
+  tags: [maturity, interest-rate-risk, parallel-shift]

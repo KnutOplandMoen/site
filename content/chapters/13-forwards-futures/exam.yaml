@@ -1,5 +1,5 @@
 title: 'Chapter 13 exam: Forwards and Futures'
-minutes: 60
+minutes: 70
 instructions: |
   Closed book, calculator allowed. Show your reasoning: for the true/false items the explanation earns most of the
   credit, and for the problems write out the positions and their payoffs at maturity. Unless stated otherwise,
@@ -144,28 +144,54 @@ questions:
           - Arbitrageurs **sell forwards** (pushing the forward price down) and **buy spot copper** (pushing \(S_0\)
             up) until \(F = S_0(1.015)^3\) and the opportunity disappears.
       - type: numeric
-        points: 4
+        points: 5
         difficulty: 3
         prompt: |
           Suppose instead the dealer quoted $4.10 per pound. Using the appropriate strategy, what would the riskless
-          profit per **pound** be at maturity? (in $, 4 decimals)
-        answer: 0.0827
+          profit at maturity be on **one contract**? (in $)
+        answer: 2067.84
         unit: '$'
-        tol: 0.0006
+        tol: 2
         solution: |
-          Now the forward is too cheap: long forward, short-sell copper, lend $4.00 for three quarters. At maturity
-          the loan pays $4.1827, the forward delivers copper for $4.10 to close the short, and the profit is
-          \(4.1827 - 4.10 = \$0.0827\) per lb (about $2,068 per contract).
+          Now the forward is too cheap, so the trade reverses: **long** forward at $4.10, **short-sell** 25,000 lb
+          today for $100,000, and **lend** the proceeds for three quarters.
+
+          | Position (one contract) | Today | In 9 months |
+          |---|---:|---:|
+          | Long forward at $4.10 | 0 | \(25{,}000(S_T - 4.10)\) |
+          | Short-sell 25,000 lb | \(+100{,}000\) | \(-25{,}000\,S_T\) |
+          | Lend for 3 quarters | \(-100{,}000\) | \(+104{,}567.84\) |
+          | **Total** | **0** | **2,067.84** |
+
+          Profit \(= 104{,}567.84 - 102{,}500 = 25{,}000 \times (4.182714 - 4.10) = \$2{,}067.84\)
+          (≈ $2,067.50 with \(F\) rounded to $4.1827).
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          With the $4.10 quote, the arbitrageur wants to collect the entire riskless profit on one contract **today**,
+          with all positions netting to zero at maturity. How much can she pocket today? (in $)
+        answer: 1977.51
+        unit: '$'
+        tol: 1
+        solution: |
+          At maturity she must pay $4.10 per pound under the long forward, i.e. $102,500, to get the copper that closes
+          her short. So she only needs to set aside the PV of $102,500 today:
+          \[ \frac{102{,}500}{1.015^3} = \frac{102{,}500}{1.045678} = \$98{,}022.49. \]
+          She receives $100,000 from the short sale, lends $98,022.49 and pockets
+          \[ 100{,}000 - 98{,}022.49 = \$1{,}977.51 = \frac{2{,}067.84}{1.015^3}, \]
+          the PV of the maturity profit. Not discounting (2,067.84) or discounting with \(1.06^{0.75}\) (APR treated as
+          an effective rate) are the usual errors.
 
   - id: forwards-futures-exam-03
     type: group
     prompt: |
-      **Leverage and shorting with forwards (20 points).** An investor has $50,000 and wants $80,000 of exposure to a
+      **Leverage and shorting with forwards (22 points).** An investor has $50,000 and wants $80,000 of exposure to a
       non-dividend-paying stock that trades at $100. The one-year risk-free rate is 4%, and one-year forwards trade at
       the no-arbitrage price. She buys 500 shares with her own money and uses a long forward for the rest.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'On how many shares should the long forward be written?'
         answer: 300
@@ -174,7 +200,7 @@ questions:
         solution: |
           Desired exposure \(80{,}000/100 = 800\) shares. She owns 500, so the forward covers **300** shares.
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 1
         prompt: 'What is the one-year forward price? (in $)'
         answer: 104
@@ -183,7 +209,7 @@ questions:
         solution: |
           \(F_{0,1} = 100 \times 1.04 = \$104\).
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'What is the value of her total position at year 1 if the stock ends at $90? (in $)'
         answer: 40800
@@ -193,7 +219,7 @@ questions:
           Shares: \(500 \times 90 = 45{,}000\). Forward: \(300 \times (90 - 104) = -4{,}200\). Total **$40,800**.
           Check with borrow-and-buy: \(800 \times 90 - 30{,}000 \times 1.04 = 72{,}000 - 31{,}200 = 40{,}800\). ✓
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is her return on the $50,000? (in %, negative if a loss)'
         answer: -18.4
@@ -202,8 +228,25 @@ questions:
         solution: |
           \((40{,}800 - 50{,}000)/50{,}000 = -18.4\%\), versus \(-10\%\) for the stock itself. The forward magnifies
           the loss, just as a margin loan would.
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          At what stock price in one year does she exactly **break even** (a 0% return on her $50,000)? Compare it
+          with the break-even price of someone who simply buys 500 shares with $50,000. (in $, 2 decimals)
+        answer: 101.5
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Her position is worth \(500S_T + 300(S_T - 104) = 800S_T - 31{,}200\) (the same as 800 shares bought with a
+          $30,000 loan repaid at $31,200). Break even when it equals her $50,000:
+          \[ 800S_T - 31{,}200 = 50{,}000 \;\Rightarrow\; S_T = \frac{81{,}200}{800} = \$101.50. \]
+          The unlevered investor breaks even at $100. The levered investor needs a 1.5% rise because the 300 forward
+          shares must cover the cost of carry: \(300 \times (104 - 100) = \$1{,}200\), i.e. \(1{,}200/800 = \$1.50\)
+          per share of total exposure. Leverage is not free: the forward embeds the interest on the money she did not
+          put up.
       - type: mcq
-        points: 4
+        points: 5
         difficulty: 2
         prompt: |
           A different, bearish investor wants the same payoff as borrowing 500 shares, selling them today and
@@ -222,13 +265,14 @@ questions:
   - id: forwards-futures-exam-04
     type: group
     prompt: |
-      **Hedging a harvest (28 points).** A corn farmer expects to harvest 400,000 bushels in six months. A large drop
-      in corn prices would leave her unable to repay her equipment loan. December corn **futures** (exchange-traded,
-      standard 5,000-bushel contracts) trade at $4.80 per bushel. A local grain elevator also offers a **forward**
-      contract at the same price.
+      **Hedging a harvest (28 points).** A corn farmer expects to harvest 400,000 bushels in six months (treat the
+      quantity as certain). At harvest she must repay $1.70 million on her equipment loan, and her only source of cash
+      is the crop. December corn **futures** (exchange-traded, standard 5,000-bushel contracts) trade at $4.80 per
+      bushel. A local grain elevator also offers a **forward** contract at the same price. Her advisers think the
+      price at harvest could be anywhere between $3.90 and $6.00 per bushel.
     parts:
       - type: mcq
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What position hedges the farmer''s price risk?'
         choices:
@@ -241,7 +285,7 @@ questions:
           The farmer will sell corn, so she is **naturally long**: her revenue falls when the price falls. A **short**
           position (agreeing to sell at $4.80) offsets it. Long + short on halves cancels out and hedges nothing.
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'With a full hedge, what revenue does she lock in? (in $ millions)'
         answer: 1.92
@@ -250,7 +294,7 @@ questions:
         solution: |
           \(400{,}000 \times 4.80 = \$1.92\text{M}\) (80 contracts of 5,000 bushels), whatever the price at harvest.
       - type: numeric
-        points: 6
+        points: 4
         difficulty: 2
         prompt: |
           Suppose she hedges only **75%** of her expected crop and the price at harvest is $3.90. What is her total
@@ -262,6 +306,23 @@ questions:
           \[ 400{,}000 \times [0.75 \times 4.80 + 0.25 \times 3.90] = 400{,}000 \times 4.575 = \$1.83\text{M} \]
           Equivalently: sales \(400{,}000 \times 3.90 = 1.56\text{M}\) plus futures gain
           \(300{,}000 \times (4.80 - 3.90) = 0.27\text{M}\). (Unhedged: $1.56M. Fully hedged: $1.92M.)
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          What is the **smallest** fraction of her crop she must hedge to be sure she can repay the $1.70 million loan
+          at any harvest price in her advisers' range? (in %, 1 decimal)
+        answer: 38.9
+        unit: '%'
+        tol: 0.1
+        solution: |
+          With a fraction \(h\) hedged, revenue is \(400{,}000 \times [\,4.80h + (1-h)S_T\,]\), which rises with
+          \(S_T\), so the binding case is the lowest price, $3.90:
+          \[ 400{,}000 \times [\,4.80h + 3.90(1-h)\,] \ge 1{,}700{,}000 \;\Rightarrow\; 3.90 + 0.90h \ge 4.25 \;\Rightarrow\; h \ge \frac{0.35}{0.90} = 38.9\%. \]
+          Unhedged she defaults whenever the price is below \(1.70\text{M}/400{,}000 = \$4.25\). Hedging at least 38.9%
+          (in practice 32 futures contracts = 160,000 bushels, since contracts come in 5,000-bushel lots) removes the
+          default risk and keeps the upside on the rest of the crop. (The 75% hedge in the previous part is more than
+          enough: $1.83M ≥ $1.70M.)
       - type: tf
         points: 4
         difficulty: 2
@@ -275,7 +336,7 @@ questions:
           she has sold any corn. That is the "costly to set aside cash in margin" drawback (L16 s.46). The forward
           settles only at maturity but carries counterparty risk.
       - type: mcq
-        points: 4
+        points: 3
         difficulty: 2
         prompt: |
           A neighbor notices that the corn futures curve is downward sloping (later contracts cheaper than nearby ones)
@@ -296,14 +357,19 @@ questions:
         difficulty: 3
         prompt: |
           The farmer's banker argues: "Hedging is a waste. If corn goes to $6 you'll regret it, and in an efficient
-          market hedging can't create value anyway." Evaluate both claims.
+          market hedging can't create value anyway." Evaluate both claims. Support your answer with numbers: her
+          revenue unhedged and fully hedged at harvest prices of $3.90 and $6.00, compared with the loan payment.
         solution: |
           Model answer:
-          - **"You'll regret it at $6":** true ex post. A short hedge gives up the upside (forwards/futures cap both
-            the downside and the upside), and she earns $4.80 instead of $6. But a hedge is judged ex ante by the risk
-            it removes. Unhedged, she is making a bet on corn prices.
+          - **Numbers.** Fully hedged: \(400{,}000 \times 4.80 = \$1.92\text{M}\) at **any** price, so she always
+            repays the $1.70M. Unhedged: \(400{,}000 \times 3.90 = \$1.56\text{M}\) at $3.90, a **$0.14M shortfall**
+            (default on the loan), and \(400{,}000 \times 6.00 = \$2.40\text{M}\) at $6.00.
+          - **"You'll regret it at $6":** true ex post. The hedge gives up \(2.40 - 1.92 = \$0.48\text{M}\) of upside
+            (forwards/futures cap both the downside and the upside). But a hedge is judged ex ante by the risk it
+            removes. Unhedged, she is making a bet on corn prices whose bad outcome is default.
           - **"Can't create value":** under perfect markets (MM) hedging only redistributes risk and adds no value.
-            Here, however, there is a **friction**: a price drop would leave her unable to repay the loan, so
-            financial distress is costly. Hedging lowers the probability of distress and can create value.
-          - If she wants protection but also the upside, she could use an **option** (right to sell at a set price),
-            at the cost of a premium.
+            Here there is a **friction**: below $4.25 she cannot repay the loan, and financial distress (losing the
+            equipment, legal costs, disrupted operations) is costly. Hedging removes the distress states, so it can
+            create value. A partial hedge of at least 38.9% would already do that while keeping some upside.
+          - If she wants protection but also the full upside, she could use an **option** (right to sell at a set
+            price), at the cost of a premium.

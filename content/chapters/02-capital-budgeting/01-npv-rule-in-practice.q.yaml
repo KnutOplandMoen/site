@@ -137,10 +137,10 @@
     Which should it choose?
   choices:
     - X, because it has the highest IRR
-    - Y, because it has the highest NPV
-    - Z, because it is the least risky
     - Both X and Y, since both have positive NPV
-  answer: 1
+    - Z, because it is the least risky
+    - Y, because it has the highest NPV
+  answer: 3
   solution: |
     For **mutually exclusive** projects the NPV rule picks the highest positive NPV: **Y**. It adds $18M to firm value,
     versus $14M for X. X's higher IRR is a rate, not a dollar amount; it ignores the scale of the investment (see

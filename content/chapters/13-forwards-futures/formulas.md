@@ -48,8 +48,9 @@ The forward price is set by arbitrage, **not expectations**: \(F_{0,T} \ne \E[S_
 
 - Standardized, exchange-traded forwards. Guaranteed by a **clearing house**, **marked to market** daily,
   **margin** as collateral. Priced in this course with the same formula as forwards.
-- Daily cash flow to the long \(= N \times (F_t - F_{t-1})\). The sum over the life equals \(N(S_T - F_{0,T})\)
-  (ignoring interest). Only the timing differs from a forward.
+- Marking to market: losers pay winners each day through margin accounts. This changes the **timing** of gains
+  and losses, not their total: over the life it adds up to the forward payoff \(N(S_T - F_{0,T})\) (ignoring
+  interest).
 - Futures curve: \(F_{0,T}\) vs \(T\). Downward slope = **backwardation** (high convenience yield). A futures
   price is a lockable price, **not a forecast**.
 

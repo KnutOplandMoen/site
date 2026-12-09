@@ -80,7 +80,7 @@ W.register('capital-budgeting-fcf-builder', (el, W) => {
     }
     const labels = [
       ['rev', 'Revenue'], ['opex', '− Operating costs'], ['ebitda', 'EBITDA'], ['dep', 'Depreciation (memo)'],
-      ['taxes', 'Taxes paid (memo) = τ(EBITDA − Dep)'], ['at', '(1 − τ) × EBITDA'], ['shield', '+ τ × Depreciation'],
+      ['taxes', '− Taxes (memo) = τ(EBITDA − Dep)'], ['at', '(1 − τ) × EBITDA'], ['shield', '+ τ × Depreciation'],
       ['capex', '− CapEx'], ['dwc', '− ΔWC'], ['salv', '+ After-tax salvage'], ['cf', 'Free cash flow'], ['pv', 'PV at r'],
     ];
     let h = '<table style="font-size:0.8rem;min-width:100%"><thead><tr><th style="text-align:left">Year</th>';

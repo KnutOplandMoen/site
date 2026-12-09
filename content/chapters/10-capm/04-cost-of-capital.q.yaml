@@ -344,3 +344,192 @@
     Check by unlevering: \(0.5 \times 0.2 + 0.5 \times 1.8 = 1.0\). ✓
   source: 'L20 s.32'
   tags: [relevering, debt-beta]
+
+- id: capm-cost-of-capital-23
+  type: group
+  difficulty: 3
+  prompt: |
+    Helix Corp. is all-equity financed with a beta of 1.1. The risk-free rate is 3%, the market risk premium is 6% and the corporate tax rate is 25%. Helix recapitalizes to 60% debt and 40% equity (market values) by issuing debt and repurchasing shares; its assets do not change. At this leverage the debt is rated BB, and analysts estimate a debt beta of 0.3. Use the CAPM expected return on the debt as the cost of debt.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is Helix''s equity beta after the recapitalization? (2 decimals)'
+      answer: 2.3
+      tol: 0.005
+      solution: |
+        \(D/E = 0.6/0.4 = 1.5\). With risky debt:
+        \[ \beta_E = \beta_A + (\beta_A - \beta_D)\frac{D}{E} = 1.1 + (1.1 - 0.3) \times 1.5 = 2.30. \]
+        The \(\beta_D = 0\) shortcut would give \(1.1 \times 2.5 = 2.75\). Check by unlevering: \(0.6 \times 0.3 + 0.4 \times 2.3 = 1.1\). ✓
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is Helix''s WACC after the recapitalization? Answer in percent.'
+      answer: 8.88
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(r_E = 3\% + 2.3 \times 6\% = 16.8\%\); \(r_D = 3\% + 0.3 \times 6\% = 4.8\%\).
+        \[ r_{WACC} = 0.4 \times 16.8\% + 0.6 \times 4.8\% \times (1 - 0.25) = 6.72\% + 2.16\% = 8.88\%. \]
+        Check: \(r_A = 3\% + 1.1 \times 6\% = 9.6\%\), and the WACC is \(r_A\) minus the tax shield, \(9.6\% - 0.25 \times 4.8\% \times 0.6 = 8.88\%\). ✓
+    - type: numeric
+      difficulty: 3
+      prompt: 'After the recap, Helix considers an expansion with the same risk as its existing business, financed at the same 60% debt-to-value. It costs $120 million today and is expected to produce after-tax free cash flows (all-equity basis) of $11 million per year forever, starting next year. What is its NPV? Answer in $ millions.'
+      answer: 3.87
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        Same risk and same financing ⇒ discount at the WACC:
+        \[ \NPV = -120 + \frac{11}{0.0888} = -120 + 123.87 = +\$3.87\text{M}. \]
+        At the all-equity rate of 9.6% the NPV would be \(11/0.096 - 120 = -5.42\). The positive NPV comes from the interest tax shield on the new debt.
+    - type: tf
+      difficulty: 3
+      prompt: 'True or false: an analyst who wrongly relevers with \(\beta_D = 0\) (but still uses \(r_D = 4.8\%\)) would reject this expansion.'
+      answer: true
+      solution: |
+        True. With \(\beta_D = 0\): \(\beta_E = 2.75\), \(r_E = 3\% + 2.75 \times 6\% = 19.5\%\), WACC \(= 0.4 \times 19.5\% + 2.16\% = 9.96\%\), and \(\NPV = 11/0.0996 - 120 = -\$9.56\)M. Ignoring the debt's share of the risk loads all of it on the equity, overstates the cost of capital and turns a good project into a rejected one.
+  source: 'Original variant of PSet 3-3 Q6–8 with risky debt (L20 s.32)'
+  tags: [relevering, debt-beta, wacc, npv]
+
+- id: capm-cost-of-capital-24
+  type: group
+  difficulty: 3
+  prompt: |
+    Bellmont has two divisions: utilities (60% of firm value, asset beta 0.5) and technology (40% of firm value, asset beta 1.4). Ignore taxes; \(r_f = 3\%\) and the market risk premium is 6%. Bellmont evaluates every project at a single company-wide cost of capital based on its overall asset beta.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is Bellmont''s company-wide (asset) cost of capital? Answer in percent.'
+      answer: 8.16
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Firm asset beta = value-weighted average of the divisions: \(0.6 \times 0.5 + 0.4 \times 1.4 = 0.86\).
+        \(r_A = 3\% + 0.86 \times 6\% = 8.16\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'The technology division proposes a project costing $100 million that is expected to generate $10.5 million per year forever (starting next year). What is its NPV at the correct discount rate? Answer in $ millions.'
+      answer: -7.89
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        Correct rate = the tech division's asset cost of capital: \(3\% + 1.4 \times 6\% = 11.4\%\).
+        \(\NPV = -100 + 10.5/0.114 = -100 + 92.11 = -\$7.89\)M. At the company-wide 8.16% it would look like \(+\$28.68\)M and be accepted.
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which statement best summarizes the errors of Bellmont''s single-rate rule (for perpetuity projects whose IRR is their expected return)?'
+      choices:
+        - It wrongly rejects technology projects with IRRs between 8.16% and 11.4%, and wrongly accepts utility projects with IRRs between 6% and 8.16%.
+        - It wrongly accepts technology projects with IRRs between 8.16% and 11.4%, and wrongly rejects utility projects with IRRs between 6% and 8.16%.
+        - It makes no errors on average, because the over- and under-estimates of the two divisions cancel out.
+        - It wrongly rejects all technology projects, because their betas exceed 1.
+      answer: 1
+      solution: |
+        Correct hurdles: utilities \(3\% + 0.5 \times 6\% = 6\%\), technology 11.4%. A tech project with IRR between 8.16% and 11.4% clears the company rate but not its own, so it is **wrongly accepted** (negative NPV). A utility project with IRR between 6% and 8.16% has positive NPV at its own rate but is **wrongly rejected**. The first choice reverses both errors. The errors do not cancel (third choice): each one destroys value. Beta above 1 only raises the hurdle (last choice).
+    - type: tf
+      difficulty: 2
+      prompt: 'True or false: if Bellmont keeps using one company-wide rate, its business mix will tend to tilt toward technology over time, raising its asset beta.'
+      answer: true
+      solution: |
+        True. The single rate favours high-beta projects (too low a hurdle) and starves low-beta ones (too high a hurdle). As technology's share of firm value grows, the firm's asset beta, a value-weighted average of the divisions' betas, rises. Its true cost of capital rises with it. For example, with a 30/70 mix the asset beta would be \(0.3 \times 0.5 + 0.7 \times 1.4 = 1.13\).
+  source: 'Original; L20 s.20 (firm WACC vs project risk), L20 s.32 (asset beta = weighted average)'
+  tags: [project-vs-firm, pure-play]
+
+- id: capm-cost-of-capital-25
+  type: tf
+  difficulty: 2
+  prompt: |
+    For a firm in financial distress, unlevering its equity beta with the assumption \(\beta_D = 0\) tends to understate the risk of its business.
+  answer: true
+  solution: |
+    True. \(\beta_A = \frac{D}{V}\beta_D + \frac{E}{V}\beta_E\). For a distressed firm \(D/V\) is large and the debt is risky (\(\beta_D > 0\)). Setting \(\beta_D = 0\) drops the term \(\frac{D}{V}\beta_D\) and leaves only the small equity slice. Media General (84% D/V, CCC+) gives \(2.29 \times 0.16 = 0.37\), far below the pure-play newspaper asset beta of about 1.37.
+  source: 'Buffett case Exhibit 12; Recitation 9 (β_D ≈ 0 only above BBB)'
+  tags: [debt-beta, unlevering, buffett]
+
+- id: capm-cost-of-capital-26
+  type: tf
+  difficulty: 2
+  prompt: |
+    Because the WACC uses the after-tax cost of debt, it already captures both the benefit of debt (the tax shield) and its cost (expected financial-distress costs).
+  answer: false
+  solution: |
+    False. The \((1-\tau)\) factor captures only the **interest tax shield**. Expected distress costs are not in the formula. They must be reflected in the cash flows, or through a higher cost of debt and equity at high leverage, which the simple WACC with fixed inputs does not deliver. Pushing leverage up in the formula therefore always seems to lower the WACC, which is misleading for a firm near distress.
+  source: 'L20 s.20; capital-structure trade-off (L9–10)'
+  tags: [wacc]
+
+- id: capm-cost-of-capital-27
+  type: tf
+  difficulty: 1
+  prompt: |
+    Survey evidence shown in the course (Gormsen & Huber, 2022) finds that firms with higher CAPM betas tend to report higher costs of capital.
+  answer: true
+  solution: |
+    True. The final review plots firms' self-reported (perceived) cost of capital against their CAPM beta: the relation is positive. Managers do take systematic risk into account, and the CAPM remains the benchmark for the cost of equity even with its empirical limitations (L20 s.32).
+  source: 'L20 s.32; L16 s.3'
+  tags: [cost-of-capital, evidence]
+
+- id: capm-cost-of-capital-28
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Ignore taxes. A firm's asset cost of capital is 10%. It raises its debt-to-equity ratio from 0.5 to 1.5, and because the debt becomes riskier, its cost of debt rises from 4% to 6%. What is its new cost of equity?
+  choices:
+    - '13%'
+    - '16%'
+    - '19%'
+    - '10%'
+  answer: 1
+  solution: |
+    MM II with the **new** cost of debt: \(r_E = r_A + \frac{D}{E}(r_A - r_D) = 10\% + 1.5 \times (10\% - 6\%) = 16\%\).
+    19% uses the old 4% cost of debt. When the debt becomes riskier, it absorbs part of the asset risk, so equity's cost rises by less. 13% is the cost of equity *before* the change (\(10\% + 0.5 \times 6\%\)). 10% is \(r_A\), which leverage does not change; it is not \(r_E\).
+  source: 'L9 MM II; L20 s.32 (risky debt)'
+  tags: [mm, debt-beta]
+
+- id: capm-cost-of-capital-29
+  type: multi
+  difficulty: 3
+  prompt: |
+    A project's WACC is computed the course's way: average pure-play asset beta → relever with \(\beta_D = 0\) at the target D/V → \(r_E\) from the CAPM → after-tax WACC with \(r_D = r_f\). Holding everything else fixed, which changes **raise** the project's WACC? (Select all that apply.)
+  choices:
+    - A higher average asset beta of the pure plays
+    - A higher target debt-to-value ratio
+    - A higher corporate tax rate
+    - A higher market risk premium
+    - A higher risk-free rate
+  answer: [0, 3, 4]
+  solution: |
+    Under these assumptions the WACC simplifies to
+    \[ r_{WACC} = r_A - \tau\,r_f\,\frac{D}{V} = r_f\Big(1 - \tau\frac{D}{V}\Big) + \beta_A\,\text{MRP}. \]
+    - A higher \(\beta_A\) or MRP raises \(r_A\) and the WACC.
+    - A higher \(r_f\) raises it too, because \(1 - \tau D/V > 0\).
+    - More debt or a higher tax rate only enlarges the tax-shield term, so the WACC **falls** (the rise in \(r_E\) from leverage is exactly offset by the cheaper debt weight, as in MM).
+  source: 'L20 s.20, s.32; PSet 3-3 Q6–8'
+  tags: [wacc, relevering]
+
+- id: capm-cost-of-capital-30
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A firm's equity beta is 1.5 at its current debt-to-equity ratio of 0.5; its debt is risk-free. It plans to increase its debt-to-equity ratio to 1.0 (still risk-free debt). \(r_f = 4\%\), market risk premium 6%, tax rate 30%. What will its WACC be after the change? Answer in percent.
+  answer: 9.4
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Unlever first: \(\beta_A = \beta_E/(1 + D/E) = 1.5/1.5 = 1.0\).
+    Relever at \(D/E = 1\): \(\beta_E = 1.0 \times 2 = 2.0\), so \(r_E = 4\% + 2.0 \times 6\% = 16\%\).
+    \(D/V = 1/2\): \(r_{WACC} = 0.5 \times 16\% + 0.5 \times 4\% \times (1 - 0.3) = 8\% + 1.4\% = 9.4\%\).
+    Forgetting to unlever (using \(1.5 \times 2 = 3.0\)) gives \(r_E = 22\%\) and a WACC of 12.4%.
+  source: 'Original; PSet 3-3 Q6–8 chain'
+  tags: [unlevering, relevering, wacc]
+
+- id: capm-cost-of-capital-31
+  type: open
+  difficulty: 3
+  prompt: |
+    A CFO argues: "Our bonds yield 5% and our cost of equity is 12%. We will finance the new plant entirely with a bond issue, so its cost of capital is only \(5\% \times (1-\tau)\)." Explain what is wrong and how the plant's discount rate should be set.
+  solution: |
+    Model answer (points for):
+    - The discount rate reflects the **risk of the project's cash flows** (its asset beta), not the security used to pay for it. The CAPM rate for the plant is \(r_f + \beta_{A,\text{plant}} \times \text{MRP}\).
+    - Issuing debt raises the firm's leverage, which makes the equity riskier and raises \(r_E\) (MM II). The "cheap" debt has a hidden cost borne by shareholders. Without taxes the overall cost of capital is unchanged.
+    - The only genuine benefit of debt in this setting is the **interest tax shield**. It is captured by the WACC at the firm's **target** capital structure, not by the marginal source of funds.
+    - Correct procedure: take pure-play asset betas for the plant's business, relever at the target D/V, get \(r_E\) from the CAPM, and compute the after-tax WACC with those weights.
+  source: 'L20 s.20, s.32; L9 MM'
+  tags: [project-vs-firm, wacc, mm]

@@ -387,3 +387,145 @@
     True. Expected returns and betas are both linear in portfolio weights. If each \(E[r_k] = r_f + \beta_k \text{MRP}\), then \(E[r_p] = \sum w_k E[r_k] = r_f + (\sum w_k \beta_k)\text{MRP} = r_f + \beta_p\text{MRP}\) (using \(\sum w_k = 1\)). So portfolios lie on the SML too (s.25).
   source: 'L13–14 s.25'
   tags: [portfolio-beta]
+
+- id: capm-capm-sml-24
+  type: group
+  difficulty: 3
+  prompt: |
+    An analyst gives you the following estimates. She believes the CAPM holds for securities A and B, but she is not sure about C. The risk-free rate and the market's expected return are not given.
+
+    | Security | Expected return | Beta |
+    |---|---:|---:|
+    | A | 9.2% | 0.8 |
+    | B | 13.2% | 1.3 |
+    | C | 11.0% | 1.1 |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What market risk premium is implied by A and B? Answer in percent.'
+      answer: 8
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Both lie on the same SML, whose slope is the MRP:
+        \[ \text{MRP} = \frac{13.2\% - 9.2\%}{1.3 - 0.8} = \frac{4\%}{0.5} = 8\%. \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What risk-free rate is implied? Answer in percent.'
+      answer: 2.8
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(9.2\% = r_f + 0.8 \times 8\% \Rightarrow r_f = 9.2\% - 6.4\% = 2.8\%\). (Check with B: \(2.8\% + 1.3 \times 8\% = 13.2\%\). ✓) The implied market return is \(2.8\% + 8\% = 10.8\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is C''s alpha relative to this SML? Answer in percent.'
+      answer: -0.6
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Required return for C: \(2.8\% + 1.1 \times 8\% = 11.6\%\). \(\alpha_C = 11.0\% - 11.6\% = -0.6\%\). C plots **below** the SML, so it is overpriced.
+    - type: mcq
+      difficulty: 3
+      prompt: 'If the estimates are right, which zero-investment position earns a positive expected return with zero beta?'
+      choices:
+        - Buy $1 of C and short $1 of the market portfolio.
+        - Short $1 of C and buy $0.40 of A and $0.60 of B.
+        - Buy $1 of C and short $0.40 of A and $0.60 of B.
+        - Short $1 of C and buy $1 of B.
+      answer: 1
+      solution: |
+        Replicate C's beta with A and B: \(0.8w + 1.3(1-w) = 1.1 \Rightarrow w = 0.4\). The replica (40% A, 60% B) has \(\beta = 1.1\) and expected return \(0.4 \times 9.2\% + 0.6 \times 13.2\% = 11.6\%\).
+        Short C and buy the replica: beta \(1.1 - 1.1 = 0\), cost zero, expected profit \(11.6\% - 11.0\% = 0.6\) cents per dollar. This is C's negative alpha, captured.
+        The third choice is the same trade in the wrong direction (expected −0.6%). The first and fourth choices do not have zero beta (betas \(0.1\) and \(+0.2\)), so their payoffs carry market risk.
+  source: 'Original variant of PSet 3-5 and Recitation 9 Ex. 3 (implied r_f)'
+  tags: [sml, alpha, consistency]
+
+- id: capm-capm-sml-25
+  type: group
+  difficulty: 3
+  prompt: |
+    The CAPM holds with \(r_f = 3\%\), market risk premium 6% and \(\sigma_m = 16\%\). A gold fund G has a beta of −0.4 and a volatility of 24%. An investor wants an expected return of 6% and decides to hold **only** the market portfolio and G (no T-bills).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is G''s CAPM expected return? Answer in percent.'
+      answer: 0.6
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(3\% + (-0.4) \times 6\% = 0.6\%\). Below \(r_f\): the gold fund is insurance against market declines.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What fraction of her money must go into the market portfolio? Answer in percent.'
+      answer: 64.29
+      unit: '%'
+      tol: 0.05
+      solution: |
+        A 6% expected return needs \(\beta_p = (6\% - 3\%)/6\% = 0.5\).
+        \[ w \times 1 + (1-w)(-0.4) = 0.5 \Rightarrow 1.4w = 0.9 \Rightarrow w = 64.29\%, \]
+        and 35.71% in G. (Check: \(0.6429 \times 9\% + 0.3571 \times 0.6\% = 6.0\%\).)
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the volatility of her portfolio? Answer in percent.'
+      answer: 11.5
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(\Cov(G, M) = \beta_G\sigma_m^2 = -0.4 \times 0.0256 = -0.01024\).
+        \[ \sigma_p^2 = 0.6429^2(0.0256) + 0.3571^2(0.0576) + 2(0.6429)(0.3571)(-0.01024) = 0.010580 + 0.007347 - 0.004702 = 0.013225, \]
+        so \(\sigma_p = 11.50\%\).
+    - type: tf
+      difficulty: 3
+      prompt: 'True or false: because the negative-beta gold fund hedges market risk, her portfolio is an efficient way to earn 6%.'
+      answer: false
+      solution: |
+        False. The efficient way to get \(\beta = 0.5\) is 50% market + 50% T-bills, with volatility \(0.5 \times 16\% = 8\%\) for the same 6%. Her portfolio has 11.50% because it carries G's idiosyncratic risk (\(\sigma_\varepsilon^2 = 0.0576 - 0.16 \times 0.0256 = 0.0535\)). G's low expected return is the fair (SML) price of its hedge, so her portfolio does lie on the SML. But G also adds unrewarded idiosyncratic volatility, so her portfolio lies below the CML. T-bills reduce beta without adding any such risk.
+  source: 'Original; L13–14 s.24–25 (negative beta, portfolio beta)'
+  tags: [negative-beta, portfolio-beta, cml]
+
+- id: capm-capm-sml-26
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A market-neutral fund has $1 million of capital. It buys $1 million of stock A (\(\beta = 1.4\), forecast expected return 12%) and short-sells stock B (\(\beta = 0.7\), forecast expected return 6%) in exactly the amount that makes the fund's beta zero. The short-sale proceeds are invested in T-bills. \(r_f = 3\%\), market risk premium 6%. Using the forecasts, what is the fund's alpha? Answer in percent of capital.
+  answer: 3
+  unit: '%'
+  tol: 0.02
+  solution: |
+    Zero beta: \(1.4 \times \$1\text{M} = 0.7 \times \text{short} \Rightarrow\) short \$2M of B. Weights on capital: A \(+1\), B \(-2\), T-bills \(+2\) (sum = 1).
+    Expected return \(= 12\% - 2 \times 6\% + 2 \times 3\% = 6\%\). CAPM required return with \(\beta = 0\) is \(r_f = 3\%\), so \(\alpha = 3\%\).
+    Check with individual alphas: \(\alpha_A = 12\% - (3\% + 1.4 \times 6\%) = +0.6\%\), \(\alpha_B = 6\% - (3\% + 0.7 \times 6\%) = -1.2\%\). Portfolio alpha \(= 1 \times 0.6\% + (-2)(-1.2\%) = 3.0\%\). ✓
+    Shorting B earns its negative alpha, and the fund collects it twice because the short position is twice as large.
+  source: 'Original; L13–14 s.25 portfolio beta with short positions'
+  tags: [alpha, portfolio-beta, short-selling]
+
+- id: capm-capm-sml-27
+  type: tf
+  difficulty: 3
+  prompt: |
+    If the CAPM holds, every stock's Sharpe ratio equals its correlation with the market times the market's Sharpe ratio. Hence no individual stock can have a higher Sharpe ratio than the market portfolio.
+  answer: true
+  solution: |
+    True. \(\frac{E[r_i]-r_f}{\sigma_i} = \frac{\beta_i\,\text{MRP}}{\sigma_i} = \frac{\rho_{im}\sigma_i/\sigma_m \cdot \text{MRP}}{\sigma_i} = \rho_{im}\,\frac{\text{MRP}}{\sigma_m}\). Since \(\rho_{im} \le 1\), no stock beats the market's Sharpe ratio, which is why stocks lie below the CML. Example: \(\beta = 1.2\), \(\sigma_i = 36\%\), \(\sigma_m = 18\%\), MRP 6%: Sharpe \(= 7.2/36 = 0.20 = 0.6 \times 0.333\).
+  source: 'L13–14 s.16 (CML vs SML); PSet 3-5 Q2'
+  tags: [sharpe-ratio, cml-vs-sml]
+
+- id: capm-capm-sml-28
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A stock has a beta of 1.5. The risk-free rate rises from 3% to 4% while the expected return on the market stays at 10%. By how much does the stock's CAPM required return change?
+  choices:
+    - '+1.0 percentage point'
+    - '+1.5 percentage points'
+    - '0 (beta has not changed)'
+    - '−0.5 percentage point'
+    - '+0.5 percentage point'
+  answer: 3
+  solution: |
+    Before: \(3\% + 1.5 \times 7\% = 13.5\%\). After: \(4\% + 1.5 \times 6\% = 13.0\%\). Change \(= -0.5\) pp.
+    In general \(E[r_i] = (1-\beta_i)\,r_f + \beta_i E[r_m]\), so a higher \(r_f\) with \(E[r_m]\) fixed **lowers** the required return of any stock with \(\beta > 1\): the market risk premium shrinks by 1 pp and the stock bears 1.5 times that.
+    +1.0 pp would be right only if the MRP were held fixed. +1.5 pp multiplies the rate change by beta, and 0 forgets that \(r_f\) enters twice.
+  source: 'Original; L13–14 s.14–15'
+  tags: [sml, capm-inputs]

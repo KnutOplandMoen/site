@@ -64,10 +64,10 @@
     Why?
   choices:
     - Cannibalization of existing widgets grows over time
-    - The machine is fully depreciated after 10 years, so the depreciation tax shield (0.21 × 200 = 42) stops
     - Working capital is gradually recovered in years 11–14
+    - The machine is fully depreciated after 10 years, so the depreciation tax shield (0.21 × 200 = 42) stops
     - Sales fall as the machine ages
-  answer: 1
+  answer: 2
   solution: |
     The machine is depreciated straight-line over **10** years for tax but used for **15** (tax life ≠ economic life).
     In years 11–15 there is no depreciation, so no tax shield: \(282.95 - 42 = 240.95\). Sales, costs and cannibalization
@@ -202,10 +202,10 @@
       prompt: 'Which recommendation and reasoning is correct?'
       choices:
         - 'Reject: total costs including the $2M study exceed the NPV'
-        - 'Build: NPV ≈ +$2.1M > 0; the $2M study is sunk and irrelevant'
-        - 'Reject: the tax shield stops after year 4, so the project loses money in year 5'
         - 'Build only if the IRR exceeds 20%'
-      answer: 1
+        - 'Reject: the tax shield stops after year 4, so the project loses money in year 5'
+        - 'Build: NPV ≈ +$2.1M > 0; the $2M study is sunk and irrelevant'
+      answer: 3
       solution: |
         The NPV is positive, so building adds about $2.1M of value. The study is sunk. Its being roughly the same size as
         the NPV is a deliberate distractor. Year 5 still has a positive cash flow (31.6). The IRR (about 10.9%) is compared

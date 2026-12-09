@@ -24,7 +24,7 @@ W.register('risk-management-threshold', (el, W) => {
     narrow = el.clientWidth > 0 && el.clientWidth < 560;
     const shDraw = Math.max(sh, 3); // keep the spike drawable when h is close to 1
     const peak = Math.max(pdf(mu, mu, sg), pdf(mu, mu, shDraw));
-    const ch = W.chart(holder, { x: [0, 200], y: [0, peak * 1.08], w: narrow ? 420 : 640, h: narrow ? 300 : 280, xlabel: 'Cash available next year ($M)',
+    const ch = W.chart(holder, { x: [0, 200], y: [0, peak * 1.08], w: narrow ? 360 : 640, h: narrow ? 300 : 280, xlabel: 'Cash available next year ($M)',
       ylabel: 'Likelihood', yticks: [0], yfmt: () => '', xticks: narrow ? [0, 50, 100, 150, 200] : [0, 25, 50, 75, 100, 125, 150, 175, 200], xfmt: (v) => '$' + v });
     const g = ch.layer();
     const curve = (s) => { const pts = []; for (let x = 0; x <= 200; x += 1) pts.push([x, pdf(x, mu, s)]); return pts; };

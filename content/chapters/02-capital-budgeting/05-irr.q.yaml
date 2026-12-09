@@ -106,11 +106,11 @@
     outflow at \(t=0\). If they are **independent** and the hurdle rate equals the 10% discount rate, what does each
     rule recommend?
   choices:
-    - IRR accepts both; NPV accepts only Project 1
     - Both rules accept Project 1 and reject Project 2
+    - IRR accepts both; NPV accepts only Project 1
     - Both rules accept both projects
     - IRR accepts only Project 2; NPV accepts only Project 1
-  answer: 1
+  answer: 0
   solution: |
     IRR: 21% > 10% accept, 7.3% < 10% reject. NPV: +39.3 accept, −7.3 reject. They agree because each project has a
     single outflow at \(t=0\), the discount rate is constant, and the hurdle equals the discount rate.
@@ -157,10 +157,10 @@
       prompt: 'Which project should the firm choose?'
       choices:
         - 'Project 1: it has the higher IRR (60% vs 40%)'
-        - 'Project 2: it has the higher NPV, and the extra investment earns 30% > 12%'
         - 'Neither: the IRRs disagree'
+        - 'Project 2: it has the higher NPV, and the extra investment earns 30% > 12%'
         - 'Project 1: it requires less capital'
-      answer: 1
+      answer: 2
       solution: |
         NPV: 3,750 vs 2,142.86, so take Project 2. The incremental check agrees: the extra 10,000 earns 30%, well above
         12% (incremental NPV \(= -10{,}000 + 13{,}000/1.12 = +1{,}607\)). The IRR ranking misleads because it ignores
@@ -202,10 +202,10 @@
       prompt: 'Which statement is correct?'
       choices:
         - 'Choose Project 1, because its IRR (23.6%) is higher'
-        - 'Choose Project 2, because its NPV is higher; IRR ignores how long each project earns its return'
-        - 'The two projects are equally good because both IRRs exceed 9%'
         - 'Choose Project 1, because it pays back faster'
-      answer: 1
+        - 'The two projects are equally good because both IRRs exceed 9%'
+        - 'Choose Project 2, because its NPV is higher; IRR ignores how long each project earns its return'
+      answer: 3
       solution: |
         NPV: 77.78 vs 21.75, so choose Project 2. Project 1 earns a higher rate, but only for three years; Project 2
         earns 16% forever. IRR "does not fully account for different horizons" (L3 s.35). Faster payback is not a value

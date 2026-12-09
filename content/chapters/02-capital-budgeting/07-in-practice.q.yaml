@@ -19,7 +19,7 @@
   answer: false
   solution: |
     False. In the surveys on L3 s.43, payback dominated in 1959 (34%) and IRR took over in the 1960s–80s (65% by 1981).
-    NPV was the primary technique for only about 10–16% of firms in the 1970s and early 1980s. Its wide adoption is more
+    NPV was the primary technique for only about 10–26% of firms between 1975 and 1981. Its wide adoption is more
     recent.
   source: 'L3 s.43'
   tags: [practice]
@@ -51,11 +51,11 @@
       difficulty: 2
       prompt: 'What is the consequence of using the 15% hurdle rate here?'
       choices:
-        - 'None: a higher hurdle only removes risky projects that would have negative NPV anyway'
         - 'The firm rejects a project that would add about $202k of value at its true cost of capital'
+        - 'None: a higher hurdle only removes risky projects that would have negative NPV anyway'
         - 'The firm accepts a project that destroys value'
         - 'The decision is the same because the IRR is above both rates'
-      answer: 1
+      answer: 0
       solution: |
         The IRR (14.4%) lies between 8% and 15%. At the true cost of capital the project creates $202k, but the hurdle
         rejects it. Hurdle rates far above the cost of capital, which the lecture documents (≈15–20% on average,
@@ -110,10 +110,10 @@
     of that positive NPV?
   choices:
     - 'The market for the product is growing at 20% a year'
-    - 'The firm holds a patent that prevents rivals from copying the technology for 12 years'
     - 'Our forecasts show high profit margins'
+    - 'The firm holds a patent that prevents rivals from copying the technology for 12 years'
     - 'The project can be financed with a cheap bank loan'
-  answer: 1
+  answer: 2
   solution: |
     A patent is a **long-run competitive advantage** (L3 s.46 lists patents, technology and economies of scale). A
     growing market attracts entrants, so growth alone does not protect margins. "Our forecasts show it" is circular. Cheap
@@ -280,10 +280,10 @@
     horizon?
   choices:
     - It ignores them
-    - It uses a terminal value, most commonly a growing perpetuity, after about 5 years of explicit forecasts
     - It uses the payback period
     - It assumes the project is sold at book value after 20 years
-  answer: 1
+    - It uses a terminal value, most commonly a growing perpetuity, after about 5 years of explicit forecasts
+  answer: 3
   solution: |
     The median firm forecasts about 5 years and then adds a terminal value. The most common method is a perpetuity
     with growth, \(TV_N = CF_{N+1}/(r-g)\) (L3 s.44).

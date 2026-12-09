@@ -153,6 +153,14 @@ able to sell the physical asset early if prices move. *Example:* \(S_0 = \$70\),
 
 <div data-q="forwards-futures-futures-10"></div>
 
+Contrast this with a **stock index that pays no dividends**. Holding the index basket gives no benefit that the
+futures holder misses, so there is no convenience yield and \(F_{0,T} = S_0 e^{rT}\) must rise with maturity. A
+downward-sloping curve there would be an arbitrage (buy the cheap futures, short the basket, lend the proceeds).
+Backwardation is a feature of physical commodities, where owning the barrel today can be worth more than a promise
+of one later.
+
+<div data-q="forwards-futures-futures-24"></div>
+
 ### The futures price is not a forecast
 
 The lecture's second chart (L16 s.48) overlays the WTI spot price (red) with the futures curves traded each month

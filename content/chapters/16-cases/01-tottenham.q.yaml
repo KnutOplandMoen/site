@@ -47,15 +47,18 @@
   tags: [free-cash-flow, working-capital, tottenham]
 
 - id: cases-tottenham-04
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     In a hypothetical baseline, the year-5 free cash flow is £22M. After year 5, cash flows grow at 2% a year
     forever. The discount rate is the case's 10.25%. What is the **present value today** (\(t=0\)) of the terminal
-    value, in £ millions?
-  answer: 166.98
-  unit: '£M'
-  tol: '0.5%'
+    value?
+  choices:
+    - '£272.0M'
+    - '£166.98M'
+    - '£163.7M'
+    - '£151.5M'
+  answer: 1
   solution: |
     The terminal value sits at the end of year 5 and uses the year-6 cash flow:
     \[ TV_5 = \frac{22 \times 1.02}{0.1025 - 0.02} = \frac{22.44}{0.0825} = 272.0. \]
@@ -284,23 +287,196 @@
   source: 'Original; Case 1 Q2a–c structure'
   tags: [interactions, expected-cash-flows, mutually-exclusive, tottenham]
 
+- id: cases-tottenham-19
+  type: group
+  difficulty: 3
+  prompt: |
+    **Q2c in full: the striker given the new stadium (hypothetical numbers, £ millions).** The stadium is built, and
+    stadium-level revenue is 150 a year in years 1–3. The striker costs a transfer fee of 18 at \(t=0\), amortised
+    for tax at 6 a year over his 3-year contract (years 1–3), plus wages of 6 a year in years 1–3. If healthy
+    (probability 80%), he raises revenue by the case's 24%; if injured, by nothing. The extra revenue has a 50% EBITDA
+    margin. He leaves at the end of year 3, so the extra revenue is zero from year 4 on. Tax rate 30%, working
+    capital \(-58\%\) of revenue, discount rate 10.25%. Use
+    \(\Delta FCF = (1-\tau)\,\Delta EBITDA + \tau\,\text{Amortisation} - \Delta WC\) (the fee itself is the \(t=0\)
+    capex).
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'What is the expected extra revenue in each of years 1–3?'
+      choices:
+        - '£36.0M'
+        - '£28.8M'
+        - '£14.4M'
+        - '£7.2M'
+      answer: 1
+      solution: |
+        \(E[\Delta\text{Rev}] = 0.8 \times 0.24 \times 150 = 28.8\). £36.0M is the healthy (best) case, which NPV
+        must not use. £14.4M is the expected extra EBITDA (\(0.5 \times 28.8\)), not revenue. £7.2M is the expected
+        *loss* from injury (\(0.2 \times 36\)).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the incremental free cash flow \(\Delta FCF_1\) in year 1?'
+      answer: 24.38
+      unit: '£M'
+      tol: '0.5%'
+      solution: |
+        \(\Delta EBITDA = 0.5 \times 28.8 - 6 = 8.4\), after tax \(0.7 \times 8.4 = 5.88\).
+        Amortisation tax shield \(0.3 \times 6 = 1.80\).
+        \(\Delta WC_1 = -0.58 \times (28.8 - 0) = -16.704\), so \(-\Delta WC_1 = +16.704\).
+        \[ \Delta FCF_1 = 5.88 + 1.80 + 16.704 = 24.384. \]
+        Years 2 and 3 have no change in extra revenue, so \(\Delta FCF_2 = \Delta FCF_3 = 5.88 + 1.80 = 7.68\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is \(\Delta FCF_4\), the incremental free cash flow in year 4 (after he has left)? Enter a negative number for an outflow.'
+      answer: -16.70
+      unit: '£M'
+      tol: 0.02
+      solution: |
+        Extra revenue falls from 28.8 to 0, so \(\Delta WC_4 = -0.58 \times (0 - 28.8) = +16.704\) and
+        \(-\Delta WC_4 = -16.704\). Nothing else changes in year 4. The fans' prepayments that financed year 1 are
+        "repaid": the release **reverses** when the extra revenue ends.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the NPV of signing the striker, given the stadium?'
+      answer: 4.86
+      unit: '£M'
+      tol: 0.05
+      solution: |
+        Cash flows: −18, 24.384, 7.68, 7.68, −16.704 at \(t = 0 \ldots 4\).
+        \[ \NPV = -18 + \frac{24.384}{1.1025} + \frac{7.68}{1.1025^2} + \frac{7.68}{1.1025^3} - \frac{16.704}{1.1025^4}
+           = -18 + 22.117 + 6.318 + 5.731 - 11.286 = +4.86. \]
+        Sign him (given the stadium). Forgetting the year-4 reversal would overstate the NPV by \(16.704/1.1025^4 = 11.29\).
+    - type: tf
+      difficulty: 3
+      prompt: |
+        Because the year-1 working-capital release and the year-4 reversal are the same size (£16.7M), ignoring working
+        capital altogether would leave this NPV unchanged.
+      answer: false
+      solution: |
+        **False.** The release comes in year 1 and the reversal in year 4, so they do not cancel in present value:
+        \(16.704/1.1025 - 16.704/1.1025^4 = 15.151 - 11.306 = +3.85\). Without working capital the NPV would be only
+        about +£1.0M. The fans' prepayments act like an interest-free loan for three years, and that loan is worth
+        £3.85M to the club.
+  source: 'Original; Case 1 Q2c (incremental cash flows with the working-capital reversal)'
+  tags: [incremental-cash-flows, working-capital, expected-cash-flows, interactions, tottenham]
+
+- id: cases-tottenham-20
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Your baseline DCF (current stadium, current players) values a hypothetical club at £12.50 per share; it has
+    10 million shares. The market price is £13.80. You estimate that the new stadium has an NPV of +£30M if it is
+    built. Suppose the gap between price and baseline value is entirely the market's expectation of the stadium.
+    What probability of the stadium being built is the market pricing in? Answer in percent.
+  answer: 43.33
+  unit: '%'
+  tol: 0.3
+  solution: |
+    Market price = baseline value + \(p \times\) (stadium NPV per share). Stadium NPV per share \(= 30/10 = \text{£}3.00\).
+    \[ 13.80 = 12.50 + p \times 3.00 \;\Rightarrow\; p = \frac{1.30}{3.00} = 43.3\%. \]
+    This is the Q1b point: a price above the baseline value need not mean "overvalued". The price can include the
+    expected NPV of projects the market thinks are coming, so the baseline is the wrong benchmark on its own.
+  source: 'Case 1 Q1b (what the market price already includes)'
+  tags: [equity-bridge, expected-cash-flows, tottenham]
+
+- id: cases-tottenham-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A hypothetical project raises revenue by £40M a year from year 1 on, flat forever. Working capital is −58% of
+    revenue, so year 1 has a one-off release of \(0.58 \times 40 = \text{£}23.2\)M; later years have none. An analyst
+    takes the year-1 free cash flow (which includes the £23.2M) and values it as a perpetuity at 10.25%. By how much
+    does this overstate the project's value?
+  choices:
+    - '£0: a perpetuity of year-1 cash flow is exactly right for a flat project'
+    - '£21.0M'
+    - '£205.3M'
+    - '£226.3M'
+  answer: 2
+  solution: |
+    The release happens **once**, in year 1, worth \(23.2/1.1025 = 21.04\) today. The perpetuity counts it every year,
+    worth \(23.2/0.1025 = 226.34\). The overstatement is the difference, i.e. the PV of the releases in years 2, 3, …
+    that never happen:
+    \[ \frac{23.2}{0.1025} - \frac{23.2}{1.1025} = 226.34 - 21.04 = \text{£}205.3\text{M}. \]
+    £226.3M treats the whole perpetuity of releases as the error (but the year-1 release is real). £21.0M confuses
+    the error with the value of the one real release. This is the "steady-state working capital" trap behind
+    terminal values: a working-capital release caused by a jump in revenue cannot be capitalised.
+  tags: [working-capital, terminal-value, tottenham]
+
+- id: cases-tottenham-22
+  type: multi
+  difficulty: 3
+  prompt: |
+    Hypothetical NPVs relative to the baseline (£M): stadium alone +15, striker alone (old stadium) −18, striker
+    *given* the stadium +7. The four alternatives (baseline, stadium, striker, both) are mutually exclusive. Which
+    statements are correct? Select all that apply.
+  choices:
+    - 'NPV(both) = +22.'
+    - 'The interaction between the two projects is worth +25.'
+    - 'If the stadium''s cost rises by £20M (in PV), the club should choose the baseline.'
+    - 'If more injury risk turns NPV(striker | stadium) into −2, the club should still choose "both", because the stadium is positive.'
+    - 'If the stadium''s cost rises by £20M (in PV), doing both is still better than doing nothing.'
+  answer: [0, 1, 4]
+  solution: |
+    (A) \(\NPV(\text{both}) = 15 + 7 = +22\). Correct.
+    (B) Interaction \(= \NPV(\text{both}) - \NPV(\text{stadium}) - \NPV(\text{striker alone}) = 22 - 15 - (-18) = +25\).
+    Correct: the striker is worth 25 more with the stadium than without it.
+    (C) Wrong. With a £20M overrun, stadium alone is −5 and both is \(-5 + 7 = +2\), so "both" still beats the
+    baseline (0). (E) is the correct version of the same statement.
+    (D) Wrong. Then both \(= 15 - 2 = 13 < 15\): choose the stadium alone. Add a project to a combination only if its
+    *conditional* NPV is positive.
+  tags: [interactions, mutually-exclusive, tottenham]
+
+- id: cases-tottenham-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Use the data of the "Striker, stadium, or both?" problem: with the new stadium, revenue is 260 a year; the
+    striker costs a fee of 25 at \(t=0\) plus wages of 8 a year for 3 years; if healthy, he raises revenue by 24%;
+    the extra revenue has a 60% EBITDA margin; ignore taxes and working capital; the 3-year annuity factor at 10.25%
+    is 2.4759. What is the **minimum** probability that he stays healthy for which signing him (given the stadium)
+    has a non-negative NPV? Answer in percent.
+  answer: 48.34
+  unit: '%'
+  tol: 0.3
+  solution: |
+    Expected extra EBITDA per year \(= p \times 0.24 \times 260 \times 0.6 - 8 = 37.44\,p - 8\). Set the NPV to zero:
+    \[ -25 + (37.44\,p - 8) \times 2.4759 = 0 \;\Rightarrow\; 37.44\,p = 8 + \frac{25}{2.4759} = 8 + 10.097 = 18.097
+       \;\Rightarrow\; p = 48.3\%. \]
+    At the 80% used in that problem, the NPV is clearly positive (+29.35). The break-even tells management how bad
+    the striker's injury record would have to be before the decision flips: a useful sensitivity for the write-up.
+  source: 'Case 1 Q2b–c (injury risk); break-even analysis'
+  tags: [expected-cash-flows, sensitivity, tottenham]
+
 - id: cases-tottenham-13
   type: mcq
   difficulty: 2
   prompt: |
-    A club must choose **one** of three mutually exclusive plans: Plan A, stadium only: NPV +£15M, IRR 14%. Plan B,
-    striker only: NPV +£4M, IRR 30%. Plan C, both: NPV +£12M, IRR 13%. The discount rate is 10.25%. Which plan should it choose?
+    A club must choose **one** of four mutually exclusive plans (hypothetical numbers, discount rate 10.25%):
+
+    | Plan | NPV | IRR |
+    |---|---:|---:|
+    | A. New stadium only | +£15M | 14% |
+    | B. Striker only (old stadium) | −£6M | 4% |
+    | C. New stadium and striker | +£12M | 13% |
+    | D. Refurbish the old stadium (small project) | +£5M | 28% |
+
+    Which plan should it choose?
   choices:
-    - 'Plan B, because it has the highest IRR'
-    - 'Plan C, because doing more positive-NPV projects always adds value'
+    - 'Plan D, because it has the highest IRR'
+    - 'Plan C, because the striker is worth more with the new stadium than without it'
     - 'Plan A, because it has the highest NPV'
-    - 'All three plans, because each has a positive NPV'
+    - 'Plan C, because its NPV (+12) exceeds NPV(A) + NPV(B) = +9'
   answer: 2
   solution: |
-    Among **mutually exclusive** alternatives, pick the highest NPV: **Plan A**. IRR ignores scale, which is the
-    classic IRR pitfall. Here "both" is worth *less* than the stadium alone (a negative interaction, e.g. the striker's
-    wages exceed what he adds in the new stadium), so Plan C does not follow from A and B both being positive. You
-    cannot "do all three", because Plan C *is* A and B together.
+    Among **mutually exclusive** alternatives, pick the highest NPV: **Plan A** (+£15M). Why the others are tempting
+    but wrong:
+    - Plan D has the highest IRR, but IRR ignores scale (the classic IRR pitfall). A small project with a high IRR
+      adds only £5M.
+    - The interaction *is* positive: \(\NPV(C) = 12 > \NPV(A) + \NPV(B) = 15 - 6 = 9\). So the striker is worth more
+      with the stadium: \(\NPV(\text{striker}\mid\text{stadium}) = 12 - 15 = -3\), against −6 without it. But −3 is
+      still negative. Adding him to the stadium destroys £3M, so C loses to A. A positive interaction tells you
+      the combination beats the *sum* of the parts, not that it beats the best single option.
   tags: [mutually-exclusive, irr, tottenham]
 
 - id: cases-tottenham-14

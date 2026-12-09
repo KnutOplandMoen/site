@@ -196,10 +196,10 @@
     Which of the following **increases** a firm's working capital (and therefore reduces its free cash flow), all else equal?
   choices:
     - Customers start paying their invoices faster
-    - The firm builds up inventory ahead of the holiday season
-    - The firm delays payments to its suppliers
     - The firm sells annual subscriptions paid in advance
-  answer: 1
+    - The firm delays payments to its suppliers
+    - The firm builds up inventory ahead of the holiday season
+  answer: 3
   solution: |
     Building inventory raises \(\text{WC} = \text{Inv} + \text{AR} - \text{AP}\), which is a cash outflow. Faster customer payment lowers AR.
     Delaying supplier payments raises AP. Prepaid subscriptions raise deferred revenue, a liability. All three of those
@@ -298,6 +298,6 @@
     XYZ's current assets include **$35,000k of cash**. Cash is not trapped by operations; it belongs to the firm's
     financing side (in a valuation, excess cash is added separately: Equity = EV + cash − debt). That is why the lecture
     calls CA − CL "often but **not always** appropriate", and why the glossary's operating version excludes cash and
-    short-term debt. Liabilities are subtracted (choice 1 is wrong). Depreciation has nothing to do with WC.
+    short-term debt. Liabilities are subtracted, so the first choice is wrong. Depreciation has nothing to do with WC.
   source: 'L8 s.15; accounting glossary (NWC)'
   tags: [working-capital, accounting]

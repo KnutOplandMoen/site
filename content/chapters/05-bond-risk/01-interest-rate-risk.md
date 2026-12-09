@@ -54,6 +54,12 @@ before maturity**. That price is the PV of the remaining $1 at *the new rate*. H
 take a capital loss.
 :::
 
+::: definition Interest-rate risk
+**Interest-rate (price) risk** is the risk that a change in interest rates changes the market value of a bond (or any
+fixed-income asset or liability) before it matures. Bond prices and yields move in **opposite directions**, and the
+effect grows with the time to the cash flows.
+:::
+
 :::: example A 10-year Treasury STRIP held for one year
 You buy a 10-year ZCB when the 10-year rate is 5%. One year later, you sell it. What is your one-year return if the
 9-year rate is then (i) 5%, (ii) 6%, (iii) 4%?
@@ -130,12 +136,6 @@ number, **duration**.
 
 <div data-q="bond-risk-interest-rate-risk-08"></div>
 
-::: definition Interest-rate risk
-**Interest-rate (price) risk** is the risk that a change in interest rates changes the market value of a bond (or any
-fixed-income asset or liability) before it matures. Bond prices and yields move in **opposite directions**, and the
-effect grows with the time to the cash flows.
-:::
-
 :::: example Hold to maturity vs. sell early with a 3-year horizon
 You need money in 3 years. Option A: buy a 3-year ZCB at 5%. Option B: buy a 10-year ZCB, also at 5%, and sell it in
 3 years. In three years, the 7-year rate turns out to be 7%. Compare the two strategies per $1,000 of face value of the
@@ -155,6 +155,8 @@ investment. Matching the maturity of what you hold to **when you need the money*
 (section 3).
 :::
 ::::
+
+<div data-q="bond-risk-interest-rate-risk-22"></div>
 
 ## The other side: reinvestment risk
 

@@ -59,7 +59,7 @@ W.register('capital-budgeting-payback', (el, W) => {
       ['Payback period', pb === null ? 'never' : pb + ' yr' + (pb > 1 ? 's' : '')],
       ['Discounted payback', dpb === null ? 'never' : dpb + ' yr' + (dpb > 1 ? 's' : '')],
       ['NPV at r', W.num(npv, 2)],
-      ['PI = PV(CF₁…CF_T)/I₀', i0 > 0 ? W.num(pv / i0, 3) : 'n/a'],
+      ['PI = PV(future CFs)/I₀', i0 > 0 ? W.num(pv / i0, 3) : 'n/a'],
     ]);
   }
   sel.addEventListener('change', () => { txt.value = presets[sel.value].cfs; draw(); });

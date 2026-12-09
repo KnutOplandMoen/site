@@ -19,7 +19,7 @@ You now know that NPV is the right rule and that IRR, payback and the PI can mis
 | IRR | 19% | 38% | 57% | 37% | 54% | 60% | 65.3% |
 | NPV | – | – | – | 26% | 10% | 14% | 16.5% |
 
-Payback dominated early and faded. IRR took over. As late as the 1970s only about **10–16%** of firms relied on NPV as their primary tool.
+Payback dominated early and faded. IRR took over. Between 1975 and 1981 only about **10–26%** of firms relied on NPV as their primary tool (L3 s.44: "Very few firms (around 10%) used NPV as of 1970s!").
 
 **Today.** John Graham's 2022 *Journal of Finance* presidential address ("Corporate Finance and Reality", L3 s.44) surveys U.S. firms in 2001 and 2022:
 - **NPV and IRR/hurdle rates are the most widely used methods**, each used by roughly 70–85% of large firms. Scenario analysis comes next.

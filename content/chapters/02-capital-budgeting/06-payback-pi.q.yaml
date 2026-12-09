@@ -63,10 +63,10 @@
     The discount rate is 10%. Which statement is correct?
   choices:
     - 'Payback accepts L and rejects S, as does NPV'
-    - 'Payback accepts S (2 years) and rejects L (4 years), but S has NPV −16.5 and L has NPV +141.5'
-    - 'Both rules accept both projects'
     - 'Payback accepts S, and S also has the higher NPV'
-  answer: 1
+    - 'Both rules accept both projects'
+    - 'Payback accepts S (2 years) and rejects L (4 years), but S has NPV −16.5 and L has NPV +141.5'
+  answer: 3
   solution: |
     S: cumulative −80, +10, so it pays back in 2 years and is accepted. L: cumulative −200 until year 4, so payback is 4
     years and it is rejected.
@@ -148,11 +148,11 @@
       difficulty: 2
       prompt: 'Which project should the firm choose?'
       choices:
-        - 'A, because its PI is higher'
         - 'B, because its NPV is higher (818 vs 400), and the incremental investment has PI > 1'
+        - 'A, because its PI is higher'
         - 'Either: both have PI > 1'
         - 'Neither, because their PIs disagree with their IRRs'
-      answer: 1
+      answer: 0
       solution: |
         With mutually exclusive projects, maximize NPV: B. PI favours A because it divides by the investment, which
         ignores scale (L3 s.42). The incremental check (PI 1.105 > 1) confirms B.
