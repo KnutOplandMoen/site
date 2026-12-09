@@ -12,18 +12,24 @@
   tags: [annuity]
 
 - id: npv-annuities-02
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     You deposit $5,000 at the end of each year for 30 years into an account earning 7%. How much is in the account
-    right after the last deposit? (in $, 2 decimals)
-  answer: 472303.93
-  unit: '$'
-  tol: '0.1%'
+    right after the last deposit?
+  choices:
+    - '$472,303.93'
+    - '$505,365.21'
+    - '$150,000.00'
+    - '$62,045.21'
+  answer: 0
   solution: |
     FV of an annuity at the date of the last payment:
     \[ \FV_{30} = 5{,}000 \times \frac{1.07^{30} - 1}{0.07} = 5{,}000 \times 94.4608 = \$472{,}303.93. \]
     You deposited only $150,000. The rest is compound interest.
+    - $505,365.21 is the balance one year **after** the last deposit (or with deposits at the start of each year).
+    - $150,000.00 ignores interest.
+    - $62,045.21 is the present value of the deposits, a value at \(t = 0\), not at \(t = 30\).
   tags: [annuity, fv]
 
 - id: npv-annuities-03

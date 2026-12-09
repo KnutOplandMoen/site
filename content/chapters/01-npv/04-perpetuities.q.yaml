@@ -140,6 +140,7 @@
   solution: |
     \(80 = 4/(r - 0.04) \Rightarrow r = 4/80 + 0.04 = 5\% + 4\% = 9\%\). The expected return is the "dividend yield" plus
     growth. This decomposition reappears in [Stocks](/ch/stocks/dividend-discount/).
+
     Distractors: "5%" forgets the growth, "1%" subtracts it, and "9.2%" grows the dividend once too often (\(4.16/80 + 4\%\)).
   tags: [growing-perpetuity, implied-rate]
 

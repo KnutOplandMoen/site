@@ -151,6 +151,30 @@ Ask for at least **$1.12 million**. Check: \(0.25 \times 4.2124 \times 1.06 = 1.
 Apply the formula as if \(t = k\) were "today". It gives the value **at \(t = k\)**. Then discount that single number back
 \(k\) periods: \(\PV_0 = V_k/(1+r)^k\).
 
+:::: example The "scholarship" that is really a loan (PSet 1 P3)
+A foundation pays a student $20,000 a year for four years, at \(t = 1, 2, 3, 4\). The student repays the $80,000
+without interest, in 10 equal installments of $8,000 "starting one year after the expiration" of the scholarship.
+\(r = 6\%\). What is the NPV of this scholarship to the foundation?
+
+::: solution
+**Outflows** (an ordinary annuity): \(20{,}000 \times \frac{1}{0.06}\left(1 - 1.06^{-4}\right) = 20{,}000 \times 3.4651 = \$69{,}302\).
+
+**Inflows** (a deferred annuity). Read "expiration" as the date of the last scholarship payment, \(t = 4\). The
+repayments then run from \(t = 5\) to \(t = 14\). The formula values them one period before the first one, at
+\(t = 4\): \(8{,}000 \times 7.3601 = \$58{,}881\). Discount four years: \(58{,}881/1.06^4 = \$46{,}639\).
+
+\[ \NPV = -69{,}302 + 46{,}639 = -\$22{,}663. \]
+
+The "interest-free loan" is a gift worth about $22,700 per student. Even though the student repays every dollar, the
+foundation gives up the interest it could have earned.
+
+**State your timing assumption.** The wording admits a second reading: if the scholarship is taken to expire one year
+after the last payment (\(t = 5\)), the repayments run from \(t = 6\) to \(t = 15\), are worth \(58{,}881/1.06^5 = \$43{,}999\)
+today, and the NPV is −$25,303. On an exam, write the timeline you assume. A consistent answer under a clearly stated
+reading earns the points.
+:::
+::::
+
 :::: example MBA or engineering? (style of Spring 2025 Q3, 25 points)
 Taylor (26) can work as an engineer: $100,000 at \(t = 1\), growing 4% a year until retirement at \(t = 40\). Or she can
 do a 2-year MBA: tuition of $80,000 at \(t = 1\) and \(t = 2\), then a salary of $200,000 at \(t = 3\), growing 5% a year
@@ -190,8 +214,8 @@ has priced the two options to break even at roughly 5%.
 ## Try it: annuity explorer
 
 Set the payment, rate, growth and the date of the first payment (0 = annuity due, 1 = ordinary, more than 1 =
-deferred). The bars show each payment (light) and its present value (dark). Check the formula's rule: it values the
-stream at the dashed line, one period before the first payment.
+deferred). Each wide, translucent bar is a payment, and the narrow solid bar inside it is that payment's present value.
+Check the formula's rule: it values the stream at the dashed line, one period before the first payment.
 
 <div data-widget="npv-annuity" data-title="Annuity and growing-annuity explorer"></div>
 
@@ -221,5 +245,6 @@ date, (4) the decision sentence. Always draw the timeline first.
 - The formulas value the stream **one period before the first payment**. Annuity due: \(\times(1+r)\). Deferred: discount
   from \(t = k\).
 - Unknown payment: \(A = \PV \cdot r/(1 - (1+r)^{-T})\). Savings target: equate PVs (or FVs) of target and deposits.
-- Lecture anchors: car deal $31,035 (take B), retirement $6,473, lease $1.116M, lottery first payment $4.86M (breakeven ≈ 5%).
+- Lecture anchors: car deal $31,035 (take B), retirement $6,473, lease $1.116M, scholarship NPV −$22,663, lottery first
+  payment $4.86M (breakeven ≈ 5%).
 :::

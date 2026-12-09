@@ -59,18 +59,25 @@
   tags: [mortgage, balance]
 
 - id: npv-mortgages-05
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     Same mortgage ($720,000, 5.5% APR, 30 years, payment $4,088.08). How much **interest** do you pay in total over the
-    30 years if you never prepay? (in $, rounded to the nearest dollar)
-  answer: 751709
-  unit: '$'
-  tol: '0.1%'
+    30 years if you never prepay?
+  choices:
+    - '$751,709'
+    - '$1,471,709'
+    - '$1,188,000'
+    - '$0, because the PV of the payments equals the loan'
+  answer: 0
   solution: |
     Total payments \(= 360 \times 4{,}088.08 = \$1{,}471{,}709\). Subtracting the principal of $720,000 leaves **$751,709** of
     interest, more than the amount borrowed. (Undiscounted, so it is not a measure of cost in PV terms: at the loan
     rate, the PV of all payments is exactly $720,000.)
+
+    Distractors: $1,471,709 is the total of all payments, principal included. $1,188,000 is simple interest on the
+    original balance (\(5.5\% \times 720{,}000 \times 30\)), which ignores that the balance falls. "$0" confuses the
+    PV statement (true) with the dollars of interest actually paid.
   tags: [mortgage]
 
 - id: npv-mortgages-06
@@ -117,17 +124,24 @@
   tags: [mortgage, balance]
 
 - id: npv-mortgages-09
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     Instead of 30 years, you take the $720,000 loan at 5.5% APR (monthly) over **15 years**. What is the monthly
-    payment? (in $, 2 decimals)
-  answer: 5883
-  unit: '$'
-  tol: '0.1%'
+    payment? (The 30-year payment is $4,088.08.)
+  choices:
+    - '$5,883.00'
+    - '$8,176.16'
+    - '$4,000.00'
+    - '$4,088.08'
+  answer: 0
   solution: |
     \(T = 180\): \(A = 720{,}000 \times 0.0045833/(1 - 1.0045833^{-180}) = \$5{,}883.00\). That is 44% higher than the 30-year
     payment ($4,088.08), but total interest falls from $751,709 to \(180 \times 5{,}883.00 - 720{,}000 = \$338{,}940\).
+    - $8,176.16 doubles the 30-year payment. Halving the term does not double the payment, because much of the
+      30-year payment is interest, and the shorter loan carries less of it.
+    - $4,000.00 is \(720{,}000/180\), principal only, with no interest.
+    - The payment must change with the term: \(4{,}088.08\) over 180 months repays only $497,000 or so in PV.
   tags: [mortgage, payment]
 
 - id: npv-mortgages-10
