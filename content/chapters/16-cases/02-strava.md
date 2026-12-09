@@ -26,7 +26,9 @@ this into four questions:
 | 3 | Sigma gets Series A **preferred** with a 4% (of $4.595M) non-cumulative dividend. Is that worth more or less than 39.19% of common? Quantify (a perpetuity or annuity is fine as a first pass). | Valuing a dividend stream; preferred vs common |
 | 4 | Which other terms matter, and would another vehicle (e.g., debt) be better? | Term-sheet provisions; financing alternatives |
 
-Given assumptions: **WACC = 16%** per year; **risk-free rate = 2%**.
+Given assumptions: **WACC = 16%** per year; **risk-free rate = 2%**. The core questions use only the 16%. The 2% is
+a lower bound for discounting: it would only matter for a cash flow that is close to certain (for example, a
+dividend or a preference payoff that you treat as safe), and it reminds you how large the risk premium in 16% is.
 
 ## Which course tools the case uses
 
@@ -96,6 +98,8 @@ about **53%** of the company after the round, not 60.8%.
 
 <div data-q="cases-strava-01"></div>
 
+<div data-q="cases-strava-20"></div>
+
 ## Step 2: DCF of the founders' projections (Q1)
 
 **Conventions (state them in a write-up).** Value as of the end of 2010; the 2011 FCF arrives at \(t=1\); WACC = 16%;
@@ -113,7 +117,9 @@ post-financing cash, and the value of a 39.19% stake.
 **Terminal value (naive):** \(TV_{2015} = 32.250 \times 1.04/(0.16-0.04) = \$279.5\)M, with PV
 \(279.5/1.16^5 = 279.5/2.1003 = \$133.1\)M.
 
-**Enterprise value:** \(26.27 + 133.08 = \$159.35\)M. **Cash after financing:** \(1.71 + 3.425 = \$5.13\)M.
+**Enterprise value:** \(26.27 + 133.08 = \$159.35\)M. **Cash after financing:** \(1.71 + 3.425 = \$5.13\)M. (The
+projected balance sheet still carries the founders' \$1.17M of loans, but they convert into Series A shares in the
+round, so there is no debt to subtract.)
 **Equity:** \(\$164.5\)M. **Sigma's 39.19%:** \(0.3919 \times 164.48 = \$64.5\)M, against a price of \$4.595M.
 
 Taken at face value, the projections say Sigma buys a stake worth about **14 times** what it pays. Equivalently, the
@@ -207,6 +213,19 @@ preference and its as-converted 39.19%. This is downside protection, an option-l
 Conversion becomes better than the preference exactly when \(0.3919\,V > 4.595\), i.e. above \(V = \$11.72\)M, the
 post-money valuation. In bad outcomes, preferred gets much more than common. In good outcomes, it converts and is
 just like common.
+
+::: note The other reading: participation up to 2×
+Read literally, the charter gives Sigma its \$4.595M back **and then** a share of the rest as if converted, until its
+total reaches 2× the original price (\(2P = \$9.19\)M). With \(P = 4.595\) and \(\alpha = 0.3919\), preferred then gets
+\(\min\{P + \alpha (V - P),\ 2P\}\), or converts if \(\alpha V\) is larger, i.e. when \(V > 2P/\alpha \approx \$23.4\)M.
+In an \$8M sale it receives \(4.595 + 0.3919 \times 3.405 = \$5.93\)M instead of \$4.595M. The cap binds from
+\(V = P + P/\alpha \approx \$16.3\)M, so between \$16.3M and \$23.4M Sigma gets a flat \$9.19M. This reading is
+**more** valuable to Sigma than the non-participating one in every sale between \$4.6M and \$23.4M. Either reading is
+acceptable in a write-up if you state it. The direction of the answer to Q3 does not change: preferred is worth more
+than common.
+:::
+
+<div data-q="cases-strava-22"></div>
 
 **Answer to Q3:** the preferred is worth **more** than 39.19% of common: roughly 39.19% of equity, plus up to about
 \$0.6–1.1M for the dividend, plus the value of the downside protection. The protection matters most in exactly the

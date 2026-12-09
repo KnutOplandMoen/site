@@ -29,7 +29,7 @@ W.register('risk-management-fire', (el, W) => {
     holder.innerHTML = '';
     narrow = el.clientWidth > 0 && el.clientWidth < 560;
     const top = Math.max(5, Math.ceil((Math.max(V, R) * 1.12) / 5) * 5);
-    const ch = W.chart(holder, { x: [0, 3], y: [0, top], w: narrow ? 400 : 640, h: narrow ? 340 : 310, xticks: [], ylabel: 'Shareholders’ value ($M)',
+    const ch = W.chart(holder, { x: [0, 3], y: [0, top], w: narrow ? 400 : 640, h: narrow ? 340 : 310, xticks: [], ylabel: narrow ? '' : 'Shareholders’ value ($M)',
       yfmt: (v) => '$' + v.toFixed(0) + 'M', m: { b: narrow ? 86 : 72 } });
     const g = ch.layer();
     const groups = [
@@ -58,12 +58,12 @@ W.register('risk-management-fire', (el, W) => {
     });
     // legend
     const ly = ch.h - 6;
-    ch.add('rect', { parent: g, x: ch.sx(narrow ? 0.15 : 0.35), y: ly - 9, width: 10, height: 10, class: 'f3' });
-    ch.add('text', { parent: g, x: ch.sx(narrow ? 0.15 : 0.35) + 14, y: ly }, 'No fire (' + W.pct(1 - p, 0) + ')');
-    ch.add('rect', { parent: g, x: ch.sx(narrow ? 1.17 : 1.25), y: ly - 9, width: 10, height: 10, class: 'f4' });
-    ch.add('text', { parent: g, x: ch.sx(narrow ? 1.17 : 1.25) + 14, y: ly }, 'Fire (' + W.pct(p, 0) + ')');
-    ch.add('line', { parent: g, x1: ch.sx(narrow ? 2.0 : 2.05), x2: ch.sx(narrow ? 2.0 : 2.05) + 22, y1: ly - 4, y2: ly - 4, class: 's1', 'stroke-dasharray': '6 4' });
-    ch.add('text', { parent: g, x: ch.sx(narrow ? 2.0 : 2.05) + 26, y: ly }, 'Expected value');
+    ch.add('rect', { parent: g, x: ch.sx(narrow ? 0.05 : 0.35), y: ly - 9, width: 10, height: 10, class: 'f3' });
+    ch.add('text', { parent: g, x: ch.sx(narrow ? 0.05 : 0.35) + 14, y: ly }, 'No fire (' + W.pct(1 - p, 0) + ')');
+    ch.add('rect', { parent: g, x: ch.sx(narrow ? 1.07 : 1.25), y: ly - 9, width: 10, height: 10, class: 'f4' });
+    ch.add('text', { parent: g, x: ch.sx(narrow ? 1.07 : 1.25) + 14, y: ly }, 'Fire (' + W.pct(p, 0) + ')');
+    ch.add('line', { parent: g, x1: ch.sx(narrow ? 1.9 : 2.05), x2: ch.sx(narrow ? 1.9 : 2.05) + 22, y1: ly - 4, y2: ly - 4, class: 's1', 'stroke-dasharray': '6 4' });
+    ch.add('text', { parent: g, x: ch.sx(narrow ? 1.9 : 2.05) + 26, y: ly }, 'Expected value');
 
     out.set([
       ['Fair premium p×R', f1(fair)],

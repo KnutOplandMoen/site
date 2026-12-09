@@ -327,7 +327,7 @@ questions:
         solution: |
           The amounts and the rate must be in the same units. His $80,000 is in today's dollars, but 7% is a nominal
           rate. A flat $80,000 nominal would be worth only \(80{,}000/1.025^{60} \approx \$18{,}200\) of today's money by
-          the last withdrawal. Choice 3 gets the real valuation right ($1.2M) but forgets that it is measured in
+          the last withdrawal. The "discount at 4.39%, need about $1.2 million" answer gets the real valuation right but forgets that it is measured in
           **today's** dollars; the account balance at \(t = 35\) is in nominal dollars, so it must be multiplied by
           \(1.025^{35}\). The growth rate of her deposits is irrelevant to this mistake.
         tags: [real-nominal]

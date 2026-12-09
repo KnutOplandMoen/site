@@ -44,17 +44,21 @@
   tags: [terminal-value, negative-growth, buffett]
 
 - id: cases-buffett-04
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     At a target D/V of 20%, the newspaper subsidiary would be rated AA (10-year yield 2.66%). Its cost of equity at
-    this leverage is 13.2%, and the tax rate is 35%. What is its WACC, in percent?
-  answer: 10.906
-  unit: '%'
-  tol: 0.01
+    this leverage is 13.2%, and the tax rate is 35%. What is its WACC?
+  choices:
+    - '11.09%'
+    - '10.91%'
+    - '10.56%'
+    - '4.02%'
+  answer: 1
   solution: |
     \[ WACC = 0.2 \times (1-0.35) \times 2.66\% + 0.8 \times 13.2\% = 0.346\% + 10.560\% = 10.906\%. \]
-    Forgetting the tax shield gives \(0.532\% + 10.56\% = 11.09\%\).
+    Forgetting the tax shield gives \(0.532\% + 10.56\% = 11.09\%\). Leaving out the debt term gives 10.56%.
+    Swapping the weights (80% debt, 20% equity) gives 4.02%.
   tags: [wacc, buffett]
 
 - id: cases-buffett-05

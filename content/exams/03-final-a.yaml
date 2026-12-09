@@ -408,9 +408,9 @@ questions:
           At 7%: \(4.0/(0.07 - 0.02) - 50 = 80 - 50 = +\$30\)M, far above the correct +$5.71M. The discount rate must reflect
           the risk of the **project's** cash flows, not of the firm doing the investing (L20 s.20, s.32). Using a low
           company-wide WACC for a riskier project overstates its value; here the decision happens to be the same, but the
-          value is off by $24M, and a less attractive venture would be wrongly accepted. (Choice 1 is the classic mistake;
-          choice 2 has the wrong sign; MM says the WACC does not depend on **leverage** without taxes, not that it is the
-          same for all assets.)
+          value is off by $24M, and a less attractive venture would be wrongly accepted. ("Northwind's own investors are
+          financing it" is the classic mistake; the −$20M answer has the wrong sign; MM says the WACC does not depend on
+          **leverage** without taxes, not that it is the same for all assets.)
         tags: [capm, levering-beta, wacc, cost-of-capital]
 
   # ------------------------------------------------------------------ Q5 Portfolios (16)
@@ -516,9 +516,10 @@ questions:
         answer: 1
         solution: |
           The quoted forward ($83.00) is **too expensive** relative to the replicating "homemade forward" ($81.98), so
-          sell the forward and buy the cheap synthetic: borrow and buy the stock (cash-and-carry). Choice 1 is the
-          strategy for an underpriced forward (it loses money here). Choice 3 earns the same payoff but requires $8,000 of
-          capital, so it is not an arbitrage (zero investment). Choice 4 doubles the long exposure instead of hedging it.
+          sell the forward and buy the cheap synthetic: borrow and buy the stock (cash-and-carry). Buying the forward,
+          shorting the shares and lending is the strategy for an *underpriced* forward (it loses money here). Selling the
+          forward and buying the shares with your own $8,000 earns the same payoff but requires capital, so it is not an
+          arbitrage (zero investment). Buying the forward *and* the shares doubles the long exposure instead of hedging it.
       - type: numeric
         points: 4
         difficulty: 2

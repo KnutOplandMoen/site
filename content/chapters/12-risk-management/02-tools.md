@@ -47,7 +47,7 @@ L16 s.17 splits the toolbox in two.
 |---|---|---|
 | Idea | Arrange the firm's assets and operations to **reduce exposure to undesirable risks** | Take an offsetting position with **derivative securities** |
 | Examples | FX risk: **match revenues and costs** (Toyota builds cars for the US market in Indiana). Supply-chain risk: **vertically integrate** (Bridgestone buys an Indonesian rubber producer) | **Lock** or **insure** commodity prices, stock prices, exchange rates, interest rates… |
-| On the slide | Reduce exposure to undesirable risks | **Highly customizable**: can be designed to fit a specific need |
+| Strength named on the slide | (none listed) | **Highly customizable**: can be designed to fit a specific need |
 | Practical pros *(intuition)* | Works even where no derivative market exists; removes the exposure at its source | Quick to put on and take off |
 | Practical cons *(intuition)* | Slow, costly and hard to reverse (you can't move a factory every quarter); may sacrifice efficiency | Needs a market or a counterparty for the underlying; contracts expire and must be rolled |
 

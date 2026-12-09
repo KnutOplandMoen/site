@@ -38,7 +38,8 @@ terms" (L6 s.15).
 
 Picture the PV of each cash flow as a weight placed on a ruler at its date \(t\). Duration is the point where the
 ruler **balances**. The widget below shows this. Move the coupon up and the early weights get heavier, so the balance
-point slides left.
+point slides left. (It starts with a 5-year 6% bond at a 4% yield. Work through the lecture example below by hand
+first, then set the widget to 3.5%, 8 years and 3% to check your table.)
 
 <div data-widget="bond-risk-duration-table" data-title="Duration calculator: PV-weighted cash flows and their balance point"></div>
 
@@ -141,7 +142,8 @@ Two lessons from the table:
   $53.
 
 Explore it below: increase the size of \(\Delta y\) and watch the gap between the blue dot (exact) and the gold dot
-(MD estimate) grow.
+(MD estimate) grow. Like the table, the widget uses MD rounded to two decimals (6.92 here), so at its default settings
+(3% → 4%) it reproduces the table's 96.35.
 
 <div data-widget="bond-risk-price-yield" data-title="Price–yield curve and the modified-duration tangent"></div>
 
@@ -173,7 +175,9 @@ predicts.
 
 ## Duration facts (L6 s.26, L8 s.37)
 
-These come up constantly in True/False questions. Each follows from the definition, so learn the reason too.
+These come up constantly in True/False questions. Each follows from the definition, so learn the reason too. All but
+one are stated on the slides; the row marked *derived* is not on the slides but follows directly from the definition
+of \(D\).
 
 | Fact | Why |
 |---|---|
@@ -181,7 +185,7 @@ These come up constantly in True/False questions. Each follows from the definiti
 | **Coupon bond: \(D\) < maturity.** | Some weight sits on earlier coupon dates. |
 | **Higher coupon ⇒ lower \(D\)** (same maturity and yield). | Bigger coupons shift PV weight toward early dates. So a higher-coupon bond has **less** interest-rate risk. |
 | **Longer maturity ⇒ higher \(D\)** (generally). | Cash flows further out. |
-| **Higher yield ⇒ lower \(D\).** | Discounting shrinks distant cash flows more, so weights shift to early dates. |
+| **Higher yield ⇒ lower \(D\)** (coupon bonds; *derived* from the definition, not on the slides). | Discounting shrinks distant cash flows more, so weights shift to early dates. A zero keeps \(D = T\) at any yield. |
 | **Perpetuity: \(D = (1+y)/y\).** | Finite despite infinite maturity: far-off payments have tiny PV. At 5%, \(D = 21\) years. |
 | **Portfolio: value-weighted average.** | See formula below. |
 
@@ -243,6 +247,7 @@ is the same.)
 - \(D = \frac{1}{P}\sum_t t\,\frac{CF_t}{(1+y)^t}\): the PV-weighted average time to the cash flows, in years.
 - \(MD = D/(1+y)\) and \(\Delta P/P \approx -MD\,\Delta y\); multiply by \(P\) for the dollar change.
 - The approximation works for small, parallel shifts. For big moves the true price lies above the MD line.
-- ZCB: \(D = T\). Coupon bond: \(D < T\). Higher coupon or higher yield gives lower \(D\). Perpetuity: \((1+y)/y\).
+- ZCB: \(D = T\). Coupon bond: \(D < T\). Higher coupon gives lower \(D\) (and, derived from the definition, so does a
+  higher yield for a coupon bond). Perpetuity: \((1+y)/y\).
 - Portfolio duration is the market-value-weighted average of the components' durations.
 :::

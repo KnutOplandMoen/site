@@ -57,8 +57,10 @@ W.register('bond-risk-duration-table', (el, W) => {
       `<tr><th colspan="5" style="text-align:left">D = ${S.toFixed(2)} / ${P.toFixed(2)} = ${D.toFixed(3)} years; MD = D / (1 + y) = ${D.toFixed(3)} / ${(1 + y).toFixed(3)} = ${MD.toFixed(3)}</th></tr></tfoot></table>`;
   };
 
-  const cpn = W.slider(c, { label: 'Coupon rate', min: 0, max: 0.12, step: 0.005, value: 0.035, fmt: (v) => W.pct(v, 1), onChange: draw });
-  const mat = W.slider(c, { label: 'Maturity (years)', min: 1, max: 20, step: 1, value: 8, fmt: (v) => v.toFixed(0), onChange: draw });
-  const ytm = W.slider(c, { label: 'Yield to maturity', min: 0.005, max: 0.12, step: 0.005, value: 0.03, fmt: (v) => W.pct(v, 1), onChange: draw });
+  // Defaults deliberately differ from the lecture example (3.5%, 8 years, 3%) that follows the widget in the lesson,
+  // so students compute that table by hand before checking it here.
+  const cpn = W.slider(c, { label: 'Coupon rate', min: 0, max: 0.12, step: 0.005, value: 0.06, fmt: (v) => W.pct(v, 1), onChange: draw });
+  const mat = W.slider(c, { label: 'Maturity (years)', min: 1, max: 20, step: 1, value: 5, fmt: (v) => v.toFixed(0), onChange: draw });
+  const ytm = W.slider(c, { label: 'Yield to maturity', min: 0.005, max: 0.12, step: 0.005, value: 0.04, fmt: (v) => W.pct(v, 1), onChange: draw });
   draw();
 });

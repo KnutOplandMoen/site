@@ -15,7 +15,9 @@ W.register('bond-risk-price-yield', (el, W) => {
   const draw = () => {
     const cr = cpn.get(), T = mat.get(), y0 = ytm.get(), dy = shock.get();
     const cf = cfs(cr, T);
-    const P0 = price(cf, y0), D = duration(cf, y0), MD = D / (1 + y0);
+    // MD is rounded to 2 decimals (as in the lesson's table, e.g. 6.92 for the L6 s.18–21 bond) so that the
+    // widget's MD estimates match the hand calculation.
+    const P0 = price(cf, y0), D = duration(cf, y0), MD = Math.round((D / (1 + y0)) * 100) / 100;
     const y1 = y0 + dy, P1 = price(cf, y1), Pa = P0 * (1 - MD * dy);
     const xmax = 0.14;
     const ymax = Math.max(120, Math.ceil(price(cf, 0) / 20) * 20);
@@ -61,7 +63,7 @@ W.register('bond-risk-price-yield', (el, W) => {
     note.textContent =
       'Green dot = today. Large blue dot = exact price after the shift; small gold dot = the MD (straight-line) estimate. ' +
       'The exact curve bends above the tangent, so the MD estimate is always a bit too low; the gap (' +
-      W.num(P1 - Pa, 2) + ') grows with the size of the shift.';
+      W.num(P1 - Pa, 2) + ') grows with the size of the shift. The MD estimate uses MD rounded to two decimals, as in the lesson table.';
   };
 
   const cpn = W.slider(c, { label: 'Coupon rate', min: 0, max: 0.1, step: 0.005, value: 0.035, fmt: (v) => W.pct(v, 1), onChange: draw });

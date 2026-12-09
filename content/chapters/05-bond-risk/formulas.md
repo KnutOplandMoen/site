@@ -14,7 +14,7 @@
 | Modified duration | \(MD = \dfrac{D}{1+y}\) | % price change per 1.00 change in \(y\) |
 | Price change | \(\dfrac{\Delta P}{P} \approx -MD\,\Delta y\); \(\Delta P \approx -MD\,\Delta y\,P\) | Small, **parallel** shifts; \(\Delta y\) in decimals |
 | Zero-coupon bond | \(D = T\) | |
-| Coupon bond | \(D < T\); higher coupon ⇒ lower \(D\); higher \(y\) ⇒ lower \(D\) | Longer maturity ⇒ (generally) higher \(D\) |
+| Coupon bond | \(D < T\); higher coupon ⇒ lower \(D\) | Longer maturity ⇒ (generally) higher \(D\). Derived (not on the slides): higher \(y\) ⇒ lower \(D\) |
 | Perpetuity | \(D = \dfrac{1+y}{y}\) | e.g. 21 years at 5% |
 | Portfolio | \(D_{A+B} = \dfrac{B_A}{B_A+B_B}D_A + \dfrac{B_B}{B_A+B_B}D_B\) | Market-value weights |
 
@@ -38,7 +38,7 @@ true price lies **above** the MD line, so the approximation is poor for large \(
 |---|---|---|
 | Inflation | \(i = \dfrac{CPI_{t+1}}{CPI_t} - 1\) | |
 | Real return | \(1 + r_{real} = \dfrac{1+r_{nom}}{1+i}\); \(r_{real} \approx r_{nom} - i\) | Approximation only for small \(i\) |
-| TIPS principal | \(\text{Principal}_t = \text{Principal}_0 \times \dfrac{CPI_t}{CPI_0}\) | Risk-free in real terms |
+| TIPS | Principal and coupons indexed to the CPI | Risk-free in real terms; TIPS yield is a real yield |
 | Breakeven inflation | \(\approx y_{nominal} - y_{TIPS}\) (same maturity) | Expect inflation above it ⇒ buy TIPS, sell nominals |
 
 ### Default risk (L6 s.44–47)
