@@ -39,7 +39,7 @@ The most important rule in this section is to **match the numerator and the deno
 | Numerator | Value of **equity** (market cap) | **EV** = value of the whole business (debt + equity, net of excess cash) |
 | Logic | Equity is paid out of residual income, so scale by earnings **after** interest | EV is the value **before** debt holders are paid, so scale by earnings **before** interest |
 | Examples | **Price / Earnings (P/E)** = Equity value / Net income | **EV/EBIT, EV/EBITDA, EV/FCF**, EV/Sales |
-| Note | "Critical when firms have different leverage ratios" (L7 s.58) | Not affected by how the business is financed |
+| Note | Matching after-interest earnings to equity is critical when firms have different leverage (L7 s.58). Even matched P/Es differ with leverage, so prefer EV multiples across differently levered comps. | Not affected by how the business is financed, so the cleaner choice when leverage differs |
 
 Recall the bridge between the two (from the stock-valuation chapter):
 \[ \text{Equity value} = \text{EV} + \text{non-operating assets (excess cash)} - \text{Debt} \]
@@ -113,6 +113,11 @@ Average P/E = 18×. Equity value ≈ 18 × 4 = **$72M**. Net income is an after-
 ::::
 
 <div data-q="startups-multiples-04"></div>
+
+When the comparables' leverage differs a lot, their P/Es mostly measure leverage rather than the business. The next
+problem shows how to handle such a set.
+
+<div data-q="startups-multiples-20"></div>
 
 ## What drives P/E? Evidence by industry
 

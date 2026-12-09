@@ -231,9 +231,9 @@
       unit: 'x'
       tol: 0.01
       solution: |
-        Interest = (5% 	imes 200 = $10	ext{M}), so B's net income = (40 - 10 = $30	ext{M}) (no taxes).
-        [ P/E_B = rac{300}{30} = 10	imes ]
-        Firm A: net income = EBIT = $40M and equity = $500M, so (P/E_A = 500/40 = 12.5	imes).
+        Interest = \(5\% \times 200 = \$10\text{M}\), so B's net income = \(40 - 10 = \$30\text{M}\) (no taxes).
+        \[ P/E_B = \frac{300}{30} = 10\times \]
+        Firm A: net income = EBIT = $40M and equity = $500M, so \(P/E_A = 500/40 = 12.5\times\).
     - type: open
       difficulty: 3
       prompt: 'The two businesses are identical, and P/E correctly matches equity value with after-interest earnings. Explain why A''s P/E (12.5×) and B''s (10×) still differ, and what this implies for choosing a multiple when comparables have different leverage.'
@@ -352,3 +352,133 @@
     its value.
   source: 'L7 s.59–60'
   tags: [comparables, pe-drivers]
+
+- id: startups-multiples-20
+  type: group
+  difficulty: 3
+  prompt: |
+    **Comparables with different leverage.** You are valuing **Fenwick Tools**: EBITDA **$40M**, net income **$14M**, debt **$150M**, excess cash **$10M**, **20M shares**. Three comparables in the same industry:
+
+    | Comparable | EV/EBITDA | P/E | Debt / EV |
+    |---|---:|---:|---:|
+    | C1 | 8× | 10× | 50% |
+    | C2 | 9× | 14× | 30% |
+    | C3 | 10× | 20× | 0% |
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which multiple should you base the valuation on?'
+      choices:
+        - The median P/E, because Fenwick's net income is known
+        - The median EV/EBITDA, because the comparables' leverage differs widely
+        - The median equity value / EBITDA, because it combines both pieces of information
+        - The average of the P/E and EV/EBITDA valuations, to diversify the estimate
+      answer: 1
+      solution: |
+        The P/Es range from 10× to 20× mostly because of **leverage**: the more debt, the riskier the equity and the
+        lower the P/E. EV/EBITDA looks through the financing (8–10×). Use the EV multiple, then bridge to equity
+        (L7 s.58). Equity value/EBITDA mixes claimholders. Averaging in a leverage-distorted P/E does not fix the
+        distortion.
+    - type: numeric
+      difficulty: 1
+      prompt: 'Using the median EV/EBITDA, what is Fenwick''s enterprise value, in $ millions?'
+      answer: 360
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Median of (8, 9, 10) = 9×. EV = 9 × 40 = **$360M**.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the estimated value per share, in $?'
+      answer: 11
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Equity = 360 + 10 − 150 = $220M. Per share = 220 / 20M = **$11.00**.
+        (The median P/E would give 14 × 14 / 20 = $9.80, a different answer driven by the comps' leverage.)
+    - type: open
+      difficulty: 3
+      prompt: 'Explain why the three P/E ratios are so far apart even though the EV/EBITDA multiples are close, and why applying the median P/E (14×) to Fenwick is unreliable.'
+      solution: |
+        A strong answer:
+        - The businesses are valued similarly (EV/EBITDA 8–10×). The **equity** of a highly levered firm (C1) is a
+          small, risky residual claim. Investors demand a higher return on it, so they pay fewer dollars per dollar of
+          after-interest earnings: a low P/E. The unlevered C3 has the safest equity and the highest P/E.
+        - Fenwick's leverage (net debt of 140 on an EV of about 360, roughly 39%) matches none of the comps exactly.
+          The median P/E (C2, 30% debt) therefore carries the wrong risk. The P/E would be a fair comparison only among
+          firms with similar leverage.
+        - EV multiples remove most of this problem because both EV and EBITDA are measured before payments to debt
+          holders (L7 s.58: "we use multiples to adjust for differences in scale (and leverage)").
+    - type: numeric
+      difficulty: 3
+      prompt: 'Fenwick''s shares actually trade at **$13.00**. What EV/EBITDA multiple does the market price imply?'
+      answer: 10
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        Run the bridge backwards: equity = 13 × 20M = $260M. EV = equity + debt − excess cash = 260 + 150 − 10 = $400M.
+        EV/EBITDA = 400 / 40 = **10×**, at the top of the comparables' range. The market is pricing Fenwick like C3,
+        so it must expect more growth or less risk than the median peer.
+  source: 'Original; L7 s.58–59 + EV bridge from L4/L8'
+  tags: [ev-vs-equity, applying-multiples, comparables]
+
+- id: startups-multiples-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A firm earns an ROE of **15%** on reinvested earnings, and its cost of equity is **10%**. What **plowback ratio** \(b\) gives a forward P/E of **20×** in the Gordon model? Answer in percent.
+  answer: 50
+  unit: '%'
+  tol: 0.1
+  solution: |
+    \[ \frac{1-b}{r - b\cdot ROE} = 20 \;\Rightarrow\; 1 - b = 20(0.10 - 0.15b) = 2 - 3b \;\Rightarrow\; 2b = 1 \;\Rightarrow\; b = 50\% \]
+    Check: \(g = 0.5 \times 15\% = 7.5\%\), and \(0.5/(0.10 - 0.075) = 20\times\).
+  source: 'L7 s.70 (Gordon link); L4–L5 growth formulas'
+  tags: [pe-drivers, gordon]
+
+- id: startups-multiples-22
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A target has EBIT of **$30M**, **$100M** of debt at **6%** interest, no excess cash, and pays no taxes. Comparable firms trade at **EV/EBIT = 9×**. Value the target with this multiple. What **P/E** (equity value / net income) does your valuation imply for the target? Answer to two decimals.
+  answer: 7.08
+  unit: 'x'
+  tol: 0.02
+  solution: |
+    EV = 9 × 30 = $270M. Equity = 270 − 100 = $170M. Net income = 30 − 0.06 × 100 = $24M.
+    \[ P/E = \frac{170}{24} = 7.08\times \]
+    This is below the 9× an unlevered version of the same business would have (EV = equity, net income = EBIT).
+    Leverage lowers the P/E of an identical business, which is why P/Es of differently levered comparables cannot be
+    compared directly.
+  source: 'Original; L7 s.58'
+  tags: [ev-vs-equity, applying-multiples]
+
+- id: startups-multiples-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A comparable pays out **50%** of earnings, has a cost of equity of **10%** and expected growth of **6%**. Your target has the same payout and cost of equity but expected growth of only **4%**. If you value the target by applying the comparable's forward P/E, by what percentage do you **overvalue** it relative to its own Gordon-model P/E? Answer in percent.
+  answer: 50
+  unit: '%'
+  tol: 0.1
+  solution: |
+    Comparable: \(0.5/(0.10 - 0.06) = 12.5\times\). Target: \(0.5/(0.10 - 0.04) = 8.33\times\).
+    \[ \frac{12.5}{8.33} - 1 = 50\% \]
+    Two percentage points of growth make a 50% difference in value. Growth is the main driver of P/E differences
+    (L7 s.60), which is why comparables must have similar expected growth (L7 s.59).
+  source: 'Original; L7 s.59–60, s.70'
+  tags: [comparables, pe-drivers, gordon]
+
+- id: startups-multiples-24
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** "Since the payout ratio \(p\) is in the numerator of \(P/E = p/(r-g)\), a firm that cuts its payout ratio always lowers its forward P/E."
+  answer: false
+  solution: |
+    **False.** Cutting the payout raises plowback \(b\) and so growth \(g = b \times ROE\). If \(ROE > r\), the higher
+    growth can more than offset the lower payout. Example with \(ROE = 15\%\), \(r = 10\%\): at \(b = 0.4\),
+    \(P/E = 0.6/(0.10-0.06) = 15\times\); at \(b = 0.6\), \(P/E = 0.4/(0.10-0.09) = 40\times\). Only when
+    \(ROE < r\) does cutting the payout lower the P/E (and with \(ROE = r\) it stays at \(1/r\)).
+  source: 'L7 s.70; stock-valuation chapter (growth and payout)'
+  tags: [pe-drivers, gordon]

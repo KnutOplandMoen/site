@@ -416,3 +416,68 @@
     the early coupons discounted at 3% and 4%, which pulls its YTM down. This is the "coupon effect": same maturity,
     different YTMs, both fairly priced.
   tags: [ytm-vs-spot]
+
+- id: bonds-ytm-19
+  type: group
+  prompt: |
+    The 1-year Treasury spot rate is **4%**. A 2-year Treasury with an **8%** annual coupon and $100 face is quoted at a
+    yield to maturity of **5%**.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the price of the 2-year bond? Dollars, two decimals.'
+      answer: 105.58
+      unit: '$'
+      tol: 0.02
+      solution: |
+        Given a YTM, discount **every** cash flow at that one rate:
+        \[ P = \frac{8}{1.05} + \frac{108}{1.05^2} = 7.619 + 97.959 = \$105.58 \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the 2-year spot rate \(r_2\)? Percent, two decimals.'
+      answer: 5.04
+      unit: '%'
+      tol: 0.02
+      solution: |
+        The YTM is only a device for getting the price. To bootstrap, discount the year-1 coupon at the **1-year spot
+        rate** and solve for the year-2 discount factor:
+        \[ 105.578 = \frac{8}{1.04} + 108P_2 \Rightarrow P_2 = \frac{105.578 - 7.692}{108} = 0.906351 \]
+        \[ r_2 = (1/0.906351)^{1/2} - 1 = 5.04\% \]
+        (Same two-step logic as PS2 P2: YTM → price → spot rates.)
+    - type: tf
+      difficulty: 3
+      prompt: '**"A 2-year zero-coupon Treasury must also yield 5%, since it has the same maturity and issuer as this bond."**'
+      answer: false
+      solution: |
+        False. The zero yields the 2-year **spot** rate, 5.04%. The coupon bond's 5% YTM blends the 1-year rate (4%,
+        applied to the $8 coupon) with the 2-year rate (applied to the $108), so it lies between them and slightly
+        below \(r_2\) because the curve slopes up. Same maturity does not mean same YTM: what matters is when the cash
+        arrives (L5 s.25–26).
+  source: 'PS2 P2 (YTM → price → bootstrapped spot rate); L5 s.26'
+  tags: [pricing-ytm, bootstrapping, ytm-vs-spot]
+
+- id: bonds-ytm-20
+  type: multi
+  difficulty: 3
+  prompt: |
+    A default-free bond with a **6%** annual coupon is fairly priced and trades **above** its face value. Which
+    statements **must** be true? Select all that apply.
+  choices:
+    - 'Its yield to maturity is below 6%.'
+    - 'Every spot rate up to its maturity is below 6%.'
+    - 'At least one spot rate up to its maturity is below 6%.'
+    - 'The spot rate for its maturity date is below 6%.'
+    - 'It is overpriced relative to its replicating zero-coupon bonds.'
+  answer: [0, 2]
+  solution: |
+    - **YTM below 6%**: must be true. At a YTM equal to the coupon the price is exactly par; a higher price needs a
+      lower YTM (coupon > YTM ⇔ premium).
+    - **At least one spot rate below 6%**: must be true. If every spot rate were 6% or more, each cash flow would be
+      worth no more than its value at 6%, and the price would be at most par.
+    - **Every spot rate below 6%**, **the maturity spot rate below 6%**: need not be true. Counterexample: a 2-year 6%
+      bond with \(r_1 = 2\%\) and \(r_2 = 6.1\%\) is worth \(6/1.02 + 106/1.061^2 = 5.882 + 94.162 = \$100.04\), a premium,
+      with YTM ≈ 5.98% even though \(r_2 > 6\%\).
+    - **Overpriced**: false. "Fairly priced" means price = replication value. A premium only says the coupon is
+      generous relative to the market's yields.
+  source: 'L5 s.25–26 (YTM as a blend of spot rates); premium/discount logic'
+  tags: [premium-discount, ytm-vs-spot]

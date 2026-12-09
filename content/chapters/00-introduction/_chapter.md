@@ -1,7 +1,7 @@
 ---
 title: 'Introduction: The Principles of Finance'
 short: 'Introduction'
-lectures: 'L1 s.3–4 (recap of 9/9), L8 s.7–8'
+lectures: 'L1 s.3–4 (recap of 9/9), L8 s.7–8, L20 s.6–7'
 bmae: 'Ch. 1'
 instructor: 'Prof. Choukhmane'
 summary: 'What finance is for, who uses it, and the four principles (more > less, today > tomorrow, safe > risky, no arbitrage) behind every valuation in the course.'
@@ -38,8 +38,8 @@ well". That is why this short chapter is worth your time even this late in the s
    choice problems, what it implies, and where it comes back later (NPV, CAPM, bond replication, forwards, options,
    Modigliani–Miller).
 2. [Who uses finance, and for what](/ch/introduction/users-of-finance/) — households, businesses, and financial
-   markets and institutions. How markets crowdsource information and why contracts must align incentives. A map of
-   the whole course from the user's point of view.
+   markets and institutions. How markets crowdsource information and why contracts must align incentives (the
+   course's DARPA red-balloon example). A map of the whole course from the user's point of view.
 
 **How this shows up on the exam.** No past exam tests the principles on their own, but they are the *explanations*
 behind many True/False items. "It depends on the discount rate" (time value), "the riskier project deserves a higher

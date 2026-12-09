@@ -148,14 +148,39 @@ Check: \(D/V = 240/630 = 38\%\). The debt creates $30M of value, all of it taken
 
 <div data-q="capital-structure-tax-shield-05"></div>
 
+### Who gets the tax shield? The share price at a recapitalization
+
+Debt holders lend at a fair market rate, so their claim has zero NPV. The extra value \(PV(\text{ITS})\) therefore goes to the people who own the firm **when the debt policy becomes known**: today's shareholders. In an efficient market the share price jumps at the **announcement**, before a single share is bought back:
+
+\[ P_{\text{announce}} = \frac{V_U + PV(\text{ITS})}{N_0} = \frac{V_L}{N_0}, \]
+
+where \(N_0\) is the number of shares outstanding before the buyback. The buyback is then done at this new, higher price, so the shareholders who sell and those who keep their shares are treated alike.
+
+:::: example Announcing a debt-financed buyback (new numbers)
+Heron Foods is all-equity and worth \(V_U = \$600\)M, with 30 million shares at $20. It announces that it will borrow $200M at \(r_D = 6\%\), keep its debt at a constant fraction of firm value forever (no growth, so about $200M of debt every year), and use the $200M to repurchase shares. The tax rate is 25% and \(r_A = 10\%\). Ignore distress costs. Find the share price at the announcement, the number of shares repurchased, and the shares left.
+
+::: solution
+**Step 1 — value of the tax shields.** \(\text{ITS} = 0.25 \times 6\% \times 200 = \$3\)M per year. With constant \(D/V\), discount at \(r_A\): \(PV(\text{ITS}) = 3/0.10 = \$30\)M.
+
+**Step 2 — price at the announcement.** The firm is now worth \(V_L = 600 + 30 = \$630\)M. No debt has been issued yet, so all of it belongs to the 30M existing shares:
+\[ P = \frac{630}{30} = \$21.00 \quad (\text{up } \$1 = 30/30 \text{ per share}). \]
+
+**Step 3 — the buyback at $21.** The $200M buys \(200/21 = 9.52\)M shares, leaving \(30 - 9.52 = 20.48\)M shares.
+
+**Check.** Equity after the buyback \(= V_L - D = 630 - 200 = \$430\)M, and \(20.48 \times \$21 = \$430\)M. The price stays at $21 after the buyback. The leverage ratio is \(200/630 = 31.7\%\).
+
+A tempting mistake is to buy back the shares at the old $20 (10M shares). That would hand the whole $30M gain to the shareholders who keep their shares and cheat those who sell, so no informed shareholder would sell at $20.
+:::
+::::
+
 ::: intuition How the tax shield enters the WACC
 Valuing tax shields one year at a time is tedious, because you need to forecast every future interest payment. L9 s.36 points to the shortcut used in practice: keep the **unlevered** FCF and lower the **discount rate** instead. That rate is the after-tax WACC of the [next section](../wacc/). Under the course's conventions (constant \(D/V\), and MM II linking \(r_E\), \(r_D\), \(r_A\)), the WACC equals the asset return minus a tax subsidy:
 \[ r_{WACC} = r_A - \tau\, r_D\, \frac{D}{V}. \]
 For a perpetuity, \(FCF/r_{WACC}\) is exactly \(V_U + PV(\text{ITS})\). You will verify this in the Flower Farm case.
 :::
 
-::: note Who benefits from the tax shield?
-The tax shield is a transfer from the government to the firm's investors. Debt holders are paid a fair market rate, so the extra value accrues to the **shareholders** who own the firm when it adopts the debt policy. The shield is only worth something if the firm actually **pays taxes**. In the Buffett case, Media General's CFO expected to pay no cash taxes "for the foreseeable future" because of accumulated losses. For such a firm, the tax argument for debt largely disappears.
+::: note When is the tax shield worth nothing?
+The tax shield is a transfer from the government to the firm's investors, and it accrues to the shareholders (as in the Heron example). But the shield is only worth something if the firm actually **pays taxes**. In the Buffett case, Media General's CFO expected to pay no cash taxes "for the foreseeable future" because of accumulated losses. For such a firm, the tax argument for debt largely disappears.
 :::
 
 ::: pitfall Common mistakes with tax shields
@@ -171,6 +196,7 @@ Typical items:
 - the levered vs unlevered income statement (L9 s.35);
 - "compute the annual tax shield and its PV";
 - reconciling \(V_L = V_U + PV(\text{ITS})\), as in the last step of Flower Farm;
+- the share price when a debt-financed buyback is announced, \(V_L/N_0\), and the share count after the buyback;
 - T/F: "with taxes and no distress costs the optimal capital structure is nearly all debt" (true in the MM-with-taxes model), and "the WACC already includes the tax shield, so do not add it to the cash flows" (true).
 :::
 

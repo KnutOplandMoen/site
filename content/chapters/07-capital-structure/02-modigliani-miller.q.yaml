@@ -145,7 +145,7 @@
     - Passing up good projects because of leverage means **investment depends on financing** (A5). This is the
       underinvestment problem, an agency cost.
 
-    Diversified shareholders are perfectly consistent with MM, so the fourth choice does not break any assumption.
+    Diversified shareholders are perfectly consistent with MM, so that feature does not break any assumption.
     L9 s.32: "if capital structure creates value, it must be by breaking one of these assumptions; MM tells you where to look."
   source: 'L9 s.19, s.32'
   tags: [assumptions, frictions]
@@ -167,8 +167,10 @@
     \(V(L) = 45 + 49 = 94 > V(U) = 92\), so L's claims are overpriced. **Buy the cheap firm U** (+150/+50 next year) and
     **short both of L's claims** (−100/0 and −50/−50). Net payoff next year is 0 in both states, and today you
     collect \(94 - 92 = \$2\)M.
-    - The first choice is the trade for the opposite mispricing: it loses $2M today.
-    - The third leaves you exposed to risk.
+    - "Short U, buy L's equity and bonds" is the trade for the opposite mispricing: it loses $2M today.
+    - Buying U and L's bonds while shorting L's equity pays a riskless 100 in both states, but it costs
+      \(92 + 49 - 45 = \$96\)M today. It needs capital, so it is a (mispriced) riskless investment, not an arbitrage.
+      Shorting L's bonds instead of buying them turns it into the zero-capital trade above.
     - Differences in risk between the *individual* claims do not matter: the bundle of all of L's claims
       replicates U exactly.
   source: 'Like L9 s.22–23'
@@ -478,3 +480,127 @@
     a levered, riskier claim with a higher \(r_E\), but their total wealth is the same. If they want, they can undo the
     leverage themselves by buying the firm's bonds with the dividend (homemade leverage in reverse).
   tags: [mm1, homemade-leverage]
+
+- id: capital-structure-modigliani-miller-24
+  type: group
+  difficulty: 3
+  prompt: |
+    **Undoing a recapitalization at home.** Aster Instruments is all-equity, with 10 million shares at $40 (\(V = \$400\)M).
+    It borrows $120M of risk-free debt and uses it to repurchase shares. MM holds (no taxes, no distress costs, fair
+    prices). Ana owns 200,000 shares (2% of the firm) and does **not** sell any in the buyback.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'After the buyback, what percentage of Aster''s equity does Ana own? Answer in percent, rounded to 2 decimals.'
+      answer: 2.86
+      unit: '%'
+      tol: 0.02
+      solution: |
+        The price stays at $40 (MM I), so the firm buys \(120/40 = 3\)M shares and \(7\)M remain.
+        Ana owns \(0.2/7 = 2.86\%\) of the equity, which is worth \(400 - 120 = 280\): her stake is still worth
+        \(0.2 \times 40 = \$8\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Ana dislikes the new leverage and wants exactly the payoff she had before the recap: 2% of the firm's asset cash
+        flows. She sells some shares and buys Aster's bonds with the proceeds. How many dollars of bonds (in $M) must she
+        end up holding?
+      answer: 2.4
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Owning 2% of **all** of Aster's securities (2% of the debt and 2% of the equity) is the same as owning 2% of the
+        assets. So she needs \(0.02 \times 120 = \$2.4\)M of bonds and \(0.02 \times 280 = \$5.6\)M of shares.
+        She holds $8M of shares, so she sells $2.4M of them (60,000 shares at $40) and buys $2.4M of bonds.
+        Her total is still $8M. This is homemade leverage in reverse: she has undone the firm's recap at no cost.
+    - type: tf
+      difficulty: 2
+      prompt: |
+        **"After rebalancing, Ana's expected return is the asset return \(r_A\), the same as before the recap, even
+        though Aster's cost of equity has risen."**
+      answer: true
+      solution: |
+        True. Her portfolio is 2% of the debt plus 2% of the equity, which is 2% of the assets. Its expected return is
+        \(\frac{D}{V}r_D + \frac{E}{V}r_E = r_A\), unchanged. The higher \(r_E\) (MM II) only compensates for the higher
+        risk of the levered shares, which she has chosen not to bear.
+  source: 'Homemade leverage, L9 s.21–23'
+  tags: [homemade-leverage, recap]
+
+- id: capital-structure-modigliani-miller-25
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A firm's assets have \(r_A = 10\%\). An analyst's spreadsheet shows four possible capital structures, each with a
+    cost of debt and a cost of equity. There are no taxes. Which row is **inconsistent** with MM?
+
+    | \(D/V\) | \(r_D\) | \(r_E\) |
+    |---:|---:|---:|
+    | 20% | 4% | 11.5% |
+    | 50% | 5% | 15.0% |
+    | 60% | 6% | 12.4% |
+    | 75% | 7% | 19.0% |
+  choices:
+    - 'The row with \(D/V = 20\%\)'
+    - 'The row with \(D/V = 50\%\)'
+    - 'The row with \(D/V = 60\%\)'
+    - 'The row with \(D/V = 75\%\)'
+    - 'None: all four rows are consistent with MM'
+  answer: 2
+  solution: |
+    Check each row with MM II, \(r_E = r_A + \frac{D}{E}(r_A - r_D)\), using \(D/E = \frac{D/V}{1 - D/V}\):
+    - 20%: \(D/E = 0.25\), \(10\% + 0.25 \times 6\% = 11.5\%\). Consistent.
+    - 50%: \(D/E = 1\), \(10\% + 1 \times 5\% = 15\%\). Consistent.
+    - 60%: \(D/E = 1.5\), \(10\% + 1.5 \times 4\% = 16\%\), not 12.4%. The 12.4% comes from plugging in
+      \(D/V = 0.6\) instead of \(D/E\). **Inconsistent.**
+    - 75%: \(D/E = 3\), \(10\% + 3 \times 3\% = 19\%\). Consistent.
+
+    A quick cross-check: the weighted average must return \(r_A\). For the 60% row,
+    \(0.6 \times 6\% + 0.4 \times 12.4\% = 8.56\% \ne 10\%\).
+  tags: [mm2, leverage-ratio]
+
+- id: capital-structure-modigliani-miller-26
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"When a firm issues so much debt that the debt becomes risky, its cost of assets \(r_A\) rises, because the debt
+    holders now bear part of the firm's risk."**
+  answer: false
+  solution: |
+    False. \(r_A\) is the required return on the **assets**, and their risk depends on the business, not on how the
+    cash flows are split. Risky debt only moves some of the same risk from shareholders to debt holders: \(r_D\) rises
+    and \(r_E\) rises less steeply than with safe debt, so that \(\frac{D}{V}r_D + \frac{E}{V}r_E\) stays equal to
+    \(r_A\) (ignoring distress costs, which MM assumes away).
+  tags: [mm2, risky-debt]
+
+- id: capital-structure-modigliani-miller-27
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Under MM, shareholders are better off if the firm uses $100M of new debt to buy back shares than if it pays the
+    $100M out as a special dividend, because the share price stays the same after the buyback but falls after the
+    dividend."**
+  answer: false
+  solution: |
+    False. Shareholder wealth is the same either way. After a buyback at a fair price, sellers receive cash worth
+    exactly what they gave up, and holders keep shares at an unchanged price. After a dividend, the share price falls by
+    the dividend per share, but every shareholder receives that amount in cash. In both cases the firm ends up with the
+    same debt, the same equity value and the same higher \(r_E\). Only the price path differs.
+  tags: [mm1, recap]
+
+- id: capital-structure-modigliani-miller-28
+  type: numeric
+  difficulty: 3
+  prompt: |
+    **MM II from homemade leverage.** Shares of an all-equity firm have an expected return of 11%. An investor puts
+    $10,000 of her own money into them and borrows another $10,000 at a risk-free 5%, investing all $20,000 in the
+    shares. What is the expected return on her $10,000? Answer in percent.
+  answer: 17
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Expected payoff next year: \(20{,}000 \times 1.11 - 10{,}000 \times 1.05 = 22{,}200 - 10{,}500 = 11{,}700\).
+    Expected return \(= 11{,}700/10{,}000 - 1 = 17\%\).
+    This is exactly MM II with \(D/E = 1\): \(r_E = 11\% + 1 \times (11\% - 5\%) = 17\%\). A levered firm's shares
+    must offer the same expected return as this homemade levered position with the same risk, which is why MM II holds.
+  source: 'Homemade leverage, L9 s.21–24'
+  tags: [mm2, homemade-leverage]

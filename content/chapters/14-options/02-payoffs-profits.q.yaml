@@ -392,6 +392,6 @@
   solution: |
     The writer keeps the premium \(+P\) and pays \(K - S_T\) to the exercising holder: \(P - (K - S_T)\).
     \(K - S_T - P\) is the **buyer's** profit. \(-P\) is the buyer's profit when the put expires worthless.
-    \(S_T - K - P\) has the signs of the payoff and of the premium wrong.
+    \(S_T - K - P\) has the writer's payoff \(-(K - S_T)\) right but the premium's sign wrong.
   source: 'L17 s.22 (writer = sign flip)'
   tags: [short-put, formulas]

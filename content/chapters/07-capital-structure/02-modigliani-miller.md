@@ -5,7 +5,7 @@ slides: 'L9 s.17–32; L20 s.19'
 minutes: 25
 ---
 ::: motivation
-A firm has a project that costs $90M and has a negative NPV at its 16% cost of capital. An activist investor says: "Load up on cheap debt! We can borrow at 2%, so the project will be positive-NPV" (L9 s.28). Run the numbers naively and the activist seems right: the NPV becomes +$2.1M. Yet nothing about the factory, its customers or its cash flows has changed. Can a financing decision really turn a bad project into a good one? Modigliani and Miller's answer, the foundation of modern corporate finance, is **no**, as long as markets have no frictions. Understanding *why* is the key to every other section of this chapter.
+A firm has a project that costs $90M and has a negative NPV at its 16% cost of capital. An activist investor argues that the firm should load up on cheap debt, which can be raised at about 2%, and that the project might then become positive-NPV (L9 s.28). Run the numbers naively and the activist seems right: the NPV becomes +$2.1M. Yet nothing about the factory, its customers or its cash flows has changed. Can a financing decision really turn a bad project into a good one? Modigliani and Miller's answer, the foundation of modern corporate finance, is **no**, as long as markets have no frictions. Understanding *why* is the key to every other section of this chapter.
 :::
 
 ## The question: can we make the pizza bigger?
@@ -121,6 +121,34 @@ A firm has \(D/V = 20\%\), with debt yielding \(r_D = 5\%\) and equity \(r_E = 1
 ::::
 
 <div data-q="capital-structure-modigliani-miller-03"></div>
+
+### What happens to the share price in a recapitalization?
+
+MM I is about the value of the whole firm. To get to the share price, follow the cash. Two ideas do all the work:
+
+- **The firm's value does not change** (MM I), so after the recap \(E = V - D\).
+- **Securities trade at fair prices.** The market knows the plan, so the buyback is done at the market price. Nobody can buy shares from the others at a bargain.
+
+:::: example Debt-financed buyback vs special dividend (new numbers)
+Kittiwake Software is all-equity, with 20 million shares at $30, so \(V = \$600\)M. There are no taxes and no distress costs. It borrows $150M of debt.
+
+**(a)** It uses the $150M to repurchase shares. What is the share price after the announcement, how many shares does it buy back, and what is left?
+**(b)** Suppose instead it pays the $150M out as a special dividend. What is the share price after the dividend, and are shareholders worse off?
+
+::: solution
+**(a)** \(V\) stays at $600M, and before any shares are bought all of it belongs to the 20M shares: the price stays at \(600/20 = \$30\). At $30, the $150M buys \(150/30 = 5\)M shares, leaving **15M shares**. Check: equity \(= V - D = 600 - 150 = 450 = 15 \times \$30\). The price does not move, either at the announcement or after the buyback.
+
+*Why can't the price be different?* If the remaining 15M shares were worth more than $30 each, the shareholders who sold at $30 would have been cheated, and nobody would sell. The firm creates no value, so there is nothing to share out.
+
+**(b)** Equity after the dividend \(= 600 - 150 = 450\), spread over all 20M shares: the price falls to \(450/20 = \$22.50\). But each share also received \(150/20 = \$7.50\) in cash, so each shareholder still has \(22.50 + 7.50 = \$30\) per share. **No one is worse off.**
+
+In both cases the firm ends up with the same leverage (\(D/V = 25\%\)) and shareholders hold a riskier claim with a higher \(r_E\) (MM II). The price path differs, but shareholder wealth does not.
+:::
+::::
+
+::: note With taxes, the price *does* move at the announcement
+In [Section 3](../tax-shield/) debt creates a tax shield. Then the firm becomes more valuable as soon as the debt policy is announced, and the share price jumps by \(PV(\text{ITS})/N\) *before* any shares are bought. The buyback then happens at the new, higher price.
+:::
 
 ## The "cheap debt" fallacy (L9 s.27–31)
 

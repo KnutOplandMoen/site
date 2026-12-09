@@ -376,9 +376,9 @@
       solution: |
         Equity holders are residual claimants, so all the variation in total cash flow lands on their smaller slice and they
         demand a higher expected return (\(r_E = r_A + \frac{D}{E}(r_A - r_D)\)).
-        - Total free cash flow is unchanged by financing, so the second choice is wrong.
-        - Debt holders are paid in full here, so the third is wrong.
-        - The last choice confuses the risk of equity with the value of the firm.
+        - Total free cash flow is unchanged by financing, so debt does not make it more volatile.
+        - Debt holders are paid in full here, so they bear none of the drop.
+        - "Repay the debt because firm value is destroyed" confuses the risk of equity with the value of the firm.
   source: 'L9 s.25–26'
   tags: [residual-claim, leverage-amplifier]
 
@@ -413,3 +413,114 @@
     The formula holds state by state only as long as the debt is actually paid in full, so that its realized return
     equals \(r_D\).
   tags: [leverage-amplifier, limited-liability]
+
+- id: capital-structure-leverage-and-risk-23
+  type: group
+  difficulty: 3
+  prompt: |
+    **Osprey Trading: losses beyond the cushion.** Osprey's assets are worth $500M today. They are financed with $440M of
+    one-year debt at a promised rate of 5% (so $462M is owed at year-end) and $60M of equity. Over the year the assets
+    lose **15%** of their value.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the realized return on Osprey''s equity over the year? Answer in percent.'
+      answer: -100
+      unit: '%'
+      tol: 0.1
+      solution: |
+        The assets end at \(0.85 \times 500 = 425\), which is less than the \(462\) owed. With limited liability the
+        shareholders simply walk away with nothing: equity is worth \(\max(425 - 462, 0) = 0\), a return of \(-100\%\).
+        Plugging into \(r_E = r_A + \frac{D}{E}(r_A - r_D)\) with the promised 5% would give
+        \(-15\% + 7.33 \times (-20\%) = -161.7\%\), which is impossible.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        What is the debt holders' realized return over the year? Answer in percent (negative if a loss), rounded to 2
+        decimals.
+      answer: -3.41
+      unit: '%'
+      tol: 0.05
+      solution: |
+        The debt holders take over all the assets, worth 425, against the 440 they lent:
+        \[ \frac{425}{440} - 1 = -3.41\%. \]
+        They were promised \(+5\%\). The loss beyond the equity cushion has landed on them.
+    - type: mcq
+      difficulty: 3
+      prompt: |
+        Why do the "safe debt" results of this section (\(r_E = r_A + \frac{D}{E}(r_A - r_D)\) state by state, and
+        \(\sigma_E = \frac{A}{E}\sigma_A\)) break down for Osprey this year?
+      choices:
+        - 'Because the debt is not risk-free: once assets fall below the $462M owed, debt holders bear the losses, their realized return falls below the promised 5%, and limited liability stops equity at −100%'
+        - 'Because the asset return is negative, and the leverage formula only holds for positive returns'
+        - 'Because Osprey pays taxes, which violates the MM assumptions'
+        - 'Because the shareholders must put in extra cash to repay the debt in full, so their loss exceeds 100%'
+      answer: 0
+      solution: |
+        Both results assume the debt is paid in full in every state, so that its realized return equals \(r_D\) and
+        every change in asset value falls on equity. Osprey's cushion was only about 7.6% (\(462/500 - 1 = -7.6\%\)).
+        Past that point the debt is risky: equity is capped at \(-100\%\) by limited liability, and the rest of the loss
+        goes to the lenders.
+        - The formula works fine for negative asset returns as long as the debt is repaid (for example a −5% year).
+        - Taxes have nothing to do with it.
+        - Limited liability means shareholders never have to add cash.
+  tags: [leverage-amplifier, limited-liability]
+
+- id: capital-structure-leverage-and-risk-24
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If a firm with risk-free debt raises its leverage ratio \(D/V\) from 40% to 80%, the volatility of its equity
+    doubles."**
+  answer: false
+  solution: |
+    False: it triples. With safe debt, \(\sigma_E = \frac{A}{E}\sigma_A = \frac{\sigma_A}{1 - D/V}\). At 40%,
+    \(\sigma_E = \sigma_A/0.6 = 1.67\,\sigma_A\). At 80%, \(\sigma_E = \sigma_A/0.2 = 5\,\sigma_A\), which is 3 times as
+    large. Equity volatility depends on \(1/(1-D/V)\), not on \(D/V\) itself, so it explodes as the equity slice gets thin.
+  tags: [leverage-amplifier]
+
+- id: capital-structure-leverage-and-risk-25
+  type: multi
+  difficulty: 3
+  prompt: |
+    Lehman's Q2 2008 balance sheet shows $639B of assets and $26B of equity. The slide's leverage chart shows an
+    assets-to-equity ratio of 30.7 at its 2007 end. Assume the value of the debt does not change. Which statements are
+    correct? Select all that apply.
+  choices:
+    - 'On the Q2 2008 balance sheet, a fall of just over 4% in asset value wipes out the equity.'
+    - 'At the 30.7× ratio on the chart, a 1% fall in asset value cuts the value of equity by about 31%.'
+    - 'Since the two sources give different multiples (24.6× and 30.7×), one of them must be wrong.'
+    - 'On the Q2 2008 balance sheet, Lehman''s leverage ratio \(D/V\) was about 4%.'
+    - 'On the Q2 2008 balance sheet, a 2% fall in asset value roughly halves the value of equity.'
+  answer: [0, 1, 4]
+  solution: |
+    - Balance sheet: \(E/A = 26/639 = 4.07\%\), so a fall of just over 4% wipes out the equity. **Correct.**
+    - Chart: % change in equity = % change in assets \(\times A/E = 1\% \times 30.7 = 30.7\%\). **Correct.**
+    - The two multiples are measured at different dates (the chart's 2007 reading vs the Q2 2008 balance sheet). Both
+      describe the same extreme leverage, so neither is wrong.
+    - \(D/V = 613/639 = 96\%\). The 4% is the *equity* share \(E/V\).
+    - \(2\% \times 639/26 = 2\% \times 24.6 = 49\%\). **Correct.**
+
+    So the cushion answers "how far can assets fall before equity is gone?" (4.07% or 3.26%), and the multiple
+    answers "how much does equity move per 1% move in assets?" (24.6× or 30.7×).
+  source: 'L9 s.11–12'
+  tags: [lehman, equity-cushion]
+
+- id: capital-structure-leverage-and-risk-26
+  type: multi
+  difficulty: 1
+  prompt: |
+    Which statements about the evidence in L9 s.9–14 are correct? Select all that apply.
+  choices:
+    - 'Lehman was not alone: other investment banks (Goldman Sachs, Merrill Lynch, Morgan Stanley) ran assets-to-equity ratios of roughly 25–35× before the crisis (GAO report).'
+    - 'Lehman''s bankruptcy, with about $700 billion of assets, was the largest bankruptcy filing in US history.'
+    - 'When Graham repeated the CFO survey about two decades later (Graham, 2022), most firms had abandoned target debt ratios.'
+    - 'Lehman''s shareholders lost about half of their peak market value of about $45 billion.'
+  answer: [0, 1]
+  solution: |
+    - The GAO report (L9 s.13) shows the other big investment banks at roughly 25–35× too.
+    - L9 s.14: the largest bankruptcy filing in US history, about $700 billion in assets.
+    - Graham (2022) found answers "very similar" to the 2001 survey, so targets did not disappear.
+    - Lehman's market capitalization went from about $45 billion (February 2007) to **zero**, not half.
+  source: 'L9 s.9–14'
+  tags: [evidence, lehman]

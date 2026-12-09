@@ -19,7 +19,7 @@ objectives:
 
 Every firm has to pay for its assets somehow. It can issue **equity** (an IPO, a seasoned offering, private equity), borrow — **debt** from banks or bond investors — or plow back **internal funds**. The resulting mix of debt and equity is the firm's **capital structure**, and choosing it is one of the CFO's core jobs. The questions sound simple: *can a good financing policy create value? Is there an optimal amount of debt, and does it depend on the type of firm?*
 
-In practice, the answers are clearly not "anything goes". Utilities and telecom carriers finance close to half of their value with debt, while software and semiconductor firms use almost none. In 2008, Lehman Brothers held about $30 of assets for every $1 of equity. A fall of just over 3% in its asset values wiped out its shareholders, and the result was the largest bankruptcy in US history. In October 2026, CoreWeave's shares sold off after its CEO said its capacity to borrow was "unlimited". Debt clearly matters for shareholders. The puzzle this chapter solves is *when and why* it matters.
+In practice, the answers are clearly not "anything goes". Utilities and telecom carriers finance close to half of their value with debt, while software and semiconductor firms use almost none. In 2008, Lehman Brothers held about $30 of assets for every $1 of equity. A fall of just over 3% in its asset values wiped out its shareholders, and the result was the largest bankruptcy in US history. Shortly before the October 21 lecture, CoreWeave's shares sold off after its CEO said its capacity to borrow was "unlimited". Debt clearly matters for shareholders. The puzzle this chapter solves is *when and why* it matters.
 
 ## How the chapter is built
 

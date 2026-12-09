@@ -147,6 +147,8 @@ Without a risk-free asset, the investor's best portfolio is where the **highest 
 The professor's annotation on L11 s.84 labels this utility-maximizing point "(tangency portfolio)". That refers to the **tangency between the indifference curve and the frontier**, and the point depends on each investor's \(\gamma\). It is *not* the tangency portfolio \(T\) of the [next section](/ch/portfolios/tangency/), which is the maximum-Sharpe-ratio portfolio, needs a risk-free asset, and is the same for every investor.
 :::
 
+<div data-q="portfolios-efficient-frontier-18"></div>
+
 ::: note Optional (L11 s.99): how the frontier is computed
 Formally, each frontier portfolio solves: minimize \(\sum_i\sum_j w_iw_j\sigma_{ij}\) subject to \(\sum_i w_i = 1\) and \(\sum_i w_iE[r_i] = \bar\mu\). Equivalently, maximize expected return for a given variance. With many assets this is done numerically (Excel Solver; see the "Efficient Frontier Excel Guide" on Canvas). Slide 99 is optional material. On the exam you work with portfolios whose means and SDs you can compute, and read the frontier from them.
 :::

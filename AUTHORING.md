@@ -150,7 +150,10 @@ Type specifics:
 - `numeric`: number in `answer` (no `$`, no `%` sign, no commas). Percent answers in **percent units** with
   `unit: '%'` (8.78 means 8.78%). Money in the units stated in the prompt ("in $ millions"). Tell the reader the
   rounding/units in the prompt. Choose `tol` so that answers computed with sensible intermediate rounding (4 sig.
-  figs) are accepted but conceptual errors are not (typical: `tol: '0.5%'` or an absolute like 0.05 for percents).
+  figs) are accepted but conceptual errors are not (typical: `tol: '0.5%'` or an absolute like 0.05 for percents). The build always accepts answers within 0.1% of the key (opt out per question with `strict_tol: true`).
+- mcq/multi choices are shuffled at build time (deterministic per id) so the correct answer is not always B. Never
+  refer to choices by letter, number or position in solutions; quote the choice text. Shuffling is skipped automatically
+  for numeric ladders, rating ladders and "all of the above"-style choices; force it off with `shuffle: false`.
 - `tf`: `answer: true|false`. Write them like the exams' Question 1: a statement that sounds plausible, where the
   explanation is the point. The solution gives the 1–3 sentence explanation an exam grader wants. (A textbox for the
   student's justification is shown automatically.)

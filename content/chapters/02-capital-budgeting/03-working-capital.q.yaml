@@ -254,30 +254,40 @@
   tags: [working-capital, inventory]
 
 - id: capital-budgeting-working-capital-14
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A start-up books $5.0M of revenue in its first year. At year-end customers still owe it $0.8M (accounts receivable
-    started the year at zero). How much cash did it actually collect from customers during the year? Answer in $ millions.
-  answer: 4.2
-  unit: '$M'
-  tol: 0.01
+    started the year at zero). How much cash did it actually collect from customers during the year?
+  choices:
+    - '$5.0M'
+    - '$5.8M'
+    - '$4.2M'
+    - '$0.8M'
+  answer: 2
   solution: |
     Cash collected \(=\) revenue \(-\) increase in AR \(= 5.0 - 0.8 = \$4.2\)M. Revenues overstate cash inflows when
-    receivables grow.
+    receivables grow. $5.0M treats every sale as paid; $5.8M adds the receivable instead of subtracting it; $0.8M is
+    what is still owed, not what was collected.
   tags: [working-capital, receivables]
 
 - id: capital-budgeting-working-capital-15
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
-    XYZ Company's balance sheet (L2 s.27) shows inventory $1,500k, accounts receivable $6,000k and accounts payable
-    $5,000k. What is its working capital according to the course definition? Answer in $ thousands.
-  answer: 2500
-  unit: '$k'
-  tol: 0.5
+    XYZ Company's balance sheet (L2 s.27) shows inventory $1,500k, accounts receivable $6,000k, accounts payable
+    $5,000k, cash $35,000k and total current liabilities $12,500k. What is its working capital according to the course
+    definition?
+  choices:
+    - '$7,500k'
+    - '$2,500k'
+    - '$30,600k'
+    - '$12,500k'
+  answer: 1
   solution: |
-    \[ \text{WC} = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500. \]
+    \[ \text{WC} = \text{Inventory} + \text{AR} - \text{AP} = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500. \]
+    $7,500k forgets to subtract the payables. $30,600k is total current assets minus total current liabilities, which
+    is dominated by cash, a financing item. $12,500k is just the current liabilities.
   source: 'L2 s.27, 35'
   tags: [working-capital, accounting]
 

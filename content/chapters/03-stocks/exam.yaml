@@ -259,7 +259,7 @@ questions:
           \(EPS_2 = 0.16 \times 89.60 = 14.336\), so \(D_2 = 0.25 \times 14.336 = \$3.584\).
       - type: numeric
         points: 5
-        difficulty: 2
+        difficulty: 3
         prompt: 'What is the dividend per share in year 3, the first year of 4% growth? Answer in dollars.'
         answer: 12.04
         unit: '$'
@@ -289,12 +289,14 @@ questions:
           This is above the no-growth value \(EPS_1/r = 12.80/0.12 = \$106.67\), because ROE > r.
       - type: tf
         points: 3
-        difficulty: 2
+        difficulty: 3
         prompt: |
-          **"If Summit's ROE were 12% instead of 16% (cost of capital still 12%), its share price would be $80
-          whatever growth plan it chose."**
+          **"If Summit's ROE were 10% instead of 16% (cost of capital still 12%), its best policy would be to pay out
+          all of its earnings, and its share price would then be $66.67."**
         answer: true
         solution: |
-          True. With ROE = r, reinvestment is zero-NPV and \(P_0 = \frac{ROE - g}{r - g}BV_0 = BV_0 = \$80\) for any
-          growth path (with long-run growth below \(r\), so the terminal value is finite), as in World Granary.
+          True. With ROE (10%) < r (12%), every retained dollar earns less than shareholders require, so the price is
+          highest with no reinvestment (\(b = 0\)). Then \(D = EPS = 0.10 \times 80 = 8\) forever and
+          \(P_0 = 8/0.12 = \$66.67\), below the $80 book value. Any growth plan would lower the price further.
+          (The original 12% growth plan would not even be feasible: it would require \(b = 12\%/10\% > 100\%\).)
     source: 'Original; World Granary method (L4 s.52–55, L8 s.24)'

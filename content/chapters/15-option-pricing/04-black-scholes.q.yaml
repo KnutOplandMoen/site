@@ -172,7 +172,7 @@
 
 - id: option-pricing-black-scholes-10
   type: mcq
-  difficulty: 2
+  difficulty: 1
   prompt: |
     In the Black-Scholes formula \(C = S\,N(x) - Ke^{-rT}N(x - \sigma\sqrt{T})\), what does \(N(x)\) represent?
   choices:
@@ -190,7 +190,7 @@
 
 - id: option-pricing-black-scholes-11
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     A six-month European call (\(T = 0.5\)) on a stock trading at $50 with strike $52 is worth $8.50 according to
     Black-Scholes. The continuously compounded risk-free rate is 3%. What is the European put with the same strike and
@@ -218,7 +218,7 @@
 
 - id: option-pricing-black-scholes-13
   type: numeric
-  difficulty: 3
+  difficulty: 2
   prompt: |
     A call has a Black-Scholes delta of \(N(x) = 0.62\). If the stock price immediately rises by $2 (everything else
     unchanged), by approximately how much does the call price change? Answer in dollars.
@@ -281,7 +281,7 @@
 
 - id: option-pricing-black-scholes-17
   type: tf
-  difficulty: 2
+  difficulty: 1
   prompt: |
     Two stocks trade at the same price and have the same volatility, but analysts expect stock A to return 15% per year
     and stock B only 5%. Black-Scholes gives a higher value to a call on stock A than to an otherwise identical call on
@@ -294,7 +294,7 @@
 
 - id: option-pricing-black-scholes-18
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     In the lecture's Microsoft example, the call (\(S = 424.82\), \(K = 440\), \(T = 32/365\), \(r = 3.67\%\) continuously
     compounded) is worth $14.21. What is the European put with the same strike and expiration worth? Answer in dollars.
@@ -359,3 +359,112 @@
       solution: |
         Call value increases with volatility (L18 s.44). (At 40% it would be about \$12.6.)
   tags: [black-scholes, comparative-statics]
+
+- id: option-pricing-black-scholes-21
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A one-year European call on a non-dividend-paying stock has \(S = \$100\), \(K = \$100\) and \(r = 5\%\) (continuously
+    compounded). Its Black-Scholes price is $10.45 and its delta is \(N(x) = 0.6368\). You are not told \(\sigma\). Using
+    the replicating-portfolio interpretation, find \(N(x - \sigma\sqrt{T})\). Answer to 4 decimals.
+  answer: 0.5596
+  tol: 0.002
+  solution: |
+    The call = stock position − borrowing. Stock position: \(S\,N(x) = 100 \times 0.6368 = 63.68\). So the amount
+    borrowed is \(63.68 - 10.45 = 53.23\). By the formula, borrowing \(= Ke^{-rT}N(x - \sigma\sqrt{T})\) with
+    \(Ke^{-rT} = 100e^{-0.05} = 95.12\):
+    \[ N(x - \sigma\sqrt{T}) = \frac{53.23}{95.12} = 0.5596. \]
+    (These numbers correspond to \(\sigma = 20\%\): \(x = 0.35\), \(x - \sigma\sqrt{T} = 0.15\).)
+  source: 'Interpretation of L18 s.43'
+  tags: [black-scholes, replication]
+
+- id: option-pricing-black-scholes-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    Suppose the risk-free rate is 0%. A European call with \(\sigma = 40\%\) and \(T = 0.25\) years then has the same
+    Black-Scholes value as a European call on the same stock, with the same strike, but with \(\sigma = 20\%\) and
+    \(T = 1\) year.
+  answer: true
+  solution: |
+    True. With \(r = 0\), \(x = [\ln(S/K) + \tfrac12\sigma^2T]/(\sigma\sqrt{T})\) and the strike is not discounted
+    (\(Ke^{-rT} = K\)). The formula then depends on \(\sigma\) and \(T\) only through \(\sigma\sqrt{T}\), and
+    \(0.40 \times \sqrt{0.25} = 0.20 \times \sqrt{1} = 0.20\). Both calls have the same total uncertainty until maturity.
+    With \(r > 0\) the one-year call would be worth more, because its strike is discounted for longer.
+  tags: [black-scholes, volatility]
+
+- id: option-pricing-black-scholes-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A stock trades at $100 and pays no dividends. A dealer offers a six-month European call (\(T = 0.5\)) with strike $95
+    for $4.50. The continuously compounded risk-free rate is 4%. You have no volatility estimate and no \(N(\cdot)\)
+    values. What is the minimum riskless profit per call you can lock in **today** by exploiting this quote? Answer in
+    dollars.
+  answer: 2.3811
+  unit: '$'
+  tol: 0.02
+  solution: |
+    Parity gives \(C = P + S - Ke^{-rT}\), and \(P \ge 0\), so a European call is worth at least
+    \(S - Ke^{-rT} = 100 - 95e^{-0.02} = 100 - 93.12 = 6.88\), whatever \(\sigma\) is. The quote of \$4.50 is too low.
+    **Buy the call** (−4.50), **short one share** (+100) and **lend** \(Ke^{-rT}\) (−93.12): cash today \(+\$2.38\).
+    At maturity the loan returns \$95 and you buy back the share: if \(S_T > 95\), the call pays \(S_T - 95\) and the net
+    is \(95 - S_T + (S_T - 95) = 0\); if \(S_T \le 95\), the net is \(95 - S_T \ge 0\). You never lose later, so \$2.38
+    is the minimum profit (you also keep a free put-like payoff).
+  tags: [black-scholes, put-call-parity, arbitrage]
+
+- id: option-pricing-black-scholes-24
+  type: group
+  difficulty: 2
+  prompt: |
+    A dealer **writes** 1,000 one-year European calls on a stock trading at $50 (strike $50, \(\sigma = 20\%\), \(r = 5\%\)
+    continuously compounded). For these inputs \(N(x) = N(0.35) = 0.6368\) and \(N(x - \sigma\sqrt{T}) = N(0.15) = 0.5596\).
+    She delta-hedges with the replicating portfolio.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'How many shares does she hold?'
+      answer: 636.8
+      unit: 'shares'
+      tol: 0.5
+      solution: |
+        \(1{,}000 \times N(x) = 1{,}000 \times 0.6368 = 636.8\) shares.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much does she borrow in total? Answer in dollars.'
+      answer: 26615.2
+      unit: '$'
+      tol: 10
+      solution: |
+        Per call: \(Ke^{-rT}N(x - \sigma\sqrt{T}) = 50e^{-0.05} \times 0.5596 = 47.56 \times 0.5596 = 26.615\).
+        For 1,000 calls: \$26,615. The shares cost \(636.8 \times 50 = \$31{,}840\), paid by the premium
+        (\(1{,}000 \times 5.22 = \$5{,}225\)) plus the loan.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Immediately afterwards the stock jumps to $52 and the call's delta becomes \(N(0.5461) = 0.7075\). To stay hedged,
+        how much **additional** money must she borrow to buy shares? Answer in dollars.
+      answer: 3676.4
+      unit: '$'
+      tol: 5
+      solution: |
+        She needs \(1{,}000 \times 0.7075 = 707.5\) shares and holds 636.8, so she buys \(70.7\) more at \$52:
+        \(70.7 \times 52 = \$3{,}676\), financed by borrowing. The hedge is **dynamic**: the call's delta rises with the
+        stock, so the hedger of a short call buys after a rise (and sells after a fall). Black-Scholes assumes this
+        rebalancing happens continuously.
+  source: 'Interpretation of L18 s.43; dynamic hedging L18 s.36'
+  tags: [black-scholes, delta-hedging]
+
+- id: option-pricing-black-scholes-25
+  type: numeric
+  difficulty: 1
+  prompt: |
+    In the Black-Scholes formula, what is the present value of the strike, \(Ke^{-rT}\), for \(K = \$100\), \(r = 5\%\)
+    (continuously compounded) and \(T = 1\) year? Answer in dollars.
+  answer: 95.1229
+  unit: '$'
+  tol: 0.02
+  solution: |
+    \(Ke^{-rT} = 100 \times e^{-0.05} = 100 \times 0.95123 = \$95.12\). Black-Scholes uses continuous compounding; the
+    annual-compounding value \(100/1.05 = 95.24\) would be (slightly) wrong here.
+  tags: [black-scholes, units]

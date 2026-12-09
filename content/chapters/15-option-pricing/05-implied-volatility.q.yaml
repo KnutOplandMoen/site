@@ -1,18 +1,21 @@
 - id: option-pricing-implied-volatility-01
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    In a one-period binomial model, \(S_0 = K = \$50\), the risk-free rate is 2% per period, and the stock will be worth
-    \(50(1+s)\) or \(50(1-s)\) next period. A one-period European call trades at $4.50. What move size \(s\) does this
-    price imply? Answer in percent, 2 decimals.
-  answer: 16.36
-  unit: '%'
-  tol: 0.05
+    A six-month European **put** (\(S = K = \$60\), \(T = 0.5\), \(r = 3\%\) continuously compounded) trades at $4.20.
+    Black-Scholes (with put-call parity) values this put at $3.76 when \(\sigma = 25\%\) and at $4.60 when
+    \(\sigma = 30\%\). What can you say about the put's implied volatility?
+  choices:
+    - 'It is below 25%.'
+    - 'It is between 25% and 30%.'
+    - 'It is above 30%.'
+    - 'Nothing: implied volatility is defined only for calls.'
+  answer: 1
   solution: |
-    \(C_u = 50s\), \(C_d = 0\); \(\Delta = 50s/(100s) = 0.5\); \(b = -0.5 \times 50(1-s)/1.02 = -25(1-s)/1.02\).
-    \[ C_0 = 25 - \frac{25(1-s)}{1.02} = \frac{25(0.02 + s)}{1.02}. \]
-    Setting \(C_0 = 4.50\): \(0.02 + s = 4.50 \times 1.02/25 = 0.1836\), so \(s = 0.1636 = 16.36\%\).
-  tags: [implied-volatility, binomial]
+    A put is also worth more when volatility is higher: \(P = C + Ke^{-rT} - S\), and only \(C\) depends on \(\sigma\).
+    The market price \$4.20 lies between the model prices at 25% (\$3.76) and 30% (\$4.60), so the implied volatility
+    is between 25% and 30%. Implied volatilities are quoted for puts and calls alike.
+  tags: [implied-volatility]
 
 - id: option-pricing-implied-volatility-02
   type: tf
@@ -57,8 +60,8 @@
   answer: 1
   solution: |
     Implied volatility runs the formula backwards: given \(S, K, T, r\) and the market price, find \(\sigma\). It is a
-    forward-looking estimate as seen through the model (L18 s.46). Historical volatility (first choice) uses past
-    returns instead.
+    forward-looking estimate as seen through the model (L18 s.46). The standard deviation of past returns is
+    historical volatility, a different (backward-looking) number.
   source: 'L18 s.46'
   tags: [implied-volatility]
 
@@ -77,31 +80,34 @@
   tags: [implied-volatility, smile]
 
 - id: option-pricing-implied-volatility-06
-  type: numeric
-  difficulty: 2
+  type: tf
+  difficulty: 1
   prompt: |
-    A six-month at-the-money call (\(S = K = 100\), \(r = 4\%\)) trades at $9.00. Black-Scholes prices are $8.01 at
-    \(\sigma = 25\%\) and $9.39 at \(\sigma = 30\%\). Using linear interpolation, estimate the implied volatility. Answer in
-    percent, 1 decimal.
-  answer: 28.59
-  unit: '%'
-  tol: 0.15
+    A call trades in the market **below** its Black-Scholes value computed with \(\sigma = 30\%\). Then its implied
+    volatility is below 30%.
+  answer: true
   solution: |
-    \[ \sigma \approx 25\% + 5\% \times \frac{9.00 - 8.01}{9.39 - 8.01} = 25\% + 5\% \times 0.717 = 28.6\%. \]
+    True. The Black-Scholes price rises with \(\sigma\). To bring the model price down to the (lower) market price, you
+    need a volatility below 30%.
   tags: [implied-volatility]
 
 - id: option-pricing-implied-volatility-07
-  type: numeric
-  difficulty: 2
+  type: mcq
+  difficulty: 1
   prompt: |
-    The VIX stands at 25. Approximately what standard deviation of the S&P 500's return over the **next month** does this
-    imply? Answer in percent, 2 decimals.
-  answer: 7.2169
-  unit: '%'
-  tol: 0.05
+    Overnight, the VIX jumps from 15 to 40. What does this tell you?
+  choices:
+    - 'Prices of one-month S&P 500 options have risen sharply: the market now expects much higher volatility over the next month.'
+    - 'The S&P 500 was 40% more volatile than usual over the past month.'
+    - 'The market expects the S&P 500 to fall by 40% over the next month.'
+    - 'S&P 500 options have become cheaper, because the index is now riskier.'
+  answer: 0
   solution: |
-    The VIX is an annualized volatility. Over a horizon \(T\) the standard deviation scales with \(\sqrt{T}\) (the
-    \(\sigma\sqrt{T}\) of Black-Scholes): \(25\% \times \sqrt{1/12} = 25\%/3.464 = 7.22\%\).
+    The VIX is the implied volatility of one-month S&P 500 options. A jump means option prices have risen so much that
+    only a much higher volatility (40% per year instead of 15%) makes Black-Scholes match them: a forward-looking
+    "fear gauge" (L18 s.48). It is not a past (realized) volatility, it is not a forecast of the direction or size of a
+    fall, and higher implied volatility means more **expensive** options.
+  source: 'L18 s.48'
   tags: [vix]
 
 - id: option-pricing-implied-volatility-08
@@ -176,7 +182,7 @@
 
 - id: option-pricing-implied-volatility-12
   type: tf
-  difficulty: 2
+  difficulty: 1
   prompt: |
     Holding \(S\), \(K\), \(T\) and \(r\) fixed, an option that trades at a higher price must have a higher implied volatility.
   answer: true
@@ -189,34 +195,39 @@
   type: group
   difficulty: 3
   prompt: |
-    A stock trades at $80. In a one-period binomial model with a risk-free rate of 4% per period, the stock will be worth
-    \(80(1+s)\) or \(80(1-s)\) next period. Consider a one-period European call with strike $80.
+    A stock trades at $80. For three-month European options (\(T = 0.25\)) with strike $80 and a continuously compounded
+    risk-free rate of 4%, Black-Scholes gives a call value of $5.17 at \(\sigma = 30\%\) and $6.75 at \(\sigma = 40\%\).
+    The call trades in the market at **$6.00**.
   parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'What can you say about the call''s implied volatility?'
+      choices:
+        - 'It is below 30%.'
+        - 'It is between 30% and 40%.'
+        - 'It is above 40%.'
+      answer: 1
+      solution: |
+        The call value rises with \(\sigma\), and \$6.00 lies between \$5.17 (30%) and \$6.75 (40%).
     - type: numeric
       difficulty: 2
-      prompt: 'If \(s = 20\%\), what is the call worth? Answer in dollars.'
-      answer: 9.2308
+      prompt: 'What is the no-arbitrage price of the European put with the same strike and maturity? Answer in dollars.'
+      answer: 5.204
       unit: '$'
       tol: 0.02
       solution: |
-        \(S_u = 96\), \(S_d = 64\); \(C_u = 16\), \(C_d = 0\); \(a = 16/32 = 0.5\); \(b = -0.5 \times 64/1.04 = -30.77\).
-        \(C_0 = 40 - 30.77 = \$9.23\). In general \(C_0 = 40(0.04 + s)/1.04\).
-    - type: numeric
-      difficulty: 3
-      prompt: 'The call actually trades at $11.00. What move size \(s\) is implied? Answer in percent, 1 decimal.'
-      answer: 24.6
-      unit: '%'
-      tol: 0.1
-      solution: |
-        \(40(0.04 + s)/1.04 = 11 \Rightarrow 0.04 + s = 11 \times 1.04/40 = 0.286 \Rightarrow s = 0.246 = 24.6\%\).
+        Parity with continuous compounding: \(P = C + Ke^{-rT} - S = 6.00 + 80e^{-0.01} - 80 = 6.00 + 79.20 - 80 = \$5.20\).
     - type: tf
-      difficulty: 2
-      prompt: 'The market price indicates that traders expect the stock to be more volatile than ±20% per period.'
+      difficulty: 3
+      prompt: 'At that price, the put''s implied volatility also lies between 30% and 40% — in fact, it equals the call''s implied volatility.'
       answer: true
       solution: |
-        True. The market price (\$11.00) is above the model price at \(s = 20\%\) (\$9.23); since the call value rises
-        with the size of the moves, the implied move (24.6%) exceeds 20%.
-  tags: [implied-volatility, binomial]
+        True. For any \(\sigma\), the Black-Scholes put value equals the call value plus \(Ke^{-rT} - S\) (parity holds
+        inside the model). The market put price equals the market call price plus the same \(Ke^{-rT} - S\). So the
+        \(\sigma\) that makes the model match the call also makes it match the put. With no arbitrage, a call and a put
+        with the **same strike and maturity** always share one implied volatility; the smile is about **different**
+        strikes.
+  tags: [implied-volatility, put-call-parity]
 
 - id: option-pricing-implied-volatility-14
   type: tf
@@ -233,18 +244,20 @@
   tags: [smile]
 
 - id: option-pricing-implied-volatility-15
-  type: numeric
-  difficulty: 2
+  type: mcq
+  difficulty: 1
   prompt: |
     For the lecture's Microsoft call (\(S = 424.82\), \(K = 440\), \(T = 32/365\), \(r = 3.67\%\)), Black-Scholes gives
-    $11.79 at \(\sigma = 35\%\) and $16.70 at \(\sigma = 45\%\). The call last traded at $14.00. Estimate its implied
-    volatility by linear interpolation. Answer in percent, 1 decimal.
-  answer: 39.5
-  unit: '%'
-  tol: 0.2
+    $11.79 at \(\sigma = 35\%\) and $16.70 at \(\sigma = 45\%\). The call last traded at $14.00. Which statement is correct?
+  choices:
+    - 'The implied volatility is below 35%.'
+    - 'The implied volatility is between 35% and 45%, consistent with the 39.95% reported by Yahoo Finance.'
+    - 'The implied volatility is above 45%.'
+    - 'The implied volatility cannot be inferred without Microsoft''s expected return.'
+  answer: 1
   solution: |
-    \[ \sigma \approx 35\% + 10\% \times \frac{14.00 - 11.79}{16.70 - 11.79} = 35\% + 10\% \times 0.45 = 39.5\%. \]
-    This is close to the 39.95% reported by Yahoo Finance (which uses its own quote and input conventions).
+    The call value rises with \(\sigma\), and \$14.00 lies between \$11.79 and \$16.70, so the implied volatility is
+    between 35% and 45% — consistent with the 39.95% quote (L18 s.47). The expected return is never an input.
   source: 'L18 s.47'
   tags: [implied-volatility]
 
@@ -267,7 +280,7 @@
 
 - id: option-pricing-implied-volatility-17
   type: tf
-  difficulty: 2
+  difficulty: 1
   prompt: |
     Even though Black-Scholes does not price options perfectly after 1987, option prices are still commonly quoted as
     Black-Scholes implied volatilities.
@@ -279,19 +292,26 @@
   tags: [implied-volatility]
 
 - id: option-pricing-implied-volatility-18
-  type: numeric
+  type: mcq
   difficulty: 3
   prompt: |
-    In a one-period binomial model, \(S_0 = K = \$100\) and \(r = 5\%\) per period; the stock moves to \(100(1+s)\) or
-    \(100(1-s)\). If the call trades at $9.00, the implied move is \(s = 13.9\%\). What move size would make the call worth
-    **$12.00**? Answer in percent, 1 decimal.
-  answer: 20.2
-  unit: '%'
-  tol: 0.1
+    A stock trades at $100 and pays no dividends. Six-month European options (\(T = 0.5\)) with strike $100 trade at:
+    call $8.01 (implied volatility 25%), put $7.96 (implied volatility 32%). The continuously compounded risk-free rate
+    is 4%. What should you conclude?
+  choices:
+    - 'Nothing unusual: implied volatilities often differ across options (the smile).'
+    - 'The put is overpriced relative to the call: write the put, short the stock, buy the call and lend the PV of the strike.'
+    - 'The call is overpriced relative to the put: write the call, borrow the PV of the strike, buy the put and the stock.'
+    - 'Buy the put, because its higher implied volatility signals that a crash is coming.'
+  answer: 1
   solution: |
-    From replication, \(C_0 = 50(0.05 + s)/1.05\). Setting \(C_0 = 12\): \(0.05 + s = 12 \times 1.05/50 = 0.252\), so
-    \(s = 20.2\%\). A higher price implies larger moves — the binomial counterpart of a higher implied volatility.
-  tags: [implied-volatility, binomial]
+    A call and a put with the **same** strike and maturity must have the same implied volatility, because parity links
+    their prices both in the market and in the model. Check with parity: the put should be worth
+    \(C + Ke^{-rT} - S = 8.01 + 100e^{-0.02} - 100 = 8.01 + 98.02 - 100 = \$6.03\), but it trades at \$7.96 — \$1.94 too
+    high. Sell the expensive side (put + stock) and buy the cheap side (call + bond): \(+7.96 + 100 - 8.01 - 98.02 =
+    +\$1.94\) today, and the positions cancel at maturity. The smile refers to **different strikes**, so it does not
+    explain this; reading "crash signals" into it ignores the arbitrage.
+  tags: [implied-volatility, put-call-parity, arbitrage]
 
 - id: option-pricing-implied-volatility-19
   type: group
@@ -324,12 +344,40 @@
       solution: |
         True. Its market price corresponds to \(\sigma = 32\%\); since put values rise with \(\sigma\), the market price is
         above the Black-Scholes price at 25%. Crash protection is expensive.
-    - type: numeric
-      difficulty: 1
-      prompt: 'Using the at-the-money implied volatility, what standard deviation of XYZ''s return over the next three months does the market imply? Answer in percent, 1 decimal.'
-      answer: 12.5
-      unit: '%'
-      tol: 0.05
+    - type: mcq
+      difficulty: 3
+      prompt: 'A trader believes that XYZ''s true volatility over the next three months will be 25% for every strike. Relative to her view, which trade looks attractive?'
+      choices:
+        - 'Sell the 90-strike put and buy the 110-strike call'
+        - 'Buy the 90-strike put and sell the 110-strike call'
+        - 'Sell both out-of-the-money options, since both are mispriced'
+        - 'No trade: the at-the-money call is priced at 25%, so every option is fairly priced'
+      answer: 0
       solution: |
-        \(\sigma\sqrt{T} = 25\% \times \sqrt{0.25} = 25\% \times 0.5 = 12.5\%\).
+        Option values rise with \(\sigma\). The 90 put is priced at 32% > 25%, so by her view it is **too expensive**:
+        sell it. The 110 call is priced at 22% < 25%, so it is **too cheap**: buy it. Selling the call would mean
+        selling something she thinks is cheap. This is a bet on her volatility view, not an arbitrage: the market's
+        skew may simply reflect crash risk that her single 25% ignores.
   tags: [implied-volatility, smile]
+
+- id: option-pricing-implied-volatility-20
+  type: open
+  difficulty: 3
+  prompt: |
+    A colleague finds that a three-month call on a biotech stock has an implied volatility of 45%, while the stock's
+    historical volatility over the past year is 30%. She concludes: "The option is overpriced, so I will sell it and keep
+    the premium." Evaluate her reasoning.
+  solution: |
+    - Implied volatility is **forward-looking**: it is the volatility that makes Black-Scholes match today's price. A
+      gap to historical volatility may simply reflect expected news (e.g. a drug trial result) that makes the next three
+      months riskier than the past year. The VIX evidence shows implied volatility predicts future realized volatility
+      partly, though not perfectly (L18 s.49).
+    - Implied volatility is also **model-dependent** (L18 s.47): anything Black-Scholes leaves out shows up in it, so
+      "45% vs 30%" is not proof of mispricing.
+    - Selling the call **unhedged** is a bet on the stock's direction, not only on volatility: if the stock jumps, her
+      loss is unlimited. To bet on volatility alone she would have to delta-hedge (buy \(N(x)\) shares per call and
+      rebalance), and she profits only if realized volatility turns out below 45%.
+    - Conclusion: the option may be fairly priced given information she does not have; her trade is a risky view, not
+      a free lunch.
+  source: 'L18 s.46–49'
+  tags: [implied-volatility, vix]

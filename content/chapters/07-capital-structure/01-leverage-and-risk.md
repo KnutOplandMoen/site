@@ -109,6 +109,10 @@ Graham and Harvey (2001) surveyed 392 CFOs (L9 s.9):
 
 So **about 81% have some target**, and 44% have a tight or strict one. The most important factors in their debt decisions were **financial flexibility** and **credit ratings** (each about 60%), then **earnings volatility** (48%) and the **tax advantage of interest deductibility** (about 45%). A repeat of the survey two decades later (Graham, 2022) found very similar answers. Having a target suggests that CFOs believe there *is* a best amount of debt, so capital structure must matter somehow. That is the puzzle the rest of the chapter solves.
 
+::: note Optional slides: where US firms get their money (L9 s.52–54)
+The optional supplementary slides show aggregate US corporate financing over time. Internal funds (retained earnings) pay for most investment, debt is the main *external* source, and net equity issuance has been negative since about 2005, because buybacks exceed new share issues. This background is not tested.
+:::
+
 <div data-q="capital-structure-leverage-and-risk-10"></div>
 
 ## Leverage amplifies risk

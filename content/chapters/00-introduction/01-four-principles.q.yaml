@@ -370,7 +370,7 @@
         Just enough that the debt in year 3 equals R's year-3 payment:
         \(L_3 \times 1.055^3 = 1{,}100 \Rightarrow L_3 = 1{,}100/1.055^3 = \$936.78\).
     - type: numeric
-      difficulty: 3
+      difficulty: 2
       prompt: 'What is the riskless profit today per unit of R (in $, 2 decimals)?'
       answer: 13.63
       unit: '$'

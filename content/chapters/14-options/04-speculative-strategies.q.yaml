@@ -305,7 +305,7 @@
 
 - id: options-speculative-strategies-16
   type: mcq
-  difficulty: 2
+  difficulty: 3
   prompt: |
     Which positions replicate this payoff (\(K_1 < K_2\))?
 

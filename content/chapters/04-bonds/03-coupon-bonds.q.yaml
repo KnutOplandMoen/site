@@ -445,3 +445,166 @@
     \(20 \times (0.956 + 0.908 + 0.864) = \$54.56\) of value.
   source: 'Variant of L5 s.20'
   tags: [pricing]
+
+- id: bonds-coupon-bonds-17
+  type: group
+  prompt: |
+    Treasury STRIPS trade at the following prices per $100 of face value:
+
+    | STRIP | Maturity | Price |
+    |---|---:|---:|
+    | A | 1 year | $97.20 |
+    | B | 2 years | $94.10 |
+    | C | 3 years | $90.50 |
+
+    A dealer is willing to buy or sell a **3-year Treasury with a 7% annual coupon and $1,000 face** at **$1,085.00**.
+    All securities can be bought or sold short in fractional amounts.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the no-arbitrage price of the 7% Treasury? Dollars, two decimals.'
+      answer: 1102.26
+      unit: '$'
+      tol: 0.05
+      solution: |
+        Cash flows $70, $70, $1,070. Discount factors per $1: 0.972, 0.941, 0.905.
+        \[ 70(0.972) + 70(0.941) + 1{,}070(0.905) = 68.04 + 65.87 + 968.35 = \$1{,}102.26 \]
+    - type: numeric
+      difficulty: 3
+      prompt: 'How many units of STRIP C does the portfolio that replicates **one** 7% Treasury contain? Two decimals.'
+      answer: 10.70
+      unit: 'units'
+      tol: 0.005
+      solution: |
+        At year 3 the bond pays coupon + face, $70 + $1,000 = $1,070, and each C pays $100: \(1{,}070/100 = 10.70\) units.
+        (Likewise 0.70 A and 0.70 B.) The two classic slips: 1,070 units (treating the STRIPS as $1-face) and 10 units
+        (forgetting the last coupon).
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which strategy exploits the dealer''s quote?'
+      choices:
+        - 'Buy the 7% Treasury from the dealer and short its replicating portfolio of STRIPS'
+        - 'Sell the 7% Treasury to the dealer and buy its replicating portfolio of STRIPS'
+        - 'Buy the 7% Treasury from the dealer and hold it; no short position is needed for an arbitrage'
+        - 'There is no arbitrage: a 7% coupon bond should trade above its $1,000 face value, and it does'
+      answer: 0
+      solution: |
+        The dealer's $1,085.00 is **below** the $1,102.26 replication value: the bond is cheap. Buy it and short
+        0.70 A, 0.70 B and 10.70 C. Today you receive $1,102.26 and pay $1,085.00; afterwards the bond's $70, $70 and
+        $1,070 exactly cover what you owe on the STRIPS.
+        - Selling the cheap bond is the wrong direction (it locks in a loss of $17.26).
+        - Buying and holding is a good deal but not an arbitrage: it requires investing $1,085 today.
+        - Trading above par is consistent with a 7% coupon, but "above par" does not mean "at the right price".
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the riskless profit today per bond bought from the dealer? Dollars, two decimals.'
+      answer: 17.26
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \( 1{,}102.26 - 1{,}085.00 = \$17.26 \), with zero net cash flows in years 1–3.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        The spot rates are \(r_1 = 2.88\%\), \(r_2 = 3.09\%\), \(r_3 = 3.38\%\), and at $1,085.00 the dealer's bond has a YTM
+        of about 3.94%. **"Even without computing the replication value, this YTM is enough to show that the dealer's
+        price is too low."**
+      answer: true
+      solution: |
+        True. Discounting all three cash flows at \(r_3 = 3.38\%\), the **highest** spot rate, gives a price no higher than
+        the true value (each cash flow is discounted at a rate at least as high as its own spot rate). A YTM of 3.94% is
+        even higher than 3.38%, so the dealer's price is below that, and therefore below the replication value. With an
+        upward-sloping curve, a fairly priced 3-year coupon bond has a YTM **between** \(r_1\) and \(r_3\) (here about 3.36%).
+  source: 'Style of Spring 2026 midterm Q4a–b and PS2 bonus'
+  tags: [arbitrage, replication]
+
+- id: bonds-coupon-bonds-18
+  type: group
+  prompt: |
+    Three Treasuries with $100 face value and annual coupons trade today:
+
+    | Bond | Maturity | Coupon | Price |
+    |---|---:|---:|---:|
+    | A | 1 year | 3% | $99.91 |
+    | B | 2 years | 4% | $101.12 |
+    | C | 3 years | 5% | $103.50 |
+
+    A risk-free annuity paying **$1,000** at the end of each of the next 3 years trades at **$2,780**. All securities
+    can be bought or sold short in fractional amounts. No zero-coupon bonds trade.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the no-arbitrage value of the annuity? Dollars, two decimals.'
+      answer: 2800.00
+      unit: '$'
+      tol: 0.5
+      solution: |
+        Bootstrap the discount factors from the coupon bonds, shortest first:
+        - A pays only $103 at \(t = 1\): \(P_1 = 99.91/103 = 0.9700\).
+        - B: \(101.12 = 4(0.97) + 104P_2 \Rightarrow P_2 = (101.12 - 3.88)/104 = 0.9350\).
+        - C: \(103.50 = 5(0.97) + 5(0.935) + 105P_3 \Rightarrow P_3 = (103.50 - 9.525)/105 = 0.8950\).
+        \[ \text{Annuity} = 1{,}000 \times (0.970 + 0.935 + 0.895) = \$2{,}800.00 \]
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which strategy is an arbitrage?'
+      choices:
+        - 'Buy the annuity and short bonds A, B and C (in the right amounts)'
+        - 'Sell the annuity and buy bonds A, B and C (in the right amounts)'
+        - 'Buy the annuity and short only bond C, since only C pays at year 3'
+        - 'Buy the annuity, buy bonds A and B, and short bond C'
+      answer: 0
+      solution: |
+        The annuity is **cheap** ($2,780 < $2,800): buy it and sell its replica. Work back from year 3 to find the
+        replica: \(105q_C = 1{,}000\); \(104q_B + 5q_C = 1{,}000\); \(103q_A + 4q_B + 5q_C = 1{,}000\). All three quantities
+        come out **positive** (8.89 A, 9.16 B, 9.52 C), so the replica is long all three bonds, and you short all three.
+        - Selling the annuity is the wrong direction.
+        - Shorting C alone leaves years 1 and 2 unmatched (you would receive $1,000 but owe only $47.62), so it is not
+          riskless replication.
+        - Buying A and B would add cash inflows in years 1–2 instead of offsetting them.
+    - type: numeric
+      difficulty: 3
+      prompt: 'How many units of bond **B** do you short per annuity bought? Two decimals.'
+      answer: 9.16
+      unit: 'units'
+      tol: 0.01
+      solution: |
+        Year 3 (only C pays): \(105q_C = 1{,}000 \Rightarrow q_C = 9.5238\).
+        Year 2 (B and C pay): \(104q_B + 5(9.5238) = 1{,}000 \Rightarrow q_B = (1{,}000 - 47.619)/104 = 9.1575\).
+        Year 1: \(103q_A + 4(9.1575) + 5(9.5238) = 1{,}000 \Rightarrow q_A = 8.8908\).
+        Check the cost: \(8.8908(99.91) + 9.1575(101.12) + 9.5238(103.50) = \$2{,}800.00\) ✓. You short 9.16 units of B.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the arbitrage profit today per annuity? Dollars, two decimals.'
+      answer: 20.00
+      unit: '$'
+      tol: 0.05
+      solution: |
+        \( 2{,}800.00 - 2{,}780.00 = \$20.00 \) today. In each of years 1–3, the annuity's $1,000 exactly pays what you owe
+        on the shorted bonds.
+  source: 'Variant of Problem Set 2, Bonus problem (no quantity hints)'
+  tags: [arbitrage, bootstrapping, replication]
+
+- id: bonds-coupon-bonds-19
+  type: multi
+  difficulty: 3
+  prompt: |
+    Zero-coupon prices are \(P_1 = 0.96\) and \(P_2 = 0.92\) per $1 of face value. A 2-year Treasury with a 5% annual
+    coupon and $100 face trades at **$101.00**. Which trades lock in a riskless profit **today** with **zero** net cash
+    flow at every future date? Select all that apply.
+  choices:
+    - 'Buy 1 bond; short 5 one-year and 105 two-year $1 zeros'
+    - 'Buy 1 bond and hold it to maturity'
+    - 'Short 1 bond; buy 5 one-year and 105 two-year $1 zeros'
+    - 'Buy 1 bond; short 105 two-year $1 zeros only'
+    - 'Buy 2 bonds; short 10 one-year and 210 two-year $1 zeros'
+  answer: [0, 4]
+  solution: |
+    Fair value \(= 5(0.96) + 105(0.92) = 4.80 + 96.60 = \$101.40\), so the bond is **cheap** by $0.40.
+    - **Buy 1 bond, short 5 + 105 zeros**: today \(+101.40 - 101.00 = +\$0.40\); years 1 and 2 net to zero. ✓
+    - **Buy and hold**: costs $101.00 today. A good investment, but not zero-investment, so not an arbitrage.
+    - **Short the bond, buy the zeros**: the mirror image, a sure loss of $0.40.
+    - **Short only the 2-year zeros**: today \(96.60 - 101.00 = -\$4.40\), and the $5 coupon at year 1 is left over. Not
+      zero today and not zero at year 1.
+    - **Twice the first trade**: \(+\$0.80\) today, zero afterwards. ✓ Arbitrage trades can be scaled up.
+  source: 'L5 s.17–19; PS2 bonus logic'
+  tags: [arbitrage]

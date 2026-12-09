@@ -261,7 +261,7 @@
 
 - id: options-option-basics-16
   type: open
-  difficulty: 2
+  difficulty: 3
   prompt: |
     A long forward contract costs nothing to enter, but a call option with a strike equal to the forward price has a
     strictly positive price. Explain why.

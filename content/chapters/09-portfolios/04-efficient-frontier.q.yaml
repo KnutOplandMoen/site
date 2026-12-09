@@ -81,74 +81,138 @@
 
 - id: portfolios-efficient-frontier-06
   type: group
-  difficulty: 2
+  difficulty: 3
   prompt: |
-    Asset 1: \(E[r] = 7\%\), \(\sigma = 20\%\). Asset 2: \(E[r] = 12\%\), \(\sigma = 30\%\). Correlation 0.1.
-    No short sales or risk-free asset are involved.
+    Asset 1: \(E[r] = 7\%\), \(\sigma = 20\%\). Asset 2: \(E[r] = 12\%\), \(\sigma = 30\%\). Correlation 0.1. No
+    short sales and no risk-free asset. An analyst computed these mixes:
+
+    | Weight in asset 1 | 100% | 80% | 70% | 60% | 50% | 40% | 20% | 0% |
+    |---|---:|---:|---:|---:|---:|---:|---:|---:|
+    | \(E[r_p]\) | 7.00% | 8.00% | 8.50% | 9.00% | 9.50% | 10.00% | 11.00% | 12.00% |
+    | \(\sigma_p\) | 20.00% | 17.64% | 17.38% | 17.80% | 18.84% | 20.42% | 24.72% | 30.00% |
+  source: 'Table-reading in the style of L11 s.70 and s.84'
   parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'Judging from the table, where is the global minimum-variance (GMV) portfolio?'
+      choices:
+        - 'Between 60% and 80% in asset 1, near the 70% row'
+        - 'At 100% in asset 1, because asset 1 is the less risky asset'
+        - 'Between 40% and 50% in asset 1'
+        - 'At 50% in asset 1, because equal weights diversify best'
+      answer: 0
+      solution: |
+        The SD falls from 20.00% (100%) to 17.64% (80%) and 17.38% (70%), then rises again to 17.80% (60%). The
+        lowest SD is therefore between the 60% and 80% rows, near 70%. (Solver puts it at about 71% in asset 1.)
+        - Holding only the less risky asset is not the minimum: with \(\rho = 0.1\), adding asset 2 first lowers risk.
+        - Between 40% and 50% the SD is already rising.
+        - Equal weights are not special; the minimum depends on the variances and the covariance.
+    - type: multi
+      difficulty: 3
+      prompt: 'Select **all** mixes that no mean–variance investor would choose (they are dominated by some feasible mix of the two assets).'
+      choices:
+        - '100% in asset 1'
+        - '80% in asset 1'
+        - '60% in asset 1'
+        - '40% in asset 1'
+        - '0% in asset 1'
+      answer: [0, 1]
+      solution: |
+        The efficient branch runs from the GMV portfolio toward asset 2 (less asset 1). Mixes with **more** asset 1
+        than the GMV mix are inefficient.
+        - 100%: dominated even within the table, e.g. by 50% (9.50%, 18.84%): less risk, more return.
+        - 80%: its SD of 17.64% lies between those of the 70% and 60% rows (17.38% and 17.80%), so some mix
+          between 60% and 70% has exactly 17.64% SD and an expected return between 8.5% and 9%, more than 8%.
+          Since the SD is lower at 70% than at 80%, the GMV mix holds less than 80% in asset 1, and 80% is on the
+          inefficient branch.
+        - 60%, 40% and 0% are on the efficient branch: each has the highest return available for its SD. Which
+          one an investor picks depends on \(\gamma\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'An investor with \(U = E - \frac{\gamma}{2}\sigma^2\) and \(\gamma = 4\) must pick one of the mixes in the table. Which?'
+      choices:
+        - '60% in asset 1'
+        - '70% in asset 1, the lowest SD in the table'
+        - '50% in asset 1'
+        - '0% in asset 1, the highest expected return'
+      answer: 0
+      solution: |
+        \(U = E - 2\sigma^2\) (decimals): 100%: \(0.07 - 2(0.04) = -0.0100\); 80%: \(0.08 - 2(0.031117) = 0.0178\);
+        70%: \(0.085 - 2(0.030206) = 0.0246\); **60%: \(0.09 - 2(0.031684) = 0.0266\)**;
+        50%: \(0.095 - 2(0.035494) = 0.0240\); 40%: \(0.10 - 2(0.041698) = 0.0166\); 20% and 0% are negative.
+        - The lowest-SD mix is not optimal: a little more risk buys enough return to be worth it at \(\gamma = 4\).
+        - 50% is close but slightly worse (2.40% vs 2.66%).
+        - 0% has the highest return, but its variance penalty, \(2(0.09) = 0.18\), is enormous.
     - type: numeric
       difficulty: 2
-      prompt: 'What weight in asset 1 gives the global minimum-variance (GMV) portfolio? Answer in percent, two decimals.'
-      answer: 71.19
-      unit: '%'
-      tol: 0.1
-      solution: |
-        \(\sigma_{12} = 0.1(0.2)(0.3) = 0.006\).
-        \[ w_1 = \frac{0.09 - 0.006}{0.04 + 0.09 - 2(0.006)} = \frac{0.084}{0.118} = 71.19\% \]
-    - type: numeric
-      difficulty: 2
-      prompt: 'Standard deviation of the GMV portfolio? Answer in percent, two decimals.'
-      answer: 17.38
-      unit: '%'
-      tol: 0.05
-      solution: |
-        \(\sigma^2 = 0.7119^2(0.04) + 0.2881^2(0.09) + 2(0.7119)(0.2881)(0.006) = 0.020272 + 0.007470 + 0.002461 = 0.030203\);
-        \(\sigma = 17.38\%\), below asset 1's 20%.
-    - type: numeric
-      difficulty: 1
-      prompt: 'Expected return of the GMV portfolio? Answer in percent, two decimals.'
-      answer: 8.44
+      prompt: 'What is the utility of the mix she chooses? Answer in percent, two decimals.'
+      answer: 2.66
       unit: '%'
       tol: 0.03
       solution: |
-        \(0.7119(7\%) + 0.2881(12\%) = 4.98\% + 3.46\% = 8.44\%\). Portfolios with less than 71.19% in asset 1 (more
-        asset 2) are on the efficient branch; those with more are inefficient.
-  tags: [gmv, efficient-frontier]
+        \(U = 0.09 - 2(0.1780^2) = 0.09 - 0.0634 = 0.0266 = 2.66\%\). She values this risky portfolio like a sure
+        return of 2.66%.
+    - type: numeric
+      difficulty: 3
+      prompt: 'For which coefficient of risk aversion \(\gamma\) is an investor exactly indifferent between the 60% and the 40% mixes? Answer to two decimals.'
+      answer: 2.00
+      tol: 0.03
+      solution: |
+        Set \(U_{60} = U_{40}\): \(0.09 - \frac{\gamma}{2}(0.1780^2) = 0.10 - \frac{\gamma}{2}(0.2042^2)\).
+        \[ \frac{\gamma}{2}(0.041698 - 0.031684) = 0.01 \;\Rightarrow\; \gamma = \frac{0.02}{0.010014} = 2.00 \]
+        Investors with \(\gamma > 2\) prefer the safer 60% mix; those with \(\gamma < 2\) prefer the 40% mix.
+  tags: [efficient-frontier, utility, gmv]
 
 - id: portfolios-efficient-frontier-08
   type: group
-  difficulty: 2
+  difficulty: 3
   prompt: |
     **ABC and XYZ (PSet 3-1 Q1).** ABC: \(E[r] = 20\%\), \(\sigma = 20\%\). XYZ: \(E[r] = 15\%\), \(\sigma = 25\%\).
-    Correlation 0.2.
+    Correlation 0.2. Some mixes (no short sales):
+
+    | Weight in ABC | 100% | 90% | 80% | 70% | 60% | 50% | 40% | 30% |
+    |---|---:|---:|---:|---:|---:|---:|---:|---:|
+    | \(E[r_p]\) | 20.00% | 19.50% | 19.00% | 18.50% | 18.00% | 17.50% | 17.00% | 16.50% |
+    | \(\sigma_p\) | 20.00% | 18.66% | 17.69% | ? | 17.09% | 17.50% | 18.36% | 19.60% |
   source: 'PSet 3-1 Q1'
   parts:
     - type: numeric
       difficulty: 2
-      prompt: 'What weight in ABC gives the minimum-variance portfolio? Answer in percent, two decimals.'
-      answer: 63.64
-      unit: '%'
-      tol: 0.1
-      solution: |
-        \(\sigma_{12} = 0.01\): \(w_{ABC} = (0.0625 - 0.01)/(0.04 + 0.0625 - 0.02) = 0.0525/0.0825 = 63.64\%\).
-    - type: numeric
-      difficulty: 2
-      prompt: 'Standard deviation of that minimum-variance portfolio? Answer in percent, two decimals.'
-      answer: 17.06
+      prompt: 'Fill in the missing SD of the 70% ABC mix. Answer in percent, two decimals.'
+      answer: 17.15
       unit: '%'
       tol: 0.05
       solution: |
-        \(0.6364^2(0.04) + 0.3636^2(0.0625) + 2(0.6364)(0.3636)(0.01) = 0.01620 + 0.00826 + 0.00463 = 0.02909\);
-        \(\sigma = 17.06\%\) (expected return 18.18%).
+        \(\sigma_{12} = 0.2(0.20)(0.25) = 0.01\).
+        \[ \sigma_p^2 = 0.49(0.04) + 0.09(0.0625) + 2(0.7)(0.3)(0.01) = 0.0196 + 0.005625 + 0.0042 = 0.029425 \]
+        \(\sigma_p = 17.15\%\).
     - type: tf
       difficulty: 2
       prompt: 'Because ABC has both a higher expected return and a lower SD than XYZ, no mean–variance investor would ever hold XYZ.'
       answer: false
       solution: |
-        False. XYZ is dominated **as a stand-alone asset**, but since \(\rho = 0.2 < 1\), mixing in some XYZ lowers
-        risk: the GMV portfolio holds 36.4% XYZ and has \(\sigma = 17.06\% < 20\%\). Risk-averse investors hold
-        portfolios containing XYZ. What counts is the asset's contribution to the portfolio.
-  tags: [gmv, dominated-asset, pset]
+        False. XYZ is dominated **as a stand-alone asset**, but since \(\rho = 0.2\) is low, mixing in some XYZ lowers
+        risk: 90% ABC / 10% XYZ has an SD of 18.66% < 20% for only 0.5 points less return, and the lowest SD in the
+        table (17.09%) has 40% in XYZ. Cautious investors hold portfolios containing XYZ. What counts is the asset's
+        contribution to the portfolio.
+    - type: multi
+      difficulty: 3
+      prompt: 'Select **all** mixes that are dominated by another mix **in the table** (higher or equal SD and lower expected return).'
+      choices:
+        - '100% ABC'
+        - '80% ABC'
+        - '60% ABC'
+        - '50% ABC'
+        - '30% ABC'
+      answer: [3, 4]
+      shuffle: false
+      solution: |
+        - 50% ABC (17.50%, 17.50%) is dominated by 60% ABC (18.00%, 17.09%): less risk and more return.
+        - 30% ABC (16.50%, 19.60%) is dominated, e.g., by 80% ABC (19.00%, 17.69%).
+        - 100% ABC has the highest return of all, 80% ABC has no row with both a lower SD and a higher return, and
+          60% ABC has the lowest SD in the table, so none of these is dominated within the table.
+        The dominated mixes are those with lots of XYZ, below the minimum-variance point: the inefficient branch.
+  tags: [efficient-frontier, dominated-asset, pset]
 
 - id: portfolios-efficient-frontier-09
   type: mcq
@@ -323,3 +387,105 @@
     - The whole upper branch is efficient, not just the GMV point.
   source: 'L11 s.70, 84'
   tags: [efficient-frontier, lecture-example]
+
+- id: portfolios-efficient-frontier-18
+  type: tf
+  difficulty: 3
+  prompt: |
+    With only risky assets available (no risk-free asset), the portfolio where an investor's highest indifference
+    curve touches the efficient frontier is the tangency portfolio: the portfolio with the maximum Sharpe ratio, the
+    same for every investor.
+  answer: false
+  solution: |
+    False. L11 s.84's annotation calls this point a "tangency", but it is the tangency of the **indifference curve**
+    with the frontier. It depends on the investor's \(\gamma\): a more risk-averse investor picks a point closer to
+    the GMV portfolio. The tangency portfolio \(T\) (maximum Sharpe ratio) is defined with a **risk-free asset**, as
+    the point where the line from \(r_f\) touches the frontier, and it is the same for everyone.
+  source: 'L11 s.84 (annotation) vs L11 s.89–92'
+  tags: [efficient-frontier, indifference-curves, tangency]
+
+- id: portfolios-efficient-frontier-19
+  type: multi
+  difficulty: 3
+  prompt: |
+    IBM and Merck, monthly data, short sales allowed (L11 s.70–71). The minimum-variance mix holds about 44% IBM.
+    Select **all** portfolios below that are **inefficient**.
+
+    | Weight in IBM | Mean | SD |
+    |---|---:|---:|
+    | −50% | 0.87% | 10.57% |
+    | 10% | 0.91% | 6.45% |
+    | 60% | 0.94% | 5.76% |
+    | 80% | 0.95% | 6.52% |
+    | 150% | 0.99% | 11.51% |
+  choices:
+    - '−50% IBM'
+    - '10% IBM'
+    - '60% IBM'
+    - '80% IBM'
+    - '150% IBM'
+  answer: [0, 1]
+  solution: |
+    IBM has the higher mean, so the efficient branch consists of the mixes with **more** IBM than the
+    minimum-variance mix (about 44%), including the shorting extension beyond 100%. Mixes with less IBM are on the
+    lower branch.
+    - −50% IBM (short IBM, 150% Merck): a mix with about 139% IBM has the same SD (10.57%) and a mean of about
+      0.98%. Shorting the higher-return stock moves you **down** the frontier.
+    - 10% IBM: a mix with about 79% IBM has the same SD (6.45%) and a mean of about 0.947%.
+    - 60%, 80% and 150% IBM are on the upper branch. The 150% mix is riskier than the −50% mix, but nothing offers a
+      higher mean at its SD, so it is efficient.
+  source: 'L11 s.70–71, 84'
+  tags: [efficient-frontier, short-selling, lecture-example]
+
+- id: portfolios-efficient-frontier-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    If one of an investor's indifference curves crosses the efficient frontier at two points, the investor's optimal
+    portfolio is one of those two crossing points.
+  answer: false
+  solution: |
+    False. Between the two crossing points the frontier lies **above** that indifference curve, so those portfolios
+    give higher utility. The investor can move to a higher indifference curve until it just **touches** the frontier
+    at one point (L11 s.84). Crossing points are never optimal.
+  source: 'L11 s.83–84'
+  tags: [indifference-curves, efficient-frontier]
+
+- id: portfolios-efficient-frontier-21
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An investor with \(U = E - \frac{\gamma}{2}\sigma^2\) and \(\gamma = 4\) can put all her money either in a risky
+    portfolio (\(E = 10\%\), \(\sigma = 15\%\)) or in T-bills yielding 5%. Which does she prefer?
+  choices:
+    - 'The risky portfolio: its utility is 5.5%, above the 5% of T-bills.'
+    - 'T-bills: the utility of the risky portfolio is −20%.'
+    - 'She is exactly indifferent.'
+    - 'T-bills: a risk-averse investor always prefers a sure return.'
+  answer: 0
+  solution: |
+    \(U = 0.10 - 2(0.15^2) = 0.10 - 0.045 = 0.055\). T-bills have no variance, so their utility is 0.05. The risky
+    portfolio wins.
+    - −20% uses the SD instead of the variance: \(0.10 - 2(0.15)\).
+    - Indifference would need \(U = 5\%\) exactly; here it is 5.5%.
+    - Risk aversion means risk must be **compensated**, not that it is never worth taking.
+  tags: [utility, certainty-equivalent]
+
+- id: portfolios-efficient-frontier-22
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A portfolio has \(E = 12\%\) and \(\sigma = 20\%\). What is its mean–variance utility \(U = E - \frac{\gamma}{2}\sigma^2\)
+    for \(\gamma = 3\)?
+  choices:
+    - '6.0%'
+    - '−18.0%'
+    - '0.0%'
+    - '−588%'
+  answer: 0
+  solution: |
+    \(U = 0.12 - 1.5(0.20^2) = 0.12 - 0.06 = 0.06 = 6.0\%\).
+    - −18.0% uses the SD instead of the variance: \(0.12 - 1.5(0.20)\).
+    - 0.0% forgets the \(\frac12\): \(0.12 - 3(0.04)\).
+    - −588% works in percent units: \(12 - 1.5(20^2)\). Always use decimals.
+  tags: [utility]

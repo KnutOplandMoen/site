@@ -59,16 +59,22 @@
   tags: [cml]
 
 - id: portfolios-tangency-05
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    Same data (\(r_f = 4\%\), \(E[r_T] = 12\%\), \(\sigma_T = 20\%\)). What weight in the tangency portfolio has an
-    SD of 30%, and what weight in the risk-free asset? Enter the **risk-free** weight in percent.
-  answer: -50
-  unit: '%'
-  tol: 0.1
+    Same data (\(r_f = 4\%\), \(E[r_T] = 12\%\), \(\sigma_T = 20\%\)). Which weights give the CML portfolio with an
+    SD of 30%?
+  choices:
+    - '150% in T and −50% in the risk-free asset'
+    - '66.7% in T and 33.3% in the risk-free asset'
+    - '30% in T and 70% in the risk-free asset'
+    - '150% in T and +50% in the risk-free asset'
+  answer: 0
   solution: |
     \(y = \sigma_p/\sigma_T = 30/20 = 150\%\) in \(T\), so the risk-free weight is \(1 - 1.5 = -50\%\) (borrowing).
+    - 66.7% inverts the ratio (\(\sigma_T/\sigma_p\)); that portfolio has an SD of 13.3%.
+    - 30% confuses the target SD with the weight.
+    - Weights must sum to 100%; borrowing shows up as a **negative** risk-free weight.
   tags: [cml, leverage]
 
 - id: portfolios-tangency-06
@@ -334,3 +340,174 @@
     holdings gives the market, so \(T\)'s weights must equal market weights. That is the starting point of the CAPM.
   source: 'L20 s.27'
   tags: [tangency, capm-bridge]
+
+- id: portfolios-tangency-20
+  type: group
+  difficulty: 3
+  prompt: |
+    **From the CML to beta (recitation style).** The risk-free rate is 4%. The market portfolio M is the tangency
+    portfolio, with \(E[r_M] = 12\%\) and \(\sigma_M = 20\%\). Portfolio Q lies on the CML and has a standard
+    deviation of 15%.
+  source: 'In the style of Recitation "Risk & Returns", Example 2; L20 s.27'
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'What are Q''s expected return and composition?'
+      choices:
+        - '10%, with 75% in M and 25% in T-bills'
+        - '9%, with 75% in M and 25% in T-bills'
+        - '10%, with 75% in M and 25% borrowed at the risk-free rate'
+        - '12%, like every portfolio on the CML'
+      answer: 0
+      solution: |
+        \(y = 15/20 = 75\%\) in M and 25% in T-bills (lending).
+        \(E[r_Q] = 4\% + 0.75(12\% - 4\%) = 10\%\), or \(4\% + 0.4 \times 15\% = 10\%\) with the CML slope 0.4.
+        - 9% forgets the 25% earning \(r_f\): \(0.75 \times 12\%\) only.
+        - Borrowing would mean more than 100% in M.
+        - CML portfolios share M's **Sharpe ratio**, not its expected return.
+    - type: tf
+      difficulty: 3
+      prompt: 'Because Q holds only 75% in M, its correlation with M is 0.75.'
+      answer: false
+      solution: |
+        False. \(r_Q = 0.75\,r_M + 0.25\,r_f\): a scaled market return plus a constant. Its correlation with M is
+        exactly **1**. The 0.75 shows up in the SD (\(0.75 \times 20\% = 15\%\)) and in the beta, not in the
+        correlation.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is Q''s beta with respect to M? Answer to two decimals.'
+      answer: 0.75
+      tol: 0.005
+      solution: |
+        \(\beta_Q = \Cov(r_Q, r_M)/\sigma_M^2 = 0.75\,\sigma_M^2/\sigma_M^2 = 0.75\). Equivalently,
+        \(0.75 \times 1 + 0.25 \times 0\).
+    - type: tf
+      difficulty: 3
+      prompt: 'Q''s expected return is exactly what the security market line (CAPM) gives for its beta.'
+      answer: true
+      solution: |
+        True. SML: \(4\% + 0.75(12\% - 4\%) = 10\% = E[r_Q]\). For CML portfolios, the CML and the SML agree:
+        \(\sigma_Q/\sigma_M = \beta_Q\) because their correlation with M is 1 (L20 s.27).
+    - type: tf
+      difficulty: 3
+      prompt: |
+        Stock S also has an SD of 15%, but its beta is only 0.5. If the CAPM holds, S's expected return is 8%, so S
+        lies below the CML.
+      answer: true
+      solution: |
+        True. SML: \(E[r_S] = 4\% + 0.5(8\%) = 8\%\), while the CML gives 10% at an SD of 15%. S has the same total risk
+        as Q but less market risk. The rest of its variance is idiosyncratic and earns no premium, so S lies **below**
+        the CML, like every individual stock. Its Sharpe ratio is \(4/15 = 0.27 < 0.40\).
+  tags: [cml, correlation, capm-bridge]
+
+- id: portfolios-tangency-21
+  type: multi
+  difficulty: 3
+  prompt: |
+    Suppose the CAPM holds: the market portfolio M is the tangency portfolio and
+    \(E[r_i] = r_f + \beta_i(E[r_M] - r_f)\). Select **all** scenarios that are **consistent** with this.
+  choices:
+    - 'Stock A has E[r] = 8% and β = 1.3; stock B has E[r] = 12% and β = 0.8.'
+    - 'Stock A has E[r] = 12% and σ = 30%; the market has E[r] = 10% and σ = 30%.'
+    - 'Stock A has E[r] = 10% and σ = 32%; the market has E[r] = 11% and σ = 16%; r_f = 3%.'
+    - 'Stock A has E[r] = 10.2% and β = 0.9; the market has E[r] = 11%; r_f = 3%.'
+  answer: [2, 3]
+  solution: |
+    - Inconsistent: with a positive market risk premium, the higher-beta stock must have the higher expected
+      return (SML).
+    - Inconsistent: A has the same SD and a higher expected return than M, so A's Sharpe ratio exceeds M's for any
+      \(r_f\). Nothing can lie above the CML.
+    - Consistent: \(SR_A = 7/32 = 0.22 < SR_M = 8/16 = 0.50\). A lies below the CML, as individual stocks should.
+    - Consistent: SML gives \(3\% + 0.9(8\%) = 10.2\%\), exactly A's expected return.
+    (These are the four checks of PSet 3-5. The SML ones are developed in the [CAPM chapter](/ch/capm/).)
+  source: 'Style of PSet 3-5 Q1–Q4'
+  tags: [cml, sharpe-ratio, capm-bridge]
+
+- id: portfolios-tangency-22
+  type: mcq
+  difficulty: 3
+  prompt: |
+    Asset 1 (\(E = 10\%\), \(\sigma = 15\%\)) and asset 2 (\(E = 16\%\), \(\sigma = 30\%\)) both have a Sharpe ratio of
+    0.40 when \(r_f = 4\%\). Their correlation is 0.2. Which statement about the tangency portfolio of the two assets
+    is correct?
+  choices:
+    - 'It holds both assets and has a Sharpe ratio above 0.40.'
+    - 'Either asset alone is a tangency portfolio, since both have the same Sharpe ratio.'
+    - 'It holds both assets, but its Sharpe ratio is exactly 0.40: mixing assets with equal Sharpe ratios cannot raise it.'
+    - 'It is the global minimum-variance portfolio.'
+  answer: 0
+  solution: |
+    Mixing keeps the excess return a weighted average (here 0.40 × the weighted average of the SDs) but makes the
+    SD **smaller** than the weighted average because \(\rho < 1\). So the Sharpe ratio of a mix exceeds 0.40: the
+    50/50 mix has \(9\%/18.06\% = 0.498\), and the maximum is about 0.52 at roughly two thirds in asset 1.
+    - A tie between the two assets ignores diversification.
+    - "Cannot raise it" would be true only with \(\rho = 1\).
+    - The GMV portfolio minimizes risk; \(T\) maximizes the Sharpe ratio. They differ in general.
+  tags: [tangency, sharpe-ratio, two-asset]
+
+- id: portfolios-tangency-23
+  type: tf
+  difficulty: 3
+  prompt: |
+    If the risk-free rate rises (staying below the GMV portfolio's expected return), the tangency portfolio moves to a
+    riskier portfolio, higher up the efficient frontier.
+  answer: true
+  solution: |
+    True. The line from \(r_f\) now starts higher on the vertical axis, so it must touch the frontier further up and
+    to the right. In the lesson's example (8%/15% and 14%/30%, \(\rho = 0.1\)), \(T\) has 64% in asset 1 and
+    \(\sigma_T = 15.15\%\) when \(r_f = 3\%\), but about 55% in asset 1 and \(\sigma_T = 16.54\%\) when \(r_f = 5\%\).
+    You can watch this happen in the widget by moving the \(r_f\) slider.
+  tags: [tangency, cml]
+
+- id: portfolios-tangency-24
+  type: mcq
+  difficulty: 2
+  prompt: |
+    \(r_f = 5\%\). Portfolio X has \(E[r] = 14\%\), \(\sigma = 20\%\). Portfolio Y has \(E[r] = 8\%\), \(\sigma = 10\%\).
+    Which has the higher Sharpe ratio?
+  choices:
+    - 'X: 0.45 versus 0.30'
+    - 'Y: 0.80 versus 0.70'
+    - 'Y, because it has half the risk'
+    - 'They cannot be ranked without knowing the investor''s risk aversion.'
+  answer: 0
+  solution: |
+    \(SR_X = (14 - 5)/20 = 0.45\); \(SR_Y = (8 - 5)/10 = 0.30\). X offers more excess return per unit of risk.
+    - 0.80 and 0.70 are \(E[r]/\sigma\), without subtracting \(r_f\). That reverses the ranking.
+    - Lower risk alone says nothing about reward per unit of risk.
+    - With a risk-free asset, everyone prefers the higher Sharpe ratio and then adjusts risk by mixing with T-bills.
+      Risk aversion only matters for that mix.
+  tags: [sharpe-ratio]
+
+- id: portfolios-tangency-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    Under two-fund separation, a very risk-averse investor ends up with a portfolio that has a **higher** Sharpe
+    ratio than a risk-tolerant investor, because she takes less risk for each unit of expected return.
+  answer: false
+  solution: |
+    False. Both hold \(T\) and the risk-free asset, so both are on the CML, and every CML portfolio has the **same**
+    Sharpe ratio, \(SR_T\). The cautious investor scales excess return and risk down by the same factor; the
+    tolerant one scales both up. Neither gets a better trade-off.
+  tags: [two-fund-separation, sharpe-ratio]
+
+- id: portfolios-tangency-26
+  type: mcq
+  difficulty: 2
+  prompt: |
+    Investor A holds 60% in the tangency portfolio T (\(\sigma_T = 25\%\)) and 40% in T-bills. Investor B wants the
+    same Sharpe ratio as A but an SD of 30%. What should B hold?
+  choices:
+    - '120% in T, borrowing 20% of her wealth at the risk-free rate'
+    - 'A single stock with an SD of 30%'
+    - '60% in T and 40% in a high-volatility stock'
+    - '100% in T, which is the riskiest portfolio on the CML'
+  answer: 0
+  solution: |
+    A is on the CML (SD 15%), so A's Sharpe ratio is \(SR_T\). To keep it, B must stay on the CML:
+    \(y = 30/25 = 120\%\) in \(T\), financed by borrowing 20%.
+    - A single stock lies below the CML: same SD, lower expected return.
+    - Replacing T-bills by a risky stock leaves the CML and lowers the Sharpe ratio.
+    - The CML continues beyond \(T\) through borrowing; 100% in \(T\) has an SD of only 25%.
+  tags: [cml, leverage]
