@@ -56,13 +56,18 @@ questions:
           \times 1 = \$0.75\)M. Taxes are zero only if the machine sells at its book value.
       - type: tf
         points: 5
-        difficulty: 1
+        difficulty: 3
         prompt: |
-          **"The payback period accounts for the time value of money but ignores cash flows that arrive after the cutoff."**
-        answer: false
+          A firm's cost of capital is 9%, but it accepts a project only if the project's IRR exceeds a 14% hurdle rate. All
+          of its projects are conventional (an outlay at \(t=0\), then positive cash flows). **"Compared with using the 9%
+          cost of capital, this policy may reject some positive-NPV projects, but it can never lead the firm to accept a
+          negative-NPV project."**
+        answer: true
         solution: |
-          False. Ordinary payback ignores **both** the time value of money and all cash flows after the cutoff. Discounted
-          payback fixes the first problem but still ignores later cash flows (L3 s.40).
+          True. For a conventional project, IRR > 14% implies IRR > 9%, i.e. NPV at 9% > 0: every project the policy
+          accepts has a positive NPV. But projects with IRRs between 9% and 14% have positive NPVs and are rejected, so the
+          policy loses value (L3 s.45: hurdle rates far above the cost of capital). The guarantee relies on the
+          conventional pattern; with several sign changes the IRR rule can fail in either direction.
       - type: tf
         points: 5
         difficulty: 3
@@ -123,7 +128,7 @@ questions:
           \(CF = 0.75 \times 4.5 + 0.75 = 3.375 + 0.75 = 4.125\).
       - type: numeric
         points: 6
-        difficulty: 2
+        difficulty: 3
         prompt: 'What is the free cash flow in year 5?'
         answer: 5.875
         unit: '$M'
@@ -213,17 +218,22 @@ questions:
       | Project A | −1,000 | 600 | 600 | | |
       | Project B | −2,500 | 1,000 | 1,000 | 1,000 | 1,000 |
     parts:
-      - type: numeric
+      - type: mcq
         points: 4
         difficulty: 2
-        prompt: 'What is the IRR of Project A? Answer in percent, to two decimals.'
-        answer: 13.07
-        unit: '%'
-        tol: 0.03
+        prompt: 'Without a financial calculator, bracket the IRR of Project A. In which range does it lie?'
+        choices:
+          - 'Between 11% and 12%'
+          - 'Between 12% and 13%'
+          - 'Between 13% and 14%'
+          - 'Between 14% and 15%'
+        answer: 2
         solution: |
-          With \(x = 1/(1+\IRR)\): \(600x^2 + 600x - 1{,}000 = 0\), so
-          \[ x = \frac{-600 + \sqrt{600^2 + 4 \times 600 \times 1{,}000}}{1{,}200} = 0.8844 \;\Rightarrow\; \IRR = 13.07\%. \]
-          (Project B's IRR is about 21.9%.)
+          A is conventional, so its NPV falls as the rate rises and crosses zero once. Check the sign at the candidate rates:
+          \[ \NPV(13\%) = -1{,}000 + \frac{600}{1.13} + \frac{600}{1.13^2} = -1{,}000 + 530.97 + 469.89 = +0.86 \]
+          \[ \NPV(14\%) = -1{,}000 + \frac{600}{1.14} + \frac{600}{1.14^2} = -1{,}000 + 526.32 + 461.68 = -12.00 \]
+          The sign changes between 13% and 14% (the IRR is 13.07%). Either way it is above the 10% hurdle, consistent
+          with the positive NPV at 10%. (Project B's IRR is about 21.9%: its NPV at 20% is still positive, +88.7.)
       - type: numeric
         points: 3
         difficulty: 1
@@ -260,7 +270,7 @@ questions:
           \(\text{PI} = 3{,}169.87/2{,}500 = 1.268\). (Project A: \(1{,}041.32/1{,}000 = 1.041\).)
       - type: mcq
         points: 4
-        difficulty: 2
+        difficulty: 3
         prompt: 'Which project should the firm choose, and which rule disagrees with that choice?'
         choices:
           - 'A: it pays back faster; NPV disagrees'
@@ -269,6 +279,6 @@ questions:
           - 'Either project: both have positive NPV'
         answer: 1
         solution: |
-          B adds 669.87 of value versus 41.32 for A, so choose B. Here IRR (21.9% vs 13.07%) and PI (1.268 vs 1.041) also
-          favour B. Only payback favours A, because it ignores B's cash flows in years 3–4 and the time value of money.
+          B adds 669.87 of value versus 41.32 for A, so choose B. Here IRR (about 21.9% vs 13–14%; B's NPV is still
+          positive at 20%) and PI (1.268 vs 1.041) also favour B. Only payback favours A, because it ignores B's cash flows in years 3–4 and the time value of money.
           "Either" applies only to independent projects.

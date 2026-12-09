@@ -186,6 +186,8 @@ Net income was 13,725. Three things separate the two: (i) FCF adds back the 4,00
 :::
 ::::
 
+<div data-q="capital-budgeting-free-cash-flow-23"></div>
+
 ### Back to big tech
 
 The lecture's simplified cash flow, \(0.8 \times \text{EBITDA} + 0.2 \times \text{D\&A} - \text{CapEx}\), is exactly our formula with \(\tau = 20\%\) and no working capital. When capital spending is far above depreciation, cash flow falls well below earnings. A firm with quarterly EBITDA of $52bn, D&A of $18bn and capex of $63bn has a simplified cash flow of \(41.6 + 3.6 - 63 = -\$17.8\)bn despite a record EBITDA. Whether that capex is a good idea depends on the NPV of the cash flows it will produce later, which is precisely the capital-budgeting question.

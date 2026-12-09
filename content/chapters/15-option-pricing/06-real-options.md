@@ -49,7 +49,9 @@ An option lets you take the good outcomes and walk away from the bad ones. Stati
 plan in every state; with an option you commit only in the states where it pays. When the option is an **add-on** to
 a project you would otherwise take as planned (the right to expand it later, or to abandon it), the value of the
 project with flexibility is
-\[ \begin{aligned} &\text{value with flexibility} \ &\quad = \text{static NPV} + \text{option value} \end{aligned} \]
+
+> **value with flexibility = static NPV + option value**,
+
 which is never below the static NPV.
 
 ::: pitfall The option to wait is different

@@ -79,7 +79,9 @@ The "same" project goes from +57 to −34 once competitive response is included.
 
 ### Capital rationing in one line
 
-With **independent** projects and **unlimited** capital, take every positive-NPV project. When capital is limited, the goal is still to **maximize total NPV**, now subject to the budget, which may mean passing on a positive-NPV project to fund a better *combination*. The course raises capital rationing only as a question to ask. You will not be asked for formal ranking techniques.
+With **independent** projects and **unlimited** capital, take every positive-NPV project. When capital is limited, the goal is still to **maximize total NPV**, now subject to the budget, which may mean passing on a positive-NPV project to fund a better *combination*. The course raises capital rationing only as a question to ask. You will not be asked for formal ranking techniques; listing the affordable combinations and comparing their total NPVs is all you need.
+
+<div data-q="capital-budgeting-in-practice-17"></div>
 
 ## From projects to whole firms: Tesla and Tottenham
 

@@ -312,3 +312,174 @@
     ignore (L1 s.21).
   source: 'L1 s.21'
   tags: [discount-rate]
+
+- id: npv-time-value-18
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A start-up's cash flow next year is uncertain: $5M or $0 with equal probability. Because we discount the
+    expected cash flow of $2.5M (not the best case), the risk is already accounted for, and the correct discount
+    rate is the risk-free rate."**
+  answer: false
+  solution: |
+    False. Taking the expectation only removes the *optimism* of using the best case. It does not compensate
+    investors for bearing the risk. Risk-averse investors value a risky $2.5M below a sure $2.5M, so the discount
+    rate must be the risk-free rate **plus a risk premium**: "the average rate of return for assets of similar risk"
+    (L1 s.34–35). Discounting the expected cash flow at \(r_f\) overstates the value.
+  source: 'L1 s.34–35'
+  tags: [discount-rate, risk-premium]
+
+- id: npv-time-value-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"At a constant discount rate, a $1,000 payment due in 10 years is worth $500 today. Then a $1,000 payment due in
+    20 years is worth $250 today."**
+  answer: true
+  solution: |
+    True. \(1{,}000/(1+r)^{10} = 500\) means \((1+r)^{10} = 2\). Then \((1+r)^{20} = 2^2 = 4\), so the 20-year payment is
+    worth \(1{,}000/4 = \$250\). Discount factors multiply: each extra 10 years halves the value again. (The rate is
+    \(2^{1/10} - 1 = 7.18\%\), but you do not need it.) A linear guess, "$0 at 20 years" or "$500 − $250 per decade",
+    is the error this question targets.
+  tags: [pv, discounting]
+
+- id: npv-time-value-20
+  type: multi
+  difficulty: 2
+  prompt: 'Which of the following statements about the discount rate are correct? Select all that apply.'
+  choices:
+    - For a riskless cash flow, the discount rate is the interest rate on a safe investment.
+    - The discount rate for a risky cash flow is the risk-free rate plus a risk premium.
+    - If you are indifferent between $1 today and $1.06 in one year, your one-year discount rate is 6%.
+    - Because the discount rate is the same number every year, a 1-point rise in the rate lowers the PV of every future cash flow by the same percentage.
+    - A project's discount rate is the interest rate the firm happens to pay on its existing bank loan, whatever the project's risk.
+  answer: [0, 1, 2]
+  solution: |
+    Correct:
+    - Safe cash flows are discounted at the interest rate on a safe investment (L1 s.21).
+    - Risky cash flows need a risk premium on top of the risk-free rate (L1 s.34).
+    - The indifference definition: $1 today ↔ $\((1+r)\) next year, so \(r = 6\%\) (L1 s.21).
+
+    Wrong:
+    - "Same percentage for every cash flow" is false. The rate is compounded \(t\) times, so a 1-point rise lowers the
+      PV of a 1-year cash flow by about 1% but that of a 30-year cash flow by about 25%.
+    - The firm's borrowing rate on an old loan says nothing about this project's risk. The right rate is the return
+      on assets of **similar risk** to the project.
+  source: 'L1 s.21, s.34–35'
+  tags: [discount-rate]
+
+- id: npv-time-value-21
+  type: group
+  difficulty: 3
+  prompt: |
+    A client owes you money and offers two riskless ways to pay: **A:** $10,000 in 3 years, or **B:** $12,100 in
+    5 years.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'At a 6% discount rate, what is PV(B) − PV(A)? (in $, 2 decimals; negative if A is worth more)'
+      answer: 645.63
+      unit: '$'
+      tol: 1
+      solution: |
+        \(\PV_A = 10{,}000/1.06^3 = \$8{,}396.19\) and \(\PV_B = 12{,}100/1.06^5 = \$9{,}041.82\).
+        Difference: \(9{,}041.82 - 8{,}396.19 = +\$645.63\). At 6%, B is worth more.
+    - type: numeric
+      difficulty: 3
+      prompt: 'At what annual discount rate are you exactly indifferent between A and B? (in %, 2 decimals)'
+      answer: 10
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Indifference means equal PVs: \(10{,}000/(1+r)^3 = 12{,}100/(1+r)^5\). Multiply both sides by \((1+r)^5\):
+        \[ (1+r)^2 = \frac{12{,}100}{10{,}000} = 1.21 \quad\Rightarrow\quad r = 10\%. \]
+        Waiting the extra two years from \(t = 3\) to \(t = 5\) turns $10,000 into $12,100, a 10% return per year. The
+        first three years of discounting are common to both options and cancel out.
+    - type: mcq
+      difficulty: 3
+      prompt: 'Your discount rate is 12%. Which option do you prefer?'
+      choices:
+        - A, because waiting two more years earns only 10% a year, less than your 12% discount rate
+        - B, because $12,100 is more than $10,000
+        - B, because at 6% it was worth more, and the ranking of two cash flows does not depend on the rate
+        - You are indifferent, because both options are riskless
+      answer: 0
+      solution: |
+        At 12%: \(\PV_A = 10{,}000/1.12^3 = \$7{,}117.80\) and \(\PV_B = 12{,}100/1.12^5 = \$6{,}865.86\), so **A**. B
+        effectively pays 10% a year for the extra wait. Above that breakeven rate you prefer the earlier payment, and
+        below it the later one. The larger nominal amount and the ranking at 6% do not settle the question: the ranking
+        flips at 10%. Riskless does not mean equivalent, because the two payments come at different dates.
+  tags: [pv, comparison, breakeven-rate]
+
+- id: npv-time-value-22
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A new product line is expected to generate $1.1M one year from now. Its risk is similar to that of large stocks
+    (historical average return 11.2%), while T-bills yield 3.3%. A colleague discounts the $1.1M at 3.3% "because it
+    is an expected value". By roughly what percentage does he overstate the product line's value?
+  choices:
+    - 'About 7.6%'
+    - 'About 7.9%, the risk premium'
+    - 'About 3.3%'
+    - 'Not at all, because the cash flow is an expectation'
+  answer: 0
+  solution: |
+    Correct value: \(1.1/1.112 = \$0.9892\)M. His value: \(1.1/1.033 = \$1.0649\)M. Overstatement:
+    \(1.0649/0.9892 - 1 = 1.112/1.033 - 1 = 7.6\%\).
+    - The risk premium (7.9 points) is a difference in **rates**, not the percentage error in value. For a one-year
+      cash flow the two are close but not equal, and for distant cash flows the error in value is much larger than the
+      premium.
+    - 3.3% is the T-bill rate itself.
+    - Using an expected cash flow does not remove the need for a risk premium in the rate (L1 s.34–35).
+  source: 'L1 s.34–35'
+  tags: [risk-premium, pv]
+
+- id: npv-time-value-23
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"If the discount rate is 7% per year for every horizon, being indifferent between $1 today and $1.07 in one
+    year means you are also indifferent between $1 today and $1.14 in two years."**
+  answer: false
+  solution: |
+    False. Discount factors compound: $1 today is equivalent to \(1.07^2 = \$1.1449\) in two years, not $1.14. The
+    gap is the interest earned in year 2 on the first year's 7 cents. At $1.14 you would prefer the dollar today.
+  source: 'L1 s.18–21'
+  tags: [pv, compounding]
+
+- id: npv-time-value-24
+  type: mcq
+  difficulty: 2
+  prompt: 'The discount rate is 5%. Which of these riskless payments is worth the most today?'
+  choices:
+    - '$1,000 today'
+    - '$1,040 in one year'
+    - '$1,100 in two years'
+    - '$1,160 in three years'
+  answer: 3
+  solution: |
+    Convert each to today's dollars:
+    - $1,000 today is worth $1,000.00.
+    - \(1{,}040/1.05 = \$990.48\)
+    - \(1{,}100/1.05^2 = \$997.73\)
+    - \(1{,}160/1.05^3 = \$1{,}002.05\)
+
+    The $1,160 in three years wins, by a small margin. "Money today is always best" is wrong: a later payment can be
+    worth more if it is large enough. Only discounting settles it.
+  tags: [pv, comparison]
+
+- id: npv-time-value-25
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"If the discount rate rises from 5% to 6%, the present value of a riskless payment due in 30 years falls by
+    about 1%, the same as for a payment due next year."**
+  answer: false
+  solution: |
+    False. The PV ratio is \((1.05/1.06)^t\). For \(t = 1\) it is 0.9906 (−0.9%), but for \(t = 30\) it is
+    \(0.9906^{30} = 0.7525\), a fall of about **25%**. The rate change is compounded over every year of waiting, which
+    is why long-lived assets (pensions, real estate, terminal values) are so sensitive to the discount rate
+    (L1 s.35–36).
+  source: 'L1 s.35–36'
+  tags: [pv, sensitivity]

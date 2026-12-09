@@ -64,7 +64,8 @@
     Customers prepay (WC = −58% of revenue), so revenue growth makes \(\Delta \text{WC} < 0\) and **releases** cash.
 - front: 'Working capital in finite vs perpetual projects'
   back: |
-    Finite: invest at start, recover (untaxed) at the end. Perpetual: invested once, never recovered.
+    Finite: invest at start, recover (untaxed) at the end. Perpetual: invested once, never recovered. A growing going
+    concern with WC proportional to sales invests a little more every year, forever.
 - front: 'After-tax salvage value'
   back: |
     \(S - \tau(S - \text{BV})\). Sold at book value: no tax. Fully depreciated: keep \(S(1-\tau)\). Sold below BV: tax saving.

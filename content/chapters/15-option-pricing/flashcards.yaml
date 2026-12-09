@@ -143,7 +143,13 @@
 - front: 'Real option mapping'
   back: |
     Underlying = value of the project (PV of its cash flows); strike = investment cost (or salvage value for abandonment).
-    Value with flexibility = static NPV + option value.
+    Add-on options (expand, abandon): value with flexibility = static NPV + option value.
+
+- front: 'Option to wait: is the value "static NPV + call value"?'
+  back: |
+    No. The call on the project (strike = investment) is the whole opportunity, so its value already is the value with
+    flexibility. Example: static NPV −5, call 21.43 ⇒ opportunity worth 21.43 (not 16.43); waiting adds 26.43 vs
+    investing now.
 
 - front: 'Option to abandon: call or put?'
   back: |

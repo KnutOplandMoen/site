@@ -52,7 +52,8 @@ At a node with stock price \(S\), whose two successor nodes have stock prices \(
 **Payoffs at \(t = 2\):** \(C_{uu} = 62.5\), \(C_{ud} = 0\), \(C_{dd} = 0\).
 
 **Node u** (\(S = 75\)): replicate \((62.5, 0)\):
-\[ 112.5a + 1.1b = 62.5,\quad 37.5a + 1.1b = 0 \]
+\[ 112.5a + 1.1b = 62.5 \]
+\[ 37.5a + 1.1b = 0 \]
 \[ \Rightarrow\; a = \frac{62.5}{75} = 0.8333 \]
 \[ b = \frac{-0.8333 \times 37.5}{1.1} = -28.41 \]
 \(C_u = 0.8333 \times 75 - 28.41 = \$34.09\).

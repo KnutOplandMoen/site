@@ -11,17 +11,23 @@
   tags: [fv]
 
 - id: npv-future-value-02
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     $10,000 is invested for 20 years at 8% per year. How much more do you end up with under annual compounding than
-    under simple interest (8% of the original $10,000 each year)? (in $, 2 decimals)
-  answer: 20609.57
-  unit: '$'
-  tol: '0.1%'
+    under simple interest (8% of the original $10,000 each year)?
+  choices:
+    - '$20,609.57'
+    - '$16,000.00'
+    - '$36,609.57'
+    - 'Nothing: 8% a year is 8% a year'
+  answer: 0
   solution: |
     Compound: \(10{,}000 \times 1.08^{20} = \$46{,}609.57\). Simple: \(10{,}000 \times (1 + 20 \times 0.08) = \$26{,}000\).
     Difference: **$20,609.57** of interest on interest.
+    - $16,000 is the total simple interest (\(20 \times \$800\)), not the difference.
+    - $36,609.57 is the total compound interest (\(46{,}609.57 - 10{,}000\)).
+    - The two methods differ because compound interest also earns interest.
   tags: [fv, compounding]
 
 - id: npv-future-value-03
@@ -126,31 +132,45 @@
   tags: [apr-ear]
 
 - id: npv-future-value-10
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    An investment earns an effective annual rate of 6%. What is the equivalent **monthly** rate? (in %, 4 decimals)
-  answer: 0.4868
-  unit: '%'
-  tol: 0.0005
+    (Extension: the lecture only converts APR → EAR.) An investment earns an effective annual rate of 6%. What is the
+    equivalent **monthly** rate?
+  choices:
+    - '0.4868%'
+    - '0.5000%'
+    - '0.5140%'
+    - '0.0500%'
+  answer: 0
   solution: |
     \[ r_{\text{month}} = (1.06)^{1/12} - 1 = 0.4868\%. \]
-    \(6\%/12 = 0.5\%\) is wrong: 0.5% a month compounds to \(1.005^{12} - 1 = 6.17\%\) a year.
-  tags: [apr-ear]
+    Check: \(1.004868^{12} = 1.06\).
+    - 0.5% is \(6\%/12\). Dividing works for an APR, not for an EAR: 0.5% a month compounds to
+      \(1.005^{12} - 1 = 6.17\%\) a year.
+    - 0.5140% is \(6.17\%/12\), the same mistake in the other direction.
+    - 0.05% is off by a factor of 10.
+  tags: [apr-ear, extension]
 
 - id: npv-future-value-11
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    A lender wants to earn an effective annual rate of 10% on a loan with monthly compounding. What APR should it
-    quote? (in %, 3 decimals)
-  answer: 9.569
-  unit: '%'
-  tol: 0.002
+    (Extension: the lecture only converts APR → EAR.) A lender wants to earn an effective annual rate of 10% on a loan
+    with monthly compounding. What APR should it quote?
+  choices:
+    - '9.569%'
+    - '10.000%'
+    - '10.471%'
+    - '0.833%'
+  answer: 0
   solution: |
-    Monthly rate \(= 1.10^{1/12} - 1 = 0.79741\%\). \(\text{APR} = 12 \times 0.79741\% = 9.569\%\). With monthly compounding,
-    a 9.569% APR is a 10% EAR.
-  tags: [apr-ear]
+    Monthly rate \(= 1.10^{1/12} - 1 = 0.79741\%\), so \(\text{APR} = 12 \times 0.79741\% = 9.569\%\). Check:
+    \((1 + 0.09569/12)^{12} - 1 = 10.00\%\).
+    - Quoting 10% APR would give an EAR of \((1 + 0.10/12)^{12} - 1 = 10.47\%\), more than the lender needs.
+    - 10.471% goes the wrong way: it is the EAR of a 10% APR.
+    - 0.833% is \(10\%/12\), a (wrong) monthly rate, not an APR.
+  tags: [apr-ear, extension]
 
 - id: npv-future-value-12
   type: mcq
@@ -174,7 +194,7 @@
 
 - id: npv-future-value-13
   type: group
-  difficulty: 3
+  difficulty: 2
   prompt: |
     A credit card charges 21% APR, compounded monthly. You carry a $5,000 balance and make no payments (ignore fees).
   parts:

@@ -77,31 +77,41 @@
   tags: [npv, ai-example, policy]
 
 - id: npv-npv-rule-06
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     Project X has an NPV of $12 million. Project Y's cash flows, including its initial investment, are exactly 2.5
-    times those of X at every date, and Y has the same risk. What is Y's NPV? (in $ millions)
-  answer: 30
-  unit: '$M'
-  tol: 0.01
+    times those of X at every date, and Y has the same risk. What is Y's NPV?
+  choices:
+    - '$30 million'
+    - '$12 million, because NPV does not depend on scale'
+    - '$4.8 million'
+    - 'It cannot be determined without the discount rate'
+  answer: 0
   solution: |
-    Scaling property (L1 s.24): \(\NPV(2.5\,CF) = 2.5 \times \NPV(CF) = 2.5 \times 12 = \$30\)M.
+    Scaling property (L1 s.24): \(\NPV(2.5\,CF) = 2.5 \times \NPV(CF) = 2.5 \times 12 = \$30\)M. Every term of the NPV sum,
+    including \(CF_0\), is multiplied by 2.5, so the discount rate is not needed (it is the same for both because the
+    risk is the same). Dividing by 2.5 ($4.8M) gets the scaling backwards, and NPV is in dollars, so it does scale.
   source: 'L1 s.24'
   tags: [npv-properties]
 
 - id: npv-npv-rule-07
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     A firm evaluates two independent projects with non-interacting cash flows: P has NPV = +$35M and Q has NPV = −$10M.
-    A manager proposes to bundle them as "Project P+Q". What is the NPV of the bundle? (in $ millions)
-  answer: 25
-  unit: '$M'
-  tol: 0.01
+    A manager proposes to bundle them as "Project P+Q". What is the bundle's NPV, and what should the firm do?
+  choices:
+    - 'NPV = $25M; take P alone, which is worth $10M more than the bundle'
+    - 'NPV = $25M; take the bundle, because its NPV is positive'
+    - 'NPV = $45M; take the bundle'
+    - 'The bundle''s NPV cannot be computed without the cash flows of P and Q'
+  answer: 0
   solution: |
-    Additivity: \(\NPV(P+Q) = 35 + (-10) = \$25\)M. The bundle looks attractive, but the firm should take **only P**
-    ($35M > $25M). Bundling a negative-NPV project with a good one hides value destruction.
+    Additivity (L1 s.24): \(\NPV(P+Q) = 35 + (-10) = \$25\)M. No cash flows are needed, because NPVs of
+    non-interacting projects simply add. The bundle looks attractive, but the firm should take **only P** ($35M >
+    $25M). Bundling a negative-NPV project with a good one hides value destruction. Getting $45M treats Q's NPV as
+    +$10M.
   source: 'L1 s.24'
   tags: [npv-properties]
 
@@ -320,3 +330,147 @@
     at \(r = 0\).
   source: 'L1 s.30'
   tags: [npv, ai-example]
+
+- id: npv-npv-rule-18
+  type: group
+  difficulty: 3
+  prompt: |
+    A firm must choose one of two mutually exclusive projects with the same up-front cost and the same risk
+    ($ thousands):
+
+    | Project | \(t=0\) | \(t=1\) | \(t=2\) | \(t=3\) |
+    |---|---:|---:|---:|---:|
+    | Quick | −1,000 | 1,200 | 0 | 0 |
+    | Patient | −1,000 | 0 | 0 | 1,452 |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the NPV of Patient at a 6% discount rate? (in $ thousands, 2 decimals)'
+      answer: 219.13
+      unit: '$K'
+      tol: 0.3
+      solution: |
+        \(1{,}452/1.06^3 - 1{,}000 = 1{,}452/1.191016 - 1{,}000 = 219.13\). (Quick at 6%: \(1{,}200/1.06 - 1{,}000 = 132.08\),
+        so Patient wins at 6%.)
+    - type: numeric
+      difficulty: 3
+      prompt: 'At what discount rate do the two projects have the same NPV? (in %, 2 decimals)'
+      answer: 10
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Both cost 1,000 at \(t = 0\), so equal NPVs require equal PVs of the inflows:
+        \[ \frac{1{,}200}{1+r} = \frac{1{,}452}{(1+r)^3} \quad\Rightarrow\quad (1+r)^2 = \frac{1{,}452}{1{,}200} = 1.21 \quad\Rightarrow\quad r = 10\%. \]
+        This crossover rate is the return Patient earns for waiting two extra years: 1,200 at \(t = 1\) grows to
+        1,452 at \(t = 3\) at exactly 10% a year.
+    - type: mcq
+      difficulty: 3
+      prompt: 'For which discount rates should the firm choose Patient?'
+      choices:
+        - For rates below 10%
+        - For every rate, because its undiscounted cash inflow is larger
+        - For rates above 10%
+        - Never, because Quick has the higher IRR (20% vs about 13.2%)
+      answer: 0
+      solution: |
+        Patient's distant cash flow is discounted more heavily as \(r\) rises, so its NPV profile is steeper. Below
+        10% Patient has the higher NPV, and above 10% Quick does. The NPV profiles **cross**, unlike the lecture's AI
+        example, where B wins at every positive rate. The undiscounted total (1,452 vs 1,200) only decides at
+        \(r = 0\). The IRR ranking ignores the timing difference and gives the wrong answer for every rate below 10%:
+        the NPV rule, not the IRR, decides between mutually exclusive projects.
+    - type: mcq
+      difficulty: 3
+      prompt: 'The correct discount rate turns out to be 12%. Which project should the firm choose, and what is its NPV?'
+      choices:
+        - 'Quick, with NPV = $71.43K'
+        - 'Patient, with NPV = $33.50K'
+        - 'Patient, with NPV = $219.13K'
+        - 'Quick, with NPV = $132.08K'
+      answer: 0
+      solution: |
+        At 12%: Quick \(= 1{,}200/1.12 - 1{,}000 = 71.43\) and Patient \(= 1{,}452/1.12^3 - 1{,}000 = 1{,}452/1.404928 - 1{,}000 = 33.50\).
+        Both are positive, but 12% is above the 10% crossover, so **Quick** wins. $219.13K and $132.08K are the NPVs at
+        6%, not 12%.
+  tags: [npv, comparison, npv-profile]
+
+- id: npv-npv-rule-19
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"Raising the discount rate always lowers a project's NPV."**
+  answer: false
+  solution: |
+    False. It is true for the usual pattern (an investment first, inflows later), but not when large **outflows come
+    late**. Example: a mine costs 100 today, earns 250 in year 1 and requires a 160 clean-up in year 2. Its NPV is
+    −10 at 0%, −4.96 at 10% and −2.78 at 20%: a higher rate shrinks the PV of the late clean-up cost more than that of
+    the earlier inflow, so the NPV **rises**. Always compute the NPV at the right rate rather than rely on a rule of
+    thumb.
+  tags: [npv, npv-profile]
+
+- id: npv-npv-rule-20
+  type: multi
+  difficulty: 3
+  prompt: |
+    Recall the lecture's AI example (\(r = 5\%\)): Strategy A has cash flows −1,000, 500, 400, 300 and Strategy B has
+    −200, −200, 300, 300 at \(t = 0, 1, 2, 3\) ($M); \(\NPV_A = 98.2\) and \(\NPV_B = 140.8\). Which statements are
+    correct? Select all that apply.
+  choices:
+    - At any positive discount rate, B has the higher NPV.
+    - At a discount rate of zero, both strategies have an NPV of $200M.
+    - A government grant of about $42.6M, paid today to the firm if it chooses A, would make the firm indifferent at 5%.
+    - B is better because its undiscounted total cash flow is higher.
+    - If the discount rate rose to 15%, the firm should switch to A.
+  answer: [0, 1, 2]
+  solution: |
+    Correct:
+    - B is A plus a "loan": relative to A, B receives 800 at \(t = 0\) and repays 700 at \(t = 1\) and 100 at \(t = 2\)
+      (the year-3 cash flows are equal). Because the repayments are discounted, this loan is worth more than it costs at
+      any \(r > 0\), so B wins at every positive rate.
+    - At \(r = 0\) the NPV is the plain sum: \(-1{,}000 + 500 + 400 + 300 = 200\) and \(-200 - 200 + 300 + 300 = 200\).
+    - The PV gap is \(140.78 - 98.15 = 42.63\), so a grant of that size **today** closes it. (Paid at \(t = 1\) it would
+      have to be \(42.63 \times 1.05 = 44.76\).)
+
+    Wrong:
+    - The undiscounted totals are equal (+200), so they cannot explain B's advantage. Timing does.
+    - At 15%, \(\NPV_A = -65.5\) and \(\NPV_B = +50.2\). B still wins.
+  source: 'L1 s.25–30'
+  tags: [npv, ai-example, npv-profile]
+
+- id: npv-npv-rule-21
+  type: mcq
+  difficulty: 2
+  prompt: |
+    At a 10% discount rate, project X (−100 today, +60 at \(t = 1\), +60 at \(t = 2\)) has an NPV of 4.13. Project Y
+    costs the same 100 today but pays +120 at \(t = 1\) and +120 at \(t = 2\). What is Y's NPV?
+  choices:
+    - '8.26, by the scaling property'
+    - '108.26'
+    - '4.13, since both cost the same'
+    - '140.00'
+  answer: 1
+  solution: |
+    \(\NPV_Y = -100 + 120/1.1 + 120/1.1^2 = -100 + 109.09 + 99.17 = 108.26\).
+    The scaling property applies only when **every** cash flow, including \(CF_0\), is scaled. Here only the inflows
+    double, so \(\NPV_Y = 2 \times \PV(\text{inflows of X}) - 100 = 2 \times 104.13 - 100 = 108.26\), not
+    \(2 \times 4.13\). 140 is the undiscounted sum.
+  source: 'L1 s.24'
+  tags: [npv-properties]
+
+- id: npv-npv-rule-22
+  type: numeric
+  difficulty: 3
+  prompt: |
+    In the lecture's AI example (\(r = 5\%\)), \(\NPV_B - \NPV_A = \$42.63\)M. The government wants the firm to choose
+    the faster Strategy A and offers a subsidy paid as **three equal annual installments at \(t = 1, 2, 3\)** if the firm
+    chooses A. What is the minimum installment that makes the firm (weakly) prefer A? (in $ millions, 2 decimals)
+  answer: 15.65
+  unit: '$M'
+  tol: 0.03
+  solution: |
+    The PV of the three installments must cover the gap. The PV of $1 at \(t = 1, 2, 3\) is
+    \(1/1.05 + 1/1.05^2 + 1/1.05^3 = 0.9524 + 0.9070 + 0.8638 = 2.7232\). So
+    \[ S = \frac{42.63}{2.7232} = \$15.65\text{M per year}. \]
+    Splitting the gap into three undiscounted pieces (\(42.63/3 = 14.21\)) ignores that the money arrives later and is
+    worth less. (The sum of discount factors is the annuity factor of [Annuities](/ch/npv/annuities/).)
+  source: 'L1 s.30 discussion prompt (variant)'
+  tags: [npv, ai-example, policy]

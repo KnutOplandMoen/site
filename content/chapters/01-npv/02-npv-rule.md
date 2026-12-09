@@ -68,8 +68,9 @@ The lecture implements this in Excel with `=D10/(1+$C$6)^D9`: cash flow divided 
 ### Why B wins at any positive discount rate
 
 Add up the undiscounted cash flows and both strategies give **+$200M**. At \(r = 0\) they tie. For any \(r > 0\),
-B is better. B's advantage is that it **postpones investment**: it spends $800M less at \(t = 0\), and its later
-costs and its lower year-1 to year-3 income are discounted. The figure plots each NPV against the discount rate (the
+B is better. B's advantage is that it **postpones investment**. Relative to A, B is like borrowing $800M at
+\(t = 0\) and paying back $700M at \(t = 1\) and $100M at \(t = 2\) (the year-3 cash flows are the same). Because the
+repayments are discounted, this "loan" is worth more than it costs at any \(r > 0\). The figure plots each NPV against the discount rate (the
 NPV profile, used again in [IRR](/ch/capital-budgeting/irr/)).
 
 <figure class="fig">

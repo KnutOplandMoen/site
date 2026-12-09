@@ -95,6 +95,10 @@ Working capital costs this product line $6.55k of value. Growth absorbs cash, an
 
 <div data-q="capital-budgeting-working-capital-12"></div>
 
+A **going concern** is different. A firm that operates forever never gets its working capital back, and if its sales keep growing with WC a fixed percentage of sales, it must invest a little more working capital every year, forever. Those outflows are a permanent drag on free cash flow, which is why growth "costs" cash for a firm with positive working capital.
+
+<div data-q="capital-budgeting-working-capital-17"></div>
+
 ## Negative working capital: getting paid first
 
 Some businesses collect cash **before** they deliver: airlines, subscription software, and football clubs selling season tickets. The cash received early is a liability (deferred revenue, or in the Tottenham case "accounts payable": the club "owes" fans the matches they prepaid). In those businesses working capital can be **negative**. The Tottenham case assumes **WC = −58% of total revenues**.
