@@ -49,7 +49,8 @@ An option lets you take the good outcomes and walk away from the bad ones. Stati
 plan in every state; with an option you commit only in the states where it pays. When the option is an **add-on** to
 a project you would otherwise take as planned (the right to expand it later, or to abandon it), the value of the
 project with flexibility is
-\[ \text{value with flexibility} = \text{static NPV} + \text{value of the real option(s)} \;\ge\; \text{static NPV}. \]
+\[ \text{value with flexibility} = \text{static NPV} + \text{option value} \]
+which is never below the static NPV.
 
 ::: pitfall The option to wait is different
 For the **option to wait**, the call *is* the whole investment opportunity: it is the right to pay the investment cost
@@ -80,7 +81,8 @@ Waiting is a **call** on the project with strike \$105M expiring in one year. Pa
 strong demand \(\max(150 - 105, 0) = 45\); weak demand \(\max(60 - 105, 0) = 0\) — you simply don't build.
 
 Replicate with \(a\) units of "project value" and \(b\) of the bond:
-\[ a = \frac{45 - 0}{150 - 60} = 0.5, \qquad b = \frac{0 - 0.5 \times 60}{1.05} = -28.57. \]
+\[ a = \frac{45 - 0}{150 - 60} = 0.5 \]
+\[ b = \frac{0 - 0.5 \times 60}{1.05} = -28.57. \]
 Value \(= 0.5 \times 100 - 28.57 = \$21.43\)M.
 
 So the opportunity is worth \$21.43M if the firm keeps the flexibility, versus \(-\$5\)M if it commits today. **Wait**,

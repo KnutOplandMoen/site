@@ -317,3 +317,138 @@
     True. For each project separately, PI > 1 ⇔ NPV > 0. With independent projects and no capital limit, both rules
     accept the same projects. PI's scale problem only matters when projects compete (mutually exclusive choices).
   tags: [pi]
+
+- id: capital-budgeting-payback-pi-17
+  type: group
+  difficulty: 3
+  prompt: |
+    A project costs **$1,000k** today and returns ($k) **300, 350, 400, 300, 200** at the end of years 1–5. The discount
+    rate is **10%**. Its ordinary payback period is 3 years.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is its discounted payback period (whole years)?'
+      answer: 4
+      unit: 'years'
+      tol: 0
+      solution: |
+        Discounted cash flows: 272.73, 289.26, 300.53, 204.90, 124.18. Cumulative: 272.73, 561.98, 862.51 (year 3, still
+        below 1,000), **1,067.41** (year 4). Discounted payback = 4 years.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is its profitability index? Answer to three decimals.'
+      answer: 1.192
+      unit: 'x'
+      tol: 0.002
+      solution: |
+        PV of the future cash flows \(= 1{,}191.60\) (the last cumulative figure), so \(\text{PI} = 1{,}191.60/1{,}000 = 1.192\)
+        and \(\NPV = +191.60\).
+    - type: mcq
+      difficulty: 3
+      prompt: 'The firm accepts projects only if their **discounted** payback is at most 3 years. What happens, and is it right?'
+      choices:
+        - 'Accepted, because the ordinary payback is 3 years; correct'
+        - 'Rejected, because the discounted payback is 4 years; a mistake, since the project adds about $191.6k of value'
+        - 'Rejected; correct, because a PI of 1.19 is too close to 1 to be worth the risk'
+        - 'Accepted, because discounted payback never rejects a positive-NPV project'
+      answer: 1
+      solution: |
+        The rule looks at discounted payback (4 years > 3), so it rejects. But NPV = +191.6k > 0 (PI 1.19 > 1): the
+        rule throws away value because it ignores what happens after the cutoff, here years 4–5. Discounted payback never
+        *accepts* a negative-NPV conventional project, but it can *reject* positive-NPV ones. A PI close to 1 is not a
+        reason to reject; risk belongs in the discount rate.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"If the firm set its discounted-payback cutoff equal to the project's full life (5 years), the rule would
+        accept a conventional project exactly when its NPV is non-negative."**
+      answer: true
+      solution: |
+        True. With the cutoff at the full life \(T\), "discounted payback \(\le T\)" means the PV of *all* future cash flows
+        covers \(I_0\), i.e. \(\NPV \ge 0\). The rule then ignores nothing and becomes the NPV rule. Every shorter cutoff
+        ignores the cash flows after it.
+  source: 'L3 s.38–41'
+  tags: [payback, discounted-payback, pi]
+
+- id: capital-budgeting-payback-pi-18
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A project costs $500k and returns $200k at the end of each of years 1 and 2, then \(X\) at the end of year 3. The
+    discount rate is 10%. What is the smallest \(X\) for which the project's **discounted** payback period is 3 years?
+    Answer in $ thousands, to one decimal.
+  answer: 203.5
+  unit: '$k'
+  tol: 0.2
+  solution: |
+    After two years the discounted inflows are \(200/1.1 + 200/1.21 = 181.82 + 165.29 = 347.11\), so \(500 - 347.11 = 152.89\)
+    of PV is still missing. Year 3 must supply at least that in PV:
+    \[ \frac{X}{1.1^3} \ge 152.89 \;\Rightarrow\; X \ge 152.89 \times 1.331 = \$203.5\text{k}. \]
+    The undiscounted payback would need only \(X \ge 100\): discounting raises the bar.
+  tags: [discounted-payback]
+
+- id: capital-budgeting-payback-pi-19
+  type: multi
+  difficulty: 3
+  prompt: |
+    A "slow starter" project costs 200 today and pays nothing until a single 500 at the end of year 4. The firm uses a
+    10% discount rate (and 10% hurdle rate) and a **3-year** cutoff for both payback rules. Which rules **accept** it?
+    (Select all that apply.)
+  choices:
+    - 'NPV rule'
+    - 'IRR rule'
+    - 'Profitability index rule'
+    - 'Payback rule'
+    - 'Discounted payback rule'
+  answer: [0, 1, 2]
+  solution: |
+    - **NPV:** \(-200 + 500/1.1^4 = -200 + 341.51 = +141.51 > 0\). Accept.
+    - **IRR:** \((500/200)^{1/4} - 1 = 25.7\% > 10\%\). Accept (a single outflow followed by an inflow, so IRR agrees with NPV).
+    - **PI:** \(341.51/200 = 1.71 > 1\). Accept.
+    - **Payback:** nothing comes back until year 4 > 3. Reject.
+    - **Discounted payback:** also year 4 > 3. Reject.
+    Both payback rules reject a project worth +141.5, because all its value arrives after the cutoff. (The "quick but
+    small" project \(-200, 120, 90\) does the opposite: payback 2 years, yet NPV −16.5.)
+  source: 'L3 s.38–40 (payback widget examples)'
+  tags: [payback, discounted-payback, pi, irr]
+
+- id: capital-budgeting-payback-pi-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"For mutually exclusive projects that all require the same initial investment, ranking by profitability index
+    gives the same choice as ranking by NPV."**
+  answer: true
+  solution: |
+    True. With a common \(I_0\), \(\text{PI} = \text{PV}/I_0\) and \(\NPV = \text{PV} - I_0\) are both increasing in the same
+    PV, so they rank the projects identically. PI's problem is **scale**: it misleads only when the investments
+    differ (L3 s.42). (IRR does not share this property: with the same investment, timing can still make IRR and NPV
+    rankings differ.)
+  tags: [pi, mutually-exclusive]
+
+- id: capital-budgeting-payback-pi-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    A conventional project (an outflow at \(t=0\), then positive cash flows) has a profitability index of 1.3 at the
+    firm's 10% discount rate. **"Its IRR must exceed 10%."**
+  answer: true
+  solution: |
+    True. PI > 1 at 10% means \(\NPV(10\%) > 0\). For a conventional project the NPV falls as the rate rises and
+    crosses zero once, at the IRR, so the IRR lies above 10%. All three rules (NPV, PI, IRR) agree for a single
+    conventional project; they part ways only when ranking projects of different scale or timing.
+  tags: [pi, irr]
+
+- id: capital-budgeting-payback-pi-22
+  type: tf
+  difficulty: 3
+  prompt: |
+    A project's ordinary payback period is 3 years. The discount rate is 10%.
+    **"Its discounted payback period is then at most 4 years."**
+  answer: false
+  solution: |
+    False. Discounted payback can be much longer, or never happen. Example: \(-300, 100, 100, 100\) and nothing after.
+    Ordinary payback is exactly 3 years, but the PV of the inflows is only \(100 \times \text{AF}(3, 10\%) = 248.7 < 300\):
+    the project never pays back in PV terms (and its NPV is −51.3). Discounting can only lengthen payback, never shorten
+    it, and there is no limit on how much.
+  tags: [payback, discounted-payback]

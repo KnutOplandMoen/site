@@ -73,7 +73,8 @@ in particular the call's pair \((C_u, C_d)\). Buy \(a\) shares and \(b\) bonds. 
 ::: formula Replicating portfolio (one period)
 \[ a\,S_u + b\,B_u = C_u \qquad\qquad a\,S_d + b\,B_d = C_d \]
 Two equations, two unknowns. Subtracting the second from the first (\(B_u = B_d\) cancels):
-\[ a = \Delta = \frac{C_u - C_d}{S_u - S_d}, \qquad b = \frac{C_u - a\,S_u}{1+r} = \frac{C_d - a\,S_d}{1+r} \]
+\[ a = \Delta = \frac{C_u - C_d}{S_u - S_d} \]
+\[ b = \frac{C_u - a\,S_u}{1+r} = \frac{C_d - a\,S_d}{1+r} \]
 By no arbitrage, the option costs what its replicating portfolio costs:
 \[ C_0 = a\,S_0 + b\,B_0 = a\,S_0 + b \quad (\text{since } B_0 = 1) \]
 - \(a\): number of shares — the option's **delta** or **hedge ratio**;
@@ -167,7 +168,8 @@ Same tree, \(K = \$50\). Price the European put by replication and check with pa
 
 ::: solution Show the solution
 \(P_u = 0\), \(P_d = 25\).
-\[ 75a + 1.1b = 0, \qquad 25a + 1.1b = 25 \;\Rightarrow\; 50a = -25,\; a = -0.5,\; b = \frac{0 + 0.5 \times 75}{1.1} = 34.09. \]
+\[ 75a + 1.1b = 0, \qquad 25a + 1.1b = 25 \]
+\[ \Rightarrow\; 50a = -25,\quad a = -0.5,\quad b = \frac{0 + 0.5 \times 75}{1.1} = 34.09. \]
 \(P_0 = -0.5 \times 50 + 34.09 = \$9.09\): **short ½ share and lend \$34.09**.
 Parity check: \(13.64 + 50/1.1 - 50 = 9.09\) ✓.
 :::
@@ -191,7 +193,8 @@ Find \(\Delta\), \(b\) and \(C_0\).
 
 ::: solution Show the solution
 \(C_u = 50 - 42 = 8\), \(C_d = 0\).
-\[ \Delta = \frac{8 - 0}{50 - 32} = 0.4444, \qquad b = \frac{0 - 0.4444 \times 32}{1.05} = -13.55. \]
+\[ \Delta = \frac{8 - 0}{50 - 32} = 0.4444 \]
+\[ b = \frac{0 - 0.4444 \times 32}{1.05} = -13.55. \]
 \(C_0 = 0.4444 \times 40 - 13.55 = 17.78 - 13.55 = \$4.23\).
 Check \(d < 1 + r < u\): \(0.8 < 1.05 < 1.25\) ✓. The call costs \$4.23 although its "expected" payoff depends on
 probabilities we never needed.
@@ -212,7 +215,8 @@ Price the call.
 
 ::: solution Show the solution
 \(C_u = 60 - 50 = 10\), \(C_d = 0\).
-\[ a = \frac{10 - 0}{60 - 40} = 0.5, \qquad b = \frac{0 - 0.5 \times 40}{1.1} = -18.18, \qquad C_0 = 0.5 \times 50 - 18.18 = \$6.82. \]
+\[ a = \frac{10 - 0}{60 - 40} = 0.5, \qquad b = \frac{0 - 0.5 \times 40}{1.1} = -18.18 \]
+\[ C_0 = 0.5 \times 50 - 18.18 = \$6.82. \]
 With \$75/\$25 moves the call was worth \$13.64; with \$60/\$40 moves it is worth only \$6.82. In both trees the call
 pays nothing in the down state, so the bigger drop to \$25 costs the call holder nothing. The bigger rise to \$75,
 though, raises the up-state payoff from \$10 to \$25. **Wider moves mean more volatility, and more volatility means a
@@ -225,7 +229,8 @@ Back to the \$75/\$25 tree, but now the risk-free rate is **0%** instead of 10%.
 
 ::: solution Show the solution
 \(C_u = 25\), \(C_d = 0\), so \(a = 25/50 = 0.5\) as before. The bond now pays \(B_u = B_d = 1\):
-\[ b = \frac{0 - 0.5 \times 25}{1.0} = -12.50, \qquad C_0 = 0.5 \times 50 - 12.50 = \$12.50. \]
+\[ b = \frac{0 - 0.5 \times 25}{1.0} = -12.50 \]
+\[ C_0 = 0.5 \times 50 - 12.50 = \$12.50. \]
 At \(r = 10\%\) the call was worth \$13.64. The replicating portfolio must repay \$12.50 next period in both states.
 At 10% that repayment is worth only \(12.50/1.1 = \$11.36\) today; at 0% it is worth the full \$12.50. **A higher
 interest rate lowers the present value of the borrowing (in effect, of the strike), so the call is worth more.** The

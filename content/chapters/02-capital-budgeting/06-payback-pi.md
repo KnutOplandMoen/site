@@ -73,6 +73,8 @@ Try the "slow starter" (−200, 0, 0, 0, 500): payback 4 years, NPV at 10% = +14
 
 <div data-q="capital-budgeting-payback-pi-05"></div>
 
+<div data-q="capital-budgeting-payback-pi-19"></div>
+
 ## The profitability index
 
 ::: definition Profitability index (PI)
@@ -104,6 +106,8 @@ Mutually exclusive projects, \(r = 10\%\):
 ::: solution
 PI (like IRR) prefers Project 1: 1.82 > 1.64. NPV prefers Project 2, which adds $1,272.73 rather than $818.18 of value.
 Checks: \(\text{PI}_1 = (2{,}000/1.1)/1{,}000 = 1.82\); \(\text{PI}_2 = (3{,}600/1.1)/2{,}000 = 1.64\).
+
+These are exactly the projects of the IRR scale example in [Section 2.5](../irr/), with every cash flow divided by 10 (−10,000/+20,000 there, −1,000/+2,000 here). Dividing all cash flows by 10 leaves the IRR and the PI unchanged and divides the NPV by 10, so the lesson is the same: PI, like IRR, is a ratio and cannot see that Project 2 is twice as large.
 
 The lecture's ways around the problem: use **incremental cash flows**. The extra 1,000 invested in Project 2 has PI 1.45 > 1, so it is worth it, and you should take Project 2. Or ask whether the smaller project can be **scaled up**. "Or just use NPV!"
 :::

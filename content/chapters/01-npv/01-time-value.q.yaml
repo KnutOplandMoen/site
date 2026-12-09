@@ -38,31 +38,42 @@
   tags: [pv]
 
 - id: npv-time-value-04
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     An investment of $8,000 today is worth $10,000 in 4 years. What annual rate of return (compounded annually)
-    did it earn? (in %, 2 decimals)
-  answer: 5.74
-  unit: '%'
-  tol: 0.01
+    did it earn?
+  choices:
+    - '5.74%'
+    - '6.25%'
+    - '25%'
+    - '4.56%'
+  answer: 0
   solution: |
     \(8{,}000(1+r)^4 = 10{,}000\), so
-    \[ r = \left(\frac{10{,}000}{8{,}000}\right)^{1/4} - 1 = 1.25^{0.25} - 1 = 5.74\%. \]
-    The tempting shortcut \(25\%/4 = 6.25\%\) ignores compounding and overstates the annual rate.
+    \[ r = \left(\frac{10{,}000}{8{,}000}X)^{1/4} - 1 = 1.25^{0.25} - 1 = 5.74\%. \]
+    - "6.25%" is the shortcut \(25\%/4\). It ignores compounding and overstates the annual rate.
+    - "25%" is the total return over four years, not an annual rate.
+    - "4.56%" takes the fifth root, i.e. counts five years instead of four.
   tags: [pv, implied-rate]
 
 - id: npv-time-value-05
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    At a discount rate of 6% per year (compounded annually), how many years does it take for money to double?
-    (in years, 2 decimals)
-  answer: 11.9
-  unit: 'years'
-  tol: 0.02
+    At a discount rate of 6% per year (compounded annually), roughly how long does it take for money to double?
+  choices:
+    - 'About 11.9 years'
+    - 'About 16.7 years'
+    - 'About 10 years'
+    - 'About 8.3 years'
+  answer: 0
   solution: |
-    \((1.06)^t = 2 \Rightarrow t = \ln 2/\ln 1.06 = 0.6931/0.05827 = 11.90\) years.
+    You need \(1.06^t = 2\). Check: \(1.06^{12} = 2.012\), just above 2, and \(1.06^{11} = 1.898\). So it takes just under
+    12 years (exactly \(\ln 2/\ln 1.06 = 11.9\)).
+    - "About 16.7 years" is \(100\%/6\%\): simple interest, which ignores interest on interest.
+    - "About 10 years" would need \(2^{1/10} - 1 = 7.2\%\) per year.
+    - "About 8.3 years" would need about 8.7% per year.
   tags: [implied-horizon]
 
 - id: npv-time-value-06
@@ -245,7 +256,7 @@
 
 - id: npv-time-value-16
   type: group
-  difficulty: 3
+  difficulty: 2
   prompt: |
     You won a prize and must choose one of three riskless payout options. The discount rate is 6% per year.
 
