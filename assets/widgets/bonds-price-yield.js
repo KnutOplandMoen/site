@@ -14,11 +14,13 @@ W.register('bonds-price-yield', (el, W) => {
   const draw = () => {
     const cr = cpn.get(), T = mat.get(), y = yld.get();
     const pMax = price(cr, T, 0);
-    const top = Math.max(120, Math.ceil((pMax * 1.05) / 20) * 20);
+    const step = pMax * 1.05 <= 200 ? 20 : pMax * 1.05 <= 400 ? 50 : 100;
+    const top = Math.max(120, Math.ceil((pMax * 1.05) / step) * step);
+    const yticks = []; for (let v = 0; v <= top + 1e-9; v += step) yticks.push(v);
     box.innerHTML = '';
     const ch = W.chart(box, {
       x: [0, 0.12], y: [0, top], h: 280, xlabel: 'Yield to maturity y', ylabel: 'Price per $100 face',
-      xticks: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12], xfmt: (v) => W.pct(v, 0), yfmt: (v) => v.toFixed(0),
+      xticks: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12], yticks, xfmt: (v) => W.pct(v, 0), yfmt: (v) => v.toFixed(0),
     });
     const g = ch.layer();
     // par line

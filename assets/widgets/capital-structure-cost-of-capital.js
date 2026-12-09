@@ -38,9 +38,9 @@ W.register('capital-structure-cost-of-capital', (el, W) => {
     // labels at right edge
     const lab = (y, s) => { if (y <= top) ch.text(g, XMAX, y, s, { 'text-anchor': 'end', dy: -6 }); };
     lab(Math.min(rE(XMAX), top - 0.01), 'r_E');
-    lab(rd, 'r_D');
+    if (rd <= top) ch.text(g, XMAX, rd, 'r_D', { 'text-anchor': 'end', dy: wacc(XMAX) >= rd ? 14 : -6 });
     lab(ra, t > 0 ? 'r_A (pre-tax average)' : 'r_A = WACC');
-    if (t > 0) ch.text(g, XMAX, wacc(XMAX), 'after-tax WACC', { 'text-anchor': 'end', dy: 14 });
+    if (t > 0) ch.text(g, XMAX, wacc(XMAX), 'after-tax WACC', { 'text-anchor': 'end', dy: wacc(XMAX) >= rd ? -6 : 14, dx: -18 });
 
     out.set([
       ['D/E', W.num(w0 / (1 - w0), 2)],

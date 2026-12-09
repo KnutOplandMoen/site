@@ -22,7 +22,7 @@ Diversifiable risk is not priced: if all of an asset's risk can be diversified a
 | Formula | Meaning |
 |---|---|
 | \(\E[r] = \sum_s p_s r_s\), \(\sum_s p_s = 1\) | probability-weighted mean |
-| \(\Var(r) = \sigma^2 = \sum_s p_s (r_s - \E[r])^2\) | variance (decimals!); equivalently \(\E[r^2] - \E[r]^2\) |
+| \(\Var(r) = \sigma^2 = \sum_s p_s (r_s - \E[r])^2\) | variance (decimals!) |
 | \(\sigma = \sqrt{\Var(r)}\) | standard deviation (volatility), same units as returns |
 
 Lecture: \(p = 10/50/40\%\), \(r = 0/10/20\%\) → \(\E = 13\%\), \(\Var = 0.0041\), \(\sigma = 6.4\%\).
@@ -57,7 +57,7 @@ GDP example: \(\E = 1.1\%\), \(\sigma = 4.1\%\): 68% range −3.0% to 5.2%, 95% 
 | \(\Var(r_i) = \Cov(r_i, r_i)\) | variance is a special case |
 | \(\rho_{ij} = \dfrac{\Cov(r_i, r_j)}{\sigma_i \sigma_j} \in [-1, 1]\) | correlation: unit-free strength of linear relation |
 | \(\beta_{ij} = \dfrac{\Cov(r_i, r_j)}{\sigma_j^2}\) | beta: slope of \(r_i\) on \(r_j\) (\(i\) moves \(\beta_{ij}\)% per 1% in \(j\)) |
-| \(\Cov = \rho\,\sigma_i\sigma_j\), \(\beta_{ij} = \rho_{ij}\,\sigma_i/\sigma_j\), \(\beta_{ij}\beta_{ji} = \rho_{ij}^2\) | conversions |
+| \(\Cov = \rho\,\sigma_i\sigma_j\), \(\beta_{ij} = \rho_{ij}\,\sigma_i/\sigma_j\) | conversions |
 | \(\Corr(r_t, r_{t+1})\) | autocorrelation (T-bills 0.97, S&P 500 0.14) |
 
 Lecture GDP/S&P: \(\E[r_{S\&P}] = -2.5\%\), \(\sigma^2 = 0.016125\), \(\sigma = 12.7\%\), Cov \(= 0.005025\), \(\rho = 0.96\),

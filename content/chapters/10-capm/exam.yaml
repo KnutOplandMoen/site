@@ -226,7 +226,7 @@ questions:
           - The alpha shows that Z's beta is underestimated.
         answer: 1
         solution: |
-          The 95% interval [−0.5%, 1.3%] contains 0, so the alpha may be pure noise. Even a significant historical alpha could reflect a poor market proxy, compensation for other risks, or temporary mispricing that does not persist. The cost of equity uses beta only, so (C) is wrong. Alpha and beta are separate estimates, so (D) is wrong.
+          The 95% interval [−0.5%, 1.3%] contains 0, so the alpha may be pure noise. Even a significant historical alpha could reflect a poor market proxy, compensation for other risks, or temporary mispricing that does not persist. The cost of equity uses beta only, so (C&#41; is wrong. Alpha and beta are separate estimates, so (D) is wrong.
       - type: tf
         points: 3
         difficulty: 2

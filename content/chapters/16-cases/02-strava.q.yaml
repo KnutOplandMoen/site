@@ -356,10 +356,10 @@
     - 'Two of the five board seats designated by the founders'
   answer: [0, 1, 3]
   solution: |
-    Anti-dilution (0) protects Sigma in a down round. Pro-rata rights (1) give Sigma the option to invest more if
-    Strava succeeds. Protective provisions (3) give Sigma veto power. Mandatory conversion at a qualified IPO (2)
+    Anti-dilution (A) protects Sigma in a down round. Pro-rata rights (B) give Sigma the option to invest more if
+    Strava succeeds. Protective provisions (D) give Sigma veto power. Mandatory conversion at a qualified IPO (C)
     mainly protects the **common** holders: it removes the preferences once the company is a clear success. The
-    founders' board seats (4) protect the founders.
+    founders' board seats (E) protect the founders.
   tags: [term-sheet, covenants, strava]
 
 - id: cases-strava-17

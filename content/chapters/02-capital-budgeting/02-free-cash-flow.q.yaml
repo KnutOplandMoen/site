@@ -37,7 +37,7 @@
   unit: '$k'
   tol: 0.5
   solution: |
-    \[ \tau \times Dep = 0.25 \times 200 = \$50\text{k per year}. \]
+    \[ \tau \times \text{Dep} = 0.25 \times 200 = \$50\text{k per year}. \]
     Depreciation itself is not a cash flow. It lowers taxable income by 200, so taxes fall by 50.
   tags: [tax-shield]
 
@@ -52,8 +52,8 @@
   unit: '$k'
   tol: 0.5
   solution: |
-    \[ CF = (1-\tau)EBITDA + \tau\,Dep - CapEx = 0.75\times 1{,}200 + 0.25 \times 400 - 500 = 900 + 100 - 500 = 500. \]
-    Check with the EBIT form: \(EBIT = 800\); \(0.75 \times 800 + 400 - 500 = 600 + 400 - 500 = 500\). ✓
+    \[ CF = (1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} = 0.75\times 1{,}200 + 0.25 \times 400 - 500 = 900 + 100 - 500 = 500. \]
+    Check with the EBIT form: \(\text{EBIT} = 800\); \(0.75 \times 800 + 400 - 500 = 600 + 400 - 500 = 500\). ✓
   source: 'L2 s.30; L8 s.15'
   tags: [fcf-formula]
 
@@ -67,7 +67,7 @@
   unit: '$k'
   tol: 0.5
   solution: |
-    \[ \text{Taxes} = \tau\,(EBITDA - Dep) = 0.30 \times (500 - 120) = 0.30 \times 380 = 114. \]
+    \[ \text{Taxes} = \tau\,(\text{EBITDA} - \text{Dep}) = 0.30 \times (500 - 120) = 0.30 \times 380 = 114. \]
   tags: [taxes]
 
 - id: capital-budgeting-free-cash-flow-06
@@ -79,8 +79,8 @@
   answer: false
   solution: |
     False. Depreciation is an accounting allocation, not a payment. The cash cost of the machine is the **CapEx**,
-    subtracted once when it is paid. Depreciation affects cash flow only through taxes. It saves \(\tau \times Dep\)
-    (the depreciation tax shield), which is why the formula *adds* \(\tau \times Dep\) (or adds back \(Dep\) to
+    subtracted once when it is paid. Depreciation affects cash flow only through taxes. It saves \(\tau \times \text{Dep}\)
+    (the depreciation tax shield), which is why the formula *adds* \(\tau \times \text{Dep}\) (or adds back \(\text{Dep}\) to
     after-tax EBIT).
   tags: [depreciation, fcf-formula]
 
@@ -92,8 +92,8 @@
     capital expenditures equal depreciation."**
   answer: true
   solution: |
-    True. With no interest, net income \(= (1-\tau)EBIT\). Free cash flow \(= (1-\tau)EBIT + Dep - CapEx - \Delta WC\).
-    With \(CapEx = Dep\) and \(\Delta WC = 0\), the last three terms cancel, so FCF equals net income. When CapEx is
+    True. With no interest, net income \(= (1-\tau)\text{EBIT}\). Free cash flow \(= (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} - \Delta \text{WC}\).
+    With \(\text{CapEx} = \text{Dep}\) and \(\Delta \text{WC} = 0\), the last three terms cancel, so FCF equals net income. When CapEx is
     above depreciation (a firm investing heavily, like the big-tech firms in L3 s.10), FCF is below earnings.
   tags: [fcf-formula, accounting]
 
@@ -117,13 +117,13 @@
   prompt: |
     Which expression correctly gives a project's free cash flow (no working capital, no interest)?
   choices:
-    - '\((1-\tau)\,EBITDA + Dep - CapEx\)'
-    - '\((1-\tau)\,EBIT + \tau \times Dep - CapEx\)'
-    - '\((1-\tau)\,EBITDA + \tau \times Dep - CapEx\)'
-    - '\((1-\tau)\,(EBITDA - Dep) - CapEx\)'
+    - '\((1-\tau)\,\text{EBITDA} + \text{Dep} - \text{CapEx}\)'
+    - '\((1-\tau)\,\text{EBIT} + \tau \times \text{Dep} - \text{CapEx}\)'
+    - '\((1-\tau)\,\text{EBITDA} + \tau \times \text{Dep} - \text{CapEx}\)'
+    - '\((1-\tau)\,(\text{EBITDA} - \text{Dep}) - \text{CapEx}\)'
   answer: 2
   solution: |
-    \((1-\tau)EBITDA + \tau\,Dep - CapEx\) is the lecture's first formula. Its twin is \((1-\tau)EBIT + Dep - CapEx\).
+    \((1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx}\) is the lecture's first formula. Its twin is \((1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx}\).
     - The first choice adds the full depreciation to after-tax *EBITDA*, which counts depreciation as if it were cash income.
     - The second adds only the tax shield to after-tax *EBIT*. Depreciation was subtracted to get EBIT but never left
       the firm, so it must be added back in full.
@@ -141,15 +141,15 @@
   unit: '$M'
   tol: 0.5
   solution: |
-    With no interest, net income \(= (1-\tau)EBIT\), so
-    \[ CF = (1-\tau)EBIT + Dep - CapEx = 300 + 120 - 200 = \$220\text{M}. \]
+    With no interest, net income \(= (1-\tau)\text{EBIT}\), so
+    \[ CF = (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} = 300 + 120 - 200 = \$220\text{M}. \]
   tags: [fcf-formula]
 
 - id: capital-budgeting-free-cash-flow-11
   type: numeric
   difficulty: 2
   prompt: |
-    Using the lecture's "simplified cash flow" \(= (1-20\%)\times EBITDA + 20\% \times D\&A - CapEx\), compute the
+    Using the lecture's "simplified cash flow" \(= (1-20\%)\times \text{EBITDA} + 20\% \times \text{D\&A} - \text{CapEx}\), compute the
     quarterly cash flow of a tech giant with EBITDA of $52bn, depreciation and amortization of $18bn, and CapEx
     of $63bn. Answer in $ billions.
   answer: -17.8
@@ -173,7 +173,7 @@
   tol: 0.05
   solution: |
     Depreciation \(= 90/3 = 30\) a year, so the tax shield is \(0.20 \times 30 = 6\) a year for 3 years:
-    \[ PV = 6 \times \frac{1}{0.08}\left[1 - \frac{1}{1.08^{3}}\right] = 6 \times 2.5771 = \$15.46\text{M}. \]
+    \[ \text{PV} = 6 \times \frac{1}{0.08}\left[1 - \frac{1}{1.08^{3}}\right] = 6 \times 2.5771 = \$15.46\text{M}. \]
     Total shields are \(0.2 \times 90 = 18\), but they are received over time, so they are worth less today.
   source: 'Style of Midterm S25 Q4 (tax-shield annuity)'
   tags: [tax-shield]
@@ -377,9 +377,9 @@
       later. Depreciation spreads the cost over the asset's useful life ("only 'lose' money when capital loses
       value").
     - (b1) Depreciation is **not a cash flow**, so the analyst must *undo* it. Subtract the CapEx when paid, and add
-      depreciation back to after-tax EBIT (or use \((1-\tau)EBITDA\)).
+      depreciation back to after-tax EBIT (or use \((1-\tau)\text{EBITDA}\)).
     - (b2) **Taxes are based on accounting earnings**, so depreciation lowers taxes. Its cash value is the
-      **tax shield** \(\tau \times Dep\) each year of the depreciation schedule.
+      **tax shield** \(\tau \times \text{Dep}\) each year of the depreciation schedule.
   source: 'L2 s.28'
   tags: [depreciation, accounting]
 
@@ -392,8 +392,8 @@
   answer: true
   solution: |
     True (for a firm that pays taxes). More depreciation lowers taxable income and hence the tax bill by
-    \(\tau \times \Delta Dep\), while depreciation itself costs no cash. FCF \(= (1-\tau)EBITDA + \tau\,Dep - CapEx\)
-    rises by \(\tau \times \Delta Dep\). Accounting **earnings**, on the other hand, fall.
+    \(\tau \times \Delta \text{Dep}\), while depreciation itself costs no cash. FCF \(= (1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx}\)
+    rises by \(\tau \times \Delta \text{Dep}\). Accounting **earnings**, on the other hand, fall.
   tags: [tax-shield]
 
 - id: capital-budgeting-free-cash-flow-21
@@ -415,3 +415,18 @@
     Earnings never show the −$1M.
   source: 'L2 s.31'
   tags: [earnings-vs-cash]
+
+- id: capital-budgeting-free-cash-flow-22
+  type: tf
+  difficulty: 2
+  prompt: |
+    A streaming company pays $900M up front for 3-year rights to a film library and amortizes the payment straight-line
+    over the license period. **"For free cash flow, the $300M of annual amortization should be treated as a cash cost in
+    each of the three years."**
+  answer: false
+  solution: |
+    False. Amortization is the intangible-asset version of depreciation: a non-cash accounting charge. The cash outflow is
+    the $900M paid up front (treated like CapEx when paid). In years 1–3 the amortization only lowers taxes, a shield of
+    \(\tau \times 300\) a year, exactly like a depreciation tax shield.
+  source: 'Accounting glossary (amortization, CapEx)'
+  tags: [depreciation, accounting]

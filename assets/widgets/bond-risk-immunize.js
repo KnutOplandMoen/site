@@ -6,6 +6,8 @@ W.register('bond-risk-immunize', (el, W) => {
   const c = W.controls(el);
   const box = W.el('div');
   el.appendChild(box);
+  const legend = W.el('div', { style: 'font-size:0.8rem;margin:4px 0 0 40px' });
+  el.appendChild(legend);
   const out = W.readout(el);
   const note = W.el('p', { class: 'widget-out', style: 'font-size:0.85rem;margin:8px 0 0' });
   el.appendChild(note);
@@ -28,11 +30,11 @@ W.register('bond-risk-immunize', (el, W) => {
     const dmin = -0.03, dmax = 0.03;
     let lo = 0, hi = 0;
     for (let d = dmin; d <= dmax + 1e-9; d += 0.001) for (const k of [0, 1, 2]) { const v = surplus(k, d); lo = Math.min(lo, v); hi = Math.max(hi, v); }
-    const span = Math.max(5, Math.ceil(Math.max(-lo, hi) / 5) * 5);
+    const span = Math.max(10, Math.ceil(Math.max(-lo, hi) / 10) * 10);
     box.innerHTML = '';
     const ch = W.chart(box, {
       x: [dmin, dmax], y: [-span, span], xlabel: 'Instant parallel change in the flat rate (Δy)', ylabel: 'Surplus A − L ($M)',
-      xticks: [-0.03, -0.02, -0.01, 0, 0.01, 0.02, 0.03], xfmt: (v) => (v > 0 ? '+' : '') + W.pct(v, 0), yfmt: (v) => v.toFixed(0), h: 300,
+      xticks: [-0.03, -0.02, -0.01, 0, 0.01, 0.02, 0.03], xfmt: (v) => (v > 0 ? '+' : '') + W.pct(v, 0), yfmt: (v) => v.toFixed(0), h: 300, yticks: [-span, -span / 2, 0, span / 2, span],
     });
     const g = ch.layer();
     const cls = ['s3', 's1', 's4'];
@@ -44,10 +46,9 @@ W.register('bond-risk-immunize', (el, W) => {
     ch.add('line', { parent: g, x1: ch.sx(dy0), x2: ch.sx(dy0), y1: ch.sy(-span), y2: ch.sy(span), class: 'muted' });
     for (const k of [0, 1, 2]) ch.dot(g, dy0, surplus(k, dy0), 4, ['f3', 'f1', 'f4'][k]);
     const labels = [`100% in ${s}-yr ZCB (D = ${s})`, `Duration-matched mix (D = ${L})`, `100% in ${l}-yr ZCB (D = ${l})`];
-    labels.forEach((t, k) => {
-      ch.add('line', { parent: g, x1: ch.m.l + 12, x2: ch.m.l + 34, y1: 22 + 17 * k, y2: 22 + 17 * k, class: cls[k] });
-      ch.add('text', { parent: g, x: ch.m.l + 40, y: 26 + 17 * k }, t);
-    });
+    legend.innerHTML = labels
+      .map((t, k) => `<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px"><svg width="26" height="10" viewBox="0 0 26 10" style="width:26px"><line x1="0" x2="26" y1="5" y2="5" class="${cls[k]}"/></svg>${t}</span>`)
+      .join('');
     const f = (v) => (v >= 0 ? '+' : '−') + '$' + Math.abs(v).toFixed(2) + 'M';
     out.set([
       ['PV of liability (= assets)', '$' + PL.toFixed(2) + 'M'],

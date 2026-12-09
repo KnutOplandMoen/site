@@ -52,7 +52,8 @@ month** in 2011, slowing afterwards.
 **The term sheet (Sigma Partners, Series A preferred).**
 
 - **Amount:** up to **$4,595,000**. This *includes* $1,170,000 of founder loans that convert into Series A shares, so
-  new cash is about **$3,425,000**. Sigma itself puts in $2.925M; the founders' converted loans and others make up the rest.
+  new cash is about **$3,425,000**. Sigma itself puts in $2.925M; the founders ($1.37M, including their $1.17M of
+  converted loans) and other investors ($0.3M) make up the rest.
 - **Stake:** investors get **39.19%** of the fully diluted post-money capitalization, which includes a **7.5%**
   employee option pool. Cap table: 14,210,232 Series A shares out of 36,257,969 fully diluted shares, so the price is
   about **$0.3234** per share.

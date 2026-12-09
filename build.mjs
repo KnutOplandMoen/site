@@ -335,7 +335,7 @@ ${parts}
         .map((b) => {
           const links = (b.covered_by || []).map((r) => {
             const tgt = findTarget(r);
-            if (!tgt) errors.push(`[syllabus] "${b.text}": covered_by "${r}" does not exist`);
+            if (!tgt) (STRICT ? errors : warnings).push(`[syllabus] "${b.text}": covered_by "${r}" does not exist`);
             return tgt ? `<a href="${tgt.url}">${esc(tgt.label)}</a><small>${tgt.q ?? 0}q</small>` : `<span class="bad">${esc(r)} (missing)</span>`;
           });
           if (!links.length) warnings.push(`[syllabus] "${b.text}" has no covered_by`);

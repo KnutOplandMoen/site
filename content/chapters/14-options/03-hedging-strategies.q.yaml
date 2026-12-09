@@ -150,7 +150,7 @@
   solution: |
     Stack the diagrams. (a) Asset + put: up + down = flat at \(K\) on the left, up + flat = up on the right:
     \(\max(S_T, K)\). (b) Bond + call: flat at \(K\) + (flat, then up): flat at \(K\), then \(K + (S_T - K) = S_T\).
-    Same payoff. (c​) gives \(\min(S_T, K)\) (a capped asset). (d) gives \(K + \max(K - S_T, 0)\), which is above
+    Same payoff. (c) gives \(\min(S_T, K)\) (a capped asset). (d) gives \(K + \max(K - S_T, 0)\), which is above
     \(K\) on the left and flat at \(K\) on the right. That two portfolios with identical payoffs must cost the same
     is put–call parity ([next chapter](/ch/option-pricing/put-call-parity/)).
   tags: [stacking, protective-put]
@@ -393,8 +393,9 @@
   answer: 0
   solution: |
     Left of \(K\): down + flat = down (\(-S_T\)). Right of \(K\): down + up = flat at \(-K\). So \(-\min(S_T, K)\),
-    the "protective call" of L20 s.39. Adding a put makes the left side *steeper* (more downside in a region
-    that was already good). A short call makes the right side steeper. (d) is long exposure, not a hedge.
+    the "protective call" of L20 s.39. Adding a put makes the left side *steeper* (down + down: slope −2, more
+    exposure where prices are low) and leaves the costly right side uncapped. A short call makes the right side
+    steeper (−2). (d) is long exposure, not a hedge.
   source: 'L20 s.39'
   tags: [cap, stacking]
 

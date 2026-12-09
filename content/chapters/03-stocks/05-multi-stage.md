@@ -21,8 +21,8 @@ young firm may grow at 20% for a few years, which is fine as long as it does not
 simple (L8 s.20): **compute the early-stage PV explicitly, then add a terminal value.**
 
 ::: formula Two-stage dividend discount model
-\[ P_0 = \underbrace{\sum_{t=1}^{N} \frac{D_t}{(1+r)^t}}_{\text{stage 1: explicit dividends}} + \underbrace{\frac{P_N}{(1+r)^N}}_{\text{stage 2: terminal value}},
-\qquad P_N = \frac{D_{N+1}}{r - g_2} \]
+\[ P_0 = \underbrace{\sum_{t=1}^{N} \frac{D_t}{(1+r)^t}}_{\text{stage 1: explicit dividends}} + \underbrace{\frac{P_N}{(1+r)^N}}_{\text{stage 2: terminal value}} \]
+\[ P_N = \frac{D_{N+1}}{r - g_2} \]
 \(N\) = last year of stage 1. \(g_2 < r\) = constant growth from year \(N+1\) on. \(P_N\) is the Gordon price at
 date \(N\) of all dividends from \(N+1\) on, so it uses \(D_{N+1}\) and is discounted \(N\) years. Stage-1 growth
 \(g_1\) **may exceed \(r\)**, because it lasts only \(N\) years.
@@ -130,8 +130,8 @@ the payout rises to **2/3**:
 The dividend **more than doubles** from $14.16 to $31.72 as WG stops reinvesting so much.
 
 **Terminal value and price:**
-\[ P_5 = \frac{D_6}{r - g_2} = \frac{31.72}{0.18 - 0.06} = \$264.35, \qquad
-   P_0 = 34.45 + \frac{264.35}{1.18^5} = 34.45 + 115.55 = \$150.00 \]
+\[ P_5 = \frac{D_6}{r - g_2} = \frac{31.72}{0.18 - 0.06} = \$264.35 \]
+\[ P_0 = 34.45 + \frac{264.35}{1.18^5} = 34.45 + 115.55 = \$150.00 \]
 Note that \(P_5 = BV_5\) exactly, and \(P_0 = BV_0\).
 :::
 ::::

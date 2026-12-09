@@ -6,7 +6,7 @@ minutes: 22
 ---
 
 ::: motivation
-Between 2016 and 2025, Apple, Alphabet, Amazon and Microsoft each grew quarterly EBITDA to roughly $40–55 billion, all records. Yet the lecture's chart (L3 s.10) of their *simplified cash flows*, computed as \((1-20\%)\times EBITDA + 20\% \times D\&A - CapEx\), tells a different story. By late 2025, Amazon's cash flow had fallen to about **−$12 billion a quarter** and Alphabet's to about −$5 billion. Microsoft's dropped from ~$20bn to ~$8bn, and only Apple stayed near $30bn. The difference is capital expenditure, chiefly the AI build-out. **Earnings tell you whether a business is profitable; NPV needs to know when cash actually comes in and goes out.** This section shows how to get from one to the other.
+Between 2016 and 2025, Apple, Alphabet, Amazon and Microsoft each grew quarterly EBITDA to roughly $40–55 billion, all records. Yet the lecture's chart (L3 s.10) of their *simplified cash flows*, computed as \((1-20\%)\times \text{EBITDA} + 20\% \times \text{D\&A} - \text{CapEx}\), tells a different story. By late 2025, Amazon's cash flow had fallen to about **−$12 billion a quarter** and Alphabet's to about −$5 billion. Microsoft's dropped from ~$20bn to ~$8bn, and only Apple stayed near $30bn. The difference is capital expenditure, chiefly the AI build-out. **Earnings tell you whether a business is profitable; NPV needs to know when cash actually comes in and goes out.** This section shows how to get from one to the other.
 :::
 
 ## A quick accounting refresher
@@ -37,10 +37,10 @@ Firms report three statements. For capital budgeting you need to read two of the
 | Gross margin | Revenue − COGS | Step towards EBITDA |
 | COGS | Direct cost of goods **sold** (not of goods still in inventory) | Operating expense |
 | SG&A, R&D | Selling, general & administrative costs; research and development (expensed when incurred) | Operating expenses |
-| Operating income (EBIT) | Gross margin − SG&A − Depreciation − R&D | \((1-\tau)EBIT + Dep\) |
+| Operating income (EBIT) | Gross margin − SG&A − Depreciation − R&D | \((1-\tau)\text{EBIT} + \text{Dep}\) |
 | EBT | Operating income − Interest expense | Taxes are assessed on it |
 | Net income | EBT − Taxes | ≠ FCF: ignores CapEx, includes non-cash depreciation, accrual timing |
-| Depreciation / amortization | Non-cash allocation of the cost of tangible / intangible assets (e.g. streaming rights, patents) over their useful life | Only cash effect: tax shield \(\tau \times Dep\) |
+| Depreciation / amortization | Non-cash allocation of the cost of tangible / intangible assets (e.g. streaming rights, patents) over their useful life | Only cash effect: tax shield \(\tau \times \text{Dep}\) |
 | CapEx | Cash spent to buy or upgrade long-lived assets (raises PP&E) | Subtracted in full when paid |
 | PP&E | Property, plant & equipment at cost minus accumulated depreciation (book value) | Book value matters for salvage taxes |
 | Goodwill | Acquisition price above the fair value of identifiable net assets; not amortized | Not a project cash flow |
@@ -84,29 +84,29 @@ Here *operating expenses* are the cash costs of running the business (COGS, SG&A
 
 Assuming no interest expense (financing is handled by the discount rate, see [Section 2.1](../npv-rule-in-practice/)), the tax bill at tax rate \(\tau\) is
 
-\[ \text{Taxes} = \tau \times (EBITDA - \text{Depreciation}). \]
+\[ \text{Taxes} = \tau \times (\text{EBITDA} - \text{Depreciation}). \]
 
 Substitute into the cash-flow identity:
 
-\[ CF = EBITDA - CapEx - \tau\,(EBITDA - Dep) = (1-\tau)\,EBITDA + \tau \times Dep - CapEx. \]
+\[ CF = \text{EBITDA} - \text{CapEx} - \tau\,(\text{EBITDA} - \text{Dep}) = (1-\tau)\,\text{EBITDA} + \tau \times \text{Dep} - \text{CapEx}. \]
 
 ::: formula Free cash flow (before working capital)
-\[ CF = (1-\tau)\times EBITDA \;+\; \tau \times \text{Depreciation} \;-\; \text{CapEx} \]
-or, equivalently, using \(EBIT = EBITDA - \text{Depreciation}\):
-\[ CF = (1-\tau)\times EBIT \;+\; \text{Depreciation} \;-\; \text{CapEx}. \]
+\[ CF = (1-\tau)\times \text{EBITDA} \;+\; \tau \times \text{Depreciation} \;-\; \text{CapEx} \]
+or, equivalently, using \(\text{EBIT} = \text{EBITDA} - \text{Depreciation}\):
+\[ CF = (1-\tau)\times \text{EBIT} \;+\; \text{Depreciation} \;-\; \text{CapEx}. \]
 - \(\tau\): tax rate on accounting earnings; Depreciation: the tax-deductible charge for the year; CapEx: cash spent on long-lived assets in that year (at the date it is paid).
 - No interest is subtracted: these are **unlevered** cash flows, available to all investors.
-- In [Section 2.3](../working-capital/) we subtract one more term, \(\Delta WC\).
+- In [Section 2.3](../working-capital/) we subtract one more term, \(\Delta \text{WC}\).
 :::
 
 The two forms are identical algebra. Pick whichever matches the data you are given. With EBITDA, *add the tax shield*. With EBIT, *add back the whole depreciation*, because it was subtracted to compute EBIT but never left the firm as cash.
 
 ### The depreciation tax shield
 
-The term \(\tau \times \text{Depreciation}\) is the **depreciation tax shield** (L8 s.15: "taxes are paid on accounting earnings"). Depreciation is not a cash cost, but it **lowers taxable income** and therefore lowers a real cash outflow, the tax bill, by \(\tau \times Dep\). So depreciation is worth exactly its tax saving, no more and no less.
+The term \(\tau \times \text{Depreciation}\) is the **depreciation tax shield** (L8 s.15: "taxes are paid on accounting earnings"). Depreciation is not a cash cost, but it **lowers taxable income** and therefore lowers a real cash outflow, the tax bill, by \(\tau \times \text{Dep}\). So depreciation is worth exactly its tax saving, no more and no less.
 
 ::: intuition Two ways to see the tax shield
-- **Cash view:** taxes are \(\tau(EBITDA - Dep)\). Each extra dollar of depreciation cuts taxes by \(\tau\) dollars.
+- **Cash view:** taxes are \(\tau(\text{EBITDA} - \text{Dep})\). Each extra dollar of depreciation cuts taxes by \(\tau\) dollars.
 - **Value view:** the tax shields of an asset add up to \(\tau \times\) its depreciable cost, but they arrive over the depreciation life. The faster the depreciation (shorter life), the sooner the savings arrive and the higher their PV.
 :::
 
@@ -188,11 +188,11 @@ Net income was 13,725. Three things separate the two: (i) FCF adds back the 4,00
 
 ### Back to big tech
 
-The lecture's simplified cash flow, \(0.8 \times EBITDA + 0.2 \times D\&A - CapEx\), is exactly our formula with \(\tau = 20\%\) and no working capital. When capital spending is far above depreciation, cash flow falls well below earnings. A firm with quarterly EBITDA of $52bn, D&A of $18bn and capex of $63bn has a simplified cash flow of \(41.6 + 3.6 - 63 = -\$17.8\)bn despite a record EBITDA. Whether that capex is a good idea depends on the NPV of the cash flows it will produce later, which is precisely the capital-budgeting question.
+The lecture's simplified cash flow, \(0.8 \times \text{EBITDA} + 0.2 \times \text{D\&A} - \text{CapEx}\), is exactly our formula with \(\tau = 20\%\) and no working capital. When capital spending is far above depreciation, cash flow falls well below earnings. A firm with quarterly EBITDA of $52bn, D&A of $18bn and capex of $63bn has a simplified cash flow of \(41.6 + 3.6 - 63 = -\$17.8\)bn despite a record EBITDA. Whether that capex is a good idea depends on the NPV of the cash flows it will produce later, which is precisely the capital-budgeting question.
 
 ::: pitfall Where students lose points
-- **Subtracting depreciation as if it were a cash cost.** After taxes are computed, depreciation must be added back (EBIT form) or replaced by the tax shield \(\tau \times Dep\) (EBITDA form).
-- **Mixing the two formulas**, e.g. \((1-\tau)EBITDA + Dep\) (counts depreciation as cash income) or \((1-\tau)EBIT + \tau Dep\) (forgets to add depreciation back).
+- **Subtracting depreciation as if it were a cash cost.** After taxes are computed, depreciation must be added back (EBIT form) or replaced by the tax shield \(\tau \times \text{Dep}\) (EBITDA form).
+- **Mixing the two formulas**, e.g. \((1-\tau)\text{EBITDA} + \text{Dep}\) (counts depreciation as cash income) or \((1-\tau)\text{EBIT} + \tau \text{Dep}\) (forgets to add depreciation back).
 - **Depreciating the investment *and* subtracting CapEx at \(t=0\), then also subtracting depreciation in later years.** The cash outflow is the CapEx when paid; depreciation affects only taxes.
 - **Subtracting interest.** Project cash flows are unlevered.
 - **Continuing the tax shield past the depreciation life.** A machine depreciated over 10 years but used for 15 has no tax shield in years 11–15.
@@ -204,9 +204,9 @@ The exam's cash-flow table has rows for EBITDA, \((1-t)\)·EBITDA, CapEx and Dep
 
 ::: recap
 - Accounting earnings spread CapEx over time through depreciation; NPV needs the actual timing of cash.
-- \(EBITDA = \text{Revenues} - \text{Operating expenses}\) (excluding depreciation); \(EBIT = EBITDA - Dep\).
-- \(CF = (1-\tau)EBITDA + \tau\,Dep - CapEx = (1-\tau)EBIT + Dep - CapEx\) (then subtract \(\Delta WC\), next section).
-- Depreciation's only cash effect is the **tax shield** \(\tau \times Dep\), received over the depreciation life.
+- \(\text{EBITDA} = \text{Revenues} - \text{Operating expenses}\) (excluding depreciation); \(\text{EBIT} = \text{EBITDA} - \text{Dep}\).
+- \(CF = (1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} = (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx}\) (then subtract \(\Delta \text{WC}\), next section).
+- Depreciation's only cash effect is the **tax shield** \(\tau \times \text{Dep}\), received over the depreciation life.
 - Straight-line depreciation: \((\text{Cost} - \text{Salvage})/n\) per year.
 - Free cash flows are **unlevered**: no interest is subtracted.
 :::

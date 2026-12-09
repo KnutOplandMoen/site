@@ -25,12 +25,12 @@ questions:
         points: 4
         difficulty: 2
         prompt: |
-          A club that can build a stadium (NPV +£15M), sign a striker (NPV +£4M), or do both (NPV +£12M) should
-          undertake every alternative with a positive NPV.
+          A club that can build a training academy (NPV +£22M), sign a new coach (NPV +£6M), or do both (NPV +£19M)
+          should undertake every alternative with a positive NPV.
         answer: false
         solution: |
-          **False.** The alternatives are mutually exclusive ("both" *is* stadium + striker), so choose the single
-          highest NPV: the stadium alone (+£15M). The combination is worth less than the sum (15 + 4 = 19 > 12)
+          **False.** The alternatives are mutually exclusive ("both" *is* academy + coach), so choose the single
+          highest NPV: the academy alone (+£22M). The combination is worth less than the sum (22 + 6 = 28 > 19)
           because the projects interact.
       - type: tf
         points: 4
@@ -282,7 +282,7 @@ questions:
       - type: mcq
         points: 4
         difficulty: 3
-        prompt: 'Continue the rating-consistency loop (keep \(V\) and \(D\) fixed). Which rating is self-consistent?'
+        prompt: 'Continue the rating-consistency loop, starting from the rating found in the previous part (keep \(V\) and \(D\) fixed). At which rating does the loop stop, i.e. which is the first rating that reproduces itself?'
         choices:
           - 'A'
           - 'BB'
@@ -292,7 +292,8 @@ questions:
         solution: |
           At BB (6.3%): interest \(= 5.544\), coverage \(= 2.16\) → **B**. At B (7.0%): interest \(= 6.16\), coverage
           \(= 1.95\) → **B**: consistent. A higher rate raises interest, which lowers coverage, which lowers the rating
-          again. This downward spiral is why high leverage is so costly for a weak business.
+          again. This downward spiral is why high leverage is so costly for a weak business. (CCC would also
+          reproduce itself: at 10.3%, coverage is 1.32. But the loop stops at the first, best consistent rating, B.)
       - type: numeric
         points: 4
         difficulty: 2

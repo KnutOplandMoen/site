@@ -63,7 +63,7 @@ W.register('risk-management-fire', (el, W) => {
       ['Deadweight cost in fire state', f1(dw)],
       ['Value of insurance, perfect mkts', f1(eIns - ePerf)],
       ['Value of insurance, with friction', f1(eIns - eFric)],
-      ['Max premium worth paying', f1(V - eFric)],
+      ['Max premium worth paying', f1((1 - p) * V + p * Math.max(V, R) - eFric)],
     ]);
     const rebuildNPV = Math.max(V - R, 0);
     note.innerHTML = cost === 0

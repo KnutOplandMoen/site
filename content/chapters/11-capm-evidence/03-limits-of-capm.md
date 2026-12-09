@@ -111,7 +111,7 @@ The lecture's updated data (each year, all U.S. stocks are sorted into ten portf
 
 The slide's second row of charts compares each portfolio's **CAPM-predicted** excess return with its **actual** average excess return:
 - **B/M portfolios lie far off the 45° line.** The CAPM predicts roughly 6.5–8.3% for all of them, but actual returns range from about 7% to 11.6%. The value portfolios have **large positive CAPM alphas** (about +3% to +4%).
-- **Size portfolios lie close to the 45° line.** Their betas explain their returns reasonably well; the size effect "looks slightly better" for the CAPM.
+- **Size portfolios lie close to the 45° line.** Their betas explain their returns reasonably well, so the CAPM does better on size than on value. (The slide adds that the fit "looks slightly better for longer-horizon returns".)
 
 The slide's verdict: value firms (and, more weakly, small firms) earn higher returns, and this **doesn't align with the CAPM**.
 

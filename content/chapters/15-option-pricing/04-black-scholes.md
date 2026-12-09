@@ -77,7 +77,9 @@ On 04/27/2026 Microsoft trades at \(S = \$424.82\). A European call has \(K = \$
 \[ x = \frac{\ln(424.82/440) + (0.0367 + \tfrac12 \times 0.3995^2) \times 0.08767}{0.1183}
 = \frac{-0.03511 + 0.1165 \times 0.08767}{0.1183} = \frac{-0.03511 + 0.01021}{0.1183} = -0.2105 \]
 \(x - \sigma\sqrt{T} = -0.2105 - 0.1183 = -0.3288\). Discount factor \(e^{-0.0367 \times 0.08767} = 0.99679\).
-\[ C = 424.82 \times 0.4167 - 440 \times 0.99679 \times 0.3712 = 177.02 - 162.80 = \$14.21 \]
+\[ C = 424.82 \times 0.4167 - 440 \times 0.99679 \times 0.3712 = 177.02 - 162.80 = \$14.22 \]
+(The slide's \$14.21 uses unrounded \(N(\cdot)\) values; a one-cent difference from rounding the \(N\) values to four
+decimals is normal.)
 **Replicating portfolio:** hold 0.4167 shares (\$177.02 of Microsoft) financed partly by borrowing \$162.80. The call is
 out of the money (\(S < K\)) with only a month left, so delta is below one half.
 :::

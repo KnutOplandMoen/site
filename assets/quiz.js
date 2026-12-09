@@ -306,7 +306,7 @@
     try { best = JSON.parse(localStorage.getItem(key)); } catch (e) {}
     const maxPts = questions.reduce((s, q) => s + (q.pts || 1), 0);
     mount.innerHTML = '';
-    const start = h('div', { class: 'exam-start' }, `<h3>Ready?</h3><p>${questions.length} questions · ${maxPts} points${minutes ? ` · suggested time ${minutes} minutes` : ''}. Answer everything, then submit to see your score and full solutions. Open-ended answers are self-graded against the model answer.</p>${best ? `<p><b>Your best so far:</b> ${best.best}/${best.total} (${Math.round((100 * best.best) / best.total)}%)</p>` : ''}`);
+    const start = h('div', { class: 'exam-start' }, `<h3>Ready?</h3><p>${questions.length} problems (${questions.reduce((s, q) => s + (q.type === "group" ? q.parts.length : 1), 0)} questions) · ${maxPts} points${minutes ? ` · suggested time ${minutes} minutes` : ''}. Answer everything, then submit to see your score and full solutions. Open-ended answers are self-graded against the model answer.</p>${best ? `<p><b>Your best so far:</b> ${best.best}/${best.total} (${Math.round((100 * best.best) / best.total)}%)</p>` : ''}`);
     const acts = h('div', { class: 'q-actions', style: 'justify-content:center' });
     const go = (timed) => () => { start.remove(); run(timed); };
     if (minutes) acts.append(h('button', { type: 'button', class: 'btn btn-primary', onclick: go(true) }, `Start timed (${minutes} min)`));

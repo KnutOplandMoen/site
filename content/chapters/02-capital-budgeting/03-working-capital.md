@@ -18,17 +18,17 @@ Accounting earnings are built on the *accrual* principle: a sale is recorded whe
 - **Accounts payable (AP).** Money the firm owes its suppliers for goods already received: the mirror image of AR. When AP **rises**, the firm has received inputs without paying yet. It is in effect borrowing from its suppliers, and cash outflows are **smaller** than costs.
 
 ::: definition Working capital
-\[ WC = \text{Inventory} + \text{Accounts receivable} - \text{Accounts payable} \]
+\[ \text{WC} = \text{Inventory} + \text{Accounts receivable} - \text{Accounts payable} \]
 (L2 s.35; L8 s.15). A common alternative is **current assets − current liabilities**, "often but not always appropriate". For cash-flow purposes, leave out cash and short-term debt, which are financing items, not operating ones. Other operating items such as **deferred revenue** (cash received before delivery, a liability) can be included when relevant.
 
-**What matters for cash flow is the change, \(\Delta WC_t = WC_t - WC_{t-1}\), not the level.**
+**What matters for cash flow is the change, \(\Delta \text{WC}_t = \text{WC}_t - \text{WC}_{t-1}\), not the level.**
 :::
 
 ::: intuition Cash "trapped" in the business
 Think of working capital as cash parked inside the operations: on warehouse shelves (inventory) and in customers' pockets (receivables), partly offset by suppliers' money in yours (payables). When working capital **increases**, more cash gets trapped, which is an **outflow** of the same amount. When it **decreases**, trapped cash is released, which is an **inflow** (L2 s.39).
 :::
 
-For XYZ Company (L2 s.27), \(WC = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500\) ($ thousands). Note that XYZ's raw current assets minus current liabilities, \(43{,}100 - 12{,}500 = 30{,}600\), is dominated by its $35,000k of **cash**. That is not working capital tied up in operations, which is why the cash-flow definition leaves cash out.
+For XYZ Company (L2 s.27), \(\text{WC} = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500\) ($ thousands). Note that XYZ's raw current assets minus current liabilities, \(43{,}100 - 12{,}500 = 30{,}600\), is dominated by its $35,000k of **cash**. That is not working capital tied up in operations, which is why the cash-flow definition leaves cash out.
 
 <div data-q="capital-budgeting-working-capital-01"></div>
 
@@ -37,12 +37,12 @@ For XYZ Company (L2 s.27), \(WC = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500\) ($ tho
 Adding the working-capital correction to the formula from [Section 2.2](../free-cash-flow/) gives the lecture's **takeaway formula** (L2 s.40; L3 s.18; L8 s.15). It is the single most important equation of this chapter.
 
 ::: formula Free cash flow
-\[ CF = (1-\tau)\times EBITDA \;+\; \tau \times \text{Depreciation} \;-\; \text{CapEx} \;-\; \Delta WC \]
-\[ \phantom{CF} = (1-\tau)\times EBIT \;+\; \text{Depreciation} \;-\; \text{CapEx} \;-\; \Delta WC \]
+\[ CF = (1-\tau)\times \text{EBITDA} \;+\; \tau \times \text{Depreciation} \;-\; \text{CapEx} \;-\; \Delta \text{WC} \]
+\[ \phantom{CF} = (1-\tau)\times \text{EBIT} \;+\; \text{Depreciation} \;-\; \text{CapEx} \;-\; \Delta \text{WC} \]
 - EBITDA: revenues − operating costs, ignoring depreciation.
-- \(\tau \times Dep\): the depreciation tax shield (taxes are paid on accounting earnings).
+- \(\tau \times \text{Dep}\): the depreciation tax shield (taxes are paid on accounting earnings).
 - CapEx: not in accounting earnings, but it is a cash outflow.
-- \(\Delta WC = WC_t - WC_{t-1}\): "adjusts for accountants' timing". An increase is an outflow.
+- \(\Delta \text{WC} = \text{WC}_t - \text{WC}_{t-1}\): "adjusts for accountants' timing". An increase is an outflow.
 :::
 
 <div data-q="capital-budgeting-working-capital-04"></div>
@@ -70,25 +70,25 @@ In Q0, the income statement shows nothing because no sweater has been sold, but 
 
 In capital-budgeting problems working capital usually appears in one of three ways:
 
-1. **A lump sum set aside at the start and recovered at the end.** Examples are inventory needed to launch the product (Turbo-Widgets: $250,000 "needed at start... resold after 15 years for the same amount") or the $5M set aside for a solar farm (Spring 2026 midterm). The cash flows are \(-WC\) at \(t=0\) and \(+WC\) in the final year.
-2. **Never recovered, for a project that runs forever.** The 2025 midterm's data center set aside $1M at \(t=0\) and kept it constant forever: \(-1\) at \(t=0\) and \(\Delta WC = 0\) every year after, with no recovery.
+1. **A lump sum set aside at the start and recovered at the end.** Examples are inventory needed to launch the product (Turbo-Widgets: $250,000 "needed at start... resold after 15 years for the same amount") or the $5M set aside for a solar farm (Spring 2026 midterm). The cash flows are \(-\text{WC}\) at \(t=0\) and \(+\text{WC}\) in the final year.
+2. **Never recovered, for a project that runs forever.** The 2025 midterm's data center set aside $1M at \(t=0\) and kept it constant forever: \(-1\) at \(t=0\) and \(\Delta \text{WC} = 0\) every year after, with no recovery.
 3. **Proportional to sales.** WC is a percentage of revenue, so it **grows when sales grow** (an outflow) and **shrinks when sales fall**, with a full release when the project ends.
 
 Even when every dollar of working capital comes back, it is **not free**. Tying up $10M for 5 years at 10% costs \(10 - 10/1.1^5 = \$3.79\)M in present value, the time value of the money that sat on the shelf.
 
 :::: example Working capital proportional to sales (new)
-A new product line runs for 3 years, with revenues of $100k, $150k and $150k in years 1, 2 and 3. To support each year's sales, the firm must hold working capital equal to **20% of that year's revenue, in place at the start of the year** (so \(WC_0\) supports year 1's sales). All working capital is recovered when the line closes at the end of year 3. Find the working-capital cash flows and their PV at 10%.
+A new product line runs for 3 years, with revenues of $100k, $150k and $150k in years 1, 2 and 3. To support each year's sales, the firm must hold working capital equal to **20% of that year's revenue, in place at the start of the year** (so \(\text{WC}_0\) supports year 1's sales). All working capital is recovered when the line closes at the end of year 3. Find the working-capital cash flows and their PV at 10%.
 
 ::: solution
 | Date \(t\) | 0 | 1 | 2 | 3 |
 |---|---:|---:|---:|---:|
 | Revenue of the *coming* year | 100 | 150 | 150 | 0 |
-| \(WC_t\) (20% of coming year's revenue) | 20 | 30 | 30 | 0 |
-| \(\Delta WC_t = WC_t - WC_{t-1}\) | +20 | +10 | 0 | −30 |
-| Cash-flow effect \(-\Delta WC_t\) | **−20** | **−10** | **0** | **+30** |
+| \(\text{WC}_t\) (20% of coming year's revenue) | 20 | 30 | 30 | 0 |
+| \(\Delta \text{WC}_t = \text{WC}_t - \text{WC}_{t-1}\) | +20 | +10 | 0 | −30 |
+| Cash-flow effect \(-\Delta \text{WC}_t\) | **−20** | **−10** | **0** | **+30** |
 
 The flows sum to zero (everything is recovered), but
-\[ PV = -20 - \frac{10}{1.1} + 0 + \frac{30}{1.1^3} = -20 - 9.09 + 22.54 = -\$6.55\text{k}. \]
+\[ \text{PV} = -20 - \frac{10}{1.1} + 0 + \frac{30}{1.1^3} = -20 - 9.09 + 22.54 = -\$6.55\text{k}. \]
 Working capital costs this product line $6.55k of value. Growth absorbs cash, and the cash comes back only later.
 :::
 ::::
@@ -99,7 +99,7 @@ Working capital costs this product line $6.55k of value. Growth absorbs cash, an
 
 Some businesses collect cash **before** they deliver: airlines, subscription software, and football clubs selling season tickets. The cash received early is a liability (deferred revenue, or in the Tottenham case "accounts payable": the club "owes" fans the matches they prepaid). In those businesses working capital can be **negative**. The Tottenham case assumes **WC = −58% of total revenues**.
 
-With negative working capital, growth **releases** cash instead of absorbing it. If revenue rises from £400M to £460M, WC goes from \(-232\) to \(-266.8\), so \(\Delta WC = -34.8\) and free cash flow is **higher** by £34.8M. Keep the sign convention straight: always compute \(\Delta WC = WC_t - WC_{t-1}\) and subtract it.
+With negative working capital, growth **releases** cash instead of absorbing it. If revenue rises from £400M to £460M, WC goes from \(-232\) to \(-266.8\), so \(\Delta \text{WC} = -34.8\) and free cash flow is **higher** by £34.8M. Keep the sign convention straight: always compute \(\Delta \text{WC} = \text{WC}_t - \text{WC}_{t-1}\) and subtract it.
 
 ::: case Tottenham Hotspur (Case 1)
 Valuing Tottenham requires projecting EBITDA, taxes, depreciation, capex **and working capital** under each strategy (new stadium, new striker, both). Negative working capital means that strategies raising revenue also release cash. See the [Tottenham case guide](/ch/cases/tottenham/).
@@ -118,9 +118,9 @@ The exam's cash-flow table has separate rows for **Working capital** (the level)
 :::
 
 ::: recap
-- \(WC = \text{Inventory} + AR - AP\) (alternative: operating current assets − current liabilities, excluding cash and short-term debt).
-- Only **changes** matter: \(\Delta WC > 0\) is a cash outflow, \(\Delta WC < 0\) an inflow.
-- Full formula: \(CF = (1-\tau)EBITDA + \tau\,Dep - CapEx - \Delta WC\).
+- \(\text{WC} = \text{Inventory} + \text{AR} - \text{AP}\) (alternative: operating current assets − current liabilities, excluding cash and short-term debt).
+- Only **changes** matter: \(\Delta \text{WC} > 0\) is a cash outflow, \(\Delta \text{WC} < 0\) an inflow.
+- Full formula: \(CF = (1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} - \Delta \text{WC}\).
 - Over a project's life WC flows usually net to zero, but they still cost value because the cash comes back later.
 - Negative working capital (prepaid customers, e.g. Tottenham) makes growth release cash.
 :::

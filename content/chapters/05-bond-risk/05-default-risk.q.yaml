@@ -212,7 +212,8 @@
   difficulty: 2
   prompt: |
     The risk-free rate is 4%. A 1-year zero has a 90% chance of paying its promised $1 and a 10% chance of paying
-    nothing. What is its promised yield? Percent, two decimals.
+    nothing. Using the lecture's model with the risk-free rate as the discount rate, what is its promised yield?
+    Percent, two decimals.
   answer: 15.56
   unit: '%'
   tol: 0.03

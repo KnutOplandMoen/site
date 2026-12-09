@@ -53,7 +53,7 @@ questions:
       - type: tf
         points: 5
         difficulty: 2
-        prompt: '**"Holding the bond''s cash flows fixed, an increase in its yield to maturity lowers its duration."**'
+        prompt: '**"For a coupon bond (cash flows held fixed), an increase in its yield to maturity lowers its duration."**'
         answer: true
         solution: |
           True. A higher yield shrinks the PV of distant cash flows proportionally more than near ones, so the PV weights

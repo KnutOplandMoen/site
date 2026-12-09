@@ -1,0 +1,252 @@
+- id: npv-valuing-a-business-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A firm's free cash flow in year 5 (the last year of the explicit forecast) is $100M. After that, cash flows grow 2%
+    per year forever. The discount rate is 8%. What is the terminal value at \(t = 5\)? (in $ millions)
+  answer: 1700
+  unit: '$M'
+  tol: 0.5
+  solution: |
+    \(TV_5 = CF_6/(r - g) = 100 \times 1.02/(0.08 - 0.02) = 102/0.06 = \$1{,}700\)M. Using \(CF_5 = 100\) instead of \(CF_6\)
+    (giving $1,666.7M) is the classic error.
+  source: 'L8 s.10'
+  tags: [terminal-value]
+
+- id: npv-valuing-a-business-02
+  type: numeric
+  difficulty: 2
+  prompt: |
+    Continuing: what is that $1,700M terminal value at \(t = 5\) worth today, at 8%? (in $ millions, 2 decimals)
+  answer: 1156.99
+  unit: '$M'
+  tol: 0.1
+  solution: |
+    \(1{,}700/1.08^5 = 1{,}700/1.469328 = \$1{,}156.99\)M. Discount by \(N = 5\) periods, not 6. \(TV_5\) is already a
+    date-5 value.
+  source: 'L8 s.10'
+  tags: [terminal-value, timing]
+
+- id: npv-valuing-a-business-03
+  type: group
+  difficulty: 3
+  prompt: |
+    You are valuing a mid-sized firm. Forecast free cash flows ($ millions): year 1: 20, year 2: 24, year 3: 27, year 4:
+    30. After year 4, free cash flows grow 2.5% per year forever. The discount rate is 10%. The firm holds $15M of
+    excess cash, has $60M of debt and 10 million shares outstanding.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the PV of the explicit forecast (years 1–4)? (in $ millions, 2 decimals)'
+      answer: 78.79
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(20/1.1 + 24/1.1^2 + 27/1.1^3 + 30/1.1^4 = 18.18 + 19.83 + 20.29 + 20.49 = \$78.79\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the terminal value at \(t = 4\)? (in $ millions, 2 decimals)'
+      answer: 410
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        \(TV_4 = 30 \times 1.025/(0.10 - 0.025) = 30.75/0.075 = \$410\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the enterprise value today? (in $ millions, 2 decimals)'
+      answer: 358.83
+      unit: '$M'
+      tol: 0.1
+      solution: |
+        \(EV = 78.79 + 410/1.1^4 = 78.79 + 280.04 = \$358.83\)M. (Discounting \(TV_4\) five periods gives 333.37, which is wrong.)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the value per share? (in $, 2 decimals)'
+      answer: 31.38
+      unit: '$'
+      tol: 0.02
+      solution: |
+        Equity \(= EV + \text{cash} - \text{debt} = 358.83 + 15 - 60 = \$313.83\)M. Per share: \(313.83/10 = \$31.38\).
+  source: 'L8 s.10–11'
+  tags: [terminal-value, ev-equity]
+
+- id: npv-valuing-a-business-04
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A DCF gives an enterprise value of $2,500M. The firm has $300M of excess cash and $900M of debt, and 80 million
+    shares. What is the value per share? (in $, 2 decimals)
+  answer: 23.75
+  unit: '$'
+  tol: 0.01
+  solution: |
+    Equity \(= 2{,}500 + 300 - 900 = \$1{,}900\)M. Per share: \(1{,}900/80 = \$23.75\).
+  source: 'L8 s.11'
+  tags: [ev-equity]
+
+- id: npv-valuing-a-business-05
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"In a DCF valuation with a 5-year explicit forecast, the terminal value is usually a small part of the firm's
+    value, so the choice of the long-run growth rate matters little."**
+  answer: false
+  solution: |
+    False. Cash flows after year 5 are typically **most** of the value (78% in the GreenGrid example), and the terminal
+    value \(CF_{N+1}/(r - g)\) is highly sensitive to \(r - g\). A one-point change in \(g\) moved GreenGrid's EV by about
+    12–16%.
+  tags: [terminal-value, sensitivity]
+
+- id: npv-valuing-a-business-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"The terminal value \(TV_N = CF_{N+1}/(r - g)\) is the growing-perpetuity formula applied to the cash flows from
+    year \(N+1\) onward, and it gives their value at date \(N\)."**
+  answer: true
+  solution: |
+    True. A growing perpetuity whose first payment is at \(N+1\) is valued one period earlier, at \(N\) (L8 s.10). It must
+    then be discounted by \((1+r)^N\).
+  source: 'L8 s.10'
+  tags: [terminal-value]
+
+- id: npv-valuing-a-business-07
+  type: mcq
+  difficulty: 2
+  prompt: |
+    An analyst values a firm with a 4-year forecast. She computes \(TV = CF_4/(r - g)\) and discounts it by \((1+r)^5\).
+    What is wrong?
+  choices:
+    - Nothing. This is the standard method.
+    - She should use \(CF_5 = CF_4(1+g)\) in the numerator and discount by \((1+r)^4\).
+    - She should use \(CF_4\) in the numerator but discount by \((1+r)^3\).
+    - She should not discount the terminal value, since it is already a present value.
+  answer: 1
+  solution: |
+    Two errors. The terminal value's first cash flow is \(CF_{N+1} = CF_4(1+g)\), and \(TV_4\) is a value at \(t = 4\), so it is
+    discounted four periods. The terminal value is a future value at date \(N\), not a present value.
+  tags: [terminal-value, timing]
+
+- id: npv-valuing-a-business-08
+  type: numeric
+  difficulty: 3
+  prompt: |
+    For the firm with forecast FCFs of 20, 24, 27, 30 ($M, years 1–4) and a 10% discount rate, the enterprise value was
+    $358.83M with 2.5% long-run growth. By what percentage does the EV rise if long-run growth is 3.5% instead? (in %,
+    2 decimals)
+  answer: 12.88
+  unit: '%'
+  tol: 0.05
+  solution: |
+    New \(TV_4 = 30 \times 1.035/0.065 = 477.69\); PV \(= 477.69/1.1^4 = 326.27\); EV \(= 78.79 + 326.27 = 405.06\).
+    Change: \(405.06/358.83 - 1 = 12.88\%\). One point of perpetual growth, about 13% of the value.
+  tags: [terminal-value, sensitivity]
+
+- id: npv-valuing-a-business-09
+  type: mcq
+  difficulty: 1
+  prompt: 'According to the survey evidence in the lecture (Graham 2022), how does the median firm value a project or business?'
+  choices:
+    - It forecasts cash flows for 20+ years and ignores anything after that
+    - It forecasts cash flows for about 5 years, then applies a terminal value, most commonly a perpetuity with growth
+    - It uses only a price-to-earnings multiple
+    - It uses the payback period exclusively
+  answer: 1
+  solution: |
+    "Median firm explicitly forecasts cash flows out for 5 years, and then applies a terminal value calculation". The
+    most common terminal-value method is the perpetuity with growth model (L3 s.44).
+  source: 'L3 s.44'
+  tags: [practice]
+
+- id: npv-valuing-a-business-10
+  type: open
+  difficulty: 2
+  prompt: |
+    Why do practitioners use an explicit forecast period followed by a terminal value, instead of (a) a single growing
+    perpetuity from year 1, or (b) forecasting every year individually for 50 years?
+  solution: |
+    - (a) A single growing perpetuity assumes constant growth from year 1. Firms often have unusual near-term growth,
+      margins or investment (startups, turnarounds, a new product cycle). The explicit period captures those
+      year-by-year changes.
+    - (b) Detailed forecasts far into the future are guesswork and add little precision. After the firm reaches a steady
+      state, a constant growth rate summarizes the rest.
+    - The combination uses NPV's breaking-up-by-time property: detailed where we know something, formulaic afterwards.
+      Because the terminal value is large, its assumptions (\(g < r\), steady state) must be chosen carefully.
+  source: 'L8 s.10; L3 s.44'
+  tags: [terminal-value]
+
+- id: npv-valuing-a-business-11
+  type: numeric
+  difficulty: 2
+  prompt: |
+    A mature firm's enterprise value is $1,000M. Its free cash flow next year is expected to be $40M and to grow at a
+    constant rate forever. The discount rate is 9%. What long-run growth rate does this value imply? (in %)
+  answer: 5
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \(1{,}000 = 40/(0.09 - g) \Rightarrow 0.09 - g = 0.04 \Rightarrow g = 5\%\). Backing out implied growth is a quick sanity check
+    on a market price.
+  tags: [growing-perpetuity, implied-growth]
+
+- id: npv-valuing-a-business-12
+  type: group
+  difficulty: 3
+  prompt: |
+    A business plan projects revenue of $20M next year (year 1), growing 15% per year through year 3. Free cash flow is
+    10% of revenue. After year 3, FCF grows 3% per year forever. The discount rate is 11%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is the free cash flow in year 3? (in $ millions, 3 decimals)'
+      answer: 2.645
+      unit: '$M'
+      tol: 0.002
+      solution: |
+        Revenues: 20, 23, 26.45. FCF in year 3 \(= 0.10 \times 26.45 = \$2.645\)M.
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the terminal value at \(t = 3\)? (in $ millions, 2 decimals)'
+      answer: 34.05
+      unit: '$M'
+      tol: 0.02
+      solution: |
+        \(TV_3 = 2.645 \times 1.03/(0.11 - 0.03) = 2.72435/0.08 = \$34.05\)M.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the enterprise value today? (in $ millions, 2 decimals)'
+      answer: 30.5
+      unit: '$M'
+      tol: 0.05
+      solution: |
+        Explicit FCFs 2.000, 2.300, 2.645 have PV \(1.802 + 1.867 + 1.934 = 5.603\). Terminal value today:
+        \(34.054/1.11^3 = 24.900\). \(EV = 5.603 + 24.900 = \$30.50\)M.
+  tags: [projections, terminal-value]
+
+- id: npv-valuing-a-business-13
+  type: tf
+  difficulty: 1
+  prompt: '**"The market value of a firm''s equity equals its enterprise value plus its debt minus its excess cash."**'
+  answer: false
+  solution: |
+    False. It is the reverse: **Equity = EV + non-operating assets (excess cash) − debt** (L8 s.11). Debt holders are paid
+    before shareholders, so debt reduces equity value, while excess cash belongs to shareholders on top of the
+    operations.
+  source: 'L8 s.11'
+  tags: [ev-equity]
+
+- id: npv-valuing-a-business-14
+  type: numeric
+  difficulty: 2
+  prompt: |
+    In the lecture's Tesla mini-case (Scenario 1), the DCF enterprise value is about $118.8 billion. Tesla had about
+    $44.1 billion of cash and $14.7 billion of debt. What equity value does this imply? (in $ billions, 1 decimal)
+  answer: 148.2
+  unit: '$bn'
+  tol: 0.1
+  solution: |
+    \(118.8 + 44.1 - 14.7 = \$148.2\)bn, far below Tesla's market capitalization of over $1 trillion at the time. The
+    market was pricing in much more optimistic cash flows than Scenario 1. Details in
+    [DCF valuation](/ch/stocks/dcf-valuation/).
+  source: 'L4 s.37–39'
+  tags: [ev-equity, tesla]

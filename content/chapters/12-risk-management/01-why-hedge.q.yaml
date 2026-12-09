@@ -377,8 +377,9 @@
   unit: '$M'
   tol: 0.005
   solution: |
-    Rebuilding would leave old shareholders \(15 - 16 = -\$1\text{M}\). With limited liability they won't rebuild, so the
-    fire state is worth $0 and the full $5M rebuild NPV is lost.
+    Rebuilding would leave old shareholders \(15 - 16 = -\$1\text{M}\), worse than the $0 they keep by not rebuilding (in
+    fact no investor can receive a $16M stake in a $15M firm, so the financing is effectively unavailable). So they don't
+    rebuild, the fire state is worth $0 and the full $5M rebuild NPV is lost.
     \[ \E[V_\text{unhedged}] = 0.9 \times 15 = \$13.5\text{M}, \qquad \text{Value} = 14 - 13.5 = \$0.5\text{M} \]
     The deadweight cost is \(\min(\text{financing cost}, \text{NPV of rebuild}) = \min(6, 5) = \$5\text{M}\). Beyond the
     point where the project is abandoned, higher financing costs no longer matter.

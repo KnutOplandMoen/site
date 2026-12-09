@@ -58,8 +58,9 @@ At a node with stock price \(S\), whose two successor nodes have stock prices \(
 only gets the stock to \$37.50 < \$50.)
 
 **Node 0** (\(S = 50\)): replicate \((C_u, C_d) = (34.09, 0)\):
-\[ 75a + 1.1b = 34.09,\quad 25a + 1.1b = 0 \;\Rightarrow\; a = \frac{34.09}{50} = 0.68,\; b = \frac{-0.68 \times 25}{1.1} = -15.50 \]
-\(C_0 = 0.68 \times 50 - 15.50 = \$18.60\) (exactly \$18.595; L18 s.40 shows \$18.59).
+\[ 75a + 1.1b = 34.09,\quad 25a + 1.1b = 0 \;\Rightarrow\; a = \frac{34.09}{50} = 0.6818,\; b = \frac{-0.6818 \times 25}{1.1} = -15.50 \]
+\(C_0 = 0.6818 \times 50 - 15.50 = 34.09 - 15.50 = \$18.60\) (exactly \$18.595; L18 s.40 shows \$18.59). The slides
+round \(a\) to 0.68 — keep four decimals when you multiply, or \(0.68 \times 50 - 15.50\) gives a misleading \$18.50.
 
 The two-period call is worth more than the one-period call (\$13.64): more time means more chances for a big up move.
 :::
@@ -68,8 +69,8 @@ The two-period call is worth more than the one-period call (\$13.64): more time 
 <figure class="fig">
 <svg viewBox="0 0 680 230" width="100%" role="img" aria-label="Two-period Intel call tree">
   <line class="s1" x1="110" y1="115" x2="300" y2="60"/><line class="s1" x1="110" y1="115" x2="300" y2="170"/>
-  <line class="s1" x1="380" y1="60" x2="560" y2="25"/><line class="s1" x1="380" y1="60" x2="560" y2="115"/>
-  <line class="s1" x1="380" y1="170" x2="560" y2="115"/><line class="s1" x1="380" y1="170" x2="560" y2="205"/>
+  <line class="s1" x1="420" y1="60" x2="560" y2="25"/><line class="s1" x1="420" y1="60" x2="560" y2="115"/>
+  <line class="s1" x1="420" y1="170" x2="560" y2="115"/><line class="s1" x1="420" y1="170" x2="560" y2="205"/>
   <text x="20" y="110">S = 50</text><text x="20" y="126" font-weight="700">C = 18.60</text><text x="20" y="142">a = 0.68, b = −15.50</text>
   <text x="305" y="45">S = 75</text><text x="305" y="61" font-weight="700">C = 34.09</text><text x="305" y="77">a = 0.83, b = −28.41</text>
   <text x="305" y="160">S = 25</text><text x="305" y="176" font-weight="700">C = 0</text><text x="305" y="192">a = 0, b = 0</text>
@@ -89,9 +90,9 @@ In one period, the hedge was static. With two periods, the replicating portfolio
 
 | Date / state | Action | Check |
 |---|---|---|
-| \(t = 0\) | Collect \$18.60; borrow \$15.50 at 10%; buy 0.68 shares (\$34.09) | \(18.60 + 15.50 = 34.09 = 0.68 \times 50\) ✓ |
-| \(t = 1\), up (\(S = 75\)) | Portfolio worth \(0.68 \times 75 - 15.50 \times 1.1 = 51.14 - 17.05 = 34.09 = C_u\). Rebalance to 0.83 shares: buy 0.15 more shares for \(0.1515 \times 75 = \$11.36\), financed by **additional borrowing of \$11.36**; total debt \(17.05 + 11.36 = \$28.41\) | matches node-u portfolio \((0.83, -28.41)\) ✓ |
-| \(t = 1\), down (\(S = 25\)) | Portfolio worth \(0.68 \times 25 - 17.05 = 0\). Sell the shares, repay the loan: hold nothing | matches node-d portfolio \((0, 0)\) ✓ |
+| \(t = 0\) | Collect \$18.60; borrow \$15.50 at 10%; buy 0.6818 shares (\$34.09) | \(18.60 + 15.50 = 34.09 = 0.6818 \times 50\) ✓ |
+| \(t = 1\), up (\(S = 75\)) | Portfolio worth \(0.6818 \times 75 - 15.50 \times 1.1 = 51.14 - 17.05 = 34.09 = C_u\). Rebalance to 0.8333 shares: buy 0.1515 more shares for \(0.1515 \times 75 = \$11.36\), financed by **additional borrowing of \$11.36**; total debt \(17.05 + 11.36 = \$28.41\) | matches node-u portfolio \((0.8333, -28.41)\) ✓ |
+| \(t = 1\), down (\(S = 25\)) | Portfolio worth \(0.6818 \times 25 - 17.05 = 0\). Sell the shares, repay the loan: hold nothing | matches node-d portfolio \((0, 0)\) ✓ |
 | \(t = 2\) | Portfolio pays exactly \(C_{uu} = 62.5\), \(C_{ud} = 0\) or \(C_{dd} = 0\) | e.g. \(0.8333 \times 112.5 - 28.41 \times 1.1 = 93.75 - 31.25 = 62.5\) ✓ |
 
 Notice that **rebalancing at \(t = 1\) is self-financing**: the portfolio at \(t = 1\) is worth exactly the new
@@ -147,8 +148,8 @@ Same tree (\(S_0 = 50\), \(u = 1.5\), \(d = 0.5\), \(r = 10\%\)), put with \(K =
 - **European:** cannot exercise, \(P_d = 20.45\).
 - **American:** \(25 > 20.45\) ⇒ **exercise early**, \(P_d = \$25\). (The slide prints "25 < 20.45", a typo.)
 
-**Node 0, European:** replicate \((4.55, 20.45)\): \(a = (4.55 - 20.45)/50 = -0.32\), \(b = (4.55 + 0.32 \times 75)/1.1 = 25.83\);
-\(P_0 = -0.32 \times 50 + 25.83 = \$9.92\) (slide: \$9.91). Parity check: \(18.60 + 50/1.21 - 50 = 9.92\) ✓.
+**Node 0, European:** replicate \((4.55, 20.45)\): \(a = (4.55 - 20.45)/50 = -0.3182\), \(b = (4.55 + 0.3182 \times 75)/1.1 = 25.83\);
+\(P_0 = -0.3182 \times 50 + 25.83 = -15.91 + 25.83 = \$9.92\) (exactly \$9.917; the slide shows \$9.91). Parity check: \(18.60 + 50/1.21 - 50 = 9.92\) ✓.
 
 **Node 0, American:** replicate \((4.55, 25)\): \(a = (4.55 - 25)/50 = -0.409\), \(b = (4.55 + 0.409 \times 75)/1.1 = 32.02\);
 \(P_0 = -0.409 \times 50 + 32.02 = \$11.57\). Exercise at \(t = 0\) gives 0: hold.

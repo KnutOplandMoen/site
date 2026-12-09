@@ -119,7 +119,7 @@ Notice the **order**: \(\beta_{ij}\) divides by the variance of \(j\), the varia
 \(\beta_i = \Cov(r_i, r_M)/\Var(r_M)\) will be *the* measure of an asset's systematic risk. Here it is simply a statistic.
 
 ::: formula How the three are linked
-\[ \Cov(r_i, r_j) = \rho_{ij}\,\sigma_i\,\sigma_j \qquad\qquad \beta_{ij} = \rho_{ij}\,\frac{\sigma_i}{\sigma_j} \qquad\qquad \beta_{ij}\,\beta_{ji} = \rho_{ij}^2 \]
+\[ \Cov(r_i, r_j) = \rho_{ij}\,\sigma_i\,\sigma_j \qquad\qquad \beta_{ij} = \frac{\Cov(r_i, r_j)}{\sigma_j^2} = \rho_{ij}\,\frac{\sigma_i}{\sigma_j} \]
 - Correlation says **how tightly** the points hug a line; beta says **how steep** the line is.
 - A high-volatility stock can have a large beta with a modest correlation, and a low-volatility one a small beta with a high correlation.
 - Beta and correlation always have the **same sign** as the covariance.
@@ -139,6 +139,12 @@ betas four times apart: A's swings are bigger, so for each 1% market move A move
 :::
 ::::
 
+::: note Beyond the course: the two betas of a pair
+Since \(\beta_{ij} = \Cov/\sigma_j^2\) and \(\beta_{ji} = \Cov/\sigma_i^2\), multiplying them gives \(\Cov^2/(\sigma_i^2\sigma_j^2) = \rho_{ij}^2\).
+A neat check, but not a course formula and never needed in the questions. To convert between the statistics, use
+\(\beta_{ij} = \rho_{ij}\,\sigma_i/\sigma_j\).
+:::
+
 ## The lecture's example: GDP growth and the S&P 500 (L10 s.49–52)
 
 Three scenarios for the next 12 months:
@@ -152,7 +158,7 @@ Three scenarios for the next 12 months:
 Find the expected S&P 500 return, its variance and SD, and the covariance, correlation and beta between GDP growth and the S&P 500.
 
 :::: example Full solution, step by step
-Use the scenario calculator below (two-asset mode, GDP preset) to check each line.
+Use the scenario calculator right after this example (two-asset mode, GDP preset) to check each line.
 
 ::: solution
 **Step 1: means.**
@@ -182,16 +188,17 @@ Use the scenario calculator below (two-asset mode, GDP preset) to check each lin
 When the S&P 500 return is 1 percentage point higher, GDP growth is on average 0.31 points higher.
 
 The reverse slope, the beta of the S&P 500 **on** GDP growth, divides by GDP's variance instead:
-\(\beta_{S\&P,\,GDP} = 0.005025/0.00169 = 2.97\). Stocks move about 3 points per point of GDP growth. Check: \(\beta_{GDP,S\&P} \times \beta_{S\&P,GDP} = 0.3116 \times 2.975 = 0.927 = 0.963^2 = \rho^2\). ✓
+\(\beta_{S\&P,\,GDP} = 0.005025/0.00169 = 2.97\). Stocks move about 3 points per point of GDP growth. Check with \(\beta = \rho\,\sigma_i/\sigma_j\):
+\(0.963 \times 12.7/4.11 = 2.97\) ✓ and \(0.963 \times 4.11/12.7 = 0.31\) ✓.
 :::
 ::::
+
+<div data-widget="risk-statistics-scenario" data-assets="2" data-preset="gdp" data-title="Two-asset scenario table: covariance, correlation, beta"></div>
 
 ::: note Slide typo (L10 s.52)
 The slide writes the beta as \(0.005025 / 0.0016125 = 0.31\). The denominator should be \(\sigma^2_{S\&P} = 0.016125\) (one zero
 fewer); \(0.005025/0.016125 = 0.31\) is the correct result, so only the printed denominator is off.
 :::
-
-<div data-widget="risk-statistics-scenario" data-assets="2" data-preset="gdp" data-title="Two-asset scenario table: covariance, correlation, beta"></div>
 
 **Model vs reality.** The slide asks how 0.96 compares with history: the historically observed correlation between annual GDP growth
 and stock returns is only about **0.14** (yearly data over roughly 100 years). The three-scenario model makes stocks and the economy

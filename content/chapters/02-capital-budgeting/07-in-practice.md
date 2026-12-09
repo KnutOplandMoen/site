@@ -66,7 +66,7 @@ In a competitive market, positive NPVs should be rare. If your spreadsheet shows
 A firm can invest $250k in a new product that, as long as it has the market to itself, generates $50k of after-tax cash flow a year for 10 years. The discount rate is 10%. (a) What is the NPV if no one copies the product? (b) Competitors are expected to enter after year 3, halving the cash flow to $25k a year for the remaining years. What is the NPV now?
 
 ::: solution
-(a) \(\NPV = -250 + 50 \times AF(10, 10\%) = -250 + 50 \times 6.1446 = +\$57.2\)k.
+(a) \(\NPV = -250 + 50 \times \text{AF}(10, 10\%) = -250 + 50 \times 6.1446 = +\$57.2\)k.
 
 (b) Years 1–3 at 50, years 4–10 at 25:
 \[ \NPV = -250 + 50 \times \underbrace{2.4869}_{AF_3} + 25 \times (\underbrace{6.1446}_{AF_{10}} - 2.4869) = -250 + 124.3 + 91.4 = -\$34.2\text{k}. \]

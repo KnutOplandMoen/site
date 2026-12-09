@@ -105,7 +105,7 @@ For the 8-year 3.5% bond above (YTM 3%, \(D = 7.13\)), estimate the price change
 2. \(\Delta y = 0.031 - 0.030 = 0.001\).
 3. Percentage change: \(\Delta P/P \approx -6.92 \times 0.001 = -0.692\%\).
 4. Dollar change: \(\Delta P \approx -0.00692 \times \$103.51 = -\$0.72\). (The slide uses $103.50 and writes
-   −$0.71; the difference is rounding.)
+   −$0.71; \(0.00692 \times 103.50 = 0.716\), so that is a truncation. Either way the new price is about $102.79.)
 5. New price \(\approx 103.51 - 0.72 = \$102.79\). Exact repricing at 3.1% gives $102.80, almost identical.
 :::
 ::::
@@ -119,13 +119,13 @@ Reprice the same bond exactly at several yields and compare with the MD straight
 
 | Yield | Exact price | MD approximation | Exact − approx. |
 |---:|---:|---:|---:|
-| 4.0% | 96.63 | 96.34 | 0.29 |
+| 4.0% | 96.63 | 96.35 | 0.29 |
 | 3.5% | 100.00 | 99.93 | 0.07 |
 | 3.1% | 102.80 | 102.79 | 0.00 |
 | 3.0% | 103.51 | – | – |
 | 2.9% | 104.23 | 104.23 | 0.00 |
 | 2.5% | 107.17 | 107.09 | 0.08 |
-| 2.0% | 110.99 | 110.68 | 0.31 |
+| 2.0% | 110.99 | 110.67 | 0.32 |
 
 ::: note Slide correction (L6 s.21)
 On the slide, the "Price" entries for 2.5% and 2.0% (107.09 and 110.67) repeat the MD approximations. The exact

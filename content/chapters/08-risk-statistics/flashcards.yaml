@@ -59,7 +59,7 @@
     \(\beta_{ij} = \Cov(r_i, r_j)/\sigma_j^2 = \rho_{ij}\sigma_i/\sigma_j\): when \(r_j\) rises 1%, \(r_i\) rises \(\beta_{ij}\)% on
     average. Slope of the scatter of \(r_i\) on \(r_j\).
 - front: 'Why is \(\beta_{ij} \neq \beta_{ji}\)?'
-  back: 'Each divides the same covariance by a different variance. \(\beta_{ij}\beta_{ji} = \rho^2\). GDP/S&P: 0.31 vs 2.97.'
+  back: 'Each divides the same covariance by a different variance: \(\beta_{ij} = \Cov/\sigma_j^2\) but \(\beta_{ji} = \Cov/\sigma_i^2\). GDP/S&P: 0.31 vs 2.97.'
 - front: 'Lecture GDP vs S&P 500 results (L10 s.51–52)'
   back: |
     \(\E[r_{S\&P}] = -2.5\%\), \(\sigma = 12.7\%\) (Var 0.016125), Cov \(= 0.005025\), \(\rho = 0.96\), \(\beta_{GDP,S\&P} = 0.31\)

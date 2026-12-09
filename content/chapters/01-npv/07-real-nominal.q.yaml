@@ -1,0 +1,278 @@
+- id: npv-real-nominal-01
+  type: numeric
+  difficulty: 1
+  prompt: |
+    A one-year deposit pays a nominal 7%. Inflation over the year is 3%. What is the exact real rate of return?
+    (in %, 2 decimals)
+  answer: 3.88
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \[ r_{real} = \frac{1.07}{1.03} - 1 = 3.88\%. \]
+    The approximation \(7\% - 3\% = 4\%\) is close but slightly too high.
+  source: 'L6 s.38'
+  tags: [fisher]
+
+- id: npv-real-nominal-02
+  type: numeric
+  difficulty: 1
+  prompt: |
+    Using the approximation \(r_{real} \approx r_{nominal} - i\), what is the real rate if the nominal rate is 6.5% and
+    inflation is 2.5%? (in %)
+  answer: 4
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \(6.5\% - 2.5\% = 4\%\). (Exact: \(1.065/1.025 - 1 = 3.90\%\).)
+  source: 'L6 s.38'
+  tags: [fisher]
+
+- id: npv-real-nominal-03
+  type: numeric
+  difficulty: 2
+  prompt: |
+    An investor wants a real return of 3% per year. Inflation is expected to be 2.5%. What nominal return must she
+    earn? (in %, 3 decimals)
+  answer: 5.575
+  unit: '%'
+  tol: 0.002
+  solution: |
+    \(1 + r_{nom} = (1 + r_{real})(1 + i) = 1.03 \times 1.025 = 1.05575\), so \(r_{nom} = 5.575\%\).
+  tags: [fisher]
+
+- id: npv-real-nominal-04
+  type: numeric
+  difficulty: 1
+  prompt: |
+    You will receive $1,000,000 (nominal) in 25 years. Inflation is expected to be 2.5% per year. What is this amount
+    worth in today's purchasing power? (in $, rounded to the nearest dollar)
+  answer: 539391
+  unit: '$'
+  tol: 5
+  solution: |
+    \(1{,}000{,}000/1.025^{25} = 1{,}000{,}000/1.8539 = \$539{,}391\). Inflation alone nearly halves the purchasing power.
+    (This is a real **value**, not a present value: the time value of money is not included.)
+  tags: [deflating]
+
+- id: npv-real-nominal-05
+  type: numeric
+  difficulty: 2
+  prompt: |
+    (Like the lecture's Whopper example.) A burger cost $8.00 last year and $8.60 this year. You saved your money at 4%
+    nominal. By what percentage did your wealth change **in burgers**? (in %, 2 decimals; negative if it fell)
+  answer: -3.26
+  unit: '%'
+  tol: 0.01
+  solution: |
+    Inflation (burger price) \(= 8.60/8.00 - 1 = 7.5\%\). Real return \(= 1.04/1.075 - 1 = -3.26\%\). Your nominal wealth rose
+    4%, but you can buy 3.26% fewer burgers.
+  source: 'L6 s.37 (variant)'
+  tags: [fisher, real-wealth]
+
+- id: npv-real-nominal-06
+  type: tf
+  difficulty: 1
+  prompt: |
+    **"Project A pays $100 in year 1 and nothing else. Project B pays $100 in year 2 and nothing else. If inflation is
+    zero, A and B have the same NPV."**
+  answer: false
+  solution: |
+    False. It depends on the discount rate. Zero inflation does not mean a zero discount rate. With a positive real
+    rate, \(100/(1+r) > 100/(1+r)^2\), so A is worth more. They are equal only if \(r = 0\).
+  source: 'Midterm S25 Q1a (style)'
+  tags: [time-value, inflation]
+
+- id: npv-real-nominal-07
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"With positive inflation, discounting real (constant-purchasing-power) cash flows at a nominal discount rate
+    undervalues them."**
+  answer: true
+  solution: |
+    True. The nominal rate includes compensation for inflation, but real cash flows do not include inflation growth,
+    so inflation is subtracted twice. Either inflate the cash flows to nominal terms or discount them at the real rate.
+  tags: [consistency]
+
+- id: npv-real-nominal-08
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A firm forecasts a project's cash flows **in today's dollars** (no inflation built in). Market discount rates are
+    quoted in nominal terms. Which approach is correct?
+  choices:
+    - Discount the forecasts at the nominal rate
+    - Discount the forecasts at the real rate \((1 + r_{nom})/(1 + i) - 1\)
+    - Discount the forecasts at the nominal rate plus inflation
+    - Discount at the real rate, then multiply the NPV by \((1+i)\)
+  answer: 1
+  solution: |
+    Real cash flows go with a real rate. The equivalent alternative is to inflate each cash flow by \((1+i)^t\) and
+    discount at the nominal rate. Discounting real cash flows at the nominal rate penalizes inflation that is not
+    in the forecasts, and adding inflation again makes it worse. Multiplying the NPV by \((1+i)\) has no justification.
+  tags: [consistency]
+
+- id: npv-real-nominal-09
+  type: group
+  difficulty: 3
+  prompt: |
+    (Exam-style, like Midterm S26 Q2.) Marco is 40 today (\(t = 0\)) and wants $1,500,000 (nominal) when he retires at 65
+    (\(t = 25\)). He makes 25 end-of-year deposits (\(t = 1, \dots, 25\)), each 3% larger than the previous one. His account
+    earns 8% (nominal).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What must his first deposit be? (in $, 2 decimals)'
+      answer: 15773.87
+      unit: '$'
+      tol: 2
+      solution: |
+        PV of the target: \(1{,}500{,}000/1.08^{25} = \$219{,}027\). Growing-annuity factor:
+        \(\frac{1}{0.05}\left(1 - (1.03/1.08)^{25}\right) = 13.885\). So \(X = 219{,}027/13.885 = \$15{,}773.87\).
+    - type: numeric
+      difficulty: 1
+      prompt: |
+        If inflation is 2.5% per year, what is the $1.5M target worth in today's dollars? (in $, rounded to the nearest
+        dollar)
+      answer: 809086
+      unit: '$'
+      tol: 5
+      solution: |
+        \(1{,}500{,}000/1.025^{25} = \$809{,}086\).
+    - type: numeric
+      difficulty: 2
+      prompt: |
+        Inflation is revised to 3.5% per year. What nominal target at \(t = 25\) has the same real value as in the previous
+        part? (in $, rounded to the nearest dollar)
+      answer: 1912068
+      unit: '$'
+      tol: 10
+      solution: |
+        \(809{,}086 \times 1.035^{25} = \$1{,}912{,}068\). Equivalently \(1{,}500{,}000 \times (1.035/1.025)^{25}\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Keeping deposit growth (3%), the nominal return (8%) and the timing unchanged, what first deposit reaches the new
+        nominal target? (in $, 2 decimals)
+      answer: 20107.15
+      unit: '$'
+      tol: 3
+      solution: |
+        The required deposit is proportional to the target:
+        \(X_{new} = 15{,}773.87 \times 1{,}912{,}068/1{,}500{,}000 = 15{,}773.87 \times (1.035/1.025)^{25} = \$20{,}107.15\).
+        (Or re-solve: \(1{,}912{,}068/1.08^{25} = 279{,}196\) and \(279{,}196/13.885 = 20{,}107\).)
+  source: 'Like Midterm S26 Q2'
+  tags: [growing-annuity, inflation, savings-target]
+
+- id: npv-real-nominal-10
+  type: numeric
+  difficulty: 1
+  prompt: 'The CPI rises from 300.0 to 309.9 over a year. What was the inflation rate? (in %, 2 decimals)'
+  answer: 3.3
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \(i = 309.9/300.0 - 1 = 3.30\%\).
+  source: 'L6 s.38'
+  tags: [inflation]
+
+- id: npv-real-nominal-11
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A pension pays $60,000 **in today's dollars** each year for 30 years, first payment in one year. That is, each
+    nominal payment grows with inflation of 2% per year (the first nominal payment is \(60{,}000 \times 1.02\)). The
+    nominal discount rate is 6%. What is the pension worth today? (in $, rounded to the nearest dollar)
+  answer: 1047474
+  unit: '$'
+  tol: 15
+  solution: |
+    **Real route:** \(r_{real} = 1.06/1.02 - 1 = 3.9216\%\), and a level real annuity:
+    \(60{,}000 \times \frac{1}{0.039216}\left(1 - 1.039216^{-30}\right) = \$1{,}047{,}474\).
+
+    **Nominal route:** a growing annuity with \(A = 61{,}200\), \(g = 2\%\), \(r = 6\%\):
+    \(\frac{61{,}200}{0.04}\left(1 - (1.02/1.06)^{30}\right) = \$1{,}047{,}474\). Same answer, as it must be.
+  tags: [consistency, growing-annuity]
+
+- id: npv-real-nominal-12
+  type: numeric
+  difficulty: 2
+  prompt: |
+    (Like L6 s.39.) A one-year bond pays a nominal 9%. Inflation turns out to be 7% this year. What was the bond's
+    realized real return? (in %, 2 decimals)
+  answer: 1.87
+  unit: '%'
+  tol: 0.01
+  solution: |
+    \(1.09/1.07 - 1 = 1.87\%\). Had inflation been 4%, the real return would have been \(1.09/1.04 - 1 = 4.81\%\). The fixed
+    nominal payoff carries **inflation risk**.
+  source: 'L6 s.39 (variant)'
+  tags: [inflation-risk]
+
+- id: npv-real-nominal-13
+  type: open
+  difficulty: 2
+  prompt: |
+    A one-year Treasury bill is "risk-free". Explain in 2–4 sentences in what sense it is nonetheless risky for an
+    investor who cares about consumption, using the lecture's three-inflation-scenario example.
+  solution: |
+    - The T-bill's **nominal** payoff is certain (e.g. $1,000 → $1,100 at 10%).
+    - What the investor can buy with it depends on realized inflation, which is uncertain.
+    - In the lecture, inflation of 10%, 8% or 6% gives real returns of 0%, 1.85% or 3.77% (L6 s.39). The real return is
+      risky.
+    - So nominal bonds carry **inflation risk**. Inflation-indexed bonds (TIPS) remove it.
+  source: 'L6 s.39'
+  tags: [inflation-risk]
+
+- id: npv-real-nominal-14
+  type: tf
+  difficulty: 2
+  prompt: '**"If the nominal interest rate is 3% and inflation is 4%, the real interest rate is negative."**'
+  answer: true
+  solution: |
+    True. \(1.03/1.04 - 1 = -0.96\%\). Savers lose purchasing power even though their dollar balance grows, just like the
+    lecture's Whopper example (+5% nominal, −4.5% real).
+  tags: [fisher]
+
+- id: npv-real-nominal-15
+  type: numeric
+  difficulty: 2
+  prompt: |
+    The lecture describes McDonald's 4% growth as "2% inflation + 2% real growth". What is the **exact** nominal growth
+    rate implied by 2% real growth and 2% inflation? (in %, 2 decimals)
+  answer: 4.04
+  unit: '%'
+  tol: 0.005
+  solution: |
+    \((1.02)(1.02) - 1 = 4.04\%\). The "+" is the approximation, which ignores the cross term \(0.02 \times 0.02\).
+  source: 'L1 s.51'
+  tags: [fisher, growth]
+
+- id: npv-real-nominal-16
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A retiree holds an annuity that pays a fixed $50,000 (nominal) per year for 20 years. Inflation unexpectedly rises
+    and stays higher. What happens?
+  choices:
+    - Nothing. The payments are fixed, so the retiree is fully protected.
+    - The real value of each future payment falls, and the purchasing power of the annuity declines.
+    - The nominal payments rise automatically with inflation.
+    - The annuity's real value rises because nominal rates rise.
+  answer: 1
+  solution: |
+    Fixed nominal payments buy less when prices rise faster: the real value of a payment at \(t\) is \(50{,}000/(1+i)^t\).
+    "Fixed" protects the dollar amount, not purchasing power. Only indexed payments (like TIPS) rise with inflation.
+  tags: [inflation-risk]
+
+- id: npv-real-nominal-17
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"The approximation \(r_{real} \approx r_{nominal} - i\) is accurate even in high-inflation economies, e.g. with a
+    60% nominal rate and 50% inflation."**
+  answer: false
+  solution: |
+    False. The exact real rate is \(1.60/1.50 - 1 = 6.67\%\), while the approximation gives 10%. The neglected cross term
+    \(r_{real} \times i\) is large when rates are large. Use \((1 + r_{nom})/(1 + i) - 1\).
+  tags: [fisher]

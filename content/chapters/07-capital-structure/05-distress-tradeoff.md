@@ -101,16 +101,19 @@ Put the benefit and the cost of debt together (L9 s.40, L10 s.10):
   <text x="320" y="282" text-anchor="middle">Leverage (D/V)</text>
   <text x="22" y="135" text-anchor="middle" transform="rotate(-90 22 135)">Firm value V</text>
   <line x1="70" y1="180" x2="560" y2="180" class="s2" />
-  <text x="300" y="198" text-anchor="middle">V_L according to MM = V_U (no taxes)</text>
   <line x1="70" y1="180" x2="560" y2="40" class="s4 dash" />
-  <text x="555" y="32" text-anchor="end">V_L with tax shield only</text>
   <path d="M70 180 C 200 140, 300 110, 400 106 C 460 104, 520 125, 560 150" class="s1" />
-  <text x="560" y="168" text-anchor="end">V_L with tax shield and distress costs</text>
   <line x1="398" y1="106" x2="398" y2="250" class="s3 dash" />
   <text x="398" y="266" text-anchor="middle">optimal leverage</text>
   <text x="62" y="184" text-anchor="end">V_U</text>
-  <text x="250" y="96" text-anchor="middle" font-size="11">gap = PV(tax shields)</text>
-  <text x="485" y="88" text-anchor="middle" font-size="11">gap = PV(distress costs)</text>
+  <line x1="90" y1="26" x2="120" y2="26" class="s2" />
+  <text x="128" y="30">V_L according to MM = V_U (no taxes)</text>
+  <line x1="90" y1="46" x2="120" y2="46" class="s4 dash" />
+  <text x="128" y="50">V_L with tax shield only</text>
+  <line x1="90" y1="66" x2="120" y2="66" class="s1" />
+  <text x="128" y="70">V_L with tax shield and distress costs</text>
+  <text x="250" y="162" text-anchor="middle" font-size="11">↕ PV(tax shields)</text>
+  <text x="500" y="95" text-anchor="middle" font-size="11">↕ PV(distress costs)</text>
 </svg>
 <figcaption>The tradeoff theory (after L9 s.40). The vertical distance from the flat MM line to the dashed line is the PV of the tax shields. The distance from the dashed line down to the green curve is the PV of the expected distress costs. Value peaks at an interior leverage.</figcaption>
 </figure>

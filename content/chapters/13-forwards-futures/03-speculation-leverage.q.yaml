@@ -246,13 +246,14 @@
         - 'Fees for borrowing the shares'
         - 'Margin requirements'
         - 'Short-selling constraints (e.g., shares hard to borrow, bans)'
-        - 'Dividends paid by the stock during the period'
+        - 'The stock''s CAPM beta'
         - 'The investors'' expectations about the future stock price'
-      answer: [0, 1, 2, 3]
+      answer: [0, 1, 2]
       solution: |
-        The lecture lists fees, margin requirements and short-selling constraints. Dividends must be reimbursed by
-        the short seller, and the forward price adjusts for them (appendix). Expectations affect neither the
-        forward price nor the equivalence.
+        The lecture lists fees, margin requirements and short-selling constraints (L16 s.37). Beta and
+        expectations affect neither the no-arbitrage forward price nor the equivalence: both strategies earn
+        \(S_0(1+r)^T - S_T\). (Dividends are not an issue here: the stock pays none, and if it did, the appendix
+        forward price \((S_0 - D_0)(1+r)^T\) would restore the equivalence.)
   source: 'L16 s.37'
   tags: [shorting]
 

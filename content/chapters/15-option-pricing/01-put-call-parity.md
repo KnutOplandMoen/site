@@ -60,14 +60,14 @@ it for \(K\) when it is worth less."
   <polyline class="s1" points="40,118 170,118 300,30" fill="none"/>
   <text x="172" y="40">Call + Bond</text>
   <text x="245" y="112">bond = K</text><text x="240" y="170">call</text>
-  <text x="150" y="228">K</text><text x="290" y="228">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><text x="18" y="124">K</text>
+  <text x="170" y="228" text-anchor="middle">K</text><text x="290" y="228">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><text x="18" y="124">K</text>
   <line class="axis" x1="380" y1="210" x2="645" y2="210"/><line class="axis" x1="380" y1="210" x2="380" y2="25"/>
   <line class="s3 dash" x1="380" y1="210" x2="640" y2="30"/>
   <polyline class="s2" points="380,122 510,212 640,212" fill="none"/>
   <polyline class="s1" points="380,118 510,118 640,30" fill="none"/>
   <text x="512" y="40">Put + Stock</text>
   <text x="560" y="105">stock</text><text x="400" y="165">put</text>
-  <text x="490" y="228">K</text><text x="630" y="228">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><text x="358" y="124">K</text>
+  <text x="510" y="228" text-anchor="middle">K</text><text x="630" y="228">S<tspan baseline-shift="sub" font-size="9">T</tspan></text><text x="358" y="124">K</text>
 </svg>
 <figcaption>Left: a call (gold) plus a bond paying \(K\) (blue, dashed) gives the green payoff \(\max(S_T, K)\). Right: a put (gold) plus a share (blue, dashed) gives the very same green payoff. Same payoff ⇒ same price.</figcaption>
 </figure>

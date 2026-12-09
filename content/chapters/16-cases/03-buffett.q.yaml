@@ -392,15 +392,16 @@
     - 'It lets MEG avoid default on the May 25 deadline and the deadweight costs of financial distress.'
     - 'An NPV gain for one side is always an equal loss for the other, so both cannot gain.'
     - 'MEG gets financing quickly that it could not obtain elsewhere before the deadline.'
-    - 'Berkshire''s involvement signals that the business is viable, which reassures MEG''s other creditors and advertisers.'
+    - 'Berkshire can discount the newspapers'' cash flows at its own low cost of capital, so the papers are worth more to Berkshire than to anyone else.'
     - 'The loan''s coupon is below market rates, so Berkshire subsidises MEG.'
-  answer: [0, 2, 3]
+  answer: [0, 2]
   solution: |
-    Value is **created** when distress costs (legal fees, lost customers, fire sales) are avoided, so the two sides
-    can split a bigger pie. That makes (1) wrong: a deal is zero-sum only if it creates no value. The speed (2) and
-    the certification effect (3) are part of how the costs are avoided. (4) is wrong: the effective yield (about
-    12.8%) is *above* the CCC+ market yield, so MEG pays a high price. The market's verdict: MEG stock +33% on a down
-    day.
+    Value is **created** when distress costs (legal fees, lost customers, fire sales) are avoided (A), so the two
+    sides can split a bigger pie. That makes (B) wrong: a deal is zero-sum only if it creates no value. The speed (C)
+    is how those costs are avoided: no other source of \$400M could close before May 25. (D) is wrong: the discount
+    rate reflects the risk of the **cash flows** (newspapers), not the identity or financing cost of the buyer, so
+    Berkshire must use a newspaper WACC like anyone else. (E) is wrong: the effective yield (about 12.8%) is *above*
+    the CCC+ market yield, so MEG pays a high price. The market's verdict: MEG stock +33% on a down day.
   tags: [distress, deal-npv, buffett]
 
 - id: cases-buffett-18

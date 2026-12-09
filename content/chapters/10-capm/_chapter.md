@@ -21,7 +21,7 @@ The diversification chapters gave you the main ingredients. Investors should hol
 1. Everyone holds the same risky portfolio, so that portfolio must be **the market portfolio**.
 2. The only risk that earns a premium is exposure to the market, measured by **beta**: \(E[r_i] = r_f + \beta_i\,(E[r_m] - r_f)\). A stock's own volatility does not matter. What matters is how much it moves with the market.
 
-The lecture uses real examples. A stock with 25% volatility and zero correlation with the market earns only the risk-free rate. An "insurance-like" stock with negative beta has a negative expected return. Tesla's Yahoo beta of 1.91 implies a cost of equity near 20%. A regression of ten years of Apple returns gives \(\hat\beta = 1.17\) and a cost of equity of 13.57%. Zoom's beta swung from 1.7 to −0.3 to 0.7 within two years, which is a warning about trusting a single estimate.
+The lecture uses real examples. A stock with 25% volatility and zero correlation with the market earns only the risk-free rate. An "insurance-like" stock with negative beta has a negative expected return. Tesla's Yahoo beta of 1.91 implies a cost of equity near 20% (our calculation with the inputs of the Apple slide; the slide shows only the beta). A regression of ten years of Apple returns gives \(\hat\beta = 1.17\) and a cost of equity of 13.57%. Zoom's beta swung from 1.7 to −0.3 to 0.7 within two years, which is a warning about trusting a single estimate.
 
 **Roadmap.**
 

@@ -237,7 +237,7 @@
     - Nothing. Positive alpha is the reward for Q's idiosyncratic risk.
   answer: 0
   solution: |
-    Positive alpha means Q offers more expected return than its beta requires. It is **underpriced**. Demand pushes the price up, and with the same expected payoff a higher price means a lower expected return, until \(\alpha = 0\). Beta measures comovement and is not what adjusts (C). The CAPM does not reward idiosyncratic risk (D).
+    Positive alpha means Q offers more expected return than its beta requires. It is **underpriced**. Demand pushes the price up, and with the same expected payoff a higher price means a lower expected return, until \(\alpha = 0\). Beta measures comovement and is not what adjusts (C&#41;. The CAPM does not reward idiosyncratic risk (D).
   tags: [alpha, equilibrium]
 
 - id: capm-capm-sml-13

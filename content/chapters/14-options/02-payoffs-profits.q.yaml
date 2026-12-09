@@ -391,7 +391,7 @@
   answer: 1
   solution: |
     The writer keeps the premium \(+P\) and pays \(K - S_T\) to the exercising holder: \(P - (K - S_T)\). Option (a)
-    is the **buyer's** profit. (c​) is the buyer's profit when the put expires worthless. (d) has the premium's sign
+    is the **buyer's** profit. (c) is the buyer's profit when the put expires worthless. (d) has the premium's sign
     wrong.
   source: 'L17 s.22 (writer = sign flip)'
   tags: [short-put, formulas]

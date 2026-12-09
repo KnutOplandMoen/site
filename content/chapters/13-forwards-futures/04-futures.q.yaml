@@ -234,7 +234,8 @@
   answer: 1
   solution: |
     \(F_{0,T}\) falls with \(T\) exactly when the exponent \(c - y < 0\), i.e. \(y > r + u\). A high storage cost
-    *raises* \(c\) and steepens the upward slope. \(r > y\) alone is not enough, because storage also counts.
+    *raises* \(c\) and steepens the upward slope. \(r > y\) points the wrong way: with \(u \ge 0\) it implies
+    \(c > y\), so the curve slopes **upward**.
   source: 'L16 s.59 (optional)'
   tags: [optional, convenience-yield, futures-curve]
 

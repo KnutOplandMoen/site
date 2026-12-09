@@ -115,7 +115,7 @@
   prompt: 'The 7-year nominal Treasury yields 4.6% and the 7-year TIPS yields 2.1%. What is the 7-year breakeven inflation rate? Percent.'
   answer: 2.5
   unit: '%'
-  tol: 0.02
+  tol: 0.06
   solution: |
     Breakeven \(\approx y_{nom} - y_{real} = 4.6\% - 2.1\% = 2.5\%\) a year (L6 s.41). (The exact ratio version,
     \(1.046/1.021 - 1 = 2.45\%\), is also acceptable if you state it, but the course uses the difference.)

@@ -3,8 +3,8 @@ minutes: 70
 instructions: |
   Closed book, calculator allowed, one formula sheet. Show your reasoning: for True/False items, give the one- or
   two-sentence explanation an exam grader expects. For numerical parts, round final answers to two decimals unless told
-  otherwise. Useful annuity factors: \(AF(4, 10\%) = 3.1699\), \(AF(5, 10\%) = 3.7908\), \(AF(2, 10\%) = 1.7355\),
-  \(AF(5, 9\%) = 3.8897\); \(1.1^5 = 1.6105\), \(1.09^5 = 1.5386\).
+  otherwise. Useful annuity factors: \(\text{AF}(4, 10\%) = 3.1699\), \(\text{AF}(5, 10\%) = 3.7908\), \(\text{AF}(2, 10\%) = 1.7355\),
+  \(\text{AF}(5, 9\%) = 3.8897\); \(1.1^5 = 1.6105\), \(1.09^5 = 1.5386\).
 questions:
   - id: capital-budgeting-exam-01
     type: group
@@ -31,7 +31,7 @@ questions:
         answer: false
         solution: |
           False. Higher payables mean the firm received goods without paying for them yet, in effect supplier financing.
-          Working capital \(= Inv + AR - AP\) **falls**, so \(-\Delta WC > 0\) and free cash flow **increases** this period.
+          Working capital \(= \text{Inv} + \text{AR} - \text{AP}\) **falls**, so \(-\Delta \text{WC} > 0\) and free cash flow **increases** this period.
       - type: tf
         points: 5
         difficulty: 2
@@ -52,7 +52,7 @@ questions:
           depreciation."**
         answer: false
         solution: |
-          False. With book value 0, the entire $1M is a taxable gain. After-tax salvage \(= S - \tau(S - BV) = 1 - 0.25
+          False. With book value 0, the entire $1M is a taxable gain. After-tax salvage \(= S - \tau(S - \text{BV}) = 1 - 0.25
           \times 1 = \$0.75\)M. Taxes are zero only if the machine sells at its book value.
       - type: tf
         points: 5
@@ -170,7 +170,7 @@ questions:
         unit: '$M'
         tol: 0.05
         solution: |
-          EBITDA \(= 30\); \((1-\tau)EBITDA = 21\). Tax shield \(= 0.3 \times 200/5 = 12\). \(\Delta WC = 0\).
+          EBITDA \(= 30\); \((1-\tau)\text{EBITDA} = 21\). Tax shield \(= 0.3 \times 200/5 = 12\). \(\Delta \text{WC} = 0\).
           \(CF_1 = 21 + 12 = 33\).
       - type: numeric
         points: 5
@@ -256,7 +256,7 @@ questions:
         unit: 'x'
         tol: 0.002
         solution: |
-          \(PI = 3{,}169.87/2{,}500 = 1.268\). (Project A: \(1{,}041.32/1{,}000 = 1.041\).)
+          \(\text{PI} = 3{,}169.87/2{,}500 = 1.268\). (Project A: \(1{,}041.32/1{,}000 = 1.041\).)
       - type: mcq
         points: 4
         difficulty: 2

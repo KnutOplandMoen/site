@@ -8,7 +8,7 @@ summary: 'How a firm decides which projects to fund: turn accounting forecasts i
 objectives:
   - 'Apply the NPV rule to a single project, to many independent projects and to mutually exclusive projects.'
   - 'Decide which cash flows belong in a project analysis: incremental and after-tax; ignore sunk costs and allocated overhead; include opportunity costs, side effects such as cannibalization, capital expenditures and working capital.'
-  - 'Translate accounting numbers into free cash flow with \(CF = (1-\tau)\,EBITDA + \tau \times Dep - CapEx - \Delta WC\), and explain the depreciation tax shield.'
+  - 'Translate accounting numbers into free cash flow with \(CF = (1-\tau)\,\text{EBITDA} + \tau \times \text{Dep} - \text{CapEx} - \Delta \text{WC}\), and explain the depreciation tax shield.'
   - 'Compute straight-line depreciation, the after-tax salvage value and working-capital investment and recovery, and build a full year-by-year cash-flow table with an NPV and a recommendation.'
   - 'Compute and interpret IRR, payback, discounted payback and the profitability index, and say when each gives the same decision as NPV and when it fails (no IRR or several, scale, horizon, ignored late cash flows).'
   - 'Discuss how firms budget capital in practice (surveys, hurdle rates) and the questions to ask before trusting a positive NPV.'

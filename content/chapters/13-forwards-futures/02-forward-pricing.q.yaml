@@ -52,7 +52,7 @@
     Per-month rate \(= 6\%/12 = 0.5\%\) and \(T = 5\) months:
     \[ F = 80 \times 1.005^5 = 80 \times 1.025251 = \$82.02 \]
     Common errors: \(80 \times 1.06 = 84.80\) (treats five months as a year), or \(80 \times 1.06^{5/12}\) (treats
-    the APR as an effective annual rate; this gives 81.96).
+    the APR as an effective annual rate; this gives 81.97).
   source: 'Like L16 s.35 (APR converted to a per-period rate)'
   tags: [forward-price, compounding]
 

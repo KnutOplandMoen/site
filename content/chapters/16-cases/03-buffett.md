@@ -97,7 +97,7 @@ Early FCF is propped up by D&A far above capex, the harvesting of a shrinking as
 
 ## Step 2: the long-run growth rate
 
-The terminal value at the end of 2016 is \(TV = FCF_{2016}(1+g)/(WACC - g)\). It is **55–65% of the value**, so \(g\)
+The terminal value at the end of 2016 is \(TV = FCF_{2016}(1+g)/(WACC - g)\). It is **about 50–65% of the value** (about 58% at \(g = 0\)), so \(g\)
 is the most important judgement in the case.
 
 - **Against** \(g = +2\%\) forever: circulation and ad revenue have been falling for a decade (industry ad revenue
@@ -147,8 +147,10 @@ Doing the same at each leverage ratio (\(g = 0\)):
 | 20% | AA (coverage 14.6) | 2.66% | 13.2% | 10.91% | 183.0 | 153.0 | +11.0 |
 | 30% | A (coverage 8.9) | 2.86% | 14.5% | 10.71% | 186.3 | 156.3 | **+14.3** |
 
-Growth sensitivity at 30% leverage: \(g = -2\%\) gives \(V \approx 167.5\), so net of Tampa \(\approx 137.5\), slightly
-**below** \$142M. \(g = +2\%\) gives \(V \approx 213.7\), net \(\approx 183.7\).
+Growth sensitivity at 30% leverage, keeping the A-rated WACC of 10.708%: \(g = -2\%\) gives \(V \approx 167.5\), so net
+of Tampa \(\approx 137.5\), slightly **below** \$142M. \(g = +2\%\) gives \(V \approx 213.7\), net \(\approx 183.7\).
+(At \(g = -2\%\) the coverage, about 10.6, sits right on the AA/A boundary; an AA rate would give \(V \approx 168.0\).
+The difference is immaterial.)
 
 <div data-q="cases-buffett-05"></div>
 
@@ -178,7 +180,9 @@ quarter for 32 quarters, plus \$400M at the end of year 8.
 
 ::: formula Loan value and NPV to the lender
 \[ PV = \sum_{k=1}^{32} \frac{10.5}{(1+y/4)^k} + \frac{400}{(1+y/4)^{32}}, \qquad \NPV_{\text{loan}} = PV - 354. \]
-\(y\) = the market yield for debt of the same risk, quoted as an APR with quarterly compounding (a bond-market convention).
+\(y\) = the market yield for debt of the same risk, here read as an APR with quarterly compounding to match the
+quarterly payments. This is an assumption: the course's Bonds chapters quote annually compounded yields, and that reading
+gives a somewhat higher value (see below). State your choice.
 :::
 
 - **Yield Berkshire earns:** the quarterly IRR that sets \(PV = 354\) is 3.205%, i.e. **12.82% APR** (13.45%

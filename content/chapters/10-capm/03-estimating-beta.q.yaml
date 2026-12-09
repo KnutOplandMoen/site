@@ -10,7 +10,7 @@
     - Risk-free rate = the stock's own lowest historical return; MRP = the stock's average return.
   answer: 1
   solution: |
-    \(r_f\) should be the **current** opportunity cost of riskless money: today's T-bill yield (the lecture uses the 1-month T-bill annualized, 3.7%). The MRP is not observable, so we estimate it from a **long history** (S&P 500 minus T-bills 1926–2024 ≈ 8.44%). A historical average \(r_f\) (A) is stale. One year of market returns (C) is far too noisy to estimate an expected premium. (D) is meaningless.
+    \(r_f\) should be the **current** opportunity cost of riskless money: today's T-bill yield (the lecture uses the 1-month T-bill annualized, 3.7%). The MRP is not observable, so we estimate it from a **long history** (S&P 500 minus T-bills 1926–2024 ≈ 8.44%). A historical average \(r_f\) (A) is stale. One year of market returns (C&#41; is far too noisy to estimate an expected premium. (D) is meaningless.
   source: 'L13–14 s.28–29, s.36'
   tags: [capm-inputs]
 
@@ -299,7 +299,7 @@
     - The intervals show the regression was run incorrectly, because an estimate cannot have a range.
   answer: 1
   solution: |
-    The alpha interval contains 0, so we cannot reject \(\alpha = 0\) (the annotation underlines exactly this). The beta interval excludes 0 but is wide (0.91–1.41). Use 1.17 as the best estimate while knowing it is noisy. "Includes 1" does not mean "equals 1" (C), and every estimate has sampling uncertainty (D).
+    The alpha interval contains 0, so we cannot reject \(\alpha = 0\) (the annotation underlines exactly this). The beta interval excludes 0 but is wide (0.91–1.41). Use 1.17 as the best estimate while knowing it is noisy. "Includes 1" does not mean "equals 1" (C&#41;, and every estimate has sampling uncertainty (D).
   source: 'L13–14 s.35'
   tags: [regression, alpha]
 

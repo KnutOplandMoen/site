@@ -77,7 +77,7 @@
       unit: '$k'
       tol: 0.1
       solution: |
-        \(-400 + 90 \times AF(8, 12\%) = -400 + 90 \times 4.9676 = +47.09\).
+        \(-400 + 90 \times \text{AF}(8, 12\%) = -400 + 90 \times 4.9676 = +47.09\).
     - type: numeric
       difficulty: 2
       prompt: 'Competitors are expected to enter after year 2, cutting the cash flow to $50k a year in years 3–8. What is the NPV now? Answer in $ thousands.'
@@ -85,7 +85,7 @@
       unit: '$k'
       tol: 0.15
       solution: |
-        \[ -400 + 90 \times AF_2 + 50 \times (AF_8 - AF_2) = -400 + 90 \times 1.6901 + 50 \times (4.9676 - 1.6901) = -400 + 152.11 + 163.87 = -84.02. \]
+        \[ -400 + 90 \times \text{AF}_2 + 50 \times (\text{AF}_8 - \text{AF}_2) = -400 + 90 \times 1.6901 + 50 \times (4.9676 - 1.6901) = -400 + 152.11 + 163.87 = -84.02. \]
     - type: mcq
       difficulty: 2
       prompt: 'What is the main lesson?'
@@ -267,9 +267,9 @@
   unit: 'years'
   tol: 0
   solution: |
-    With \(k\) protected years: \(\NPV(k) = -250 + 50\,AF_k + 25\,(AF_{10} - AF_k) = -250 + 25\,AF_{10} + 25\,AF_k\).
-    Since \(25 \times AF_{10} = 153.6\), we need \(25\,AF_k \ge 96.4\), i.e. \(AF_k \ge 3.855\).
-    \(AF_5 = 3.791\) (NPV −1.6) and \(AF_6 = 4.355\) (NPV +12.5). So at least **6 years** of exclusivity are needed.
+    With \(k\) protected years: \(\NPV(k) = -250 + 50\,\text{AF}_k + 25\,(\text{AF}_{10} - \text{AF}_k) = -250 + 25\,\text{AF}_{10} + 25\,\text{AF}_k\).
+    Since \(25 \times \text{AF}_{10} = 153.6\), we need \(25\,\text{AF}_k \ge 96.4\), i.e. \(\text{AF}_k \ge 3.855\).
+    \(\text{AF}_5 = 3.791\) (NPV −1.6) and \(\text{AF}_6 = 4.355\) (NPV +12.5). So at least **6 years** of exclusivity are needed.
   tags: [practice, competition]
 
 - id: capital-budgeting-in-practice-14
@@ -301,7 +301,7 @@
   unit: '$M'
   tol: 0.3
   solution: |
-    Years 1–5: \(20 \times AF(5, 10\%) = 20 \times 3.7908 = 75.82\).
+    Years 1–5: \(20 \times \text{AF}(5, 10\%) = 20 \times 3.7908 = 75.82\).
     Terminal value at \(t=5\): \(TV_5 = \frac{20 \times 1.02}{0.10 - 0.02} = 255\), worth \(255/1.1^5 = 158.33\) today.
     Total \(= 75.82 + 158.33 = \$234.15\)M.
   source: 'L3 s.44; L8 s.10'

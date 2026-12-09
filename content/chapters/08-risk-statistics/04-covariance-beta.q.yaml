@@ -195,8 +195,8 @@
   tol: 0.03
   solution: |
     \(\beta_{S\&P,\,GDP} = \Cov/\sigma^2_{GDP} = 0.005025/0.00169 = 2.97\) (2.96 if you use the rounded 0.0017).
-    In this model, stocks move about three times as much as GDP growth. Note \(\beta_{GDP,S\&P}\,\beta_{S\&P,GDP} = 0.31 \times 2.97
-    \approx 0.93 = \rho^2\).
+    In this model, stocks move about three times as much as GDP growth. The slide's \(\beta_{GDP,S\&P} = 0.31\) divides the same
+    covariance by the S&P's (much larger) variance instead: the order of the subscripts matters.
   source: 'Extension of L10 s.52'
   tags: [beta]
 
@@ -448,20 +448,40 @@
     **True or false?** If stock A has a beta of 2 with respect to stock B, then B must have a beta of 0.5 with respect to A.
   answer: false
   solution: |
-    **False.** \(\beta_{AB} = \Cov/\sigma_B^2\) and \(\beta_{BA} = \Cov/\sigma_A^2\), so \(\beta_{AB}\,\beta_{BA} = \Cov^2/(\sigma_A^2\sigma_B^2) = \rho^2\).
-    \(\beta_{BA} = \rho^2/\beta_{AB}\), which equals \(1/2\) only if \(\rho = \pm 1\). For example, with \(\rho = 0.5\), \(\beta_{BA} = 0.25/2 = 0.125\).
+    **False.** The two betas divide the **same** covariance by **different** variances: \(\beta_{AB} = \Cov/\sigma_B^2\) but
+    \(\beta_{BA} = \Cov/\sigma_A^2\). They are not reciprocals. Counter-example with \(\beta = \rho\,\sigma_i/\sigma_j\): let
+    \(\rho = 0.5\), \(\sigma_A = 40\%\), \(\sigma_B = 10\%\). Then \(\beta_{AB} = 0.5 \times 40/10 = 2\) but
+    \(\beta_{BA} = 0.5 \times 10/40 = 0.125\), not 0.5.
   tags: [beta, tf]
 
 - id: risk-statistics-covariance-beta-22
-  type: numeric
+  type: group
   difficulty: 3
   prompt: |
-    The beta of stock A on stock B is 1.2, and the beta of B on A is 0.3. What is the correlation between A and B?
-  answer: 0.6
-  tol: 0.005
-  solution: |
-    \(\beta_{AB}\,\beta_{BA} = \rho^2 \Rightarrow \rho^2 = 1.2 \times 0.3 = 0.36\), so \(|\rho| = 0.6\). Both betas are positive, so the
-    covariance is positive and \(\rho = +0.6\). (Also \(\sigma_A/\sigma_B = \beta_{AB}/\rho = 2\).)
+    Stock A has a beta of 1.2 with respect to stock B. A's volatility is 30% and B's is 20%.
+  parts:
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the correlation between A and B? Give 2 decimals.'
+      answer: 0.8
+      tol: 0.005
+      solution: |
+        \(\beta_{AB} = \rho\,\sigma_A/\sigma_B \Rightarrow \rho = \beta_{AB}\,\sigma_B/\sigma_A = 1.2 \times 0.20/0.30 = 0.80\).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the covariance between A and B? Give 3 decimals.'
+      answer: 0.048
+      tol: 0.0005
+      solution: |
+        \(\Cov = \beta_{AB}\,\sigma_B^2 = 1.2 \times 0.04 = 0.048\). Check: \(\rho\,\sigma_A\sigma_B = 0.8 \times 0.30 \times 0.20 = 0.048\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the beta of B with respect to A? Give 3 decimals.'
+      answer: 0.533
+      tol: 0.004
+      solution: |
+        \(\beta_{BA} = \Cov/\sigma_A^2 = 0.048/0.09 = 0.533\) (or \(\rho\,\sigma_B/\sigma_A = 0.8 \times 20/30\)). Not \(1/1.2 = 0.833\):
+        the reverse beta divides by A's variance, not B's.
   tags: [beta, correlation]
 
 - id: risk-statistics-covariance-beta-23
@@ -475,3 +495,140 @@
     positive number never changes the sign. All three say whether the returns tend to move in the same or opposite directions.
   source: 'L10 s.46'
   tags: [covariance, tf]
+
+- id: risk-statistics-covariance-beta-24
+  type: mcq
+  difficulty: 2
+  prompt: |
+    The lecture shows four scatter plots of simulated data (L10 s.47). Plot W is a round cloud with no tilt. Plot X tilts
+    downward and is fairly loose. Plot Y tilts upward and is fairly loose. Plot Z tilts upward and is a tight, cigar-shaped band.
+    Which matching of correlations to plots is correct?
+  choices:
+    - 'W: ρ = 0; X: ρ = −0.5; Y: ρ = 0.5; Z: ρ = 0.8'
+    - 'W: ρ = 0; X: ρ = 0.5; Y: ρ = −0.5; Z: ρ = 0.8'
+    - 'W: ρ = 0.8; X: ρ = −0.5; Y: ρ = 0.5; Z: ρ = 0'
+    - 'W: ρ = −0.5; X: ρ = 0; Y: ρ = 0.8; Z: ρ = 0.5'
+  answer: 0
+  solution: |
+    The **direction** of the tilt gives the sign: downward means negative, upward means positive. **Tightness** around a line gives the
+    size: a round cloud is \(\rho = 0\), and a tight cigar is close to ±1 (here 0.8). Choice B swaps the signs. Choice C confuses
+    "round" with "strong". Choice D ignores the tilt.
+  source: 'L10 s.47'
+  tags: [correlation, scatter]
+
+- id: risk-statistics-covariance-beta-25
+  type: multi
+  difficulty: 3
+  prompt: |
+    You plot a stock's monthly return (vertical axis) against the market's (horizontal axis) and fit the best line. Which statements
+    are correct? Select all that apply.
+  choices:
+    - 'The slope of the best-fit line is the stock''s beta with respect to the market.'
+    - 'The more tightly the points hug the line, the closer the correlation is to ±1.'
+    - 'If every stock return were doubled (same market returns), the correlation would stay the same but the beta would double.'
+    - 'A cloud tilted downward means the covariance is negative.'
+    - 'A perfectly round cloud means the beta is 1.'
+  answer: [0, 1, 2, 3]
+  solution: |
+    A: "slope of the scatter plot gives the beta" (L10 s.47). B: correlation measures tightness around a line. C: doubling \(r_i\)
+    doubles \(\Cov\) and \(\sigma_i\), so \(\rho = \Cov/(\sigma_i\sigma_M)\) is unchanged while \(\beta = \Cov/\sigma_M^2\) doubles.
+    D: downward tilt means the deviations have opposite signs, so the covariance (and \(\rho\), \(\beta\)) is negative.
+    E is wrong: a round cloud means \(\rho \approx 0\), hence \(\beta \approx 0\), not 1.
+  source: 'L10 s.46–47'
+  tags: [scatter, beta, correlation]
+
+- id: risk-statistics-covariance-beta-26
+  type: group
+  difficulty: 3
+  prompt: |
+    An analyst's four scenarios for the market and a stock. The market's expected return is 6%, but the boom return was lost from
+    the table:
+
+    | Scenario | Probability | Market | Stock |
+    |---|---:|---:|---:|
+    | Crash | 10% | −25% | −20% |
+    | Flat | 30% | 0% | 4% |
+    | Growth | 40% | 10% | 2% |
+    | Boom | 20% | ? | 30% |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the market return in the boom scenario? Answer in percent.'
+      answer: 22.5
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(0.1(-25) + 0.3(0) + 0.4(10) + 0.2x = 6 \Rightarrow -2.5 + 4 + 0.2x = 6 \Rightarrow x = 22.5\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Covariance between the stock and the market (decimal units, 4 decimals)?'
+      answer: 0.0157
+      tol: 0.0001
+      solution: |
+        Stock mean: \(0.1(-20) + 0.3(4) + 0.4(2) + 0.2(30) = -2 + 1.2 + 0.8 + 6 = 6\%\).
+        Deviations (market, stock): (−0.31, −0.26), (−0.06, −0.02), (0.04, −0.04), (0.165, 0.24).
+        \[ \Cov = 0.1(0.0806) + 0.3(0.0012) + 0.4(-0.0016) + 0.2(0.0396) = 0.00806 + 0.00036 - 0.00064 + 0.00792 = 0.0157. \]
+        Note the Growth scenario contributes negatively (market above its mean, stock below).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Beta of the stock with respect to the market? Give 3 decimals.'
+      answer: 0.936
+      tol: 0.005
+      solution: |
+        \(\sigma_M^2 = 0.1(0.31)^2 + 0.3(0.06)^2 + 0.4(0.04)^2 + 0.2(0.165)^2 = 0.00961 + 0.00108 + 0.00064 + 0.005445 = 0.016775\).
+        \(\beta = 0.0157/0.016775 = 0.936\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'Correlation between the stock and the market? Give 3 decimals.'
+      answer: 0.878
+      tol: 0.005
+      solution: |
+        \(\sigma_S^2 = 0.1(0.26)^2 + 0.3(0.02)^2 + 0.4(0.04)^2 + 0.2(0.24)^2 = 0.00676 + 0.00012 + 0.00064 + 0.01152 = 0.01904\),
+        \(\sigma_S = 13.80\%\), \(\sigma_M = 12.95\%\). \(\rho = 0.0157/(0.1380 \times 0.1295) = 0.878\).
+  source: 'Style of L10 s.49–52, harder (four states, missing input)'
+  tags: [scenario, covariance, beta, correlation]
+
+- id: risk-statistics-covariance-beta-27
+  type: group
+  difficulty: 3
+  prompt: |
+    The market's volatility is 16%. Stock A has a beta of 1.5 and a correlation of 0.6 with the market. Stock B has a covariance of
+    0.0128 with the market and a volatility of 20%.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'Covariance of A with the market? Give 4 decimals.'
+      answer: 0.0384
+      tol: 0.0002
+      solution: '\(\Cov_{A,M} = \beta_A\,\sigma_M^2 = 1.5 \times 0.0256 = 0.0384\).'
+    - type: numeric
+      difficulty: 3
+      prompt: 'Volatility of A? Answer in percent.'
+      answer: 40
+      unit: '%'
+      tol: 0.1
+      solution: |
+        \(\beta_A = \rho\,\sigma_A/\sigma_M \Rightarrow \sigma_A = \beta_A\,\sigma_M/\rho = 1.5 \times 16\%/0.6 = 40\%\)
+        (equivalently \(\Cov/(\rho\,\sigma_M) = 0.0384/(0.6 \times 0.16)\)).
+    - type: numeric
+      difficulty: 2
+      prompt: 'Correlation of B with the market? Give 2 decimals.'
+      answer: 0.4
+      tol: 0.005
+      solution: |
+        \(\rho_B = 0.0128/(0.20 \times 0.16) = 0.40\); \(\beta_B = 0.0128/0.0256 = 0.5\). A has both the higher correlation and
+        the higher beta, but A's beta is three times B's while its correlation is only 1.5 times B's: A is also twice as volatile.
+  source: 'Like Recitation "Risks & Returns" Ex. 1 (beta from correlation and SDs)'
+  tags: [beta, correlation, covariance]
+
+- id: risk-statistics-covariance-beta-28
+  type: tf
+  difficulty: 3
+  prompt: |
+    **True or false?** A fund manager levers up a stock position so that the fund's return is exactly twice the stock's return in
+    every period. The fund's beta with respect to the market is twice the stock's, and so is its correlation with the market.
+  answer: false
+  solution: |
+    **False.** Doubling the return doubles the covariance with the market and doubles the volatility. Beta \(= \Cov/\sigma_M^2\) doubles,
+    but correlation \(= \Cov/(\sigma_{fund}\,\sigma_M)\) is unchanged: the points lie on the same line, just stretched vertically.
+  tags: [beta, correlation, tf]

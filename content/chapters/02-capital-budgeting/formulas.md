@@ -12,27 +12,27 @@
 
 ### Accounting to free cash flow (L2 s.29–31, 40; L8 s.15)
 
-- \(EBITDA = \text{Revenues} - \text{Operating expenses (excl. depreciation)}\); \(EBIT = EBITDA - Dep\)
-- Taxes (no interest) \(= \tau\,(EBITDA - Dep)\)
-- Straight-line depreciation \(= (\text{Cost} - \text{Salvage value})/n\); book value after \(k\) years \(= \text{Cost} - k \times Dep\)
-- Depreciation tax shield \(= \tau \times Dep\) per year of the **tax** life; PV of level shields \(= \tau\,Dep \times \frac{1}{r}\left[1 - (1+r)^{-n}\right]\)
+- \(\text{EBITDA} = \text{Revenues} - \text{Operating expenses (excl. depreciation)}\); \(\text{EBIT} = \text{EBITDA} - \text{Dep}\)
+- Taxes (no interest) \(= \tau\,(\text{EBITDA} - \text{Dep})\)
+- Straight-line depreciation \(= (\text{Cost} - \text{Salvage value})/n\); book value after \(k\) years \(= \text{Cost} - k \times \text{Dep}\)
+- Depreciation tax shield \(= \tau \times \text{Dep}\) per year of the **tax** life; PV of level shields \(= \tau\,\text{Dep} \times \frac{1}{r}\left[1 - (1+r)^{-n}\right]\)
 
-\[ CF = (1-\tau)\,EBITDA + \tau \times Dep - CapEx - \Delta WC = (1-\tau)\,EBIT + Dep - CapEx - \Delta WC \]
+\[ CF = (1-\tau)\,\text{EBITDA} + \tau \times \text{Dep} - \text{CapEx} - \Delta \text{WC} = (1-\tau)\,\text{EBIT} + \text{Dep} - \text{CapEx} - \Delta \text{WC} \]
 
 Unlevered: no interest subtracted (financing is in the discount rate).
 
 ### Working capital (L2 s.34–39)
 
-- \(WC = \text{Inventory} + AR - AP\) (alt.: operating current assets − current liabilities, excluding cash and short-term debt)
-- \(\Delta WC_t = WC_t - WC_{t-1}\); increase = cash **outflow**, decrease = inflow
-- Finite project: \(-WC\) at start, \(+WC\) recovered at end (not taxed). Perpetual project: never recovered.
+- \(\text{WC} = \text{Inventory} + \text{AR} - \text{AP}\) (alt.: operating current assets − current liabilities, excluding cash and short-term debt)
+- \(\Delta \text{WC}_t = \text{WC}_t - \text{WC}_{t-1}\); increase = cash **outflow**, decrease = inflow
+- Finite project: \(-\text{WC}\) at start, \(+\text{WC}\) recovered at end (not taxed). Perpetual project: never recovered.
 - Cost of tying up \(W\) for \(n\) years: \(W - W/(1+r)^n\)
 
 ### Terminal items
 
-- After-tax salvage \(= S - \tau\,(S - BV)\): no tax if \(S = BV\); tax saving if \(S < BV\)
+- After-tax salvage \(= S - \tau\,(S - \text{BV})\): no tax if \(S = \text{BV}\); tax saving if \(S < \text{BV}\)
 - Terminal value at \(N\): \(TV_N = CF_{N+1}/(r-g)\) (perpetuity: \(CF_{N+1}/r\)), discounted by \((1+r)^N\)
-- Perpetual level project: \(\NPV = -CapEx - WC_0 + \frac{(1-\tau)EBITDA}{r} + PV(\text{tax shields})\)
+- Perpetual level project: \(\NPV = -\text{CapEx} - \text{WC}_0 + \frac{(1-\tau)\,\text{EBITDA}}{r} + \text{PV}(\text{tax shields})\)
 
 ### IRR (L3 s.28–37)
 
@@ -47,4 +47,4 @@ Unlevered: no interest subtracted (financing is in the discount rate).
 
 - Payback: minimum \(k\) with \(CF_1 + \dots + CF_k \ge I_0 = -CF_0\); accept if \(k \le t^*\). Ignores time value and CFs after \(k\).
 - Discounted payback: minimum \(k\) with \(\sum_{t=1}^{k} CF_t/(1+r)^t \ge I_0\). Still ignores CFs after \(k\).
-- \(PI = PV(CF_1, \dots, CF_T)/I_0\); accept if \(PI > 1\) (\(\Leftrightarrow \NPV > 0\)). Ignores scale for mutually exclusive projects.
+- \(\text{PI} = \text{PV}(CF_1, \dots, CF_T)/I_0\); accept if \(\text{PI} > 1\) (\(\Leftrightarrow \NPV > 0\)). Ignores scale for mutually exclusive projects.

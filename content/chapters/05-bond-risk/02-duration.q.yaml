@@ -279,13 +279,14 @@
   choices:
     - 'The duration of a zero-coupon bond equals its maturity.'
     - 'Holding maturity and yield fixed, raising the coupon raises duration.'
-    - 'Holding the bond fixed, a higher yield lowers its duration.'
+    - 'Holding a coupon bond''s cash flows fixed, a higher yield lowers its duration.'
     - 'Portfolio duration is the market-value-weighted average of the bonds'' durations.'
     - 'Modified duration is larger than Macaulay duration when yields are positive.'
   answer: [0, 2, 3]
   solution: |
     (1) True: a single cash flow at \(T\). (2) False: a higher coupon moves weight earlier and **lowers** \(D\).
-    (3) True: a higher yield shrinks the PVs of distant cash flows more, so weights shift earlier. (4) True (L6 s.26).
+    (3) True: a higher yield shrinks the PVs of distant cash flows more, so weights shift earlier (a zero's \(D\) stays
+    at \(T\), which is why the statement is about a coupon bond). (4) True (L6 s.26).
     (5) False: \(MD = D/(1+y) < D\) for \(y > 0\).
   tags: [duration-facts]
 
@@ -307,15 +308,15 @@
   difficulty: 2
   prompt: |
     The lecture's 8-year 3.5% bond is priced at $103.51 at a 3% yield (\(MD = 6.92\)). Its yield falls to 2%. The MD
-    approximation gives $110.68; the exact price is $110.99. Which conclusion is right?
+    approximation gives $110.67; the exact price is $110.99. Which conclusion is right?
   choices:
-    - 'MD overstates the price gain when yields fall, so the true price is lower than $110.68.'
+    - 'MD overstates the price gain when yields fall, so the true price is lower than $110.67.'
     - 'For a 1-point move the MD estimate is close but slightly too low; for a 0.1-point move it would be essentially exact.'
     - 'The difference shows that the yield curve must have twisted.'
     - 'The difference means that the bond''s duration was computed incorrectly.'
   answer: 1
   solution: |
-    The exact price ($110.99) is above the estimate ($110.68): MD **understates** the gain when yields fall, just as
+    The exact price ($110.99) is above the estimate ($110.67): MD **understates** the gain when yields fall, just as
     it overstates the loss when they rise. The error shrinks quickly for small moves; at ±0.1 point the slide's table
     shows a difference of 0.00. With a single YTM, the gap is curvature, not a twist or a computational error.
   source: 'L6 s.21–22 (corrected exact prices)'

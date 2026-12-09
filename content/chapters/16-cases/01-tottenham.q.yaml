@@ -128,9 +128,9 @@
     - 'The tax shield on the stadium''s depreciation'
   answer: [0, 2, 4, 5]
   solution: |
-    Include the capex (0), the working-capital change (2), the side effect / opportunity cost of games at a temporary
-    venue (4), and the depreciation tax shield (5). Exclude the architects' fees (1): they are **sunk**, paid whatever
-    you decide now. Exclude interest (3): it is a **financing** flow, and the discount rate takes care of the cost of
+    Include the capex (A), the working-capital change (C), the side effect / opportunity cost of games at a temporary
+    venue (E), and the depreciation tax shield (F). Exclude the architects' fees (B): they are **sunk**, paid whatever
+    you decide now. Exclude interest (D): it is a **financing** flow, and the discount rate takes care of the cost of
     capital.
   tags: [incremental-cash-flows, sunk-cost, tottenham]
 

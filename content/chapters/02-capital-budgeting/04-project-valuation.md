@@ -15,10 +15,10 @@ Every past midterm has a 25-point problem that reads like a short business case:
 1. **Sort the facts** (Section 2.1): cross out sunk costs, unchanged overhead and interest. Add opportunity costs and side effects.
 2. **Lay out the timeline**: \(t = 0\) is today (investment), operations usually run \(t = 1, \dots, T\).
 3. **EBITDA** each year = revenues − operating costs (including side effects such as cannibalization).
-4. **Depreciation** each year (straight-line over the *tax* life), giving the tax shield \(\tau \times Dep\).
-5. **CapEx** when paid; **working capital** levels, then changes, \(\Delta WC_t = WC_t - WC_{t-1}\).
+4. **Depreciation** each year (straight-line over the *tax* life), giving the tax shield \(\tau \times \text{Dep}\).
+5. **CapEx** when paid; **working capital** levels, then changes, \(\Delta \text{WC}_t = \text{WC}_t - \text{WC}_{t-1}\).
 6. **Terminal items** in the last year: after-tax salvage value and recovery of working capital (or, for a perpetual project, a terminal value).
-7. \(CF_t = (1-\tau)EBITDA_t + \tau\,Dep_t - CapEx_t - \Delta WC_t\) (+ after-tax salvage). Discount, sum, and **state the decision**.
+7. \(CF_t = (1-\tau)\text{EBITDA}_t + \tau\,\text{Dep}_t - \text{CapEx}_t - \Delta \text{WC}_t\) (+ after-tax salvage). Discount, sum, and **state the decision**.
 :::
 
 The exam's table has exactly these rows. In the order used on the 2025 midterm solution: Revenue · Costs · EBITDA · \((1-t)\)·EBITDA · CAPEX · Working capital · Change in WC · Depreciation · **CF** · Terminal value · Discounted CF · **NPV**.
@@ -28,15 +28,15 @@ The exam's table has exactly these rows. In the order used on the 2025 midterm s
 At the end of a project the equipment is often sold. The sale brings in cash, but the tax authority taxes the **gain over book value**. Book value is what is left of the cost after the depreciation taken so far.
 
 ::: formula After-tax salvage value
-\[ \text{After-tax salvage} = S - \tau\,(S - BV) \]
+\[ \text{After-tax salvage} = S - \tau\,(S - \text{BV}) \]
 - \(S\): sale price (market value) at the date of sale.
-- \(BV\): book value at that date \(= \text{Cost} - \text{accumulated depreciation}\).
-- If \(S > BV\): the gain is taxed, and you keep less than \(S\).
-- If \(S = BV\): no gain, no tax, and you keep \(S\) (LQ 2.2).
-- If \(S < BV\): the loss is tax-deductible, and you keep *more* than \(S\) (a tax saving of \(\tau(BV - S)\)).
+- \(\text{BV}\): book value at that date \(= \text{Cost} - \text{accumulated depreciation}\).
+- If \(S > \text{BV}\): the gain is taxed, and you keep less than \(S\).
+- If \(S = \text{BV}\): no gain, no tax, and you keep \(S\) (LQ 2.2).
+- If \(S < \text{BV}\): the loss is tax-deductible, and you keep *more* than \(S\) (a tax saving of \(\tau(\text{BV} - S)\)).
 :::
 
-Why tax only the gain? Depreciation deductions assumed the asset would lose its value. If it sells for more than its book value, some of the depreciation turns out to have been "too much", and the tax authority recaptures the tax on it. If the asset is fully depreciated (\(BV = 0\)), the whole sale price is a taxable gain. The lecture's Turbo-Widgets machine, sold for $50,000 at book value zero with \(\tau = 21\%\), yields \(50{,}000 - 0.21 \times 50{,}000 = \$39{,}500\).
+Why tax only the gain? Depreciation deductions assumed the asset would lose its value. If it sells for more than its book value, some of the depreciation turns out to have been "too much", and the tax authority recaptures the tax on it. If the asset is fully depreciated (\(\text{BV} = 0\)), the whole sale price is a taxable gain. The lecture's Turbo-Widgets machine, sold for $50,000 at book value zero with \(\tau = 21\%\), yields \(50{,}000 - 0.21 \times 50{,}000 = \$39{,}500\).
 
 Read the problem carefully. If it says the equipment sells for "an expected **after-tax** $5M" (Spring 2026), use $5M as is. Taxing it again is a classic mistake.
 
@@ -117,7 +117,7 @@ The decision flips on the side effect, which is why the with-versus-without prin
 SunVale Energy has spent **$2M** on a site survey. Building a solar farm costs **$60M** at \(t=0\), depreciated straight-line to zero over **5 years**. The farm operates in years 1–5 and the equipment is then sold for **$5M** (pre-tax). Working capital of **$3M** is set aside at \(t=0\) and fully recovered at \(t=5\). Revenues are $22M a year and operating costs $6M a year. The tax rate is 20% and the discount rate 10%. Use \(1.1^2 = 1.21\), \(1.1^3 = 1.33\), \(1.1^4 = 1.46\), \(1.1^5 = 1.61\). Should SunVale build?
 
 ::: solution
-Sunk: the $2M survey, ignored. Depreciation \(= 60/5 = 12\); tax shield \(= 0.2 \times 12 = 2.4\). EBITDA \(= 22 - 6 = 16\); \((1-\tau)EBITDA = 12.8\). Book value at \(t=5\) is 0, so after-tax salvage \(= 5 - 0.2 \times 5 = 4\).
+Sunk: the $2M survey, ignored. Depreciation \(= 60/5 = 12\); tax shield \(= 0.2 \times 12 = 2.4\). EBITDA \(= 22 - 6 = 16\); \((1-\tau)\text{EBITDA} = 12.8\). Book value at \(t=5\) is 0, so after-tax salvage \(= 5 - 0.2 \times 5 = 4\).
 
 | $ millions | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -155,8 +155,8 @@ A telecom firm can build a regional fiber network for **$50M** today. For tax pu
 
 ::: solution
 **Method 1: decomposition (fastest).** NPV = −CapEx − WC + PV(after-tax EBITDA forever) + PV(tax shields for 5 years):
-- After-tax EBITDA \(= 0.8 \times (14 - 5) = 7.2\) a year forever, so \(PV = 7.2/0.08 = 90\).
-- Tax shield \(= 0.2 \times 50/5 = 2\) a year for 5 years, so \(PV = 2 \times \frac{1}{0.08}\left[1 - 1.08^{-5}\right] = 2 \times 3.9927 = 7.99\).
+- After-tax EBITDA \(= 0.8 \times (14 - 5) = 7.2\) a year forever, so \(\text{PV} = 7.2/0.08 = 90\).
+- Tax shield \(= 0.2 \times 50/5 = 2\) a year for 5 years, so \(\text{PV} = 2 \times \frac{1}{0.08}\left[1 - 1.08^{-5}\right] = 2 \times 3.9927 = 7.99\).
 \[ \NPV = -50 - 2 + 90 + 7.99 = +\$45.99\text{M} \;\Rightarrow\; \text{build}. \]
 
 **Method 2: the exam table with a terminal value.** \(CF_{1..5} = 7.2 + 2 = 9.2\). From year 6 on, \(CF = 7.2\) forever, so \(TV_5 = 7.2/0.08 = 90\) at \(t=5\).
@@ -197,7 +197,7 @@ Note: the WC is **never recovered** (the project never ends), and the tax shield
 
 ::: recap
 - Recipe: sort facts → EBITDA → depreciation and tax shield → CapEx and ΔWC → terminal items → CF → discount → **decide**.
-- After-tax salvage \(= S - \tau(S - BV)\); no tax if sold at book value.
+- After-tax salvage \(= S - \tau(S - \text{BV})\); no tax if sold at book value.
 - Tax life drives the tax shield; economic life drives operations.
 - Perpetual tails: terminal value at \(t=N\), or decompose into PV(after-tax EBITDA) + PV(tax shields) − investment.
 - Turbo-Widgets: NPV = −$89.9k (IRR 9.30%). Including the cannibalization is what makes it negative.

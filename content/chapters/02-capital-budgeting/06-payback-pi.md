@@ -77,12 +77,12 @@ Try the "slow starter" (−200, 0, 0, 0, 500): payback 4 years, NPV at 10% = +14
 
 ::: definition Profitability index (PI)
 The ratio of the present value of the project's **future** cash flows (from \(t=1\) on) to the initial investment:
-\[ PI = \frac{PV(CF_1, \dots, CF_T)}{-CF_0} = \frac{PV(CF_1, \dots, CF_T)}{I_0}. \]
-**Rule.** Independent projects: accept all projects with \(PI > 1\). Mutually exclusive: among those with \(PI > 1\), take the highest PI.
+\[ \text{PI} = \frac{PV(CF_1, \dots, CF_T)}{-CF_0} = \frac{PV(CF_1, \dots, CF_T)}{I_0}. \]
+**Rule.** Independent projects: accept all projects with \(\text{PI} > 1\). Mutually exclusive: among those with \(\text{PI} > 1\), take the highest PI.
 :::
 
 PI measures "dollars of present value per dollar invested". For a single project it is **identical to the NPV rule**:
-\[ PI > 1 \iff PV(CF_1,\dots,CF_T) > I_0 \iff \NPV = PV - I_0 > 0. \]
+\[ \text{PI} > 1 \iff \text{PV}(CF_1,\dots,CF_T) > I_0 \iff \NPV = \text{PV} - I_0 > 0. \]
 
 ::: note Notation
 The slide writes the numerator as "NPV(\(CF_1, \dots, CF_T\))", meaning the present value of the cash flows from \(t = 1\) on, *excluding* \(CF_0\). The L8 review slide says it plainly: "ratio of the present value of future cash flows to the initial cost". Some textbooks define PI as \(\NPV/I_0\) instead. Then the threshold is 0 instead of 1, and the rankings are the same.
@@ -103,7 +103,7 @@ Mutually exclusive projects, \(r = 10\%\):
 
 ::: solution
 PI (like IRR) prefers Project 1: 1.82 > 1.64. NPV prefers Project 2, which adds $1,272.73 rather than $818.18 of value.
-Checks: \(PI_1 = (2{,}000/1.1)/1{,}000 = 1.82\); \(PI_2 = (3{,}600/1.1)/2{,}000 = 1.64\).
+Checks: \(\text{PI}_1 = (2{,}000/1.1)/1{,}000 = 1.82\); \(\text{PI}_2 = (3{,}600/1.1)/2{,}000 = 1.64\).
 
 The lecture's ways around the problem: use **incremental cash flows**. The extra 1,000 invested in Project 2 has PI 1.45 > 1, so it is worth it, and you should take Project 2. Or ask whether the smaller project can be **scaled up**. "Or just use NPV!"
 :::
@@ -125,6 +125,6 @@ Payback and PI have not yet appeared in the posted midterms, but they are on the
 ::: recap
 - **Payback**: first \(k\) with \(\sum_{t=1}^{k} CF_t \ge I_0\). Ignores the time value of money and cash flows after \(k\); the cutoff is arbitrary.
 - **Discounted payback**: same with discounted cash flows. Fixes time value; still ignores later cash flows.
-- **PI** \(= PV(\text{future CFs})/I_0\). Accept if > 1, the same as NPV for a single project; it ignores scale when ranking.
+- **PI** \(= \text{PV}(\text{future CFs})/I_0\). Accept if > 1, the same as NPV for a single project; it ignores scale when ranking.
 - When methods disagree, **NPV wins**: it is the only rule that measures the value added in dollars.
 :::

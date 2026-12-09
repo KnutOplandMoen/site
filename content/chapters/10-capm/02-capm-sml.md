@@ -66,7 +66,7 @@ Read the formula as "price × quantity": the risk premium = (quantity of systema
 | \(\beta < 0\) | rises when the market falls (insurance) | **below** \(r_f\), possibly negative |
 
 :::: example CAPM "Your turn" (L13–14 s.18–24)
-A stock has volatility \(\sigma_i = 25\%\). The market has \(E[r_m] = 10\%\) and \(\sigma_m = 20\%\), and \(r_f = 2\%\). Find the CAPM expected return if the stock's correlation with the market is (A) 0, (B) 0.8, (C) −0.5.
+A stock has volatility \(\sigma_i = 25\%\). The market has \(E[r_m] = 10\%\) and \(\sigma_m = 20\%\), and \(r_f = 2\%\). Find the CAPM expected return if the stock's correlation with the market is (A) 0, (B) 0.8, (C&#41; −0.5.
 
 ::: solution
 Use \(\beta_i = \rho_{im}\,\sigma_i/\sigma_m\) (the helpful fact: \(\Cov(r_i, r_m) = \rho_{im}\sigma_i\sigma_m\)). The MRP is \(10\% - 2\% = 8\%\).

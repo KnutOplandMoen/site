@@ -57,7 +57,9 @@ W.register('capital-budgeting-npv-profile', (el, W) => {
     lo = Math.floor(lo / ys) * ys; hi = Math.ceil(hi / ys) * ys;
     const yt = []; for (let y = lo; y <= hi + ys / 2; y += ys) yt.push(y);
     chartBox.innerHTML = '';
-    const ch = W.chart(chartBox, { h: 300, x: [x0, x1], y: [lo, hi], yticks: yt, xlabel: 'Discount rate r', ylabel: 'NPV', xfmt: (v) => Math.round(v * 100) + '%', yfmt: (v) => Math.round(v).toLocaleString('en-US') });
+    const xs = x1 - x0 <= 0.4 ? 0.05 : x1 - x0 <= 0.6 ? 0.1 : 0.2;
+    const xt = []; for (let x = Math.ceil(x0 / xs - 1e-9) * xs; x <= x1 + 1e-9; x += xs) xt.push(x);
+    const ch = W.chart(chartBox, { h: 300, x: [x0, x1], y: [lo, hi], yticks: yt, xticks: xt, xlabel: 'Discount rate r', ylabel: 'NPV', xfmt: (v) => Math.round(v * 100) + '%', yfmt: (v) => Math.round(v).toLocaleString('en-US') });
     const g = ch.layer();
     ch.add('line', { parent: g, x1: ch.sx(r), x2: ch.sx(r), y1: ch.sy(hi), y2: ch.sy(lo), class: 'muted' });
     ch.path(g, A, 's1');

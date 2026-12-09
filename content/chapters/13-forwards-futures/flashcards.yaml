@@ -80,8 +80,8 @@
 - front: 'How can a forward replicate a short sale?'
   back: |
     Short forward profit \(F_{0,T} - S_T = S_0(1+r)^T - S_T\), the same as borrowing a share, selling it and
-    investing the proceeds at \(r\). In practice fees, margin, shorting constraints and dividends break the exact
-    equivalence.
+    investing the proceeds at \(r\). In practice fees, margin requirements and short-selling constraints break the
+    exact equivalence (dividends are handled by the appendix forward price).
 
 - front: 'How can a forward create leverage? (L16 s.38)'
   back: |

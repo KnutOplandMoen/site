@@ -71,8 +71,8 @@ who has a claim on it.
 :::
 
 ::: formula From EV to price per share
-\[ \underbrace{\text{MV of Equity}}_{\text{market cap}} = \underbrace{EV}_{\text{PV of FCFs, by DCF}} + \text{Non-operating assets} - \text{MV of Debt}
-\qquad\qquad \text{Price per share} = \frac{\text{MV of Equity}}{\text{Number of shares}} \]
+\[ \underbrace{\text{MV of Equity}}_{\text{market cap}} = \underbrace{EV}_{\text{PV of FCFs, by DCF}} + \text{Non-operating assets} - \text{MV of Debt} \]
+\[ \text{Price per share} = \frac{\text{MV of Equity}}{\text{Number of shares}} \]
 :::
 
 **Why add cash and subtract debt?** Imagine you buy **all** of the firm's shares (L4 s.37). You get the operating
@@ -138,7 +138,8 @@ has $120M of debt and 10 million shares. What is the value per share?
 \[ EV = 18.35 + 21.88 + 23.17 + 397.67 = \$461.07\text{M} \]
 
 **Equity value:** only the **excess** cash, $45M − $15M = $30M, is a non-operating asset:
-\[ \text{Equity} = 461.07 + 30 - 120 = \$371.07\text{M}, \qquad \text{Price} = \frac{371.07}{10} = \$37.11 \text{ per share} \]
+\[ \text{Equity} = 461.07 + 30 - 120 = \$371.07\text{M} \]
+\[ \text{Price} = \frac{371.07}{10} = \$37.11 \text{ per share} \]
 
 Note how much of EV comes from the terminal value: 397.67 / 461.07 = **86%**. This is typical, and it is why the
 long-run assumptions (\(g\), and the margins behind the steady-state FCF) matter so much.
@@ -211,7 +212,8 @@ slide treats the 2026 cash flow as arriving **now** (\(t = 0\), undiscounted) an
 \[ EV = 1{,}760 + \frac{3{,}075}{1.1} + \frac{4{,}917}{1.1^2} + \frac{7{,}443}{1.1^3} + \frac{10{,}848}{1.1^4} + \frac{15{,}380 + 141{,}172}{1.1^5} = 118{,}827 \]
 
 **Equity and price:**
-\[ \text{Equity} = 118.8 + 44.1 - 14.7 = \$148.2\text{B}, \qquad \text{Price} = \frac{148.2}{3.7} = \$40.05 \text{ per share} \]
+\[ \text{Equity} = 118.8 + 44.1 - 14.7 = \$148.2\text{B} \]
+\[ \text{Price} = \frac{148.2}{3.7} = \$40.05 \text{ per share} \]
 
 That compares with an actual market cap of **$1.14 trillion**, about 7.7 times the DCF equity value.
 

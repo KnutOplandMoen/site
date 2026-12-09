@@ -13,7 +13,7 @@ W.register('options-payoff-builder', (el, W) => {
     'bull-spread': { name: 'Bull spread 50 / 60', x: [30, 80], legs: [['buy', 1, 'call', 50, 10], ['sell', 1, 'call', 60, 3]] },
     'long-straddle': { name: 'Long straddle', x: [0, 200], legs: [['buy', 1, 'call', 100, 10], ['buy', 1, 'put', 100, 10]] },
     'short-straddle': { name: 'Short straddle (Leeson)', x: [0, 200], legs: [['sell', 1, 'call', 100, 10], ['sell', 1, 'put', 100, 10]] },
-    'long-strangle': { name: 'Long strangle 90 / 110', x: [40, 160], legs: [['buy', 1, 'put', 90, 4], ['buy', 1, 'call', 110, 5]] },
+    'long-strangle': { name: 'Long strangle 90 / 110', x: [40, 160], legs: [['buy', 1, 'put', 90, 5.5], ['buy', 1, 'call', 110, 6.5]] },
     'butterfly': { name: 'Call butterfly (LQ 9.2)', x: [0, 60], legs: [['buy', 1, 'call', 20, 5], ['sell', 2, 'call', 30, 2], ['buy', 1, 'call', 40, 1]] },
     'risky-debt': { name: 'Risky debt = bond − put', x: [0, 200], legs: [['buy', 1, 'bond', 100, 0], ['sell', 1, 'put', 100, 0]] },
     'empty': { name: 'Start from scratch', x: [0, 200], legs: [] },

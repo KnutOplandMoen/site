@@ -6,7 +6,7 @@ W.register('npv-mortgage', (el, W) => {
   el.append(h1, h2);
   const out = W.readout(el);
   const pmt = (L, r, n) => (r === 0 ? L / n : (L * r) / (1 - Math.pow(1 + r, -n)));
-  const kfmt = (v) => (Math.abs(v) >= 1000 ? '$' + Math.round(v / 1000) + 'k' : '$' + Math.round(v));
+  const kfmt = (v) => (Math.abs(v) >= 1000 ? '$' + (v / 1000).toFixed(Math.abs(v) < 10000 ? 1 : 0) + 'k' : '$' + Math.round(v));
   const draw = () => {
     const L = loan.get(), apr = rate.get(), N = years.get() * 12, k = Math.min(refi.get() * 12, N - 12), apr2 = rate2.get(), cost = fee.get();
     const r = apr / 12, A = pmt(L, r, N);
@@ -42,7 +42,7 @@ W.register('npv-mortgage', (el, W) => {
     ch2.path(g2, ints, 's4');
     ch2.path(g2, prins, 's2');
     ch2.text(g2, N * 0.03, ints[0][1] + ymax * 0.05, 'interest', {});
-    ch2.text(g2, N * 0.75, prins[Math.floor(N * 0.75)][1] + ymax * 0.05, 'principal', {});
+    ch2.text(g2, N * 0.75, prins[Math.floor(N * 0.75)][1] - ymax * 0.12, 'principal', {});
     const items = [
       ['Monthly payment', W.money(A, 2)],
       ['Total interest over the loan', W.money(totI, 0)],
@@ -57,7 +57,7 @@ W.register('npv-mortgage', (el, W) => {
     out.set(items);
   };
   const loan = W.slider(c, { label: 'Loan amount', min: 50000, max: 1000000, step: 10000, value: 400000, fmt: (v) => W.money(v), onChange: draw });
-  const rate = W.slider(c, { label: 'APR (monthly compounding)', min: 0.01, max: 0.1, step: 0.00025, value: 0.04129, fmt: (v) => W.pct(v, 3), onChange: draw });
+  const rate = W.slider(c, { label: 'APR (monthly compounding)', min: 0.01, max: 0.1, step: 0.00001, value: 0.04129, fmt: (v) => W.pct(v, 3), onChange: draw });
   const years = W.slider(c, { label: 'Term (years)', min: 10, max: 30, step: 5, value: 30, fmt: (v) => v + ' yrs', onChange: draw });
   const refi = W.slider(c, { label: 'Refinance after (years; 0 = never)', min: 0, max: 25, step: 1, value: 0, fmt: (v) => (v ? v + ' yrs' : 'never'), onChange: draw });
   const rate2 = W.slider(c, { label: 'New APR if refinancing', min: 0.01, max: 0.1, step: 0.00025, value: 0.03, fmt: (v) => W.pct(v, 3), onChange: draw });

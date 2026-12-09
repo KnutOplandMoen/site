@@ -9,7 +9,7 @@
   unit: '$k'
   tol: 0.5
   solution: |
-    \[ WC = \text{Inventory} + AR - AP = 420 + 310 - 260 = 470. \]
+    \[ \text{WC} = \text{Inventory} + \text{AR} - \text{AP} = 420 + 310 - 260 = 470. \]
     Cash and short-term debt are financing items and are left out.
   source: 'L2 s.35; L8 s.15'
   tags: [working-capital]
@@ -25,7 +25,7 @@
   unit: '$k'
   tol: 0.5
   solution: |
-    Next year: \(WC = 500 + 360 - 300 = 560\). \(\Delta WC = 560 - 470 = +90\): more cash is trapped in the business,
+    Next year: \(\text{WC} = 500 + 360 - 300 = 560\). \(\Delta \text{WC} = 560 - 470 = +90\): more cash is trapped in the business,
     so free cash flow falls by **90**.
   tags: [working-capital]
 
@@ -52,7 +52,7 @@
   answer: false
   solution: |
     False. Higher receivables mean more of the recorded sales have **not** yet been paid in cash. Working capital rises by
-    $2M, and free cash flow falls by $2M this year (\(CF = \dots - \Delta WC\)). The cash comes in later, when customers pay.
+    $2M, and free cash flow falls by $2M this year (\(CF = \dots - \Delta \text{WC}\)). The cash comes in later, when customers pay.
   tags: [working-capital, receivables]
 
 - id: capital-budgeting-working-capital-05
@@ -64,7 +64,7 @@
   answer: true
   solution: |
     True. Accounts payable rise: the firm receives inputs but pays for them later, in effect borrowing from suppliers.
-    Higher AP **lowers** working capital (\(WC = Inv + AR - AP\)), so \(\Delta WC < 0\) and this year's free cash flow
+    Higher AP **lowers** working capital (\(\text{WC} = \text{Inv} + \text{AR} - \text{AP}\)), so \(\Delta \text{WC} < 0\) and this year's free cash flow
     rises. (It is a one-time timing gain, not a permanent increase.)
   tags: [working-capital, payables]
 
@@ -89,7 +89,7 @@
     the end of year 10. **"The project has no working-capital cash flows in years 1 through 9."**
   answer: true
   solution: |
-    True. Only **changes** in working capital are cash flows. \(\Delta WC = +5\) at \(t=0\) (outflow of 5), zero in
+    True. Only **changes** in working capital are cash flows. \(\Delta \text{WC} = +5\) at \(t=0\) (outflow of 5), zero in
     years 1–9, and \(-5\) in year 10 (inflow of 5 when it is recovered). Subtracting $5M every year would be the classic
     "level instead of change" mistake.
   tags: [working-capital]
@@ -110,7 +110,7 @@
       tol: 0.01
       solution: |
         Nothing is sold, so profit is 0. But inventory rises from 0 to \(400{,}000 \times 50 = 20\):
-        \(\Delta WC = +20\), so \(CF_0 = 0 - 20 = -20\).
+        \(\Delta \text{WC} = +20\), so \(CF_0 = 0 - 20 = -20\).
     - type: numeric
       difficulty: 1
       prompt: 'What is the after-tax accounting profit in Q1?'
@@ -126,7 +126,7 @@
       unit: '$M'
       tol: 0.01
       solution: |
-        Inventory falls from 20 to 10: \(\Delta WC = -10\), which releases cash. \(CF_1 = 6 - (-10) = 16\).
+        Inventory falls from 20 to 10: \(\Delta \text{WC} = -10\), which releases cash. \(CF_1 = 6 - (-10) = 16\).
         (Check: cash in 18, taxes out 2, nothing bought: \(18 - 2 = 16\).)
     - type: numeric
       difficulty: 2
@@ -146,17 +146,17 @@
   difficulty: 3
   prompt: |
     A new service line runs for 4 years. Revenues ($k) are 200, 300, 300 and 150 in years 1–4. Working capital
-    must be in place **at the start of each year equal to 12% of that year's revenue** (so \(WC_0\) supports year 1).
+    must be in place **at the start of each year equal to 12% of that year's revenue** (so \(\text{WC}_0\) supports year 1).
     It is fully released when the line closes at the end of year 4. The discount rate is 10%.
   parts:
     - type: numeric
       difficulty: 1
-      prompt: 'What is the level of working capital at date 1, \(WC_1\)? Answer in $ thousands.'
+      prompt: 'What is the level of working capital at date 1, \(\text{WC}_1\)? Answer in $ thousands.'
       answer: 36
       unit: '$k'
       tol: 0.05
       solution: |
-        \(WC_1\) supports year 2's revenue: \(0.12 \times 300 = 36\).
+        \(\text{WC}_1\) supports year 2's revenue: \(0.12 \times 300 = 36\).
     - type: numeric
       difficulty: 2
       prompt: 'What is the working-capital cash flow at \(t=1\)? Answer in $ thousands (negative for an outflow).'
@@ -164,7 +164,7 @@
       unit: '$k'
       tol: 0.05
       solution: |
-        \(WC_0 = 0.12 \times 200 = 24\), \(WC_1 = 36\), so \(\Delta WC_1 = +12\) and the cash flow is \(-12\).
+        \(\text{WC}_0 = 0.12 \times 200 = 24\), \(\text{WC}_1 = 36\), so \(\Delta \text{WC}_1 = +12\) and the cash flow is \(-12\).
     - type: numeric
       difficulty: 2
       prompt: 'What is the working-capital cash flow at \(t=4\)? Answer in $ thousands.'
@@ -172,7 +172,7 @@
       unit: '$k'
       tol: 0.05
       solution: |
-        \(WC_3 = 0.12 \times 150 = 18\) (supports year 4) and \(WC_4 = 0\) (the line closes). \(\Delta WC_4 = -18\), so
+        \(\text{WC}_3 = 0.12 \times 150 = 18\) (supports year 4) and \(\text{WC}_4 = 0\) (the line closes). \(\Delta \text{WC}_4 = -18\), so
         the cash flow is **+18**.
     - type: numeric
       difficulty: 3
@@ -183,10 +183,10 @@
       solution: |
         | \(t\) | 0 | 1 | 2 | 3 | 4 |
         |---|---:|---:|---:|---:|---:|
-        | \(WC_t\) | 24 | 36 | 36 | 18 | 0 |
-        | \(-\Delta WC_t\) | −24 | −12 | 0 | +18 | +18 |
+        | \(\text{WC}_t\) | 24 | 36 | 36 | 18 | 0 |
+        | \(-\Delta \text{WC}_t\) | −24 | −12 | 0 | +18 | +18 |
 
-        \[ PV = -24 - \frac{12}{1.1} + 0 + \frac{18}{1.1^3} + \frac{18}{1.1^4} = -24 - 10.91 + 13.52 + 12.29 = -\$9.09\text{k}. \]
+        \[ \text{PV} = -24 - \frac{12}{1.1} + 0 + \frac{18}{1.1^3} + \frac{18}{1.1^4} = -24 - 10.91 + 13.52 + 12.29 = -\$9.09\text{k}. \]
   tags: [working-capital]
 
 - id: capital-budgeting-working-capital-10
@@ -201,7 +201,7 @@
     - The firm sells annual subscriptions paid in advance
   answer: 1
   solution: |
-    Building inventory raises \(WC = Inv + AR - AP\), which is a cash outflow. Faster customer payment lowers AR.
+    Building inventory raises \(\text{WC} = \text{Inv} + \text{AR} - \text{AP}\), which is a cash outflow. Faster customer payment lowers AR.
     Delaying supplier payments raises AP. Prepaid subscriptions raise deferred revenue, a liability. All three of those
     **lower** working capital and release cash.
   tags: [working-capital]
@@ -217,8 +217,8 @@
   unit: '£M'
   tol: 0.05
   solution: |
-    \(WC\) goes from \(-0.58 \times 400 = -232\) to \(-0.58 \times 460 = -266.8\), so \(\Delta WC = -34.8\).
-    Cash flow effect \(= -\Delta WC = +34.8\). With negative working capital, growth **releases** cash.
+    \(\text{WC}\) goes from \(-0.58 \times 400 = -232\) to \(-0.58 \times 460 = -266.8\), so \(\Delta \text{WC} = -34.8\).
+    Cash flow effect \(= -\Delta \text{WC} = +34.8\). With negative working capital, growth **releases** cash.
   source: 'Case 1 (Tottenham) assumption'
   tags: [working-capital, tottenham]
 
@@ -246,10 +246,10 @@
   solution: |
     - COGS records only the cost of goods **sold**. The extra units were paid for (materials, labour) but not sold, so
       their cost sits on the balance sheet as **inventory**, not in COGS.
-    - Inventory rises, so working capital rises: \(\Delta WC > 0\). In the formula
-      \(CF = (1-\tau)EBITDA + \tau\,Dep - CapEx - \Delta WC\), this is a cash outflow equal to the increase.
+    - Inventory rises, so working capital rises: \(\Delta \text{WC} > 0\). In the formula
+      \(CF = (1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} - \Delta \text{WC}\), this is a cash outflow equal to the increase.
     - Profit is unchanged, but cash is "trapped" in unsold goods. It will be released next year when the goods are sold
-      (inventory falls, \(\Delta WC < 0\)).
+      (inventory falls, \(\Delta \text{WC} < 0\)).
   source: 'L2 s.35, 39'
   tags: [working-capital, inventory]
 
@@ -277,7 +277,7 @@
   unit: '$k'
   tol: 0.5
   solution: |
-    \[ WC = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500. \]
+    \[ \text{WC} = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500. \]
   source: 'L2 s.27, 35'
   tags: [working-capital, accounting]
 

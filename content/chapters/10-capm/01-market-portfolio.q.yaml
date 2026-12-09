@@ -12,7 +12,7 @@
   solution: |
     Under the CAPM everyone agrees on the inputs, so everyone computes the **same tangency portfolio** and holds risky assets in the same proportions (two-fund separation). Risk aversion only decides the split between T-bills and that portfolio: Ann sits near \(r_f\) on the CML (lending a lot), and Bob may sit beyond \(M\) (borrowing).
     - Tilting by volatility (A) contradicts "same proportions".
-    - (C) ignores that people choose different points on the CML.
+    - (C&#41; ignores that people choose different points on the CML.
     - (D): a mean-variance investor with finite risk aversion always holds *some* of the tangency portfolio when its risk premium is positive.
   source: 'L13–14 s.7, s.9–10'
   tags: [two-fund-separation]
@@ -337,6 +337,6 @@
     - The diagram is drawn with nominal rather than real returns.
   answer: 1
   solution: |
-    A single stock's volatility includes a large **firm-specific** component. Inside a diversified portfolio that component largely cancels out, so investors are not rewarded for it. Stocks therefore lie inside the frontier, below the CML, even in equilibrium. Only efficient portfolios (no idiosyncratic risk) lie on the CML, so (A) is wrong. Beta has nothing to do with lying inside the frontier, so (C) is wrong, and (D) is irrelevant.
+    A single stock's volatility includes a large **firm-specific** component. Inside a diversified portfolio that component largely cancels out, so investors are not rewarded for it. Stocks therefore lie inside the frontier, below the CML, even in equilibrium. Only efficient portfolios (no idiosyncratic risk) lie on the CML, so (A) is wrong. Beta has nothing to do with lying inside the frontier, so (C&#41; is wrong, and (D) is irrelevant.
   source: 'L13–14 s.5, s.16 annotation "Apple has a lot of firm-specific risk"'
   tags: [idiosyncratic-risk, cml]

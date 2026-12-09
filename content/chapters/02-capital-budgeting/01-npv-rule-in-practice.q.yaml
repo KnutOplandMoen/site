@@ -287,7 +287,7 @@
       unit: '$M'
       tol: 0.01
       solution: |
-        Launching is at least as good as selling when \(-20 + PV \ge 11\), i.e. \(PV \ge \$31\)M.
+        Launching is at least as good as selling when \(-20 + \text{PV} \ge 11\), i.e. \(\text{PV} \ge \$31\)M.
   source: 'Style of Midterm S25 Q1b (sunk cost)'
   tags: [sunk-cost, mutually-exclusive]
 

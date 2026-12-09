@@ -249,10 +249,10 @@
   type: tf
   difficulty: 2
   prompt: |
-    True or false: In U.S. data from 1963 to 2024, moving from the lowest-beta to the highest-beta quintile of stocks raised the average annual return by only about 3.6 percentage points.
+    True or false: In U.S. data from 1963 to 2024, moving from the lowest-beta to the highest-beta quintile of stocks raised the average annual return by only a few percentage points (from roughly 11% to roughly 15%), much less than the CAPM predicts.
   answer: true
   solution: |
-    **True.** The five beta-sorted portfolios returned about 11.2%, 12.8%, 13.0%, 13.7% and 14.8%, a spread of 3.6 points. With a beta spread of roughly one unit and an MRP of about 7%, the CAPM would predict roughly twice that. Hence "notice the y-axis scale!"
+    **True.** The five beta-sorted portfolios returned about 11.2%, 12.8%, 13.0%, 13.7% and 14.8% (bar heights read from the slide), a spread of only about 3.5 points: "very small increase … (notice the y-axis scale!)", "not as strong as predicted by the CAPM". On the same slide, the CAPM line has a slope of about 7% per unit of beta, while the ten beta-sorted portfolios (betas from about 0.6 to 1.6) earn roughly flat excess returns of 7–10%.
   source: 'L13–14 s.67'
   tags: [flat-sml]
 

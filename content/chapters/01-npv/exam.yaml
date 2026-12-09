@@ -1,0 +1,250 @@
+title: 'Chapter 1 exam: Net Present Value and the Time Value of Money'
+minutes: 70
+instructions: |
+  Closed book, calculator allowed, one formula sheet. 100 points, about 70 minutes, in the format of the NPV part of a
+  15.401 midterm. Question 1 is a True/False block: give True/False **and** a brief explanation. Questions 2–4 are
+  multi-part problems. Show your work: write the formula you use and the numbers you plug in. Useful formulas (as on the
+  exam page): perpetuity \(A/r\); growing perpetuity \(A/(r-g)\); annuity \(\frac{A}{r}\left[1 - (1+r)^{-T}\right]\);
+  growing annuity \(\frac{A}{r-g}\left[1 - \left(\frac{1+g}{1+r}\right)^T\right]\). All assume the first payment at \(t = 1\).
+questions:
+  - id: npv-exam-01
+    type: group
+    prompt: |
+      **Question 1 (30 points). True or False? Briefly explain or qualify your answer.**
+    parts:
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"A one-year loan at 6% APR compounded monthly is cheaper than a one-year loan at a 6.1% effective annual
+          rate."**
+        answer: false
+        solution: |
+          False. The EAR of the first loan is \((1 + 0.06/12)^{12} - 1 = 6.17\% > 6.1\%\), so the 6.1% EAR loan is cheaper.
+          Compare effective rates, not quoted APRs.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"An annuity paying $1,000 a year for 10 years and an annuity paying $2,000 a year for 5 years (both starting
+          next year) have the same present value, because both pay $10,000 in total."**
+        answer: false
+        solution: |
+          False. With \(r > 0\) the 5-year annuity is worth more because its money arrives sooner. At 5%: $8,658.95 vs
+          $7,721.73. Equal undiscounted totals mean equal value only at \(r = 0\).
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"An increase in the discount rate reduces the present value of a perpetuity by a larger percentage than it
+          reduces the present value of a two-year annuity."**
+        answer: true
+        solution: |
+          True. Distant cash flows are discounted with higher powers of \((1+r)\), so their PV is far more sensitive to
+          \(r\). Example: from 5% to 6%, a perpetuity's value falls 16.7% (\(A/0.05 \to A/0.06\)), while a 2-year annuity
+          falls only about 1.4%.
+      - type: tf
+        points: 5
+        difficulty: 1
+        prompt: |
+          **"An investor who earns a 5% nominal return in a year when inflation is 6% has increased her purchasing
+          power."**
+        answer: false
+        solution: |
+          False. Her real return is \(1.05/1.06 - 1 = -0.94\%\). She has more dollars but can buy less, as in the lecture's
+          Impossible Whopper example.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"Discounting a project's nominal cash flows at the nominal rate and discounting its real cash flows at the real
+          rate give the same NPV."**
+        answer: true
+        solution: |
+          True, if done consistently. Nominal cash flows are real cash flows times \((1+i)^t\), and the nominal discount
+          factor is the real one times \((1+i)^t\), so the inflation terms cancel. Mixing (real cash flows at a nominal
+          rate) is what goes wrong.
+      - type: tf
+        points: 5
+        difficulty: 2
+        prompt: |
+          **"If two mutually exclusive projects both have a positive NPV, the firm should choose the one whose cash flows
+          have the larger undiscounted sum."**
+        answer: false
+        solution: |
+          False. Choose the **higher NPV**. Undiscounted sums ignore timing. In the lecture's AI example both strategies
+          sum to +$200M, yet B's NPV ($140.8M) beats A's ($98.2M) at 5%.
+
+  - id: npv-exam-02
+    type: group
+    prompt: |
+      **Question 2 (25 points). Is the master's degree worth it?**
+
+      Sam is 28 today (\(t = 0\)) and will retire at 65 (\(t = 37\)). All cash flows occur at the end of each year, and the
+      discount rate is 6%.
+
+      - **Keep working:** salary of $70,000 at \(t = 1\), growing 3% per year, last salary at \(t = 37\).
+      - **One-year master's:** no salary in year 1 and tuition of $60,000 paid at \(t = 1\). Then a salary of $95,000 at
+        \(t = 2\), growing 4% per year, last salary at \(t = 37\).
+
+      Useful: \((1.03/1.06)^{37} = 0.3457\), \((1.04/1.06)^{36} = 0.5037\).
+    parts:
+      - type: numeric
+        points: 8
+        difficulty: 2
+        prompt: 'What is the PV of the "keep working" path? (in $, rounded to the nearest dollar)'
+        answer: 1526773
+        unit: '$'
+        tol: 1500
+        solution: |
+          37 growing payments from \(t = 1\):
+          \[ \PV = \frac{70{,}000}{0.06 - 0.03}\left(1 - \left(\frac{1.03}{1.06}\right)^{37}\right) = 2{,}333{,}333 \times 0.65433 = \$1{,}526{,}773. \]
+          (With the rounded table value 0.3457: about $1,526,700, also accepted.)
+      - type: numeric
+        points: 10
+        difficulty: 3
+        prompt: 'What is the NPV of the master''s path? (in $, rounded to the nearest dollar)'
+        answer: 2167293
+        unit: '$'
+        tol: 2500
+        solution: |
+          The salary has \(37 - 2 + 1 = 36\) payments. The first is at \(t = 2\), so the formula values it at \(t = 1\):
+          \[ V_1 = \frac{95{,}000}{0.06 - 0.04}\left(1 - \left(\frac{1.04}{1.06}\right)^{36}\right) = 4{,}750{,}000 \times 0.49628 = \$2{,}357{,}331. \]
+          \[ \NPV = -\frac{60{,}000}{1.06} + \frac{2{,}357{,}331}{1.06} = -56{,}604 + 2{,}223{,}897 = \$2{,}167{,}293. \]
+          Typical errors: 37 payments, or discounting \(V_1\) by two periods.
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'By how much does the master''s degree increase Sam''s wealth today? (in $, rounded to the nearest dollar)'
+        answer: 640521
+        unit: '$'
+        tol: 3000
+        solution: |
+          \(2{,}167{,}293 - 1{,}526{,}773 = \$640{,}521\). Sam should do the master's, since it has the higher NPV.
+      - type: numeric
+        points: 3
+        difficulty: 3
+        prompt: |
+          Keeping everything else fixed, what starting salary (at \(t = 2\)) after the master's would make Sam exactly
+          indifferent? (in $, rounded to the nearest dollar)
+        answer: 67638
+        unit: '$'
+        tol: 100
+        solution: |
+          The master's NPV is linear in the starting salary \(S\): \(\NPV = -56{,}604 + S \times 24.8140/1.06 = -56{,}604 + 23.4094\,S\),
+          where \(24.8140 = \frac{1}{0.02}(1 - 0.50372)\). Setting it equal to 1,526,773 gives
+          \(S = 1{,}583{,}377/23.4094 = \$67{,}638\). The breakeven salary is even below the current salary, because the
+          post-degree salary grows faster (4% vs 3%).
+
+  - id: npv-exam-03
+    type: group
+    prompt: |
+      **Question 3 (20 points). Refinancing a mortgage.**
+
+      Five years ago you financed a home with a $500,000, 30-year fixed-rate mortgage at 6% APR, compounded monthly. You
+      have just made your 60th payment. Mortgage rates have fallen to 4.5% APR. A new loan for the outstanding balance,
+      repaid over the remaining 25 years, would cost $6,000 in fees.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 1
+        prompt: 'What is your current monthly payment? (in $, 2 decimals)'
+        answer: 2997.75
+        unit: '$'
+        tol: 0.1
+        solution: |
+          \(r = 0.06/12 = 0.5\%\), \(T = 360\): \(A = 500{,}000 \times 0.005/(1 - 1.005^{-360}) = \$2{,}997.75\).
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What is the outstanding balance after the 60th payment? (in $, rounded to the nearest dollar)'
+        answer: 465272
+        unit: '$'
+        tol: 10
+        solution: |
+          PV of the remaining 300 payments at the loan rate:
+          \(2{,}997.75 \times \frac{1}{0.005}\left(1 - 1.005^{-300}\right) = \$465{,}272\). Only about $34,700 of principal has
+          been repaid in five years.
+      - type: numeric
+        points: 5
+        difficulty: 2
+        prompt: 'What would the new monthly payment be? (in $, 2 decimals)'
+        answer: 2586.13
+        unit: '$'
+        tol: 0.2
+        solution: |
+          \(r_1 = 0.045/12 = 0.375\%\), \(T = 300\): \(A_1 = 465{,}272 \times 0.00375/(1 - 1.00375^{-300}) = \$2{,}586.13\).
+      - type: numeric
+        points: 6
+        difficulty: 3
+        prompt: |
+          What is the NPV of refinancing, valuing the payment savings at the new 4.5% APR and subtracting the fee? (in $,
+          rounded to the nearest dollar)
+        answer: 68055
+        unit: '$'
+        tol: 30
+        solution: |
+          Monthly saving \(= 2{,}997.75 - 2{,}586.13 = \$411.62\) for 300 months:
+          \(\PV = 411.62 \times \frac{1}{0.00375}\left(1 - 1.00375^{-300}\right) = \$74{,}055\). NPV \(= 74{,}055 - 6{,}000 = +\$68{,}055\).
+          **Refinance.**
+
+  - id: npv-exam-04
+    type: group
+    prompt: |
+      **Question 4 (25 points). Valuing a café chain.**
+
+      Forecast free cash flows ($ millions) are 12 in year 1, 15 in year 2 and 18 in year 3. From year 4 on, free cash
+      flow grows at 2% per year in **real** terms forever. Expected inflation is 2.5% per year. The nominal discount rate is
+      10%. The chain has $10M of excess cash, $50M of debt and 5 million shares.
+    parts:
+      - type: numeric
+        points: 4
+        difficulty: 2
+        prompt: 'What is the long-run **nominal** growth rate of free cash flow? (in %, 2 decimals)'
+        answer: 4.55
+        unit: '%'
+        tol: 0.01
+        solution: |
+          \((1.02)(1.025) - 1 = 4.55\%\). The forecasts and the discount rate are nominal, so the growth rate must be
+          nominal too. (Using 4.5% from the approximation costs little here but is less precise.)
+      - type: numeric
+        points: 6
+        difficulty: 2
+        prompt: 'What is the terminal value at \(t = 3\)? (in $ millions, 2 decimals)'
+        answer: 345.3
+        unit: '$M'
+        tol: 0.3
+        solution: |
+          \(TV_3 = CF_4/(r - g) = 18 \times 1.0455/(0.10 - 0.0455) = 18.819/0.0545 = \$345.30\)M.
+      - type: numeric
+        points: 7
+        difficulty: 2
+        prompt: 'What is the enterprise value today? (in $ millions, 2 decimals)'
+        answer: 296.26
+        unit: '$M'
+        tol: 0.3
+        solution: |
+          Explicit period: \(12/1.1 + 15/1.1^2 + 18/1.1^3 = 10.91 + 12.40 + 13.52 = 36.83\).
+          Terminal value today: \(345.30/1.1^3 = 259.43\). \(EV = 36.83 + 259.43 = \$296.26\)M.
+      - type: numeric
+        points: 5
+        difficulty: 1
+        prompt: 'What is the value per share? (in $, 2 decimals)'
+        answer: 51.25
+        unit: '$'
+        tol: 0.1
+        solution: |
+          Equity \(= 296.26 + 10 - 50 = \$256.26\)M. Per share: \(256.26/5 = \$51.25\).
+      - type: mcq
+        points: 3
+        difficulty: 2
+        prompt: 'Which statement about this valuation is most accurate?'
+        choices:
+          - The value is driven mainly by the three forecast years, so the growth assumption matters little.
+          - Almost 90% of the enterprise value comes from the terminal value, so the long-run growth and discount rates are the critical assumptions.
+          - Using the real growth rate of 2% in the terminal value would be the conservative and correct choice.
+          - Excess cash should be subtracted from enterprise value to get equity value.
+        answer: 1
+        solution: |
+          \(259.43/296.26 = 88\%\) of EV is the terminal value, so \(g\) and \(r\) dominate. Using 2% real growth with nominal
+          cash flows and a nominal rate is inconsistent, not "conservative". Excess cash is **added**.

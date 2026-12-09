@@ -63,7 +63,7 @@
 
 - front: 'Dynamic replication after an up move (Intel)'
   back: |
-    Portfolio worth \(0.68 \times 75 - 15.50 \times 1.1 = 34.09\). Rebalance to 0.83 shares by borrowing an extra \$11.36
+    Portfolio worth \(0.6818 \times 75 - 15.50 \times 1.1 = 34.09\). Rebalance to 0.8333 shares by borrowing an extra \$11.36
     (total debt \$28.41). Self-financing: no new money.
 
 - front: 'American option value at a node'

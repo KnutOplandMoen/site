@@ -208,7 +208,7 @@ questions:
           Slopes from left to right: the three puts give \(-1 + 2 - 1 = 0\) below 90 with payoff
           \(90 - 2 \times 100 + 110 = 0\) at \(S_T = 0\); then +1 between 90 and 100, −1 between 100 and 110, 0 above.
           Same tent, so (a). It costs \(2.40 - 11.80 + 12.20 = 2.80\), the same as the call butterfly, as it must
-          (same payoff ⇒ same price). (b) and (d) are the inverted tent (short butterfly). (c​) is not a tent at all.
+          (same payoff ⇒ same price). (b) and (d) are the inverted tent (short butterfly). (c) is not a tent at all.
 
   - id: options-exam-04
     type: group
@@ -263,7 +263,7 @@ questions:
         answer: 1
         solution: |
           Risky debt \(= \min(V_T, 50) = 50 - \max(50 - V_T, 0)\): safe bond **minus** a put (L18 s.5). Check at
-          \(V_T = 30\): \(50 - 20 = 30\). (c​) is the equity. (d) gives \(\min(V_T, 50) + 50\), too high by the bond.
+          \(V_T = 30\): \(50 - 20 = 30\). (c) is the equity. (d) gives \(\min(V_T, 50) + 50\), too high by the bond.
           (d) without the bond would also work (assets − call = \(\min(V_T, 50)\)), but the bond spoils it.
       - type: tf
         points: 5

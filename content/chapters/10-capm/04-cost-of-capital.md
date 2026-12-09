@@ -98,7 +98,7 @@ The final review adds a warning (L20 s.20): **a firm-level WACC may not be appro
 <text x="518" y="112">H: β 1.6, 12.5%</text>
 <text x="518" y="128">wrongly accepted</text>
 </svg>
-<figcaption>\(r_f = 3\%\), MRP = 7%. With a single 10% hurdle rate, the safe project L (expected return 8.5%, but required only \(3\% + 0.5 \times 7\% = 6.5\%\)) is rejected even though it has positive NPV. The risky project H (12.5%, but required \(3\% + 1.6 \times 7\% = 14.2\%\)) is accepted even though it destroys value. Over time the firm drifts into riskier, value-destroying projects.</figcaption>
+<figcaption>\(r_f = 3\%\), MRP = 7%. With a single 10% hurdle rate, the safe project L (expected return 8.5%, but required only \(3\% + 0.5 \times 7\% = 6.5\%\)) is rejected even though it has positive NPV. The risky project H (12.5%, but required \(3\% + 1.6 \times 7\% = 14.2\%\)) is accepted even though it destroys value. Over time the firm drifts into riskier, value-destroying projects. (Illustrative numbers: the slide states only the warning; this picture is the standard textbook way to show it.)</figcaption>
 </figure>
 
 ## Pure plays: where a project's beta comes from
@@ -144,7 +144,7 @@ For comparison, the unlevered cost of capital is \(r_A = 4\% + 1.25 \times 6\% =
 <div data-q="capm-cost-of-capital-03"></div>
 
 ::: case Buffett's bid for Media General: the "newspaper beta"
-The final review cites this case as the example of an industry beta (L20 s.32). Exhibit 12 gives equity betas and leverage for comparables. The pure newspaper companies are **A.H. Belo** (\(\beta_E = 1.49\), D/V 0%) and **Gannett** (\(\beta_E = 2.11\), D/V 41%). With \(\beta_D = 0\) their asset betas are 1.49 and \(2.11 \times 0.59 = 1.24\), averaging about **1.37**. Media General's *own* numbers (\(\beta_E = 2.29\) at 84% D/V) imply an asset beta of only \(2.29 \times 0.16 = 0.37\). That is not credible for a newspaper business. The problem is that at 84% leverage and a CCC+ rating the debt is far from risk-free, so the assumption \(\beta_D = 0\) fails badly. This is exactly when to rely on pure plays instead of the firm's own beta. The full case is in [Buffett's bid for Media General](/ch/cases/buffett/).
+The final review cites this case as the example of an industry beta (L20 s.32). Exhibit 12 gives equity betas and leverage for comparables. The pure newspaper companies are **A.H. Belo** (\(\beta_E = 1.49\), D/V 0%) and **Gannett** (\(\beta_E = 2.11\), D/V 41%). With \(\beta_D = 0\) (our computation; the exhibit gives only equity betas and D/V, where D uses book debt) their asset betas are 1.49 and \(2.11 \times 0.59 = 1.24\), averaging about **1.37**. Media General's *own* numbers (\(\beta_E = 2.29\) at 84% D/V) imply an asset beta of only \(2.29 \times 0.16 = 0.37\). That is not credible for a newspaper business. The problem is that at 84% leverage and a CCC+ rating the debt is far from risk-free, so the assumption \(\beta_D = 0\) fails badly. This is exactly when to rely on pure plays instead of the firm's own beta. The full case is in [Buffett's bid for Media General](/ch/cases/buffett/).
 :::
 
 ## Do managers really use this?

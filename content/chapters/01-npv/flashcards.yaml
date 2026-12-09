@@ -1,0 +1,120 @@
+- front: 'Present value of a single cash flow'
+  back: |
+    \(\PV = CF_t/(1+r)^t\). The discount rate is the exchange rate between dates: you are indifferent between $1 today and
+    \((1+r)\) next period.
+- front: 'Four names for the discount rate used interchangeably in the course'
+  back: |
+    Discount rate, expected rate of return, required rate of return, cost of capital (L1 s.20).
+- front: 'Discount rate for an uncertain cash flow'
+  back: |
+    Risk-free rate + risk premium. A good start is the average return on assets of similar risk (L1 s.34–35).
+- front: 'PV of $1 in 30 years at 4%, 8%, 12% (L1 s.36)'
+  back: |
+    About $0.31, $0.10, $0.03. Discounting is exponential, so rate differences matter enormously at long horizons.
+- front: 'NPV and the NPV rule'
+  back: |
+    \(\NPV = \sum_{t=0}^T CF_t/(1+r)^t\). Accept if NPV > 0. Independent projects: all with NPV > 0. Mutually exclusive:
+    the highest positive NPV. NPV = value created today.
+- front: 'AI strategy example (L1 s.30): NPVs at 5%?'
+  back: |
+    A (−1,000; 500, 400, 300): $98.2M. B (−200, −200; 300, 300): $140.8M. Choose B. Both sum to $200M undiscounted, and B
+    wins at every r > 0 because it defers investment.
+- front: 'Three properties of NPV (L1 s.24)'
+  back: |
+    Scaling: NPV(a·CF) = a·NPV(CF). Additivity: NPV(X+Y) = NPV(X) + NPV(Y). Breaking up by time: value early and late
+    pieces separately, both in today's dollars.
+- front: 'T/F: "Project 1 has higher cash flows than project 2 every year (same CF₀), so it must have a higher NPV."'
+  back: |
+    Official (S26 Q1a): False, it depends on the discount rate (project 1 may be riskier, so a higher r). With the same
+    r it would be true. State your assumption.
+- front: 'Manhattan: $24 in 1626 after 400 years at 6% and 7%'
+  back: |
+    $318 billion vs $13.6 trillion, a ~43× difference from one percentage point (L1 s.43).
+- front: 'APR → EAR'
+  back: |
+    \(\text{EAR} = (1 + \text{APR}/m)^m - 1\). E.g. 4.129% APR monthly gives 4.208%. 10% APR semiannual gives 10.25%.
+- front: 'Monthly rate from a 6% EAR?'
+  back: |
+    \(1.06^{1/12} - 1 = 0.4868\%\), not 0.5%. Divide an APR by 12, never an EAR.
+- front: 'E-bike T/F (S25 Q1d): 15% APR monthly vs 16% EAR — which is cheaper?'
+  back: |
+    The 16% EAR loan. \((1 + 0.15/12)^{12} - 1 = 16.08\% > 16\%\).
+- front: 'Perpetuity formula and its timing'
+  back: |
+    \(A/r\), first payment at t = 1. It values the stream one period before the first payment. Pet food: $100/0.05 =
+    $2,000. MIT chair: $200,000/0.05 = $4M.
+- front: 'Growing perpetuity'
+  back: |
+    \(A/(r - g)\), with \(r > g\) and \(A\) = **next** period's cash flow. If given \(C_0\) just paid, use \(C_0(1+g)\).
+- front: 'McDonald''s (L1 s.52)'
+  back: |
+    $8.8bn/(9% − 4%) = $176bn ≈ $248/share. At 8% it is $220bn (≈ $309/share): one point of r changes value by 20%.
+- front: 'Perpetuity whose first payment is at t = 4'
+  back: |
+    The formula gives its value at t = 3. Discount by \((1+r)^3\), not \((1+r)^4\).
+- front: 'Annuity PV and FV'
+  back: |
+    \(\PV = \frac{A}{r}(1 - (1+r)^{-T})\); \(\FV_T = A\frac{(1+r)^T - 1}{r} = \PV(1+r)^T\). Derived as a perpetuity
+    minus a perpetuity starting at T+1.
+- front: 'Car deal (L1 s.60): $600/month × 60 at 6% APR, $2k cash back vs $30k'
+  back: |
+    PV of payments at 0.5%/month = $31,035, so B costs $29,035 < $30,000. Take B.
+- front: 'Growing annuity PV, and the r = g case'
+  back: |
+    \(\frac{A}{r-g}\left(1 - \left(\frac{1+g}{1+r}\right)^T\right)\). If r = g: PV = TA/(1+r) and FV = TA(1+r)^{T−1}.
+- front: 'Retirement example (L1 s.57): $2M at t = 35, deposits growing 5%, r = 8%'
+  back: |
+    PV target = $135,269 = 20.898·A, so the first deposit is A = $6,473. Solving with FVs gives the same answer.
+- front: 'Annuity due'
+  back: |
+    First payment today: \(\PV_{\text{due}} = (1+r)\PV_{\text{ordinary}}\), or A + annuity of T − 1 payments. Lease buy-back
+    (PSet 1 P1): 0.25 + 0.25 × 3.4651 = $1.116M.
+- front: 'Deferred annuity: payments from t = 3 to t = 40'
+  back: |
+    38 payments. The formula gives the value at t = 2. Divide by \((1+r)^2\). (Taylor's MBA, S25 Q3.)
+- front: 'Lottery (L1 s.62): $323M as 30 payments growing 5%, first today'
+  back: |
+    First payment = 323/66.44 = $4.86M. At r = 5% the PV = 30 × 4.86 = $145.8M ≈ the $145.7M cash option. Take cash if
+    r > 5%.
+- front: 'Mortgage payment (L1 s.68)'
+  back: |
+    $400k, 30 yrs, 4.129% APR: r = 0.04129/12, T = 360, so A = $1,939.53/month.
+- front: 'Amortization in one line'
+  back: |
+    Interest = r × previous balance. Principal = payment − interest. Early payments are mostly interest: 71% in month 1
+    of the lecture mortgage.
+- front: 'Mortgage balance after k payments'
+  back: |
+    PV of the remaining N − k payments at the loan rate. Lecture: $316,503 after 10 years of a $400k loan.
+- front: 'When does refinancing pay?'
+  back: |
+    When PV(payment savings at the new rate, over the remaining term) > refinancing costs. The new loan is for the
+    **current balance**.
+- front: 'Breakeven rate between two loan offers (PSet 1 P4)'
+  back: |
+    The rate at which the PV of the payment difference equals the difference in down payments. Above it, prefer paying
+    later. Below it, prefer paying up front.
+- front: 'Fisher relation'
+  back: |
+    \(1 + r_{real} = (1 + r_{nom})/(1 + i)\); \(r_{real} \approx r_{nom} - i\). Whopper: +5% nominal with 10% inflation
+    = −4.5% real.
+- front: 'Consistency rule'
+  back: |
+    Nominal cash flows at nominal rates, real cash flows at real rates. Both give the same PV. Never mix.
+- front: 'Elena (S26 Q2): $2M at t = 30, deposits +5%, r = 10%'
+  back: |
+    First deposit ≈ $7,618. Real value at 2% inflation ≈ $1.104M. Keeping it at 4% inflation needs
+    ×(1.04/1.02)^30 = 1.79, so the deposit is ≈ $13,640.
+- front: 'Why is a "risk-free" T-bill risky in real terms?'
+  back: |
+    Its nominal payoff is fixed but inflation is uncertain. Inflation of 10/8/6% gives real returns of 0/1.85/3.77% (L6
+    s.39).
+- front: 'Firm value: the usual approach (L8 s.10)'
+  back: |
+    PV of explicit forecasts (≈5 years) + \(TV_N/(1+r)^N\), with \(TV_N = CF_N(1+g)/(r-g)\).
+- front: 'EV → equity (L8 s.11)'
+  back: |
+    Equity = EV + non-operating assets (excess cash) − MV of debt. Price = equity/shares.
+- front: 'Two classic terminal-value errors'
+  back: |
+    Using \(CF_N\) instead of \(CF_{N+1}\), and discounting \(TV_N\) by N+1 periods instead of N.

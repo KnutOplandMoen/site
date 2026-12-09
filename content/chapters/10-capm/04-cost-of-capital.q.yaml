@@ -34,7 +34,7 @@
     - There is no effect, because diversified shareholders do not care about project risk.
   answer: 1
   solution: |
-    The discount rate must match the **project's** systematic risk. The biotech project's required return (beta ≈ 1.6) is well above the food retailer's WACC (beta ≈ 0.7). Discounting at the lower rate **inflates** the PV, so the firm may accept projects that plot below the SML. Shareholders are diversified, but beta risk is systematic and **is** priced, so (D) is wrong. (C) describes the opposite case, a project safer than the firm.
+    The discount rate must match the **project's** systematic risk. The biotech project's required return (beta ≈ 1.6) is well above the food retailer's WACC (beta ≈ 0.7). Discounting at the lower rate **inflates** the PV, so the firm may accept projects that plot below the SML. Shareholders are diversified, but beta risk is systematic and **is** priced, so (D) is wrong. (C&#41; describes the opposite case, a project safer than the firm.
   source: 'L20 s.20'
   tags: [project-vs-firm]
 
@@ -211,7 +211,7 @@
     - Because unlevering removes the idiosyncratic risk from each beta.
   answer: 1
   solution: |
-    Equity beta = business risk amplified by leverage. Comparables differ in leverage, so averaging equity betas would mix apples and oranges. Unlevering strips out the leverage effect. Then average (to reduce estimation noise) and relever at **your** leverage. (A) is not a reason (and with \(\beta_D > 0\) the gap differs). The CAPM applies to any asset (C). Beta never contains idiosyncratic risk in the first place (D).
+    Equity beta = business risk amplified by leverage. Comparables differ in leverage, so averaging equity betas would mix apples and oranges. Unlevering strips out the leverage effect. Then average (to reduce estimation noise) and relever at **your** leverage. (A) is not a reason (and with \(\beta_D > 0\) the gap differs). The CAPM applies to any asset (C&#41;. Beta never contains idiosyncratic risk in the first place (D).
   source: 'L20 s.32'
   tags: [pure-play, unlevering]
 
@@ -222,7 +222,7 @@
     In the Media General case (2012), Media General's own equity beta was 2.29 with a debt-to-value ratio of 84% (bonds rated CCC+). An analyst unlevers this with \(\beta_D = 0\) and gets an asset beta of 0.37 for the newspaper business, versus about 1.37 for pure-play newspaper companies. Explain what went wrong and what you would do instead.
   solution: |
     Model answer:
-    - With \(\beta_D = 0\): \(\beta_A = 2.29 \times 0.16 = 0.37\). That would make newspapers safer than most utilities, which is not plausible.
+    - With \(\beta_D = 0\): \(\beta_A = 2.29 \times 0.16 = 0.37\). That would make a declining newspaper business far less risky than the market and than its own pure-play peers (≈ 1.37), which is not plausible.
     - The assumption \(\beta_D = 0\) fails for a distressed firm. At 84% leverage and CCC+, the debt is very risky and comoves with the firm's (and the market's) fortunes, so \(\beta_D\) is substantially positive. Ignoring it shifts all the risk onto the small equity slice and then "unlevers" it away. (The equity beta from a distressed period may also be distorted.)
     - Better: use **pure plays** in the same business with moderate leverage (A.H. Belo 1.49 at 0% D/V; Gannett \(2.11 \times 0.59 = 1.24\)), average their asset betas (≈ 1.37), and relever at the **target** capital structure the new owner will use. Alternatively, estimate a positive debt beta before unlevering.
   source: 'Buffett case Exhibit 12; L20 s.32'
@@ -328,7 +328,7 @@
     - Accept it only if the firm can finance it with debt.
   answer: 1
   solution: |
-    The relevant hurdle is the project's own CAPM rate: \(3\% + 0.5 \times 7\% = 6.5\% < 8\%\), so it plots above the SML and has positive NPV. Using the firm's 10% (A) would wrongly reject it, the "project L" case in the lesson's figure. Low beta simply means a low required return (C). The financing choice does not create the positive NPV (D).
+    The relevant hurdle is the project's own CAPM rate: \(3\% + 0.5 \times 7\% = 6.5\% < 8\%\), so it plots above the SML and has positive NPV. Using the firm's 10% (A) would wrongly reject it, the "project L" case in the lesson's figure. Low beta simply means a low required return (C&#41;. The financing choice does not create the positive NPV (D).
   source: 'L20 s.20'
   tags: [project-vs-firm]
 

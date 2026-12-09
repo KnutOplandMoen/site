@@ -10,7 +10,7 @@
   tol: 0.5
   solution: |
     Depreciation \(= 900/6 = 150\) a year, so book value after 4 years \(= 900 - 4 \times 150 = 300\).
-    \[ S - \tau(S - BV) = 400 - 0.25 \times (400 - 300) = 400 - 25 = 375. \]
+    \[ S - \tau(S - \text{BV}) = 400 - 0.25 \times (400 - 300) = 400 - 25 = 375. \]
     Only the gain over book value (100) is taxed.
   tags: [salvage]
 
@@ -38,7 +38,7 @@
     full sale price is a cash inflow."**
   answer: true
   solution: |
-    True. The after-tax salvage is \(S - \tau(S - BV)\), and with \(S = BV\) the tax term is zero. This is the case in
+    True. The after-tax salvage is \(S - \tau(S - \text{BV})\), and with \(S = \text{BV}\) the tax term is zero. This is the case in
     LQ 2.2: vans depreciated down to $40k and sold for $40k.
   source: 'LQ 2.2'
   tags: [salvage]
@@ -53,7 +53,7 @@
   solution: |
     False. Recovering working capital means turning inventory and receivables back into cash. It is getting back cash the
     firm put in, not new income. Taxes are levied on EBITDA − depreciation (and on gains on asset sales), not on
-    working-capital changes. Enter the full amount as \(-\Delta WC > 0\).
+    working-capital changes. Enter the full amount as \(-\Delta \text{WC} > 0\).
   tags: [working-capital]
 
 - id: capital-budgeting-project-valuation-05
@@ -85,7 +85,7 @@
   unit: '$k'
   tol: 0.5
   solution: |
-    Depreciation \(= 750/5 = 150\) a year. \(BV_2 = 750 - 2 \times 150 = 450\).
+    Depreciation \(= 750/5 = 150\) a year. \(\text{BV}_2 = 750 - 2 \times 150 = 450\).
   tags: [depreciation, salvage]
 
 - id: capital-budgeting-project-valuation-07
@@ -223,7 +223,7 @@
   answer: false
   solution: |
     False. Working capital is recovered only when the operation **ends**. A perpetual project never ends, so the $2M is
-    an outflow at \(t=0\) with no later recovery (and \(\Delta WC = 0\) every year in between), as in the 2025 midterm's
+    an outflow at \(t=0\) with no later recovery (and \(\Delta \text{WC} = 0\) every year in between), as in the 2025 midterm's
     data center.
   source: 'Midterm S25 Q4'
   tags: [working-capital, perpetuity]
@@ -253,7 +253,7 @@
       unit: '$M'
       tol: 0.05
       solution: |
-        EBITDA \(= 11\); \((1-\tau)EBITDA = 8.25\). Tax shield \(= 0.25 \times 60/4 = 3.75\). \(\Delta WC = 0\).
+        EBITDA \(= 11\); \((1-\tau)\text{EBITDA} = 8.25\). Tax shield \(= 0.25 \times 60/4 = 3.75\). \(\Delta \text{WC} = 0\).
         \(CF_1 = 8.25 + 3.75 = 12\).
     - type: numeric
       difficulty: 2
@@ -312,7 +312,7 @@
       tol: 0.5
       solution: |
         EBITDA \(= 520 - 150 - 30 = 340\) (cannibalization included; the packaging line is not incremental).
-        \((1-\tau)EBITDA = 255\); tax shield \(= 0.25 \times 1{,}500/5 = 75\). \(CF = 255 + 75 = 330\).
+        \((1-\tau)\text{EBITDA} = 255\); tax shield \(= 0.25 \times 1{,}500/5 = 75\). \(CF = 255 + 75 = 330\).
     - type: numeric
       difficulty: 2
       prompt: 'What is the cash flow in years 6 and 7?'
@@ -337,8 +337,8 @@
       unit: '$k'
       tol: 0.3
       solution: |
-        \[ \NPV = -1{,}700 + 330 \times AF_{5} + \frac{255}{1.12^6} + \frac{255}{1.12^7} + \frac{530}{1.12^8} \]
-        with \(AF_5 = \frac{1}{0.12}[1 - 1.12^{-5}] = 3.6048\):
+        \[ \NPV = -1{,}700 + 330 \times \text{AF}_{5} + \frac{255}{1.12^6} + \frac{255}{1.12^7} + \frac{530}{1.12^8} \]
+        with \(\text{AF}_5 = \frac{1}{0.12}[1 - 1.12^{-5}] = 3.6048\):
         \[ = -1{,}700 + 1{,}189.6 + 129.2 + 115.3 + 214.1 = -\$51.8\text{k}. \]
         Reject.
     - type: tf
@@ -391,7 +391,7 @@
   choices:
     - Recovery of the working capital invested at the start
     - The after-tax salvage value of the equipment
-    - '\((1-\tau)\times EBITDA\) for that year'
+    - '\((1-\tau)\times \text{EBITDA}\) for that year'
     - The feasibility study paid before the project was approved
   answer: 3
   solution: |
@@ -409,7 +409,7 @@
   answer: false
   solution: |
     False. The tax shield follows the **tax (useful) life**, not the economic life. Depreciation (and hence the tax
-    shield) runs in years 1–5 only; in years 6–8 the operating cash flow is just \((1-\tau)EBITDA\). Turbo-Widgets
+    shield) runs in years 1–5 only; in years 6–8 the operating cash flow is just \((1-\tau)\text{EBITDA}\). Turbo-Widgets
     (10 vs 15 years) and the 2025 data center (3 years vs forever) work the same way.
   tags: [tax-shield, depreciation]
 
@@ -437,13 +437,13 @@
     Explain why, when a fully depreciated machine is sold for $S, the firm keeps only \(S(1-\tau)\), but when a machine is
     sold for exactly its (positive) book value, it keeps all of \(S\).
   solution: |
-    - Taxes on an asset sale apply only to the **gain over book value**, \(S - BV\). The after-tax proceeds are
-      \(S - \tau(S - BV)\).
-    - Fully depreciated: \(BV = 0\). The whole price is a gain, so the firm keeps \(S - \tau S = S(1-\tau)\).
+    - Taxes on an asset sale apply only to the **gain over book value**, \(S - \text{BV}\). The after-tax proceeds are
+      \(S - \tau(S - \text{BV})\).
+    - Fully depreciated: \(\text{BV} = 0\). The whole price is a gain, so the firm keeps \(S - \tau S = S(1-\tau)\).
       Intuitively, the firm already received tax deductions for the full cost, assuming the asset would be worth zero.
       Selling it for \(S\) shows that \(S\) of those deductions were "too much", so the tax authority recaptures
       \(\tau S\).
-    - Sold at book value: \(S - BV = 0\), so there is no gain, no tax, and the firm keeps \(S\) (LQ 2.2).
+    - Sold at book value: \(S - \text{BV} = 0\), so there is no gain, no tax, and the firm keeps \(S\) (LQ 2.2).
   tags: [salvage]
 
 - id: capital-budgeting-project-valuation-18
@@ -454,7 +454,7 @@
   answer: false
   solution: |
     False. A sale below book value creates a **loss**, which is tax-deductible. The after-tax salvage
-    \(S - \tau(S - BV) = S + \tau(BV - S)\) is **greater** than \(S\). For example, selling for 150 with book value 200
+    \(S - \tau(S - \text{BV}) = S + \tau(\text{BV} - S)\) is **greater** than \(S\). For example, selling for 150 with book value 200
     at 25% tax yields 162.5.
   tags: [salvage]
 
@@ -489,7 +489,7 @@
   tol: 0.2
   solution: |
     Each extra $1 of annual sales adds \(0.79\) of after-tax cash flow in each of years 1–15, worth
-    \(0.79 \times AF_{15} = 0.79 \times 7.6061 = 6.0088\) today. To close a gap of 89.94:
+    \(0.79 \times \text{AF}_{15} = 0.79 \times 7.6061 = 6.0088\) today. To close a gap of 89.94:
     \[ \Delta \text{Sales} = \frac{89.94}{6.0088} = 14.97 \;\Rightarrow\; \text{Sales} = 360 + 14.97 = \$374.97\text{k}. \]
     About 4% more sales would make the project break even. The decision is close.
   tags: [turbo-widgets, breakeven]

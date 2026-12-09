@@ -88,7 +88,7 @@ NPV profile, used again in [IRR](/ch/capital-budgeting/irr/)).
   <path d="M60.0 44.0 L79.3 50.1 L98.7 56.0 L118.0 61.7 L137.3 67.2 L156.7 72.4 L176.0 77.5 L195.3 82.4 L214.7 87.1 L234.0 91.7 L253.3 96.1 L272.7 100.3 L292.0 104.4 L311.3 108.4 L330.7 112.2 L350.0 115.9 L369.3 119.5 L388.7 122.9 L408.0 126.3 L427.3 129.5 L446.7 132.7 L466.0 135.7 L485.3 138.6 L504.7 141.5 L524.0 144.2 L543.3 146.9 L562.7 149.5 L582.0 152.0 L601.3 154.4 L620.7 156.8 L640.0 159.1" class="s1"/>
   <line x1="156.7" y1="20" x2="156.7" y2="260" class="muted dash"/>
   <circle cx="156.7" cy="92.9" r="4" class="f4"/><circle cx="156.7" cy="72.4" r="4" class="f1"/>
-  <text x="164" y="104">A: 98.2</text><text x="164" y="68">B: 140.8</text>
+  <text x="150" y="118" text-anchor="end">A: 98.2</text><text x="165" y="58">B: 140.8</text>
   <text x="570" y="224" class="f4">Strategy A</text><text x="570" y="172" class="f1">Strategy B</text>
 </svg>
 <figcaption>NPV of the two AI strategies as the discount rate varies. Both equal +$200M at r = 0 (the undiscounted

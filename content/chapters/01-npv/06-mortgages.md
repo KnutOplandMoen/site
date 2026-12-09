@@ -51,7 +51,7 @@ Each payment first covers the month's interest on the outstanding balance. Whate
 (L1 s.69–70):
 
 ::: formula Amortization, month by month
-\[ \text{Interest}_m = r \times \text{Balance}_{m-1}, \qquad \text{Principal}_m = A - \text{Interest}_m, \qquad \text{Balance}_m = \text{Balance}_{m-1} - \text{Principal}_m \]
+\[ \begin{aligned} \text{Interest}_m &= r \times \text{Balance}_{m-1} \ \text{Principal}_m &= A - \text{Interest}_m \ \text{Balance}_m &= \text{Balance}_{m-1} - \text{Principal}_m \end{aligned} \]
 :::
 
 Month 1: interest \(= 400{,}000 \times 0.0034408 = \$1{,}376.33\). Principal \(= 1{,}939.53 - 1{,}376.33 = \$563.20\).

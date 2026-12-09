@@ -198,7 +198,8 @@ questions:
         tol: 0.02
         solution: |
           Y pays $6 at \(t = 1\) and $106 at \(t = 2\):
-          \[ 102.80 = 6(0.966214) + 106P_2 \Rightarrow P_2 = \frac{102.80 - 5.7973}{106} = 0.915120 \Rightarrow r_2 = (1/0.915120)^{1/2} - 1 = 4.53\% \]
+          \[ 102.80 = 6(0.966214) + 106P_2 \Rightarrow P_2 = \frac{102.80 - 5.7973}{106} = 0.915120 \]
+          \[ r_2 = (1/0.915120)^{1/2} - 1 = 4.53\% \]
       - type: numeric
         points: 4
         difficulty: 2

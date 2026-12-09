@@ -132,14 +132,14 @@ In one section's annotated copy of slide 11, investor 3's holding of A is handwr
 :::
 
 :::: example A four-investor economy (new numbers)
-Tangency weights: X 40%, Y 35%, Z 25%. Four investors have wealth (in \$bn) 200, 300, 400 and 100. Investors 1–3 hold risk-free positions of 80, 150 and −180. (a) What is investor 4's risk-free position? (b) How much X does investor 3 hold? (c) Verify the market weight of X.
+Tangency weights: X 40%, Y 35%, Z 25%. Four investors have wealth (in \$bn) 200, 300, 400 and 100. Investors 1–3 hold risk-free positions of 80, 150 and −180. (a) What is investor 4's risk-free position? (b) How much X does investor 3 hold? (c&#41; Verify the market weight of X.
 
 ::: solution
 **(a)** The risk-free asset is in zero net supply: \(80 + 150 - 180 + b_4 = 0 \Rightarrow b_4 = -50\). Investor 4 **borrows \$50bn**.
 
 **(b)** Investor 3's risky money \(= 400 - (-180) = 580\). Holding of X \(= 40\% \times 580 = \$232\)bn.
 
-**(c)** Risky money by investor: \(120, 150, 580, 150\), which sums to \(1{,}000\) = total wealth (as it must, since net lending is zero). X holdings: \(48 + 60 + 232 + 60 = 400\), so X's market weight \(= 400/1{,}000 = 40\%\), the tangency weight.
+**(c&#41;** Risky money by investor: \(120, 150, 580, 150\), which sums to \(1{,}000\) = total wealth (as it must, since net lending is zero). X holdings: \(48 + 60 + 232 + 60 = 400\), so X's market weight \(= 400/1{,}000 = 40\%\), the tangency weight.
 
 Investors 3 and 4 are the borrowers. Investor 3 holds 145% of her wealth in risky assets and investor 4 holds 150%.
 :::

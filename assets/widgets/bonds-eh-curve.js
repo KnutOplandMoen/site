@@ -9,7 +9,7 @@ W.register('bonds-eh-curve', (el, W) => {
   el.appendChild(legend);
   const ch = W.chart(el, {
     x: [0.5, 5.5], y: [0, 0.08], h: 260, xlabel: 'Maturity n (years) / year in which the 1-year rate applies', ylabel: 'Rate (per year)',
-    xticks: [1, 2, 3, 4, 5], yfmt: (v) => W.pct(v, 0),
+    xticks: [1, 2, 3, 4, 5], yticks: [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08], yfmt: (v) => W.pct(v, 0),
   });
   const g = ch.layer();
   const note = W.el('p', { style: 'font-size:0.85rem;margin:8px 0 0' });

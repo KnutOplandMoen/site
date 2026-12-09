@@ -27,16 +27,16 @@
     unlevered.
 - front: 'EBITDA and EBIT'
   back: |
-    \(EBITDA = \text{Revenues} - \text{Operating expenses}\) (excluding depreciation); \(EBIT = EBITDA - Depreciation\).
+    \(\text{EBITDA} = \text{Revenues} - \text{Operating expenses}\) (excluding depreciation); \(\text{EBIT} = \text{EBITDA} - \text{Depreciation}\).
 - front: 'Free cash flow formula (both forms)'
   back: |
-    \( CF = (1-\tau)EBITDA + \tau\,Dep - CapEx - \Delta WC = (1-\tau)EBIT + Dep - CapEx - \Delta WC \)
+    \( CF = (1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx} - \Delta \text{WC} = (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} - \Delta \text{WC} \)
 - front: 'Depreciation tax shield'
   back: |
-    \(\tau \times Dep\) per year of the **tax** depreciation life. Depreciation is not cash, but it lowers taxes.
+    \(\tau \times \text{Dep}\) per year of the **tax** depreciation life. Depreciation is not cash, but it lowers taxes.
 - front: 'Straight-line depreciation'
   back: |
-    \((\text{Cost} - \text{Salvage value})/n\) per year; book value after \(k\) years \(= \text{Cost} - k \times Dep\).
+    \((\text{Cost} - \text{Salvage value})/n\) per year; book value after \(k\) years \(= \text{Cost} - k \times \text{Dep}\).
 - front: 'Why do accountants depreciate capex instead of expensing it?'
   back: |
     Earnings aim to measure profitability over time; a large investment is not a sign of poor performance, so its cost is
@@ -48,10 +48,10 @@
 - front: 'Big-tech lesson (L3 s.10)'
   back: |
     Record EBITDA can coexist with negative cash flow when CapEx (e.g. the AI build-out) far exceeds depreciation:
-    \(0.8\,EBITDA + 0.2\,D\&A - CapEx < 0\).
+    \(0.8\,\text{EBITDA} + 0.2\,\text{D\&A} - \text{CapEx} < 0\).
 - front: 'Working capital (course definition)'
   back: |
-    \(WC = \text{Inventory} + AR - AP\). Only **changes** matter: an increase traps cash (outflow), a decrease releases it.
+    \(\text{WC} = \text{Inventory} + \text{AR} - \text{AP}\). Only **changes** matter: an increase traps cash (outflow), a decrease releases it.
 - front: 'Effect on FCF: AR up, inventory up, AP up'
   back: |
     AR ↑ → FCF ↓. Inventory ↑ → FCF ↓. AP ↑ → FCF ↑ (supplier financing).
@@ -61,13 +61,13 @@
     different timing.
 - front: 'Negative working capital (Tottenham)'
   back: |
-    Customers prepay (WC = −58% of revenue), so revenue growth makes \(\Delta WC < 0\) and **releases** cash.
+    Customers prepay (WC = −58% of revenue), so revenue growth makes \(\Delta \text{WC} < 0\) and **releases** cash.
 - front: 'Working capital in finite vs perpetual projects'
   back: |
     Finite: invest at start, recover (untaxed) at the end. Perpetual: invested once, never recovered.
 - front: 'After-tax salvage value'
   back: |
-    \(S - \tau(S - BV)\). Sold at book value: no tax. Fully depreciated: keep \(S(1-\tau)\). Sold below BV: tax saving.
+    \(S - \tau(S - \text{BV})\). Sold at book value: no tax. Fully depreciated: keep \(S(1-\tau)\). Sold below BV: tax saving.
 - front: 'Tax life vs economic life'
   back: |
     The tax (useful) life sets the depreciation and tax-shield years; the economic life sets the operating cash flows.
@@ -109,7 +109,7 @@
     Minimum k with \(\sum_{t\le k} CF_t/(1+r)^t \ge I_0\). Fixes time value but still ignores cash flows after k.
 - front: 'Profitability index'
   back: |
-    \(PI = PV(CF_1..CF_T)/I_0\); accept if > 1 (same as NPV for one project). Ignores scale when ranking projects.
+    \(\text{PI} = \text{PV}(CF_1..CF_T)/I_0\); accept if > 1 (same as NPV for one project). Ignores scale when ranking projects.
 - front: 'Firms'' hurdle rates (Gormsen & Huber)'
   back: |
     About 15–20% on average in conference calls, far above typical costs of capital, so firms reject some positive-NPV

@@ -11,7 +11,7 @@
   answer: 1
   solution: |
     A put is the **right to sell** at the strike; the buyer (holder) decides, the writer is obliged to take the other
-    side. (a) reverses who holds the right. (c​) describes an American **call**. (d) describes the **writer** of a put,
+    side. (a) reverses who holds the right. (c) describes an American **call**. (d) describes the **writer** of a put,
     who receives the premium and may be forced to buy.
   source: 'L17 s.7, 13'
   tags: [definitions, put]

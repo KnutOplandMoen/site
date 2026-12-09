@@ -35,8 +35,8 @@ The lecture opens with two famous opinions (L10 s.16):
   have holes in the bottom" is, in his view, a way to *increase* risk and loss. Diversification is "an admission of not knowing what to do."
 - **Ecclesiastes** says the opposite: divide your investments among many places, because you do not know what misfortune lies ahead.
 
-Keynes ran a concentrated portfolio and had an information edge. Most investors, and most managers deciding on a discount rate,
-do not. The rest of this chapter (and the next) shows why, for a typical investor, Ecclesiastes wins.
+Keynes's view only makes sense for someone who can study a few firms closely and knows more about them than the market does.
+Most investors, and most managers deciding on a discount rate, have no such edge. The rest of this chapter (and the next) shows why, for a typical investor, Ecclesiastes wins.
 
 ### How risky is it to hold just one stock?
 
@@ -60,7 +60,7 @@ Bessembinder (2018) studied the buy-and-hold returns of every US common stock si
   <text x="80" y="28">mode ≈ −100% (wiped out)</text>
   <text x="70" y="207" text-anchor="middle">−100%</text>
   <text x="118" y="207" text-anchor="middle">0%</text>
-  <text x="330" y="207" text-anchor="middle">+500%</text>
+  <text x="359" y="207" text-anchor="middle">+500%</text>
   <text x="600" y="207" text-anchor="middle">+1000%</text>
   <text x="420" y="150">long right tail: a few huge winners</text>
   <text x="340" y="225" text-anchor="middle">Lifetime buy-and-hold return of an individual stock</text>

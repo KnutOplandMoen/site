@@ -80,7 +80,7 @@ both count, and big misses count more), and average with the probabilities.
 For the 10%-for-sure stock, \(\sigma = 0\). For the −40%/+60% stock,
 \(\sigma^2 = 0.5(-0.40-0.10)^2 + 0.5(0.60-0.10)^2 = 0.25\) and \(\sigma = 50\%\). Same mean, very different risk.
 
-::: note A useful shortcut for checking your work
+::: note Beyond the course: a calculator check
 An equivalent formula is \(\Var(r) = \E[r^2] - (\E[r])^2 = \sum_s p_s r_s^2 - \bar r^{\,2}\). It gives the same number and is
 a handy check on a calculator. The deviation form above is the one the slides use; it is less prone to rounding errors.
 :::
