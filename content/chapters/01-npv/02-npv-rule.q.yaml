@@ -221,12 +221,14 @@
     - The initial investment \(CF_0\) should be divided by \((1+r)\) because it is paid at the start of year 1.
   answer: [0, 1, 2]
   solution: |
-    The first three are the scaling, additivity and breaking-up-by-time properties (L1 s.24). Note the caveat on the
-    third: both pieces must be expressed as values **at \(t = 0\)**.
+    The statements on doubled cash flows, on two projects together, and on valuing years 1–5 and 6–20 separately are
+    correct: they are the scaling, additivity and breaking-up-by-time properties (L1 s.24). Note the caveat on the
+    last of these: both pieces must be expressed as values **at \(t = 0\)**.
 
-    The fourth is wrong. NPV is a nonlinear function of \(r\), and doubling \(r\) can turn a positive NPV negative.
+    "Doubling the discount rate halves the NPV" is wrong. NPV is a nonlinear function of \(r\), and doubling \(r\) can
+    turn a positive NPV negative.
 
-    The fifth is wrong. \(CF_0\) occurs today and is not discounted.
+    "Divide \(CF_0\) by \((1+r)\)" is wrong. \(CF_0\) occurs today and is not discounted.
   source: 'L1 s.24'
   tags: [npv-properties]
 

@@ -1,13 +1,17 @@
 - id: bond-risk-duration-01
-  type: numeric
+  type: mcq
   difficulty: 1
-  prompt: 'What is the (Macaulay) duration of a 7-year zero-coupon bond yielding 4.2%? Answer in years.'
-  answer: 7
-  unit: 'years'
-  tol: 0.01
+  prompt: 'What is the (Macaulay) duration of a 7-year zero-coupon bond yielding 4.2%?'
+  choices:
+    - '6.72 years, because \(D = 7/1.042\)'
+    - '7 years, whatever the yield'
+    - 'Less than 7 years, because the final payment is discounted'
+    - '7.29 years, because \(D = 7 \times 1.042\)'
+  answer: 1
   solution: |
     A ZCB has a single cash flow at \(t = 7\), which carries 100% of the PV weight, so \(D = 7\) years whatever the
-    yield. (Its *modified* duration is \(7/1.042 = 6.72\).)
+    yield. Discounting changes the size of that PV, not its 100% weight. \(7/1.042 = 6.72\) is the *modified*
+    duration, not \(D\).
   tags: [duration-facts, zcb]
 
 - id: bond-risk-duration-02
@@ -372,14 +376,20 @@
   tags: [duration-table]
 
 - id: bond-risk-duration-21
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    What is the **modified** duration of a 10-year zero-coupon bond when its yield is 5%? Two decimals.
-  answer: 9.52
-  tol: 0.01
+    A 10-year zero-coupon bond yields 5%. Which statement about its **modified** duration is correct?
+  choices:
+    - 'It is 10, because for a zero both durations equal maturity.'
+    - 'It is 10.50 (\(10 \times 1.05\)), so a 1-point rise in yield costs about 10.5% of its value.'
+    - 'It is 9.52 years: on average the bond is repaid after 9.52 years.'
+    - 'It is 9.52 (\(10/1.05\)), so a 1-point rise in yield costs about 9.5% of its value.'
+  answer: 3
   solution: |
-    \(D = 10\) (a zero), so \(MD = 10/1.05 = 9.52\). A 1-point rise in yield costs about 9.5% of its value.
+    \(D = 10\) (a zero), so \(MD = D/(1+y) = 10/1.05 = 9.52\), and \(\Delta P/P \approx -9.52 \times 0.01 = -9.5\%\).
+    Only the Macaulay duration equals maturity for a zero. \(MD\) divides by \(1+y\), it does not multiply. And \(MD\) is a
+    price sensitivity, not a time: the PV-weighted wait is \(D = 10\) years.
   tags: [modified-duration, zcb]
 
 - id: bond-risk-duration-22

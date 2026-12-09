@@ -186,7 +186,7 @@
 
 - id: capm-evidence-evaluating-managers-11
   type: numeric
-  difficulty: 2
+  difficulty: 1
   prompt: |
     A regression of a fund's monthly excess returns on the market's monthly excess returns gives an intercept of 0.12% and a slope of 0.85.
     What is the fund's approximate **annual** alpha? Answer in percent.
@@ -222,7 +222,7 @@
   answer: 1
   solution: |
     The final-review slide sums it up: "mutual funds sometimes outperform the market… but **outperformers tend to revert back to the mean**." Decile 1's excess return falls sharply after the formation year, and decile 10's improves. This is the same message as "past alpha ≠ future alpha".
-    Option 1 describes persistence, which is not found. Option 3 is the opposite of what happens to the losers. Option 4 is wrong by construction: the deciles are formed on *different* past returns.
+    "Keeps outperforming by the same margin" describes persistence, which is not found. "The bottom decile underperforms by more and more" is the opposite of what happens to the losers, whose returns improve. "All deciles have the same return even in the ranking year" is wrong by construction: the deciles are formed on *different* past returns.
   source: 'L20 s.29'
   tags: [carhart, persistence]
 
@@ -252,7 +252,7 @@
     - 'The fund''s beta is less than one.'
   answer: [0, 1, 2]
   solution: |
-    The lecture lists four interpretations of a positive alpha: (1) small-sample noise or a poor market proxy, (2) past alpha may not predict future alpha, (3) compensation for **other risks**, and (4) mispricing (actual skill or opportunity). Options 1–3 are explanations without skill.
+    The lecture lists four interpretations of a positive alpha: (1) small-sample noise or a poor market proxy, (2) past alpha may not predict future alpha, (3) compensation for **other risks**, and (4) mispricing (actual skill or opportunity). Noise, a poor market proxy and exposure to other systematic risks are therefore all explanations without skill.
     A beta below one is **not** an explanation: alpha is already measured relative to the fund's own beta, so a low beta lowers the benchmark but does not create alpha mechanically.
   source: 'L13–14 s.39; s.71'
   tags: [alpha, interpretation]
@@ -376,7 +376,7 @@
       answer: 1
       solution: |
         In a diversified portfolio the 24% idiosyncratic volatility washes out, and the CAPM prices only the beta. The required return is 6.05%, and an expected 5.5% means a slightly negative alpha (overpriced).
-        Total volatility does not determine the required return (option 1). Alpha is not caused by idiosyncratic volatility (option 3): \(E[\varepsilon] = 0\).
+        Total volatility does not determine the required return, so "it deserves a high expected return because of its 30% volatility" is wrong. Alpha is not caused by idiosyncratic volatility either: \(E[\varepsilon] = 0\).
   source: 'Variant of PSet 3-4 (alpha, idiosyncratic volatility)'
   tags: [alpha, idiosyncratic]
 

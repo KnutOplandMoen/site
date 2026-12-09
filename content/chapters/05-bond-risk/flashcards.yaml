@@ -49,7 +49,7 @@
   back: '\(D = (1+y)/y\). Finite, e.g. 21 years at 5% and 26 years at 4%: distant payments have little PV weight.'
 
 - front: 'Effect of a higher yield on duration'
-  back: 'Higher yield ⇒ distant cash flows lose more PV ⇒ weights shift earlier ⇒ **lower** duration (for any bond with interim payments).'
+  back: 'Higher yield ⇒ distant cash flows lose more PV ⇒ weights shift earlier ⇒ **lower** duration (for any bond with interim payments; a zero keeps \(D = T\)). Derived from the definition of \(D\), not stated on the slides.'
 
 - front: 'Portfolio duration'
   back: |

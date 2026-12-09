@@ -154,17 +154,22 @@
   tags: [tradeoff, credit-rating, buffett]
 
 - id: cases-buffett-08
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     The 2016 FCF is \$19.20M. At a WACC of 10.708% and \(g = 0\), what is the present value (at the start of 2012) of
-    the terminal value set at the end of 2016, in \$ millions?
-  answer: 107.82
-  unit: '$M'
-  tol: '0.5%'
+    the terminal value set at the end of 2016?
+  choices:
+    - '$179.31M'
+    - '$119.37M'
+    - '$97.40M'
+    - '$107.82M'
+  answer: 3
   solution: |
     \(TV_{2016} = 19.20/0.10708 = 179.31\) (with \(g = 0\), \(FCF_{2017} = FCF_{2016}\)). Discounted 5 years:
     \(179.31/1.10708^5 = 179.31/1.6630 = 107.82\). That is 58% of the total value of \$186.3M.
+    \$179.31M forgets to discount. \$119.37M discounts only 4 years (counting 2012 as \(t = 0\)). \$97.40M discounts
+    6 years (as if the TV sat at the end of 2017, where its first cash flow arrives).
   tags: [terminal-value, buffett]
 
 - id: cases-buffett-09

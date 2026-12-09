@@ -142,7 +142,7 @@ The golden rule: **the discount rate must have the same period as the cash flows
 APR vs EAR has appeared in the True/False block of **both** past midterms: the e-bike loan "15% APR compounded
 monthly vs 16% EAR" (Spring 2025 Q1d; the monthly loan's EAR is 16.08%, so it is **not** cheaper) and the CD
 question above (Spring 2026 Q1c). Those items were masked "material not yet covered" in the posted versions, but in
-Fall 2026 APR/EAR is taught in L1 (s.66) and used in PSet 1. Expect it. A one-line computation of the EAR is the
+Fall 2026 L1 s.66 asks for the mortgage's EAR, and PSet 1 quotes its loans as APRs compounded monthly. Be ready for it. A one-line computation of the EAR is the
 whole justification.
 :::
 
