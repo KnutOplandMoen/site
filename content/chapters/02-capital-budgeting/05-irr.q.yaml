@@ -37,20 +37,25 @@
   tags: [irr, perpetuity]
 
 - id: capital-budgeting-irr-04
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
-    Find the IRR of a project with cash flows \(-1{,}000\) today, \(+600\) in year 1 and \(+700\) in year 2.
-    Answer in percent, to two decimals.
-  answer: 18.88
-  unit: '%'
-  tol: 0.03
+    A project has cash flows \(-1{,}000\) today, \(+600\) in year 1 and \(+700\) in year 2. Without a financial
+    calculator, bracket its IRR: between which two rates does it lie? (Compute the NPV at a few of the rates below.)
+  choices:
+    - 'Between 15% and 16%'
+    - 'Between 16% and 17%'
+    - 'Between 17% and 18%'
+    - 'Between 18% and 19%'
+  answer: 3
   solution: |
-    With \(x = 1/(1+\IRR)\): \(700x^2 + 600x - 1{,}000 = 0\).
-    \[ x = \frac{-600 + \sqrt{600^2 + 4 \times 700 \times 1{,}000}}{2 \times 700} = \frac{-600 + 1{,}777.6}{1{,}400} = 0.84117 \]
-    \[ \IRR = 1/0.84117 - 1 = 18.88\%. \]
-    Check: \(-1{,}000 + 600/1.1888 + 700/1.1888^2 = -1{,}000 + 504.7 + 495.3 \approx 0\). ✓
-  tags: [irr]
+    The project is conventional (one outflow, then inflows), so its NPV falls as the rate rises and crosses zero once.
+    Find where the sign changes:
+    \[ \NPV(18\%) = -1{,}000 + \frac{600}{1.18} + \frac{700}{1.18^2} = -1{,}000 + 508.47 + 502.73 = +11.20 \]
+    \[ \NPV(19\%) = -1{,}000 + \frac{600}{1.19} + \frac{700}{1.19^2} = -1{,}000 + 504.20 + 494.32 = -1.48 \]
+    The NPV is still positive at 15%, 16% and 17% (51.0, 37.5, 24.2), so the IRR lies between **18% and 19%** (it is
+    18.88%). For a decision you rarely need more: any cost of capital below 18% gives a positive NPV.
+  tags: [irr, bracketing]
 
 - id: capital-budgeting-irr-05
   type: tf
@@ -76,9 +81,10 @@
     **"The deal's IRR is 15%, which exceeds 10%, so you should accept it."**
   answer: false
   solution: |
-    False. The cash flows are \(+1{,}000, -1{,}150\): you receive first and pay later, like **borrowing** at 15%.
-    \(\NPV = 1{,}000 - 1{,}150/1.1 = -45.5 < 0\). For borrowing-type cash flows a *high* IRR is bad, and the rule
-    reverses (accept only if IRR < r). The NPV rule needs no such adjustment.
+    False. Compute the NPV: \(\NPV = 1{,}000 - 1{,}150/1.1 = -45.5 < 0\), so decline. The cash flows \(+1{,}000, -1{,}150\)
+    are like **borrowing** at 15% when your money costs only 10%. "IRR > r, so accept" assumes the usual pattern of
+    an outflow first and inflows later (L3 s.30); here the pattern is reversed, and the IRR comparison misleads. The
+    safe habit is the lecture's: when the cash flows are not "outflow first, then inflows", just compute the NPV.
   source: 'Related to L3 s.32 (Project 2)'
   tags: [irr]
 
@@ -299,14 +305,16 @@
     years. The deal's IRR is 13.07%. Your cost of capital is 10%. Should you accept?
   choices:
     - Yes, because the IRR (13.07%) exceeds the cost of capital
-    - No, because the NPV at 10% is about −$4.1M; for cash flows that start with an inflow, a high IRR is bad
+    - No, because the NPV at 10% is about −$4.1M
     - Yes, because the cash inflow comes first
     - It cannot be decided, because the IRR rule does not apply
   answer: 1
   solution: |
     \[ \NPV = 100 - \frac{60}{1.1} - \frac{60}{1.1^2} = 100 - 54.55 - 49.59 = -4.13. \]
-    This is borrowing at 13.07% when your money costs only 10%, so decline. For borrowing-type cash flows, accept only
-    if IRR < r. "It cannot be decided" is wrong because the NPV rule always decides.
+    The NPV is negative, so decline: this is in effect borrowing at 13.07% when your money costs only 10%. The IRR rule
+    "accept if IRR > r" was built for an outflow followed by inflows (L3 s.30); with an inflow first it points the
+    wrong way, which is why you should simply compute the NPV. "It cannot be decided" is wrong because the NPV rule
+    always decides.
   tags: [irr]
 
 - id: capital-budgeting-irr-17

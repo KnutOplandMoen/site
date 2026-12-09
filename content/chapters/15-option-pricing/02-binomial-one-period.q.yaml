@@ -129,10 +129,10 @@
     What does \(b = -11.36\) mean?
   choices:
     - 'Sell 11.36 shares of Intel'
-    - 'Borrow $11.36 at the risk-free rate today and repay $12.50 next period'
     - 'Lend $11.36 at the risk-free rate today'
     - 'The call is worth $11.36 less than the stock'
-  answer: 1
+    - 'Borrow $11.36 at the risk-free rate today and repay $12.50 next period'
+  answer: 3
   solution: |
     \(b\) is the number of \$1 bonds. A negative number means you are short bonds, i.e. you borrow \$11.36 today and repay
     \(11.36 \times 1.1 = \$12.50\) in either state. Lending would be \(b > 0\) (as for a put).

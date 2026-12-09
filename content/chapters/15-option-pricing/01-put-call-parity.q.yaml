@@ -92,11 +92,11 @@
     Using put-call parity, which combination replicates one share of a non-dividend-paying stock (all options
     European, same strike \(K\) and maturity \(T\))?
   choices:
-    - 'Long call, short put, and lend \(K/(1+r)^T\)'
     - 'Long call, long put, and lend \(K/(1+r)^T\)'
     - 'Long put, short call, and borrow \(K/(1+r)^T\)'
+    - 'Long call, short put, and lend \(K/(1+r)^T\)'
     - 'Long call, short put, and borrow \(K/(1+r)^T\)'
-  answer: 0
+  answer: 2
   solution: |
     Rearranging \(C + K/(1+r)^T = P + S\): \(S = C - P + K/(1+r)^T\). Long call minus put pays \(S_T - K\) in every
     state; adding a bond that pays \(K\) gives \(S_T\). Borrowing instead of lending would leave you with \(S_T - 2K\);

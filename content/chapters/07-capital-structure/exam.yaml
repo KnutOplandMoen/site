@@ -301,6 +301,23 @@ questions:
         solution: |
           \(0.2 \times 4\% \times 0.79 + 0.8 \times 11.44\% = 0.63\% + 9.15\% = 9.78\%\).
           Check: \(r_A = 4\% + 1.19 \times 5\% = 9.95\%\), and \(9.95\% - 0.21 \times 4\% \times 0.2 = 9.78\%\) ✓.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          Helios's treasurer asks what the subsidiary's WACC would be at \(D/V = 50\%\) instead. At that leverage the
+          subsidiary's debt would be risky, with a beta of 0.3, and lenders would require the corresponding CAPM return.
+          What would the WACC be? (%)
+        answer: 9.37
+        unit: '%'
+        tol: 0.03
+        solution: |
+          Cost of debt (CAPM): \(r_D = 4\% + 0.3 \times 5\% = 5.5\%\).
+          Relever with the debt beta, \(D/E = 1\): \(\beta_E = 1.19 + 1 \times (1.19 - 0.3) = 2.08\), so
+          \(r_E = 4\% + 2.08 \times 5\% = 14.4\%\).
+          \[ r_{WACC} = 0.5 \times 5.5\% \times 0.79 + 0.5 \times 14.4\% = 2.17\% + 7.20\% = 9.37\% \]
+          Check: \(9.95\% - 0.21 \times 5.5\% \times 0.5 = 9.37\%\) ✓. Ignoring the debt beta (\(\beta_E = 2.38\),
+          \(r_D = 4\%\)) would give 9.53%, and keeping \(r_D = 4\%\) with the right \(\beta_E\) would give 8.78%.
       - type: mcq
         points: 4
         difficulty: 2

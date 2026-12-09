@@ -294,6 +294,18 @@
       solution: |
         \(100 / 89 - 1 = 12.36\%\), against a risk-free rate of \(100/95.24 - 1 = 5.0\%\). The spread
         compensates lenders for the default put they have written.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        Suppose this corporate bond is the firm's only debt and the firm's assets are worth \$110 today. What is the
+        firm's equity worth today? Answer in dollars.
+      answer: 21
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Debt and equity together are claims on the whole firm: at \(T\), \(\min(V_T, 100) + \max(V_T - 100, 0) = V_T\)
+        in every state, so today \(D + E = V\). Hence \(E = 110 - 89 = \$21\). Equity is the call on the assets with
+        strike 100, and it is worth the assets minus the (risky) debt, \(V - (\text{safe bond} - \text{put})\).
   source: 'Like L18 s.5 (synthetic corporate debt)'
   tags: [risky-debt, replication]
 

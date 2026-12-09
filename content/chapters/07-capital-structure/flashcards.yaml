@@ -133,3 +133,12 @@
   back: |
     Wrong. Equity betas mix business risk with each firm's leverage. Unlever first, average the asset betas, then relever at
     your own target.
+- front: 'Share price when a debt-financed buyback is announced'
+  back: |
+    \(P = V_L/N_0\) with \(N_0\) the shares before the buyback. Without taxes (MM) the price does not move. With taxes it
+    jumps by \(PV(\text{ITS})/N_0\) at the announcement, and the buyback is done at that new price, so sellers and holders
+    share the gain equally.
+- front: 'Equity volatility and leverage (safe debt)'
+  back: |
+    \(\sigma_E = \frac{A}{E}\sigma_A = \frac{\sigma_A}{1 - D/V}\). Going from 40% to 80% debt multiplies \(\sigma_E\) by 3
+    (1.67× to 5× \(\sigma_A\)), not by 2.

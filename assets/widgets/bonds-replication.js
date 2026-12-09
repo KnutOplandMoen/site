@@ -84,16 +84,19 @@ W.register('bonds-replication', (el, W) => {
     // table (on narrow screens drop the "zeros held" column: it always equals the cash flow)
     const fmt = (v, d = 4) => v.toFixed(d);
     const R = 'style="text-align:right"';
-    let h = `<table${narrow ? ' style="font-size:0.82rem"' : ''}><thead><tr><th>t</th>` +
-      (narrow ? `<th ${R}>Cash flow = zeros held</th>` : `<th ${R}>Cash flow</th>`) +
-      `<th ${R}>Spot r<sub>t</sub></th><th ${R}>ZCB price P<sub>t</sub></th>` +
-      (narrow ? '' : `<th ${R}>Zeros held ($1 face)</th>`) +
-      `<th ${R}>PV = CF × P<sub>t</sub></th></tr></thead><tbody>`;
+    const NR = narrow ? 'style="text-align:right;padding-left:4px;padding-right:4px"' : R;
+    let h = `<table${narrow ? ' style="font-size:0.78rem"' : ''}><thead><tr><th>t</th>` +
+      (narrow
+        ? `<th ${NR}>CF</th><th ${NR}>r<sub>t</sub></th><th ${NR}>P<sub>t</sub></th><th ${NR}>PV</th>`
+        : `<th ${R}>Cash flow</th><th ${R}>Spot r<sub>t</sub></th><th ${R}>ZCB price P<sub>t</sub></th>` +
+          `<th ${R}>Zeros held ($1 face)</th><th ${R}>PV = CF × P<sub>t</sub></th>`) +
+      `</tr></thead><tbody>`;
     for (const x of rows) {
-      h += `<tr><td>${x.t}</td><td ${R}>${W.num(x.cf, 2)}</td><td ${R}>${W.pct(x.r, narrow ? 2 : 3)}</td>` +
-        `<td ${R}>${fmt(x.P)}</td>` + (narrow ? '' : `<td ${R}>${W.num(x.cf, 2)}</td>`) + `<td ${R}>${W.num(x.pv, 3)}</td></tr>`;
+      h += `<tr><td>${x.t}</td><td ${NR}>${W.num(x.cf, 2)}</td><td ${NR}>${W.pct(x.r, narrow ? 2 : 3)}</td>` +
+        `<td ${NR}>${fmt(x.P)}</td>` + (narrow ? '' : `<td ${R}>${W.num(x.cf, 2)}</td>`) + `<td ${NR}>${W.num(x.pv, narrow ? 2 : 3)}</td></tr>`;
     }
-    h += `<tr><td colspan="${narrow ? 4 : 5}"><b>Price = cost of the replicating zeros</b></td><td ${R}><b>${W.num(price, 3)}</b></td></tr></tbody></table>`;
+    h += `<tr><td colspan="${narrow ? 4 : 5}"><b>${narrow ? 'Price = cost of zeros' : 'Price of the bond = cost of the replicating zeros'}</b></td><td ${NR}><b>${W.num(price, narrow ? 2 : 3)}</b></td></tr></tbody></table>`;
+    if (narrow) h += `<p style="font-size:0.78rem;margin:6px 8px">CF = cash flow = number of $1-face zeros held; r<sub>t</sub> = spot rate; P<sub>t</sub> = zero price; PV = CF × P<sub>t</sub>.</p>`;
     tblWrap.innerHTML = h;
 
     const status = Math.abs(price - F) < 0.005 ? 'at par' : price > F ? 'premium (above par)' : 'discount (below par)';

@@ -23,6 +23,7 @@
 | \(FCF^L = (1-\tau)\text{EBITDA} + \tau(\text{Dep} + \text{Int}) - \text{CapEx} - \Delta WC = FCF + \tau\,\text{Int}\) | Cash flow to all investors of a levered firm. |
 | \(V_L = V_U + PV(\text{ITS})\) | MM 1963 with corporate taxes. |
 | Constant \(D/V\): discount ITS at \(r_A\); perpetuity \(PV = \tau r_D D / r_A\) | Tax shields carry asset risk. (Fixed debt: at \(r_D\), APV, not in this course.) |
+| Recap price: \(P = V_L/N_0\) at the announcement; shares bought \(= D/P\) | No taxes: \(P\) unchanged. With taxes: \(P\) rises by \(PV(\text{ITS})/N_0\) before the buyback, which then happens at the new price. |
 
 ### WACC
 | Formula | Meaning |

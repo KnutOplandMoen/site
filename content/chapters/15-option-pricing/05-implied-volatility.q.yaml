@@ -97,11 +97,11 @@
   prompt: |
     Overnight, the VIX jumps from 15 to 40. What does this tell you?
   choices:
-    - 'Prices of one-month S&P 500 options have risen sharply: the market now expects much higher volatility over the next month.'
     - 'The S&P 500 was 40% more volatile than usual over the past month.'
     - 'The market expects the S&P 500 to fall by 40% over the next month.'
+    - 'Prices of one-month S&P 500 options have risen sharply: the market now expects much higher volatility over the next month.'
     - 'S&P 500 options have become cheaper, because the index is now riskier.'
-  answer: 0
+  answer: 2
   solution: |
     The VIX is the implied volatility of one-month S&P 500 options. A jump means option prices have risen so much that
     only a much higher volatility (40% per year instead of 15%) makes Black-Scholes match them: a forward-looking
