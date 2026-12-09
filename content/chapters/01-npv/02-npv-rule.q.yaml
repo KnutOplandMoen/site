@@ -474,3 +474,26 @@
     worth less. (The sum of discount factors is the annuity factor of [Annuities](/ch/npv/annuities/).)
   source: 'L1 s.30 discussion prompt (variant)'
   tags: [npv, ai-example, policy]
+- id: npv-npv-rule-23
+  type: mcq
+  difficulty: 2
+  prompt: |
+    L1 s.33 lists two assumptions behind the NPV calculations so far: (1) cash flows, amount and timing, are known with
+    certainty; (2) the discount rate is known and constant. How does the course relax them?
+  choices:
+    - 'Uncertain cash flows: add a risk premium to the risk-free rate (later measured with the CAPM). Rates that differ by horizon: the term structure of interest rates (bonds unit).'
+    - 'Uncertain cash flows: discount at the risk-free rate, because diversification removes all risk. Rates that differ by horizon: use the average of the rates.'
+    - 'Uncertain cash flows: use the highest possible cash flow. Rates that differ by horizon: use the longest-term rate for every cash flow.'
+    - 'Neither is relaxed: NPV is valid only for certain cash flows at a constant rate.'
+  answer: 0
+  solution: |
+    The lecture tackles the first assumption right away (L1 s.34–35): the discount rate for an uncertain cash flow is
+    the risk-free rate plus a risk premium, starting from the average return on assets of similar risk; how to
+    measure the premium (beta, CAPM) comes in Part C. The second is "back in a few weeks": in the bonds unit, rates
+    differ by horizon (spot rates, the term structure), and each cash flow is discounted at the rate for its date.
+    - Discounting risky cash flows at the risk-free rate overvalues them. Diversification removes only the
+      firm-specific part of risk, and the remaining risk still earns a premium.
+    - Using the highest cash flow or one long-term rate for every date has no basis in the course.
+    - NPV still applies; only its inputs change.
+  source: 'L1 s.33–35'
+  tags: [npv, assumptions]

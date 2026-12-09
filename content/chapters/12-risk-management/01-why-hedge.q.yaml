@@ -297,14 +297,14 @@
         \(= 0.15 \times (20 - 12)\), the probability times the lost NPV of rebuilding.
     - type: numeric
       difficulty: 3
-      prompt: 'What is the **maximum premium** shareholders should be willing to pay for this policy?'
+      prompt: 'What is the **maximum premium** shareholders should be willing to pay for this policy? (Extension; solve with the state table.)'
       answer: 3
       unit: '$M'
       tol: 0.01
       solution: |
         With a premium \(P\), the insured value is \(20 - P\) in both states. Buy if \(20 - P \ge 17\), so
         \(P \le \$3.0\text{M}\). That is the fair premium ($1.8M) plus the expected deadweight cost avoided ($1.2M).
-  source: 'Variant of L16 s.12'
+  source: 'Variant of L16 s.12; last part derived (not on the slides): extension of the fire example, solved with the state table'
   tags: [underinvestment, value-of-hedging]
 
 - id: risk-management-why-hedge-16
@@ -354,7 +354,8 @@
   prompt: |
     Lecture plant: worth $15M, rebuild cost $10M, fire probability 10%. After a fire the firm **can** raise $10M, but
     new investors demand a stake worth **$13M** in exchange for their $10M (costly external finance). Fair insurance
-    (payout $10M, premium $1M) is available. What is the value created by buying it? Answer in $ millions.
+    (payout $10M, premium $1M) is available. What is the value created by buying it? Answer in $ millions. (Extension of
+    the lecture's example; solve with the state table.)
   answer: 0.3
   unit: '$M'
   tol: 0.005
@@ -364,7 +365,7 @@
     \[ \E[V_\text{unhedged}] = 0.9 \times 15 + 0.1 \times 2 = \$13.7\text{M} \]
     With insurance: $14M in both states. Value of insuring \(= 14 - 13.7 = \$0.3\text{M} = 10\% \times \$3\text{M}\) of
     deadweight financing cost.
-  source: 'Extension of L16 s.12 ("very costly, or even outright impossible")'
+  source: 'Derived (not on the slides): extension of L16 s.12 ("very costly, or even outright impossible"); state table'
   tags: [costly-finance, value-of-hedging]
 
 - id: risk-management-why-hedge-18
@@ -373,6 +374,7 @@
   prompt: |
     Same as the previous question, but new investors will now provide the $10M only in exchange for the **entire**
     rebuilt plant (a stake worth $15M). What is the value created by buying the fair insurance? Answer in $ millions.
+    (Extension; solve with the state table.)
   answer: 0.5
   unit: '$M'
   tol: 0.005
@@ -384,7 +386,7 @@
     The deadweight cost is \(\min(\text{financing cost}, \text{NPV of rebuild}) = \min(5, 5) = \$5\text{M}\). Investors
     cannot be promised more than the whole firm, so harsher terms simply mean funding is unavailable (the lecture's
     case). Beyond that point, the value of insurance stays at \(10\% \times \$5\text{M} = \$0.5\text{M}\).
-  source: 'Extension of L16 s.12'
+  source: 'Derived (not on the slides): extension of L16 s.12; state table'
   tags: [costly-finance, value-of-hedging]
 
 - id: risk-management-why-hedge-19
@@ -408,8 +410,9 @@
   prompt: |
     **Financial distress.** Next year a firm's assets will be worth $200M with probability 60% or $90M with probability
     40%. The firm owes $120M of debt due next year. If assets are worth less than the debt, the firm defaults and
-    incurs **$25M** of deadweight distress costs (legal fees, lost customers, fire sales). A fairly priced hedge would
-    lock in the expected asset value at no cost. Ignore discounting. Answers in $ millions, for the **whole firm**
+    incurs **$25M** of deadweight distress costs (legal fees, lost customers, fire sales). A zero-NPV hedge (like
+    fairly priced insurance, it only moves value across states) would make next year's asset value certain without
+    changing its expected value. Ignore discounting. Answers in $ millions, for the **whole firm**
     (debt + equity).
   parts:
     - type: numeric

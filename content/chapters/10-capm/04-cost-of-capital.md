@@ -58,7 +58,7 @@ Check with MM II: \(8.88\% + 0.667 \times (8.88\% - 3\%) = 12.8\%\). ✓
 
 **WACC:**
 \[ r_{WACC} = \frac{E}{V}\,r_E + \frac{D}{V}\,r_D\,(1-\tau) = 0.6 \times 12.8\% + 0.4 \times 3\% \times 0.7 = 7.68\% + 0.84\% = 8.52\%. \]
-Without taxes the WACC would be \(0.6 \times 12.8\% + 0.4 \times 3\% = 8.88\% = r_A\): leverage alone does not change the cost of capital (MM). The drop to 8.52% is entirely the **interest tax shield**.
+Without taxes the WACC would be \(0.6 \times 12.8\% + 0.4 \times 3\% = 8.88\% = r_A\): leverage alone does not change the cost of capital (MM). The drop to 8.52% is entirely the **interest tax shield**. (Derived, not on the slides: with \(\beta_D = 0\) and the course's no-tax relevering, this always works out to \(r_{WACC} = r_A - \tau\,r_D\,D/V\); here \(8.88\% - 0.3 \times 3\% \times 0.4 = 8.52\%\).)
 :::
 ::::
 

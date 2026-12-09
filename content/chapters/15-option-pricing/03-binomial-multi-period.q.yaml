@@ -384,7 +384,7 @@
     True. In the Intel example delta goes from 0.68 to 0.83 (up) or 0 (down). The hedger of a short call therefore
     trades *with* the market: buy high, sell low. Aggregated across many hedgers (e.g. "portfolio insurance" in 1987),
     this can amplify price moves.
-  source: 'L18 s.36, s.52'
+  source: 'L18 s.36, s.53'
   tags: [delta-hedging, dynamic]
 
 - id: option-pricing-binomial-multi-period-20

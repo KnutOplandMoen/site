@@ -67,7 +67,7 @@ questions:
           True. For a conventional project, IRR > 14% implies IRR > 9%, i.e. NPV at 9% > 0: every project the policy
           accepts has a positive NPV. But projects with IRRs between 9% and 14% have positive NPVs and are rejected, so the
           policy loses value (L3 s.45: hurdle rates far above the cost of capital). The guarantee relies on the
-          conventional pattern; with several sign changes the IRR rule can fail in either direction.
+          conventional pattern (L3 s.30); when outflows come later too, the IRR rule can fail in either direction.
       - type: tf
         points: 5
         difficulty: 3
@@ -76,8 +76,9 @@ questions:
           **"With a cost of capital of 5%, both IRRs exceed the cost of capital, so the project should be accepted."**
         answer: false
         solution: |
-          False. With two sign changes there are two IRRs, and the IRR rule fails. The NPV is positive only for rates
-          between 10% and 20%. At 5%: \(-100 + 230/1.05 - 132/1.05^2 = -100 + 219.05 - 119.73 = -0.68 < 0\), so reject.
+          False. The cash flows are not "outflow first, then inflows" (L3 s.30): a large outflow comes at the end, so
+          there are two IRRs and the IRR rule fails, as in the lecture's mine example (L3 s.33). The NPV is positive only
+          for rates between 10% and 20%. At 5%: \(-100 + 230/1.05 - 132/1.05^2 = -100 + 219.05 - 119.73 = -0.68 < 0\), so reject.
 
   - id: capital-budgeting-exam-02
     type: group

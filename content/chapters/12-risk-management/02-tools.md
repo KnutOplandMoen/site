@@ -48,12 +48,15 @@ L16 s.17 splits the toolbox in two.
 | Idea | Arrange the firm's assets and operations to **reduce exposure to undesirable risks** | Take an offsetting position with **derivative securities** |
 | Examples | FX risk: **match revenues and costs** (Toyota builds cars for the US market in Indiana). Supply-chain risk: **vertically integrate** (Bridgestone buys an Indonesian rubber producer) | **Lock** or **insure** commodity prices, stock prices, exchange rates, interest rates… |
 | Strength named on the slide | (none listed) | **Highly customizable**: can be designed to fit a specific need |
-| Practical pros *(intuition)* | Works even where no derivative market exists; removes the exposure at its source | Quick to put on and take off |
-| Practical cons *(intuition)* | Slow, costly and hard to reverse (you can't move a factory every quarter); may sacrifice efficiency | Needs a market or a counterparty for the underlying; contracts expire and must be rolled |
+The rows are the lecture's (L16 s.17).
 
-The first three rows are the lecture's (L16 s.17). The "practical" rows are standard intuition, not slide content, but
-they fit the survey evidence below (L16 s.22): firms use derivatives more than operational tools only for FX, where
-liquid contracts exist, and rely on operations where no good contract exists.
+::: note Beyond the course: practical pros and cons
+Standard intuition, not slide content and not needed for any question. Operational hedges work even where no derivative
+market exists and remove the exposure at its source, but they are slow, costly and hard to reverse (you can't move a
+factory every quarter) and may sacrifice efficiency. Financial hedges are quick to put on and take off, but need a
+market or a counterparty for the underlying, and contracts expire and must be rolled. This fits the survey evidence
+below (L16 s.22): firms use derivatives more than operational tools only for FX, where liquid contracts exist.
+:::
 
 ### Operational hedging: removing the exposure at the source
 
@@ -192,8 +195,8 @@ exactly, and nothing about it requires a traded "snow asset."
 ::: definition Event contract (L16 s.19–20)
 An **event contract** is "a derivative contract whose payoff depends on a specified event or occurrence." In the US they
 are regulated by the **CFTC** (the derivatives regulator). Platforms such as Kalshi list contracts on sports results
-("Packers vs. Rams": Rams 56%, Packers 44%) or political and economic events ("Will a US–Cuba trade deal be announced
-before Jan 1, 2027?": 8.9%).
+("Packers vs. Rams": Rams 56%, Packers 44%) or political and economic events (a US–Cuba trade-deal contract at
+8.9%).
 :::
 
 How to read those percentages (intuition; the slides only show the screenshots): a typical event contract pays
@@ -318,7 +321,7 @@ because "we don't get paid to make bets" has it backwards, because the open expo
 - **Operational** tools change the business (match revenues and costs, vertically integrate). **Financial** tools use
   **derivatives** that **lock** (forwards/futures: no upside) or **insure** (options: premium, keep upside).
 - A **derivative** derives its value from an underlying, which can be anything, including weather and events
-  (**event contracts**, CFTC-regulated; price ≈ probability for a $1 payoff).
+  (**event contracts**, CFTC-regulated; intuition, not on the slides: price ≈ probability for a $1 payoff).
 - **Notional** = value of the underlying referenced; it hugely overstates the contract's market value (OTC notional >
   world GDP; interest-rate derivatives are the largest).
 - Firms use operational tools more than derivatives for every risk except FX. Either way, a fairly priced tool creates

@@ -132,7 +132,7 @@ Payments: \(A_A = 18{,}000 \times (0.08/12)/(1 - (1 + 0.08/12)^{-36}) = \$564.05
 Choosing A instead of B means paying **$2,000 less today** and **$63.91 more per month** for 36 months. The deals are
 equal when the PV of the extra payments equals $2,000:
 \[ 2{,}000 = 63.91 \times \frac{1}{m}\left(1 - (1+m)^{-36}\right). \]
-Trial and error gives \(m = 0.778\%\) per month, an APR of 9.34% (EAR 9.75%). If your discount rate is **above**
+Trial and error gives \(m = 0.778\%\) per month, an APR of 9.34%. If your discount rate is **above**
 9.34%, the extra payments are worth less than $2,000 to you, so **A** (paying later) is better. Below it, **B** is better.
 :::
 ::::
@@ -150,8 +150,8 @@ Trial and error gives \(m = 0.778\%\) per month, an APR of 9.34% (EAR 9.75%). If
 ::: exam
 Mortgages and loans were PSet problems (Robert's $950,000 loan at 4% APR: payment $4,535.45; the car-dealer
 breakeven). On exams they appear as annuity set-ups: solve for a payment, find a balance as the PV of the remaining
-payments, or a T/F such as "after 15 of 30 years, half the loan has been repaid" (false). APR → monthly rate and APR
-→ EAR are must-know conversions.
+payments, or a T/F such as "after 15 of 30 years, half the loan has been repaid" (false). APR → monthly rate
+(APR/12) is the must-know conversion; the mortgage's EAR (L1 s.66) is a lower-priority extra.
 :::
 
 ::: recap

@@ -142,7 +142,7 @@ A large-cap fund's five-year regression of monthly excess returns on the S&P 500
 
 ### Jensen: the first test (L13–14 s.52)
 
-The very first published use of this yardstick was Michael Jensen's study of **115 open-end (actively managed) U.S. mutual funds** over 1945–1964. He ran the regression above for every fund and plotted the estimated intercepts. The histogram is centred almost exactly on **zero**: most alphas fall between about −3% and +3% a year, and only a handful are large. The finding:
+The very first published use of this yardstick was Michael Jensen's study of **115 open-end (actively managed) U.S. mutual funds** over 1945–1964. He ran the regression above for every fund and plotted the estimated intercepts. The histogram is centred near **zero**, with the tallest bar just above zero; the alphas range from roughly −9% to +7% a year. The finding:
 
 - **Alpha is close to zero for most funds, even before fees.** The returns Jensen used were *gross* of management expenses.
 - **After fees, the average alpha is about −1.1% a year** (lecture annotation). The typical investor in an active fund would have done better in a passive portfolio with the same beta.

@@ -25,15 +25,16 @@ the two is one of the most common and most expensive mistakes in finance, and th
 
 Real wealth is nominal wealth divided by the price level: \(\tilde W_t = W_t/\text{CPI}_t\). Then (L6 s.38):
 
-::: formula The Fisher relation
+::: formula Real and nominal returns (L6 s.38; textbooks call this the Fisher relation)
 \[ 1 + r_{real} = \frac{\tilde W_{t+1}}{\tilde W_t} = \frac{1 + r_{nominal}}{1 + i}, \qquad r_{real} \approx r_{nominal} - i \quad (\text{for small rates}) \]
 - \(r_{nominal}\): growth rate of dollars; \(i\): inflation rate; \(r_{real}\): growth rate of purchasing power.
 - The approximation drops the cross term \(r_{real} \times i\). Use the exact formula whenever the numbers allow.
 :::
 
 Whopper check: \(1.05/1.10 - 1 = -4.55\%\). The nominal return is +5% but the real return is −4.5% (the slide rounds this
-to "decreased by 5%"). Real returns on assets are computed the same way. L4 s.25 shows S&P 500 returns with the
-realized CPI inflation subtracted.
+to "decreased by 5%"). L4 s.25 shows real S&P 500 returns computed with the **approximation**: nominal return
+minus realized CPI inflation. That is fine for a chart of typical years; on an exam, use the exact formula unless the
+problem says otherwise.
 
 <div data-q="npv-real-nominal-01"></div>
 
@@ -48,7 +49,11 @@ Growth rates combine the same way. McDonald's earnings growth of 4% is described
 
 ## The consistency rule
 
-::: definition Discounting consistently
+The course gives the relation between real and nominal returns (L6 s.38) and asks you to deflate and re-inflate
+targets (Spring 2026 Q2). The rule below is **derived** from that relation; the slides do not state it as a rule, but
+it follows in one line (shown after the box), and it is how you value real cash flows.
+
+::: definition Discounting consistently (derived from L6 s.38, not on the slides)
 **Discount nominal cash flows at nominal rates. Discount real cash flows at real rates.** Done consistently, both give
 the **same** present value. Mixing them (real cash flows at a nominal rate, or nominal cash flows at a real rate) is
 wrong.
@@ -113,7 +118,8 @@ They are covered in [Inflation risk](/ch/bond-risk/inflation-risk/).
 ::: pitfall Common mistakes
 - **Mixing real and nominal.** Check every input: cash flows, growth rate and discount rate must all be nominal or all real.
 - **"Zero inflation means no time value."** False. The real rate is usually positive, so $100 later is still worth less
-  than $100 now. A Spring 2025 T/F asked exactly this (answer: false, it depends on the discount rate).
+  than $100 now. A Spring 2025 T/F asked exactly this (answer: false, it depends on the discount rate; the posted
+  copy stamps "material not covered" over the inflation clause, but the point is core NPV).
 - **Using \(r_{nom} - i\) when rates are large.** At 60% nominal and 50% inflation, the real rate is 6.67%, not 10%.
 - **Inflating or deflating by the wrong number of years.** An amount at \(t = 30\) needs \((1+i)^{30}\).
 :::

@@ -70,83 +70,57 @@
   tags: [convertible]
 
 - id: startups-convertibles-covenants-05
-  type: group
+  type: mcq
   difficulty: 2
   prompt: |
-    **A simple preference payoff.** A VC invests **$6M** in convertible preferred that converts into **30%** of the common shares. The preferred has a **1× non-participating** liquidation preference. The founders own the remaining 70% as common stock, and the firm has no debt. The company is later sold.
-  parts:
-    - type: numeric
-      difficulty: 1
-      prompt: 'If the company is sold for $12M, how much does the VC receive (in $ millions)?'
-      answer: 6
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        Preference: min(12, 6) = 6. Convert: 0.3 × 12 = 3.6. The VC takes the larger, **$6M**, and does not convert.
-    - type: numeric
-      difficulty: 1
-      prompt: 'In that $12M sale, how much do the founders (common) receive, in $ millions?'
-      answer: 6
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        12 − 6 = **$6M**. With plain common stock for the VC they would have received 0.7 × 12 = $8.4M. The $2.4M
-        difference is the value of the VC's downside protection in this outcome.
-    - type: numeric
-      difficulty: 2
-      prompt: 'If the company is sold for $40M, how much does the VC receive (in $ millions)?'
-      answer: 12
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        Preference: 6. Convert: 0.3 × 40 = 12. The VC **converts** and receives **$12M**. The founders get $28M, exactly
-        70%, as if the VC held plain common stock.
-    - type: numeric
-      difficulty: 2
-      prompt: 'Above what sale value (in $ millions) does the VC prefer to convert?'
-      answer: 20
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        Convert when \(0.3\,V > 6\), i.e. \(V > 6/0.3 = \$20\text{M}\). Below $20M the preferred behaves like a $6M
-        debt claim. Above $20M it behaves like 30% of the common.
-  source: 'Original illustration of the 1× non-participating preference (L7 s.54)'
+    A VC invests **$6M** in convertible preferred that converts into **30%** of the common shares. The preferred has a
+    **1× non-participating** liquidation preference, and the firm has no debt. The company is sold for **$12M**. Using
+    the definition of "non-participating" (Strava term sheet, footnote 1), what does the VC receive?
+  choices:
+    - '$6M: its preference, because that beats converting'
+    - '$3.6M: its 30% as-converted share'
+    - '$7.8M: its $6M preference plus 30% of the remaining $6M'
+    - '$12M: preferred is senior, so it takes the whole sale price'
+  answer: 0
+  solution: |
+    Non-participating means the holder takes **either** the preference **or** conversion, "but not benefit from
+    both". The preference is $6M; converting gives 0.3 × 12 = $3.6M. It takes the larger, **$6M**, and the founders get
+    the other $6M. $3.6M is what plain common would get. $7.8M takes both (that would be a *participating*
+    preference). $12M forgets that the preference is capped at 1× the investment.
+  source: 'Direct application of the definition (L7 s.54; Strava term sheet footnote 1)'
   tags: [liquidation-preference]
 
 - id: startups-convertibles-covenants-06
   type: group
   difficulty: 2
   prompt: |
-    **Cumulative dividends.** A VC holds **$5M** of Series A convertible preferred with an **8% cumulative** annual dividend. Cash is tight, and the board pays **no dividends for 3 years**. Assume unpaid dividends accrue at simple interest (no compounding) and are added to the VC's liquidation preference, which is otherwise 1× the investment.
+    **Cumulative dividends.** A VC holds **$5M** of Series A convertible preferred with an **8% cumulative** annual
+    dividend. Cash is tight, and the board pays **no dividends for 3 years**. The firm then has a successful IPO and
+    the preferred converts into common stock.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'How much in unpaid dividends (in $ millions) has accumulated after 3 years?'
-      answer: 1.2
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        \(8\% \times 5 = \$0.4\text{M}\) per year, so \(3 \times 0.4 = \$1.2\text{M}\).
-    - type: numeric
-      difficulty: 1
-      prompt: 'What is the VC''s total liquidation preference now (in $ millions)?'
-      answer: 6.2
-      unit: '$M'
-      tol: 0.01
-      solution: |
-        \(5 + 1.2 = \$6.2\text{M}\). "Dividends accumulate, added to equity ownership at conversion ('liquidation
-        preference')" (L7 s.46).
-    - type: numeric
-      difficulty: 2
-      prompt: 'If the company is now sold for $5M, how much do the common shareholders (founders) receive, in $ millions?'
+      prompt: 'According to the lecture (L7 s.46), what happens to the three years of unpaid dividends?'
+      choices:
+        - 'They accumulate and are added to the VC''s equity ownership at conversion'
+        - 'They are lost, because the board never declared them'
+        - 'They must be paid in cash before the IPO, or the firm is in default'
+        - 'They are converted into a bank loan from the VC to the firm'
       answer: 0
-      unit: '$M'
-      tol: 0.01
       solution: |
-        The VC's preference ($6.2M) exceeds the sale value, so the VC takes the entire $5M and common receives **$0**.
-        This is the "entrepreneur bears a large fraction of the residual risk" point from L7 s.48. If the dividend had
-        been **non-cumulative**, the missed dividends would have been lost and the preference would have stayed at $5M.
-  source: 'Original; L7 s.46–48'
+        L7 s.46: "Dividends accumulate, added to equity ownership at conversion". The VC is not paid in cash while
+        the firm is cash-poor, but it does not lose the dividends either: they raise its stake when it converts.
+        "Lost" describes a **non-cumulative** dividend. Missing a preferred dividend is not a default (that is a
+        feature of debt), and nothing turns into a loan.
+    - type: tf
+      difficulty: 2
+      prompt: '**True or false?** "Cumulative dividends help the entrepreneur, because no cash has to be paid out while the start-up''s cash flows are low."'
+      answer: true
+      solution: |
+        **True.** L7 s.48 lists "no required repayment up front, when cash flows are low (dividends accumulate)" among
+        the entrepreneur's advantages. The cost shows up later: the accumulated dividends are added to the VC's
+        equity ownership at conversion, so the founders' share of a successful firm is smaller.
+  source: 'L7 s.46, s.48'
   tags: [convertible, dividends]
 
 - id: startups-convertibles-covenants-07
@@ -345,19 +319,27 @@
   tags: [convertible]
 
 - id: startups-convertibles-covenants-19
-  type: tf
+  type: numeric
   difficulty: 3
   prompt: |
-    **True or false?** "Holding the investment and the as-converted percentage fixed, a **participating** liquidation preference gives the VC at least as much as a **non-participating** one at every sale value, so founders should, all else equal, prefer non-participating terms."
-  answer: true
+    **What is a preferred dividend worth until conversion?** A VC buys **$8M** of convertible preferred with a **6%
+    non-cumulative** dividend on the amount invested. The VC expects the board to declare **no dividend in year 1**
+    and to pay the dividend in **years 2, 3, 4 and 5**. At the end of year 5 the firm goes public and the preferred
+    converts into common, so the dividend stops (the year-5 dividend is still paid). Using a **25%** discount rate,
+    what is the dividend stream worth today? Answer in $ millions, three decimals.
+  answer: 0.907
+  unit: '$M'
+  tol: 0.005
   solution: |
-    **True.** Participating preferred gets its 1× back **and** a pro-rata share of the remainder, while
-    non-participating must *choose* between the two. For any sale value, preference + share of the remainder ≥ the larger
-    of the two. Example from the lesson: at a $20M sale with $4M for 40%, participating gives $10.4M vs $8M. The extra
-    comes out of the founders' common. Term sheets therefore often cap participation (Strava's caps the total at 2×
-    in a deemed liquidation).
-  source: 'L7 s.54; Strava term sheet (qualitative)'
-  tags: [liquidation-preference]
+    Dividend: \(0.06 \times 8 = \$0.48\text{M}\) a year. Years 2–5 are a 4-year annuity that starts one year late.
+    Value it at \(t = 1\) with the annuity formula, then discount one year:
+    \[ PV_1 = \frac{0.48}{0.25}\left[1 - \frac{1}{1.25^4}\right] = 1.92 \times 0.5904 = 1.1336 \]
+    \[ PV_0 = \frac{1.1336}{1.25} = \$0.907\text{M} \]
+    Compare with the perpetuity upper bound \(0.48/0.25 = \$1.92\text{M}\): a skipped year (lost, because the dividend
+    is non-cumulative) and conversion after year 5 cut the value by more than half. This is the "perpetuity or
+    annuity?" choice in Strava case question 3.
+  source: 'Original; Case 2 Strava Q3 method (perpetuity vs annuity); annuity formula from chapter 1'
+  tags: [dividends, strava, annuity]
 
 - id: startups-convertibles-covenants-20
   type: group
@@ -391,8 +373,8 @@
         Because the dividend is **non-cumulative**, the skipped years 1–3 are lost forever. The perpetuity starting in
         year 4 is worth \(0.3/0.2 = 1.5\) at \(t = 3\), so today
         \[ PV = \frac{1.5}{1.20^3} = \frac{1.5}{1.728} = \$0.868\text{M} \]
-        If the dividend were cumulative, the missed $0.9M would be owed to the VC (added to its preference) and would
-        not simply disappear.
+        If the dividend were cumulative, the missed $0.9M would not simply disappear: it would accumulate and be added
+        to the VC's equity ownership at conversion (L7 s.46).
     - type: tf
       difficulty: 2
       prompt: '**True or false?** "For a non-cumulative dividend that is paid only if declared, the $1.5M perpetuity value in part b is an upper bound on what the dividend is worth."'
@@ -475,20 +457,44 @@
   tags: [covenants]
 
 - id: startups-convertibles-covenants-25
-  type: numeric
+  type: open
   difficulty: 3
   prompt: |
-    A firm has a **$3M bank loan**. A VC holds **$5M** of 1× non-participating convertible preferred that converts into **25%** of the common. The founders hold the other 75%. The firm is sold, and the bank is repaid first. Above what **sale price** (in $ millions) does the VC convert?
-  answer: 23
-  unit: '$M'
-  tol: 0.01
+    The lecture's generic convertible preferred has a **cumulative** dividend (L7 s.46), but both the Y Combinator
+    sample term sheet and Strava's Series A use a **non-cumulative** dividend (6% and 4%). In 3–5 sentences: (i) which
+    version do the founders prefer, and why; (ii) how does the choice affect what the preferred is worth relative to
+    the same stake in common stock (Strava case question 3)?
   solution: |
-    After repaying the bank, \(V - 3\) is left for preferred and common. The VC converts when its as-converted share
-    beats its preference: \(0.25\,(V - 3) > 5 \iff V - 3 > 20 \iff V > \$23\text{M}\).
-    The common mistake is $20M, which forgets that debt ranks ahead of preferred. At a $15M sale, for example, the VC
-    takes its $5M preference out of the $12M left, and the founders get $7M.
-  source: 'Original illustration; L7 s.47 (seniority), s.54'
-  tags: [liquidation-preference]
+    Credit for:
+    - **Founders prefer non-cumulative.** A skipped non-cumulative dividend is lost for good, while a cumulative one
+      accumulates and is added to the VC's equity ownership at conversion (L7 s.46), diluting the founders in the
+      good state. Neither version forces cash out while cash flows are low.
+    - **Value.** Any dividend makes the preferred worth more than the same as-converted stake in common: common gets
+      no such payment. A cumulative dividend is worth more to the VC than a non-cumulative one, because unpaid amounts
+      are not lost.
+    - **Strava Q3.** For a non-cumulative dividend paid only if declared, valuing it as a perpetuity
+      (183,800/0.16 ≈ $1.15M) is an **upper bound**; an annuity until conversion, or skipped years, gives less.
+  source: 'L7 s.46, s.54; Case 2 Strava Q3'
+  tags: [dividends, convertible, strava]
+
+- id: startups-convertibles-covenants-27
+  type: mcq
+  difficulty: 1
+  prompt: |
+    The Y Combinator sample term sheet (L7 s.54) mentions SAFEs and convertible notes that early investors hold before
+    the priced round. What happens to them at the priced (Series A) round?
+  choices:
+    - 'They convert into a "shadow series" of the new preferred stock'
+    - 'They are repaid in cash out of the new round'
+    - 'They become ordinary common stock with no preferences'
+    - 'They are added to the employee option pool'
+  answer: 0
+  solution: |
+    On L7 s.54 the SAFEs and convertible notes **convert into a shadow series** of the preferred sold in the round,
+    so the early investors get preferred-like rights (on their own terms) rather than cash. They are not repaid in
+    cash, they do not become plain common, and they have nothing to do with the option pool.
+  source: 'L7 s.54'
+  tags: [convertible, safe]
 
 - id: startups-convertibles-covenants-26
   type: numeric

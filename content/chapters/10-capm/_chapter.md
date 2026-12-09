@@ -2,7 +2,7 @@
 title: 'Risk and Return I: The CAPM'
 short: 'CAPM'
 lectures: 'L13–14 (Session 13)'
-bmae: 'Ch. 8–9'
+bmae: 'Ch. 8'
 instructor: 'Prof. Taillard'
 summary: 'What expected return must investors earn on a risky asset, and therefore what discount rate should a manager use for a risky project? The CAPM answers: the risk-free rate plus beta times the market risk premium.'
 objectives:
@@ -30,7 +30,11 @@ The lecture uses real examples. A stock with 25% volatility and zero correlation
 - [Estimating beta](/ch/capm/estimating-beta/): the three inputs, the regression, the Apple and Zoom examples, systematic vs idiosyncratic variance, and how to read an estimated alpha.
 - [From CAPM to the cost of capital](/ch/capm/cost-of-capital/): all-equity cost of capital, pure-play betas, relevering, and the WACC (Problem Set 3-3, the Buffett case).
 
-**How it connects.** Beta as a statistic was defined in [covariance and beta](/ch/risk-statistics/covariance-beta/). The tangency portfolio and the CML come from [the tangency portfolio](/ch/portfolios/tangency/). The mechanics of levering and unlevering betas are in [levering beta](/ch/capital-structure/levering-beta/), and the WACC is in [the WACC](/ch/capital-structure/wacc/). This chapter applies them. The next chapter, [CAPM in the data](/ch/capm-evidence/), asks whether the CAPM actually holds: whether alphas are zero, what factor models add, and whether fund managers beat the market.
+**How it connects.** Beta as a statistic was defined in [covariance and beta](/ch/risk-statistics/covariance-beta/). The tangency portfolio and the CML come from [the tangency portfolio](/ch/portfolios/tangency/). The mechanics of levering and unlevering betas are in [levering beta](/ch/capital-structure/levering-beta/), and the WACC is in [the WACC](/ch/capital-structure/wacc/). This chapter applies them.
+
+**Notation.** This chapter and the next write the market as \(m\) (\(r_m\), \(\sigma_m\)); the slides use both \(m\) and \(M\), and chapters 7–9 write \(r_M\): same thing. Risk aversion is \(A\) in the L13–14 appendix and \(\gamma\) in [chapter 9](/ch/portfolios/efficient-frontier/). When a problem gives portfolio weights, check whether the weight is on the risky portfolio or on the risk-free asset.
+
+The next chapter, [CAPM in the data](/ch/capm-evidence/), asks whether the CAPM actually holds: whether alphas are zero, what factor models add, and whether fund managers beat the market.
 
 ::: exam What the final tends to ask
 The final is cumulative but weighted toward the second half, and the review session gives the CAPM several slides of its own. Expect: True/False items on why only systematic risk is priced and on CML vs SML; computing betas (from a covariance matrix, or from correlation × volatility ratio), portfolio betas and CAPM expected returns; a CAPM alpha and an idiosyncratic volatility (Problem Set 3-4); consistency checks with small tables (Problem Set 3-5); reading regression output; and the chain **beta → cost of equity → relevered beta → WACC** (Problem Set 3-3 Q6–8, the pure-play logic from the Buffett case).

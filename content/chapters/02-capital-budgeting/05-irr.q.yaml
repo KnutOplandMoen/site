@@ -249,7 +249,7 @@
   solution: |
     NPV changes sign between 6% and 7%, so the IRR (≈6.5%) lies between them. It is below the 9% cost of capital, which
     agrees with the negative NPV at 9% (−7.86). Bracketing is all you need for a decision: a positive IRR alone means
-    nothing without the hurdle, and a single sign change means a single IRR here.
+    nothing without the hurdle, and for a conventional project (outlay first, then inflows) there is only one IRR.
   source: 'LQ 2.2'
   tags: [irr]
 
@@ -411,12 +411,12 @@
     - type: tf
       difficulty: 3
       prompt: |
-        **"The incremental cash flows L − S change sign only once and have a positive NPV at 10%, so their IRR exceeds
-        10%. By the incremental-IRR test, the firm should take L."**
+        **"The incremental cash flows L − S are outlays followed only by inflows and have a positive NPV at 10%, so
+        their IRR exceeds 10%. By the incremental-IRR test, the firm should take L."**
       answer: true
       solution: |
-        True. The stream \((0, -110, -70, +40, +40, \dots)\) has outflows first, then inflows: one sign change, hence one
-        IRR, and NPV falls as the rate rises. Since the NPV at 10% is positive, that IRR is above 10% (it is about 19.8%).
+        True. The stream \((0, -110, -70, +40, +40, \dots)\) has outflows first, then only inflows: the conventional
+        pattern of L3 s.30, just starting at \(t=1\). So its NPV falls as the rate rises and crosses zero once. Since the NPV at 10% is positive, that IRR is above 10% (it is about 19.8%).
         So the extra commitment needed to switch from S to L earns more than the cost of capital: take L. This is the
         lecture's two-step fix (check S against the hurdle, then the increment), and it agrees with simply comparing NPVs,
         "why not just use NPV?"
@@ -436,8 +436,9 @@
     False. Same size and same life do not remove the **timing** problem. At 5%:
     \[ \NPV_A = -100 + \frac{120}{1.05} + \frac{10}{1.05^2} = 23.36, \qquad \NPV_B = -100 + \frac{140}{1.05^2} = 26.98. \]
     B is worth more. B's cash comes later, so its NPV is more sensitive to \(r\) and its IRR is lower, but at a low
-    cost of capital the larger total payoff wins. The two NPV profiles cross (at about 8.3%); to the left of the
-    crossing the rankings by NPV and IRR disagree. Compare NPVs.
+    cost of capital the larger total payoff wins. The two NPV profiles cross at the **incremental IRR**, the IRR of
+    B − A \((0, -120, +130)\), which is \(130/120 - 1 = 8.3\%\). Below it the rankings by NPV and IRR disagree. Compare
+    NPVs.
   tags: [irr, mutually-exclusive, timing]
 
 - id: capital-budgeting-irr-21
@@ -482,16 +483,17 @@
   difficulty: 3
   prompt: |
     Two mutually exclusive projects of the same risk: X costs $100M and pays $25M a year forever; Y costs $300M and pays
-    $60M a year forever (both starting next year). X has the higher IRR (25% vs 20%). Below what cost of capital does
-    **Y** have the higher NPV? Answer in percent.
+    $60M a year forever (both starting next year). X has the higher IRR (25% vs 20%). What is the **incremental IRR**,
+    the IRR of the incremental cash flows Y − X? (Below this cost of capital, Y has the higher NPV.) Answer in percent.
   answer: 17.5
   unit: '%'
   tol: 0.05
   solution: |
-    The NPVs are equal where the incremental project Y − X (cost 200, then 35 a year forever) has zero NPV, i.e. at the
-    IRR of the increment:
+    The increment Y − X costs 200 and pays 35 a year forever, a perpetuity, so its IRR is
     \[ -200 + \frac{35}{r} = 0 \;\Rightarrow\; r = \frac{35}{200} = 17.5\%. \]
-    Below 17.5% the extra $200M earns more than it costs, so Y has the higher NPV (at 10%: \(300\) vs \(150\)). Above
-    17.5% (but below 20%) X wins. The IRR ranking (X first) is right only for costs of capital above the crossover.
-  source: 'L3 s.34 (scale), incremental cash flows'
+    The incremental IRR is also the rate at which the two NPVs are equal: at 17.5%, \(-100 + 25/0.175 = 42.9 =
+    -300 + 60/0.175\). Below 17.5% the extra $200M earns more than it costs, so Y has the higher NPV (at 10%: \(300\)
+    vs \(150\)). Above 17.5% (but below 20%) X wins. The IRR ranking (X first) is right only when the cost of capital
+    is above the incremental IRR. This is the two-step check of L3 s.35 applied to the scale problem of L3 s.34.
+  source: 'L3 s.34–35, s.42 (incremental IRR)'
   tags: [irr, scale, incremental]

@@ -10,7 +10,7 @@
   solution: |
     Cumulative cash flow: −350 (yr 1), −200 (yr 2), −50 (yr 3), **+100 (yr 4)**. The first year in which the investment
     is recovered is year 4, so \(k = 4\).
-  source: 'L3 s.38'
+  source: 'L3 s.39'
   tags: [payback]
 
 - id: capital-budgeting-payback-pi-02

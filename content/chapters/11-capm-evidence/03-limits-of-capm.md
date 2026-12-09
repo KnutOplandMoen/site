@@ -52,7 +52,7 @@ The CAPM line on the slide implies a market risk premium of about 7% (it passes 
 - Low β: \(0.6 \times 7\% = 4.2\%\) predicted vs 7.1% realized ⇒ \(\alpha \approx +2.9\%\).
 - High β: \(1.6 \times 7\% = 11.2\%\) predicted vs 9.4% realized ⇒ \(\alpha \approx -1.8\%\).
 
-**(b)** Empirical slope \(= (9.4 - 7.1)/(1.6 - 0.6) = 2.3\%\) per unit of beta, about a third of the SML's 7%. A regression line through all ten portfolios has a slope of roughly 3.4% and an intercept of about 5%, where the CAPM predicts 7% and 0. **The empirical SML is too flat:** low-beta stocks earn more than the CAPM says, and high-beta stocks less.
+**(b)** Empirical slope \(= (9.4 - 7.1)/(1.6 - 0.6) = 2.3\%\) per unit of beta, about a third of the SML's 7%. The slide does not print the fitted line's numbers; reading the points off the chart, a line through all ten portfolios has an intercept of roughly 5–6% and a slope of roughly 2–3.5% (approximate, our own reading), where the CAPM predicts 0 and 7%. **The empirical SML is too flat:** low-beta stocks earn more than the CAPM says, and high-beta stocks less.
 :::
 ::::
 
@@ -150,8 +150,7 @@ The lecture ends Part A with a provocative question: "If you were a hedge fund m
 
 A manager might buy value and low-beta stocks (levered) and short growth and high-beta stocks. Whether this is a free lunch or fair compensation for some *other* risk is exactly the question of the [next section](/ch/capm-evidence/factor-models/). For now, the slide's bottom line: **"CAPM is a good starting point… but not the end of the story."**
 
-## Why it matters for managers
-
+::: note Beyond the course: why it might matter for managers
 The table below is our own reading of what the evidence *could* mean for corporate practice. It is interpretation, not slide content, and it is not tested.
 
 | Evidence | A possible implication for practice (interpretation) |
@@ -162,6 +161,7 @@ The table below is our own reading of what the evidence *could* mean for corpora
 | Buffett | Investors who can lever low-beta stocks have historically earned positive alpha. Most cannot borrow as cheaply. |
 
 Even so, as the [factor-models section](/ch/capm-evidence/factor-models/) shows, most CFOs still use the CAPM, often cross-checked with a multifactor model. Whether these patterns are risk or mispricing is not settled.
+:::
 
 ::: pitfall Common mistakes
 - **"Value stocks earn more because they are riskier in CAPM terms."** No. Growth stocks have the *higher* betas, so the value premium is a CAPM **failure**, not a CAPM prediction.

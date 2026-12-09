@@ -4,8 +4,9 @@
 |---|---|
 | \(C + \dfrac{K}{(1+r)^T} = P + S\) | call + bond paying \(K\) = put + stock; both pay \(\max(S_T, K)\) |
 | \(P = C + K/(1+r)^T - S\), \(C = P + S - K/(1+r)^T\) | price one option from the other |
-| \(C + Ke^{-rT} = P + S\) | same, with a continuously compounded rate (use next to Black-Scholes) |
+| \(C + Ke^{-rT} = P + S\) | *Black-Scholes setting (derived, not on the slides)*: the same parity when \(r\) is continuously compounded, PV(\(K\)) \(= Ke^{-rT}\) |
 | \(C - P = S - K/(1+r)^T\) | long call + short put = forward-like payoff \(S_T - K\); \(C = P \iff K = S(1+r)^T\) |
+| \(C \ge S - K/(1+r)^T\), \(P \ge K/(1+r)^T - S\) | *derived (not on the slides)*: parity with \(P \ge 0\) (resp. \(C \ge 0\)); a call below this floor is an arbitrage |
 
 Arbitrage if violated: buy the cheaper side, sell the dearer side; payoff at \(T\) nets to zero. Selling the bond = borrowing \(K/(1+r)^T\).
 
@@ -43,7 +44,7 @@ Hedge is dynamic and self-financing (up move: borrow \$11.36 more, buy 0.15 shar
 | \(x = \dfrac{\ln(S/K) + (r + \frac12\sigma^2)T}{\sigma\sqrt{T}}\) | (textbooks: \(d_1 = x\), \(d_2 = x - \sigma\sqrt{T}\)) |
 | \(N(x)\) | delta = shares in the replicating portfolio; \(S\,N(x)\) = \$ in stock |
 | \(Ke^{-rT}N(x - \sigma\sqrt{T})\) | \$ borrowed |
-| \(P = C + Ke^{-rT} - S\) | European put via parity |
+| \(P = C + Ke^{-rT} - S\) | European put via parity \(C + \text{PV}(K) = P + S\), with the Black-Scholes discount factor (derived) |
 
 Units: \(T\) in years (days/365), \(r\) continuously compounded, \(\sigma\) annual, all as decimals. \(N(\cdot)\) is given on the exam.
 Comparative statics (call): ↑\(S\), ↓\(K\), ↑\(T\), ↑\(\sigma\); also ↑\(r\) (not on the slides; Intel at \(r = 0\): \$12.50 vs \$13.64). Both calls and puts ↑ with \(\sigma\) (put in \(S\), \(K\), \(r\): beyond the slides).

@@ -322,7 +322,7 @@
   type: mcq
   difficulty: 2
   prompt: |
-    A regression of the ten beta-sorted portfolios' average **excess** returns on their betas has an intercept of about 5% and a slope of about 3.4% (1963–2024 data). The CAPM predicts…
+    Suppose a regression of ten beta-sorted portfolios' average **excess** returns on their betas has an intercept of about 5% and a slope of about 3.4% (illustrative numbers, roughly what the s.67 chart suggests). The CAPM predicts…
   choices:
     - 'intercept 0 and slope equal to the MRP (≈ 7%): the data show a line that is too high at low betas and too flat'
     - 'intercept equal to \(r_f\) and slope 0: the data match the CAPM'
@@ -378,7 +378,7 @@
   type: numeric
   difficulty: 3
   prompt: |
-    A regression of ten beta-sorted portfolios' average **excess** returns on their betas gives an intercept of 5% and a slope of 3.4% (as in the lecture's 1963–2024 data). The CAPM line in the same chart has intercept 0 and slope 7%.
+    A regression of ten beta-sorted portfolios' average **excess** returns on their betas gives an intercept of 5% and a slope of 3.4% (illustrative numbers, roughly what the s.67 chart suggests; the slide does not print them). The CAPM line in the same chart has intercept 0 and slope 7%.
     At what beta does the empirical line cross the CAPM line, i.e. where is the fitted CAPM alpha zero? Answer to two decimals.
   answer: 1.39
   tol: 0.01
@@ -413,7 +413,7 @@
     True or false: In a chart of average **excess** returns against beta, if a straight line fitted through the beta-sorted portfolios lies above the SML at the lowest betas and below it at the highest betas, then that fitted line must have a positive intercept.
   answer: true
   solution: |
-    **True.** In excess-return form the SML is \(\text{MRP} \times \beta\), through the origin. A fitted line \(a + b\beta\) that is above the SML at low betas and below it at high betas is flatter (\(b < \text{MRP}\)) and crosses the SML at some \(\beta^* > 0\) (all portfolio betas are positive). At the crossing, \(a + b\beta^* = \text{MRP}\,\beta^*\), so \(a = (\text{MRP} - b)\,\beta^* > 0\). That is why the empirical line in the 1963–2024 data has a sizable intercept (about 5%) where the CAPM predicts 0: zero-beta stocks appear to earn a risk premium.
+    **True.** In excess-return form the SML is \(\text{MRP} \times \beta\), through the origin. A fitted line \(a + b\beta\) that is above the SML at low betas and below it at high betas is flatter (\(b < \text{MRP}\)) and crosses the SML at some \(\beta^* > 0\) (all portfolio betas are positive). At the crossing, \(a + b\beta^* = \text{MRP}\,\beta^*\), so \(a = (\text{MRP} - b)\,\beta^* > 0\). That is why a line fitted to the s.67 chart has a sizable positive intercept (roughly 5%, read off the chart) where the CAPM predicts 0: zero-beta stocks appear to earn a risk premium.
   source: 'L13–14 s.66–67'
   tags: [flat-sml]
 

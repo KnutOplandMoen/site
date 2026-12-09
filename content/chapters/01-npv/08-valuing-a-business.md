@@ -107,9 +107,16 @@ changing only the long-run growth rate gives:
 | Enterprise value ($M) | 1,013.9 | 1,148.8 | 1,337.7 |
 
 One percentage point of perpetual growth moves the value by roughly 12–16%. The same sensitivity drove the McDonald's
-example (8% vs 9% gave a 20% gap). Sensible terminal assumptions: \(g\) no higher than long-run nominal growth of the
-economy, and a steady-state firm by year \(N\) (no more abnormal growth). The explicit period should run until the firm
-reaches that steady state.
+example (8% vs 9% gave a 20% gap). The course's recipe is simply to "assume a constant long-run growth rate \(g\) for
+cash flows beyond year \(N\)" (L8 s.10), with \(g < r\). In the Tesla mini-case the lecture takes the industry-average
+growth of 5% after 2031 (L4 s.38–40). The growth rate is therefore an input you are given or must justify from the
+case, and the table above shows why it deserves care.
+
+::: note Beyond the course: practitioners' rules of thumb
+Practitioners often add that \(g\) should not exceed the long-run nominal growth of the economy, and that the explicit
+forecast should run until the firm has reached a steady state. These guidelines are not on the slides and are not
+tested.
+:::
 
 ::: pitfall Common mistakes
 - **Using \(CF_N\) instead of \(CF_{N+1}\)** in the terminal value. Grow it one more year: \(CF_N(1+g)\).

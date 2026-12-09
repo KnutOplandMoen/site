@@ -72,8 +72,9 @@ she gains \(S_T - F_{0,T}\). She could sell it on the spot market straight away 
 short is obliged to hand over something worth \(S_T\) and receives \(F_{0,T}\) for it, so he gains
 \(F_{0,T} - S_T\). If he does not already own the asset he buys it at \(S_T\) and delivers it, with the same result.
 
-Many contracts are **cash-settled**: instead of exchanging the asset, the losing side pays the winner the
-difference \(|S_T - F_{0,T}|\). The payoff is identical. Settlement method changes logistics, not economics.
+*(Not on the slides, which only show physically settled contracts, L16 s.47.)* Many contracts are **cash-settled**:
+instead of exchanging the asset, the losing side pays the winner the difference \(|S_T - F_{0,T}|\). The payoff is
+identical. Settlement method changes logistics, not economics.
 
 ### The payoff diagram
 
@@ -183,7 +184,10 @@ one side's position becomes an **asset** (it is owed money at \(T\)) and the oth
   **long** bears the risk.
 - If \(S_T\) falls far below \(F_{0,T}\), the **long** owes a lot, and the **short** bears the risk.
 
-Warren Buffett made the same point about derivatives in Berkshire's 2002 letter (L16 s.45): unless they are
+The lecture pauses here for a tribute to Warren Buffett (L16 s.39–44): Berkshire Hathaway compounded at about 19.7% a
+year from 1965 to 2025, against about 10.5% for the S&P 500 with dividends, and in 1999 he publicly warned of the
+dot-com bubble. (Background, not exam material.) Buffett made the same point as above about derivatives in Berkshire's
+2002 letter (L16 s.45): unless they are
 collateralized or guaranteed, their value "depends on the creditworthiness of the counter-parties". He called
 them "financial weapons of mass destruction". Futures exchanges address this with a clearing house, daily
 settlement and margin ([Futures](../futures/)).

@@ -90,6 +90,9 @@ riskless profit.
 
 ### Case 1: the forward is too expensive → cash-and-carry
 
+("Cash-and-carry" is the standard name; the slides just say "buy low, sell high": sell the overpriced forward and
+buy the cheap synthetic forward, L16 s.31–34.)
+
 Lecture numbers (L16 s.31–32): \(S_0 = \$50\), \(r = 5\%\), \(T = 1\), so the fair price is
 \(50 \times 1.05 = \$52.50\). The market quotes \(F_{0,1} = \$54\).
 

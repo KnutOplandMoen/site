@@ -127,7 +127,7 @@
   answer: false
   solution: |
     **False.** Its standard error is 1.729, so an alpha of 0.990 is well within the noise: it is indistinguishable from zero. The other horizons even have negative point estimates. Later evidence for picks since 2001 (Hartley and Olson, 2018) finds an alpha of about **−2.4% a year** with beta ≈ 1. Following him is risk-adjusted **worse** than an index fund.
-  source: 'L13–14 s.59–60'
+  source: 'L13–14 s.58–59'
   tags: [cramer]
 
 - id: capm-evidence-no-free-lunch-08
@@ -226,7 +226,7 @@
         - 'Fees rise after hiring, which lowers gross returns.'
       answer: 1
       solution: |
-        Berk–Green: flows chase past returns, so the fund grows, and size makes alpha harder to earn (diseconomies of scale). Alpha is competed away until investors earn about zero. The numbers above are **gross** of fees, so rising fees cannot explain the drop in gross returns. Lazy managers and wrong benchmarks are not the lecture's argument.
+        Berk–Green: flows chase past returns, so the fund grows, and size makes alpha harder to earn (diseconomies of scale). So alpha tends to go away (s.63). The numbers above are **gross** of fees, so rising fees cannot explain the drop in gross returns. Lazy managers and wrong benchmarks are not the lecture's argument.
   source: 'L13–14 s.63'
   tags: [persistence, berk-green]
 
@@ -317,7 +317,7 @@
   tol: 0.02
   solution: |
     \(E[r] = r_f + \beta\,\text{MRP} + \alpha = 3\% + 6\% - 2.4\% = 6.6\%\), compared with 9% from simply holding the S&P 500 (same beta).
-  source: 'L13–14 s.60 (Hartley–Olson)'
+  source: 'L13–14 s.58–59 (Hartley–Olson)'
   tags: [cramer, alpha]
 
 - id: capm-evidence-no-free-lunch-20
@@ -376,7 +376,7 @@
       solution: |
         Relative to T-bills, the only extra expected return comes from the ETF: \(450 \times (-\alpha_{\text{picks}} - 0.95\%)\). SPY has zero alpha and the betas cancel.
         This is positive only if \(-\alpha_{\text{picks}} > 0.95\%\), i.e. \(\alpha_{\text{picks}} < -0.95\%\). The pundit has to be bad by more than the ETF's fee, and if his picks have zero alpha (as in the 2005–2009 regressions) the hedged trade loses the fee.
-  source: 'Extends L13–14 s.62 (inverse-Cramer ETF) with Hartley–Olson alpha (s.60)'
+  source: 'Extends L13–14 s.62 (inverse-Cramer ETF) with Hartley–Olson alpha (s.58–59)'
   tags: [portfolio-beta, alpha, cramer, fees]
 
 - id: capm-evidence-no-free-lunch-22

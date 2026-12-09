@@ -113,8 +113,7 @@ A VC fund is a **limited partnership** with two kinds of partners (L7 s.28–29)
 
 The sequence on L7 s.29 is: (1) LPs **commit** capital to the fund. (2) The GPs find an attractive start-up. (3) They
 **draw down** part of the committed capital, meaning they call it from the LPs only when they need it. (4) The fund
-buys a stake in the firm. Committed money stays with the LPs until it is drawn, so the LPs do not hold idle cash in
-the fund.
+buys a stake in the firm.
 
 ::: note Beyond the course
 A common industry convention is "2 and 20": an annual management fee of about 2% of committed capital plus 20% of
@@ -193,15 +192,16 @@ money. This is the pattern "most funded firms fail, with some spectacular winner
 The multiple of invested capital answers "how many times my money?" but not "how fast?". A fund that turns $1 into
 $2 in four years has done much better than one that takes twelve years to do the same. That is why VCs also look at
 the **IRR** (42% of the surveyed VCs, L7 s.57), the annual rate that accounts for when the cash goes in and comes out.
-Two features of the fund structure improve the LPs' return on a given multiple:
-
-- **Drawdowns.** Capital is called only when a deal needs it, so LPs do not hand over money that would sit idle.
-- **Early or partial exits.** Selling part of a stake at an IPO returns cash sooner, so the same multiple is earned
-  over a shorter period.
-
-You will not be asked to compute a multi-period fund IRR here. Know the direction of these effects.
+For a single payback, \(\text{IRR} = \text{Multiple}^{1/T} - 1\): 2× in 4 years is \(2^{1/4} - 1 = 18.9\%\) a year,
+2× in 12 years only \(2^{1/12} - 1 = 5.9\%\). This is just the IRR of chapter 2 applied to a fund.
 
 <div data-q="startups-vc-financing-22"></div>
+
+::: note Beyond the course: fund-structure effects on the LPs' return
+The lecture lists the drawdown sequence (L7 s.29) but does not link it to returns. Practitioners add that calling
+capital only when a deal needs it, and returning cash early through partial exits, raise the LPs' IRR for a given
+multiple, because less money sits idle and cash comes back sooner. Not tested.
+:::
 
 ## MIT and start-ups (context)
 

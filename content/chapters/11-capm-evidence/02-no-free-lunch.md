@@ -59,10 +59,14 @@ Results for July 2005 – February 2009 (standard errors in brackets):
 | [SE] | [0.046] | [0.035] | [0.028] | [0.023] | [0.020] |
 | \(R^2\) | 0.61 | 0.68 | 0.83 | 0.88 | 0.91 |
 
-**How to read it.** Every alpha is tiny compared with its standard error (for example, 0.104 vs. 3.882), so the alphas are **statistically indistinguishable from zero**. The betas are close to **1**, and at longer horizons the \(R^2\) approaches 0.9. A portfolio of Cramer's picks behaves like the market with some noise added, so "you might as well just buy the S&P 500!" Later evidence is worse. Hartley and Olson (2018), using his picks since 2001, find an alpha of about **−2.4% a year**, with beta still about 1.
+**How to read it.** Every alpha is tiny compared with its standard error (for example, 0.104 vs. 3.882), so the alphas are **statistically indistinguishable from zero**. The betas are close to **1**, and at longer horizons the \(R^2\) approaches 0.9. A portfolio of Cramer's picks behaves like the market with some noise added, so "you might as well just buy the S&P 500!" Later evidence is worse. Hartley and Olson (2018, L13–14 s.58–59), using his picks since 2001, find an alpha of about **−2.4% a year**, with beta still about 1.
 
 ::: note Reading a standard error
-The course does not require formal t-tests. All you need is to compare an estimate with its standard error, as the lecture does: an alpha of 0.990 with a standard error of 1.729 is smaller than its own uncertainty, so it is "indistinguishable from zero". A beta of 1.004 with a standard error of 0.023 is very precisely estimated and very close to 1. (Beyond the course: statisticians often use "more than about two standard errors from zero" as the cut-off for "significant".)
+The course does not require formal t-tests. All you need is to compare an estimate with its standard error, as the lecture does: an alpha of 0.990 with a standard error of 1.729 is smaller than its own uncertainty, so it is "indistinguishable from zero". A beta of 1.004 with a standard error of 0.023 is very precisely estimated and very close to 1.
+:::
+
+::: note Beyond the course
+Statisticians often use "more than about two standard errors from zero" as the cut-off for "significant". The course only compares an estimate with its standard error, and no question here needs the two-standard-error rule.
 :::
 
 <div data-q="capm-evidence-no-free-lunch-07"></div>

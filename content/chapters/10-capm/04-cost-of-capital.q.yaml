@@ -232,7 +232,7 @@
   type: numeric
   difficulty: 2
   prompt: |
-    Two pure-play newspaper companies: A.H. Belo has an equity beta of 1.49 and no debt. Gannett has an equity beta of 2.11 and a market debt-to-value ratio of 41%. Assuming \(\beta_D = 0\), what is the average asset beta of the two? (2 decimals)
+    Two pure-play newspaper companies: A.H. Belo has an equity beta of 1.49 and no debt. Gannett has an equity beta of 2.11 and a debt-to-value ratio of 41% (Exhibit 12: book debt plus market equity). Assuming \(\beta_D = 0\), what is the average asset beta of the two? (2 decimals)
   answer: 1.37
   tol: 0.005
   solution: |
@@ -496,7 +496,7 @@
     - A higher risk-free rate
   answer: [0, 3, 4]
   solution: |
-    Under these assumptions the WACC simplifies to
+    Under these assumptions the WACC simplifies to (derived, not on the slides; see the PSet 3-3 example in the lesson)
     \[ r_{WACC} = r_A - \tau\,r_f\,\frac{D}{V} = r_f\Big(1 - \tau\frac{D}{V}\Big) + \beta_A\,\text{MRP}. \]
     - A higher \(\beta_A\) or MRP raises \(r_A\) and the WACC.
     - A higher \(r_f\) raises it too, because \(1 - \tau D/V > 0\).

@@ -136,7 +136,7 @@ slowly lose purchasing power. More on this in [Real vs nominal](/ch/npv/real-nom
 :::
 ::::
 
-## Beyond the formulas: building streams from perpetuities
+## Building streams from perpetuities (PSet 1 bonus)
 
 Additivity (no arbitrage) means you can build many streams from perpetuities. The PSet 1 bonus problem is a nice
 example.

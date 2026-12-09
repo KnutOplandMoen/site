@@ -81,11 +81,17 @@ The "same" project goes from +57 to −34 once competitive response is included.
 
 <div data-q="capital-budgeting-in-practice-08"></div>
 
-### Capital rationing in one line
-
-With **independent** projects and **unlimited** capital, take every positive-NPV project. When capital is limited, the goal is still to **maximize total NPV**, now subject to the budget, which may mean passing on a positive-NPV project to fund a better *combination*. The course raises capital rationing only as a question to ask. You will not be asked for formal ranking techniques; listing the affordable combinations and comparing their total NPVs is all you need.
-
 <div data-q="capital-budgeting-in-practice-17"></div>
+
+### Capital rationing
+
+With **independent** projects and **unlimited** capital, take every positive-NPV project. The course raises capital rationing only as a question to ask (L3 s.46): is there a limit to the company's scale? If there is, the goal does not change: create as much value as possible, that is, the highest **total NPV** the firm can fund within its budget. That may mean passing up some positive-NPV projects.
+
+::: note Beyond the course: choosing the best set of projects
+How to find the best combination under a budget is not taught in the course and is not tested. For illustration: with a $10M budget and indivisible projects A (cost 6, NPV 3.0), B (cost 5, NPV 2.6) and C (cost 4, NPV 2.2), A + B is over budget, and A + C (NPV 5.2) beats B + C (NPV 4.8). Textbooks also rank projects by the profitability index in this setting; the course does not.
+:::
+
+<div data-q="capital-budgeting-in-practice-07"></div>
 
 ## From projects to whole firms: Tesla and Tottenham
 

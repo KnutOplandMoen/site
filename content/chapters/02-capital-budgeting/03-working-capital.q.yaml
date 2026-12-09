@@ -11,7 +11,7 @@
   solution: |
     \[ \text{WC} = \text{Inventory} + \text{AR} - \text{AP} = 420 + 310 - 260 = 470. \]
     Cash and short-term debt are financing items and are left out.
-  source: 'L2 s.35; L8 s.15'
+  source: 'L2 s.34; L8 s.15'
   tags: [working-capital]
 
 - id: capital-budgeting-working-capital-02
@@ -145,48 +145,52 @@
   type: group
   difficulty: 3
   prompt: |
-    A new service line runs for 4 years. Revenues ($k) are 200, 300, 300 and 150 in years 1–4. Working capital
-    must be in place **at the start of each year equal to 12% of that year's revenue** (so \(\text{WC}_0\) supports year 1).
-    It is fully released when the line closes at the end of year 4. The discount rate is 10%.
+    A new service line runs for 4 years. Revenues ($k) are 200, 300, 250 and 150 in years 1–4. Working capital equals
+    **12% of the same year's revenue** (\(\text{WC}_t = 0.12 \times \text{Revenue}_t\), the course's default, as for Tesla), and
+    none is needed before sales start (\(\text{WC}_0 = 0\)). All working capital is released when the line closes at the
+    end of year 4. The discount rate is 10%.
   parts:
     - type: numeric
       difficulty: 1
       prompt: 'What is the level of working capital at date 1, \(\text{WC}_1\)? Answer in $ thousands.'
-      answer: 36
+      answer: 24
       unit: '$k'
       tol: 0.05
       solution: |
-        \(\text{WC}_1\) supports year 2's revenue: \(0.12 \times 300 = 36\).
+        \(\text{WC}_1\) supports year 1's revenue: \(0.12 \times 200 = 24\).
     - type: numeric
       difficulty: 2
-      prompt: 'What is the working-capital cash flow at \(t=1\)? Answer in $ thousands (negative for an outflow).'
+      prompt: 'What is the working-capital cash flow at \(t=2\)? Answer in $ thousands (negative for an outflow).'
       answer: -12
       unit: '$k'
       tol: 0.05
       solution: |
-        \(\text{WC}_0 = 0.12 \times 200 = 24\), \(\text{WC}_1 = 36\), so \(\Delta \text{WC}_1 = +12\) and the cash flow is \(-12\).
+        \(\text{WC}_1 = 24\), \(\text{WC}_2 = 0.12 \times 300 = 36\), so \(\Delta \text{WC}_2 = +12\) and the cash flow is \(-12\).
     - type: numeric
       difficulty: 2
       prompt: 'What is the working-capital cash flow at \(t=4\)? Answer in $ thousands.'
-      answer: 18
+      answer: 30
       unit: '$k'
       tol: 0.05
       solution: |
-        \(\text{WC}_3 = 0.12 \times 150 = 18\) (supports year 4) and \(\text{WC}_4 = 0\) (the line closes). \(\Delta \text{WC}_4 = -18\), so
-        the cash flow is **+18**.
+        \(\text{WC}_3 = 0.12 \times 250 = 30\). When the line closes at the end of year 4, all working capital is released,
+        so the level falls from 30 to 0: \(\Delta \text{WC}_4 = -30\) and the cash flow is **+30**. (Using the year-4 level,
+        18, forgets that everything is recovered at the close.)
     - type: numeric
       difficulty: 3
       prompt: 'What is the PV of all working-capital cash flows? Answer in $ thousands.'
-      answer: -9.09
+      answer: -6.74
       unit: '$k'
       tol: 0.05
       solution: |
         | \(t\) | 0 | 1 | 2 | 3 | 4 |
         |---|---:|---:|---:|---:|---:|
-        | \(\text{WC}_t\) | 24 | 36 | 36 | 18 | 0 |
-        | \(-\Delta \text{WC}_t\) | −24 | −12 | 0 | +18 | +18 |
+        | \(\text{WC}_t\) | 0 | 24 | 36 | 30 | 0 (closed) |
+        | \(-\Delta \text{WC}_t\) | 0 | −24 | −12 | +6 | +30 |
 
-        \[ \text{PV} = -24 - \frac{12}{1.1} + 0 + \frac{18}{1.1^3} + \frac{18}{1.1^4} = -24 - 10.91 + 13.52 + 12.29 = -\$9.09\text{k}. \]
+        \[ \text{PV} = -\frac{24}{1.1} - \frac{12}{1.1^2} + \frac{6}{1.1^3} + \frac{30}{1.1^4} = -21.82 - 9.92 + 4.51 + 20.49 = -\$6.74\text{k}. \]
+        The flows sum to zero, but the build-up comes before the release, so working capital costs value.
+  source: 'WC as % of same-year revenue (L4 s.38 Tesla convention; L2 s.34–40)'
   tags: [working-capital]
 
 - id: capital-budgeting-working-capital-10
@@ -288,7 +292,7 @@
     \[ \text{WC} = \text{Inventory} + \text{AR} - \text{AP} = 1{,}500 + 6{,}000 - 5{,}000 = 2{,}500. \]
     $7,500k forgets to subtract the payables. $30,600k is total current assets minus total current liabilities, which
     is dominated by cash, a financing item. $12,500k is just the current liabilities.
-  source: 'L2 s.27, 35'
+  source: 'L2 s.27, 34'
   tags: [working-capital, accounting]
 
 - id: capital-budgeting-working-capital-16
@@ -324,48 +328,48 @@
     |---|---:|---:|---:|---:|
     | Revenue | 500 | 600 | 700 | 400 |
 
-    Operating costs (excluding depreciation) are **60% of revenue**. Working capital (stock in the machines) must be in
-    place **at the start of each year equal to 15% of that year's revenue**, so \(\text{WC}_0\) supports year 1. It is
-    fully released when the project ends at \(t=4\). The tax rate is **25%** and the discount rate **10%**. Answer in
-    $ thousands.
+    Operating costs (excluding depreciation) are **60% of revenue**. Working capital (stock in the machines) equals
+    **15% of the same year's revenue**, \(\text{WC}_t = 0.15 \times \text{Revenue}_t\), with \(\text{WC}_0 = 0\). All working
+    capital is released when the project ends at \(t=4\). The tax rate is **25%** and the discount rate **10%**. Answer
+    in $ thousands.
   parts:
     - type: numeric
       difficulty: 1
       prompt: 'What is the cash flow at \(t=0\)?'
-      answer: -475
+      answer: -400
       unit: '$k'
       tol: 0.5
       solution: |
-        CapEx 400 plus \(\text{WC}_0 = 0.15 \times 500 = 75\): \(CF_0 = -400 - 75 = -475\). The $30k study is sunk.
+        Only the CapEx: \(CF_0 = -400\). No working capital is needed before sales start (\(\text{WC}_0 = 0\)), and the
+        $30k study is sunk.
     - type: mcq
       difficulty: 2
       prompt: 'What is the working-capital cash flow at \(t=3\)?'
       choices:
-        - '−45: working capital changes by 45'
+        - '−15: working capital rises from 90 to 105'
+        - '+15: working capital changes by 15'
+        - '−105: the working capital held in year 3'
         - '+45: working capital falls from 105 to 60'
-        - '−105: the working capital in place during year 3'
-        - '+60: the year-4 working capital is released'
-      answer: 1
+      answer: 0
       solution: |
-        \(\text{WC}_2 = 0.15 \times 700 = 105\) (supports year 3) and \(\text{WC}_3 = 0.15 \times 400 = 60\) (supports year 4).
-        \(\Delta\text{WC}_3 = 60 - 105 = -45\), so the cash-flow effect is \(-\Delta\text{WC}_3 = +45\): sales are about to fall,
-        and cash is released. "−45" gets the sign wrong; "−105" uses a level instead of a change; the last 60 is released
-        only at \(t=4\).
+        \(\text{WC}_2 = 0.15 \times 600 = 90\) and \(\text{WC}_3 = 0.15 \times 700 = 105\). \(\Delta\text{WC}_3 = +15\), so the
+        cash-flow effect is \(-15\): growing sales trap more cash. "+15" gets the sign wrong; "−105" uses a level instead
+        of a change; "+45" uses year 4's sales for date 3, the lead convention, which this problem does not use.
     - type: numeric
       difficulty: 3
       prompt: 'What is the free cash flow in year 4?'
-      answer: 205
+      answer: 250
       unit: '$k'
       tol: 0.5
       solution: |
         EBITDA \(= 0.4 \times 400 = 160\); \((1-\tau)\text{EBITDA} = 120\). Tax shield \(= 0.25 \times 100 = 25\) (year 4 is
-        still within the 4-year tax life). The project ends, so \(\text{WC}_4 = 0\) and \(\Delta\text{WC}_4 = -60\): **+60**,
-        not taxed.
-        \(CF_4 = 120 + 25 + 60 = 205\).
+        still within the 4-year tax life). The project ends, so all working capital is released: the level falls from
+        \(\text{WC}_3 = 105\) to 0, a **+105** inflow, not taxed.
+        \(CF_4 = 120 + 25 + 105 = 250\).
     - type: numeric
       difficulty: 3
       prompt: 'What is the NPV of the project?'
-      answer: 177.87
+      answer: 183.98
       unit: '$k'
       tol: 0.3
       solution: |
@@ -375,28 +379,28 @@
         | \((1-\tau)\) EBITDA | | 150 | 180 | 210 | 120 |
         | \(+\tau\) Dep | | 25 | 25 | 25 | 25 |
         | − CapEx | −400 | | | | |
-        | WC level | 75 | 90 | 105 | 60 | 0 |
-        | \(-\Delta\)WC | −75 | −15 | −15 | +45 | +60 |
-        | **CF** | **−475** | **160** | **190** | **280** | **205** |
+        | WC level | 0 | 75 | 90 | 105 | 0 (closed) |
+        | \(-\Delta\)WC | 0 | −75 | −15 | −15 | +105 |
+        | **CF** | **−400** | **100** | **190** | **220** | **250** |
 
-        \[ \NPV = -475 + \frac{160}{1.1} + \frac{190}{1.1^2} + \frac{280}{1.1^3} + \frac{205}{1.1^4} = -475 + 145.45 + 157.02 + 210.37 + 140.02 = +\$177.87\text{k}. \]
+        \[ \NPV = -400 + \frac{100}{1.1} + \frac{190}{1.1^2} + \frac{220}{1.1^3} + \frac{250}{1.1^4} = -400 + 90.91 + 157.02 + 165.29 + 170.75 = +\$183.98\text{k}. \]
         Invest.
     - type: mcq
       difficulty: 3
       prompt: 'By how much does working capital reduce the NPV, compared with the same project needing no working capital?'
       choices:
         - 'By $0k: all of it is recovered by \(t=4\)'
-        - 'By $75k: the initial investment in working capital'
-        - 'By about $26.2k: the PV of the working-capital flows'
-        - 'By about $34.0k: \(75\) minus the PV of the final release, \(60/1.1^4\)'
+        - 'By $105k: the peak level of working capital'
+        - 'By about $20.1k: the PV of the working-capital flows'
+        - 'By about $3.3k: \(75\) minus the PV of the final release, \(105/1.1^4\)'
       answer: 2
       solution: |
-        The working-capital flows are −75, −15, −15, +45, +60. They sum to zero, but their PV is
-        \[ -75 - \frac{15}{1.1} - \frac{15}{1.21} + \frac{45}{1.331} + \frac{60}{1.4641} = -75 - 13.64 - 12.40 + 33.81 + 40.98 = -26.24. \]
-        Without working capital the NPV would be \(177.87 + 26.24 = 204.11\). "$0" ignores the time value of the cash
-        that sits in the machines; "$75k" ignores the recovery; "$34.0k" forgets the build-up in years 1–2 and the
-        partial release at \(t=3\).
-  source: 'Style of Midterm S26 Q3; WC as % of revenue (L2 s.34–40)'
+        The working-capital flows are 0, −75, −15, −15, +105. They sum to zero, but their PV is
+        \[ -\frac{75}{1.1} - \frac{15}{1.21} - \frac{15}{1.331} + \frac{105}{1.4641} = -68.18 - 12.40 - 11.27 + 71.72 = -20.13. \]
+        Without working capital the NPV would be \(183.98 + 20.13 = 204.11\). "$0" ignores the time value of the cash
+        that sits in the machines; "$105k" ignores the recovery; "$3.3k" forgets to discount the year-1 build-up and
+        ignores the extra build-up in years 2–3.
+  source: 'Style of Midterm S26 Q3; WC as % of same-year revenue (L2 s.34–40; L4 s.38)'
   tags: [working-capital, fcf-formula, project-npv]
 
 - id: capital-budgeting-working-capital-18

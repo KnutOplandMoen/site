@@ -532,6 +532,6 @@
     The excess-return regression is \(r_p - r_f = \alpha + \beta(r_m - r_f) + \varepsilon\). Rearranged: \(r_p = [\alpha + (1-\beta)\,r_f] + \beta\,r_m + \varepsilon\).
     So the raw-return intercept is \(a = \alpha + (1-\beta)r_f\), and the slope is the same beta:
     \[ \alpha = a - (1-\beta)\,r_f = 1.2\% - 0.2 \times 3\% = 0.6\%. \]
-    A low-beta fund gets a "free" \((1-\beta)\,r_f\) in the raw intercept just for holding part of its risk budget in safe assets. Only the excess-return intercept measures alpha, which is why the lecture's regressions use excess returns.
+    A low-beta fund gets a "free" \((1-\beta)\,r_f\) in the raw intercept just for holding part of its risk budget in safe assets. Only the excess-return intercept measures alpha. (With monthly data and a small \(r_f\) the difference is negligible, which is why the Apple slide in chapter 10 notes that raw and excess regressions give near-identical results; with a 3% annual \(r_f\) and \(\beta\) far from 1 it is not.)
   source: 'Regression form of L13–14 s.59'
   tags: [alpha, regression, pitfall]

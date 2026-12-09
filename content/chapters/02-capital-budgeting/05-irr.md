@@ -132,9 +132,13 @@ Project 1: \(-1{,}100, +1{,}000, +1{,}000, +1{,}000, -2{,}000\) (e.g. a mine wit
 ::: solution
 The NPV profile starts negative (at \(r=0\) the sum is −100), rises above zero, and falls back below. It crosses zero **twice**, at **7.2%** and **33.7%**. Which one is "the" IRR? Neither is meaningful. If the cost of capital is below 7.2% (say 5%), the NPV is **negative** (−22.2), even though both IRRs exceed 5%. Following the IRR rule would accept a value-destroying project. The NPV is positive only for discount rates between the two IRRs (e.g. +20.8 at 10%).
 
-Cash flows that change sign more than once are the warning sign: each change of sign allows another IRR.
+The warning sign is that the cash flows are **not** "outflow first, then only inflows", the condition of L3 s.30: here a large outflow comes at the end. The NPV profile is then no longer downward-sloping, and it can cross zero more than once.
 :::
 ::::
+
+::: note Beyond the course: counting sign changes
+Textbooks add a rule of thumb: a stream can have at most as many IRRs as it has changes of sign between outflows and inflows (Descartes' rule of signs). The slides do not state it and it is not tested; the course's test is simply whether the s.30 pattern holds, and if it does not, compute the NPV.
+:::
 
 ::: note Slide correction
 L3 s.33 gives Project 2's (\(-1{,}200, 1{,}400, 400, 300, -800\)) IRR as 27.5%. Recomputing gives **25.3%** (plus a meaningless negative root near −12.8%). At 10% its NPV is +82.3.
@@ -180,7 +184,7 @@ IRR picks Project 1, NPV picks Project 2. Project 1 earns a high rate but only f
 
 <div data-widget="capital-budgeting-npv-profile" data-title="NPV profiles and IRR: the lecture's examples"></div>
 
-Use the widget to see each shortcoming. In the *scale* and *horizon* examples, the two curves **cross**. To the left of the crossing (low \(r\)) the NPV ranking is the opposite of the IRR ranking, and at \(r = 10\%\) you are on the left. In the *multiple IRRs* example, slide \(r\) below 7.2% and watch Project 1's NPV turn negative while both its IRRs are "above the hurdle".
+Use the widget to see each shortcoming. In the *scale* and *horizon* examples, the two curves **cross**. To the left of the crossing (low \(r\)) the NPV ranking is the opposite of the IRR ranking, and at \(r = 10\%\) you are on the left. The rate at which the two NPVs are equal is the **incremental IRR**, the IRR of the incremental cash flows (2 − 1) that L3 s.35 and s.42 use: 60% in the scale example, about 15.6% in the horizon example. Whenever the cost of capital is below the incremental IRR (and the increment is an outlay followed by inflows), the bigger or longer project has the higher NPV. In the *multiple IRRs* example, slide \(r\) below 7.2% and watch Project 1's NPV turn negative while both its IRRs are "above the hurdle".
 
 ## The good use of IRR: a breakeven rate
 
@@ -193,7 +197,7 @@ When it is well defined, the IRR is the **breakeven discount rate**: the highest
 
 ::: pitfall IRR mistakes to avoid
 - Choosing between **mutually exclusive** projects by the higher IRR (scale and horizon problems). Compare NPVs, or use the IRR of the *incremental* cash flows.
-- Applying "accept if IRR > r" to cash flows that **change sign more than once** (multiple IRRs) or that start with an **inflow** (borrowing-type). In both cases compute the NPV instead.
+- Applying "accept if IRR > r" to cash flows with **outflows after the inflows** (possible multiple IRRs) or that start with an **inflow** (borrowing-type). In both cases compute the NPV instead.
 - Assuming an IRR always exists.
 - Forgetting that the IRR needs a **benchmark**: an IRR of 12% means nothing until you compare it with the cost of capital.
 :::
@@ -208,6 +212,6 @@ When it is well defined, the IRR is the **breakeven discount rate**: the highest
 - IRR: the rate at which NPV = 0. Rule: accept if IRR > hurdle.
 - It agrees with NPV for a single, conventional project (outflow first, then inflows) with a constant discount rate.
 - Four shortcomings: may not exist; may have several values; ignores scale; ignores horizon. With mutually exclusive projects, **compare NPVs** (or the IRR of incremental flows).
-- When the cash flows are not "outflow first, then inflows" (several sign changes, or an inflow first), do not use the IRR rule: compute the NPV.
+- When the cash flows are not "outflow first, then inflows" (later outflows, or an inflow first), do not use the IRR rule: compute the NPV.
 - Good use: IRR as a **breakeven** discount rate. The gap between IRR and r measures how sensitive the decision is to r.
 :::

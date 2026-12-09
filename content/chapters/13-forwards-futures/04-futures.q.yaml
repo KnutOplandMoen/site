@@ -44,7 +44,8 @@
     True. Each day the long receives (or pays) the change in the futures price. The changes telescope:
     \((F_1 - F_0) + (F_2 - F_1) + \dots + (F_T - F_{T-1}) = F_T - F_0\), and at expiry \(F_T = S_T\). Marking to
     market changes the **timing** of payments, not their total.
-  tags: [marking-to-market]
+  source: 'L16 s.46 ("settled daily"); derived, see the illustration in the lesson'
+  tags: [marking-to-market, illustration]
 
 - id: forwards-futures-futures-04
   type: mcq
@@ -86,16 +87,19 @@
   type: numeric
   difficulty: 2
   prompt: |
-    *(Marking-to-market mechanics, illustration.)* A trader goes long one futures contract on 1,000 barrels at $62.40.
-    The settlement prices on the next three days (the last is the expiry date) are $63.10, $62.20 and $64.00. What is
-    the **total** of the long's daily cash flows over the three days, in $?
+    Oil trades at $60.00 a barrel today and the one-year interest rate is 4% (annual compounding). Ignore storage costs
+    and convenience yield, and price the futures as the course does, with the forward formula. A trader goes long one
+    one-year futures contract on 1,000 barrels at that futures price and holds it to expiry, when oil trades at $64.00.
+    What is her total gain on the futures position, in $? (Ignore interest on the daily settlements.)
   answer: 1600
   unit: '$'
   tol: 1
   solution: |
-    Daily flows: \(+700\), \(-900\), \(+1{,}800\), total \(+\$1{,}600\). Shortcut:
-    \((64.00 - 62.40) \times 1{,}000 = \$1{,}600\), the same as a forward opened at $62.40 (ignoring interest).
-  tags: [marking-to-market, illustration]
+    Futures price: \(F_{0,1} = S_0(1+r) = 60 \times 1.04 = \$62.40\) (L16 s.29; same formula for futures, s.46).
+    At expiry the futures price equals the spot price, so the long gains \((64.00 - 62.40) \times 1{,}000 = \$1{,}600\),
+    exactly the payoff of a forward at $62.40. Daily settlement changes only *when* the money is paid, not the total.
+  source: 'L16 s.29, s.46'
+  tags: [futures-pricing, payoff]
 
 - id: forwards-futures-futures-08
   type: tf
@@ -323,15 +327,14 @@
       difficulty: 3
       prompt: |
         The producer has very little spare cash. Explain why it might prefer an OTC forward with its bank to the
-        futures hedge, even though the forward carries counterparty risk. What could go wrong with the futures hedge
-        if gold keeps rising and the producer cannot meet its margin calls?
+        futures hedge, even though the forward carries counterparty risk.
       solution: |
         Model answer:
         - **Futures:** no counterparty risk (clearing house, margin, daily settlement), but a price rise forces the
           short hedger to pay cash **now**, while the offsetting gain on its physical gold arrives only when the gold
           is sold next year. The hedge is economically sound but creates a liquidity need.
-        - If the producer cannot top up its margin account, the position is **closed out**. It then loses the hedge
-          (and has already paid the interim losses) exactly when prices are most volatile, and is left unhedged.
+        - (Extra, standard mechanics not on the slides: if the producer cannot top up its margin account, the position
+          is closed out and the producer is left unhedged. The core point is the cash drain itself.)
         - **Forward:** settles once, at maturity, when the producer has the gold to deliver. No interim cash flows,
           so no liquidity strain. The cost is **counterparty risk** (here small for the producer while gold rises,
           because it is the producer that owes money) and lower liquidity and flexibility to exit.
@@ -494,8 +497,9 @@
     False. For a non-dividend index there is no convenience yield: holding the index basket gives no benefit that a
     futures holder misses, so \(F_{0,T} = S_0 e^{rT} > S_0\) when \(r > 0\). A futures price below \(S_0\) is too cheap:
     buy the futures, short-sell the basket and lend the proceeds, and you earn \(S_0e^{rT} - F^{mkt} > 0\) riskless.
-    Oil curves can be backwardated because holding physical oil is valuable when supply is tight (convenience yield),
-    and owners of oil will not lend it out cheaply for the reverse trade (L16 s.48).
+    Oil curves can be backwardated because holding physical oil is valuable when supply is tight: the convenience
+    yield (L16 s.48, optional s.59). (Beyond the slides: owners of oil will not lend it out cheaply for the reverse
+    trade.)
   source: 'L16 s.48 vs s.29'
   tags: [futures-curve, convenience-yield, arbitrage]
 

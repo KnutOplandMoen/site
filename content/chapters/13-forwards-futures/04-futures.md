@@ -1,7 +1,7 @@
 ---
 title: 'Futures Contracts and the Futures Curve'
 summary: 'Futures are standardized, exchange-traded forwards guaranteed by a clearing house, with gains and losses settled daily against margin. The futures curve shows what you can lock in today for each maturity. It is not a forecast.'
-slides: 'L16 s.45–48, 59'
+slides: 'L16 s.46–48, 59'
 minutes: 15
 ---
 
@@ -46,21 +46,23 @@ counterparty risk. A firm that wants a liquid, low-risk, standard contract uses 
 
 ## How the clearing house removes counterparty risk
 
-When two traders agree on a futures trade, the clearing house steps in between them. It becomes the **seller to
-every buyer and the buyer to every seller**, so neither trader cares about the other's creditworthiness. The
-clearing house protects itself with two tools:
+The slide's three words are **guaranteed** by the clearing house, **settled daily** (marked to market), and **margin**
+required as collateral to cover losses (L16 s.46). The clearing house stands between the two traders, so neither
+cares about the other's creditworthiness. It protects itself with two tools:
 
 1. **Margin:** each side deposits collateral in a margin account when it opens the position.
 2. **Marking to market:** every day the contract is revalued at that day's **settlement (futures) price**. The
-   day's loser pays the day's winner through their margin accounts. If an account runs low, its owner must top it
-   up (a **margin call**) or the position is closed.
+   day's loser pays the day's winner through their margin accounts.
+
+*(Standard mechanics, not on the slides: the clearing house is "the seller to every buyer and the buyer to every
+seller", and if a margin account runs low its owner must top it up, a **margin call**, or the position is closed.)*
 
 Losses therefore never pile up over months as they can in a forward. At most one day's price move is unsettled,
 and the margin covers it.
 
 ::: example Illustration only: marking to market over three days
-*(The lecture states the mechanism without numbers. This simple illustration shows how it works. Margin-account
-calculations are not part of the course.)*
+*(The lecture states the mechanism without numbers and gives no numeric example. The only thing to know is that the
+daily flows sum to the forward payoff; margin-account calculations are not part of the course.)*
 
 You go **long** one oil futures contract on 1,000 barrels at a futures price of $70.00. The daily settlement
 prices are:

@@ -15,7 +15,7 @@
 - front: 'What is the risk-free rate compensation for? (L13–14 s.14 annotation)'
   back: |
     \( r_f \approx \) **inflation + \(r^*\)**, where \(r^*\) (the real rate) is the **compensation for deferring consumption**. The risk premium on top of it is the compensation for bearing (systematic) risk: \(E(R_i) = r_f + \text{risk premium}\).
-- front: 'A stock''s Sharpe ratio under the CAPM'
+- front: 'A stock''s Sharpe ratio under the CAPM (derived: put \(\beta = \rho\sigma_i/\sigma_m\) into the CAPM)'
   back: |
     \( \frac{E[r_i]-r_f}{\sigma_i} = \rho_{im}\,\frac{E[r_m]-r_f}{\sigma_m} \). It depends on the stock's **correlation** with the market, not on its beta, and can never exceed the market's Sharpe ratio. That is why individual stocks lie below the CML.
 - front: 'The CAPM equation'

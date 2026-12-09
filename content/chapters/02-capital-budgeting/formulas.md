@@ -40,7 +40,8 @@ Unlevered: no interest subtracted (financing is in the discount rate).
 
 - Accept if \(\IRR > \IRR^*\) (hurdle). Agrees with NPV for a single conventional project (outflow first) with constant \(r\) and hurdle \(= r\).
 - One period: \(\IRR = CF_1/I_0 - 1\). Perpetuity: \(C/I_0\). Growing perpetuity: \(C/I_0 + g\). Otherwise **bracket**: NPV > 0 at \(a\) and < 0 at \(b\) ⇒ IRR between \(a\) and \(b\) (conventional project). IRR above or below \(r\)? Check the sign of \(\NPV(r)\).
-- Pitfalls: may not exist; several IRRs (sign changes); ignores scale; ignores horizon. Fix: incremental cash flows, or just use NPV. Cash flows not "outflow first, then inflows" (several sign changes, or an inflow first): compute the NPV.
+- Pitfalls: may not exist; several IRRs (when outflows also come later); ignores scale; ignores horizon. Fix: incremental cash flows, or just use NPV. Cash flows not "outflow first, then inflows" (later outflows, or an inflow first): compute the NPV.
+- **Incremental IRR** = IRR of (project 2 − project 1) = the rate at which the two NPVs are equal (L3 s.35, s.42). Cost of capital below it (increment = outlay, then inflows): the bigger/longer project has the higher NPV.
 - *Beyond the course (not examined):* textbooks' reversed rule for borrowing-type flows (accept if \(\IRR < r\)); exact two-period IRR from a quadratic in \(x = 1/(1+\IRR)\).
 - Good use: breakeven discount rate; gap \(\IRR - r\) = sensitivity of the decision.
 

@@ -198,7 +198,7 @@ asked to compute with these terms, but you should recognize each one and say wha
 | Term | What the sample says | Plain-English meaning |
 |---|---|---|
 | Investment amount | $[ ]M from the lead investor plus $[ ]M from others | How much the investors put in |
-| Convertibles | Existing convertible notes and SAFEs convert into preferred | Earlier bridge financing turns into equity |
+| Convertibles | Existing convertible notes and SAFEs convert into a "shadow series" of the new preferred | Earlier bridge financing turns into preferred-like equity at the priced round |
 | **Valuation** | $[ ]M **post-money**, including an **option pool** of [ ]% of fully diluted shares | Sets the investors' ownership. The option pool forces the company to set aside shares for future employees *now*. |
 | **Liquidation preference** | **1× non-participating**. A sale or merger counts as a liquidation. | In a sale, investors get either their money back or their as-converted share, whichever is larger (section 6.4) |
 | Dividends | 6% **noncumulative**, if and when declared | A dividend to investors before conversion; missed years are lost |

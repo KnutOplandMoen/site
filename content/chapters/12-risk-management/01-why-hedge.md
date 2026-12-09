@@ -268,8 +268,8 @@ This gives the general recipe that every exam variant uses.
    \;-\; \underbrace{(\text{Premium} - \E[\text{payout}])}_{\text{loading}} \end{aligned} \]
 - Under perfect markets the first term is 0, so the value of a fair hedge is 0 and a loaded hedge has *negative* value.
 - In the fire example: \(0.1 \times \$5\text{M} - 0 = \$0.5\text{M}\).
-- **Maximum premium** the firm should pay (an extension: not on the slides, but it follows directly from the
-  table): insured, shareholders get \(V - \text{Premium}\) in every state, so buy as long as
+- **Maximum premium** the firm should pay (**derived, not on the slides**: it follows in one step from the
+  state table; don't memorize it, rebuild it from the table): insured, shareholders get \(V - \text{Premium}\) in every state, so buy as long as
   \(V - \text{Premium} \ge \E[V_\text{unhedged}]\), i.e. Premium \(\le V - \E[V_\text{unhedged}]\). With the
   plant example: \(\$15\text{M} - \$13.5\text{M} = \$1.5\text{M}\), the fair premium ($1M) plus the expected
   deadweight cost avoided ($0.5M).
@@ -280,9 +280,10 @@ This gives the general recipe that every exam variant uses.
 ### Costly (not impossible) outside finance: a threshold
 
 The slide says raising cash after a loss may be "very costly, *or even* outright impossible." The costly case teaches
-something extra.
+something extra. **Derived (not on the slides):** the slides only work out the "impossible" case; everything below
+follows from the same state-by-state table, which is how you should solve such questions.
 
-:::: example New money is expensive (extends L16 s.12)
+:::: example New money is expensive (derived extension of L16 s.12)
 Same plant. After a fire the firm *can* raise $10M, but because investors fear the worst, the new investors demand a
 stake worth **$13M** in exchange for their $10M. That is a $3M deadweight financing cost. What is fair insurance worth?
 What if investors would only put up the $10M in exchange for the **entire** rebuilt plant (a stake worth $15M)?
@@ -323,8 +324,9 @@ equal to the **expected distress cost avoided**.
 
 :::: example Hedging to avoid distress (new)
 Next year a firm's assets will be worth $200M (probability 60%) or $90M (40%). It owes $120M of debt due next year. If
-assets fall short of the debt, the firm defaults and loses an extra **$25M** to distress costs. A fairly priced hedge
-would lock in the expected asset value. Ignore discounting. How much value does hedging create for the firm
+assets fall short of the debt, the firm defaults and loses an extra **$25M** to distress costs. A zero-NPV hedge
+(like the fairly priced fire insurance: it only moves value across states) would make next year's asset value certain
+without changing its expected value. Ignore discounting. How much value does hedging create for the firm
 (debt + equity)?
 
 ::: solution

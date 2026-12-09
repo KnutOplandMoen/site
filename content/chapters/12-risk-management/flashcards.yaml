@@ -42,10 +42,10 @@
   back: |
     \(\E[V_\text{hedged}] - \E[V_\text{unhedged}] = \E[\text{deadweight cost avoided}] - \text{loading}\).
     MM: first term = 0 → fair hedge worth 0, loaded hedge negative.
-- front: 'Maximum premium worth paying for insurance (extension, not on the slides)'
+- front: 'Maximum premium worth paying for insurance (extension of the L16 fire example, not on the slides)'
   back: |
     Fair premium + expected deadweight cost avoided. Lecture: \(1 + 0.5 = \$1.5\text{M}\) (= 15 − 13.5).
-- front: 'Costly (not impossible) outside finance: deadweight cost in the bad state'
+- front: 'Costly (not impossible) outside finance: deadweight cost in the bad state (extension of L16 s.12, not on the slides)'
   back: |
     \(\min(\text{extra financing cost},\ \text{NPV of the project})\). If new money costs more than the project's NPV, the
     project is abandoned and the loss is capped at its NPV.
@@ -97,7 +97,7 @@
 - front: 'Event contract'
   back: |
     "A derivative contract whose payoff depends on a specified event or occurrence." Regulated by the CFTC (e.g. Kalshi).
-    The price of a $1-if-yes contract ≈ the market's probability.
+    (Intuition, not on the slides: the price of a $1-if-yes contract is roughly the market's probability.)
 - front: 'Notional amount'
   back: |
     Value of the **underlying** referenced by a derivative, not the contract's value. Home insurance on a $1M house has

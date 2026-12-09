@@ -438,7 +438,7 @@
         Replicate C's beta with A and B: \(0.8w + 1.3(1-w) = 1.1 \Rightarrow w = 0.4\). The replica (40% A, 60% B) has \(\beta = 1.1\) and expected return \(0.4 \times 9.2\% + 0.6 \times 13.2\% = 11.6\%\).
         Short C and buy the replica: beta \(1.1 - 1.1 = 0\), cost zero, expected profit \(11.6\% - 11.0\% = 0.6\) cents per dollar. This is C's negative alpha, captured.
         The third choice is the same trade in the wrong direction (expected −0.6%). The first and fourth choices do not have zero beta (betas \(0.1\) and \(+0.2\)), so their payoffs carry market risk.
-  source: 'Original variant of PSet 3-5 and Recitation 9 Ex. 3 (implied r_f)'
+  source: 'Original variant of PSet 3-5 and Recitation 9 Ex. 3 (implied r_f); last part: derived zero-beta trade (see lesson; closest course example L13–14 s.62)'
   tags: [sml, alpha, consistency]
 
 - id: capm-capm-sml-25
@@ -508,7 +508,7 @@
   answer: true
   solution: |
     True. \(\frac{E[r_i]-r_f}{\sigma_i} = \frac{\beta_i\,\text{MRP}}{\sigma_i} = \frac{\rho_{im}\sigma_i/\sigma_m \cdot \text{MRP}}{\sigma_i} = \rho_{im}\,\frac{\text{MRP}}{\sigma_m}\). Since \(\rho_{im} \le 1\), no stock beats the market's Sharpe ratio, which is why stocks lie below the CML. Example: \(\beta = 1.2\), \(\sigma_i = 36\%\), \(\sigma_m = 18\%\), MRP 6%: Sharpe \(= 7.2/36 = 0.20 = 0.6 \times 0.333\).
-  source: 'L13–14 s.16 (CML vs SML); PSet 3-5 Q2'
+  source: 'Derived (not on the slides; see lesson): β = ρσ_i/σ_m into the CAPM; L13–14 s.16; PSet 3-5 Q2'
   tags: [sharpe-ratio, cml-vs-sml]
 
 - id: capm-capm-sml-28

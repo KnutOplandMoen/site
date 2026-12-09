@@ -107,7 +107,9 @@
       unit: '$'
       tol: '0.5%'
       solution: |
-        Parity with continuous compounding: \(P = C + Ke^{-rT} - S = 8.84 + 81.87 - 80 = \$10.71\).
+        Put-call parity, \(C + \text{PV}(K) = P + S\). In the Black-Scholes setting \(r\) is continuously
+        compounded, so PV(\(K\)) \(= Ke^{-rT} = 81.87\) (derived: same parity, matching discount factor):
+        \(P = 8.84 + 81.87 - 80 = \$10.71\).
   tags: [black-scholes, put-call-parity, delta]
 
 - id: option-pricing-black-scholes-06
@@ -192,28 +194,32 @@
   type: numeric
   difficulty: 1
   prompt: |
-    A six-month European call (\(T = 0.5\)) on a stock trading at $50 with strike $52 is worth $8.50 according to
-    Black-Scholes. The continuously compounded risk-free rate is 3%. What is the European put with the same strike and
-    maturity worth? Answer in dollars.
-  answer: 9.7258
+    A six-month European call (\(T = 0.5\)) on a stock trading at $50 with strike $52 is worth $8.50. The risk-free
+    rate is 3% per year (annually compounded). What is the European put with the same strike and maturity worth?
+    Answer in dollars.
+  answer: 9.7371
   unit: '$'
   tol: 0.02
   solution: |
-    \(Ke^{-rT} = 52 e^{-0.015} = 52 \times 0.98511 = 51.23\).
-    \(P = C + Ke^{-rT} - S = 8.50 + 51.23 - 50 = \$9.73\). Use \(e^{-rT}\), not \((1+r)^T\), because Black-Scholes rates
-    are continuously compounded.
+    Put-call parity (L18 s.13): \(P = C + K/(1+r)^T - S\).
+    \(K/(1+r)^T = 52/1.03^{0.5} = 52/1.01489 = 51.24\), so \(P = 8.50 + 51.24 - 50 = \$9.74\).
+    The put is worth more than the call because it is in the money (\(K > S\)). (If the 3% were a continuously
+    compounded Black-Scholes rate, PV(\(K\)) would be \(52e^{-0.015} = 51.23\) and \(P = \$9.73\): same parity,
+    different discount factor.)
   tags: [put-call-parity, black-scholes]
 
 - id: option-pricing-black-scholes-12
   type: tf
   difficulty: 2
   prompt: |
-    Before maturity, the Black-Scholes value of a European call on a non-dividend-paying stock can be lower than
-    \(S - Ke^{-rT}\).
+    Before maturity, the value of a European call on a non-dividend-paying stock can be lower than
+    \(S - \text{PV}(K)\), where PV(\(K\)) is the present value of the strike at the risk-free rate.
   answer: false
   solution: |
-    False. Parity gives \(C = P + S - Ke^{-rT}\), and \(P \ge 0\), so \(C \ge S - Ke^{-rT}\) (and \(C \ge 0\)). In the
-    widget the call curve always lies above the payoff line — the extra is the value of the "insurance" (the embedded put).
+    False. Parity gives \(C = P + S - \text{PV}(K)\), and \(P \ge 0\), so \(C \ge S - \text{PV}(K)\) (and \(C \ge 0\)).
+    This floor is a one-step consequence of parity (derived, not on the slides; see the put-call parity section). In
+    the widget the Black-Scholes call curve always lies above the payoff line — the extra is the value of the
+    "insurance" (the embedded put).
   tags: [black-scholes, put-call-parity]
 
 - id: option-pricing-black-scholes-13
@@ -302,7 +308,9 @@
   unit: '$'
   tol: 0.03
   solution: |
-    \(Ke^{-rT} = 440 \times e^{-0.0367 \times 32/365} = 440 \times 0.99679 = 438.59\).
+    Parity: \(P = C + \text{PV}(K) - S\). The lecture's 3.67% is a continuously compounded Black-Scholes rate, so
+    PV(\(K\)) \(= Ke^{-rT} = 440 \times e^{-0.0367 \times 32/365} = 440 \times 0.99679 = 438.59\) (derived: parity with
+    the Black-Scholes discount factor).
     \(P = 14.21 + 438.59 - 424.82 = \$27.98\). The put is in the money (\(K > S\)), so it is worth more than the call.
   source: 'L18 s.45 with parity'
   tags: [put-call-parity, black-scholes]
@@ -398,18 +406,19 @@
   difficulty: 3
   prompt: |
     A stock trades at $100 and pays no dividends. A dealer offers a six-month European call (\(T = 0.5\)) with strike $95
-    for $4.50. The continuously compounded risk-free rate is 4%. You have no volatility estimate and no \(N(\cdot)\)
-    values. What is the minimum riskless profit per call you can lock in **today** by exploiting this quote? Answer in
-    dollars.
-  answer: 2.3811
+    for $4.50. The risk-free rate is 4% per year (annually compounded). You have no volatility estimate and no
+    \(N(\cdot)\) values. What is the minimum riskless profit per call you can lock in **today** by exploiting this
+    quote? (Hint: use put-call parity and \(P \ge 0\).) Answer in dollars.
+  answer: 2.3448
   unit: '$'
   tol: 0.02
   solution: |
-    Parity gives \(C = P + S - Ke^{-rT}\), and \(P \ge 0\), so a European call is worth at least
-    \(S - Ke^{-rT} = 100 - 95e^{-0.02} = 100 - 93.12 = 6.88\), whatever \(\sigma\) is. The quote of \$4.50 is too low.
-    **Buy the call** (−4.50), **short one share** (+100) and **lend** \(Ke^{-rT}\) (−93.12): cash today \(+\$2.38\).
+    Parity gives \(C = P + S - K/(1+r)^T\), and \(P \ge 0\), so a European call is worth at least
+    \(S - K/(1+r)^T = 100 - 95/1.04^{0.5} = 100 - 93.16 = 6.84\), whatever \(\sigma\) is (the derived floor of the
+    put-call parity section). The quote of \$4.50 is too low.
+    **Buy the call** (−4.50), **short one share** (+100) and **lend** \(K/(1+r)^T\) (−93.16): cash today \(+\$2.34\).
     At maturity the loan returns \$95 and you buy back the share: if \(S_T > 95\), the call pays \(S_T - 95\) and the net
-    is \(95 - S_T + (S_T - 95) = 0\); if \(S_T \le 95\), the net is \(95 - S_T \ge 0\). You never lose later, so \$2.38
+    is \(95 - S_T + (S_T - 95) = 0\); if \(S_T \le 95\), the net is \(95 - S_T \ge 0\). You never lose later, so \$2.34
     is the minimum profit (you also keep a free put-like payoff).
   tags: [black-scholes, put-call-parity, arbitrage]
 
@@ -473,19 +482,41 @@
   type: numeric
   difficulty: 3
   prompt: |
-    A one-year European call on a non-dividend-paying stock (\(S = \$100\), \(K = \$100\), \(r = 5\%\) continuously
-    compounded) is worth $8.00 according to Black-Scholes, with delta \(N(x) = 0.60\). A dealer wants to replicate the
-    European **put** with the same strike and maturity using the stock and the risk-free bond. How much must the put's
-    replicating portfolio **lend**? Answer in dollars.
-  answer: 43.1229
+    A one-year European call on a non-dividend-paying stock (\(S = \$100\), \(K = \$100\)) is worth $8.00, and its
+    replicating portfolio holds 0.60 shares (delta). The risk-free rate is 5% per year (annually compounded). A dealer
+    wants to replicate the European **put** with the same strike and maturity using the stock and the risk-free bond.
+    How much must the put's replicating portfolio **lend**? Answer in dollars.
+  answer: 43.2381
   unit: '$'
   tol: 0.03
   solution: |
-    Parity: \(P = C - S + Ke^{-rT}\), so the put = long call + short one share + lend \(Ke^{-rT}\). The call itself is
-    \(N(x) = 0.60\) shares minus borrowing of \(S\,N(x) - C = 60 - 8 = 52\). Combining:
-    - shares: \(0.60 - 1 = -0.40\) (short 0.4 shares — the put's delta is \(N(x) - 1\));
-    - bonds: \(-52 + Ke^{-rT} = -52 + 100e^{-0.05} = -52 + 95.12 = +43.12\): **lend \$43.12**.
+    Parity: \(P = C - S + K/(1+r)^T\), so the put = long call + short one share + lend \(K/(1+r)^T\). The call itself
+    is 0.60 shares minus borrowing of \(0.60 \times 100 - 8 = 52\). Combining:
+    - shares: \(0.60 - 1 = -0.40\) (short 0.4 shares — the put's delta is the call's delta minus 1);
+    - bonds: \(-52 + 100/1.05 = -52 + 95.24 = +43.24\): **lend \$43.24**.
 
-    Check: put value \(= -0.40 \times 100 + 43.12 = \$3.12\), and parity gives \(8.00 + 95.12 - 100 = 3.12\) ✓.
+    Check: put value \(= -0.40 \times 100 + 43.24 = \$3.24\), and parity gives \(8.00 + 95.24 - 100 = 3.24\) ✓.
   source: 'Interpretation of L18 s.43 with parity'
   tags: [black-scholes, put-call-parity, replication]
+
+- id: option-pricing-black-scholes-27
+  type: mcq
+  difficulty: 2
+  prompt: |
+    A one-year European call is priced on a binomial tree with 900 steps, the stock moving up or down by about 1% at
+    each step. What happens as the number of steps keeps growing (with the moves shrinking accordingly)?
+  choices:
+    - 'The distribution of the stock''s returns becomes normal and the tree price converges to the Black-Scholes price.'
+    - 'The price comes to depend on investors'' probability of an up move, which a fine tree can no longer ignore.'
+    - 'The price converges to the call''s exercise value today, \(\max(S - K, 0)\).'
+    - 'The price converges to \(S - \text{PV}(K)\), because with so many steps the call is almost sure to be exercised.'
+  answer: 0
+  solution: |
+    Black-Scholes is the **limit of the binomial model** (L18 s.40–41; L20 s.41). With many short periods the stock
+    can reach many prices, its returns look normal, and replication with continuous rebalancing gives the
+    Black-Scholes formula. Probabilities never enter: at every step the price comes from replication, so it does not
+    depend on the chance of an up move. The price does not collapse to the exercise value or to \(S - \text{PV}(K)\):
+    those ignore the option's insurance value (the call stays worth more than both before maturity, as long as
+    \(\sigma > 0\)).
+  source: 'L18 s.40–41; L20 s.41'
+  tags: [black-scholes, binomial, convergence]

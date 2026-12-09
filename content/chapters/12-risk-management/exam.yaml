@@ -163,7 +163,9 @@ questions:
     difficulty: 2
     prompt: |
       **An oil producer's forward hedge.** An oil producer will sell **2 million barrels** next year. The one-year forward
-      price today is **$50 per barrel**. A forward contract costs nothing to enter and is fairly priced. Next year the oil
+      price today is **$50 per barrel**. A forward contract costs nothing to enter; assume it is fairly priced, i.e. it has
+      **zero NPV** to both sides. (In general the forward price is set by no arbitrage, \(F_{0,T} = S_0(1+r)^T\)
+      ([chapter 13](/ch/forwards-futures/forward-pricing/)), not by expectations.) Next year the oil
       price will be either **$35** (probability 40%) or **$60** (probability 60%). The producer must repay **$90M** of debt
       from next year's revenue. If revenue falls short of the debt, it defaults and loses an extra **$15M** to deadweight
       distress costs (legal fees, lost customers, fire sales). Ignore discounting. Answers in $ millions.
@@ -214,7 +216,7 @@ questions:
           Unhedged revenue is $70M (low price) or $120M (high price). In the low state \(70 < 90\), so the firm defaults
           and loses $15M: expected distress cost \(0.4 \times 15 = \$6\text{M}\).
           Hedged revenue is $100M in both states, above the $90M debt, so there is never a default.
-          The forward is fairly priced (expected price \(0.4 \times 35 + 0.6 \times 60 = \$50\) = forward price), so the
+          The forward is assumed to have zero NPV, so entering it neither creates nor destroys value by itself; the
           hedge's only effect on value is the distress cost it avoids: **+$6M**. That is the lecture's stated objective of
           the producer's hedge: low prices "could create financial distress" (L16 s.50).
       - type: tf

@@ -44,7 +44,7 @@
   answer: true
   solution: |
     True. Equity is a call on the firm's assets with strike equal to the face value of the debt: shareholders get
-    \(\max(V - F, 0)\). Like any option, a call gains value when volatility rises — shareholders keep the upside while
+    \(\max(V - D, 0)\). Like any option, a call gains value when volatility rises — shareholders keep the upside while
     limited liability caps their downside, at the debtholders' expense (the risk-shifting incentive).
   source: 'L20 s.43'
   tags: [real-options, equity-as-call]
@@ -280,9 +280,9 @@
     the firm's assets.
   answer: false
   solution: |
-    False — it is the safe bond **minus** a put. Debtholders receive \(\min(V, F) = F - \max(F - V, 0)\): the safe
-    payment \(F\) less the put that shareholders effectively hold (their right to default and hand over the assets when
-    \(V < F\)).
+    False — it is the safe bond **minus** a put. Debtholders receive \(\min(V, D) = D - \max(D - V, 0)\): the safe
+    payment \(D\) less the put that shareholders effectively hold (their right to default and hand over the assets when
+    \(V < D\)), with \(D\) the face value of the debt.
   source: 'L18 s.5'
   tags: [risky-debt, equity-as-call]
 
@@ -308,6 +308,8 @@
   type: group
   difficulty: 3
   prompt: |
+    *Stretch problem: the slides treat real options only conceptually; this applies the course's binomial replication (derived).*
+
     A project costs $103M today and its cash flows are worth $100M (static NPV = −$3M). Each year the project's value
     rises by 25% (\(u = 1.25\)) or falls by 20% (\(d = 0.8\)); it pays no cash flows before \(t = 2\). The firm may
     abandon the project at \(t = 1\) **or** at \(t = 2\) and sell its assets for $90M (the same amount at either date).
@@ -360,6 +362,8 @@
   type: group
   difficulty: 3
   prompt: |
+    *Stretch problem: the slides treat real options only conceptually; this applies the course's binomial replication (derived).*
+
     A base project costs $110M today and its cash flows are worth $100M (static NPV = −$10M). Next year the project will
     be worth $140M or $70M. At that point the firm can **expand** the project by 50%: pay $40M to receive additional cash
     flows worth 50% of the project's value at that time. The risk-free rate is 5%. Assume the project value can be
@@ -416,6 +420,8 @@
   type: numeric
   difficulty: 3
   prompt: |
+    *Stretch problem: the slides treat real options only conceptually; this applies the course's binomial replication (derived).*
+
     A firm's assets are worth $120M today and will be worth $180M or $72M in one year, when its zero-coupon debt with face
     value $100M matures. The risk-free rate is 4%. Value the equity as a call on the assets, then find the debt's value.
     What **promised yield** (yield to maturity) does the debt offer? Answer in percent, 2 decimals.

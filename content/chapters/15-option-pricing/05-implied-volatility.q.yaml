@@ -12,7 +12,8 @@
     - 'Nothing: implied volatility is defined only for calls.'
   answer: 1
   solution: |
-    A put is also worth more when volatility is higher: \(P = C + Ke^{-rT} - S\), and only \(C\) depends on \(\sigma\).
+    A put is also worth more when volatility is higher: by parity \(P = C + \text{PV}(K) - S\), and only \(C\) depends
+    on \(\sigma\).
     The market price \$4.20 lies between the model prices at 25% (\$3.76) and 30% (\$4.60), so the implied volatility
     is between 25% and 30%. Implied volatilities are quoted for puts and calls alike.
   tags: [implied-volatility]
@@ -216,14 +217,16 @@
       unit: '$'
       tol: 0.02
       solution: |
-        Parity with continuous compounding: \(P = C + Ke^{-rT} - S = 6.00 + 80e^{-0.01} - 80 = 6.00 + 79.20 - 80 = \$5.20\).
+        Parity: \(P = C + \text{PV}(K) - S\). The 4% is a continuously compounded Black-Scholes rate, so
+        PV(\(K\)) \(= 80e^{-0.01} = 79.20\) (derived: parity with the Black-Scholes discount factor):
+        \(P = 6.00 + 79.20 - 80 = \$5.20\).
     - type: tf
       difficulty: 3
       prompt: 'At that price, the put''s implied volatility also lies between 30% and 40% — in fact, it equals the call''s implied volatility.'
       answer: true
       solution: |
-        True. For any \(\sigma\), the Black-Scholes put value equals the call value plus \(Ke^{-rT} - S\) (parity holds
-        inside the model). The market put price equals the market call price plus the same \(Ke^{-rT} - S\). So the
+        True. For any \(\sigma\), the Black-Scholes put value equals the call value plus \(\text{PV}(K) - S\) (parity
+        holds inside the model). The market put price equals the market call price plus the same \(\text{PV}(K) - S\). So the
         \(\sigma\) that makes the model match the call also makes it match the put. With no arbitrage, a call and a put
         with the **same strike and maturity** always share one implied volatility; the smile is about **different**
         strikes.
@@ -296,8 +299,8 @@
   difficulty: 3
   prompt: |
     A stock trades at $100 and pays no dividends. Six-month European options (\(T = 0.5\)) with strike $100 trade at:
-    call $8.01 (implied volatility 25%), put $7.96 (implied volatility 32%). The continuously compounded risk-free rate
-    is 4%. What should you conclude?
+    call $8.01 (implied volatility 25%), put $7.96 (implied volatility 32%). The risk-free rate is 4% per year
+    (annually compounded). What should you conclude?
   choices:
     - 'Nothing unusual: implied volatilities often differ across options (the smile).'
     - 'The put is overpriced relative to the call: write the put, short the stock, buy the call and lend the PV of the strike.'
@@ -307,9 +310,9 @@
   solution: |
     A call and a put with the **same** strike and maturity must have the same implied volatility, because parity links
     their prices both in the market and in the model. Check with parity: the put should be worth
-    \(C + Ke^{-rT} - S = 8.01 + 100e^{-0.02} - 100 = 8.01 + 98.02 - 100 = \$6.03\), but it trades at \$7.96 — \$1.94 too
-    high. Sell the expensive side (put + stock) and buy the cheap side (call + bond): \(+7.96 + 100 - 8.01 - 98.02 =
-    +\$1.94\) today, and the positions cancel at maturity. The smile refers to **different strikes**, so it does not
+    \(C + K/(1+r)^T - S = 8.01 + 100/1.04^{0.5} - 100 = 8.01 + 98.06 - 100 = \$6.07\), but it trades at \$7.96 — \$1.89
+    too high. Sell the expensive side (put + stock) and buy the cheap side (call + bond): \(+7.96 + 100 - 8.01 - 98.06 =
+    +\$1.89\) today, and the positions cancel at maturity. The smile refers to **different strikes**, so it does not
     explain this; reading "crash signals" into it ignores the arbitrage.
   tags: [implied-volatility, put-call-parity, arbitrage]
 
@@ -374,9 +377,8 @@
       partly, though not perfectly (L18 s.49).
     - Implied volatility is also **model-dependent** (L18 s.47): anything Black-Scholes leaves out shows up in it, so
       "45% vs 30%" is not proof of mispricing.
-    - Selling the call **unhedged** is a bet on the stock's direction, not only on volatility: if the stock jumps, her
-      loss is unlimited. To bet on volatility alone she would have to delta-hedge (buy \(N(x)\) shares per call and
-      rebalance), and she profits only if realized volatility turns out below 45%.
+    - Selling the call **unhedged** is a directional bet with unlimited loss: if the stock jumps (a successful trial),
+      a written call can lose without limit (L17 s.21).
     - Conclusion: the option may be fairly priced given information she does not have; her trade is a risky view, not
       a free lunch.
   source: 'L18 s.46–49'

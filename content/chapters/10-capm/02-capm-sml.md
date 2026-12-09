@@ -10,7 +10,7 @@ In the lecture's chart (s.16), Apple has a higher volatility than Meta, yet a lo
 
 \[ E[r_i] = r_f + \beta_i\,(E[r_m] - r_f). \]
 
-Bill Sharpe shared the 1990 Nobel Prize for it. It is still the benchmark that most companies use to set the cost of equity.
+It is still the benchmark that most companies use to set the cost of equity.
 :::
 
 ## Which risk should be rewarded?
@@ -108,6 +108,8 @@ The portfolio beta is the **weighted average of the betas** of the holdings. The
 
 This is the property that makes beta so convenient. Unlike volatility, you never need covariances between the holdings to get the portfolio's beta. It also means **the CAPM holds for portfolios** whenever it holds for each asset.
 
+**Derived (not on the slides): a zero-beta position.** Because betas add up, you can combine long and short positions so that \(\beta_p = 0\) (the course's closest example is the inverse-Cramer fund plus SPY on L13–14 s.62). If a stock's expected return is off the SML, shorting it and buying a mix of on-the-line assets with the **same beta** gives a zero-investment, zero-beta position whose expected profit is the stock's \(-\alpha\). Questions that use this trade are labelled as a derived extension.
+
 :::: example Betas from a covariance matrix (Problem Set 3-3, Q1–5)
 Variance–covariance data: \(\Var(A) = 0.0933\), \(\Var(B) = 0.1225\), \(\Cov(A, M) = 0.0525\), \(\Cov(B, M) = 0.0427\), \(\Var(M) = 0.0625\). Find \(\beta_A\), \(\beta_B\), the beta of 60% A + 40% risk-free, and the beta of 60% A + 40% B. Under the CAPM, must A have a higher expected return than B?
 
@@ -158,7 +160,7 @@ Students confuse these two lines more than anything else in this chapter (s.16, 
 | Who lies on it | only **efficient** portfolios (T-bills + market) | **every** asset and portfolio (if the CAPM holds) |
 | Individual stocks | **below / to the right** (they carry idiosyncratic risk) | **on** the line |
 
-Apple illustrates both. On the CML graph it lies far to the right, because "Apple has a lot of firm-specific risk that will be diversified away" (annotation). On the SML it sits on the line with \(\beta \approx 0.85\). **What matters for an individual stock's expected return is its beta.**
+Apple illustrates both. On the CML graph it lies far to the right, because "Apple has a lot of firm-specific risk that will be diversified away" (annotation). On the SML it sits on the line with \(\beta \approx 0.85\) (an illustrative chart; the s.35 regression in [section 3](/ch/capm/estimating-beta/) gives 1.17 from different data). **What matters for an individual stock's expected return is its beta.**
 
 Play with the two graphs below. Keep beta fixed and raise the stock's idiosyncratic volatility: the dot moves right on the CML graph but **does not move** on the SML.
 
@@ -191,6 +193,8 @@ Two tests come from the two lines.
 
 - **SML test (betas given):** all assets must line up on one straight line through \(r_f\) and \(M\). In particular, **a higher beta must mean a higher expected return**.
 - **CML test (volatilities given):** no asset or portfolio can have a higher Sharpe ratio than the market, because \(M\) is the tangency portfolio. Individual assets must lie on or **below** the CML.
+
+**Derived (not on the slides):** substituting \(\beta_i = \rho_{im}\sigma_i/\sigma_m\) into the CAPM gives \(\frac{E[r_i]-r_f}{\sigma_i} = \rho_{im}\,\frac{E[r_m]-r_f}{\sigma_m}\): a stock's Sharpe ratio is its correlation with the market times the market's Sharpe ratio. Since \(\rho_{im} \le 1\), this is the algebra behind "individual assets lie below the CML" (s.16).
 
 :::: example Consistency checks (Problem Set 3-5)
 For each scenario, decide whether it is consistent with the CAPM (A, B arbitrary securities; M market; F risk-free).

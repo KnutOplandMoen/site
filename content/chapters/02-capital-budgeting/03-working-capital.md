@@ -19,7 +19,7 @@ Accounting earnings are built on the *accrual* principle: a sale is recorded whe
 
 ::: definition Working capital
 \[ \text{WC} = \text{Inventory} + \text{Accounts receivable} - \text{Accounts payable} \]
-(L2 s.35; L8 s.15). A common alternative is **current assets − current liabilities**, "often but not always appropriate". For cash-flow purposes, leave out cash and short-term debt, which are financing items, not operating ones. Other operating items such as **deferred revenue** (cash received before delivery, a liability) can be included when relevant.
+(L2 s.34; L8 s.15). A common alternative is **current assets − current liabilities**, "often but not always appropriate". For cash-flow purposes, leave out cash and short-term debt, which are financing items, not operating ones. Other operating items such as **deferred revenue** (cash received before delivery, a liability) can be included when relevant.
 
 **What matters for cash flow is the change, \(\Delta \text{WC}_t = \text{WC}_t - \text{WC}_{t-1}\), not the level.**
 :::
@@ -72,24 +72,26 @@ In capital-budgeting problems working capital usually appears in one of three wa
 
 1. **A lump sum set aside at the start and recovered at the end.** Examples are inventory needed to launch the product (Turbo-Widgets: $250,000 "needed at start... resold after 15 years for the same amount") or the $5M set aside for a solar farm (Spring 2026 midterm). The cash flows are \(-\text{WC}\) at \(t=0\) and \(+\text{WC}\) in the final year.
 2. **Never recovered, for a project that runs forever.** The 2025 midterm's data center set aside $1M at \(t=0\) and kept it constant forever: \(-1\) at \(t=0\) and \(\Delta \text{WC} = 0\) every year after, with no recovery.
-3. **Proportional to sales.** WC is a percentage of revenue, so it **grows when sales grow** (an outflow) and **shrinks when sales fall**, with a full release when the project ends.
+3. **Proportional to sales.** WC is a percentage of revenue, so it **grows when sales grow** (an outflow) and **shrinks when sales fall**, with a full release when the project ends. The course's default (Tesla, L4 s.38; Tottenham) is that \(\text{WC}_t\) is a percentage of the **same year's** sales: \(\text{WC}_t = k \times \text{Sales}_t\). If a problem says instead that working capital must be in place *before* the sales it supports, shift it one period earlier.
 
 Even when every dollar of working capital comes back, it is **not free**. Tying up $10M for 5 years at 10% costs \(10 - 10/1.1^5 = \$3.79\)M in present value, the time value of the money that sat on the shelf.
 
 :::: example Working capital proportional to sales (new)
-A new product line runs for 3 years, with revenues of $100k, $150k and $150k in years 1, 2 and 3. To support each year's sales, the firm must hold working capital equal to **20% of that year's revenue, in place at the start of the year** (so \(\text{WC}_0\) supports year 1's sales). All working capital is recovered when the line closes at the end of year 3. Find the working-capital cash flows and their PV at 10%.
+A new product line runs for 3 years, with revenues of $100k, $150k and $150k in years 1, 2 and 3. Working capital equals **20% of the same year's revenue** (\(\text{WC}_t = 0.20 \times \text{Revenue}_t\); none is needed before sales start). All working capital is recovered when the line closes at the end of year 3. Find the working-capital cash flows and their PV at 10%.
 
 ::: solution
 | Date \(t\) | 0 | 1 | 2 | 3 |
 |---|---:|---:|---:|---:|
-| Revenue of the *coming* year | 100 | 150 | 150 | 0 |
-| \(\text{WC}_t\) (20% of coming year's revenue) | 20 | 30 | 30 | 0 |
-| \(\Delta \text{WC}_t = \text{WC}_t - \text{WC}_{t-1}\) | +20 | +10 | 0 | −30 |
-| Cash-flow effect \(-\Delta \text{WC}_t\) | **−20** | **−10** | **0** | **+30** |
+| Revenue of the year | 0 | 100 | 150 | 150 |
+| \(\text{WC}_t\) (20% of the year's revenue) | 0 | 20 | 30 | 0 (closed) |
+| \(\Delta \text{WC}_t = \text{WC}_t - \text{WC}_{t-1}\) | 0 | +20 | +10 | −30 |
+| Cash-flow effect \(-\Delta \text{WC}_t\) | **0** | **−20** | **−10** | **+30** |
 
-The flows sum to zero (everything is recovered), but
-\[ \text{PV} = -20 - \frac{10}{1.1} + 0 + \frac{30}{1.1^3} = -20 - 9.09 + 22.54 = -\$6.55\text{k}. \]
-Working capital costs this product line $6.55k of value. Growth absorbs cash, and the cash comes back only later.
+At \(t = 3\) the year-3 working capital (30) is still needed for year-3 sales, but the line closes at the end of the year and all of it is released, so the level falls to 0. The flows sum to zero (everything is recovered), but
+\[ \text{PV} = -\frac{20}{1.1} - \frac{10}{1.1^2} + \frac{30}{1.1^3} = -18.18 - 8.26 + 22.54 = -\$3.91\text{k}. \]
+Working capital costs this product line $3.91k of value. Growth absorbs cash, and the cash comes back only later.
+
+If the problem had said that working capital must be **in place at the start of each year** (\(\text{WC}_0\) supporting year 1's sales), the build-up would come one year earlier (−20 at \(t=0\), −10 at \(t=1\), 0 at \(t=2\), +30 at \(t=3\)) and the PV would be −$6.55k. Use that timing only when the problem states it.
 :::
 ::::
 

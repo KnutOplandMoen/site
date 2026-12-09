@@ -94,20 +94,6 @@
   source: 'L7 s.31 data'
   tags: [vc-market]
 
-- id: startups-vc-financing-07
-  type: numeric
-  difficulty: 1
-  prompt: |
-    US VC deal value fell from $358.2B in 2021 to $168.8B in 2023. What was the percentage change? Answer in percent (negative for a decline), to one decimal.
-  answer: -52.9
-  unit: '%'
-  tol: 0.2
-  solution: |
-    \[ \frac{168.8}{358.2} - 1 = 0.4712 - 1 = -52.9\% \]
-    Deal value roughly halved in two years, then rebounded to $339.4B in 2025, mostly because of AI deals.
-  source: 'L7 s.31 data'
-  tags: [vc-market]
-
 - id: startups-vc-financing-08
   type: numeric
   difficulty: 2
@@ -141,7 +127,7 @@
 
 - id: startups-vc-financing-10
   type: numeric
-  difficulty: 3
+  difficulty: 2
   prompt: |
     Among US public companies, firms with prior VC backing are **26%** of the companies but **41%** of total market capitalization (L7 s.26). By what factor is the **average** VC-backed public company larger (in market cap) than the average non-VC-backed public company? Answer as a multiple, to two decimals.
   answer: 1.98
@@ -154,7 +140,7 @@
     \[ \frac{1.577}{0.797} = 1.98\times \]
     The average VC-backed public firm is about twice as large as the average non-VC-backed one. The common mistake is
     \(0.41/0.26 = 1.58\), which compares VC-backed firms to the average of *all* firms, not to the non-VC-backed ones.
-  source: 'L7 s.26 data'
+  source: 'L7 s.26 data (data exercise; the lecture uses these numbers as motivation only)'
   tags: [vc-market]
 
 - id: startups-vc-financing-11
@@ -348,18 +334,16 @@
         the whole fund. This is why VCs only back firms that could plausibly return the fund on their own.
     - type: open
       difficulty: 3
-      prompt: 'A rival fund also reports a 1.78× multiple of invested capital, but it drew all $180M at closing and received most of its cash in years 10–12. Explain why Redwood''s LPs were better off, even though the two multiples are equal. Use the drawdown structure and the timing of the exits.'
+      prompt: 'A rival fund also invested $180M in year 0–3 and also reports a 1.78× multiple of invested capital, but it received most of its cash in years 10–12. Explain why Redwood''s LPs were better off, even though the two multiples are equal.'
       solution: |
         A strong answer (qualitative):
         - The **multiple of invested capital ignores time**. $1.78 back per $1 is worth more if it arrives in years 5–8
           than in years 10–12, because LPs can reinvest it sooner. On a time-value basis (IRR, the second most popular
           VC metric in L7 s.57), Redwood's return is higher.
-        - **Drawdowns** help too. Redwood called the money in three tranches as it found deals, so the LPs kept the
-          uncalled money invested elsewhere. A fund that takes all the money at closing makes LPs hold idle capital, which
-          lowers their return on every dollar committed.
-        - Partial exits (selling half the IPO stake in year 6) return cash early. Same multiple, shorter holding
-          period, so a higher annual return.
-  source: 'Original; L7 s.29 (drawdowns), s.57 (multiple vs IRR), L20 s.21 (skewed outcomes)'
+        - Same multiple, shorter holding period: Redwood's cash comes back in years 5–8, so its IRR (the time-value
+          version of the multiple) is higher. (Effects of the drawdown schedule itself on LP returns are beyond the
+          course.)
+  source: 'Original; L7 s.29 (drawdowns), s.57 (multiple vs IRR), L20 s.21 (skewed outcomes); IRR from chapter 2'
   tags: [fund-structure, vc-returns]
 
 - id: startups-vc-financing-19

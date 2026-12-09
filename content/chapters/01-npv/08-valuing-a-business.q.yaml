@@ -175,10 +175,10 @@
     - (a) A single growing perpetuity assumes constant growth from year 1. Firms often have unusual near-term growth,
       margins or investment (startups, turnarounds, a new product cycle). The explicit period captures those
       year-by-year changes.
-    - (b) Detailed forecasts far into the future are guesswork and add little precision. After the firm reaches a steady
-      state, a constant growth rate summarizes the rest.
+    - (b) Detailed forecasts far into the future are guesswork and add little precision. Beyond year \(N\), a
+      constant long-run growth rate summarizes the rest (L8 s.10).
     - The combination uses NPV's breaking-up-by-time property: detailed where we know something, formulaic afterwards.
-      Because the terminal value is large, its assumptions (\(g < r\), steady state) must be chosen carefully.
+      Because the terminal value is large, its growth assumption (with \(g < r\)) must be chosen carefully.
   source: 'L8 s.10; L3 s.44'
   tags: [terminal-value]
 

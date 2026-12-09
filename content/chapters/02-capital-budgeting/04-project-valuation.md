@@ -197,8 +197,8 @@ Note: the WC is **never recovered** (the project never ends), and the tax shield
 :::
 
 ::: exam How this shows up
-- 25 points, roughly 15–20 minutes. Fill in the table row by row; the grader awards partial credit per row, so **show the rows** even when a shortcut (annuity factors, decomposition) gives the NPV faster.
-- A small table of powers (\(1.10^2 \dots 1.10^7\)) is provided, sometimes with distractor entries. Answers computed from rounded factors are accepted.
+- 25 points. Fill in the table row by row. The exam cover page says answers without work get no credit and partially correct work may get partial credit, so **show the rows** even when a shortcut (annuity factors, decomposition) gives the NPV faster.
+- A small table of powers (\(1.10^2 \dots 1.10^7\)) is provided, sometimes with distractor entries. It is meant to be used.
 - Expect 2–3 traps from the list above. The 2026 version: sunk survey, after-tax salvage, WC recovered. The 2025 version: perpetual project, 3-year tax life, WC never recovered.
 :::
 

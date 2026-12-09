@@ -347,4 +347,4 @@ questions:
         solution: |
           Relever: \(D/E = 1\), so \(\beta_E = 1.303 \times 2 = 2.607\) and \(r_E = 4\% + 2.607 \times 6\% = 19.64\%\).
           \[ r_{WACC} = 0.5 \times 19.64\% + 0.5 \times 4\% \times (1 - 0.25) = 9.82\% + 1.50\% = 11.32\%. \]
-          Shortcut: \(r_{WACC} = r_A - \tau\,r_D\,D/V = 11.82\% - 0.25 \times 4\% \times 0.5 = 11.32\%\). More debt lowers the WACC only through the extra tax shield, so the NPV improves just to \(-100 + 11/0.1132 = -\$2.83\)M. The project is still rejected: leverage cannot turn a project whose risk-adjusted return is too low into a good one, at least within this range of debt.
+          Shortcut (derived in the lesson, not on the slides): \(r_{WACC} = r_A - \tau\,r_D\,D/V = 11.82\% - 0.25 \times 4\% \times 0.5 = 11.32\%\). More debt lowers the WACC only through the extra tax shield, so the NPV improves just to \(-100 + 11/0.1132 = -\$2.83\)M. The project is still rejected: leverage cannot turn a project whose risk-adjusted return is too low into a good one, at least within this range of debt.

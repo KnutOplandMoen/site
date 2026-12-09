@@ -90,12 +90,13 @@
     entrepreneur bears much of the residual risk.
 - front: '1× non-participating liquidation preference'
   back: |
-    In a sale the VC takes the larger of its investment back (up to the sale value) and its as-converted share. It
-    converts when \(V > I/s\). Participating = preference **plus** a pro-rata share (a "double dip").
+    In a sale the VC takes the larger of its investment back (up to the sale value) and its as-converted share, but
+    not both (Strava footnote 1). Debt-like in bad states, equity-like in good ones. (Payoff calculations and
+    participation are beyond the course.)
 - front: 'Cumulative vs non-cumulative dividends'
   back: |
-    Cumulative: missed dividends accumulate and must be made up (added to the preference). Non-cumulative (YC sample 6%,
-    Strava 4%): paid only if declared; skipped years are lost.
+    Cumulative: missed dividends accumulate and are "added to equity ownership at conversion" (L7 s.46).
+    Non-cumulative (YC sample 6%, Strava 4%): paid only if declared; skipped years are lost.
 - front: 'Three types of covenants'
   back: |
     **Financial**: missed targets change the conversion ratio and votes (incentives). **Negative**: restrictions on
@@ -132,9 +133,8 @@
 - front: 'Multiple of invested capital vs IRR'
   back: |
     The multiple (value returned ÷ invested) ignores **timing**: 2× in 4 years beats 2× in 12 years. IRR accounts for
-    when cash goes in and out. Drawdowns (calling capital only when needed) and early or partial exits raise LPs'
-    returns for a given multiple.
+    when cash goes in and out.
 - front: 'Value of a preferred dividend (Strava first pass)'
   back: |
     Perpetuity: \( PV = C/r \). Strava: \(0.04 \times 4{,}595{,}000 = \$183{,}800\); \(183{,}800/0.16 = \$1.149\)M.
-    An **upper bound**, because the dividend is non-cumulative and paid only if declared.
+    An **upper bound**, because the div

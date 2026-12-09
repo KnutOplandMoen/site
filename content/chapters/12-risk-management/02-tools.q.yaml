@@ -229,7 +229,7 @@
   parts:
     - type: numeric
       difficulty: 1
-      prompt: 'What probability of a deal does the contract price imply? Answer in percent.'
+      prompt: 'If the contract were priced at its expected payoff (like a fair insurance premium, ignoring time value and risk premia), what probability of a deal would its price imply? Answer in percent.'
       answer: 8.9
       unit: '%'
       tol: 0.05
@@ -458,14 +458,14 @@
         avoided \(= 0.25 \times 0.8 = \$0.2\text{M}\) (fair price, so no loading).
     - type: numeric
       difficulty: 3
-      prompt: 'What is the **maximum price** the resort should pay for the contract?'
+      prompt: 'What is the **maximum price** the resort should pay for the contract? (Extension; solve with the state table.)'
       answer: 0.5
       unit: '$M'
       tol: 0.005
       solution: |
         Fair value plus the expected deadweight cost avoided: \(0.3 + 0.2 = \$0.5\text{M}\). At any higher price the loading
         exceeds the friction avoided.
-  source: 'Original; weather underlying from L16 s.18, valuation logic from L16 s.12'
+  source: 'Original; weather underlying from L16 s.18, valuation logic from L16 s.12; last part derived (not on the slides): extension of the fire example'
   tags: [derivatives, weather, value-of-hedging]
 
 - id: risk-management-tools-21
@@ -508,9 +508,8 @@
     currency risk for free, because, unlike an option or an insurance policy, an operational hedge has no premium.
   answer: false
   solution: |
-    False. No premium is paid, but the hedge is not free. Building or moving a plant costs money and may sacrifice
-    efficiency. And like every hedge it gives up upside (L16 s.6): if the dollar strengthens, dollar revenues are now
-    largely offset by dollar costs, so the exporter no longer gains. Whether it creates value still depends on the
+    False. No premium is paid, but the hedge is not free: like every hedge it gives up upside (L16 s.6). If the dollar
+    strengthens, dollar revenues are now largely offset by dollar costs, so the exporter no longer gains. Whether it creates value still depends on the
     frictions it removes (L16 s.11–15), exactly as for a derivative hedge.
   source: 'L16 s.6, s.17'
   tags: [operational]
@@ -520,7 +519,8 @@
   difficulty: 2
   prompt: |
     **A producer's partial forward hedge.** An oil producer will sell **4 million barrels** next year. Today it sells
-    **3 million** of them forward at **$50 per barrel** (no upfront cost, fairly priced); it will sell the rest at next
+    **3 million** of them forward at **$50 per barrel** (no upfront cost; assume the forward is fairly priced, i.e. it has
+    **zero NPV**); it will sell the rest at next
     year's market price. Next year's price will be **$40** or **$60**, each with probability 50%. The producer must repay
     **$175M** of debt out of next year's revenue; if revenue falls short, it defaults and incurs **$20M** of deadweight
     distress costs. Ignore discounting. Answers in $ millions.
@@ -552,9 +552,9 @@
       solution: |
         Unhedged, low state: \(160 < 175\), so the firm defaults and loses $20M. High state: \(240 > 175\), no default.
         Hedged: \(190\) and \(210\), both above 175, so no default ever.
-        The forward is fairly priced (expected price \(0.5 \times 40 + 0.5 \times 60 = \$50\)), so its only effect on value
-        is the expected distress cost avoided: \(0.5 \times 20 = +\$10\text{M}\). A partial hedge is enough here because it
-        keeps revenue above the debt in the bad state.
+        The forward is assumed to have zero NPV, so its only effect on value is the expected distress cost avoided: \(0.5 \times 20 = +\$10\text{M}\). A partial hedge is enough here because it
+        keeps revenue above the debt in the bad state. (Zero NPV is an assumption here: in general the forward price is set by
+        no arbitrage, \(F_{0,T} = S_0(1+r)^T\), not by expected future prices; see chapter 13.)
     - type: tf
       difficulty: 3
       prompt: 'If the producer owed only $150M, the hedge would still create value, because it narrows the range of revenue from $160–240M to $190–210M.'

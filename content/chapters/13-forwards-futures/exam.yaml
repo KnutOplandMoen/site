@@ -78,8 +78,9 @@ questions:
         solution: |
           False. The formula \(F_{0,T} = S_0(1+r)^T\) assumes that holding the asset gives no benefit other than its
           price. For physical oil that is not true when supply is tight: owning barrels **now** has a **convenience
-          yield**, so the curve can slope down (**backwardation**) with no arbitrage (L16 s.48). The "reverse" trade
-          would require borrowing physical oil from owners who value having it, and they will not lend it for free.
+          yield**, so the curve can slope down (**backwardation**) with no arbitrage (L16 s.48, optional s.59). (A
+          secondary remark, beyond the slides: the "reverse" trade would require borrowing physical oil from owners who
+          value having it.)
           For a non-dividend stock, by contrast, \(F < S_0\) with \(r > 0\) would be an arbitrage.
 
   - id: forwards-futures-exam-02

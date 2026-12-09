@@ -226,7 +226,7 @@
       solution: |
         A means paying $2,000 **less** today and \(634.10 - 585.91 = \$48.19\) **more** per month for 48 months. Solve
         \(2{,}000 = 48.19 \times \frac{1}{m}\left(1 - (1+m)^{-48}\right)\). Trial and error gives \(m = 0.6096\%\) per month, so
-        APR \(= 7.32\%\) (EAR 7.57%).
+        APR \(= 7.32\%\).
     - type: mcq
       difficulty: 2
       prompt: 'Your opportunity cost of money is 4% APR. Which dealer should you choose?'
@@ -244,19 +244,18 @@
   tags: [loans, breakeven-rate]
 
 - id: npv-mortgages-12
-  type: mcq
-  difficulty: 1
-  prompt: 'What effective annual rate corresponds to a mortgage quoted at 5.5% APR, compounded monthly?'
-  choices:
-    - '5.641%'
-    - '5.500%'
-    - '0.458%'
-    - '5.360%'
-  answer: 0
+  type: tf
+  difficulty: 2
+  prompt: |
+    **"Because the house is collateral for the mortgage, the lender bears no risk from a fall in house prices."**
+  answer: false
   solution: |
-    \((1 + 0.055/12)^{12} - 1 = 5.641\%\). Monthly compounding makes the EAR **higher** than the APR, so 5.500% (the APR
-    itself) and anything below it (5.360%) are too low. 0.458% is the monthly rate.
-  tags: [mortgage, apr-ear]
+    False. Collateral means that if the borrower defaults, the lender can foreclose and sell the house (L1 s.64). But
+    if house prices fall far enough, the house can be worth less than the outstanding balance. A borrower with such
+    negative equity is more likely to default, and the sale then recovers less than the lender is owed. The 20% down
+    payment is a cushion against this, not a guarantee.
+  source: 'L1 s.64'
+  tags: [mortgage, collateral]
 
 - id: npv-mortgages-13
   type: open

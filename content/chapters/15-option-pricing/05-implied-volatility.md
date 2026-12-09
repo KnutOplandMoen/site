@@ -99,7 +99,7 @@ illustration and is not tested.
 The VIX spikes when investors are frightened and rush to buy protection (puts), driving option prices up (L18 s.48):
 Black Monday 1987 (about 150), the 1998 Russian crisis, the dot-com collapse, 9/11, the Lehman bankruptcy in 2008
 (about 80), the European debt crisis, the US debt-ceiling standoff, the Greek debt crisis, COVID-19 in 2020 (about 83)
-and the 2025 US tariff shock (about 52). In calm times it sits in the low teens.
+and the 2025 US tariff shock (about 52).
 
 How good a forecast is it? L18 s.49 compares the VIX with the volatility actually realized over the following 20
 trading days (2005–2025). The VIX extracts **forward-looking** estimates of market participants' views about future

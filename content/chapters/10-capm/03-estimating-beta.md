@@ -41,7 +41,7 @@ The lazy way is fine for a first look. Just remember that a provider's beta is i
 
 Rewrite the CAPM in **realized** returns, with time subscripts (s.31):
 
-::: formula The CAPM regression (security characteristic line)
+::: formula The CAPM regression
 \[ r_{i,t} - r_{f,t} = \alpha_i + \beta_i\,(r_{m,t} - r_{f,t}) + \varepsilon_{i,t} \]
 - \(y\) variable: the stock's **excess** return in period \(t\). \(x\) variable: the market's excess return.
 - \(\beta_i\): the **slope**. \(\alpha_i\): the **intercept**. \(\varepsilon_{i,t}\): the residual (the stock-specific surprise).
@@ -114,7 +114,7 @@ How to read this output:
 
 ::: example Apple's CAPM expected return (s.36–37)
 Market proxy: S&P 500. MRP: historical excess return of the S&P 500 over T-bills, 1926–2024, \(\approx 8.44\%\) per year. Risk-free rate: current 1-month T-bill, annualized, 3.7%.
-\[ E[r_{Apple}] = r_f + \beta_{Apple}(E[r_M] - r_f) = 3.7\% + 1.17 \times 8.44\% = 13.57\%. \]
+\[ E[r_{Apple}] = r_f + \beta_{Apple}(E[r_m] - r_f) = 3.7\% + 1.17 \times 8.44\% = 13.57\%. \]
 This is Apple's **cost of equity**, the \(r_E\) that goes into Apple's WACC. Note what is *not* in it: the 0.95%/month historical alpha. The CAPM required return uses beta only.
 :::
 

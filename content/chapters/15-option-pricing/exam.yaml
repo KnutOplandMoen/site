@@ -295,7 +295,9 @@ questions:
         unit: '$'
         tol: '0.5%'
         solution: |
-          \(P = C + Ke^{-rT} - S = 11.46 + 68.96 - 75 = \$5.42\).
+          Put-call parity, \(P = C + \text{PV}(K) - S\). In the Black-Scholes setting \(r\) is continuously
+          compounded, so PV(\(K\)) \(= Ke^{-rT} = 68.96\) (derived: same parity, matching discount factor):
+          \(P = 11.46 + 68.96 - 75 = \$5.42\).
       - type: mcq
         points: 1
         difficulty: 1
@@ -311,13 +313,15 @@ questions:
         points: 3
         difficulty: 3
         prompt: |
-          Forget the \(N(\cdot)\) values. A dealer quotes this call at $5.50. Using only no-arbitrage reasoning, what is the
-          minimum riskless profit per call you can lock in today? Answer in dollars.
+          Forget the \(N(\cdot)\) values. A dealer quotes this call at $5.50. Using only put-call parity and the fact that
+          a put is never worth less than 0, what is the minimum riskless profit per call you can lock in today? Answer
+          in dollars.
         answer: 0.5422
         unit: '$'
         tol: 0.02
         solution: |
-          Parity and \(P \ge 0\) give \(C \ge S - Ke^{-rT} = 75 - 68.96 = 6.04\) for any volatility, so \$5.50 is too
+          Parity and \(P \ge 0\) give \(C \ge S - \text{PV}(K) = 75 - 68.96 = 6.04\) for any volatility (PV(\(K\)) \(= Ke^{-rT}\)
+          with this problem's continuous rate), so \$5.50 is too
           cheap. Buy the call (−5.50), short one share (+75) and lend \(Ke^{-rT}\) (−68.96): \(+\$0.54\) today. At maturity
           the loan pays \$70 and you return the share: if \(S_T > 70\) the call pays \(S_T - 70\) and the net is 0; if
           \(S_T \le 70\) the net is \(70 - S_T \ge 0\).

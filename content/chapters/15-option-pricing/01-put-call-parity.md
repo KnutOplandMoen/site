@@ -95,9 +95,14 @@ only relationship between \(C\), \(P\), \(S\) and the bond price that is arbitra
 :::
 
 ::: note Compounding convention
-In the binomial and parity calculations the course discounts with \((1+r)^T\) (annual or per-period compounding).
-Black-Scholes uses a continuously compounded rate, and then parity reads \(C + Ke^{-rT} = P + S\) (see the
-[Black-Scholes section](/ch/option-pricing/black-scholes/)). Use whichever discount factor matches how \(r\) is quoted.
+The course writes parity only in this discrete form, \(C + K/(1+r)^T = P + S\) (L18 s.13, s.57; L20 s.40), and that is
+the form to use whenever \(r\) is an annual (or per-period) rate. In words: **call + PV(strike) = put + stock**.
+
+*Black-Scholes setting (derived, not on the slides).* Black-Scholes quotes \(r\) continuously compounded, so there the
+present value of the strike is \(Ke^{-rT}\) and parity reads \(C + Ke^{-rT} = P + S\). This is the same relation with
+the matching discount factor (a continuous rate \(r\) is the annual rate \(e^{r} - 1\), and
+\(K/(1+e^{r}-1)^T = Ke^{-rT}\)). Use it only next to a Black-Scholes price (see the
+[Black-Scholes section](/ch/option-pricing/black-scholes/)).
 :::
 
 ### What parity does and does not tell you
@@ -172,6 +177,19 @@ puts (pushing \(P\) up) until \(P = \$9.09\).
 ::::
 
 <div data-q="option-pricing-put-call-parity-20"></div>
+
+### Derived (not on the slides): a floor under the call price
+
+Parity also tells you something when only the **call** is quoted. Rearrange it as \(C = P + S - K/(1+r)^T\). A put can
+never be worth less than zero (it is a right, not an obligation), so
+\[ C \ge S - \frac{K}{(1+r)^T} \quad \text{(and, likewise, } P \ge \tfrac{K}{(1+r)^T} - S\text{)}. \]
+This one-step consequence of parity is not on the slides, but it is how you spot an arbitrage without a put quote.
+If a call trades **below** \(S - K/(1+r)^T\), buy the call, short one share and lend \(K/(1+r)^T\). You collect the
+gap today. At maturity the loan repays \(K\) and you return the share: if \(S_T > K\) you exercise the call and the
+net is 0; if \(S_T \le K\) the net is \(K - S_T \ge 0\). You can never lose later.
+
+*Mini example.* \(S = \$50\), \(K = \$50\), one year, \(r = 10\%\): the floor is \(50 - 50/1.1 = \$4.55\). A call quoted
+at \$4.00 gives \(+50 - 45.45 - 4.00 = +\$0.55\) today with no possible loss at maturity.
 
 Try it yourself: enter market quotes below. The checker computes both sides of parity, tells you which side is cheap,
 lists the arbitrage trades and shows that the combined payoff at maturity is zero whatever the stock does.

@@ -19,15 +19,22 @@ Make the periods shorter and more numerous. Each step the stock moves up or down
 can end up at many different prices. With, say, 900 steps per year and moves of about ±1% per step (the textbook figure
 on L18 s.41), the distribution of the stock's percentage price changes looks **normal** — the familiar bell curve.
 
-The binomial price converges as the tree gets finer. An illustration for a one-year at-the-money call
-(\(S = K = 100\), \(\sigma = 30\%\), \(r = 4\%\), up/down moves sized to match \(\sigma\)):
+As the tree gets finer, the binomial price **converges to the Black-Scholes price**: Black-Scholes is the limit of the
+binomial model (L18 s.40–41; L20 s.41, "Black-Scholes (limit of binomial)"). Black, Scholes and Merton solved that limit
+as the period length goes to zero — continuous trading and continuous rebalancing of the replicating portfolio.
+
+::: note Beyond the course: how fast the tree converges
+An illustration for a one-year at-the-money call (\(S = K = 100\), \(\sigma = 30\%\), \(r = 4\%\)). To build these
+trees the up and down moves must be sized to match \(\sigma\) (\(u = e^{\sigma\sqrt{\Delta t}}\), \(d = 1/u\), with
+\(\Delta t\) the period length); that calibration is not part of the course and is never asked. Only the message
+matters: the price settles down to the Black-Scholes value.
 
 | Periods in the tree | 1 | 2 | 5 | 10 | 50 | 200 | 1,000 | Black-Scholes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Call price | 16.56 | 12.41 | 14.32 | 13.46 | 13.69 | 13.74 | 13.75 | **13.75** |
+:::
 
-Black, Scholes and Merton solved the limit as the period length goes to zero — continuous trading and continuous
-rebalancing of the replicating portfolio.
+<div data-q="option-pricing-black-scholes-27"></div>
 
 ## The formula
 
@@ -104,7 +111,9 @@ and the price of the European put with the same strike.
 \[ C = 100 \times 0.6708 - 93.12 \times 0.5910 = 67.08 - 55.03 = \$12.05. \]
 Replicating portfolio: 0.6708 shares (\$67.08) and borrow \$55.03.
 
-The course gives no separate put formula — use **put-call parity with continuous compounding**:
+The slides give no put formula — use **put-call parity**, \(C + \text{PV}(K) = P + S\) (L18 s.13). In the
+Black-Scholes setting \(r\) is continuously compounded, so the PV of the strike is \(Ke^{-rT}\) (derived: the same
+parity with the matching discount factor):
 \[ P = C + Ke^{-rT} - S = 12.05 + 93.12 - 100 = \$5.17. \]
 :::
 ::::
@@ -121,9 +130,12 @@ The course gives no separate put formula — use **put-call parity with continuo
 | Volatility \(\sigma\) | ↑ | bigger upside, while the downside is capped at zero |
 | Interest rate \(r\) | ↑ | the strike is paid later in PV terms (not on the slide; see the \(r = 0\) Intel example in the [one-period section](/ch/option-pricing/binomial-one-period/): \$12.50 vs \$13.64) |
 
-For a European **put**, the slides state only that it rises with \(\sigma\) (L18 s.50). Beyond the slides, a put
-also falls with \(S\), rises with \(K\) and falls with \(r\). (The effect of \(T\) on a European put is ambiguous;
-you will not need it.)
+For a European **put**, the slides state only that it rises with \(\sigma\) (L18 s.50).
+
+::: note Beyond the course: the other inputs for a put
+A put also falls with \(S\), rises with \(K\) and falls with \(r\); the effect of \(T\) on a European put is ambiguous.
+None of this is on the slides or asked; only "puts, like calls, gain from volatility" is.
+:::
 
 ### Why volatility raises option value
 
@@ -164,8 +176,9 @@ chart to "volatility σ" to see both the call and the put rise with \(\sigma\). 
 ::: pitfall Common mistakes
 - **\(T\) in days instead of years.** 32 days is \(T = 32/365 = 0.0877\), not 32.
 - **Percent vs decimal.** Use \(\sigma = 0.3995\) and \(r = 0.0367\) in the formula, not 39.95 and 3.67.
-- **Wrong discounting.** Black-Scholes discounts with \(e^{-rT}\) (continuous compounding), not \((1+r)^T\). The same
-  applies when you use parity next to a Black-Scholes price: \(P = C + Ke^{-rT} - S\).
+- **Wrong discounting.** Black-Scholes discounts with \(e^{-rT}\) (continuous compounding), not \((1+r)^T\). Parity
+  is always "call + PV(K) = put + stock"; with an annually compounded rate PV(K) \(= K/(1+r)^T\) (the course form),
+  and only next to a Black-Scholes price, where \(r\) is continuous, PV(K) \(= Ke^{-rT}\) (derived).
 - **\(N(x)\) vs \(x\).** Delta is \(N(x)\), a number between 0 and 1 — not \(x\) itself.
 - **"Volatility hurts option values."** It is the opposite: more volatility, more valuable calls *and* puts.
 :::
@@ -183,5 +196,6 @@ price a put via parity; and above all **comparative statics** — "what happens 
 - Units: \(T\) in years, \(r\) continuously compounded, \(\sigma\) annual.
 - \(N(x)\) = delta = shares in the replicating portfolio; \(Ke^{-rT}N(x - \sigma\sqrt{T})\) = amount borrowed.
 - Call value ↑ with \(S\), \(T\), \(\sigma\) (and \(r\)), ↓ with \(K\). Both calls and puts gain from volatility.
-- Microsoft example: \(C = \$14.21\). Puts: use parity \(P = C + Ke^{-rT} - S\).
+- Microsoft example: \(C = \$14.21\). Puts: use parity \(P = C + \text{PV}(K) - S\), with \(\text{PV}(K) = Ke^{-rT}\)
+  in the Black-Scholes setting (derived).
 :::

@@ -110,8 +110,9 @@
     +41.2 at 9%, −89.9 at 10% ⇒ IRR between 9% and 10% (9.30%).
 - front: 'Incremental cash flows for mutually exclusive projects'
   back: |
-    Compute the flows of (bigger/longer project − other project). If the increment has positive NPV (IRR above r, with
-    one sign change), take the bigger/longer project. Same answer as comparing NPVs.
+    Compute the flows of (bigger/longer project − other project). If the increment has positive NPV (its IRR, the
+    **incremental IRR**, is above r, for an outlay followed by inflows), take the bigger/longer project. Same answer as
+    comparing NPVs. The incremental IRR is the rate at which the two NPVs are equal (L3 s.35, s.42).
 - front: 'The good use of IRR'
   back: |
     A breakeven discount rate: the gap between IRR and r shows how sensitive the decision is to the discount rate.

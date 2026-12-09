@@ -119,7 +119,7 @@
     subtracting interest from the project's cash flows as well would count it twice. Project cash flows are computed as
     if there were no interest (the lecture: "supposing there are no interest expenses"). The tax benefit of debt is
     handled later, in the WACC.
-  source: 'L2 s.30; L8 s.15'
+  source: 'L2 s.29; L8 s.15'
   tags: [financing, incremental]
 
 - id: capital-budgeting-npv-rule-in-practice-09

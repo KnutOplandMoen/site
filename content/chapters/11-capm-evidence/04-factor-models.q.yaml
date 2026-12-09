@@ -432,3 +432,18 @@
     **False.** The APT, the general principle behind multifactor models (s.74), says only that there is *some* statistical factor model of returns under which every investment has zero alpha. It does **not** say what the right factors are. Fama and French chose size and B/M empirically, as **proxies** for whatever risks investors care about, because those characteristics predict returns. This is why other researchers propose other factors and the "best" multifactor model is still debated (s.78).
   source: 'L13–14 s.74 (and s.81, optional)'
   tags: [apt, fama-french]
+
+- id: capm-evidence-factor-models-24
+  type: tf
+  difficulty: 1
+  prompt: |
+    True or false: Because you know your own employer well, holding a large share of your savings in your employer's
+    stock is a sensible way to diversify your human capital.
+  answer: false
+  solution: |
+    **False.** Your largest "asset" is usually your non-tradable labor income, and it is exposed to the same shocks as
+    your employer. Holding the employer's stock **adds** to that background risk instead of diversifying it: if the
+    firm does badly you can lose your job and your savings at the same time. The optional bonus slides conclude that it
+    rarely makes sense to hold your employer's stock (L13–14 optional s.79–89, background risk; awareness level).
+  source: 'L13–14 optional bonus slides (background risk)'
+  tags: [background-risk, optional]

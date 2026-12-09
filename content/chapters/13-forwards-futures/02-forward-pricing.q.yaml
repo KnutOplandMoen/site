@@ -459,7 +459,7 @@
       tol: 0.0006
       solution: |
         Per-month rate \(= 4.8\%/12 = 0.4\%\), and \(T = 8\) months:
-        \[ F = 25 \times 1.004^8 = 25 \times 1.032457 = \$25.8113 \text{ per oz.} \]
+        \[ F = 25 \times 1.004^8 = 25 \times 1.032452 = \$25.8113 \text{ per oz.} \]
         The quote ($25.50) is **below** this: the forward is too cheap.
     - type: numeric
       difficulty: 3

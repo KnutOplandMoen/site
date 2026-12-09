@@ -255,7 +255,9 @@
   difficulty: 2
   prompt: |
     A flour miller is long and a farmer is short a forward on 10,000 bushels of wheat at \(F_{0,T} = \$6.00\) per
-    bushel. At maturity the spot price is $6.80 per bushel.
+    bushel. At maturity the spot price is $6.80 per bushel. (Cash settlement, not on the slides: instead of delivering
+    the wheat, the losing side pays the winner the difference between the spot and the forward price, times the
+    quantity.)
   parts:
     - type: numeric
       difficulty: 2
@@ -357,3 +359,18 @@
     does. This is why dealers like matched positions. The desk still bears **counterparty risk**: if gold soars and
     the miner (short to the desk) defaults, the desk keeps its obligation to the jeweler.
   tags: [payoff, counterparty-risk]
+
+- id: forwards-futures-forward-contracts-20
+  type: tf
+  difficulty: 1
+  prompt: |
+    Buffett's warning that derivatives can be "financial weapons of mass destruction" (L16 s.45) applies more to OTC
+    forwards than to exchange-traded futures.
+  answer: true
+  solution: |
+    **True.** His concern was that the value of a derivative that is not "collateralized or guaranteed" depends on the
+    creditworthiness of the counterparty. An OTC forward is a bilateral promise with exactly that risk. Futures are
+    guaranteed by the clearing house, settled daily and backed by margin (L16 s.46), so counterparty risk is
+    essentially gone.
+  source: 'L16 s.45–46'
+  tags: [counterparty-risk, buffett, futures-vs-forwards]

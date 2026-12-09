@@ -1,7 +1,8 @@
 - front: 'Put-call parity (formula)'
   back: |
     \( C + K/(1+r)^T = P + S \) for European options with the same strike \(K\), maturity \(T\) and underlying (no
-    dividends). With continuous compounding: \( C + Ke^{-rT} = P + S \).
+    dividends): call + PV(strike) = put + stock. This discrete form is the course's (L18 s.13, L20 s.40). Only in
+    the Black-Scholes setting, where \(r\) is continuously compounded, PV(\(K\)) \(= Ke^{-rT}\) (derived).
 
 - front: 'Why does put-call parity hold?'
   back: |
@@ -105,7 +106,8 @@
 
 - front: 'Black-Scholes put price'
   back: |
-    Not a separate formula in the course: use parity \(P = C + Ke^{-rT} - S\).
+    Not a separate formula in the course: use parity, \(P = C + \text{PV}(K) - S\). Next to a Black-Scholes price
+    \(r\) is continuously compounded, so PV(\(K\)) \(= Ke^{-rT}\) (derived).
 
 - front: 'Black-Scholes key assumptions'
   back: |

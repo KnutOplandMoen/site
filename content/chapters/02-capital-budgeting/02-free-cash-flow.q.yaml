@@ -360,7 +360,7 @@
     - Interest *is* tax-deductible; that benefit is handled in the WACC.
     - Future interest is not sunk.
     - Projects need not be equity-financed. The point is that financing is kept out of the cash flows.
-  source: 'L2 s.30; L8 s.15'
+  source: 'L2 s.29; L8 s.15'
   tags: [financing, fcf-formula]
 
 - id: capital-budgeting-free-cash-flow-18

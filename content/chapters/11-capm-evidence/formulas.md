@@ -19,7 +19,7 @@ Evidence: Jensen (115 funds, 1945–1964) α ≈ 0 before fees, ≈ −1.1% afte
 | \( \beta_p = \sum_k w_k\beta_k,\ \ \alpha_p = \sum_k w_k\alpha_k \) | Portfolio beta and alpha are weighted averages |
 | Short / inverse position: \(\beta \to -\beta,\ \alpha \to -\alpha\) | 50% inverse-Cramer (\(\beta \approx -1\)) + 50% SPY ⇒ \(\beta_p = 0\) |
 | \( \beta_p = 0 \Rightarrow E[r_p] = r_f + \alpha_p \) | A zero-beta portfolio earns the risk-free rate under the CAPM (not riskless: idiosyncratic risk remains) |
-| Market-neutral SPY weight: \( w = \dfrac{|\beta_{\text{inv}}|}{1 + |\beta_{\text{inv}}|} \) | From \(w \cdot 1 + (1-w)\beta_{\text{inv}} = 0\) |
+| Market-neutral SPY weight: solve \(w \cdot 1 + (1-w)\beta_{\text{inv}} = 0\) | Just \(\beta_p = \sum_k w_k\beta_k = 0\) (s.62); no separate formula to memorize |
 
 Evidence: Cramer α ≈ 0 (2005–09), −2.4%/yr since 2001, β ≈ 1. Hired managers: ≈ 3.5%/yr before vs ≈ 0.6% after (Goyal–Wahal). Berk–Green: inflows + diseconomies of scale kill alpha.
 

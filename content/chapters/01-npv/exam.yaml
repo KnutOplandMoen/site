@@ -241,7 +241,7 @@ questions:
     prompt: |
       **Question 5 (22 points). Valuing a café chain.**
 
-      Forecast free cash flows ($ millions) are 12 in year 1, 15 in year 2 and 18 in year 3. From year 4 on, free cash
+      Forecast (nominal) free cash flows ($ millions) are 12 in year 1, 15 in year 2 and 18 in year 3. From year 4 on, free cash
       flow grows at 2% per year in **real** terms forever. Expected inflation is 2.5% per year. The nominal discount rate is
       10%. The chain has $10M of excess cash, $50M of debt and 5 million shares.
     parts:

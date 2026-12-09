@@ -52,7 +52,8 @@ project with flexibility is
 
 > **value with flexibility = static NPV + option value**,
 
-which is never below the static NPV.
+which is never below the static NPV. (This bookkeeping, and the option-to-wait caveat below, is this site's framing
+of L20 s.43's "flexibility has value", not a formula from the slides.)
 
 ::: pitfall The option to wait is different
 For the **option to wait**, the call *is* the whole investment opportunity: it is the right to pay the investment cost
@@ -155,9 +156,9 @@ bad outcome — like the protective put of the previous chapter.
 
 The same lens applies to the firm's own securities (L20 s.43, L18 s.5):
 
-- **Equity is a call on the firm's assets** with strike equal to the face value of the debt: at maturity shareholders
-  receive \(\max(V - F, 0)\) — they repay the debt only if the assets are worth more than \(F\) (limited liability).
-- **Risky debt = safe bond − put**: debtholders receive \(\min(V, F) = F - \max(F - V, 0)\).
+- **Equity is a call on the firm's assets** with strike equal to the face value of the debt, \(D\): at maturity shareholders
+  receive \(\max(V - D, 0)\) — they repay the debt only if the assets are worth more than \(D\) (limited liability).
+- **Risky debt = safe bond − put**: debtholders receive \(\min(V, D) = D - \max(D - V, 0)\).
 - **Convertible debt** has an embedded call (the right to convert into shares); **warrants** — such as the "penny
   warrants" in the [Buffett case](/ch/cases/buffett/) — are calls issued by the firm.
 
