@@ -6,7 +6,7 @@
     (in $, 2 decimals)
   answer: 8832.1
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     \[ \PV = \frac{1{,}200}{0.06}\left(1 - \frac{1}{1.06^{10}}\right) = 1{,}200 \times 7.3601 = \$8{,}832.10. \]
   tags: [annuity]
@@ -19,7 +19,7 @@
     right after the last deposit? (in $, 2 decimals)
   answer: 472303.93
   unit: '$'
-  tol: 5
+  tol: '0.1%'
   solution: |
     FV of an annuity at the date of the last payment:
     \[ \FV_{30} = 5{,}000 \times \frac{1.07^{30} - 1}{0.07} = 5{,}000 \times 94.4608 = \$472{,}303.93. \]
@@ -34,7 +34,7 @@
     rate. What is the annual payment? (in $, 2 decimals)
   answer: 6261.41
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     The loan amount is the PV of the payments:
     \[ A = \frac{25{,}000 \times 0.08}{1 - 1.08^{-5}} = \frac{2{,}000}{0.31942} = \$6{,}261.41. \]
@@ -53,7 +53,7 @@
       prompt: 'What is the PV of B''s 72 monthly payments? (in $, 2 decimals)'
       answer: 37471.14
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         Monthly rate \(= 4.8\%/12 = 0.4\%\), \(T = 72\):
         \[ \PV = \frac{600}{0.004}\left(1 - \frac{1}{1.004^{72}}\right) = 600 \times 62.4519 = \$37{,}471.14. \]
@@ -62,7 +62,7 @@
       prompt: 'What is the total cost of offer B in today''s dollars? (in $, 2 decimals)'
       answer: 34471.14
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         PV of payments minus the cash back: \(37{,}471.14 - 3{,}000 = \$34{,}471.14\).
     - type: mcq
@@ -88,7 +88,7 @@
     discount rate is 6%. What is the PV of the salary stream? (in $, rounded to the nearest dollar)
   answer: 1539704
   unit: '$'
-  tol: 20
+  tol: '0.1%'
   solution: |
     \[ \PV = \frac{80{,}000}{0.06 - 0.03}\left(1 - \left(\frac{1.03}{1.06}\right)^{30}\right) = 2{,}666{,}667 \times 0.57739 = \$1{,}539{,}704. \]
   tags: [growing-annuity]
@@ -101,7 +101,7 @@
     its PV? (in $, 2 decimals)
   answer: 190476.19
   unit: '$'
-  tol: 1
+  tol: '0.1%'
   solution: |
     With \(r = g\) the formula is 0/0. Use the special case: every term equals \(10{,}000(1.05)^{t-1}/1.05^t = 10{,}000/1.05\).
     \[ \PV = \frac{T \times A}{1+r} = \frac{20 \times 10{,}000}{1.05} = \$190{,}476.19. \]
@@ -121,7 +121,7 @@
       prompt: 'What is the present value (at \(t = 0\)) of her $1.5M target? (in $, 2 decimals)'
       answer: 113056.7
       unit: '$'
-      tol: 2
+      tol: '0.1%'
       solution: |
         \(1{,}500{,}000/1.09^{30} = 1{,}500{,}000/13.2677 = \$113{,}056.70\).
     - type: numeric
@@ -129,7 +129,7 @@
       prompt: 'What must her first deposit (at \(t = 1\)) be? (in $, 2 decimals)'
       answer: 7481.83
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         Set the PV of the growing deposits equal to the PV of the target:
         \[ \frac{X}{0.09 - 0.04}\left(1 - \left(\frac{1.04}{1.09}\right)^{30}\right) = 113{,}056.70 \]
@@ -139,7 +139,7 @@
       prompt: 'How large is her last deposit, at \(t = 30\)? (in $, 2 decimals)'
       answer: 23333.23
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         The 30th deposit has grown 29 times: \(7{,}481.83 \times 1.04^{29} = 7{,}481.83 \times 3.1187 = \$23{,}333.23\).
         (\(1.04^{30}\) would be one growth step too many.)
@@ -148,7 +148,7 @@
       prompt: 'If instead she made 30 **equal** deposits, how large would each have to be? (in $, 2 decimals)'
       answer: 11004.53
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         Level annuity: \(A \times \frac{1}{0.09}\left(1 - 1.09^{-30}\right) = 113{,}056.70\), so \(A = 113{,}056.70/10.2737 = \$11{,}004.53\).
         Equivalently \(1{,}500{,}000/\left[(1.09^{30} - 1)/0.09\right] = 1{,}500{,}000/136.3075\). Growing deposits start lower
@@ -172,7 +172,7 @@
       prompt: 'What is the NPV of the job path? (in $, rounded to the nearest dollar)'
       answer: 1657002
       unit: '$'
-      tol: 30
+      tol: '0.1%'
       solution: |
         35 growing payments starting at \(t = 1\):
         \[ \NPV_{job} = \frac{90{,}000}{0.07 - 0.03}\left(1 - \left(\frac{1.03}{1.07}\right)^{35}\right) = 2{,}250{,}000 \times 0.73645 = \$1{,}657{,}002. \]
@@ -181,7 +181,7 @@
       prompt: 'What is the NPV of the MBA path? (in $, rounded to the nearest dollar)'
       answer: 2700242
       unit: '$'
-      tol: 50
+      tol: '0.1%'
       solution: |
         The salary runs from \(t = 3\) to \(t = 35\): **33 payments**. The formula values it at \(t = 2\):
         \[ V_2 = \frac{160{,}000}{0.07 - 0.04}\left(1 - \left(\frac{1.04}{1.07}\right)^{33}\right) = 5{,}333{,}333 \times 0.60877 = \$3{,}246{,}757. \]
@@ -191,7 +191,7 @@
       prompt: 'By how much does the MBA increase Jordan''s wealth today? (in $, rounded to the nearest dollar)'
       answer: 1043240
       unit: '$'
-      tol: 60
+      tol: '0.1%'
       solution: |
         \(2{,}700{,}242 - 1{,}657{,}002 = \$1{,}043{,}240\). Do the MBA, since it has the higher NPV.
   source: 'Like Midterm S25 Q3'
@@ -205,7 +205,7 @@
     today). Your discount rate is 0.5% per month. What is the PV of the rent? (in $, 2 decimals)
   answer: 23354.05
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     Annuity due: \(\PV = 2{,}000 + 2{,}000 \times \frac{1}{0.005}\left(1 - 1.005^{-11}\right) = 2{,}000 + 21{,}354.05 = \$23{,}354.05\).
     Equivalently, the ordinary annuity times \(1.005\): \(23{,}237.86 \times 1.005\).
@@ -239,7 +239,7 @@
     NPV of this "scholarship" from the **foundation's** point of view? (in $, 2 decimals)
   answer: -11431.41
   unit: '$'
-  tol: 1
+  tol: '0.1%'
   solution: |
     Outflows: \(15{,}000 \times \frac{1}{0.05}(1 - 1.05^{-4}) = 15{,}000 \times 3.5460 = 53{,}189.26\).
 
@@ -420,7 +420,7 @@
     dollar)
   answer: 346212
   unit: '$'
-  tol: 10
+  tol: '0.1%'
   solution: |
     FV of a growing annuity at the last payment:
     \[ \FV_{25} = 3{,}000 \times \frac{1.08^{25} - 1.05^{25}}{0.08 - 0.05} = 3{,}000 \times \frac{6.8485 - 3.3864}{0.03} = \$346{,}212. \]

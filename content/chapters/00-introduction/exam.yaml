@@ -128,8 +128,8 @@ questions:
         solution: |
           B is **underpriced** ($995 < $1,003.50). Buy it and sell the replicating claims. B's payments ($50 and
           $1,050) exactly cover what you owe on the claims you sold, so all future cash flows cancel. Merely
-          holding B is a good investment but not an arbitrage, because it requires money down. The first choice
-          would lose money.
+          holding B is a good investment but not an arbitrage, because it requires money down. Selling B and buying
+          the claims would lose money ($8.50 per bond).
       - type: numeric
         points: 6
         difficulty: 1

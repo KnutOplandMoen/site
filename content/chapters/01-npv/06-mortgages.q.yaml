@@ -6,7 +6,7 @@
     APR, compounded monthly. What is the monthly payment? (in $, 2 decimals)
   answer: 4088.08
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     Loan \(= 0.9 \times 800{,}000 = \$720{,}000\). Monthly rate \(r = 0.055/12 = 0.45833\%\), \(T = 360\):
     \[ A = \frac{720{,}000 \times 0.0045833}{1 - 1.0045833^{-360}} = \$4{,}088.08. \]
@@ -21,7 +21,7 @@
     payment is interest? (in $, 2 decimals)
   answer: 3300
   unit: '$'
-  tol: 0.05
+  tol: '0.1%'
   solution: |
     Interest \(= r \times \text{balance} = (0.055/12) \times 720{,}000 = \$3{,}300.00\).
   source: 'L1 s.69'
@@ -35,7 +35,7 @@
     how much does the balance fall in month 1? (in $, 2 decimals)
   answer: 788.08
   unit: '$'
-  tol: 0.05
+  tol: '0.1%'
   solution: |
     Principal \(= 4{,}088.08 - 3{,}300.00 = \$788.08\). The balance falls to \(720{,}000 - 788.08 = \$719{,}211.92\). Over 80%
     of the first payment is interest.
@@ -50,7 +50,7 @@
     120th payment (10 years)? (in $, rounded to the nearest dollar)
   answer: 594295
   unit: '$'
-  tol: 10
+  tol: '0.1%'
   solution: |
     Balance = PV of the 240 remaining payments at the loan rate:
     \[ B_{120} = 4{,}088.08 \times \frac{1}{0.0045833}\left(1 - 1.0045833^{-240}\right) = \$594{,}295. \]
@@ -66,7 +66,7 @@
     30 years if you never prepay? (in $, rounded to the nearest dollar)
   answer: 751709
   unit: '$'
-  tol: 20
+  tol: '0.1%'
   solution: |
     Total payments \(= 360 \times 4{,}088.08 = \$1{,}471{,}709\). Subtracting the principal of $720,000 leaves **$751,709** of
     interest, more than the amount borrowed. (Undiscounted, so it is not a measure of cost in PV terms: at the loan
@@ -124,7 +124,7 @@
     payment? (in $, 2 decimals)
   answer: 5883
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     \(T = 180\): \(A = 720{,}000 \times 0.0045833/(1 - 1.0045833^{-180}) = \$5{,}883.00\). That is 44% higher than the 30-year
     payment ($4,088.08), but total interest falls from $751,709 to \(180 \times 5{,}883.00 - 720{,}000 = \$338{,}940\).
@@ -143,7 +143,7 @@
       prompt: 'What is your current monthly payment? (in $, 2 decimals)'
       answer: 1995.91
       unit: '$'
-      tol: 0.05
+      tol: '0.1%'
       solution: |
         \(r_0 = 0.07/12\): \(A_0 = 300{,}000 \times r_0/(1 - (1+r_0)^{-360}) = \$1{,}995.91\).
     - type: numeric
@@ -151,7 +151,7 @@
       prompt: 'What is the outstanding balance after 72 payments? (in $, 2 decimals)'
       answer: 278074.66
       unit: '$'
-      tol: 2
+      tol: '0.1%'
       solution: |
         PV of the remaining 288 payments at the old rate:
         \(1{,}995.91 \times \frac{1}{r_0}\left(1 - (1+r_0)^{-288}\right) = \$278{,}074.66\).
@@ -160,7 +160,7 @@
       prompt: 'What would the new monthly payment be (same end date, 288 months)? (in $, 2 decimals)'
       answer: 1700.16
       unit: '$'
-      tol: 0.1
+      tol: '0.1%'
       solution: |
         \(r_1 = 0.0525/12\): \(A_1 = 278{,}074.66 \times r_1/(1 - (1+r_1)^{-288}) = \$1{,}700.16\). Monthly saving:
         \(1{,}995.91 - 1{,}700.16 = \$295.75\).
@@ -171,7 +171,7 @@
         rounded to the nearest dollar)
       answer: 45372
       unit: '$'
-      tol: 15
+      tol: '0.1%'
       solution: |
         \(\PV(\text{savings}) = 295.75 \times \frac{1}{r_1}\left(1 - (1+r_1)^{-288}\right) = \$48{,}372\). Net of the fee:
         \(48{,}372 - 3{,}000 = +\$45{,}372\). **Refinance.**
@@ -189,7 +189,7 @@
       prompt: 'What is the monthly payment with Dealer A? (in $, 2 decimals)'
       answer: 634.1
       unit: '$'
-      tol: 0.05
+      tol: '0.1%'
       solution: |
         \(27{,}000 \times 0.005/(1 - 1.005^{-48}) = \$634.10\).
     - type: numeric
@@ -197,7 +197,7 @@
       prompt: 'What is the monthly payment with Dealer B? (in $, 2 decimals)'
       answer: 585.91
       unit: '$'
-      tol: 0.05
+      tol: '0.1%'
       solution: |
         \(24{,}000 \times (0.08/12)/(1 - (1 + 0.08/12)^{-48}) = \$585.91\).
     - type: numeric
@@ -278,7 +278,7 @@
     requires a 20% down payment. What is the most expensive home you can buy? (in $, rounded to the nearest dollar)
   answer: 625469
   unit: '$'
-  tol: 10
+  tol: '0.1%'
   solution: |
     Maximum loan = PV of 360 payments of $3,000 at 0.5% per month:
     \(3{,}000 \times \frac{1}{0.005}\left(1 - 1.005^{-360}\right) = \$500{,}375\). The loan is 80% of the price, so the price is
@@ -311,7 +311,7 @@
     during the first year (12 payments)? (in $, rounded to the nearest dollar)
   answer: 16387
   unit: '$'
-  tol: 3
+  tol: '0.1%'
   solution: |
     Balance after 12 payments = PV of the remaining 348 payments \(= \$393{,}112\). Principal repaid in year 1
     \(= 400{,}000 - 393{,}112 = \$6{,}888\). Payments made \(= 12 \times 1{,}939.53 = \$23{,}274\). Interest

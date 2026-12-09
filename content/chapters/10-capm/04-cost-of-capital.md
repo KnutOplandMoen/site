@@ -68,7 +68,7 @@ Without taxes the WACC would be \(0.6 \times 12.8\% + 0.4 \times 3\% = 8.88\% = 
 
 ::: formula Weighted average cost of capital (L20 s.20)
 \[ r_{WACC} = \frac{E}{D+E}\,r_E + \frac{D}{D+E}\,(1-\tau)\,r_D, \qquad V_0 = \sum_{t=1}^{T}\frac{CF_t}{(1 + r_{WACC})^t} \]
-- \(r_E\) comes **from the CAPM** using the (relevered) equity beta. \(r_D\) is the cost of debt: its yield, or \(r_f + \beta_D \times \text{MRP}\).
+- \(r_E\) comes **from the CAPM** using the (relevered) equity beta. \(r_D\) is the cost of debt: its expected return, \(r_f + \beta_D \times \text{MRP}\). For safe (investment-grade) debt the yield is a good proxy. For risky debt, remember that the yield is the *promised* return, which exceeds the expected return because of possible default. The course (e.g. the Buffett case) still uses the yield as an approximation for \(r_D\).
 - \(CF_t\) = expected after-tax free cash flows of the project **as if all-equity financed**. The tax shield is in the discount rate, not in the cash flows.
 - Valid when \(D/V\) is held constant. The WACC captures the tax benefit of debt but **not** financial-distress costs.
 :::

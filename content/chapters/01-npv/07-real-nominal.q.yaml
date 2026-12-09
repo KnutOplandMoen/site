@@ -48,7 +48,7 @@
     worth in today's purchasing power? (in $, rounded to the nearest dollar)
   answer: 539391
   unit: '$'
-  tol: 5
+  tol: '0.1%'
   solution: |
     \(1{,}000{,}000/1.025^{25} = 1{,}000{,}000/1.8539 = \$539{,}391\). Inflation alone nearly halves the purchasing power.
     (This is a real **value**, not a present value: the time value of money is not included.)
@@ -125,7 +125,7 @@
       prompt: 'What must his first deposit be? (in $, 2 decimals)'
       answer: 15773.87
       unit: '$'
-      tol: 2
+      tol: '0.1%'
       solution: |
         PV of the target: \(1{,}500{,}000/1.08^{25} = \$219{,}027\). Growing-annuity factor:
         \(\frac{1}{0.05}\left(1 - (1.03/1.08)^{25}\right) = 13.885\). So \(X = 219{,}027/13.885 = \$15{,}773.87\).
@@ -136,7 +136,7 @@
         dollar)
       answer: 809086
       unit: '$'
-      tol: 5
+      tol: '0.1%'
       solution: |
         \(1{,}500{,}000/1.025^{25} = \$809{,}086\).
     - type: numeric
@@ -146,7 +146,7 @@
         part? (in $, rounded to the nearest dollar)
       answer: 1912068
       unit: '$'
-      tol: 10
+      tol: '0.1%'
       solution: |
         \(809{,}086 \times 1.035^{25} = \$1{,}912{,}068\). Equivalently \(1{,}500{,}000 \times (1.035/1.025)^{25}\).
     - type: numeric
@@ -156,7 +156,7 @@
         nominal target? (in $, 2 decimals)
       answer: 20107.15
       unit: '$'
-      tol: 3
+      tol: '0.1%'
       solution: |
         The required deposit is proportional to the target:
         \(X_{new} = 15{,}773.87 \times 1{,}912{,}068/1{,}500{,}000 = 15{,}773.87 \times (1.035/1.025)^{25} = \$20{,}107.15\).
@@ -185,7 +185,7 @@
     nominal discount rate is 6%. What is the pension worth today? (in $, rounded to the nearest dollar)
   answer: 1047474
   unit: '$'
-  tol: 15
+  tol: '0.1%'
   solution: |
     **Real route:** \(r_{real} = 1.06/1.02 - 1 = 3.9216\%\), and a level real annuity:
     \(60{,}000 \times \frac{1}{0.039216}\left(1 - 1.039216^{-30}\right) = \$1{,}047{,}474\).

@@ -12,6 +12,12 @@
 - front: 'Net position in the risk-free asset across all investors'
   back: |
     **Zero.** The risk-free asset is in zero net supply: total borrowing = total lending. Use it to fill in a missing entry in the investor table.
+- front: 'What is the risk-free rate compensation for? (L13–14 s.14 annotation)'
+  back: |
+    \( r_f \approx \) **inflation + \(r^*\)**, where \(r^*\) (the real rate) is the **compensation for deferring consumption**. The risk premium on top of it is the compensation for bearing (systematic) risk: \(E(R_i) = r_f + \text{risk premium}\).
+- front: 'A stock''s Sharpe ratio under the CAPM'
+  back: |
+    \( \frac{E[r_i]-r_f}{\sigma_i} = \rho_{im}\,\frac{E[r_m]-r_f}{\sigma_m} \). It depends on the stock's **correlation** with the market, not on its beta, and can never exceed the market's Sharpe ratio. That is why individual stocks lie below the CML.
 - front: 'The CAPM equation'
   back: |
     \( E[r_i] = r_f + \beta_i\,(E[r_m]-r_f) \). Risk premium = quantity of systematic risk (\(\beta_i\)) × price of risk (MRP). It gives the expected return, the cost of capital and the risk-adjusted discount rate.

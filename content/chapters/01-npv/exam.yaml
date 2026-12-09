@@ -151,7 +151,7 @@ questions:
         prompt: 'What is your current monthly payment? (in $, 2 decimals)'
         answer: 2997.75
         unit: '$'
-        tol: 0.1
+        tol: '0.1%'
         solution: |
           \(r = 0.06/12 = 0.5\%\), \(T = 360\): \(A = 500{,}000 \times 0.005/(1 - 1.005^{-360}) = \$2{,}997.75\).
       - type: numeric
@@ -160,7 +160,7 @@ questions:
         prompt: 'What is the outstanding balance after the 60th payment? (in $, rounded to the nearest dollar)'
         answer: 465272
         unit: '$'
-        tol: 10
+        tol: '0.1%'
         solution: |
           PV of the remaining 300 payments at the loan rate:
           \(2{,}997.75 \times \frac{1}{0.005}\left(1 - 1.005^{-300}\right) = \$465{,}272\). Only about $34,700 of principal has
@@ -171,7 +171,7 @@ questions:
         prompt: 'What would the new monthly payment be? (in $, 2 decimals)'
         answer: 2586.13
         unit: '$'
-        tol: 0.2
+        tol: '0.1%'
         solution: |
           \(r_1 = 0.045/12 = 0.375\%\), \(T = 300\): \(A_1 = 465{,}272 \times 0.00375/(1 - 1.00375^{-300}) = \$2{,}586.13\).
       - type: numeric
@@ -182,7 +182,7 @@ questions:
           rounded to the nearest dollar)
         answer: 68055
         unit: '$'
-        tol: 30
+        tol: '0.1%'
         solution: |
           Monthly saving \(= 2{,}997.75 - 2{,}586.13 = \$411.62\) for 300 months:
           \(\PV = 411.62 \times \frac{1}{0.00375}\left(1 - 1.00375^{-300}\right) = \$74{,}055\). NPV \(= 74{,}055 - 6{,}000 = +\$68{,}055\).

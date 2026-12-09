@@ -24,7 +24,7 @@ W.register('risk-management-threshold', (el, W) => {
     narrow = el.clientWidth > 0 && el.clientWidth < 560;
     const shDraw = Math.max(sh, 3); // keep the spike drawable when h is close to 1
     const peak = Math.max(pdf(mu, mu, sg), pdf(mu, mu, shDraw));
-    const ch = W.chart(holder, { x: [0, 200], y: [0, peak * 1.08], w: narrow ? 360 : 640, h: narrow ? 300 : 280, xlabel: 'Cash available next year ($M)',
+    const ch = W.chart(holder, { x: [0, 200], y: [0, peak * 1.08], w: narrow ? 400 : 640, h: narrow ? 300 : 280, xlabel: 'Cash available next year ($M)',
       ylabel: 'Likelihood', yticks: [0], yfmt: () => '', xticks: narrow ? [0, 50, 100, 150, 200] : [0, 25, 50, 75, 100, 125, 150, 175, 200], xfmt: (v) => '$' + v });
     const g = ch.layer();
     const curve = (s) => { const pts = []; for (let x = 0; x <= 200; x += 1) pts.push([x, pdf(x, mu, s)]); return pts; };
@@ -39,12 +39,12 @@ W.register('risk-management-threshold', (el, W) => {
     if (h > 0) ch.path(g, curve(shDraw), 's1');
     // threshold
     ch.add('line', { parent: g, x1: ch.sx(K), x2: ch.sx(K), y1: ch.sy(0), y2: ch.m.t, class: 's4', 'stroke-dasharray': '5 4' });
-    const left = K >= 30; // label on the left of the line (the tail side) unless K is near the axis
+    const left = ch.sx(K) > 150; // label on the left of the line (the tail side) unless K is near the axis
     const lxK = ch.sx(K) + (left ? -6 : 6), anc = left ? 'end' : 'start';
     ch.add('text', { parent: g, x: lxK, y: ch.m.t + 12, 'text-anchor': anc }, 'Threshold K = $' + K + 'M');
     ch.add('text', { parent: g, x: lxK, y: ch.m.t + 26, 'text-anchor': anc }, 'below K: lose ' + f1(D));
     // legend
-    const lx = ch.w - ch.m.r - (narrow ? 130 : 150);
+    const lx = ch.w - ch.m.r - 150;
     ch.add('line', { parent: g, x1: lx, x2: lx + 22, y1: ch.m.t + 8, y2: ch.m.t + 8, class: 's3' });
     ch.add('text', { parent: g, x: lx + 27, y: ch.m.t + 12 }, 'Unhedged');
     ch.add('line', { parent: g, x1: lx, x2: lx + 22, y1: ch.m.t + 24, y2: ch.m.t + 24, class: 's1' });

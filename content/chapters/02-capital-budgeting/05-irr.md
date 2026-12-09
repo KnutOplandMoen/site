@@ -35,7 +35,8 @@ Without a spreadsheet you can find the IRR exactly in a few special cases, and o
 | Two periods: \(-I, C_1, C_2\) | Solve the quadratic \(C_2 x^2 + C_1 x - I = 0\) for \(x = 1/(1+\IRR)\) |
 | Anything else | Trial and error: if NPV > 0 at rate \(a\) and NPV < 0 at rate \(b\), the IRR is between them |
 
-For example, \(-100, +60, +60\): \(60x^2 + 60x - 100 = 0\) gives \(x = \frac{-60 + \sqrt{60^2 + 4\times 60 \times 100}}{120} = 0.8844\), so \(\IRR = 1/0.8844 - 1 = 13.07\%\).
+For example, \(-100, +60, +60\): solve \(60x^2 + 60x - 100 = 0\),
+\[ x = \frac{-60 + \sqrt{60^2 + 4\times 60 \times 100}}{120} = 0.8844, \qquad \IRR = \frac{1}{0.8844} - 1 = 13.07\%. \]
 
 <div data-q="capital-budgeting-irr-02"></div>
 

@@ -139,7 +139,8 @@
       solution: |
         S is **overpriced** relative to its parts ($650 > $640), so sell the expensive side (S) and buy the cheap side
         (the claims). The claims pay exactly what you owe on S in years 1 and 2. Buying S would be the arbitrage only
-        if S were *under*priced. "Riskless" does not mean "correctly priced", so the last two choices are wrong.
+        if S were *under*priced. "Riskless" does not mean "correctly priced", so neither "buy S and hold it" nor
+        "there is no arbitrage" is right: holding S needs money down, and the mispricing is an arbitrage.
     - type: numeric
       difficulty: 1
       prompt: 'How much riskless profit (in $, today) does that strategy make per unit of S?'
@@ -212,13 +213,15 @@
     - Risky assets must be priced below the risk-free PV of their expected payoff.
   answer: [0, 1, 3]
   solution: |
-    The first, second and fourth choices are versions of the law of one price: same cash flows, same price. Value
-    additivity is the same statement applied to a stream and its parts, and replication is the same statement
-    applied to a portfolio and an asset.
+    Correct: "identical cash flows trade at the same price", "the value of a stream equals the sum of its pieces"
+    and "a replicating portfolio costs the same as the asset". All three are versions of the law of one price: same
+    cash flows, same price. Value additivity is that statement applied to a stream and its parts, and replication
+    is that statement applied to a portfolio and an asset.
 
-    The third choice is wrong. Different risks command different expected returns.
+    "All assets must offer the same expected return" is wrong. Different risks command different expected returns.
 
-    The fifth choice is a consequence of **risk aversion**, not of no arbitrage. A risk-neutral world would also
+    "Risky assets must be priced below the risk-free PV of their expected payoff" is a consequence of
+    **risk aversion**, not of no arbitrage. A risk-neutral world would also
     have no arbitrage, but its risky assets would sell at the risk-free PV of their expected payoffs.
   tags: [no-arbitrage]
 

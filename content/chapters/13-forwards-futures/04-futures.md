@@ -113,7 +113,6 @@ The lecture's WTI chart shows how the curve's **shape** changes with market cond
 <svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Schematic futures curves: upward sloping, flat, backwardation">
   <line class="axis" x1="60" y1="20" x2="60" y2="210"/>
   <line class="axis" x1="60" y1="210" x2="620" y2="210"/>
-  <line class="grid dash" x1="60" y1="120" x2="620" y2="120"/>
   <path class="s3" d="M70 120 C 250 104, 420 82, 600 60"/>
   <path class="s2" d="M70 120 L 600 120"/>
   <path class="s4" d="M70 120 C 230 150, 420 172, 600 182"/>

@@ -159,6 +159,8 @@ of its NPV, and the baseline value is the wrong benchmark.
 
 <div data-q="cases-tottenham-05"></div>
 
+<div data-q="cases-tottenham-20"></div>
+
 ## Step 4: the stadium, the striker, or both (Q2)
 
 The guidelines suggest an **incremental** approach. For each alternative, ask which lines of the cash-flow formula
@@ -189,7 +191,10 @@ revenue boost is \(p \times 24\%\). Discount **expected** cash flows at the give
 :::: example Hypothetical incremental analysis (£ millions)
 **Stadium (hypothetical):** costs £120M at \(t = 0\) and opens in year 1. It raises revenue by 35% of baseline revenue
 (e.g., \(0.35 \times 104 = 36.4\) in year 1). The extra revenue carries a 40% EBITDA margin. Depreciation = maintenance
-capex = £3M a year. Same \(\tau = 30\%\), \(w = -58\%\), \(g = 2.5\%\) after year 5.
+capex = £3M a year. Same \(\tau = 30\%\), \(w = -58\%\), \(g = 2.5\%\) after year 5. To keep the example short, the
+£120M construction cost is **not depreciated for tax**: only the £3M of maintenance capex is. (In a full model you would
+depreciate the £120M over the stadium's life and add its tax shield \(\tau \times Dep\) each year, which would raise
+the stadium's NPV.)
 
 **Striker (hypothetical):** transfer fee £20M at \(t=0\), amortised (tax-deductibly) at £5M a year over a 4-year
 contract; wages £5M a year in years 1–4. If healthy (probability 75%), revenue rises by 8% without the new stadium or
@@ -219,8 +224,17 @@ In year 5 the boost disappears, so the working capital release **reverses** (an 
 **NPV(2b) ≈ −£18.0M.** In the old stadium the striker does not pay for himself.
 
 **Q2c: both.** Add the stadium's incremental NPV and the striker's incremental NPV *given the stadium*. The expected
-boost is now \(0.75 \times 24\% = 18\%\) of the larger, stadium-level revenue (\(1.35 \times\) baseline). That gives
-NPV(striker | stadium) ≈ +£7.4M, so **NPV(2c) ≈ 14.8 + 7.4 = +£22.2M**.
+boost is now \(0.75 \times 24\% = 18\%\) of the larger, stadium-level revenue (\(1.35 \times\) baseline): in year 1,
+\(0.18 \times 1.35 \times 104 = 25.27\). Year 1: \(\Delta EBITDA = 0.5 \times 25.27 - 5 = 7.64\), so
+\(\Delta FCF_1 = 0.7 \times 7.64 + 0.3 \times 5 + 0.58 \times 25.27 = 5.35 + 1.50 + 14.66 = 21.50\).
+When he leaves, the release reverses (year 5: \(-0.58 \times 27.70 = -16.07\)).
+
+| Year | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| \(\Delta\) revenue (striker, given stadium) | | 25.27 | 26.24 | 26.97 | 27.70 | 0 |
+| \(\Delta FCF\) | −20.00 | 21.50 | 7.75 | 7.86 | 8.12 | −16.07 |
+
+Discounting this row at 10.25% gives NPV(striker | stadium) ≈ +£7.4M, so **NPV(2c) ≈ 14.8 + 7.4 = +£22.2M**.
 
 **Ranking:** 2c (+22.2) > 2a (+14.8) > baseline (0) > 2b (−18.0). Under these assumptions, sign the striker *only together
 with* the stadium. Adding the NPVs of 2a and 2b would have given −3.2 and the wrong answer.
@@ -228,6 +242,8 @@ with* the stadium. Adding the NPVs of 2a and 2b would have given −3.2 and the 
 ::::
 
 <div data-q="cases-tottenham-09"></div>
+
+<div data-q="cases-tottenham-19"></div>
 
 ::: pitfall Common mistakes in Q2
 - Adding NPV(2a) and NPV(2b) to get NPV(2c). This ignores the interaction.

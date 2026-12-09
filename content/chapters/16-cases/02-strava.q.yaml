@@ -1,16 +1,21 @@
 - id: cases-strava-01
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A VC offers to invest $3M in a start-up for 25% of the fully diluted post-money equity. What **pre-money**
-    valuation does the offer imply, in $ millions?
-  answer: 9
-  unit: '$M'
-  tol: 0.01
+    valuation does the offer imply?
+  choices:
+    - '$12M'
+    - '$4M'
+    - '$9M'
+    - '$15M'
+  answer: 2
   solution: |
     \(\text{Post} = 3/0.25 = \$12\)M; \(\text{Pre} = 12 - 3 = \$9\)M.
-    Same logic as Strava: \(4.595/0.3919 = \$11.72\)M post and \(\$7.13\)M pre. Dividing the investment by the
-    pre-money (3/9 = 33%) instead of the post-money (3/12 = 25%) is the classic mistake.
+    Same logic as Strava: \(4.595/0.3919 = \$11.72\)M post and \(\$7.13\)M pre.
+    \$12M is the **post**-money (it includes the VC's own cash). \$4M is \(3/0.75\): dividing by the founders' share
+    makes no sense. \$15M adds the investment to the post-money instead of subtracting it. Dividing the investment by
+    the pre-money (3/9 = 33%) instead of the post-money (3/12 = 25%) is the classic mistake.
   source: 'Strava term sheet; L7 s.39–41'
   tags: [dilution, post-money, strava]
 
@@ -163,16 +168,21 @@
   tags: [sensitivity, discount-rate, strava]
 
 - id: cases-strava-11
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A Series A preferred stock carries a 5% dividend on a $4M investment. As a first pass, value the dividend as a
-    perpetuity at a 16% discount rate. What is it worth, in $ millions?
-  answer: 1.25
-  unit: '$M'
-  tol: 0.01
+    perpetuity at a 16% discount rate. What is it worth?
+  choices:
+    - '$0.20M'
+    - '$1.25M'
+    - '$0.31M'
+    - '$1.45M'
+  answer: 1
   solution: |
     Annual dividend \(= 0.05 \times 4 = \$0.2\)M; perpetuity value \(= 0.2/0.16 = \$1.25\)M.
+    \$0.20M is one year's dividend, not its value. \$0.31M divides the 5% rate by 16% and forgets the \$4M base
+    (\(0.05/0.16\)). \$1.45M treats the first dividend as paid today (\(0.2 + 1.25\)).
     For Strava: \(0.04 \times 4.595 = \$183{,}800\), so \(0.1838/0.16 = \$1.149\)M. Both are **upper bounds** when the
     dividend is non-cumulative and paid only if declared.
   tags: [perpetuity, preferred-stock, strava]
@@ -184,14 +194,19 @@
     **Valuing Strava's preferred dividend more carefully.** The Series A preferred dividend is 4% of $4.595M =
     $183,800 a year, non-cumulative. Use 16% throughout. Sigma owns 39.19% on an as-converted basis.
   parts:
-    - type: numeric
+    - type: mcq
       difficulty: 1
-      prompt: 'Value the dividend as a 5-year annuity (first payment in 1 year), in $ millions.'
-      answer: 0.602
-      unit: '$M'
-      tol: '1%'
+      prompt: 'Value the dividend as a 5-year annuity (first payment in 1 year).'
+      choices:
+        - '$0.919M'
+        - '$0.698M'
+        - '$0.602M'
+        - '$1.149M'
+      answer: 2
       solution: |
         \[ 0.1838 \times \frac{1 - 1.16^{-5}}{0.16} = 0.1838 \times 3.2743 = \$0.602\text{M}. \]
+        \$0.919M is \(5 \times 0.1838\), with no discounting. \$0.698M treats the first payment as immediate (an
+        annuity due, \(0.602 \times 1.16\)). \$1.149M is the perpetuity.
     - type: numeric
       difficulty: 2
       prompt: |
@@ -358,7 +373,9 @@
   solution: |
     Anti-dilution (A) protects Sigma in a down round. Pro-rata rights (B) give Sigma the option to invest more if
     Strava succeeds. Protective provisions (D) give Sigma veto power. Mandatory conversion at a qualified IPO (C)
-    mainly protects the **common** holders: it removes the preferences once the company is a clear success. The
+    mainly protects the **common** holders: it removes the preferences once the company is a clear success. (Its
+    thresholds, an IPO at ≥ 3× the Series A price raising ≥ \$20M, do protect Sigma from being forced to convert
+    in a weak IPO. But the clause's main effect is to end Sigma's preferences, which helps the common holders.) The
     founders' board seats (E) protect the founders.
   tags: [term-sheet, covenants, strava]
 

@@ -344,8 +344,8 @@
       solution: |
         Cash flows: −18, 24.384, 7.68, 7.68, −16.704 at \(t = 0 \ldots 4\).
         \[ \NPV = -18 + \frac{24.384}{1.1025} + \frac{7.68}{1.1025^2} + \frac{7.68}{1.1025^3} - \frac{16.704}{1.1025^4}
-           = -18 + 22.117 + 6.318 + 5.731 - 11.286 = +4.86. \]
-        Sign him (given the stadium). Forgetting the year-4 reversal would overstate the NPV by \(16.704/1.1025^4 = 11.29\).
+           = -18 + 22.117 + 6.318 + 5.731 - 11.306 = +4.86. \]
+        Sign him (given the stadium). Forgetting the year-4 reversal would overstate the NPV by \(16.704/1.1025^4 = 11.31\).
     - type: tf
       difficulty: 3
       prompt: |

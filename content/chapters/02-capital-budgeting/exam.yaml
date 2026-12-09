@@ -221,8 +221,9 @@ questions:
         unit: '%'
         tol: 0.03
         solution: |
-          With \(x = 1/(1+\IRR)\): \(600x^2 + 600x - 1{,}000 = 0 \Rightarrow x = \frac{-600 + \sqrt{600^2 + 4 \times 600 \times 1{,}000}}{1{,}200} = 0.8844\),
-          so \(\IRR = 13.07\%\). (Project B's IRR is about 21.9%.)
+          With \(x = 1/(1+\IRR)\): \(600x^2 + 600x - 1{,}000 = 0\), so
+          \[ x = \frac{-600 + \sqrt{600^2 + 4 \times 600 \times 1{,}000}}{1{,}200} = 0.8844 \;\Rightarrow\; \IRR = 13.07\%. \]
+          (Project B's IRR is about 21.9%.)
       - type: numeric
         points: 3
         difficulty: 1

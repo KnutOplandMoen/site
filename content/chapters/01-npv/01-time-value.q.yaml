@@ -18,7 +18,7 @@
     What is the present value of $5,000 received one year from now if the discount rate is 4%? (in $, 2 decimals)
   answer: 4807.69
   unit: '$'
-  tol: 0.02
+  tol: '0.1%'
   solution: |
     \[ \PV = \frac{5{,}000}{1.04} = \$4{,}807.69. \]
   source: 'L1 s.20'
@@ -32,7 +32,7 @@
     today? (in $, 2 decimals)
   answer: 16658.56
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     \[ \PV = \frac{25{,}000}{1.07^6} = \frac{25{,}000}{1.500730} = \$16{,}658.56. \]
   tags: [pv]
@@ -155,7 +155,7 @@
       prompt: 'What is its PV if the cash flow is as safe as T-bills (discount at 3.3%)? (in $, 2 decimals)'
       answer: 45359.58
       unit: '$'
-      tol: 0.5
+      tol: '0.1%'
       solution: |
         \(50{,}000/1.033^3 = 50{,}000/1.102303 = \$45{,}359.58\).
     - type: numeric
@@ -163,7 +163,7 @@
       prompt: 'What is its PV if it is as risky as large stocks (discount at 11.2%)? (in $, 2 decimals)'
       answer: 36362.66
       unit: '$'
-      tol: 0.5
+      tol: '0.1%'
       solution: |
         \(50{,}000/1.112^3 = 50{,}000/1.375037 = \$36{,}362.66\).
     - type: numeric
@@ -171,7 +171,7 @@
       prompt: 'By how many dollars does risk reduce the value of this cash flow today? (in $, 2 decimals)'
       answer: 8996.92
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         \(45{,}359.58 - 36{,}362.66 = \$8{,}996.92\). This is the price of risk: investors require a 7.9-point risk
         premium to hold stock-like risk, which shows up as a lower value today.
@@ -186,7 +186,7 @@
     (in $, 2 decimals)
   answer: 9163.07
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     Measure time in years: \(t = 1.5\).
     \[ \PV = \frac{10{,}000}{1.06^{1.5}} = \frac{10{,}000}{1.091337} = \$9{,}163.07. \]
@@ -260,7 +260,7 @@
       prompt: 'What is the PV of option B? (in $, 2 decimals)'
       answer: 40939.84
       unit: '$'
-      tol: 0.5
+      tol: '0.1%'
       solution: |
         \(46{,}000/1.06^2 = 46{,}000/1.1236 = \$40{,}939.84\).
     - type: numeric
@@ -268,7 +268,7 @@
       prompt: 'What is the PV of option C? (in $, 2 decimals)'
       answer: 44575.39
       unit: '$'
-      tol: 0.5
+      tol: '0.1%'
       solution: |
         \(25{,}000/1.06 + 25{,}000/1.06^3 = 23{,}584.91 + 20{,}990.48 = \$44{,}575.39\).
     - type: mcq

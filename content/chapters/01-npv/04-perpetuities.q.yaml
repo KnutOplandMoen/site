@@ -6,7 +6,7 @@
     What is it worth today? (in $)
   answer: 125000
   unit: '$'
-  tol: 1
+  tol: '0.1%'
   solution: |
     \(\PV = A/r = 5{,}000/0.04 = \$125{,}000\).
   tags: [perpetuity]
@@ -19,7 +19,7 @@
     The endowment earns 6% per year. How much must you donate today? (in $)
   answer: 500000
   unit: '$'
-  tol: 1
+  tol: '0.1%'
   solution: |
     \(\PV = 30{,}000/0.06 = \$500{,}000\). Each year the $500,000 earns exactly $30,000 of interest.
   source: 'Like L1 s.48–49'
@@ -33,7 +33,7 @@
     worth today? (in $)
   answer: 210000
   unit: '$'
-  tol: 1
+  tol: '0.1%'
   solution: |
     Today's payment plus a standard perpetuity starting at \(t = 1\):
     \[ \PV = 10{,}000 + \frac{10{,}000}{0.05} = 10{,}000 + 200{,}000 = \$210{,}000. \]
@@ -48,7 +48,7 @@
     it worth today? (in $, 2 decimals)
   answer: 9922.9
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     The formula values the stream one period before the first payment, i.e. at \(t = 3\): \(1{,}000/0.08 = 12{,}500\).
     Discount three years:
@@ -94,7 +94,7 @@
     Using the growing-perpetuity shortcut, what is the value per share? (in $, 2 decimals)
   answer: 271.43
   unit: '$'
-  tol: 0.05
+  tol: '0.1%'
   solution: |
     \[ V = \frac{9.5}{0.085 - 0.035} = \frac{9.5}{0.05} = \$190\text{bn}, \qquad \frac{190{,}000\text{M}}{700\text{M}} = \$271.43 \text{ per share}. \]
     As the lecture warns, this treats all income as cash to shareholders and ignores debt and the life cycle. It is a
@@ -184,7 +184,7 @@
       prompt: 'How much must you donate if the cost stays at $250,000 forever? (in $, 2 decimals)'
       answer: 3571428.57
       unit: '$'
-      tol: 5
+      tol: '0.1%'
       solution: |
         \(250{,}000/0.07 = \$3{,}571{,}428.57\).
     - type: numeric
@@ -192,7 +192,7 @@
       prompt: 'How much must you donate if the cost grows with inflation at 3% per year forever? (in $)'
       answer: 6250000
       unit: '$'
-      tol: 5
+      tol: '0.1%'
       solution: |
         \(250{,}000/(0.07 - 0.03) = \$6{,}250{,}000\).
     - type: numeric
@@ -202,7 +202,7 @@
         \(t = 3\), still growing 3% per year after that. How much must you donate today? (in $, 2 decimals)
       answer: 5458992.05
       unit: '$'
-      tol: 10
+      tol: '0.1%'
       solution: |
         The growing perpetuity is valued one period before its first payment, at \(t = 2\): \(250{,}000/0.04 = 6{,}250{,}000\).
         Discount two years:
@@ -286,7 +286,7 @@
     rises 2% per year forever. The interest rate is 5%. How much must you set aside today? (in $, 2 decimals)
   answer: 3333.33
   unit: '$'
-  tol: 0.05
+  tol: '0.1%'
   solution: |
     Growing perpetuity: \(100/(0.05 - 0.02) = \$3{,}333.33\), versus $2,000 without inflation (L1 s.47). Ignoring the
     growth of a cost can badly underfund it.

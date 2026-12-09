@@ -118,7 +118,7 @@ Market proxy: S&P 500. MRP: historical excess return of the S&P 500 over T-bills
 This is Apple's **cost of equity**, the \(r_E\) that goes into Apple's WACC. Note what is *not* in it: the 0.95%/month historical alpha. The CAPM required return uses beta only.
 :::
 
-<div data-widget="capm-beta-regression" data-title="Beta regression: how noisy is β̂?"></div>
+<div data-widget="capm-beta-regression" data-title="Beta regression: how noisy is estimated beta?"></div>
 
 ## Interpreting beta: systematic vs idiosyncratic risk (s.38)
 

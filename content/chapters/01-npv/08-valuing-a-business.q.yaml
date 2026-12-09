@@ -6,7 +6,7 @@
     per year forever. The discount rate is 8%. What is the terminal value at \(t = 5\)? (in $ millions)
   answer: 1700
   unit: '$M'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     \(TV_5 = CF_6/(r - g) = 100 \times 1.02/(0.08 - 0.02) = 102/0.06 = \$1{,}700\)M. Using \(CF_5 = 100\) instead of \(CF_6\)
     (giving $1,666.7M) is the classic error.
@@ -20,7 +20,7 @@
     Continuing: what is that $1,700M terminal value at \(t = 5\) worth today, at 8%? (in $ millions, 2 decimals)
   answer: 1156.99
   unit: '$M'
-  tol: 0.1
+  tol: '0.1%'
   solution: |
     \(1{,}700/1.08^5 = 1{,}700/1.469328 = \$1{,}156.99\)M. Discount by \(N = 5\) periods, not 6. \(TV_5\) is already a
     date-5 value.
@@ -48,7 +48,7 @@
       prompt: 'What is the terminal value at \(t = 4\)? (in $ millions, 2 decimals)'
       answer: 410
       unit: '$M'
-      tol: 0.05
+      tol: '0.1%'
       solution: |
         \(TV_4 = 30 \times 1.025/(0.10 - 0.025) = 30.75/0.075 = \$410\)M.
     - type: numeric
@@ -56,7 +56,7 @@
       prompt: 'What is the enterprise value today? (in $ millions, 2 decimals)'
       answer: 358.83
       unit: '$M'
-      tol: 0.1
+      tol: '0.1%'
       solution: |
         \(EV = 78.79 + 410/1.1^4 = 78.79 + 280.04 = \$358.83\)M. (Discounting \(TV_4\) five periods gives 333.37, which is wrong.)
     - type: numeric

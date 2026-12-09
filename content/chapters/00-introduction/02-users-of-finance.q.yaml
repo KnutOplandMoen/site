@@ -102,7 +102,7 @@
     time preferences of many savers and borrowers."**
   answer: true
   solution: |
-    True. The lecture says interest rates "should reflect a 'consensus' average discount rate of individuals"
+    True. The lecture says interest rates "should reflect 'consensus' average discount rate of individuals"
     (L1 s.21). Patient savers supply funds, and impatient borrowers or investing firms demand them. The market rate
     balances the two. An individual's personal rate may differ, but the market rate is the rate at which anyone can
     move money across time, so we use it for discounting.

@@ -29,13 +29,13 @@ W.register('risk-management-fire', (el, W) => {
     holder.innerHTML = '';
     narrow = el.clientWidth > 0 && el.clientWidth < 560;
     const top = Math.max(5, Math.ceil((Math.max(V, R) * 1.12) / 5) * 5);
-    const ch = W.chart(holder, { x: [0, 3], y: [0, top], w: narrow ? 360 : 640, h: narrow ? 340 : 310, xticks: [], ylabel: 'Shareholders’ value ($M)',
+    const ch = W.chart(holder, { x: [0, 3], y: [0, top], w: narrow ? 400 : 640, h: narrow ? 340 : 310, xticks: [], ylabel: 'Shareholders’ value ($M)',
       yfmt: (v) => '$' + v.toFixed(0) + 'M', m: { b: narrow ? 86 : 72 } });
     const g = ch.layer();
     const groups = [
-      ['No insurance,', 'perfect markets', V, firePerfect, ePerf],
-      ['No insurance,', cost === Infinity ? 'can’t raise funds' : 'costly new money', V, fireFric, eFric],
-      ['With insurance', '(premium ' + f1(P) + ')', noFireIns, fireIns, eIns],
+      [narrow ? 'Uninsured,' : 'No insurance,', narrow ? 'perfect mkts' : 'perfect markets', V, firePerfect, ePerf],
+      [narrow ? 'Uninsured,' : 'No insurance,', cost === Infinity ? (narrow ? 'no funding' : 'can’t raise funds') : (narrow ? 'costly funds' : 'costly new money'), V, fireFric, eFric],
+      [narrow ? 'Insured' : 'With insurance', (narrow ? '(prem. ' : '(premium ') + f1(P) + ')', noFireIns, fireIns, eIns],
     ];
     const bw = (ch.sx(1) - ch.sx(0)) * 0.26;
     groups.forEach(([l1, l2, a, b, e], i) => {
@@ -44,7 +44,7 @@ W.register('risk-management-fire', (el, W) => {
         const x = side < 0 ? xc - bw - 3 : xc + 3;
         const y0 = ch.sy(0), y1 = ch.sy(Math.max(v, 0));
         ch.add('rect', { parent: g, x, y: y1, width: bw, height: Math.max(y0 - y1, 1.5), class: cls });
-        ch.add('text', { parent: g, x: x + bw / 2, y: y1 - 4, 'text-anchor': 'middle' }, W.num(v, 2));
+        ch.add('text', { parent: g, x: x + bw / 2, y: y1 - 4, 'text-anchor': 'middle' }, W.num(v, narrow ? 1 : 2));
       });
       ch.add('line', { parent: g, x1: xc - bw - 12, x2: xc + bw + 12, y1: ch.sy(e), y2: ch.sy(e), class: 's1', 'stroke-dasharray': '6 4' });
       if (narrow) {
@@ -60,10 +60,10 @@ W.register('risk-management-fire', (el, W) => {
     const ly = ch.h - 6;
     ch.add('rect', { parent: g, x: ch.sx(narrow ? 0.15 : 0.35), y: ly - 9, width: 10, height: 10, class: 'f3' });
     ch.add('text', { parent: g, x: ch.sx(narrow ? 0.15 : 0.35) + 14, y: ly }, 'No fire (' + W.pct(1 - p, 0) + ')');
-    ch.add('rect', { parent: g, x: ch.sx(narrow ? 1.1 : 1.25), y: ly - 9, width: 10, height: 10, class: 'f4' });
-    ch.add('text', { parent: g, x: ch.sx(narrow ? 1.1 : 1.25) + 14, y: ly }, 'Fire (' + W.pct(p, 0) + ')');
-    ch.add('line', { parent: g, x1: ch.sx(narrow ? 1.95 : 2.05), x2: ch.sx(narrow ? 1.95 : 2.05) + 22, y1: ly - 4, y2: ly - 4, class: 's1', 'stroke-dasharray': '6 4' });
-    ch.add('text', { parent: g, x: ch.sx(narrow ? 1.95 : 2.05) + 26, y: ly }, 'Expected value');
+    ch.add('rect', { parent: g, x: ch.sx(narrow ? 1.17 : 1.25), y: ly - 9, width: 10, height: 10, class: 'f4' });
+    ch.add('text', { parent: g, x: ch.sx(narrow ? 1.17 : 1.25) + 14, y: ly }, 'Fire (' + W.pct(p, 0) + ')');
+    ch.add('line', { parent: g, x1: ch.sx(narrow ? 2.0 : 2.05), x2: ch.sx(narrow ? 2.0 : 2.05) + 22, y1: ly - 4, y2: ly - 4, class: 's1', 'stroke-dasharray': '6 4' });
+    ch.add('text', { parent: g, x: ch.sx(narrow ? 2.0 : 2.05) + 26, y: ly }, 'Expected value');
 
     out.set([
       ['Fair premium p×R', f1(fair)],

@@ -35,7 +35,7 @@
     What is the NPV of Strategy B? (in $ millions, 2 decimals)
   answer: 110.17
   unit: '$M'
-  tol: 0.05
+  tol: '0.1%'
   solution: |
     \[ \NPV_B = -200 - \frac{200}{1.08} + \frac{300}{1.08^2} + \frac{300}{1.08^3} = -200 - 185.19 + 257.20 + 238.15 = \$110.17\text{M}. \]
   source: 'L1 s.25–30 (variant)'
@@ -114,7 +114,7 @@
     today? (in $ millions, 2 decimals)
   answer: 550.53
   unit: '$M'
-  tol: 0.1
+  tol: '0.1%'
   solution: |
     Breaking up by time (L1 s.24): bring the late piece back three years, then add.
     \[ V_0 = 250 + \frac{400}{1.10^3} = 250 + 300.53 = \$550.53\text{M}. \]
@@ -288,7 +288,7 @@
       prompt: 'What is the NPV of Slow? (in $ millions, 2 decimals)'
       answer: 121.02
       unit: '$M'
-      tol: 0.05
+      tol: '0.1%'
       solution: |
         \(-100 - 100/1.06 + 260/1.06^2 + 100/1.06^3 = -100 - 94.34 + 231.40 + 83.96 = 121.02\).
     - type: numeric

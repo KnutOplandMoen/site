@@ -237,9 +237,9 @@
   type: mcq
   difficulty: 2
   prompt: |
-    The lecture classifies bonds by asking three questions. A bond paid out of a pool of auto loans held by a
-    special-purpose vehicle differs from an unsecured bond of the same carmaker mainly in its answer to which
-    question?
+    The lecture classifies bonds by asking three questions. A carmaker issues two 5-year bonds with the same coupon.
+    Bond 1 is secured by a specific pool of auto loans the carmaker owns; bond 2 is backed only by the firm's
+    general promise to pay. In their answer to which question do the two bonds differ?
   choices:
     - 'Who is borrowing?'
     - 'For how long?'
@@ -247,10 +247,10 @@
     - 'How large is the coupon?'
   answer: 2
   solution: |
-    The auto-loan bond is an **asset-backed security**: its payments come from (and are secured by) a specific pool
-    of loans. The unsecured corporate bond relies only on the firm's general promise. The key difference is
-    **collateral** (L5 s.8). The borrowing entity also differs technically (an SPV), but the economic distinction the
-    classification captures is what backs the payments; maturity and coupon could be identical.
+    Same borrower (the carmaker), same maturity (5 years), same coupon. The only difference is what backs the
+    payments: bond 1 is **secured** by a pool of loans, bond 2 is **unsecured**. That is the **collateral** question
+    (L5 s.8). (When such a loan pool is moved into a special-purpose vehicle that issues the bonds, the result is an
+    asset-backed security.)
   source: 'L5 s.8'
   tags: [classification]
 

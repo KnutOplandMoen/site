@@ -60,9 +60,9 @@ questions:
       |---|---:|---:|
       | 1 | 400 | 100 |
       | 2 | 700 | 140 |
-      | 3 | 900 | ? |
+      | 3 | ? | ? |
 
-      The market portfolio has an expected return of 10% and a volatility of 20%; the risk-free rate is 4%.
+      Investor 3 holds \$456bn of stock H. The market portfolio has an expected return of 10% and a volatility of 20%; the risk-free rate is 4%.
     parts:
       - type: numeric
         points: 3
@@ -75,24 +75,25 @@ questions:
           Zero net supply: \(100 + 140 + b_3 = 0 \Rightarrow b_3 = -240\). Investor 3 borrows \$240bn.
       - type: numeric
         points: 3
-        difficulty: 2
-        prompt: 'How much of stock H does investor 3 hold? Answer in $bn.'
-        answer: 456
+        difficulty: 3
+        prompt: 'What is investor 3''s wealth? Answer in $bn.'
+        answer: 900
         unit: '$bn'
         tol: 0.5
         solution: |
-          Risky money \(= 900 + 240 = 1{,}140\). H holding \(= 40\% \times 1{,}140 = \$456\)bn.
+          H is 40% of every investor's risky money, so investor 3's risky money \(= 456/0.40 = 1{,}140\).
+          Wealth = risky money + risk-free position \(= 1{,}140 + (-240) = \$900\)bn. (Adding the 240 instead, 1,380, treats borrowing as lending.)
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the total market value of stock K? Answer in $bn.'
         answer: 500
         unit: '$bn'
         tol: 0.5
         solution: |
-          Risky money: \(300 + 560 + 1{,}140 = 2{,}000\) (equal to total wealth since net lending is zero). K \(= 25\% \times 2{,}000 = \$500\)bn, so K's market weight equals its tangency weight, 25%.
+          Risky money: \(300 + 560 + 1{,}140 = 2{,}000\), equal to total wealth \(400 + 700 + 900\) since net lending is zero. K \(= 25\% \times 2{,}000 = \$500\)bn, so K's market weight equals its tangency weight, 25%.
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the expected return of investor 2''s total portfolio? Answer in percent.'
         answer: 8.8
@@ -101,7 +102,7 @@ questions:
         solution: |
           Investor 2 holds \(560/700 = 80\%\) in the market portfolio and 20% in the risk-free asset: \(E = 4\% + 0.8 \times (10\% - 4\%) = 8.8\%\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the volatility of investor 2''s total portfolio? Answer in percent.'
         answer: 16
@@ -109,6 +110,18 @@ questions:
         tol: 0.05
         solution: |
           \(\sigma = 0.8 \times 20\% = 16\%\). The portfolio is on the CML: \(4\% + \frac{6}{20} \times 16\% = 8.8\%\). ✓
+      - type: mcq
+        points: 3
+        difficulty: 3
+        prompt: 'Investor 1 becomes more risk-averse: at current prices she wants to move \$100bn from risky assets into T-bills. Investors 2 and 3 do not change their plans. Which statement is correct?'
+        choices:
+          - Investor 1 simply holds $200bn of T-bills; nothing else in the economy needs to change.
+          - At current prices desired lending (340) exceeds desired borrowing (240) and demand for risky assets falls short of their supply, so prices must adjust (risky asset prices fall and the risk premium rises) until both markets clear.
+          - Investor 1 should shift her risky holdings toward stock K, the stock with the smallest weight.
+          - The tangency portfolio stops being the market portfolio, and the CAPM no longer applies.
+        answer: 1
+        solution: |
+          The risk-free asset is in zero net supply, so investor 1 cannot lend \$200bn unless someone borrows it. At current prices there is \$100bn of excess supply of risky assets and \$100bn of excess desired lending. Prices of risky assets fall (expected returns and the market risk premium rise) until total desired risky holdings again equal the value of risky assets and borrowing equals lending. Investor 1 keeps the **same** risky weights (third choice is wrong), and in the new equilibrium the tangency portfolio is again the market portfolio (last choice is wrong).
 
   - id: capm-exam-03
     type: group
@@ -120,7 +133,7 @@ questions:
       An analyst forecasts expected returns of 11% for P and 6% for Q.
     parts:
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 1
         prompt: 'What is P''s beta? (2 decimals)'
         answer: 1.2
@@ -128,7 +141,7 @@ questions:
         solution: |
           \(\beta_P = \rho\,\sigma_P/\sigma_m = 0.72 \times 30/18 = 1.20\).
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 1
         prompt: 'What is Q''s beta? (2 decimals)'
         answer: 0.6
@@ -157,7 +170,7 @@ questions:
         solution: |
           Q's required return is \(3\% + 0.6 \times 6\% = 6.6\%\), but it is forecast to earn only 6% (\(\alpha_Q = -0.6\%\), below the SML), so it is **overpriced**. P has \(\alpha = +0.8\%\) (above the SML), so it is underpriced. Differing from 9% is irrelevant, because each stock is judged against its own beta.
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'A portfolio holds 50% P, 30% Q and 20% T-bills. What is its CAPM expected return? Answer in percent.'
         answer: 7.68
@@ -174,6 +187,16 @@ questions:
         tol: 0.05
         solution: |
           Same expected return ⇒ same beta, 0.78 ⇒ 78% in the market and 22% in T-bills. \(\sigma = 0.78 \times 18\% = 14.04\%\). The 50/30/20 portfolio earns the same expected return but, holding only two stocks, also carries idiosyncratic risk. It is more volatile and lies below the CML.
+      - type: numeric
+        points: 3
+        difficulty: 3
+        prompt: 'Using the analyst''s forecasts, what is the alpha of the 50% P / 30% Q / 20% T-bills portfolio? Answer in percent.'
+        answer: 0.22
+        unit: '%'
+        tol: 0.02
+        solution: |
+          Alphas are linear in the weights (T-bills have \(\alpha = 0\)): \(\alpha_p = 0.5 \times 0.8\% + 0.3 \times (-0.6\%) + 0.2 \times 0 = 0.40\% - 0.18\% = +0.22\%\).
+          Check: forecast return \(= 0.5 \times 11\% + 0.3 \times 6\% + 0.2 \times 3\% = 7.90\%\), CAPM required 7.68%, so \(\alpha_p = 0.22\%\). ✓ Holding the overpriced Q drags the portfolio's alpha down.
 
   - id: capm-exam-04
     type: group
@@ -189,7 +212,7 @@ questions:
       The S&P 500's monthly volatility over the sample was 4.5%. The current 1-month T-bill yields 4.5% (annualized), and the historical market risk premium (1926–2024) is 8.44% per year.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is Z''s CAPM cost of equity? Answer in percent per year.'
         answer: 15.89
@@ -198,7 +221,7 @@ questions:
         solution: |
           \(4.5\% + 1.35 \times 8.44\% = 4.5\% + 11.394\% = 15.89\%\). The estimated alpha is **not** added.
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 3
         prompt: 'What was Z''s total monthly return volatility over the sample? Answer in percent.'
         answer: 11.09
@@ -207,7 +230,7 @@ questions:
         solution: |
           \(R^2 = \beta^2\sigma_m^2/\sigma_Z^2 \Rightarrow \sigma_Z = \beta\,\sigma_m/\sqrt{R^2} = 1.35 \times 4.5\%/\sqrt{0.30} = 6.075\%/0.5477 = 11.09\%\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What was Z''s idiosyncratic (residual) monthly volatility? Answer in percent.'
         answer: 9.28
@@ -234,6 +257,16 @@ questions:
         answer: false
         solution: |
           False. A low \(R^2\) just means most of Z's variance is idiosyncratic. That part is diversifiable and **unpriced**. Only the systematic part, measured by beta, earns a premium, so the CAPM cost of equity correctly uses beta, whatever the \(R^2\).
+      - type: numeric
+        points: 3
+        difficulty: 3
+        prompt: 'A fund holds an equally weighted portfolio of 20 stocks that each have Z''s beta and Z''s residual volatility, with residuals uncorrelated across stocks. What is the fund''s idiosyncratic monthly volatility? Answer in percent.'
+        answer: 2.08
+        unit: '%'
+        tol: 0.02
+        solution: |
+          Residual variance falls with \(1/N\) when residuals are uncorrelated: \(\sigma_{\varepsilon,p} = \sigma_\varepsilon/\sqrt{20} = 9.28\%/4.472 = 2.08\%\).
+          The fund's beta is still 1.35 (systematic volatility \(1.35 \times 4.5\% = 6.075\%\)), so its total volatility is \(\sqrt{6.075^2 + 2.08^2} = 6.42\%\) and its \(R^2\) rises to about 0.90. Diversification removed most of the unpriced risk while leaving the cost of equity unchanged.
 
   - id: capm-exam-05
     type: group
@@ -249,7 +282,7 @@ questions:
       Nordic would finance the studio with 25% debt (debt-to-value), borrowing at the risk-free rate of 4%. The market risk premium is 6% and the tax rate is 25%.
     parts:
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the average asset beta of the three pure plays? (2 decimals)'
         answer: 1.3
@@ -257,7 +290,7 @@ questions:
         solution: |
           Unlever with \(\beta_A = \beta_E \cdot E/V\): GameOne \(1.70 \times 0.8 = 1.36\); PlaySoft \(1.25\); Pixelworks \(2.00 \times 0.65 = 1.30\). Average \(= 3.91/3 = 1.303\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the studio''s equity beta at Nordic''s target leverage? (2 decimals)'
         answer: 1.74
@@ -265,7 +298,7 @@ questions:
         solution: |
           \(D/E = 0.25/0.75 = 1/3\). \(\beta_E = 1.303 \times (1 + 1/3) = 1.303/0.75 = 1.74\).
       - type: numeric
-        points: 3
+        points: 2
         difficulty: 1
         prompt: 'What is the studio''s cost of equity? Answer in percent.'
         answer: 14.43
@@ -274,7 +307,7 @@ questions:
         solution: |
           \(r_E = 4\% + 1.738 \times 6\% = 14.43\%\).
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'What is the studio''s WACC? Answer in percent.'
         answer: 11.57
@@ -303,3 +336,14 @@ questions:
         answer: 1
         solution: |
           The studio's systematic risk (asset beta ≈ 1.30) is far above that of Nordic's average business. Its own WACC (11.57%) gives NPV ≈ −\$4.9M, so reject. At 8%, \(-100 + 11/0.08 = +37.5\), which is the classic company-hurdle-rate mistake. A high beta is not a reason to reject in itself (D); it simply raises the required return.
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: 'Nordic''s CFO proposes to rescue the studio by financing it with 50% debt (debt-to-value) instead of 25%, still borrowing at the risk-free rate. What would the studio''s WACC be? Answer in percent.'
+        answer: 11.32
+        unit: '%'
+        tol: 0.05
+        solution: |
+          Relever: \(D/E = 1\), so \(\beta_E = 1.303 \times 2 = 2.607\) and \(r_E = 4\% + 2.607 \times 6\% = 19.64\%\).
+          \[ r_{WACC} = 0.5 \times 19.64\% + 0.5 \times 4\% \times (1 - 0.25) = 9.82\% + 1.50\% = 11.32\%. \]
+          Shortcut: \(r_{WACC} = r_A - \tau\,r_D\,D/V = 11.82\% - 0.25 \times 4\% \times 0.5 = 11.32\%\). More debt lowers the WACC only through the extra tax shield, so the NPV improves just to \(-100 + 11/0.1132 = -\$2.83\)M. The project is still rejected: leverage cannot turn a project whose risk-adjusted return is too low into a good one, at least within this range of debt.

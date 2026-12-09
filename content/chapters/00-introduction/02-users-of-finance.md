@@ -141,12 +141,13 @@ Between savers and businesses sit **financial markets** (stock exchanges, bond m
 
 ## Crowdsourcing and incentives: why markets work
 
-The syllabus lists a fourth principle in slightly different words from the slides: "**incentives for crowdsourcing and
-collaboration**". Two ideas sit behind it.
+The syllabus's list of principles ("money today vs. tomorrow, risk aversion, absence of arbitrage, incentives for
+crowdsourcing and collaboration") differs from the slides' list in one item: instead of "more > less" it names
+"**incentives for crowdsourcing and collaboration**". Two ideas sit behind it.
 
 **1. Prices crowdsource information.** No single person knows the right discount rate or the right value of Apple.
 Each participant trades on what *they* know and how patient or risk averse *they* are. The market price summarizes
-all of it. The lecture makes the point for interest rates: they "should reflect the 'consensus' average discount
+all of it. The lecture makes the point for interest rates: they "should reflect 'consensus' average discount
 rate of individuals" (L1 s.21). Competition among many traders is also what makes arbitrage "close to nonexistent in
 the data" (L8 s.8). Whoever spots a mispricing has an incentive to trade on it, and trading on it corrects it. That
 is why, for most decisions in this course, we can take market rates and prices as given and use them to discount.

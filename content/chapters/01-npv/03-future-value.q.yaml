@@ -5,7 +5,7 @@
     You invest $5,000 today at 6% per year, compounded annually. How much will you have in 10 years? (in $, 2 decimals)
   answer: 8954.24
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     \[ \FV_{10} = 5{,}000 \times 1.06^{10} = 5{,}000 \times 1.790848 = \$8{,}954.24. \]
   tags: [fv]
@@ -18,7 +18,7 @@
     under simple interest (8% of the original $10,000 each year)? (in $, 2 decimals)
   answer: 20609.57
   unit: '$'
-  tol: 1
+  tol: '0.1%'
   solution: |
     Compound: \(10{,}000 \times 1.08^{20} = \$46{,}609.57\). Simple: \(10{,}000 \times (1 + 20 \times 0.08) = \$26{,}000\).
     Difference: **$20,609.57** of interest on interest.
@@ -64,7 +64,7 @@
     is in the account at the end of year 3? (in $, 2 decimals)
   answer: 6408.06
   unit: '$'
-  tol: 0.5
+  tol: '0.1%'
   solution: |
     Each deposit compounds for the number of years left until \(t = 3\) (3, 2 and 1 years):
     \[ \FV_3 = 1{,}000(1.04)^3 + 2{,}000(1.04)^2 + 3{,}000(1.04) = 1{,}124.86 + 2{,}163.20 + 3{,}120.00 = \$6{,}408.06. \]
@@ -191,7 +191,7 @@
       prompt: 'How much do you owe after one year? (in $, 2 decimals)'
       answer: 6157.2
       unit: '$'
-      tol: 0.5
+      tol: '0.1%'
       solution: |
         \(5{,}000 \times 1.0175^{12} = \$6{,}157.20\), the same as \(5{,}000 \times 1.2314\).
     - type: numeric
@@ -199,7 +199,7 @@
       prompt: 'How much do you owe after three years? (in $, 2 decimals)'
       answer: 9337.04
       unit: '$'
-      tol: 0.5
+      tol: '0.1%'
       solution: |
         \(5{,}000 \times 1.0175^{36} = \$9{,}337.04\). The balance nearly doubles in three years. Using
         \(5{,}000 \times 1.21^3 = \$8{,}858\) would ignore monthly compounding.
@@ -242,7 +242,7 @@
       prompt: 'How much does Ana have at 65? (in $, 2 decimals)'
       answer: 149744.58
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         40 years of compounding: \(10{,}000 \times 1.07^{40} = \$149{,}744.58\).
     - type: numeric
@@ -250,7 +250,7 @@
       prompt: 'How much does Ben have at 65? (in $, 2 decimals)'
       answer: 76122.55
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         30 years: \(10{,}000 \times 1.07^{30} = \$76{,}122.55\), about half of Ana's.
     - type: numeric
@@ -258,7 +258,7 @@
       prompt: 'How much would Ben have to invest at age 35 to match Ana at 65? (in $, 2 decimals)'
       answer: 19671.51
       unit: '$'
-      tol: 1
+      tol: '0.1%'
       solution: |
         He needs the value of Ana's account at age 35: \(10{,}000 \times 1.07^{10} = \$19{,}671.51\). Equivalently,
         \(149{,}744.58/1.07^{30}\). Ten years of delay roughly doubles the required deposit.
@@ -272,7 +272,7 @@
     compounding throughout). What is it worth at the end of year 5? (in $, 2 decimals)
   answer: 1263.9
   unit: '$'
-  tol: 0.05
+  tol: '0.1%'
   solution: |
     Compound period by period: \(1{,}000 \times 1.04^3 \times 1.06^2 = 1{,}000 \times 1.124864 \times 1.1236 = \$1{,}263.90\).
     When rates differ across periods, you multiply the growth factors.

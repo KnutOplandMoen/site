@@ -34,8 +34,8 @@ You already know the main result of optimal diversification (see [the tangency p
 <line class="s1" x1="60" y1="241.7" x2="524.2" y2="20"/>
 <circle class="f2" cx="60" cy="241.7" r="5"/><text x="68" y="258">r<tspan dy="3" font-size="9">f</tspan></text>
 <circle class="f1" cx="329.5" cy="113" r="6"/><text x="300" y="104">T = M</text>
-<circle class="f3" cx="194.7" cy="177.3" r="5"/><text x="150" y="160">lender (50% in M)</text>
-<circle class="f3" cx="464.2" cy="48.6" r="5"/><text x="372" y="40">borrower (150% in M)</text>
+<circle class="f3" cx="194.7" cy="177.3" r="5"/><text x="184" y="152" text-anchor="end">lender (50% in M)</text>
+<circle class="f3" cx="464.2" cy="48.6" r="5"/><text x="452" y="40" text-anchor="end">borrower (150% in M)</text>
 <circle class="f4" cx="550" cy="99.3" r="4"/><text x="560" y="96">Alphabet</text>
 <circle class="f4" cx="377.3" cy="125" r="4"/><text x="386" y="136">Meta</text>
 <circle class="f4" cx="480" cy="136.7" r="4"/><text x="490" y="140">Apple</text>
