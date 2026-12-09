@@ -198,7 +198,7 @@
   type: group
   difficulty: 3
   prompt: |
-    **Same business, different leverage.** Firms A and B both have EBITDA of **$50M** and enterprise value of **$500M**. Firm A has no debt. Firm B has **$200M** of debt (and no excess cash).
+    **Same business, different leverage.** Firms A and B both have EBITDA of **$50M**, EBIT of **$40M** and enterprise value of **$500M**. Firm A has no debt. Firm B has **$200M** of debt at **5%** interest (and no excess cash). Ignore taxes.
   parts:
     - type: numeric
       difficulty: 1
@@ -224,6 +224,28 @@
         **False.** Equity value/EBITDA mixes claimholders. B's equity is smaller because its debt holders own $200M of
         the business, while EBITDA is earned for both. On a consistent basis (EV/EBITDA) both trade at 10×. To buy the
         whole business B you would pay $300M for the equity **plus** take on $200M of debt.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is Firm B''s P/E ratio (equity value / net income)?'
+      answer: 10
+      unit: 'x'
+      tol: 0.01
+      solution: |
+        Interest = (5% 	imes 200 = $10	ext{M}), so B's net income = (40 - 10 = $30	ext{M}) (no taxes).
+        [ P/E_B = rac{300}{30} = 10	imes ]
+        Firm A: net income = EBIT = $40M and equity = $500M, so (P/E_A = 500/40 = 12.5	imes).
+    - type: open
+      difficulty: 3
+      prompt: 'The two businesses are identical, and P/E correctly matches equity value with after-interest earnings. Explain why A''s P/E (12.5×) and B''s (10×) still differ, and what this implies for choosing a multiple when comparables have different leverage.'
+      solution: |
+        A strong answer:
+        - B's shareholders hold a **levered, riskier** claim: they are paid after the debt holders, so they require a
+          higher return (MM II, chapter 7). A higher discount rate means a lower price per dollar of earnings.
+        - B's earnings yield is 30/300 = 10% versus A's 40/500 = 8%. The debt costs only 5%, so borrowing raises
+          expected earnings per dollar of equity, but that extra return is compensation for risk, not a bargain.
+        - Implication: even a correctly matched equity multiple depends on leverage. When comparables have different
+          leverage, use an **EV multiple** (EV/EBIT, EV/EBITDA), which is the same 10× for both, and then bridge to
+          equity by subtracting debt (L7 s.58).
   source: 'Original; L7 s.58'
   tags: [ev-vs-equity]
 

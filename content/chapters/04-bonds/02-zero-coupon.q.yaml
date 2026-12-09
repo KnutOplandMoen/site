@@ -336,3 +336,169 @@
     discount factor already contains the compounding. Simple interest, \(100/1.1497 = 86.98\), ignores
     compounding. Cubing the discount factor (64.50) compounds three times too often.
   tags: [discount-factor, pv]
+
+- id: bonds-zero-coupon-18
+  type: group
+  prompt: |
+    A dealer quotes the following Treasury STRIPS prices, per $100 of face value:
+
+    | Maturity (years) | 1 | 2 | 3 |
+    |---|---:|---:|---:|
+    | Price | $97.00 | $93.00 | $93.50 |
+
+    You can buy or short-sell any amount of each STRIP at these prices, and cash can always be held at 0% interest.
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the 2-year spot rate \(r_2\)? Percent, two decimals.'
+      answer: 3.70
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( r_2 = (100/93.00)^{1/2} - 1 = 1.07527^{0.5} - 1 = 3.70\% \)
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the 3-year spot rate \(r_3\)? Percent, two decimals.'
+      answer: 2.27
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \( r_3 = (100/93.50)^{1/3} - 1 = 1.06952^{1/3} - 1 = 2.27\% \)
+    - type: multi
+      difficulty: 3
+      prompt: 'Which statements are correct? Select all that apply.'
+      choices:
+        - 'The 3-year spot rate is below the 2-year spot rate; that fact alone proves there is an arbitrage.'
+        - 'Paying more for $100 in 3 years than for $100 in 2 years violates no-arbitrage when cash can be held at 0%.'
+        - 'The arbitrage is to buy the 3-year STRIP and short the 2-year STRIP.'
+        - 'The arbitrage is to short the 3-year STRIP, buy the 2-year STRIP, and keep the $100 received at year 2 as cash until year 3.'
+        - 'A 3-year spot rate below the 2-year spot rate is perfectly possible without any arbitrage, as long as the 3-year STRIP is cheaper than the 2-year STRIP.'
+      answer: [1, 3, 4]
+      solution: |
+        - **"An inverted curve proves an arbitrage"**: false. Spot rates can fall with maturity (L5 s.44 shows
+          inverted curves; Spring 2026 Q4 has \(r_3 < r_2\)). An inverted curve is about *annual* rates.
+        - **"More for $100 in 3 years than in 2 years"**: true. A dollar at year 2 can always be turned into a dollar
+          at year 3 by holding it as cash, so it can never be worth less than a dollar at year 3: we need
+          \(P_3 \le P_2\). Here \(P_3 = 0.935 > P_2 = 0.930\).
+        - **Buy the 3-year, short the 2-year**: false. That pays $0.50 today too many, and leaves you owing $100 at
+          year 2 with nothing coming in until year 3.
+        - **Short the 3-year, buy the 2-year, hold cash**: true. Today: \(+93.50 - 93.00 = +\$0.50\). Year 2: receive
+          $100 and keep it. Year 3: pay the $100 owed on the short STRIP. Nothing left to pay, nothing at risk.
+        - **Inverted but no arbitrage**: true. For example \(P_2 = 0.930\), \(P_3 = 0.920\) gives \(r_3 = 2.82\% < r_2 = 3.70\%\)
+          with \(P_3 < P_2\): perfectly fine.
+    - type: numeric
+      difficulty: 3
+      prompt: 'Using the arbitrage, what riskless profit do you lock in today per $100 of face value traded? Dollars, two decimals.'
+      answer: 0.50
+      unit: '$'
+      tol: 0.01
+      solution: |
+        Short one 3-year STRIP (+$93.50) and buy one 2-year STRIP (−$93.00): **+$0.50** today. At year 2 you receive
+        $100 and hold it as cash; at year 3 it pays the $100 you owe. All future net cash flows are zero.
+  source: 'No-arbitrage logic of L5 s.17–19 and L8 s.7 applied to ZCB prices'
+  tags: [no-arbitrage, spot-rates]
+
+- id: bonds-zero-coupon-19
+  type: group
+  prompt: |
+    You win a prize guaranteed by the U.S. Treasury (risk-free). You may take **$1,000,000 in 3 years** or
+    **$1,100,000 in 5 years**. Use the lecture's Treasury zero-coupon prices of 09/29/26 (per $1 face):
+    \(P_3 = 0.864\) (\(r_3 = 4.99\%\)) and \(P_5 = 0.781\) (\(r_5 = 5.07\%\)).
+  parts:
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which option should you choose?'
+      choices:
+        - 'The $1,100,000 in 5 years: 10% more money for two extra years beats the 5-year spot rate of 5.07%'
+        - 'The $1,000,000 in 3 years: it is worth $864,000 today, against $859,100 for the other option'
+        - 'The $1,100,000 in 5 years: it is worth $1,100,000 × 0.864 = $950,400 today'
+        - 'Either one: both are risk-free, so they are worth the same'
+      answer: 1
+      solution: |
+        Value each payment with the discount factor of **its own date**:
+        \(1{,}000{,}000 \times 0.864 = \$864{,}000\) and \(1{,}100{,}000 \times 0.781 = \$859{,}100\). Take the 3-year payment.
+        - "10% over two years versus 5.07%" compares a two-year total with an annual rate, and with the wrong one.
+          The relevant comparison is the 10% extra against what the market pays for moving money from year 3 to
+          year 5: \(P_3/P_5 - 1 = 0.864/0.781 - 1 = 10.63\%\). Since 10% < 10.63%, waiting does not pay enough.
+        - Discounting the 5-year payment with the 3-year factor uses the wrong horizon.
+        - Risk-free does not mean equally valuable: the payments arrive at different dates.
+    - type: numeric
+      difficulty: 2
+      prompt: 'How much more is the better option worth today? Dollars, to the nearest dollar.'
+      answer: 4900
+      unit: '$'
+      tol: 5
+      solution: |
+        \( 864{,}000 - 859{,}100 = \$4{,}900 \)
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the smallest payment in 5 years that would make you prefer the 5-year option? Dollars, to the nearest dollar.'
+      answer: 1106274
+      unit: '$'
+      tol: '0.05%'
+      solution: |
+        You need \(X \times P_5 \ge 1{,}000{,}000 \times P_3\):
+        \[ X = 1{,}000{,}000 \times \frac{0.864}{0.781} = \$1{,}106{,}274 \]
+        (With the rounded spot rates, \(1{,}000{,}000 \times 1.0507^5/1.0499^3 \approx \$1{,}106{,}500\); the small difference is
+        rounding.)
+  source: 'L5 s.11–13 data; PS2 P1 logic (each date has its own discount factor)'
+  tags: [discount-factor, pv]
+
+- id: bonds-zero-coupon-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    The 2-year Treasury zero trades at $0.908 per $1 of face value, so the 2-year spot rate is 4.94%. **"An investor who
+    buys this zero today and sells it one year from now is guaranteed to earn 4.94% over that year."**
+  answer: false
+  solution: |
+    False. The 4.94% is earned per year only if the zero is **held to maturity** (2 years). In one year the bond will be
+    a 1-year zero, and its price will be \(1/(1 + \text{next year's 1-year rate})\), which nobody knows today. If that
+    rate is 6%, she sells at \(1/1.06 = 0.9434\) and earns \(0.9434/0.908 - 1 = 3.90\%\); if it is 3%, she sells at 0.9709
+    and earns 6.92%. A spot rate is the rate for one specific horizon; selling early exposes her to interest-rate risk
+    (L5 s.40, "what if I need my money back next year?").
+  source: 'L5 s.12–13; L5 s.40'
+  tags: [spot-rates, concepts]
+
+- id: bonds-zero-coupon-21
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A 9-month Treasury bill is quoted at **$96.80** per $100 of face value. What is its annualized spot rate (annual
+    compounding)?
+  choices:
+    - '4.41%'
+    - '4.43%'
+    - '3.31%'
+    - '2.47%'
+  answer: 1
+  solution: |
+    Rescale to a price per $1 (0.968) and use \(t = 0.75\):
+    \[ r_{0.75} = \left(\frac{100}{96.80}\right)^{1/0.75} - 1 = 1.03306^{4/3} - 1 = 4.43\% \]
+    - 3.31% is the **total** return over 9 months, \(100/96.80 - 1\), not an annual rate.
+    - 4.41% scales that total by \(12/9\) (simple interest), ignoring compounding within the year.
+    - 2.47% uses the exponent \(t = 0.75\) instead of \(1/t\), i.e. it shrinks the 9-month return instead of
+      annualizing it.
+  source: 'L5 s.11 (annualizing sub-year maturities)'
+  tags: [annualizing]
+
+- id: bonds-zero-coupon-22
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A risk-free project costs **$10.0m** today and pays **$4.0m** in 6 months and **$7.0m** in 2.5 years. A 6-month
+    Treasury bill trades at **$0.979** per $1 of face value, and the 2.5-year spot rate is **5.00%** per year (annual
+    compounding). What is the project's NPV? Answer in **$ thousands**, to the nearest thousand (negative if the NPV is
+    negative).
+  answer: 112.19
+  unit: '$k'
+  tol: 1.5
+  solution: |
+    Use the discount factor of each date.
+    - 6 months: the bill price **is** the discount factor, 0.979. PV = \(4.0 \times 0.979 = \$3.916\)m.
+    - 2.5 years: \(P_{2.5} = 1/1.05^{2.5} = 1/1.12972 = 0.885170\). PV = \(7.0 \times 0.885170 = \$6.196\)m.
+    \[ \NPV = -10.0 + 3.916 + 6.196 = +\$0.112\text{m} \approx +\$112\text{k} \]
+    Common errors: discounting the $7m over 2 years (NPV ≈ +$265k) or 3 years (≈ −$37k) instead of 2.5 flips or
+    distorts the answer. Fractional horizons are handled exactly like whole years: \((1+r_t)^t\) with \(t = 2.5\).
+  source: 'Variant of Problem Set 2, Problem 1 (fractional maturities as in L5 s.11)'
+  tags: [spot-rates, npv, annualizing]

@@ -44,7 +44,7 @@ questions:
           to equity before comparing it with market cap.
       - type: tf
         points: 4
-        difficulty: 2
+        difficulty: 3
         prompt: |
           **"In the Gordon model, the price \(D_1/(r-g)\) rises with \(g\). Therefore a manager who wants to
           maximize the share price should reinvest more earnings to increase \(g\)."**
@@ -55,14 +55,15 @@ questions:
           If ROE < r, reinvesting more lowers the price.
       - type: tf
         points: 4
-        difficulty: 2
+        difficulty: 3
         prompt: |
-          **"If a firm's return on equity equals its cost of capital, its share price equals its book value per
-          share, whatever its payout policy."**
+          **"A firm with constant ROE that reinvests 50% of its earnings and trades exactly at its book value per
+          share must have an ROE equal to its cost of capital."**
         answer: true
         solution: |
-          True. With ROE = r, \(P_0 = \frac{ROE - g}{r - g}BV_0 = BV_0\) for every \(g = b \times ROE\).
-          Reinvestment earns exactly the opportunity cost of capital, so it is zero-NPV (the World Granary result).
+          True. With constant ROE and plowback, \(P_0/BV_0 = \frac{ROE - g}{r - g}\) with \(g = 0.5 \times ROE\). Setting
+          the ratio to 1 gives \(ROE - g = r - g\), so \(ROE = r\). (If ROE > r the stock would trade above book, and
+          if ROE < r below.) The market is telling you that the firm's reinvestment is zero-NPV.
       - type: tf
         points: 4
         difficulty: 2
@@ -87,7 +88,7 @@ questions:
       **$250 million** of debt (market value) and **25 million** shares outstanding. Its shares trade at **$26**.
     parts:
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'Compute the terminal value at the end of year 3. Answer in $ millions.'
         answer: 944.17
@@ -96,7 +97,7 @@ questions:
         solution: |
           \[ TV_3 = \frac{FCF_4}{r - g} = \frac{55 \times 1.03}{0.09 - 0.03} = \frac{56.65}{0.06} = \$944.17\text{M} \]
       - type: numeric
-        points: 6
+        points: 5
         difficulty: 2
         prompt: 'Compute Aurora''s enterprise value. Answer in $ millions.'
         answer: 848.64
@@ -105,7 +106,7 @@ questions:
         solution: |
           \[ EV = \frac{40}{1.09} + \frac{48}{1.09^2} + \frac{55 + 944.17}{1.09^3} = 36.70 + 40.40 + 771.54 = \$848.64\text{M} \]
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'Compute the market value of Aurora''s equity implied by your DCF. Answer in $ millions.'
         answer: 668.64
@@ -115,7 +116,7 @@ questions:
           Excess cash = 90 − 20 = $70M (operating cash is already in the FCFs through working capital).
           \[ \text{Equity} = 848.64 + 70 - 250 = \$668.64\text{M} \]
       - type: numeric
-        points: 4
+        points: 3
         difficulty: 1
         prompt: 'What is the DCF value per share? Answer in dollars.'
         answer: 26.75
@@ -137,7 +138,23 @@ questions:
           Market cap is an **equity** value, so compare it with DCF equity: $650M vs. $668.6M ($26.00 vs. $26.75 per
           share), a gap of about 3%. Given how sensitive the terminal value is to \(g\) and \(r\), that is no strong
           signal. Comparing EV with market cap ignores cash and debt. Multiples are not needed for a DCF comparison.
-    source: 'Original; L4 s.28, s.32, s.37; L8 s.10–11'
+      - type: numeric
+        points: 4
+        difficulty: 3
+        prompt: |
+          Keep the year 1–3 forecasts and the 9% discount rate. What perpetual growth rate after year 3 would make
+          the DCF value per share exactly equal to the **$26** market price? Answer in percent (two decimals).
+        answer: 2.85
+        unit: '%'
+        tol: 0.02
+        solution: |
+          Work backwards from the price. Equity \(= 25 \times 26 = \$650\text{M}\), so the EV the market implies is
+          \(650 - 70 + 250 = \$830\text{M}\). The PV of the first two FCFs is \(36.70 + 40.40 = 77.10\), so
+          \[ \frac{55 + TV_3}{1.09^3} = 830 - 77.10 = 752.90 \Rightarrow TV_3 = 752.90 \times 1.295 - 55 = 920.03 \]
+          Then \(\frac{55(1+g)}{0.09 - g} = 920.03\), so \(82.80 - 920.03g = 55 + 55g\) and
+          \(g = 27.80/975.03 = 2.85\%\). The market price implies growth only slightly below your 3%: the
+          valuation gap in the previous part corresponds to 0.15 percentage points of long-run growth.
+    source: 'Original; L4 s.28, s.32, s.37, s.39; L8 s.10–11'
 
   - id: stocks-exam-03
     type: group

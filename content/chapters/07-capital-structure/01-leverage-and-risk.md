@@ -5,7 +5,7 @@ slides: 'L9 s.5–16, 25–26, 41; L10 s.11'
 minutes: 20
 ---
 ::: motivation
-In mid-2008 Lehman Brothers had about $639 billion of assets financed with $613 billion of debt and only $26 billion of equity. Shortly before, its assets-to-equity ratio was 30.7. That is only $3.26 of equity for every $100 of assets (L9 s.11–12). If the value of those assets (largely mortgage-backed securities) fell by more than about 3%, the shareholders were wiped out. That is what happened: Lehman's market capitalization went from $45 billion in early 2007 to zero, in the largest bankruptcy filing in US history (L9 s.14). Before asking whether debt *creates* value, we need to see what it does to the *risk* borne by shareholders.
+In mid-2008 Lehman Brothers had about $639 billion of assets financed with $613 billion of debt and only $26 billion of equity. On the slide's 2003–2007 leverage chart, its assets-to-equity ratio had reached 30.7 by 2007. That is only $3.26 of equity for every $100 of assets (L9 s.11–12). If the value of those assets (largely mortgage-backed securities) fell by more than about 3%, the shareholders were wiped out. That is what happened: Lehman's market capitalization went from $45 billion in early 2007 to zero, in the largest bankruptcy filing in US history, with about $700 billion of assets (L9 s.14). Before asking whether debt *creates* value, we need to see what it does to the *risk* borne by shareholders.
 :::
 
 ## What is capital structure?
@@ -130,7 +130,7 @@ The percentage change in equity is the percentage change in assets **times the a
 
 (b) \(A/E = 639/26 = 24.6\). A 2% fall in assets is \(0.02 \times 639 = \$12.8\)B, all borne by equity: \(-12.8/26 = -49\%\). Equivalently \(-2\% \times 24.6 = -49\%\). A small move in the assets halves the shareholders' wealth.
 
-The 30.7 on the slide comes from Lehman's leverage chart. The balance-sheet figures give 24.6 (4.07% cushion). Both describe the same extreme leverage, measured at different dates.
+The 30.7 on the slide is read off Lehman's 2003–2007 leverage chart, near its 2007 end. The Q2 2008 balance-sheet figures give 24.6 (a 4.07% cushion). Both describe the same extreme leverage, measured at different dates.
 :::
 ::::
 
@@ -179,7 +179,7 @@ Drag the leverage slider and watch the slope of the equity line, which equals \(
 
 ### CoreWeave: more debt can hurt shareholders
 
-In the week before the lecture, CoreWeave's CEO was asked how much investment-grade debt the company could raise from insurers. He answered "it's unlimited". The stock sold off (L9 s.16). The professor's annotation: shareholders are **residual claimants**, and the *safest* part of the firm's cash flows goes to the debt holders first. Announcing much more debt means riskier equity, plus a higher chance of distress (Section 5). That can hurt shareholders even if the firm never goes bankrupt.
+Shortly before the October 21 lecture, CoreWeave's CEO was asked how much investment-grade debt the company could raise from insurers. He answered "it's unlimited". The stock sold off (L9 s.16). The professor's annotation: shareholders are **residual claimants**, and the *safest* part of the firm's cash flows goes to the debt holders first. Announcing much more debt means riskier equity, plus a higher chance of distress (Section 5). That can hurt shareholders even if the firm never goes bankrupt.
 
 ::: pitfall "Riskier equity" does not mean "riskier firm"
 Leverage changes how risk is *split*, not how much risk the assets carry (ignoring distress costs for now). The assets of a levered and an unlevered firm with the same business are equally risky. The levered firm's equity is riskier, and its debt is safer than its equity. Confusing the two leads to wrong answers in the MM and beta sections.

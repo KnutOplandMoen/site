@@ -88,15 +88,16 @@ questions:
           **financing** decision (Part B: stocks, bonds, capital structure).
       - type: tf
         points: 5
-        difficulty: 1
+        difficulty: 3
         prompt: |
-          **"If inflation is expected to be zero forever, an investor should be indifferent between $100 today and
-          $100 in five years."**
+          Projects A and B are riskless and each cost $1,000 today. A pays $1,250 in year 2. B pays $600 in year 1 and
+          $600 in year 2. **"A has the larger total payoff, so A has the higher NPV at any positive discount rate."**
         answer: false
         solution: |
-          False. Money today can be invested to earn a positive real return, and people are impatient. With
-          \(r > 0\), \(\$100/(1+r)^5 < \$100\), so time value exists even with zero inflation. "It depends on the
-          discount rate", and only at \(r = 0\) would the two be equal.
+          False: it depends on the discount rate. B gets $600 a year earlier (today > tomorrow). Compare the year-0
+          values: A is better only if \(\frac{1{,}250}{(1+r)^2} > \frac{600}{1+r} + \frac{600}{(1+r)^2}\), i.e.
+          \(1{,}250 > 600(1+r) + 600\), i.e. \(r < 650/600 - 1 = 8.33\%\). At 5%, \(\NPV_A = \$133.79\) and
+          \(\NPV_B = \$115.65\); at 10%, \(\NPV_A = \$33.06\) and \(\NPV_B = \$41.32\). Above 8.33%, B wins.
 
   - id: introduction-exam-02
     type: group
@@ -149,7 +150,7 @@ questions:
       12% on investments with this project's risk.
     parts:
       - type: numeric
-        points: 5
+        points: 3
         difficulty: 1
         prompt: 'What is the expected payoff in one year (in $)?'
         answer: 7000
@@ -158,7 +159,7 @@ questions:
         solution: |
           \(0.5 \times 10{,}000 + 0.5 \times 4{,}000 = \$7{,}000\).
       - type: numeric
-        points: 5
+        points: 3
         difficulty: 1
         prompt: 'What would the payoff be worth today if it were discounted at the risk-free rate (in $, 2 decimals)?'
         answer: 6730.77
@@ -167,7 +168,7 @@ questions:
         solution: |
           \(7{,}000/1.04 = \$6{,}730.77\). This is what a **risk-neutral** investor would pay.
       - type: numeric
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'What is the project''s value today using the 12% required return (in $, 2 decimals)?'
         answer: 6250
@@ -176,7 +177,7 @@ questions:
         solution: |
           \(7{,}000/1.12 = \$6{,}250.00\). Discount rate = risk-free rate (4%) + risk premium (8%).
       - type: mcq
-        points: 5
+        points: 4
         difficulty: 2
         prompt: 'Why is the value in the previous part lower than the value at the risk-free rate?'
         choices:
@@ -190,6 +191,22 @@ questions:
           for a risky payoff than for a sure one with the same expected value. A lower price means a higher
           expected return, which is the risk premium. Inflation is not involved, since both rates are in the same
           (nominal) units. No arbitrage does not dictate the size of the premium.
+      - type: numeric
+        points: 6
+        difficulty: 3
+        prompt: |
+          Project Y pays $12,000 in the state where the first project pays $10,000, and $6,000 in the state where it
+          pays $4,000. Using the no-arbitrage principle, what is Project Y worth today (in $, 2 decimals)?
+        answer: 8173.08
+        unit: '$'
+        tol: 0.5
+        solution: |
+          In both states Y pays exactly $2,000 **more** than the first project: \(Y = X + \$2{,}000\text{ riskless}\).
+          By value additivity, value each piece at its own rate:
+          \[ V_Y = 6{,}250 + \frac{2{,}000}{1.04} = 6{,}250 + 1{,}923.08 = \$8{,}173.08. \]
+          The tempting answer \(\E[Y_1]/1.12 = 9{,}000/1.12 = \$8{,}035.71\) is wrong: the extra $2,000 is riskless,
+          so it must be discounted at 4%, not 12%. Y is less risky per dollar than X, and its expected return,
+          \(9{,}000/8{,}173.08 - 1 = 10.12\%\), is accordingly below 12%.
 
   - id: introduction-exam-04
     type: group
@@ -237,7 +254,9 @@ questions:
           - **Crowdsourcing (5 pts):** market prices (interest rates, stock prices) aggregate the information and
             preferences of many participants. Interest rates reflect a "consensus" discount rate of savers and
             borrowers (L1 s.21). Traders who spot a mispricing profit by trading on it, which pushes the price toward
-            the right value and makes arbitrage nearly nonexistent.
+            the right value and makes arbitrage nearly nonexistent. The course's red-balloon example (L20 s.6) also earns
+            credit if it is explained: the information is scattered across many people, and a team wins only by giving
+            them a reason to search and report.
           - **Incentives (5 pts):** any well-explained example. VC **staged financing** gives the VC the option to stop
             and keeps the founder working toward milestones. **Convertible preferred** stock protects the VC in bad
             outcomes while sharing upside. **Covenants** protect lenders against risk shifting. Equity shares give

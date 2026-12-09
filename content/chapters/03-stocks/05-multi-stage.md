@@ -41,15 +41,15 @@ date \(N\) of all dividends from \(N+1\) on, so it uses \(D_{N+1}\) and is disco
   <text x="560" y="115" text-anchor="middle">…</text>
   <text x="110" y="80" text-anchor="middle">D₁</text>
   <text x="180" y="80" text-anchor="middle">D₂</text>
-  <text x="320" y="80" text-anchor="middle">Dₙ</text>
-  <text x="400" y="80" text-anchor="middle">Dₙ(1+g₂)</text>
-  <text x="480" y="80" text-anchor="middle">Dₙ(1+g₂)²</text>
+  <text x="320" y="80" text-anchor="middle">D<tspan dy="4" font-size="70%">N</tspan></text>
+  <text x="400" y="80" text-anchor="middle">D<tspan dy="4" font-size="70%">N</tspan><tspan dy="-4">(1+g₂)</tspan></text>
+  <text x="480" y="80" text-anchor="middle">D<tspan dy="4" font-size="70%">N</tspan><tspan dy="-4">(1+g₂)²</tspan></text>
   <rect x="80" y="20" width="270" height="30" rx="5" class="soft2"/>
   <text x="215" y="40" text-anchor="middle">Stage 1: forecast each dividend (g₁)</text>
   <rect x="370" y="20" width="250" height="30" rx="5" class="soft1"/>
   <text x="495" y="40" text-anchor="middle">Stage 2: constant growth g₂ &lt; r</text>
   <line x1="320" y1="125" x2="320" y2="140" class="s1"/>
-  <text x="320" y="158" text-anchor="middle">Pₙ = Dₙ₊₁/(r − g₂), valued at date N</text>
+  <text x="320" y="158" text-anchor="middle">P<tspan dy="4" font-size="70%">N</tspan><tspan dy="-4"> = D</tspan><tspan dy="4" font-size="70%">N+1</tspan><tspan dy="-4">/(r − g₂), valued at date N</tspan></text>
 </svg>
 <figcaption>Value stage 1 dividend by dividend. Collapse all of stage 2 into one number at date \(N\) with the Gordon
 formula, then discount it \(N\) years like any other cash flow at \(t = N\).</figcaption>

@@ -187,9 +187,9 @@
   answer: 1
   solution: |
     Slopes −1, 0, +1 with the payoff 0 between the strikes. The −1 on the far left must come from a long put at
-    \(K_1\) (+1 kink there). The +1 kink at \(K_2\) is a long call. Together: a **long strangle**. Option (c) gives
-    a positive flat bottom of \(K_2 - K_1\) between the strikes (check \(S_T\) between them: the call at \(K_1\) and
-    the put at \(K_2\) are both in the money). Option (a) is a bull spread.
+    \(K_1\) (+1 kink there). The +1 kink at \(K_2\) is a long call. Together: a **long strangle**. "Call at \(K_1\),
+    put at \(K_2\)" gives a positive flat bottom of \(K_2 - K_1\) between the strikes (check \(S_T\) between them:
+    both options are in the money). "Buy a call at \(K_1\), sell a call at \(K_2\)" is a bull spread.
   source: 'LQ 9.1 diagram (a) style'
   tags: [diagram, strangle]
 
@@ -322,7 +322,7 @@
     Slopes 0, −1, 0: a −1 kink at \(K_1\) (short one option) and a +1 kink at \(K_2\) (long one option). With a zero
     far-left slope and a payoff of 0 on the left, use calls: **write the \(K_1\) call, buy the \(K_2\) call**. This is
     the mirror image of a bull spread, so it profits when the price falls (you receive the net premium upfront).
-    Option (c) has the right *shape* (slopes 0, −1, 0) but the wrong *level*: at \(S_T = 0\) it pays
+    "Write a put at (K_1), buy a put at (K_2)" has the right *shape* (slopes 0, −1, 0) but the wrong *level*: at \(S_T = 0\) it pays
     \(-K_1 + K_2 > 0\) and it ends at 0 on the right. It is the target shifted **up** by \(K_2 - K_1\), so it does
     not match. Always check the level as well as the slopes.
   tags: [diagram, stacking]
@@ -401,8 +401,8 @@
   answer: 1
   solution: |
     Slopes 0, +2, 0: slope change +2 at 20 (**buy 2 calls**) and −2 at 30 (**sell 2 calls**). Check the level: at
-    \(S_T = 30\), \(2 \times 10 = 20\), as in the diagram. This is two bull spreads. Option (a) has the right kinks
-    but half the height. Option (c) leaves slope +1 above 30.
+    \(S_T = 30\), \(2 \times 10 = 20\), as in the diagram. This is two bull spreads. "Buy 1, sell 1" has the right kinks
+    but half the height. "Buy 2, sell 1" leaves slope +1 above 30.
   tags: [diagram, stacking, bull-spread]
 
 - id: options-speculative-strategies-20

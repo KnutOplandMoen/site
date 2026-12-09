@@ -51,3 +51,49 @@
 - front: 'Trap: "equal expected value ⇒ equal value"'
   back: |
     False for risk-averse investors. The riskier payoff is worth less, because it is discounted at a higher rate.
+- front: 'Risk premium: definition and the L1 s.35 numbers'
+  back: |
+    Risk premium = expected return − risk-free rate. Historical U.S. averages (L1 s.35): T-bills about 3.3% a year,
+    large stocks about 11.2%, small stocks about 17.6%. The riskier the asset, the larger the premium.
+- front: 'Is a riskless security automatically correctly priced?'
+  back: |
+    No. "Riskless" describes its cash flows, not its price. If a riskless bond costs more or less than the sum of
+    its replicating claims, there is an arbitrage.
+- front: 'The arbitrage recipe'
+  back: |
+    Sell the expensive side, buy the cheap side, and match every future cash flow so they cancel. You keep the price
+    difference today with no risk and no money down.
+- front: 'What no arbitrage does NOT say'
+  back: |
+    It is about **relative** prices: identical cash flows cost the same and parts add up to the whole. It does not
+    say every price is "correct", and it does not make all expected returns equal.
+- front: 'Principles: slides list vs syllabus list'
+  back: |
+    Slides (L1 s.4): more > less, today > tomorrow, safe > risky, no arbitrage. Syllabus: money today vs tomorrow,
+    risk aversion, absence of arbitrage, **incentives for crowdsourcing and collaboration** (no "more > less").
+- front: '"Risk averse" vs "avoids risk": the 50/50 lottery'
+  back: |
+    A sure $1,000 vs 50% of $2,000 / 50% of $0: same expected value ($1,000), yet the risk-averse investor takes the
+    sure $1,000. Offered a low enough price for the lottery, the same investor would happily hold it.
+- front: 'The course in three parts'
+  back: |
+    Part A, valuing an asset, a project or a company (what is it worth, should we do it?). Part B, raising capital
+    (how do we pay for it, what are the securities worth?). Part C, managing risk (how is risk priced, diversified
+    and hedged?).
+- front: 'Positive-NPV project, but the firm has no cash. Take it?'
+  back: |
+    Yes. Investors will fund a project worth more than it costs. The investment decision (NPV > 0) comes first;
+    how to pay for it is a separate financing decision.
+- front: 'DARPA red-balloon challenge (L20 s.6)'
+  back: |
+    Find 10 red balloons at fixed U.S. locations, displayed for two days; $40K to the first team to find all 10.
+    The course's example of **incentives for crowdsourcing and collaboration**: the information is scattered across
+    many people, who must be given a reason to search and report.
+- front: 'Which discount rate: the market rate or my own?'
+  back: |
+    The market rate: it is what you can actually borrow or lend at, the opportunity cost of money. Interest rates
+    reflect a "consensus" discount rate; your personal rate may differ, a subtlety "we'll often ignore" (L1 s.21).
+- front: 'Prices of $1 claims vs interest rates'
+  back: |
+    Same information. If you can borrow or lend for \(t\) years at \(r_t\), a riskless $1 at date \(t\) costs
+    \(1/(1+r_t)^t\) today. Borrowing that amount = selling a date-\(t\) claim; depositing it = buying one.

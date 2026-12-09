@@ -130,7 +130,7 @@
   solution: |
     Flat at 40, up between 40 and 60, flat at 60: a **collar**. Left of 40: asset (up) + long put (down) = flat.
     Between: asset only = up. Right of 60: asset (up) + short call (down) = flat. A long call at 60 would make it
-    slope +2 on the right. The bull spread (d) has the same *shape* but sits at 0 to 20, not 40 to 60: you would
+    slope +2 on the right. The bull spread (call at 40 − call at 60) has the same *shape* but sits at 0 to 20, not 40 to 60: you would
     need to add a bond with face 40.
   source: 'L17 s.30'
   tags: [collar, diagram]
@@ -148,9 +148,10 @@
     - 'A bond with face value \(K\) + a long put'
   answer: [0, 1]
   solution: |
-    Stack the diagrams. (a) Asset + put: up + down = flat at \(K\) on the left, up + flat = up on the right:
-    \(\max(S_T, K)\). (b) Bond + call: flat at \(K\) + (flat, then up): flat at \(K\), then \(K + (S_T - K) = S_T\).
-    Same payoff. (c) gives \(\min(S_T, K)\) (a capped asset). (d) gives \(K + \max(K - S_T, 0)\), which is above
+    Stack the diagrams. Asset + put: up + down = flat at \(K\) on the left, up + flat = up on the right:
+    \(\max(S_T, K)\). Bond + call: flat at \(K\) + (flat, then up): flat at \(K\), then \(K + (S_T - K) = S_T\).
+    Same payoff. Asset + short call gives \(\min(S_T, K)\) (a capped asset). Bond + put gives
+    \(K + \max(K - S_T, 0)\), which is above
     \(K\) on the left and flat at \(K\) on the right. That two portfolios with identical payoffs must cost the same
     is put–call parity ([next chapter](/ch/option-pricing/put-call-parity/)).
   tags: [stacking, protective-put]
@@ -395,7 +396,7 @@
     Left of \(K\): down + flat = down (\(-S_T\)). Right of \(K\): down + up = flat at \(-K\). So \(-\min(S_T, K)\),
     the "protective call" of L20 s.39. Adding a put makes the left side *steeper* (down + down: slope −2, more
     exposure where prices are low) and leaves the costly right side uncapped. A short call makes the right side
-    steeper (−2). (d) is long exposure, not a hedge.
+    steeper (−2). Long the asset + long call is long exposure, not a hedge.
   source: 'L20 s.39'
   tags: [cap, stacking]
 

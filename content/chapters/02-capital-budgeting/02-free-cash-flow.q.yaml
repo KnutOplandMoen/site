@@ -58,16 +58,22 @@
   tags: [fcf-formula]
 
 - id: capital-budgeting-free-cash-flow-05
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
     A project's EBITDA is $500k and its depreciation $120k. There is no interest and the tax rate is 30%. How much
-    tax does the project pay? Answer in $ thousands.
-  answer: 114
-  unit: '$k'
-  tol: 0.5
+    tax does the project pay?
+  choices:
+    - '$150k'
+    - '$114k'
+    - '$36k'
+    - '$186k'
+  answer: 1
   solution: |
     \[ \text{Taxes} = \tau\,(\text{EBITDA} - \text{Dep}) = 0.30 \times (500 - 120) = 0.30 \times 380 = 114. \]
+    - $150k \(= 0.3 \times 500\) taxes EBITDA and forgets that depreciation is deductible.
+    - $36k \(= 0.3 \times 120\) is the depreciation tax shield, not the tax bill.
+    - $186k \(= 0.3 \times 620\) adds depreciation instead of subtracting it.
   tags: [taxes]
 
 - id: capital-budgeting-free-cash-flow-06
@@ -124,25 +130,32 @@
   answer: 2
   solution: |
     \((1-\tau)\text{EBITDA} + \tau\,\text{Dep} - \text{CapEx}\) is the lecture's first formula. Its twin is \((1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx}\).
-    - The first choice adds the full depreciation to after-tax *EBITDA*, which counts depreciation as if it were cash income.
-    - The second adds only the tax shield to after-tax *EBIT*. Depreciation was subtracted to get EBIT but never left
-      the firm, so it must be added back in full.
-    - The fourth is net income minus CapEx: it forgets to add depreciation back.
+    - \((1-\tau)\text{EBITDA} + \text{Dep} - \text{CapEx}\) adds the full depreciation to after-tax *EBITDA*, which counts
+      depreciation as if it were cash income.
+    - \((1-\tau)\text{EBIT} + \tau\,\text{Dep} - \text{CapEx}\) adds only the tax shield to after-tax *EBIT*. Depreciation was
+      subtracted to get EBIT but never left the firm, so it must be added back in full.
+    - \((1-\tau)(\text{EBITDA} - \text{Dep}) - \text{CapEx}\) is net income minus CapEx: it forgets to add depreciation back.
   source: 'L2 s.30; L8 s.15'
   tags: [fcf-formula]
 
 - id: capital-budgeting-free-cash-flow-10
-  type: numeric
+  type: mcq
   difficulty: 2
   prompt: |
     An all-equity firm reports net income of $300M. Depreciation was $120M, capital expenditures $200M, and working
-    capital was unchanged. What was its free cash flow? Answer in $ millions.
-  answer: 220
-  unit: '$M'
-  tol: 0.5
+    capital was unchanged. What was its free cash flow?
+  choices:
+    - '$100M'
+    - '$420M'
+    - '$220M'
+    - '−$20M'
+  answer: 2
   solution: |
     With no interest, net income \(= (1-\tau)\text{EBIT}\), so
     \[ CF = (1-\tau)\text{EBIT} + \text{Dep} - \text{CapEx} = 300 + 120 - 200 = \$220\text{M}. \]
+    - $100M \(= 300 - 200\) forgets to add back depreciation, which was deducted in net income but is not a cash cost.
+    - $420M \(= 300 + 120\) forgets the capital expenditures.
+    - −$20M \(= 300 - 120 - 200\) subtracts depreciation a second time instead of adding it back.
   tags: [fcf-formula]
 
 - id: capital-budgeting-free-cash-flow-11
@@ -411,8 +424,8 @@
   solution: |
     Earnings: \(0.8 \times (300 - 100 - 100) = 80\) a year. No −$1M ever appears in earnings, because depreciation spreads it.
     Cash flow: \(-1{,}000\) at \(t=0\), then \(0.8 \times 200 + 0.2 \times 100 = 180\) a year.
-    The first choice forgets to add depreciation back. The third (\(0.8\times 200 = 160\)) forgets the tax shield.
-    Earnings never show the −$1M.
+    "Cash flows of $80k a year" forgets to add depreciation back. "$160k a year" (\(0.8\times 200 = 160\)) forgets the
+    tax shield. And earnings never show the −$1M.
   source: 'L2 s.31'
   tags: [earnings-vs-cash]
 
