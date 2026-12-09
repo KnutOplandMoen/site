@@ -5,6 +5,8 @@
 | Fund structure | LPs commit capital (limited liability); GPs manage, earn management fee + carried interest, can be liable; capital is drawn down as needed |
 | Funnel | about 1 in 100 plans funded; fewer than 50% (closer to 25%) of funded firms exit successfully; 10–15% IPO, about 1/3 acquired |
 | Multiple of invested capital | \( \text{MOIC} = \dfrac{\text{value returned}}{\text{amount invested}} \) (used by 63% of VCs) |
+| Multiple vs IRR | the multiple ignores timing; IRR accounts for it (drawdowns and early exits raise LPs' returns for a given multiple) |
+| Unicorn | private, venture-backed start-up valued at $1 billion or more |
 | Top funds | large, stable (moderate growth), experienced, specialized |
 
 ## Term sheet & staging (6.2)
@@ -35,6 +37,9 @@
 - 1× non-participating payoff to the VC at sale value \(V\) (illustration):
   \( \max\big(\min(V, I),\ s\,V\big) \); the VC converts when \( V > I/s \) (\(s\) = as-converted stake).
 - Cumulative dividends: unpaid amounts accumulate and are added to the preference. Non-cumulative: skipped years are lost.
+- Value of a preferred dividend (first pass): perpetuity \( C/r \), an upper bound if non-cumulative. Strava:
+  \( 183{,}800/0.16 = \$1.149\text{M} \).
+- Financial covenant on the conversion ratio: VC's as-converted stake \( = \dfrac{k\,N_{\text{pref}}}{k\,N_{\text{pref}} + N_{\text{common}}} \) for ratio \(k\).
 - Covenants: **financial** (targets → conversion ratio and votes) · **negative** (restrictions, approvals) ·
   **affirmative** (compliance, patents, disclosure; boilerplate).
 - Schoar (2000): VC votes 55.8% → 70.8% when contingencies fail (+20.4 pp in first rounds).
