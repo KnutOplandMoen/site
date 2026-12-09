@@ -25,20 +25,26 @@ The IRR depends **only on the project's cash flows**, not on the market discount
 
 ### Computing an IRR
 
-Without a spreadsheet you can find the IRR exactly in a few special cases, and otherwise bracket it:
+Without a spreadsheet you can find the IRR exactly in a few special cases, and otherwise **bracket** it:
 
 | Cash-flow pattern | IRR |
 |---|---|
 | One period: \(-I\) today, \(C_1\) next year | \(\IRR = C_1/I - 1\) |
 | Perpetuity: \(-I\), then \(C\) every year forever | \(\IRR = C/I\) |
 | Growing perpetuity: \(-I\), then \(C\) growing at \(g\) | \(\IRR = C/I + g\) |
-| Two periods: \(-I, C_1, C_2\) | Solve the quadratic \(C_2 x^2 + C_1 x - I = 0\) for \(x = 1/(1+\IRR)\) |
-| Anything else | Trial and error: if NPV > 0 at rate \(a\) and NPV < 0 at rate \(b\), the IRR is between them |
+| Anything else | Bracket it: if NPV > 0 at rate \(a\) and NPV < 0 at rate \(b\), the IRR is between them |
 
-For example, \(-100, +60, +60\): solve \(60x^2 + 60x - 100 = 0\),
-\[ x = \frac{-60 + \sqrt{60^2 + 4\times 60 \times 100}}{120} = 0.8844, \qquad \IRR = \frac{1}{0.8844} - 1 = 13.07\%. \]
+For example, \(-100, +60, +60\) (a conventional project, so NPV falls as the rate rises):
+\[ \NPV(13\%) = -100 + \frac{60}{1.13} + \frac{60}{1.13^2} = +0.09, \qquad \NPV(14\%) = -100 + \frac{60}{1.14} + \frac{60}{1.14^2} = -1.20. \]
+The IRR lies between 13% and 14%. For a decision that is all you need: at any cost of capital up to 13% the project has a positive NPV. And remember the shortcut: to know whether the IRR is above or below \(r\), just check the sign of the NPV at \(r\).
+
+::: note Beyond the course: exact two-period IRRs
+With only two future cash flows, \(-I, C_1, C_2\), the IRR solves a quadratic in \(x = 1/(1+\IRR)\): \(C_2 x^2 + C_1 x - I = 0\). For \(-100, 60, 60\) this gives \(x = 0.8844\) and \(\IRR = 13.07\%\). The course never asks you to do this; bracketing (or a financial calculator) is enough.
+:::
 
 <div data-q="capital-budgeting-irr-02"></div>
+
+<div data-q="capital-budgeting-irr-04"></div>
 
 ### The NPV profile
 
@@ -106,7 +112,11 @@ Decision: never do Project 1; always do Project 2. NPV gives this answer instant
 L3 s.32 says that at \(r = 20\%\) the NPVs are −21 and +21. With the cash flows shown, they are **−0.83 and +0.83** (−21 would correspond to an initial cash flow of −125). The conclusion, no IRR and a constant sign of NPV, is unaffected.
 :::
 
-Project 2 shows a related trap. It **receives** cash first and pays later, like a loan. For such "borrowing-type" projects NPV *rises* with \(r\), and a high IRR is bad, not good. A loan of +1,000 today repaid with 1,150 next year has an IRR of 15%; at \(r = 10\%\) its NPV is \(1{,}000 - 1{,}150/1.1 = -45.5\). You should accept a borrowing-type project only if its IRR is **below** \(r\). The NPV rule needs no such adjustment.
+Project 2 shows a related trap. It **receives** cash first and pays later, like a loan, so the "outflow first, then inflows" condition under which IRR works (L3 s.30) fails. A deal that gives you +1,000 today against 1,150 next year has an IRR of 15%, above a 10% cost of capital, yet its NPV is \(1{,}000 - 1{,}150/1.1 = -45.5\): you would be borrowing at 15% when money costs you 10%. The lecture's remedy covers this case too: **just compute the NPV**. It needs no adjustment for the pattern of the cash flows.
+
+::: note Beyond the course: the "reversed" IRR rule
+Textbooks sometimes add a rule for such borrowing-type cash flows (one inflow first, then only outflows): accept if the IRR is **below** \(r\), because their NPV rises with the discount rate. The lecture does not teach this rule and you will not need it. Whenever the cash flows are not "outflow first, then inflows", compute the NPV at the cost of capital and decide on its sign.
+:::
 
 ### 2. There may be several IRRs
 
@@ -171,25 +181,27 @@ Use the widget to see each shortcoming. In the *scale* and *horizon* examples, t
 When it is well defined, the IRR is the **breakeven discount rate**: the highest cost of capital at which the project still pays (L3 s.36). That makes it a useful **sanity check** on an NPV. The gap between the IRR and your preferred \(r\) tells you how sensitive the decision is to the discount rate, which is often the most uncertain input.
 
 - Turbo-Widgets: IRR = 9.30% vs \(r = 10\%\). The decision is a close call. A slightly lower cost of capital would flip it.
-- The lecture's AI-strategy (vaccine) example (L3 s.37; L1 s.25–30): Strategy A (\(-1{,}000, 500, 400, 300\)) has IRR 10.6%, and Strategy B (\(-200, -200, 300, 300\)) has IRR 22.5%. At the assumed \(r = 5\%\), B's NPV (140.8) beats A's (98.2). Both have the same undiscounted total of 200, so both profiles start at 200 at \(r = 0\). A falls much faster because its cash comes from a bigger, earlier outlay. B's decision is robust to large errors in \(r\); A's is not.
+- The lecture's AI-strategy (vaccine) example (L3 s.37; L1 s.25–30): Strategy A (\(-1{,}000, 500, 400, 300\)) has IRR 10.6%, and Strategy B (\(-200, -200, 300, 300\)) has IRR 22.5%. At the assumed \(r = 5\%\), B's NPV (140.8) beats A's (98.2). Both have the same undiscounted total of 200, so both profiles start at 200 at \(r = 0\). A's profile falls faster: all 1,200 of its inflows are discounted while its 1,000 outlay at \(t=0\) is not. B's second outlay, at \(t=1\), is itself discounted, which partly offsets the discounting of B's inflows. B's decision is robust to large errors in \(r\); A's is not.
+
+<div data-q="capital-budgeting-irr-18"></div>
 
 ::: pitfall IRR mistakes to avoid
 - Choosing between **mutually exclusive** projects by the higher IRR (scale and horizon problems). Compare NPVs, or use the IRR of the *incremental* cash flows.
-- Applying "accept if IRR > r" to cash flows that **change sign more than once** (multiple IRRs) or that start with an **inflow** (borrowing-type, where the rule reverses).
+- Applying "accept if IRR > r" to cash flows that **change sign more than once** (multiple IRRs) or that start with an **inflow** (borrowing-type). In both cases compute the NPV instead.
 - Assuming an IRR always exists.
 - Forgetting that the IRR needs a **benchmark**: an IRR of 12% means nothing until you compare it with the cost of capital.
 :::
 
 ::: exam How this shows up
 - **T/F** (Spring 2026 Q1b): "mutually exclusive, IRR_A = 15% > IRR_B = 12% > r = 10%, so always choose A". False: scale. The ideal answer names the problem (scale), adds that both would be accepted if they were independent, and says NPV is the right criterion.
-- Short numerical parts: the IRR of a one-period or perpetuity project; "is the IRR above or below r?" (just check the sign of NPV at r); or the IRR as a breakeven rate.
-- Full IRR solving for long cash-flow streams is not expected without a financial calculator. Bracketing is enough.
+- Short numerical parts: the IRR of a one-period or perpetuity project; "is the IRR above or below r?" (just check the sign of NPV at r); bracketing the IRR from the NPVs at two rates (as for Turbo-Widgets: +41.2 at 9%, −89.9 at 10%); or the IRR as a breakeven rate.
+- Exact IRR solving (beyond one-period and perpetuity cases) is not expected without a financial calculator. Bracketing is enough.
 :::
 
 ::: recap
 - IRR: the rate at which NPV = 0. Rule: accept if IRR > hurdle.
 - It agrees with NPV for a single, conventional project (outflow first, then inflows) with a constant discount rate.
 - Four shortcomings: may not exist; may have several values; ignores scale; ignores horizon. With mutually exclusive projects, **compare NPVs** (or the IRR of incremental flows).
-- For borrowing-type cash flows (inflow first), accept only if IRR < r.
+- When the cash flows are not "outflow first, then inflows" (several sign changes, or an inflow first), do not use the IRR rule: compute the NPV.
 - Good use: IRR as a **breakeven** discount rate. The gap between IRR and r measures how sensitive the decision is to r.
 :::

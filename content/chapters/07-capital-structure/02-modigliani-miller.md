@@ -138,7 +138,7 @@ Kittiwake Software is all-equity, with 20 million shares at $30, so \(V = \$600\
 ::: solution
 **(a)** \(V\) stays at $600M, and before any shares are bought all of it belongs to the 20M shares: the price stays at \(600/20 = \$30\). At $30, the $150M buys \(150/30 = 5\)M shares, leaving **15M shares**. Check: equity \(= V - D = 600 - 150 = 450 = 15 \times \$30\). The price does not move, either at the announcement or after the buyback.
 
-*Why can't the price be different?* If the remaining 15M shares were worth more than $30 each, the shareholders who sold at $30 would have been cheated, and nobody would sell. The firm creates no value, so there is nothing to share out.
+*Why can't the price be different?* If the remaining 15M shares were worth more than $30 each, the shareholders who sold at $30 would have been cheated, and nobody would sell. If they were worth less, those who stayed would have been cheated. The firm creates no value, so there is nothing to share out.
 
 **(b)** Equity after the dividend \(= 600 - 150 = 450\), spread over all 20M shares: the price falls to \(450/20 = \$22.50\). But each share also received \(150/20 = \$7.50\) in cash, so each shareholder still has \(22.50 + 7.50 = \$30\) per share. **No one is worse off.**
 

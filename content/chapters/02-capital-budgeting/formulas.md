@@ -39,8 +39,9 @@ Unlevered: no interest subtracted (financing is in the discount rate).
 \[ CF_0 + \sum_{t=1}^{T} \frac{CF_t}{(1+\IRR)^t} = 0 \]
 
 - Accept if \(\IRR > \IRR^*\) (hurdle). Agrees with NPV for a single conventional project (outflow first) with constant \(r\) and hurdle \(= r\).
-- One period: \(\IRR = CF_1/I_0 - 1\). Perpetuity: \(C/I_0\). Growing perpetuity: \(C/I_0 + g\). Two periods: solve \(CF_2 x^2 + CF_1 x + CF_0 = 0\), \(x = 1/(1+\IRR)\).
-- Pitfalls: may not exist; several IRRs (sign changes); ignores scale; ignores horizon. Borrowing-type flows (inflow first): accept only if \(\IRR < r\). Fix: incremental cash flows, or just use NPV.
+- One period: \(\IRR = CF_1/I_0 - 1\). Perpetuity: \(C/I_0\). Growing perpetuity: \(C/I_0 + g\). Otherwise **bracket**: NPV > 0 at \(a\) and < 0 at \(b\) ⇒ IRR between \(a\) and \(b\) (conventional project). IRR above or below \(r\)? Check the sign of \(\NPV(r)\).
+- Pitfalls: may not exist; several IRRs (sign changes); ignores scale; ignores horizon. Fix: incremental cash flows, or just use NPV. Cash flows not "outflow first, then inflows" (several sign changes, or an inflow first): compute the NPV.
+- *Beyond the course (not examined):* textbooks' reversed rule for borrowing-type flows (accept if \(\IRR < r\)); exact two-period IRR from a quadratic in \(x = 1/(1+\IRR)\).
 - Good use: breakeven discount rate; gap \(\IRR - r\) = sensitivity of the decision.
 
 ### Payback and PI (L3 s.38–42; L8 s.16)

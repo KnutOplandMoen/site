@@ -378,3 +378,176 @@
     which is call-like.
   source: 'L18 s.6–7'
   tags: [internship]
+
+- id: options-options-everywhere-20
+  type: group
+  difficulty: 3
+  prompt: |
+    A firm has two zero-coupon debt issues maturing at \(T\): **senior** debt with face value \$60M and **junior**
+    debt with face value \$40M. Senior debt is paid first; junior debt is paid only from what is left; shareholders
+    get the rest. Let \(V_T\) be the firm's asset value at \(T\).
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'If \(V_T = \$50\)M, what do the senior lenders receive? Answer in $ millions.'
+      answer: 50
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        \(\min(V_T, 60) = \$50\)M. Junior lenders and shareholders get nothing.
+    - type: numeric
+      difficulty: 2
+      prompt: 'If \(V_T = \$80\)M, what do the junior lenders receive? Answer in $ millions.'
+      answer: 20
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Senior takes 60; the remaining 20 goes to junior (less than its face of 40); equity gets 0. At
+        \(V_T = 130\) the split would be 60 / 40 / 30.
+    - type: mcq
+      difficulty: 3
+      prompt: 'Which portfolio of options on the firm''s assets has the same payoff as the junior debt?'
+      choices:
+        - 'A call with strike 60 minus a call with strike 100'
+        - 'A safe bond with face 40 minus a put with strike 40'
+        - 'A call with strike 100'
+        - 'A call with strike 60'
+      answer: 0
+      solution: |
+        Junior debt pays 0 up to \(V_T = 60\), then rises one-for-one, and is capped at 40 from \(V_T = 100\) on:
+        \(\max(V_T - 60, 0) - \max(V_T - 100, 0)\), a **bull spread** on the firm's assets. The 100-call alone is the
+        equity (strike = total face value). The 60-call alone forgets the cap at 40. "Bond 40 − put 40" pays
+        \(\min(V_T, 40)\), which is what junior debt would get if it were **senior**. (Senior debt = bond 60 −
+        put 60.)
+  source: 'Extension of L18 s.5 and L20 s.43 (debt and equity as options)'
+  tags: [risky-debt, equity-call, bull-spread]
+
+- id: options-options-everywhere-21
+  type: group
+  difficulty: 3
+  prompt: |
+    A firm's only debt has face value \$100M, due next year. Management chooses between two projects (all values at
+    next year, ignore discounting). **Project A:** assets worth \$90M for sure. **Project B:** assets worth \$30M or
+    \$140M with equal probability (expected value \$85M).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected payoff to shareholders under project B? Answer in $ millions.'
+      answer: 20
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Equity \(= \max(V - 100, 0)\): 0 or 40, expected \(0.5 \times 40 = \$20\)M. Under A it is
+        \(\max(90 - 100, 0) = 0\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        By how much does the expected payoff to the **lenders** change if management picks B instead of A? Answer in
+        $ millions (negative for a decrease).
+      answer: -25
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Debt \(= \min(V, 100)\). A: 90. B: \(0.5 \times 30 + 0.5 \times 100 = 65\). Change \(= -\$25\)M. Shareholders
+        gain 20, lenders lose 25, and the firm loses \(90 - 85 = 5\). The equity holders' call gains from the volatility
+        even though B destroys value; the loss falls on the lenders, who wrote the put. This is risk shifting
+        ("gambling for resurrection").
+  source: 'L20 s.43; capital structure (distress costs)'
+  tags: [equity-call, risk-shifting]
+
+- id: options-options-everywhere-22
+  type: group
+  difficulty: 3
+  prompt: |
+    A project will be worth either \$30M or \$140M next year, with equal probability. With **redeployable** equipment
+    the firm can abandon the project then and sell the equipment for \$50M; with **dedicated** equipment it cannot
+    (no salvage value). Ignore discounting (values in next year's dollars, for illustration).
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the expected value of the project with redeployable equipment? Answer in $ millions.'
+      answer: 95
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        Abandon in the low state (50 > 30), continue in the high state: \(0.5 \times 50 + 0.5 \times 140 = \$95\)M.
+        Without the option: \(0.5 \times 30 + 0.5 \times 140 = 85\).
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        What is the most the firm should be willing to pay (in next year's dollars) for redeployable instead of
+        dedicated equipment? Answer in $ millions.
+      answer: 10
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        The abandonment option is a put on the project with strike 50: payoff \(\max(50 - V, 0)\) = 20 or 0, expected
+        \$10M (\(= 95 - 85\)). Paying more than \$10M for the flexibility would destroy value.
+    - type: numeric
+      difficulty: 3
+      prompt: |
+        If the equipment could be resold for only \$25M, what would the abandonment option be worth? Answer in $
+        millions.
+      answer: 0
+      unit: '$M'
+      tol: 0.01
+      solution: |
+        The put now has strike 25, below the project's value in **both** states (30 and 140): it would never be
+        exercised, so it is worth 0. Flexibility has value only if there are states in which you would actually use it.
+  source: 'L20 s.43 (option to abandon)'
+  tags: [real-options, abandon]
+
+- id: options-options-everywhere-23
+  type: mcq
+  difficulty: 3
+  prompt: |
+    A bank lends to a firm by buying its zero-coupon bond (face \(F\)). At the same time it buys a put on the firm's
+    assets with strike \(F\) and the same maturity (a form of credit insurance). Ignoring premiums, the bank's combined
+    position pays at maturity:
+  choices:
+    - '\(F\) in every state: a safe bond'
+    - '\(\max(V_T, F)\): a protective put on the firm'
+    - '\(\min(V_T, F)\): the risky debt is unchanged'
+    - '\(V_T\): the firm''s assets'
+  answer: 0
+  solution: |
+    Risky debt \(=\) safe bond \(-\) put. Adding a long put cancels the written put: \(\min(V_T, F) + \max(F - V_T, 0)
+    = F\) in every state (check \(V_T < F\): \(V_T + F - V_T = F\)). The bank has bought its way back to a default-free
+    bond. That is why the put's price measures the cost of default risk, and the yield spread.
+  source: 'L18 s.5'
+  tags: [risky-debt, replication]
+
+- id: options-options-everywhere-24
+  type: tf
+  difficulty: 3
+  prompt: |
+    A firm's assets are currently worth less than the face value of its zero-coupon debt, which matures in two years.
+    Since shareholders would get nothing if the debt were due today, the firm's shares must be worthless today.
+  answer: false
+  solution: |
+    False. Equity is a **call** on the assets with strike = face value, and maturity = the debt's maturity. Today the
+    call is out of the money, but there are two years in which the assets may rise above the face value; limited
+    liability floors the payoff at 0. An out-of-the-money call with time left is worth more than 0. This is why
+    distressed firms still have positive share prices (and why their shareholders like risk).
+  source: 'L20 s.43; equity as a call'
+  tags: [equity-call]
+
+- id: options-options-everywhere-25
+  type: open
+  difficulty: 3
+  prompt: |
+    Lenders often insist on covenants that forbid a borrower from selling assets to pay dividends or from switching to
+    much riskier projects. Explain, using the option view of debt and equity, why lenders want these covenants.
+  solution: |
+    - Equity = call on the firm's assets (strike = face value of debt); risky debt = safe bond − put written to the
+      shareholders.
+    - **Riskier projects** raise the value of both options: the shareholders' call gains and the lenders' written put
+      becomes more costly, even if total firm value falls (risk shifting). A covenant on investment policy limits this
+      transfer.
+    - **Paying out assets** as dividends lowers \(V\), the underlying: it pushes the put further into the money (more
+      likely default, lower recovery), while shareholders receive the cash now. A covenant on payouts protects the
+      lenders' claim.
+    - Lenders anticipate these incentives; without covenants they would demand a higher rate, so covenants can also
+      benefit the firm by lowering its borrowing cost.
+  source: 'L20 s.43; startups (covenants); capital structure (distress costs)'
+  tags: [equity-call, risky-debt, risk-shifting]

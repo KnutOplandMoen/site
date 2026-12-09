@@ -163,7 +163,8 @@ Heron Foods is all-equity and worth \(V_U = \$600\)M, with 30 million shares at 
 **Step 1 — value of the tax shields.** \(\text{ITS} = 0.25 \times 6\% \times 200 = \$3\)M per year. With constant \(D/V\), discount at \(r_A\): \(PV(\text{ITS}) = 3/0.10 = \$30\)M.
 
 **Step 2 — price at the announcement.** The firm is now worth \(V_L = 600 + 30 = \$630\)M. No debt has been issued yet, so all of it belongs to the 30M existing shares:
-\[ P = \frac{630}{30} = \$21.00 \quad (\text{up } \$1 = 30/30 \text{ per share}). \]
+\[ P = \frac{630}{30} = \$21.00. \]
+The price rises by $1, which is \(PV(\text{ITS})/N_0 = 30/30\).
 
 **Step 3 — the buyback at $21.** The $200M buys \(200/21 = 9.52\)M shares, leaving \(30 - 9.52 = 20.48\)M shares.
 

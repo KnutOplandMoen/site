@@ -289,16 +289,21 @@
   tags: [discounted-payback]
 
 - id: capital-budgeting-payback-pi-15
-  type: numeric
+  type: mcq
   difficulty: 1
   prompt: |
-    A project requires an investment of $1,000 and has an NPV of $250. What is its profitability index? Answer to two
-    decimals.
-  answer: 1.25
-  unit: 'x'
-  tol: 0.005
+    A project requires an investment of $1,000 and has an NPV of $250. What is its profitability index (as defined in
+    the course)?
+  choices:
+    - '0.25'
+    - '1.25'
+    - '0.80'
+    - '4.00'
+  answer: 1
   solution: |
     \(\text{PV}(\text{future CFs}) = \NPV + I_0 = 1{,}250\), so \(\text{PI} = 1{,}250/1{,}000 = 1.25\).
+    0.25 is \(\NPV/I_0\), the textbook variant whose threshold is 0. 0.80 is the inverse ratio \(I_0/\text{PV}\). 4.00 is
+    \(I_0/\NPV\).
   tags: [pi]
 
 - id: capital-budgeting-payback-pi-16

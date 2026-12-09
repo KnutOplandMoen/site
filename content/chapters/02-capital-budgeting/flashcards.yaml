@@ -95,9 +95,22 @@
 - front: 'Mutually exclusive projects: IRR 15% vs 12%, r = 10%. Choose the 15%?'
   back: |
     Not necessarily: IRR ignores scale. The 12% project may have the higher NPV. Compare NPVs (or the IRR of incremental flows).
-- front: 'Borrowing-type cash flows (inflow first)'
+- front: 'Borrowing-type cash flows (inflow first): how to decide?'
   back: |
-    NPV rises with r; accept only if IRR < r. Example: +1,000 now, −1,150 next year (IRR 15%) at r = 10% has NPV −45.5.
+    Just compute the NPV. Example: +1,000 now, −1,150 next year has IRR 15% > r = 10%, yet NPV = −45.5, so decline.
+    (Beyond the course: textbooks reverse the IRR rule here, accepting only if IRR < r. You do not need it.)
+- front: 'Same outlay, higher cash flows at every later date: higher NPV?'
+  back: |
+    Yes if both are discounted at the same rate (same risk), at any rate. Not necessarily if the higher-cash-flow project
+    is riskier and needs a higher discount rate. State the assumption.
+- front: 'Bracketing an IRR'
+  back: |
+    For a conventional project, NPV > 0 at rate a and NPV < 0 at rate b ⇒ the IRR lies between a and b. Turbo-Widgets:
+    +41.2 at 9%, −89.9 at 10% ⇒ IRR between 9% and 10% (9.30%).
+- front: 'Incremental cash flows for mutually exclusive projects'
+  back: |
+    Compute the flows of (bigger/longer project − other project). If the increment has positive NPV (IRR above r, with
+    one sign change), take the bigger/longer project. Same answer as comparing NPVs.
 - front: 'The good use of IRR'
   back: |
     A breakeven discount rate: the gap between IRR and r shows how sensitive the decision is to the discount rate.

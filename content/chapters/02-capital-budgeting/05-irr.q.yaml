@@ -334,3 +334,164 @@
     "IRR > r" ⇔ "NPV(r) > 0". The project's length is irrelevant.
   source: 'L3 s.30'
   tags: [irr]
+
+- id: capital-budgeting-irr-18
+  type: group
+  difficulty: 3
+  prompt: |
+    **Turbo-Widgets: bracketing the IRR** (L3 s.30 asks you to compute it). The project's cash flows ($ thousands) are
+    \(-2{,}250\) at \(t=0\), \(282.95\) in each of years 1–10, \(240.95\) in each of years 11–14 and \(530.45\) in year 15.
+    Its NPV is **+41.24 at 9%** and **−89.94 at 10%**.
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'What can you conclude?'
+      choices:
+        - 'The IRR is between 9% and 10%; at the 10% cost of capital the project should be rejected'
+        - 'The IRR is between 9% and 10%; the project should be accepted because its NPV is positive at 9%'
+        - 'The IRR is above 10%, because the NPV must keep falling as the rate rises'
+        - 'The project has two IRRs, 9% and 10%'
+      answer: 0
+      solution: |
+        The NPV changes sign between 9% and 10%, so the IRR lies in between (it is 9.30%). The relevant rate is the 10%
+        cost of capital, at which the NPV is negative: reject. The NPV at 9% would matter only if 9% were the right
+        discount rate. The sign change tells you where the IRR is; it does not mean there are two IRRs.
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"For Turbo-Widgets, the IRR rule (with the hurdle equal to the cost of capital) and the NPV rule give the same
+        accept/reject decision whatever the cost of capital is."**
+      answer: true
+      solution: |
+        True. There is a single outflow at \(t=0\) and every later cash flow is positive, so the NPV profile slopes down
+        and crosses zero exactly once, at the IRR of 9.30%. For any cost of capital \(r\): NPV > 0 exactly when
+        \(r < 9.30\%\), i.e. exactly when the IRR exceeds \(r\). This is the "IRR agrees with NPV" case of L3 s.30 (a
+        single project, outflow only at \(t=0\)). The gap between 9.30% and 10% also shows how fragile the decision is.
+  source: 'L3 s.30 ("Compute IRR of the Turbo-Widgets project")'
+  tags: [irr, bracketing, turbo-widgets]
+
+- id: capital-budgeting-irr-19
+  type: group
+  difficulty: 3
+  prompt: |
+    Two **mutually exclusive** projects, discount rate 10%. Project S costs 200 and pays 150 in year 1 and 110 in
+    year 2 (IRR 20.6%). Project L costs 200 and pays **40 a year forever**, starting in year 1.
+  parts:
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which project does each rule pick?'
+      choices:
+        - 'Both rules pick L'
+        - 'IRR picks S (20.6% vs 20%); NPV picks L (200 vs 27.27)'
+        - 'Both rules pick S'
+        - 'IRR picks L (20% vs 20.6%); NPV picks S'
+      answer: 1
+      solution: |
+        \(\IRR_L = 40/200 = 20\% < 20.6\%\), so the IRR rule picks S.
+        \(\NPV_S = -200 + 150/1.1 + 110/1.21 = -200 + 136.36 + 90.91 = 27.27\);
+        \(\NPV_L = 40/0.10 - 200 = 200\). NPV picks L: S earns a slightly higher rate, but only for two years (the horizon
+        problem, L3 s.35).
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is the incremental cash flow L − S at \(t = 1\)?'
+      answer: -110
+      tol: 0.05
+      solution: |
+        \(40 - 150 = -110\). The full incremental stream is \(0\) at \(t=0\), \(-110\) at \(t=1\), \(40 - 110 = -70\) at
+        \(t=2\), then \(+40\) every year from \(t=3\) on.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the NPV at 10% of the incremental cash flows L − S? Answer to two decimals.'
+      answer: 172.73
+      tol: 0.1
+      solution: |
+        Directly: the \(+40\) from \(t=3\) on is a perpetuity worth \(40/0.10 = 400\) at \(t=2\):
+        \[ -\frac{110}{1.1} + \frac{-70 + 400}{1.1^2} = -100 + 272.73 = 172.73. \]
+        Check by additivity: \(\NPV_L - \NPV_S = 200 - 27.27 = 172.73\). ✓
+    - type: tf
+      difficulty: 3
+      prompt: |
+        **"The incremental cash flows L − S change sign only once and have a positive NPV at 10%, so their IRR exceeds
+        10%. By the incremental-IRR test, the firm should take L."**
+      answer: true
+      solution: |
+        True. The stream \((0, -110, -70, +40, +40, \dots)\) has outflows first, then inflows: one sign change, hence one
+        IRR, and NPV falls as the rate rises. Since the NPV at 10% is positive, that IRR is above 10% (it is about 19.8%).
+        So the extra commitment needed to switch from S to L earns more than the cost of capital: take L. This is the
+        lecture's two-step fix (check S against the hurdle, then the increment), and it agrees with simply comparing NPVs,
+        "why not just use NPV?"
+  source: 'Variant of L3 s.35 (horizon, incremental flows)'
+  tags: [irr, horizon, incremental, mutually-exclusive]
+
+- id: capital-budgeting-irr-20
+  type: tf
+  difficulty: 3
+  prompt: |
+    Two mutually exclusive projects each cost 100 today and last 2 years: A pays \(120, 10\); B pays \(0, 140\). Their
+    IRRs are 27.8% (A) and 18.3% (B). The cost of capital is 5%.
+    **"Because the projects have the same investment and the same life, the one with the higher IRR must have the higher
+    NPV."**
+  answer: false
+  solution: |
+    False. Same size and same life do not remove the **timing** problem. At 5%:
+    \[ \NPV_A = -100 + \frac{120}{1.05} + \frac{10}{1.05^2} = 23.36, \qquad \NPV_B = -100 + \frac{140}{1.05^2} = 26.98. \]
+    B is worth more. B's cash comes later, so its NPV is more sensitive to \(r\) and its IRR is lower, but at a low
+    cost of capital the larger total payoff wins. The two NPV profiles cross (at about 8.3%); to the left of the
+    crossing the rankings by NPV and IRR disagree. Compare NPVs.
+  tags: [irr, mutually-exclusive, timing]
+
+- id: capital-budgeting-irr-21
+  type: tf
+  difficulty: 3
+  prompt: |
+    **"A higher discount rate lowers the NPV of every project."**
+  answer: false
+  solution: |
+    False. It lowers the PV of future **inflows**, but it also lowers the PV of future **outflows**. When large outflows
+    come late, the NPV can rise with \(r\). The lecture's mine with a clean-up cost, \(-1{,}100, +1{,}000, +1{,}000,
+    +1{,}000, -2{,}000\), has NPV \(-22.2\) at 5% but \(+20.8\) at 10% (L3 s.33). For the "no IRR" Project 2 of L3 s.32
+    (\(+105, -250, +150\)), the NPV is positive at every rate. The statement is true only for conventional projects
+    (outflow first, then inflows).
+  source: 'L3 s.32–33'
+  tags: [irr, npv-profile, multiple-irr]
+
+- id: capital-budgeting-irr-22
+  type: mcq
+  difficulty: 3
+  prompt: |
+    In the lecture's AI-strategy example, Strategy A has cash flows \(-1{,}000, 500, 400, 300\) and Strategy B
+    \(-200, -200, 300, 300\). Both have an NPV of 200 at \(r = 0\), but A's NPV profile falls much faster as \(r\)
+    rises (A: 98.2 at 5%, 10.5 at 10%; B: 140.8 at 5%, 91.5 at 10%). Why?
+  choices:
+    - 'A is riskier, so the same rise in r hurts it more'
+    - 'A has the higher IRR, so its NPV is more sensitive to r'
+    - 'All 1,200 of A''s inflows are discounted, while its 1,000 outlay at t = 0 is not; B''s second outlay, at t = 1, is itself discounted, which partly offsets the discounting of B''s inflows'
+    - 'A''s cash flows are larger at every date'
+  answer: 2
+  solution: |
+    Raising \(r\) shrinks every future cash flow; outflows at \(t=0\) are untouched. A puts its whole cost up front and
+    receives 1,200 later, so it loses a lot of PV. B receives only 600, and half of its cost (200 at \(t=1\)) is also in
+    the future: discounting that outflow *helps* B, partly offsetting the loss on its inflows. So B's profile is flatter,
+    and its IRR (22.5%) is far above A's (10.6%). Both are discounted at the same \(r\), so risk is not the reason.
+    A has the *lower* IRR, and its cash flows are not larger at every date (it pays 1,000 at \(t=0\)).
+  source: 'L3 s.37; L1 s.25–30'
+  tags: [irr, npv-profile]
+
+- id: capital-budgeting-irr-23
+  type: numeric
+  difficulty: 3
+  prompt: |
+    Two mutually exclusive projects of the same risk: X costs $100M and pays $25M a year forever; Y costs $300M and pays
+    $60M a year forever (both starting next year). X has the higher IRR (25% vs 20%). Below what cost of capital does
+    **Y** have the higher NPV? Answer in percent.
+  answer: 17.5
+  unit: '%'
+  tol: 0.05
+  solution: |
+    The NPVs are equal where the incremental project Y − X (cost 200, then 35 a year forever) has zero NPV, i.e. at the
+    IRR of the increment:
+    \[ -200 + \frac{35}{r} = 0 \;\Rightarrow\; r = \frac{35}{200} = 17.5\%. \]
+    Below 17.5% the extra $200M earns more than it costs, so Y has the higher NPV (at 10%: \(300\) vs \(150\)). Above
+    17.5% (but below 20%) X wins. The IRR ranking (X first) is right only for costs of capital above the crossover.
+  source: 'L3 s.34 (scale), incremental cash flows'
+  tags: [irr, scale, incremental]

@@ -483,11 +483,11 @@
       difficulty: 2
       prompt: 'Which strategy exploits the dealer''s quote?'
       choices:
-        - 'Buy the 7% Treasury from the dealer and short its replicating portfolio of STRIPS'
         - 'Sell the 7% Treasury to the dealer and buy its replicating portfolio of STRIPS'
         - 'Buy the 7% Treasury from the dealer and hold it; no short position is needed for an arbitrage'
+        - 'Buy the 7% Treasury from the dealer and short its replicating portfolio of STRIPS'
         - 'There is no arbitrage: a 7% coupon bond should trade above its $1,000 face value, and it does'
-      answer: 0
+      answer: 2
       solution: |
         The dealer's $1,085.00 is **below** the $1,102.26 replication value: the bond is cheap. Buy it and short
         0.70 A, 0.70 B and 10.70 C. Today you receive $1,102.26 and pay $1,085.00; afterwards the bond's $70, $70 and
@@ -548,11 +548,11 @@
       difficulty: 3
       prompt: 'Which strategy is an arbitrage?'
       choices:
-        - 'Buy the annuity and short bonds A, B and C (in the right amounts)'
         - 'Sell the annuity and buy bonds A, B and C (in the right amounts)'
         - 'Buy the annuity and short only bond C, since only C pays at year 3'
         - 'Buy the annuity, buy bonds A and B, and short bond C'
-      answer: 0
+        - 'Buy the annuity and short bonds A, B and C (in the right amounts)'
+      answer: 3
       solution: |
         The annuity is **cheap** ($2,780 < $2,800): buy it and sell its replica. Work back from year 3 to find the
         replica: \(105q_C = 1{,}000\); \(104q_B + 5q_C = 1{,}000\); \(103q_A + 4q_B + 5q_C = 1{,}000\). All three quantities

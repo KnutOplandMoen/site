@@ -11,12 +11,16 @@ questions:
     parts:
       - type: tf
         points: 4
-        difficulty: 1
-        prompt: 'The holder of a European put can exercise it as soon as the stock falls below the strike.'
+        difficulty: 3
+        prompt: |
+          A long call butterfly and a short straddle centred on the same strike both bet on low volatility, so they
+          have the same maximum loss.
         answer: false
         solution: |
-          False. A **European** option can be exercised only **on** the expiration date. Early exercise is a feature of
-          American options. (The style has nothing to do with where the option trades.)
+          False. Both profit most if the price ends at the middle strike, but their risks differ completely. The long
+          butterfly's payoff is never negative (a tent: +1, −2, +1 calls), so its maximum loss is its small net cost.
+          The short straddle pays \(-|S_T - K|\) plus the premiums, so its loss grows without limit as the price moves
+          away (Leeson). The butterfly's long wings are insurance that caps the loss.
       - type: tf
         points: 4
         difficulty: 2
@@ -39,12 +43,16 @@ questions:
           capped there.
       - type: tf
         points: 4
-        difficulty: 1
-        prompt: 'A long straddle makes its largest loss if the stock price ends exactly at the strike.'
-        answer: true
+        difficulty: 3
+        prompt: |
+          A collar (asset + put at \(K_1\) + written call at \(K_2 > K_1\)) costs less than a protective put with the
+          same put strike, so it gives the hedger a higher net payoff at every price.
+        answer: false
         solution: |
-          True. At \(S_T = K\) both the call and the put expire worthless, so the loss is the whole premium
-          \(C + P\). The straddle is a volatility bet: it needs a large move in either direction.
+          False. The collar is cheaper by the call premium \(C\), so it is ahead by \(C\) for every \(S_T \le K_2\).
+          Above \(K_2\) its payoff is capped while the protective put keeps rising: the protective put is ahead once
+          \(S_T > K_2 + C\) (L17 s.30: 50/60 collar with \(C = 5\) vs the put alone: the put wins above 65). Cheaper
+          upfront means giving up the upside, not dominating.
       - type: tf
         points: 4
         difficulty: 2
@@ -91,15 +99,6 @@ questions:
           Protective put: payoff \(\max(S_T, 24)\); net floor \(24 - 2.60 = \$21.40\).
       - type: numeric
         points: 5
-        difficulty: 1
-        prompt: 'With the \$24 puts only, what is Argent''s net revenue per ounce if silver ends at \$32? Answer in dollars.'
-        answer: 29.4
-        unit: '$'
-        tol: 0.01
-        solution: |
-          The puts expire worthless: \(32 - 2.60 = \$29.40\). Argent keeps the upside minus the insurance premium.
-      - type: numeric
-        points: 5
         difficulty: 2
         prompt: |
           Instead, Argent buys the \$24 puts and writes the \$28 calls (a collar). What is the net cost of the options
@@ -118,7 +117,22 @@ questions:
         tol: 0.01
         solution: |
           Payoff capped at the call strike: \(\min(\max(32, 24), 28) = 28\). Net \(28 - 1.50 = 26.50\) per ounce,
-          \(\times\) 1M oz \(= \$26.5\)M (vs \$29.4M with the puts only: that is the upside given up).
+          \(\times\) 1M oz \(= \$26.5\)M. With the puts only it would have been \((32 - 2.60) \times 1\text{M} = \$29.4\)M:
+          that is the upside given up.
+      - type: numeric
+        points: 5
+        difficulty: 3
+        prompt: |
+          Above which silver price at expiry does the puts-only strategy give Argent a higher net revenue than the
+          collar? Answer in dollars.
+        answer: 29.1
+        unit: '$'
+        tol: 0.01
+        solution: |
+          Puts only: \(\max(S_T, 24) - 2.60\). Collar: \(\min(\max(S_T, 24), 28) - 1.50\). Up to 28 both have the same
+          option payoff and the collar is ahead by the call premium, \$1.10. Above 28 the collar is stuck at
+          \(28 - 1.50 = 26.50\), while the puts give \(S_T - 2.60\). Puts only win when \(S_T - 2.60 > 26.50\), i.e.
+          **\(S_T > \$29.10\)** (= call strike + call premium).
       - type: numeric
         points: 5
         difficulty: 2
@@ -207,8 +221,10 @@ questions:
         solution: |
           Slopes from left to right: the three puts give \(-1 + 2 - 1 = 0\) below 90 with payoff
           \(90 - 2 \times 100 + 110 = 0\) at \(S_T = 0\); then +1 between 90 and 100, −1 between 100 and 110, 0 above.
-          Same tent, so (a). It costs \(2.40 - 11.80 + 12.20 = 2.80\), the same as the call butterfly, as it must
-          (same payoff ⇒ same price). (b) and (d) are the inverted tent (short butterfly). (c) is not a tent at all.
+          Same tent: buy the 90-put, write two 100-puts, buy the 110-put. It costs \(2.40 - 11.80 + 12.20 = 2.80\),
+          the same as the call butterfly, as it must (same payoff ⇒ same price). Writing the wings and buying two
+          100-puts (in either wording) gives the inverted tent (short butterfly). Buying both wings and writing only
+          one 100-put is not a tent at all.
 
   - id: options-exam-04
     type: group
@@ -225,15 +241,6 @@ questions:
         tol: 0.01
         solution: |
           Equity = call with strike 50: \(\max(90 - 50, 0) = \$40\)M.
-      - type: numeric
-        points: 5
-        difficulty: 1
-        prompt: 'What do the debtholders receive if assets are worth \$30M? Answer in $ millions.'
-        answer: 30
-        unit: '$M'
-        tol: 0.01
-        solution: |
-          \(\min(30, 50) = \$30\)M: default, and the lenders take the assets.
       - type: numeric
         points: 5
         difficulty: 3
@@ -263,8 +270,28 @@ questions:
         answer: 1
         solution: |
           Risky debt \(= \min(V_T, 50) = 50 - \max(50 - V_T, 0)\): safe bond **minus** a put (L18 s.5). Check at
-          \(V_T = 30\): \(50 - 20 = 30\). (c) is the equity. (d) gives \(\min(V_T, 50) + 50\), too high by the bond.
-          (d) without the bond would also work (assets − call = \(\min(V_T, 50)\)), but the bond spoils it.
+          \(V_T = 30\): \(50 - 20 = 30\). Buying the put instead gives \(50 + \max(50 - V_T, 0)\), more than a safe
+          bond. The call is the equity. "Assets − call + bond" gives \(\min(V_T, 50) + 50\): assets − call alone
+          would work, but the extra bond makes it too high by 50.
+      - type: mcq
+        points: 5
+        difficulty: 3
+        prompt: |
+          Suppose instead that Harbor's \$50M of debt were split into **senior** debt (face \$30M, paid first) and
+          **junior** debt (face \$20M, paid only from what is left). As a function of the asset value \(V_T\), the
+          junior debt's payoff equals:
+        choices:
+          - 'A call on the assets with strike \$30M minus a call with strike \$50M'
+          - 'A risk-free bond with face \$20M minus a put on the assets with strike \$20M'
+          - 'A call on the assets with strike \$50M'
+          - 'A risk-free bond with face \$20M minus a put on the assets with strike \$30M'
+        answer: 0
+        solution: |
+          Junior debt gets nothing until senior is repaid (\(V_T \le 30\)), then everything up to its face of 20, i.e.
+          \(\min(\max(V_T - 30, 0), 20) = \max(V_T - 30, 0) - \max(V_T - 50, 0)\): a **bull spread** on the assets.
+          In the three states: 0, 20, 20. "Bond 20 − put 20" is \(\min(V_T, 20)\), what junior debt would get if it
+          were senior (it pays 20 at \(V_T = 30\), not 0). "Bond 20 − put 30" pays 20 at \(V_T = 30\) as well. The
+          50-call is the equity.
       - type: tf
         points: 5
         difficulty: 2
