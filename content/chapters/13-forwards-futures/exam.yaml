@@ -12,14 +12,17 @@ questions:
     parts:
       - type: tf
         points: 4
-        difficulty: 1
+        difficulty: 3
         prompt: |
-          If the risk-free interest rate is zero, the no-arbitrage forward price of a non-dividend-paying stock equals
-          its current spot price.
+          An investor who buys a non-dividend-paying stock today and at the same time enters a short forward on it at
+          the no-arbitrage forward price has built a riskless investment that earns exactly the risk-free rate.
         answer: true
         solution: |
-          True. \(F_{0,T} = S_0(1+r)^T = S_0\) when \(r = 0\). With no interest cost there is no cost of carry: borrowing
-          \(S_0\) to buy the stock costs exactly \(S_0\) at \(T\).
+          True. She pays \(S_0\) today. At \(T\) she delivers the share under the short forward and receives
+          \(F_{0,T}\), whatever \(S_T\) is: \(S_T + (F_{0,T} - S_T) = F_{0,T}\). With
+          \(F_{0,T} = S_0(1+r)^T\) her return is exactly \(r\) per period. This is the replication argument read
+          backwards: stock + short forward = a risk-free bond. (If the forward were quoted above \(S_0(1+r)^T\), the
+          same position would beat the risk-free rate without risk, which is the cash-and-carry arbitrage.)
       - type: tf
         points: 4
         difficulty: 2
@@ -66,25 +69,29 @@ questions:
           This is the Delta lesson: judge the hedge by the combined position.
       - type: tf
         points: 4
-        difficulty: 2
+        difficulty: 3
         prompt: |
-          When the market forward price is below \(S_0(1+r)^T\), an arbitrageur should take a long forward position,
-          short-sell the asset and lend the proceeds at the risk-free rate.
-        answer: true
+          The one-year crude oil futures price is below today's spot price of oil, although the risk-free rate is
+          positive. By the cost-of-carry formula this must be an arbitrage opportunity: buy the futures, short-sell
+          oil and lend the proceeds.
+        answer: false
         solution: |
-          True. The forward is too cheap, so buy it, and sell the replicating portfolio (short spot, lend \(S_0\)).
-          Cost today zero. At \(T\) the loan returns \(S_0(1+r)^T\), the forward delivers the asset for \(F^{mkt}\)
-          to close the short, and the profit is \(S_0(1+r)^T - F^{mkt} > 0\) (L16 s.33–34).
+          False. The formula \(F_{0,T} = S_0(1+r)^T\) assumes that holding the asset gives no benefit other than its
+          price. For physical oil that is not true when supply is tight: owning barrels **now** has a **convenience
+          yield**, so the curve can slope down (**backwardation**) with no arbitrage (L16 s.48). The "reverse" trade
+          would require borrowing physical oil from owners who value having it, and they will not lend it for free.
+          For a non-dividend stock, by contrast, \(F < S_0\) with \(r > 0\) would be an arbitrage.
 
   - id: forwards-futures-exam-02
     type: group
     prompt: |
-      **Arbitrage in the copper market (28 points).** Copper trades at $4.00 per pound today. Assume no storage
-      costs. The risk-free rate is 6% APR **compounded quarterly**. A dealer quotes a **nine-month** forward price of
-      $4.25 per pound. One contract covers 25,000 pounds.
+      **Arbitrage in the copper market (26 points).** Copper trades at $4.00 per pound today. Assume no storage
+      costs, and that copper can be borrowed and sold short at no cost. The risk-free rate is 6% APR **compounded
+      quarterly**, for both borrowing and lending. A dealer quotes a **nine-month** forward price of $4.25 per pound.
+      One contract covers 25,000 pounds.
     parts:
       - type: numeric
-        points: 6
+        points: 5
         difficulty: 2
         prompt: 'What is the no-arbitrage nine-month forward price per pound? (in $, 4 decimals)'
         answer: 4.1827
@@ -94,7 +101,7 @@ questions:
           Per-quarter rate \(= 6\%/4 = 1.5\%\), and nine months = 3 quarters:
           \[ F = 4.00 \times 1.015^3 = 4.00 \times 1.045678 = \$4.1827 \text{ per lb.} \]
       - type: mcq
-        points: 4
+        points: 3
         difficulty: 2
         prompt: 'Which strategy exploits the dealer''s quote?'
         choices:
@@ -108,27 +115,23 @@ questions:
           replicating portfolio (borrow, buy copper and carry it). This is cash-and-carry. The other choices are
           the reverse trade or doubled directional bets.
       - type: numeric
-        points: 6
+        points: 5
         difficulty: 2
         prompt: 'What is the riskless profit at maturity on one contract (25,000 lb)? (in $)'
         answer: 1682.16
         unit: '$'
         tol: 2
         solution: |
-          Per pound: \(4.25 - 4.1827 = \$0.0673\). Per contract:
-          \(25{,}000 \times (4.25 - 4.182714) = \$1{,}682.16\) (≈ $1,682.50 if you round \(F\) to $4.1827 first). The
-          cash flow today is \(0\) (short forward 0, buy copper \(-100{,}000\), borrow \(+100{,}000\)).
-      - type: numeric
-        points: 4
-        difficulty: 2
-        prompt: 'How much must be repaid on the loan at maturity for one contract? (in $)'
-        answer: 104567.84
-        unit: '$'
-        tol: 3
-        solution: |
-          Borrow \(25{,}000 \times 4.00 = \$100{,}000\) for three quarters at 1.5% per quarter:
-          \(100{,}000 \times 1.015^3 = \$104{,}567.84\). At maturity the arbitrageur delivers the copper for
-          \(25{,}000 \times 4.25 = \$106{,}250\) and keeps \(106{,}250 - 104{,}567.84 = \$1{,}682.16\).
+          | Position (one contract) | Today | In 9 months |
+          |---|---:|---:|
+          | Short forward at $4.25 | 0 | \(25{,}000(4.25 - S_T)\) |
+          | Buy 25,000 lb of copper | \(-100{,}000\) | \(25{,}000\,S_T\) |
+          | Borrow for 3 quarters | \(+100{,}000\) | \(-104{,}567.84\) |
+          | **Total** | **0** | **1,682.16** |
+
+          The loan repayment is \(100{,}000 \times 1.015^3 = \$104{,}567.84\), and the copper is delivered for
+          \(25{,}000 \times 4.25 = \$106{,}250\). Profit \(= 25{,}000 \times (4.25 - 4.182714) = \$1{,}682.16\)
+          (≈ $1,682.50 if you round \(F\) to $4.1827 first).
       - type: open
         points: 4
         difficulty: 2

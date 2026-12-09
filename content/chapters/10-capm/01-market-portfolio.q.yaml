@@ -340,3 +340,172 @@
     A single stock's volatility includes a large **firm-specific** component. Inside a diversified portfolio that component largely cancels out, so investors are not rewarded for it. Stocks therefore lie inside the frontier, below the CML, even in equilibrium. Only efficient portfolios (no idiosyncratic risk) lie on the CML, so (A) is wrong. Beta has nothing to do with lying inside the frontier, so (C&#41; is wrong, and (D) is irrelevant.
   source: 'L13–14 s.5, s.16 annotation "Apple has a lot of firm-specific risk"'
   tags: [idiosyncratic-risk, cml]
+
+- id: capm-market-portfolio-22
+  type: group
+  difficulty: 3
+  prompt: |
+    An economy has three risky assets A, B, C and a risk-free bond. All CAPM assumptions hold, and the tangency portfolio is 30% A, 50% B, 20% C. The expected return on the market is 10% and the risk-free rate is 4%. You know only part of the investors' table (amounts in $bn):
+
+    | Investor | Wealth | Risk-free position | Holding of C |
+    |---|---:|---:|---:|
+    | 1 | 400 | 120 | ? |
+    | 2 | ? | ? | 150 |
+    | 3 | 1,100 | −200 | ? |
+  parts:
+    - type: numeric
+      difficulty: 2
+      prompt: 'What is investor 2''s risk-free position? Answer in $bn (negative = borrowing).'
+      answer: 80
+      unit: '$bn'
+      tol: 0.5
+      solution: |
+        The risk-free asset is in zero net supply: \(120 + b_2 - 200 = 0 \Rightarrow b_2 = +80\). Investor 2 is a **lender**.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is investor 2''s wealth? Answer in $bn.'
+      answer: 830
+      unit: '$bn'
+      tol: 0.5
+      solution: |
+        C is 20% of every investor's risky money, so investor 2's risky money \(= 150/0.20 = 750\).
+        Wealth = risky money + risk-free position \(= 750 + 80 = \$830\)bn.
+        A common slip is \(750 - 80 = 670\), which treats the lending as if it were borrowing.
+    - type: mcq
+      difficulty: 2
+      prompt: 'Which investor is the most risk-tolerant (holds the largest fraction of wealth in risky assets)?'
+      choices:
+        - Investor 1, because she has the largest risk-free position relative to the others
+        - Investor 2, because she holds the most of asset C
+        - Investor 3, the only borrower
+        - They are equally risk-tolerant, because all hold the same tangency weights
+      answer: 2
+      solution: |
+        Fractions of wealth in risky assets: investor 1 \(280/400 = 70\%\); investor 2 \(750/830 = 90.4\%\); investor 3 \(1{,}300/1{,}100 = 118.2\%\). Only investor 3 borrows, and she is the most risk-tolerant. Same tangency **weights** (last choice) says nothing about **how much** each investor puts into the risky portfolio. Investor 2's larger C holding just reflects her larger wealth.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the expected return of investor 3''s total portfolio? Answer in percent.'
+      answer: 11.09
+      unit: '%'
+      tol: 0.02
+      solution: |
+        Investor 3's risky money \(= 1{,}100 - (-200) = 1{,}300\), so she holds \(w = 1{,}300/1{,}100 = 1.1818\) of her wealth in the market portfolio.
+        \[ E[r_p] = 4\% + 1.1818 \times (10\% - 4\%) = 4\% + 7.09\% = 11.09\%. \]
+        Check the economy: risky money \(280 + 750 + 1{,}300 = 2{,}330\) = total wealth \(400 + 830 + 1{,}100\), as zero net supply requires.
+  source: 'Original variant of L13–14 s.11–12 (two unknowns)'
+  tags: [market-portfolio, zero-net-supply, cml]
+
+- id: capm-market-portfolio-23
+  type: group
+  difficulty: 3
+  prompt: |
+    The CAPM holds with \(r_f = 3\%\), \(E[r_m] = 9\%\) and \(\sigma_m = 15\%\). Your friend puts all her savings into a single stock S, which has a beta of 0.8 and a volatility of 30%.
+  parts:
+    - type: numeric
+      difficulty: 1
+      prompt: 'What is S''s CAPM expected return? Answer in percent.'
+      answer: 7.8
+      unit: '%'
+      tol: 0.02
+      solution: |
+        \(3\% + 0.8 \times 6\% = 7.8\%\).
+    - type: numeric
+      difficulty: 3
+      prompt: 'What expected return could she earn with an efficient portfolio (T-bills + market) that has the same 30% volatility as S? Answer in percent.'
+      answer: 15
+      unit: '%'
+      tol: 0.02
+      solution: |
+        On the CML, \(w = \sigma_p/\sigma_m = 30/15 = 2\): she borrows 100% of her wealth and puts 200% in the market.
+        \[ E[r_p] = 3\% + 2 \times 6\% = 15\% \quad(\text{or } 3\% + 0.40 \times 30\%). \]
+        Holding S alone, she bears the same total risk for 7.2 percentage points less expected return.
+    - type: numeric
+      difficulty: 3
+      prompt: 'What is the volatility of the efficient portfolio that has the same expected return as S? Answer in percent.'
+      answer: 12
+      unit: '%'
+      tol: 0.05
+      solution: |
+        \(7.8\% = 3\% + 0.40\,\sigma_p \Rightarrow \sigma_p = 4.8/0.40 = 12\%\) (that is, 80% in the market and 20% in T-bills).
+        She bears 30% volatility where 12% would deliver the same expected return.
+    - type: tf
+      difficulty: 3
+      prompt: 'True or false: the 12% in the previous part is exactly S''s systematic volatility \(\beta_S\sigma_m\); the rest of S''s variance is risk she bears without any reward.'
+      answer: true
+      solution: |
+        True. \(\beta_S\sigma_m = 0.8 \times 15\% = 12\%\). The efficient portfolio with the same beta (0.8 in the market) has the same expected return and **only** the systematic risk. S's total variance \(0.30^2 = 0.09\) splits into \(0.12^2 = 0.0144\) systematic and \(0.0756\) idiosyncratic (\(\sigma_\varepsilon = 27.5\%\)). The idiosyncratic part earns no premium because it can be diversified away for free.
+  source: 'Original; links L13–14 s.5, s.16 (CML vs single stocks)'
+  tags: [cml, idiosyncratic-risk, volatility-not-priced]
+
+- id: capm-market-portfolio-24
+  type: tf
+  difficulty: 3
+  prompt: |
+    In a CAPM equilibrium it is possible that every investor holds a strictly positive amount of T-bills, as long as all investors are sufficiently risk-averse.
+  answer: false
+  solution: |
+    False. The risk-free asset is in **zero net supply**: every dollar lent is borrowed by someone else, so the risk-free positions must sum to zero. If everyone lends, nobody borrows, which is impossible. If all investors became very risk-averse, prices would have to adjust (risky asset prices fall and the market risk premium rises) until enough investors want to hold at least 100% of their wealth in the market so that the borrowing and lending net out.
+  source: 'L13–14 s.11–12 (riskless column sums to zero)'
+  tags: [zero-net-supply, equilibrium]
+
+- id: capm-market-portfolio-25
+  type: mcq
+  difficulty: 3
+  prompt: |
+    In a CAPM economy, compute for each investor the fraction of her own wealth invested in the market portfolio, and take the **wealth-weighted** average across all investors. What must this average be?
+  choices:
+    - Less than 100%, because cautious investors hold T-bills
+    - Exactly 100%
+    - More than 100%, because aggressive investors use leverage
+    - It depends on the distribution of risk aversion in the economy
+  answer: 1
+  solution: |
+    The wealth-weighted average equals total risky holdings divided by total wealth. Because the risk-free asset is in zero net supply, total risky holdings = total wealth (in the lecture example both are \$3,000bn). So the average investor holds **exactly 100%** in the market, with a portfolio beta of exactly 1. The lending by cautious investors (first choice) is exactly offset by the borrowing of aggressive investors (third choice). The distribution of risk aversion affects prices and the risk premium, not this accounting identity.
+  source: 'L13–14 s.11–12'
+  tags: [zero-net-supply, market-portfolio]
+
+- id: capm-market-portfolio-26
+  type: numeric
+  difficulty: 3
+  prompt: |
+    A CAPM economy has total wealth of $5,000bn held by two groups. Conservative investors (wealth $3,000bn) hold $800bn in T-bills and the rest in the tangency portfolio. Aggressive investors (wealth $2,000bn) hold no T-bills. The market's volatility is 18%. What is the volatility of the aggressive investors' portfolio? Answer in percent.
+  answer: 25.2
+  unit: '%'
+  tol: 0.05
+  solution: |
+    Zero net supply: the conservative group lends \$800bn, so the aggressive group must **borrow** \$800bn ("no T-bills" here means no lending).
+    Aggressive risky money \(= 2{,}000 + 800 = 2{,}800\), i.e. \(w = 2{,}800/2{,}000 = 1.4\) of their wealth in the market.
+    \[ \sigma_p = 1.4 \times 18\% = 25.2\%. \]
+    The trap is to answer 18%, as if "no T-bills" meant 100% in the market.
+  source: 'Original; zero net supply + CML'
+  tags: [zero-net-supply, cml, leverage]
+
+- id: capm-market-portfolio-27
+  type: mcq
+  difficulty: 3
+  prompt: |
+    The CAPM holds. Suddenly **all** investors become more risk-averse: at current prices and expected returns, each of them would like to move part of her wealth from the market portfolio into T-bills. What must happen for the market to return to equilibrium?
+  choices:
+    - Every investor holds more T-bills, so total holdings of the risk-free asset become positive.
+    - Investors keep the same total risky exposure but tilt their risky portfolios toward low-beta stocks.
+    - Prices of risky assets fall (their expected returns rise) and the market risk premium rises, until investors are again willing to hold all risky assets with zero net borrowing.
+    - Nothing changes, because the tangency portfolio does not depend on risk aversion.
+  answer: 2
+  solution: |
+    Supply of risky assets is fixed and the risk-free asset is in zero net supply, so everyone cannot lend more at once (first choice). The tangency **weights** stay common to all investors, so tilting (second choice) is not an equilibrium either. Instead there is excess supply of risky assets at current prices. Prices fall, which raises expected returns and the market risk premium until total desired risky holdings again equal the value of all risky assets. The last choice confuses the *composition* of the risky portfolio with the *amount* demanded: risk aversion changes the amount, and prices must adjust.
+  source: 'L13–14 s.10, optional s.43 (prices adjust)'
+  tags: [equilibrium, zero-net-supply]
+
+- id: capm-market-portfolio-28
+  type: open
+  difficulty: 3
+  prompt: |
+    A stock such as Apple lies far below the CML: on its own, it is a very inefficient investment. Yet under the CAPM every investor holds Apple. Resolve this apparent contradiction.
+  solution: |
+    Model answer (key points):
+    - Lying below the CML means Apple **held alone** has a low Sharpe ratio, because a large part of its volatility is idiosyncratic.
+    - Investors do not hold Apple alone. They hold it as a small slice of the market portfolio, where its idiosyncratic risk largely diversifies away. What matters is Apple's **contribution** to the risk of that portfolio, which is measured by its beta, not its own volatility.
+    - Under the CAPM, Apple's price adjusts until its expected return is exactly the compensation for that contribution, \(r_f + \beta\,\text{MRP}\) (it lies **on the SML**). At that price the optimal (tangency) portfolio includes Apple at its market weight (supply = demand).
+    - So "inefficient alone" and "part of the efficient portfolio" are consistent. Excluding Apple would leave you with a less diversified risky portfolio and a lower Sharpe ratio.
+  source: 'L13–14 s.5, s.10, s.16'
+  tags: [market-portfolio, idiosyncratic-risk, cml-vs-sml]
