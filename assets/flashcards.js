@@ -15,11 +15,11 @@
 
   if (!cards.length) { app.innerHTML = '<p>No flashcards yet.</p>'; return; }
   const chip = (attr, text, on) => `<button type="button" class="chip${on ? ' is-on' : ''}" ${attr}>${text}</button>`;
-  app.innerHTML = `<div class="panel"><div class="panel-row"><span class="panel-label">Chapters</span><div class="panel-chips">${chip('data-ch="all"', 'All', !pre)}${chapters.map((c) => chip(`data-ch="${c.slug}"`, c.t, pre === c.slug)).join('')}</div></div>
-  <div class="quiz-toolbar">${chip('data-shuffle', 'Shuffle')}${chip('data-hide', 'Hide cards I know')}</div></div>
-  <div class="flash-meta"><span id="fPos"></span><span id="fKnown"></span></div>
+  app.innerHTML = `<div class="flash-meta"><span id="fPos"></span><span id="fKnown"></span></div>
   <div class="flashcard" id="fCard" tabindex="0" role="button" aria-label="Flip card"><div class="flash-face flash-front"><div id="fFront"></div></div><div class="flash-face flash-back"><div id="fBack"></div></div></div>
-  <div class="flash-controls"><button class="btn" id="fPrev">Again</button><button class="btn" id="fFlip">Flip</button><button class="btn btn-primary" id="fNext">Know it</button></div>`;
+  <div class="flash-controls"><button class="btn" id="fPrev">Again</button><button class="btn" id="fFlip">Flip</button><button class="btn btn-primary" id="fNext">Know it</button></div>
+  <div class="panel flash-panel"><div class="quiz-toolbar">${chip('data-shuffle', 'Shuffle')}${chip('data-hide', 'Hide cards I know')}</div>
+  <div class="panel-row"><span class="panel-label">Chapters</span><div class="panel-chips">${chip('data-ch="all"', 'All', !pre)}${chapters.map((c) => chip(`data-ch="${c.slug}"`, c.t, pre === c.slug)).join('')}</div></div></div>`;
   const $ = (id) => document.getElementById(id);
   function build(shuffle) {
     deck = cards.filter((c) => sel.has(c.ch) && !(hideKnown && known[cid(c)]));

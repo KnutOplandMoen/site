@@ -156,7 +156,7 @@ const neighbors = (url) => {
   return [linear[i - 1], linear[i + 1]];
 };
 
-const dots = (items) => items.filter(Boolean).join(' · ');
+const dots = (items) => items.filter(Boolean).map((t) => (t.length < 18 ? t.replace(/ /g, '\u00a0') : t)).join(' · ');
 const firstSentence = (t) => String(t || '').split(/(?<=[^.]{12}[.?!])\s+(?=[A-Z])/)[0];
 // The section cards already list what each section covers, so drop the prose roadmap on chapter pages.
 const dropRoadmap = (md) => md.replace(/^(?:\*\*Roadmap\.?\*\*|#{2,3} (?:Roadmap|How the chapter is built))[^\n]*\n[\s\S]*?(?=^(?:#{2,3} |:{3,}|\*\*[A-Z]))/m, '');

@@ -232,6 +232,8 @@
   }
 
   // ------------------------------------------------------------------ card (leaf or group)
+  // Exam prompts start with "Question 3 (12 points)."; the label above already says that.
+  const trimLabel = (html) => html.replace(/(<strong>)\s*Question \d+ \(\d+ points?\)[.:]?\s*/, '$1').replace(/<strong><\/strong>\s*/, '');
   function card(q, mode, num) {
     const el = h('div', { class: 'q', 'data-id': q.id });
     const leafIds = q.type === 'group' ? q.parts.map((p) => p.id) : [q.id];
@@ -246,7 +248,7 @@
     el.appendChild(h('div', { class: 'q-label' }, bits.join('')));
     let leaves;
     if (q.type === 'group') {
-      el.appendChild(h('div', { class: 'q-scenario q-prompt' }, q.prompt));
+      el.appendChild(h('div', { class: 'q-scenario q-prompt' }, trimLabel(q.prompt)));
       leaves = q.parts.map((p, i) => {
         const lf = leaf(p, mode, `${String.fromCharCode(97 + i)})`);
         const wrap = h('div', { class: 'q-part' });

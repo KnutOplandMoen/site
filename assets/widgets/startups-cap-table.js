@@ -56,10 +56,11 @@ W.register('startups-cap-table', (el, W) => {
         y0 += f;
       });
     });
-    // legend
+    // legend (short names on a phone-sized chart)
+    const small = ch.w < 500, gap = small ? 88 : 140, lx = ch.sx(-0.45), ly = small ? 22 : 2;
     names.forEach((n, j) => {
-      ch.add('rect', { parent: g, x: ch.sx(-0.45) + j * 140, y: 2, width: 10, height: 10, class: fills[j] });
-      ch.add('text', { parent: g, x: ch.sx(-0.45) + j * 140 + 14, y: 11 }, n);
+      ch.add('rect', { parent: g, x: lx + j * gap, y: ly, width: 10, height: 10, class: fills[j] });
+      ch.add('text', { parent: g, x: lx + j * gap + 14, y: ly + 9 }, small ? n.replace(' investor', '') : n);
     });
     const fin = snaps[3], tot = fin.reduce((a, b) => a + b, 0);
     let lastPost = null;

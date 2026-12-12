@@ -144,7 +144,8 @@ pre code { background: none; padding: 0; }
 .prose li::marker { color: var(--faded); }
 .prose blockquote { margin: 1.4rem 0; padding-left: 1.2rem; border-left: 2px solid var(--line); color: var(--ink-2); font-style: italic; }
 .prose hr { border: 0; border-top: 1px solid var(--line-2); margin: 2.4rem 0; }
-.numbered { counter-reset: sec; margin-top: 3rem; }
+.hero + .prose, .toc + .prose { margin-top: 1.8rem; }
+.toc + .numbered, .numbered { counter-reset: sec; margin-top: 3rem; }
 .numbered > h2 { counter-increment: sec; }
 .numbered > h2::before { content: counter(sec, decimal-leading-zero); display: block; margin-bottom: 0.5rem; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--navy); }
 .overview > h2:first-child, .checklist > h2 { margin-top: 3rem; }
@@ -216,12 +217,15 @@ figure { margin: 2rem 0; }
 figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; line-height: 1.5; color: var(--faded); }
 .widget { margin: 2.2rem 0; padding: 1.1rem 1.3rem 1.2rem; background: var(--paper-2); border-radius: 8px; font-family: var(--sans); font-size: 0.92rem; line-height: 1.5; }
 .widget-title { margin-bottom: 0.8rem; color: var(--navy); }
-.widget-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px; margin-bottom: 14px; }
-.widget label { display: grid; gap: 4px; font-size: 0.86rem; color: var(--ink-2); }
+.widget-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px 24px; margin-bottom: 14px; }
+.widget label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; font-size: 0.86rem; color: var(--ink-2); }
 .widget label output { font-family: var(--mono); color: var(--ink); }
 .widget input[type='range'] { width: 100%; height: 28px; margin: 0; accent-color: var(--navy); }
 .widget input[type='number'], .widget input[type='text'], .widget select { font: 16px var(--sans); padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); max-width: 100%; }
 .widget .table-wrap { margin: 0.8rem 0; }
+.widget label select { width: 100%; text-overflow: ellipsis; }
+.widget svg { display: block; overflow: visible; }
+.widget-readout + svg, .widget-readout + div > svg { margin-top: 14px; }
 .widget-out { font-variant-numeric: tabular-nums; }
 .widget-readout { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 12px; }
 .widget-readout div { font-size: 0.82rem; color: var(--faded); }
@@ -343,7 +347,7 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
 .syl-topic li { margin-bottom: 1rem; }
 .syl-links { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 2px; font-family: var(--sans); font-size: 0.86rem; }
 .syl-links a { padding: 3px 0; }
-.schedule td:first-child { white-space: nowrap; }
+.schedule td:first-child, td[style*='right'] { white-space: nowrap; }
 .formula-sec h2 { font-size: 1.7rem; margin: 3.5rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .formula-sec .prose h2, .formula-sec .prose h3 { font-size: 1.2rem; margin: 1.8rem 0 0.6rem; padding: 0; border: 0; }
 .panel { margin: 0.6rem 0 2rem; }
@@ -360,6 +364,7 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
 .flash-back > div > :last-child { margin-bottom: 0; }
 .flashcard .flash-back, .flashcard.flipped .flash-front { display: none; }
 .flashcard.flipped .flash-back { display: block; }
+.flash-panel { margin-top: 1.6rem; }
 .flash-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
 /* ---------- phones */
@@ -400,7 +405,7 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
   .card-arrow { display: none; }
   .home-h2 { margin-top: 2.2rem; }
 
-  .numbered { margin-top: 2rem; }
+  .toc + .numbered, .numbered { margin-top: 2rem; }
   .prose h2, .quiz-block > h2 { font-size: 1.55rem; margin-top: 2.6rem; }
   .prose h3 { font-size: 1.25rem; margin-top: 2rem; }
   .callout { margin: 1.6rem 0; }
