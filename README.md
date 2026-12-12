@@ -15,7 +15,7 @@ Your progress is saved in your browser's local storage.
 ```
 content/
   course.yaml                 parts, chapter order, syllabus → section coverage map, schedule
-  home.md, formulas-intro.md
+  home.md, final.md, formulas-intro.md
   chapters/NN-<chapter>/      _chapter.md, NN-<section>.md (lesson), NN-<section>.q.yaml (questions),
                               exam.yaml, formulas.md, flashcards.yaml
   exams/NN-<slug>.yaml        practice midterms / finals
@@ -25,6 +25,11 @@ lib/                          markdown + KaTeX rendering, question validation, H
 build.mjs                     static site generator → dist/
 ```
 The authoring rules for content are in [AUTHORING.md](AUTHORING.md).
+
+## Design
+One centred column on a paper background, light only. The top bar holds a single back link, *Exams* and search. The structure is
+two levels deep: home → chapter → section (or chapter exam). `assets/style.css` has one card style (`.card`) for every list, and
+callouts are a label with at most a thin rule, so nothing sits in a box inside another box. Fonts are in `assets/fonts/`.
 
 ## Develop
 ```bash

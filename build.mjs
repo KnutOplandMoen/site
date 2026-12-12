@@ -247,7 +247,7 @@ ${pager(prev, next)}
   ].filter(Boolean);
   const body = `<article class="chapter">
 ${pageHead({
-  eyebrow: dots([`Chapter ${ch.num}`, ch.fm.lectures ? esc(ch.fm.lectures) : '', ch.fm.bmae ? `BMAE ${esc(ch.fm.bmae)}` : '']),
+  eyebrow: dots([`Chapter ${ch.num}`, ch.fm.lectures ? esc(ch.fm.lectures) : '', /\d/.test(ch.fm.bmae || '') ? `BMAE ${esc(ch.fm.bmae)}` : '']),
   title: styledTitle(esc(ch.title)),
   lede: ch.fm.summary ? renderInline(ch.fm.summary, ch.slug) : '',
 })}

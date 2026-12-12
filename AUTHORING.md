@@ -53,7 +53,7 @@ Section **slugs are fixed by the plan** you were given (the syllabus map links t
 ```markdown
 ---
 title: 'Capital Structure and the WACC'
-short: 'Capital Structure'          # sidebar label (keep the given one)
+short: 'Capital Structure'          # name on cards and in lists (keep the given one)
 lectures: 'L9, L10 s.3–12'
 bmae: 'Ch. 17–19'
 instructor: 'Prof. Taillard'
@@ -76,7 +76,7 @@ slides: 'L9 s.37–38; L10 s.6–7'
 minutes: 15
 ---
 ```
-Then Markdown. Use `##` for main headings and `###` below (they form the "On this page" TOC). **Do not** use `#`.
+Then Markdown. Use `##` for main headings and `###` below (the `##` headings form the numbered list at the top of the page). **Do not** use `#`.
 
 **Required pedagogical shape of every lesson** (adapt order where natural):
 1. `::: motivation` — the concrete problem / real example from the lecture that makes the idea necessary
@@ -114,7 +114,7 @@ no hand-waving; every number reproducible. Prefer tables for cash-flow timelines
   ```
 - **Tables:** GitHub-style pipe tables; right-align number columns with `---:`.
 - **Static figures:** inline SVG inside `<figure class="fig"> … <figcaption>…</figcaption></figure>`.
-  Use the CSS classes so dark mode works: lines `class="s1|s2|s3|s4"` (accent/gold/blue/red strokes),
+  Use the CSS classes, never hard-coded colours: lines `class="s1|s2|s3|s4"` (green/gold/blue/red strokes),
   fills `f1..f4`, soft fills `soft1 soft2`, axes `axis`, gridlines `grid`, dashed `dash`, muted `muted`. Text uses
   `<text>` (auto-coloured). Give the svg a `viewBox` and `width="100%"`, keep it ≤ 680px wide. Leave a blank line
   before and after raw HTML blocks.
@@ -256,7 +256,7 @@ clear), W.npv, W.irr, W.annuity, W.normCdf`. Data attributes on the div are avai
 Aim for **1–3 widgets per chapter** where manipulation builds intuition (e.g. NPV profile & IRR, annuity/mortgage
 amortization, bond price vs yield & duration, two-asset frontier with correlation slider, CAL/tangency, SML with
 alpha, payoff-diagram builder, binomial tree, Black-Scholes sensitivities, forward arbitrage table). Widgets must work
-in light and dark mode (use the CSS classes, not hard-coded colours) and on mobile (svg scales).
+on desktop and at phone width, 360px (use the CSS classes, not hard-coded colours). Figures wider than 450 units scroll sideways on phones; `W.chart` draws on a narrower canvas there.
 
 ---------------------------------------------------------------------------------------------------------------------
 
