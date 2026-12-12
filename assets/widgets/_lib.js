@@ -35,7 +35,10 @@
     // ---- SVG chart scaffold
     // chart(el, {w,h,x:[min,max],y:[min,max], xlabel, ylabel, xticks, yticks, xfmt, yfmt})
     chart(parent, o) {
-      const w = o.w || 640, h = o.h || 300, m = { l: 56, r: 16, t: 14, b: 40, ...(o.m || {}) };
+      // On phones the chart is drawn on a narrower canvas, so its labels stay readable instead of shrinking.
+      const phone = window.innerWidth <= 720 && (o.w || 640) > 420;
+      const w = phone ? 420 : o.w || 640, h = o.h || 300, m = { l: 56, r: 16, t: 14, b: 40, ...(o.m || {}) };
+      if (phone) { m.r = Math.min(m.r, 24); if (o.ylabel) m.t += 18; }
       const NS = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
@@ -64,11 +67,15 @@
         c.add('line', { x1: m.l, x2: w - m.r, y1: c.sy(t), y2: c.sy(t), class: 'grid' });
         c.add('text', { x: m.l - 6, y: c.sy(t) + 4, 'text-anchor': 'end' }, yf(t));
       }
-      for (const t of o.xticks || ticks(o.x, 6)) c.add('text', { x: c.sx(t), y: h - m.b + 16, 'text-anchor': 'middle' }, xf(t));
+      const xt = o.xticks || ticks(o.x, 6);
+      const need = Math.max(...xt.map((t) => String(xf(t)).length)) * 8 + 12;
+      const every = phone ? Math.max(1, Math.ceil((need * (xt.length - 1)) / (w - m.l - m.r))) : 1;
+      for (const t of xt.filter((_, i) => i % every === 0)) c.add('text', { x: c.sx(t), y: h - m.b + 16, 'text-anchor': 'middle' }, xf(t));
       c.add('line', { x1: m.l, x2: w - m.r, y1: c.sy(Math.max(o.y[0], Math.min(o.y[1], 0))), y2: c.sy(Math.max(o.y[0], Math.min(o.y[1], 0))), class: 'axis' });
       c.add('line', { x1: m.l, x2: m.l, y1: m.t, y2: h - m.b, class: 'axis' });
       if (o.xlabel) c.add('text', { x: (m.l + w - m.r) / 2, y: h - 6, 'text-anchor': 'middle' }, o.xlabel);
-      if (o.ylabel) c.add('text', { x: 12, y: (m.t + h - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + h - m.b) / 2})` }, o.ylabel);
+      if (o.ylabel && phone) c.add('text', { x: 2, y: 13, 'text-anchor': 'start' }, o.ylabel);
+      else if (o.ylabel) c.add('text', { x: 12, y: (m.t + h - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 12 ${(m.t + h - m.b) / 2})` }, o.ylabel);
       return c;
     },
     // ---- finance helpers

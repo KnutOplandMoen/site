@@ -14,11 +14,12 @@
   let hideKnown = false, deck = [], i = 0;
 
   if (!cards.length) { app.innerHTML = '<p>No flashcards yet.</p>'; return; }
-  app.innerHTML = `<div class="panel"><div class="panel-row"><span>Chapters</span>${chapters.map((c) => `<button type="button" class="chip${sel.has(c.slug) ? ' is-on' : ''}" data-ch="${c.slug}">${c.n}. ${c.t}</button>`).join('')}</div>
-  <div class="panel-row"><span>Options</span><button type="button" class="chip" data-hide>Hide cards I know</button><button type="button" class="chip" data-shuffle>Shuffle</button></div></div>
+  const chip = (attr, text, on) => `<button type="button" class="chip${on ? ' is-on' : ''}" ${attr}>${text}</button>`;
+  app.innerHTML = `<div class="panel"><div class="panel-row"><span class="panel-label">Chapters</span><div class="panel-chips">${chip('data-ch="all"', 'All', !pre)}${chapters.map((c) => chip(`data-ch="${c.slug}"`, c.t, pre === c.slug)).join('')}</div></div>
+  <div class="quiz-toolbar">${chip('data-shuffle', 'Shuffle')}${chip('data-hide', 'Hide cards I know')}</div></div>
   <div class="flash-meta"><span id="fPos"></span><span id="fKnown"></span></div>
-  <div class="flashcard" id="fCard" tabindex="0"><div class="flash-inner"><div class="flash-face flash-front"><div id="fFront"></div></div><div class="flash-face flash-back"><div id="fBack"></div></div></div></div>
-  <div class="flash-controls"><button class="btn" id="fPrev">← Again</button><button class="btn" id="fFlip">Flip (Space)</button><button class="btn btn-primary" id="fNext">Know it →</button></div>`;
+  <div class="flashcard" id="fCard" tabindex="0" role="button" aria-label="Flip card"><div class="flash-face flash-front"><div id="fFront"></div></div><div class="flash-face flash-back"><div id="fBack"></div></div></div>
+  <div class="flash-controls"><button class="btn" id="fPrev">Again</button><button class="btn" id="fFlip">Flip</button><button class="btn btn-primary" id="fNext">Know it</button></div>`;
   const $ = (id) => document.getElementById(id);
   function build(shuffle) {
     deck = cards.filter((c) => sel.has(c.ch) && !(hideKnown && known[cid(c)]));
@@ -29,12 +30,12 @@
   function show() {
     const card = $('fCard');
     card.classList.remove('flipped');
-    if (!deck.length) { $('fFront').innerHTML = 'No cards in this selection 🎉'; $('fBack').innerHTML = ''; $('fPos').textContent = ''; return; }
+    if (!deck.length) { $('fFront').innerHTML = 'No cards left in this selection'; $('fBack').innerHTML = ''; $('fPos').textContent = ''; return; }
     const c = deck[i];
-    $('fFront').innerHTML = `<small style="display:block;font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-bottom:8px">Chapter ${c.n}</small>${c.f}`;
+    $('fFront').innerHTML = `<small>Chapter ${c.n}</small>${c.f}`;
     $('fBack').innerHTML = c.b;
     $('fPos').textContent = `Card ${i + 1} of ${deck.length}`;
-    $('fKnown').textContent = `${deck.filter((x) => known[cid(x)]).length} marked known`;
+    $('fKnown').textContent = `${deck.filter((x) => known[cid(x)]).length} known`;
   }
   const flip = () => $('fCard').classList.toggle('flipped');
   const step = (k) => {
@@ -57,7 +58,12 @@
   app.querySelector('.panel').addEventListener('click', (e) => {
     const b = e.target.closest('.chip');
     if (!b) return;
-    if (b.dataset.ch) { b.classList.toggle('is-on'); sel.has(b.dataset.ch) ? sel.delete(b.dataset.ch) : sel.add(b.dataset.ch); build(); }
+    if (b.dataset.ch) {
+      window.Fin.pickChapters(app, b);
+      const on = [...app.querySelectorAll('[data-ch].is-on')].map((x) => x.dataset.ch);
+      sel = new Set(on.includes('all') ? chapters.map((c) => c.slug) : on);
+      build();
+    }
     else if (b.hasAttribute('data-hide')) { hideKnown = !hideKnown; b.classList.toggle('is-on'); build(); }
     else if (b.hasAttribute('data-shuffle')) build(true);
   });

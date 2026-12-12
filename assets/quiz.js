@@ -160,7 +160,7 @@
         return;
       }
       if (!r.answered) { fb.className = 'feedback bad'; fb.innerHTML = `Not answered. Correct answer: <b>${answerText()}</b>`; return; }
-      if (r.correct) { fb.className = 'feedback ok'; fb.innerHTML = q.type === 'numeric' ? `Correct ✓ <span style="font-weight:400">(exact: ${fmtNum(q)})</span>` : 'Correct ✓'; }
+      if (r.correct) { fb.className = 'feedback ok'; fb.innerHTML = q.type === 'numeric' ? `Correct <span style="font-weight:400">(exact: ${fmtNum(q)})</span>` : 'Correct'; }
       else {
         fb.className = 'feedback bad';
         let extra = '';
@@ -202,7 +202,7 @@
     function renderActions() {
       actions.innerHTML = '';
       if (isExam) return;
-      const checkBtn = h('button', { type: 'button', class: 'btn btn-primary btn-small btn-check' }, q.type === 'open' ? 'Reveal model answer' : 'Check');
+      const checkBtn = h('button', { type: 'button', class: 'btn btn-primary btn-small btn-check' }, q.type === 'open' ? 'Show model answer' : 'Check');
       checkBtn.onclick = () => {
         const r = evaluate();
         if (!r.answered && q.type !== 'open') { fb.hidden = false; fb.className = 'feedback neutral'; fb.textContent = 'Enter an answer first (or use "Show solution").'; return; }
@@ -237,13 +237,18 @@
     const leafIds = q.type === 'group' ? q.parts.map((p) => p.id) : [q.id];
     const done = leafIds.every((id) => prior(id) && prior(id).c);
     const tried = leafIds.some((id) => prior(id));
-    const diff = `<span class="q-diff" title="Difficulty ${q.d}/3">${[1, 2, 3].map((i) => `<i class="${i <= q.d ? 'on' : ''}"></i>`).join('')}</span>`;
-    el.appendChild(h('div', { class: 'q-head' }, `<span class="q-num">${num ? 'Q' + num : ''}</span><span class="q-type">${TYPE_LABEL[q.type]}</span>${diff}${mode === 'exam' && q.pts ? `<span class="q-pts">${q.pts} pt${q.pts === 1 ? '' : 's'}</span>` : ''}${mode !== 'exam' && tried ? `<span class="q-status ${done ? 'ok' : 'bad'}">${done ? '✓ solved' : '✗ not yet'}</span>` : ''}`));
+    const bits = [`<span class="q-num">${num ? 'Question ' + num : 'Check yourself'}</span>`];
+    if (mode === 'exam') { if (q.pts) bits.push(`<span>${q.pts} point${q.pts === 1 ? '' : 's'}</span>`); }
+    else {
+      if (num) bits.push(`<span>${['', 'Easy', 'Medium', 'Hard'][q.d] || ''}</span>`);
+      if (tried) bits.push(`<span class="q-status ${done ? 'ok' : 'bad'}">${done ? 'Solved' : 'Try again'}</span>`);
+    }
+    el.appendChild(h('div', { class: 'q-label' }, bits.join('')));
     let leaves;
     if (q.type === 'group') {
       el.appendChild(h('div', { class: 'q-scenario q-prompt' }, q.prompt));
       leaves = q.parts.map((p, i) => {
-        const lf = leaf(p, mode, `(${String.fromCharCode(97 + i)})`);
+        const lf = leaf(p, mode, `${String.fromCharCode(97 + i)})`);
         const wrap = h('div', { class: 'q-part' });
         wrap.appendChild(lf.el);
         el.appendChild(wrap);
@@ -263,35 +268,51 @@
     const total = questions.reduce((s, q) => s + (q.type === 'group' ? q.parts.length : 1), 0);
     const bar = h('div', { class: 'quiz-toolbar' });
     const listEl = h('div', { class: 'quiz-list' });
-    let filt = { d: 0, hideSolved: false, order: questions.slice() };
+    const filt = { d: 0, hideSolved: false };
+    const PAGE = opts.page || 5;
+    let limit = PAGE;
     const score = h('span', { class: 'quiz-score' });
     const ids = questions.flatMap((q) => (q.type === 'group' ? q.parts.map((p) => p.id) : [q.id]));
-    const paintScore = () => { const n = ids.filter((id) => prior(id) && prior(id).c).length; score.textContent = `${n}/${total} solved`; };
+    const paintScore = () => { const n = ids.filter((id) => prior(id) && prior(id).c).length; score.textContent = `${n} of ${total} solved`; };
     const chips = [['All', 0], ['Easy', 1], ['Medium', 2], ['Hard', 3]].map(([t, d]) => {
       const c = h('button', { type: 'button', class: 'chip' + (d === 0 ? ' is-on' : '') }, t);
-      c.onclick = () => { filt.d = d; chips.forEach((x) => x.classList.toggle('is-on', x === c)); draw(); };
+      c.onclick = () => { filt.d = d; limit = PAGE; chips.forEach((x) => x.classList.toggle('is-on', x === c)); draw(); };
       return c;
     });
     const hide = h('button', { type: 'button', class: 'chip' }, 'Hide solved');
-    hide.onclick = () => { filt.hideSolved = !filt.hideSolved; hide.classList.toggle('is-on', filt.hideSolved); draw(); };
-    const shuf = h('button', { type: 'button', class: 'chip' }, 'Shuffle');
-    shuf.onclick = () => { filt.order = filt.order.map((q) => [Math.random(), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); draw(); };
+    hide.onclick = () => { filt.hideSolved = !filt.hideSolved; limit = PAGE; hide.classList.toggle('is-on', filt.hideSolved); draw(); };
     if (!opts.noToolbar) {
-      bar.append(...chips, hide, shuf, h('span', { class: 'spacer' }), score);
+      bar.append(...chips, hide, h('span', { class: 'spacer' }), score);
       mount.appendChild(bar);
     }
     mount.appendChild(listEl);
+    const more = h('div', { class: 'more' });
+    mount.appendChild(more);
+    // Show a few questions at a time; "Show more" appends without touching answers already typed.
+    let queue = [], shown = 0;
     function draw() {
       listEl.innerHTML = '';
-      let n = 0;
-      for (const q of filt.order) {
-        if (filt.d && q.d !== filt.d) continue;
-        const c = card(q, 'practice', ++n);
-        if (filt.hideSolved && c.solved) { n--; continue; }
+      shown = 0;
+      queue = questions.filter((q) => {
+        if (filt.d && q.d !== filt.d) return false;
+        const lids = q.type === 'group' ? q.parts.map((p) => p.id) : [q.id];
+        return !(filt.hideSolved && lids.every((id) => prior(id) && prior(id).c));
+      });
+      if (!queue.length) listEl.appendChild(h('p', { class: 'quiz-intro' }, 'No questions match this filter.'));
+      extend();
+    }
+    function extend() {
+      for (const q of queue.slice(shown, limit)) {
+        const c = card(q, 'practice', questions.indexOf(q) + 1);
         if (opts.decorate) opts.decorate(c, q);
         listEl.appendChild(c.el);
       }
-      if (!n) listEl.appendChild(h('p', { class: 'quiz-intro' }, 'No questions match this filter.'));
+      shown = Math.min(limit, queue.length);
+      more.innerHTML = '';
+      const left = queue.length - shown;
+      if (left <= 0) return;
+      more.append(h('button', { type: 'button', class: 'btn', onclick: () => { limit += PAGE; extend(); } }, `Show ${Math.min(PAGE, left)} more`));
+      if (left > PAGE) more.append(h('button', { type: 'button', class: 'btn btn-ghost show-all', onclick: () => { limit = Infinity; extend(); } }, `Show all ${queue.length}`));
     }
     draw();
     paintScore();
@@ -306,8 +327,8 @@
     try { best = JSON.parse(localStorage.getItem(key)); } catch (e) {}
     const maxPts = questions.reduce((s, q) => s + (q.pts || 1), 0);
     mount.innerHTML = '';
-    const start = h('div', { class: 'exam-start' }, `<h3>Ready?</h3><p>${questions.length} problems (${questions.reduce((s, q) => s + (q.type === "group" ? q.parts.length : 1), 0)} questions) · ${maxPts} points${minutes ? ` · suggested time ${minutes} minutes` : ''}. Answer everything, then submit to see your score and full solutions. Open-ended answers are self-graded against the model answer.</p>${best ? `<p><b>Your best so far:</b> ${best.best}/${best.total} (${Math.round((100 * best.best) / best.total)}%)</p>` : ''}`);
-    const acts = h('div', { class: 'q-actions', style: 'justify-content:center' });
+    const start = h('div', { class: 'exam-start' }, `<p>Answer everything, then submit to see your score and the full solutions. You grade written answers yourself against a model answer.</p>${best ? `<p><b>Your best so far:</b> ${best.best}/${best.total} (${Math.round((100 * best.best) / best.total)}%)</p>` : ''}`);
+    const acts = h('div', { class: 'q-actions' });
     const go = (timed) => () => { start.remove(); run(timed); };
     if (minutes) acts.append(h('button', { type: 'button', class: 'btn btn-primary', onclick: go(true) }, `Start timed (${minutes} min)`));
     acts.append(h('button', { type: 'button', class: 'btn' + (minutes ? '' : ' btn-primary'), onclick: go(false) }, minutes ? 'Start untimed' : 'Start exam'));
@@ -316,9 +337,9 @@
 
     function run(timed) {
       const ebar = h('div', { class: 'exam-bar' });
-      const timer = h('span', { class: 'timer' }, timed ? fmtTime(minutes * 60) : '⏱ 0:00');
+      const timer = h('span', { class: 'timer' }, timed ? fmtTime(minutes * 60) : '0:00');
       const prog = h('span', { class: 'exam-prog' });
-      const submit = h('button', { type: 'button', class: 'btn btn-primary btn-small' }, 'Submit exam');
+      const submit = h('button', { type: 'button', class: 'btn btn-primary btn-small' }, 'Submit');
       ebar.append(timer, prog, h('span', { class: 'spacer' }), submit);
       mount.appendChild(ebar);
       const cards = questions.map((q, i) => card(q, 'exam', i + 1));
@@ -335,7 +356,7 @@
           timer.textContent = fmtTime(Math.max(0, left));
           timer.classList.toggle('low', left < 300);
           if (left <= 0) { clearInterval(tick); finish(true); }
-        } else timer.textContent = '⏱ ' + fmtTime(el);
+        } else timer.textContent = fmtTime(el);
       }, 1000);
       submit.onclick = () => {
         const un = leaves.filter((l) => !l.isAnswered()).length;
@@ -369,7 +390,7 @@
     if (btn.dataset.armed) return true;
     btn.dataset.armed = '1';
     btn.textContent = msg;
-    setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Submit exam'; }, 4000);
+    setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Submit'; }, 4000);
     return false;
   }
   const fmtTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -395,7 +416,6 @@
       inline.add(q.id);
       const c = card(q, 'practice', 0);
       c.el.classList.add('inline-q');
-      c.el.querySelector('.q-num').textContent = 'Check yourself';
       el.replaceWith(c.el);
     });
     for (const b of blocks) {

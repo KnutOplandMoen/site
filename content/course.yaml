@@ -1,8 +1,28 @@
 title: "15.401 Managerial Finance"
 term: "Fall 2026 · Sections C, D & E"
-tagline: "Every topic on the syllabus, explained from first principles: why it matters, how it works, and lots of exam-style practice. Section drills, chapter exams and full practice midterms and finals."
+tagline: "Every topic on the syllabus, from the time value of money to option pricing, with practice for each one."
 final: "2026-12-17"
 final_note: "Thu Dec 17, 1:30–4:30pm · cumulative, weighted toward Part B (end) and Part C · two double-sided formula sheets + calculator"
+
+# One-line chapter descriptions for the home page
+blurbs:
+  introduction: 'Time, risk, arbitrage and incentives'
+  npv: 'Discounting, annuities, mortgages, real vs nominal'
+  capital-budgeting: 'Free cash flow, working capital, IRR, payback'
+  stocks: 'DCF, dividend discount model, growth and ROE'
+  bonds: 'Spot rates, coupon bonds, yields, term structure'
+  bond-risk: 'Duration, immunization, inflation, default'
+  startups: 'Venture capital, term sheets, dilution, multiples'
+  capital-structure: 'Modigliani–Miller, tax shield, WACC, distress'
+  risk-statistics: 'Variance, covariance, correlation, beta'
+  portfolios: 'Diversification, efficient frontier, Sharpe ratio'
+  capm: 'Market portfolio, SML, beta, cost of capital'
+  capm-evidence: 'Alpha, fund managers, Fama–French'
+  risk-management: 'Why firms hedge, and with which tools'
+  forwards-futures: 'No-arbitrage pricing, futures curves, hedging'
+  options: 'Payoffs, protective puts, spreads, straddles'
+  option-pricing: 'Put–call parity, binomial trees, Black–Scholes'
+  cases: 'Tottenham, Strava, Media General'
 
 parts:
   - id: intro

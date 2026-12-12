@@ -2,13 +2,14 @@
 // Usage: node build.mjs            -> builds into dist/
 //        node build.mjs --strict   -> also fails on warnings
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
 import matter from 'gray-matter';
 import { renderMarkdown, renderInline, extractToc, stripTags, diagnostics, escapeHtml as esc } from './lib/markdown.mjs';
 import { prepQuestion, countQuestions, leafIds, resetIds } from './lib/questions.mjs';
-import { layout, breadcrumb, pager, quizSection, jsonScript } from './lib/templates.mjs';
+import { SITE, layout, pageHead, styledTitle, inlineToc, card, searchBox, pager, quizSection, jsonScript } from './lib/templates.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.join(ROOT, 'content');
@@ -129,6 +130,12 @@ function loadChapter(slug, dir, num, part) {
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 copyDir(ASSETS, path.join(DIST, 'assets'));
+{
+  const h = crypto.createHash('sha1');
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) e.isDirectory() ? walk(path.join(d, e.name)) : h.update(fs.readFileSync(path.join(d, e.name))); };
+  walk(ASSETS);
+  SITE.v = h.digest('hex').slice(0, 8);
+}
 copyDir(path.join(ROOT, 'node_modules', 'katex', 'dist', 'fonts'), path.join(DIST, 'assets', 'katex', 'fonts'));
 fs.copyFileSync(path.join(ROOT, 'node_modules', 'katex', 'dist', 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));
 
@@ -149,9 +156,10 @@ const neighbors = (url) => {
   return [linear[i - 1], linear[i + 1]];
 };
 
-function metaLine(items) {
-  return `<div class="meta-line">${items.filter(Boolean).map((t) => `<span>${t}</span>`).join('')}</div>`;
-}
+const dots = (items) => items.filter(Boolean).join(' · ');
+const firstSentence = (t) => String(t || '').split(/(?<=[^.]{12}[.?!])\s+(?=[A-Z])/)[0];
+// The section cards already list what each section covers, so drop the prose roadmap on chapter pages.
+const dropRoadmap = (md) => md.replace(/^(?:\*\*Roadmap\.?\*\*|#{2,3} (?:Roadmap|How the chapter is built))[^\n]*\n[\s\S]*?(?=^(?:#{2,3} |:{3,}|\*\*[A-Z]))/m, '');
 
 for (const ch of allChapters) {
   if (ch.missing) continue;
@@ -171,22 +179,23 @@ for (const ch of allChapters) {
 
     const html = renderMarkdown(s.md, ctx);
     const toc = extractToc(html);
-    if (qs.length) toc.push({ level: 2, id: 'practice', text: `Practice (${s.qcount})` });
+    const toc2 = toc.filter((t) => t.level === 2);
+    if (qs.length) toc2.push({ id: 'practice', text: 'Practice' });
     const [prev, next] = neighbors(s.url);
     const body = `<article class="lesson">
-${breadcrumb([{ label: 'Home', url: '/' }, { label: `${ch.num}. ${ch.title}`, url: ch.url }, { label: s.title }])}
-<header class="page-head">
-  <div class="eyebrow">Chapter ${ch.num} · Section ${ch.num}.${s.num}</div>
-  <h1>${renderInline(s.title, ctx)}</h1>
-  ${s.fm.summary ? `<p class="lede">${renderInline(s.fm.summary, ctx)}</p>` : ''}
-  ${metaLine([s.fm.slides ? `Lecture slides: ${esc(s.fm.slides)}` : '', s.fm.minutes ? `~${s.fm.minutes} min read` : '', s.qcount ? `<a href="#practice">${s.qcount} practice questions</a>` : ''])}
-</header>
-<div class="prose">${html}</div>
-${qs.length ? quizSection({ id: `${ch.slug}--${s.slug}`, questions: qs, title: `Practice: ${s.title}`, intro: `<p class="quiz-intro">Answer, check, then read the worked solution. Progress is saved in this browser.</p>` }) : ''}
+${pageHead({
+  eyebrow: dots([`Chapter ${ch.num}`, `Section ${s.num} of ${ch.subs.length}`, s.fm.minutes ? `${s.fm.minutes} min` : '']),
+  title: styledTitle(renderInline(s.title, ctx)),
+  lede: s.fm.summary ? renderInline(s.fm.summary, ctx) : '',
+})}
+${inlineToc(toc2)}
+<div class="prose numbered">${html}</div>
+${s.fm.slides ? `<p class="sources">Based on ${esc(s.fm.slides)}</p>` : ''}
+${qs.length ? quizSection({ id: `${ch.slug}--${s.slug}`, questions: qs, title: 'Practice' }) : ''}
 ${pager(prev, next)}
 </article>`;
     const scripts = ['/assets/quiz.js', ...widgetScripts(html, ctx)];
-    write(`ch/${ch.slug}/${s.slug}/index.html`, layout({ course, title: `${ch.num}.${s.num} ${s.title}`, url: s.url, chapter: ch.slug, body, toc, scripts, kind: 'lesson', description: s.fm.summary }));
+    write(`ch/${ch.slug}/${s.slug}/index.html`, layout({ title: s.title, back: { url: ch.url, label: `Chapter ${ch.num}` }, body, scripts, kind: 'lesson', description: stripTags(renderInline(s.fm.summary || '', ctx)) }));
     searchIndex.push({ t: `${ch.num}.${s.num} ${s.title}`, u: s.url, c: ch.title, h: toc.map((t) => t.text).join(' · '), x: stripTags(html).slice(0, 6000) });
   }
 
@@ -202,52 +211,53 @@ ${pager(prev, next)}
     const totalPts = examQs.reduce((s, q) => s + (q.pts || 0), 0);
     const [prev, next] = neighbors(ch.url + 'exam/');
     const body = `<article class="exam-page">
-${breadcrumb([{ label: 'Home', url: '/' }, { label: `${ch.num}. ${ch.title}`, url: ch.url }, { label: 'Chapter exam' }])}
-<header class="page-head">
-  <div class="eyebrow">Chapter ${ch.num} · Exam</div>
-  <h1>${esc(ch.exam.title || `${ch.title}: chapter exam`)}</h1>
-  ${metaLine([`${chStat.exam} questions`, `${totalPts} points`, ch.exam.minutes ? `${ch.exam.minutes} minutes suggested` : ''])}
-  ${ch.exam.instructions ? `<div class="prose exam-instructions">${renderMarkdown(ch.exam.instructions, ch.examFile)}</div>` : ''}
-</header>
+${pageHead({
+  eyebrow: dots([`Chapter ${ch.num}`, `${chStat.exam} questions`, `${totalPts} points`, ch.exam.minutes ? `${ch.exam.minutes} min` : '']),
+  title: `${esc(ch.short)}: <em>chapter exam</em>`,
+})}
+${ch.exam.instructions ? `<div class="prose exam-instructions">${renderMarkdown(ch.exam.instructions, ch.examFile)}</div>` : ''}
 ${quizSection({ id: `exam-${ch.slug}`, questions: examQs, mode: 'exam', title: '', exam: { id: `ch-${ch.slug}`, minutes: ch.exam.minutes } })}
 ${pager(prev, next)}
 </article>`;
-    write(`ch/${ch.slug}/exam/index.html`, layout({ course, title: `Chapter ${ch.num} exam: ${ch.title}`, url: ch.url + 'exam/', chapter: ch.slug, body, scripts: ['/assets/quiz.js'], kind: 'exam' }));
+    write(`ch/${ch.slug}/exam/index.html`, layout({ title: `Chapter ${ch.num} exam: ${ch.title}`, back: { url: ch.url, label: `Chapter ${ch.num}` }, body, scripts: ['/assets/quiz.js'], kind: 'exam' }));
   }
   ch.examCount = examQs.length ? countQuestions(examQs) : 0;
   ch.qcount = ch.subs.reduce((s, x) => s + (x.qcount || 0), 0);
 
   // ----- chapter overview
-  const intro = renderMarkdown(ch.body, `${ch.slug}/_chapter.md`);
+  const intro = renderMarkdown(dropRoadmap(ch.body), `${ch.slug}/_chapter.md`);
   const [prev, next] = neighbors(ch.url);
-  const objectives = Array.isArray(ch.fm.objectives) && ch.fm.objectives.length
-    ? `<section class="objectives"><h2 id="objectives">After this chapter you can…</h2><ul>${ch.fm.objectives.map((o) => `<li>${renderInline(o, ch.slug)}</li>`).join('')}</ul></section>`
-    : '';
-  const cards = ch.subs
-    .map(
-      (s) => `<a class="sub-card" href="${s.url}"><span class="sub-num">${ch.num}.${s.num}</span><span class="sub-body"><b>${renderInline(s.title, ch.slug)}</b>${s.fm.summary ? `<span>${renderInline(s.fm.summary, ch.slug)}</span>` : ''}</span><span class="sub-meta"><span>${s.qcount} q</span><span class="prog-bar" data-ch="${ch.slug}" data-sub="${s.slug}"><i></i></span></span></a>`
-    )
-    .join('');
+  const objectives = Array.isArray(ch.fm.objectives) ? ch.fm.objectives : [];
+  const cards = ch.subs.map((s) =>
+    card({
+      url: s.url,
+      tag: s.num,
+      title: renderInline(s.title, ch.slug),
+      desc: s.fm.summary ? renderInline(firstSentence(s.fm.summary), ch.slug) : '',
+      meta: `<span class="card-meta" data-ch="${ch.slug}" data-sub="${s.slug}">${s.qcount} questions</span>`,
+      cls: 'card-round',
+    })
+  );
+  if (ch.exam)
+    cards.push(card({ url: `${ch.url}exam/`, tag: '✎', title: 'Chapter exam', desc: `${ch.examCount} questions, 100 points${ch.exam.minutes ? `, about ${ch.exam.minutes} minutes` : ''}`, cls: 'card-round card-exam' }));
+  const extras = [
+    ch.flash.length ? `<a href="/flashcards/?ch=${ch.slug}">${ch.flash.length} flashcards</a>` : '',
+    ch.formulas ? `<a href="/formulas/#ch-${ch.slug}">Formula sheet</a>` : '',
+    `<a href="/practice/?ch=${ch.slug}">Random drill</a>`,
+  ].filter(Boolean);
   const body = `<article class="chapter">
-${breadcrumb([{ label: 'Home', url: '/' }, { label: `${ch.part.label}` }, { label: `${ch.num}. ${ch.title}` }])}
-<header class="page-head chapter-head">
-  <div class="eyebrow">${esc(ch.part.label)} · Chapter ${ch.num}</div>
-  <h1>${esc(ch.title)}</h1>
-  ${ch.fm.summary ? `<p class="lede">${renderInline(ch.fm.summary, ch.slug)}</p>` : ''}
-  ${metaLine([ch.fm.lectures ? `Lectures: ${esc(ch.fm.lectures)}` : '', ch.fm.bmae ? `Textbook: BMAE ${esc(ch.fm.bmae)}` : '', ch.fm.instructor ? esc(ch.fm.instructor) : '', `${ch.qcount} practice questions`, ch.examCount ? `${ch.examCount}-question exam` : ''])}
-</header>
-<div class="prose">${intro}</div>
-${objectives}
-<section><h2 id="sections">Sections</h2><div class="sub-cards">${cards}</div></section>
-<section class="cta-row">
-  ${ch.exam ? `<a class="cta" href="${ch.url}exam/"><b>Take the chapter exam</b><span>${ch.examCount} questions${ch.exam.minutes ? ` · ${ch.exam.minutes} min` : ''}</span></a>` : ''}
-  <a class="cta cta-alt" href="/practice/?ch=${ch.slug}"><b>Random drill</b><span>Mixed questions from this chapter</span></a>
-  ${ch.flash.length ? `<a class="cta cta-alt" href="/flashcards/?ch=${ch.slug}"><b>Flashcards</b><span>${ch.flash.length} cards</span></a>` : ''}
-  ${ch.formulas ? `<a class="cta cta-alt" href="/formulas/#ch-${ch.slug}"><b>Formula sheet</b><span>Key formulas for this chapter</span></a>` : ''}
-</section>
+${pageHead({
+  eyebrow: dots([`Chapter ${ch.num}`, ch.fm.lectures ? esc(ch.fm.lectures) : '', ch.fm.bmae ? `BMAE ${esc(ch.fm.bmae)}` : '']),
+  title: styledTitle(esc(ch.title)),
+  lede: ch.fm.summary ? renderInline(ch.fm.summary, ch.slug) : '',
+})}
+<div class="cards">${cards.join('')}</div>
+<p class="extras">Also for this chapter: ${extras.join(' · ')}</p>
+<section class="prose overview"><h2 id="overview">The big picture</h2>${intro}</section>
+${objectives.length ? `<section class="prose checklist"><h2 id="objectives">After this chapter you can</h2><ul>${objectives.map((o) => `<li>${renderInline(o, ch.slug)}</li>`).join('')}</ul></section>` : ''}
 ${pager(prev, next)}
 </article>`;
-  write(`ch/${ch.slug}/index.html`, layout({ course, title: `${ch.num}. ${ch.title}`, url: ch.url, chapter: ch.slug, body, toc: extractToc(intro), scripts: widgetScripts(intro, ch.slug), kind: 'chapter', description: ch.fm.summary }));
+  write(`ch/${ch.slug}/index.html`, layout({ title: `${ch.num}. ${ch.title}`, body, scripts: widgetScripts(intro, ch.slug), kind: 'chapter', description: stripTags(renderInline(ch.fm.summary || '', ch.slug)) }));
   searchIndex.push({ t: `${ch.num}. ${ch.title}`, u: ch.url, c: ch.part.title, h: '', x: stripTags(intro).slice(0, 3000) });
   stats.push(chStat);
 }
@@ -266,16 +276,15 @@ if (exists(examsDir)) {
     const pts = qs.reduce((s, q) => s + (q.pts || 0), 0);
     practiceExams.push({ slug, title: data.title, kind: data.kind || 'final', minutes: data.minutes, n, pts, covers: data.covers, blurb: data.description });
     const body = `<article class="exam-page">
-${breadcrumb([{ label: 'Home', url: '/' }, { label: 'Exams', url: '/exams/' }, { label: data.title }])}
-<header class="page-head">
-  <div class="eyebrow">Practice ${esc(data.kind || 'exam')}</div>
-  <h1>${esc(data.title)}</h1>
-  ${metaLine([`${n} questions`, `${pts} points`, data.minutes ? `${data.minutes} minutes` : '', data.covers ? esc(data.covers) : ''])}
-  ${data.instructions ? `<div class="prose exam-instructions">${renderMarkdown(data.instructions, file)}</div>` : ''}
-</header>
+${pageHead({
+  eyebrow: dots([`${n} questions`, `${pts} points`, data.minutes ? `${data.minutes} min` : '']),
+  title: esc(data.title).replace(/^Practice (.*)$/, 'Practice <em>$1</em>'),
+  lede: data.covers ? esc(data.covers) : '',
+})}
+${data.instructions ? `<div class="prose exam-instructions">${renderMarkdown(data.instructions, file)}</div>` : ''}
 ${quizSection({ id: `pexam-${slug}`, questions: qs, mode: 'exam', title: '', exam: { id: `px-${slug}`, minutes: data.minutes } })}
 </article>`;
-    write(`exams/${slug}/index.html`, layout({ course, title: data.title, url: `/exams/${slug}/`, body, scripts: ['/assets/quiz.js'], kind: 'exam' }));
+    write(`exams/${slug}/index.html`, layout({ title: data.title, back: { url: '/exams/', label: 'All exams' }, body, scripts: ['/assets/quiz.js'], kind: 'exam' }));
     stats.push({ chapter: `exam ${slug}`, subs: [], exam: n });
   }
 }
@@ -283,39 +292,39 @@ ${quizSection({ id: `pexam-${slug}`, questions: qs, mode: 'exam', title: '', exa
 // ---------------------------------------------------------------- index-style pages
 const totalQ = allChapters.reduce((s, c) => s + (c.qcount || 0) + (c.examCount || 0), 0) + practiceExams.reduce((s, e) => s + e.n, 0);
 
-function chapterCard(ch) {
-  return `<a class="ch-card" href="${ch.url}">
-  <span class="ch-card-num">${ch.num}</span>
-  <span class="ch-card-body"><b>${esc(ch.title)}</b><span>${ch.fm.summary ? renderInline(ch.fm.summary, ch.slug) : ''}</span>
-  <span class="ch-card-meta">${ch.subs.length} sections · ${ch.qcount || 0} questions${ch.examCount ? ` · exam` : ''}</span></span>
-  <span class="ring" data-ch="${ch.slug}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg"/></svg><i>0%</i></span>
-</a>`;
-}
-
 // Home
 {
-  const homeMd = exists(path.join(CONTENT, 'home.md')) ? renderMarkdown(read(path.join(CONTENT, 'home.md')), 'home.md') : '';
-  const parts = course.parts
-    .map((p) => `<section class="part"><div class="part-head"><span class="part-label">${esc(p.label)}</span><h2 id="part-${p.id}">${esc(p.title)}</h2>${p.note ? `<p>${esc(p.note)}</p>` : ''}</div><div class="ch-cards">${p.chapters.filter((c) => !c.missing).map(chapterCard).join('')}</div></section>`)
-    .join('');
-  const body = `<div class="home">
-<section class="hero">
-  <div class="hero-text">
-    <div class="eyebrow">MIT Sloan · ${esc(course.term || '')}</div>
-    <h1>${esc(course.title)}</h1>
-    <p class="lede">${esc(course.tagline || '')}</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="${allChapters[0]?.url || '/'}">Start from chapter 0</a><a class="btn" href="/exams/">Practice exams</a><a class="btn" href="/practice/">Random drill</a></div>
-  </div>
-  <div class="hero-side">
-    <div class="countdown" data-date="${course.final || ''}"><span class="cd-num">–</span><span class="cd-label">days to the final exam</span><small>${esc(course.final_note || '')}</small></div>
-    <div class="stat-row"><div><b>${allChapters.length}</b><span>chapters</span></div><div><b>${allChapters.reduce((s, c) => s + c.subs.length, 0)}</b><span>sections</span></div><div><b>${totalQ}</b><span>questions</span></div></div>
-    <div class="overall" id="overallProgress"><div class="overall-bar"><i></i></div><span>0 of ${totalQ} answered correctly</span></div>
-  </div>
-</section>
-${homeMd ? `<section class="prose home-intro">${homeMd}</section>` : ''}
-${parts}
-</div>`;
-  write('index.html', layout({ course, title: 'Home', url: '/', body, kind: 'home' }));
+  const blurbs = course.blurbs || {};
+  const about = exists(path.join(CONTENT, 'home.md')) ? renderMarkdown(read(path.join(CONTENT, 'home.md')), 'home.md') : '';
+  const chCards = allChapters.filter((c) => !c.missing).map((c) =>
+    card({ url: c.url, tag: `Ch ${c.num}`, title: esc(c.short), desc: esc(blurbs[c.slug] || ''), meta: `<span class="card-meta" data-ch="${c.slug}"></span>` })
+  );
+  const body = `<header class="hero home-hero">
+  <span class="course-code">15.401 · MIT Sloan · Fall 2026</span>
+  <h1><em>Managerial Finance</em></h1>
+  <p class="lede">${esc(course.tagline || '')}</p>
+  ${searchBox()}
+</header>
+<div class="cards">
+${card({ url: '/final/', tag: '★', title: 'Get ready for the final', desc: 'What is on it, and a plan for the days left', meta: `<span class="card-meta countdown" data-date="${course.final || ''}"></span>`, cls: 'card-banner' })}
+${card({ url: '/exams/', tag: '✎', title: 'Exams', desc: `${practiceExams.length} full practice exams and an exam for every chapter`, cls: 'card-banner' })}
+${card({ url: '/practice/', tag: '⟳', title: 'Random drill', desc: 'Mixed questions from the chapters you pick', cls: 'card-banner' })}
+</div>
+<h2 class="home-h2" id="chapters">Chapters</h2>
+<div class="cards cards-2">${chCards.join('')}</div>
+${about ? `<section class="prose info-grid">${about}</section>` : ''}`;
+  write('index.html', layout({ title: 'Home', body, home: true, kind: 'home' }));
+}
+
+// The final exam: facts and plan
+if (exists(path.join(CONTENT, 'final.md'))) {
+  const { data, content } = parseMd(path.join(CONTENT, 'final.md'));
+  const html = renderMarkdown(content, 'final.md');
+  const body = `<article>
+${pageHead({ eyebrow: esc(data.eyebrow || ''), title: styledTitle(esc(data.title)), lede: esc(data.lede || '') })}
+<div class="prose">${html}</div>
+</article>`;
+  write('final/index.html', layout({ title: 'The final', body }));
 }
 
 // Syllabus coverage map
@@ -336,45 +345,43 @@ ${parts}
           const links = (b.covered_by || []).map((r) => {
             const tgt = findTarget(r);
             if (!tgt) (STRICT ? errors : warnings).push(`[syllabus] "${b.text}": covered_by "${r}" does not exist`);
-            return tgt ? `<a href="${tgt.url}">${esc(tgt.label)}</a><small>${tgt.q ?? 0}q</small>` : `<span class="bad">${esc(r)} (missing)</span>`;
+            return tgt ? `<a href="${tgt.url}">${esc(tgt.label)}</a>` : `<span class="bad">${esc(r)} (missing)</span>`;
           });
           if (!links.length) warnings.push(`[syllabus] "${b.text}" has no covered_by`);
-          return `<li><span class="syl-bullet">${renderInline(b.text, 'syllabus')}</span><span class="syl-links">${links.join('')}</span></li>`;
+          return `<li>${renderInline(b.text, 'syllabus')}<span class="syl-links">${links.join('')}</span></li>`;
         })
         .join('');
-      return `<tr><td><b>${esc(t.topic)}</b><div class="syl-meta">${esc(t.part || '')}${t.bmae ? ` · BMAE ${esc(t.bmae)}` : ''}</div><div class="syl-meta">${esc((t.sessions || []).join(', '))}</div><div class="syl-meta">${esc((t.lectures || []).join(', '))}</div></td><td><ul class="syl-list">${bullets}</ul></td></tr>`;
+      return `<section class="syl-topic"><h3>${esc(t.topic)}</h3><div class="eyebrow">${dots([esc(t.part || ''), t.bmae ? `BMAE ${esc(t.bmae)}` : '', esc((t.lectures || []).join(', '))])}</div><ul>${bullets}</ul></section>`;
     })
     .join('');
   const body = `<article>
-${breadcrumb([{ label: 'Home', url: '/' }, { label: 'Syllabus map' }])}
-<header class="page-head"><div class="eyebrow">Coverage</div><h1>Syllabus map</h1><p class="lede">Every topic and bullet point from the official 15.401 (Sections C/D/E, Fall 2026) syllabus, linked to the sections of this site that teach and test it.</p></header>
-<div class="table-wrap"><table class="syllabus-table"><thead><tr><th>Syllabus topic</th><th>Syllabus bullet → where it's covered</th></tr></thead><tbody>${rows}</tbody></table></div>
-${course.schedule ? `<h2 id="schedule">Course schedule</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Session</th><th>Instructor</th><th>Here</th></tr></thead><tbody>${course.schedule
+${pageHead({ eyebrow: 'Sections C, D and E · Fall 2026', title: 'Syllabus', lede: 'Every topic on the official syllabus, linked to the sections that teach and test it.' })}
+<div class="prose">${rows}</div>
+${course.schedule ? `<section class="prose"><h2 id="schedule">Course schedule</h2><div class="table-wrap" tabindex="0"><table class="schedule"><thead><tr><th>Date</th><th>Session</th><th>Here</th></tr></thead><tbody>${course.schedule
     .map((r) => {
       const tgt = r.chapter ? findTarget(r.chapter) : null;
-      return `<tr><td>${esc(r.date)}</td><td>${esc(r.topic)}</td><td>${esc(r.who || '')}</td><td>${tgt ? `<a href="${tgt.url}">${esc(tgt.label)}</a>` : ''}</td></tr>`;
+      return `<tr><td>${esc(r.date)}</td><td>${esc(r.topic)}</td><td>${tgt ? `<a href="${tgt.url}">${esc(tgt.label)}</a>` : ''}</td></tr>`;
     })
-    .join('')}</tbody></table></div>` : ''}
+    .join('')}</tbody></table></div></section>` : ''}
 </article>`;
-  write('syllabus/index.html', layout({ course, title: 'Syllabus map', url: '/syllabus/', body, kind: 'page' }));
+  write('syllabus/index.html', layout({ title: 'Syllabus', body }));
 }
 
 // Exams index
 {
-  const chExams = allChapters
-    .filter((c) => c.exam)
-    .map((c) => `<a class="exam-card" href="${c.url}exam/" data-exam="ch-${c.slug}"><span class="exam-kind">Chapter ${c.num}</span><b>${esc(c.title)}</b><span>${c.examCount} questions${c.exam.minutes ? ` · ${c.exam.minutes} min` : ''}</span><span class="exam-best"></span></a>`)
-    .join('');
-  const px = practiceExams
-    .map((e) => `<a class="exam-card exam-card-big" href="/exams/${e.slug}/" data-exam="px-${e.slug}"><span class="exam-kind">Practice ${esc(e.kind)}</span><b>${esc(e.title)}</b><span>${e.n} questions · ${e.pts} pts${e.minutes ? ` · ${e.minutes} min` : ''}</span>${e.blurb ? `<small>${esc(e.blurb)}</small>` : ''}<span class="exam-best"></span></a>`)
-    .join('');
+  const best = '<span class="card-meta exam-best"></span>';
+  const px = practiceExams.map((e) =>
+    card({ url: `/exams/${e.slug}/`, tag: esc(e.title.split(' ').pop()), title: esc(e.title), desc: `${e.kind === 'midterm' ? 'Sessions 1–7' : 'Cumulative'}, ${e.minutes} minutes, ${e.pts} points`, meta: best, attrs: `data-exam="px-${e.slug}"`, cls: 'card-round' })
+  );
+  const chExams = allChapters.filter((c) => c.exam).map((c) =>
+    card({ url: `${c.url}exam/`, tag: `Ch ${c.num}`, title: esc(c.short), desc: `${c.examCount} questions${c.exam.minutes ? `, ${c.exam.minutes} min` : ''}`, meta: best, attrs: `data-exam="ch-${c.slug}"` })
+  );
   const body = `<article>
-${breadcrumb([{ label: 'Home', url: '/' }, { label: 'Exams' }])}
-<header class="page-head"><div class="eyebrow">Test yourself</div><h1>Exams</h1><p class="lede">Chapter exams check one chapter at a time. Practice exams copy the real closed-book format (80-minute midterm, cumulative final weighted toward the second half).</p></header>
-${px ? `<h2 id="practice-exams">Practice midterms & finals</h2><div class="exam-grid">${px}</div>` : ''}
-<h2 id="chapter-exams">Chapter exams</h2><div class="exam-grid">${chExams}</div>
+${pageHead({ eyebrow: 'Test yourself', title: 'Exams', lede: 'Practice exams follow the real closed-book format. Chapter exams check one chapter at a time.' })}
+${px.length ? `<h2 class="home-h2" id="practice-exams">Practice midterms and finals</h2><div class="cards">${px.join('')}</div>` : ''}
+<h2 class="home-h2" id="chapter-exams">Chapter exams</h2><div class="cards cards-2">${chExams.join('')}</div>
 </article>`;
-  write('exams/index.html', layout({ course, title: 'Exams', url: '/exams/', body, scripts: ['/assets/exams-index.js'], kind: 'page' }));
+  write('exams/index.html', layout({ title: 'Exams', body, scripts: ['/assets/exams-index.js'] }));
 }
 
 // Formulas
@@ -382,13 +389,13 @@ ${px ? `<h2 id="practice-exams">Practice midterms & finals</h2><div class="exam-
   const intro = exists(path.join(CONTENT, 'formulas-intro.md')) ? renderMarkdown(read(path.join(CONTENT, 'formulas-intro.md')), 'formulas-intro.md') : '';
   const secs = allChapters
     .filter((c) => c.formulas)
-    .map((c) => `<section class="formula-sec" id="ch-${c.slug}"><h2 id="f-${c.slug}">${c.num}. ${esc(c.title)}</h2><div class="prose">${renderMarkdown(c.formulas, `${c.slug}/formulas.md`)}</div></section>`)
+    .map((c) => `<section class="formula-sec" id="ch-${c.slug}"><h2>${c.num}. ${esc(c.title)}</h2><div class="prose">${renderMarkdown(c.formulas, `${c.slug}/formulas.md`)}</div></section>`)
     .join('');
   const body = `<article class="formulas">
-${breadcrumb([{ label: 'Home', url: '/' }, { label: 'Formula sheet' }])}
-<header class="page-head"><div class="eyebrow">Reference</div><h1>Formula sheet</h1><p class="lede">Every formula in the course, grouped by chapter. Print it (Ctrl/Cmd + P) as a starting point for your own two allowed formula sheets.</p></header>
+${pageHead({ eyebrow: 'Reference', title: 'Formula sheet', lede: 'Every formula in the course, by chapter. Print it as a starting point for your own two sheets.' })}
+<ol class="toc">${allChapters.filter((c) => c.formulas).map((c) => `<li><a href="#ch-${c.slug}"><span class="toc-n">${String(c.num).padStart(2, '0')}</span>${esc(c.short)}</a></li>`).join('')}</ol>
 <div class="prose">${intro}</div>${secs}</article>`;
-  write('formulas/index.html', layout({ course, title: 'Formula sheet', url: '/formulas/', body, toc: allChapters.filter((c) => c.formulas).map((c) => ({ level: 2, id: `f-${c.slug}`, text: `${c.num}. ${c.short}` })), kind: 'formulas' }));
+  write('formulas/index.html', layout({ title: 'Formula sheet', body, kind: 'formulas' }));
 }
 
 // Flashcards
@@ -403,35 +410,33 @@ ${breadcrumb([{ label: 'Home', url: '/' }, { label: 'Formula sheet' }])}
       cards.push({ ch: c.slug, n: c.num, f: renderInline(f.front, `${c.slug}/flashcards`), b: renderMarkdown(f.back, `${c.slug}/flashcards`) });
     }
   const body = `<article>
-${breadcrumb([{ label: 'Home', url: '/' }, { label: 'Flashcards' }])}
-<header class="page-head"><div class="eyebrow">Active recall</div><h1>Flashcards</h1><p class="lede">Definitions, formulas and intuitions. Flip with Space, mark with ← / →.</p></header>
+${pageHead({ eyebrow: 'Active recall', title: 'Flashcards', lede: 'Definitions, formulas and intuitions. Tap a card to turn it over.' })}
 <div id="flashApp" class="flash-app"></div>
 ${jsonScript('flash-data', { cards, chapters: allChapters.filter((c) => c.flash && c.flash.length).map((c) => ({ slug: c.slug, n: c.num, t: c.short })) })}
 </article>`;
-  write('flashcards/index.html', layout({ course, title: 'Flashcards', url: '/flashcards/', body, scripts: ['/assets/flashcards.js'], kind: 'page' }));
+  write('flashcards/index.html', layout({ title: 'Flashcards', body, scripts: ['/assets/flashcards.js'] }));
 }
 
 // Drill + review pages (load per-chapter question JSON lazily)
 {
   const chList = allChapters.filter((c) => !c.missing).map((c) => ({ slug: c.slug, n: c.num, t: c.short, q: (c.qcount || 0) + (c.examCount || 0), subs: c.subs.map((s) => ({ slug: s.slug, t: s.title, n: s.num })) }));
   for (const [slug, title, lede] of [
-    ['practice', 'Random drill', 'Build a custom quiz: pick chapters, difficulty and how many questions. Questions come from all section banks and chapter exams.'],
-    ['review', 'Review mistakes', 'Every question you have answered incorrectly (and not yet fixed), across the whole site. Get it right here to clear it.'],
+    ['practice', 'Random drill', 'Pick chapters and how many questions. Ones you have not solved come first.'],
+    ['review', 'Review mistakes', 'Every question you got wrong and have not fixed yet. Get it right here to clear it.'],
   ]) {
     const body = `<article>
-${breadcrumb([{ label: 'Home', url: '/' }, { label: title }])}
-<header class="page-head"><div class="eyebrow">Practice</div><h1>${title}</h1><p class="lede">${lede}</p></header>
+${pageHead({ eyebrow: 'Practice', title, lede })}
 <div id="drillApp" data-mode="${slug}"></div>
 ${jsonScript('drill-chapters', chList)}
 </article>`;
-    write(`${slug}/index.html`, layout({ course, title, url: `/${slug}/`, body, scripts: ['/assets/quiz.js', '/assets/drill.js'], kind: 'page' }));
+    write(`${slug}/index.html`, layout({ title, body, scripts: ['/assets/quiz.js', '/assets/drill.js'] }));
   }
   for (const [slug, list] of Object.entries(qByChapter)) write(`data/q/${slug}.json`, JSON.stringify(list));
 }
 
 write('data/search.json', JSON.stringify(searchIndex));
 write('data/qindex.json', JSON.stringify(qIndex));
-write('404.html', layout({ course, title: 'Not found', url: '/404', body: `<article><header class="page-head"><h1>Page not found</h1><p class="lede">Try the search box, or go back to the <a href="/">home page</a>.</p></header></article>` }));
+write('404.html', layout({ title: 'Not found', body: pageHead({ title: 'Page not found', lede: 'Try the search, or go back to <a href="/">all chapters</a>.' }) }));
 
 // ---------------------------------------------------------------- report
 const pad = (s, n) => String(s).padEnd(n);
