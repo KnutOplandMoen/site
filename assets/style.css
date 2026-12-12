@@ -447,7 +447,7 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
 }
 
 @media (max-width: 720px) { .q .fig:not(.fig-wide) svg text { font-size: 15px; } }
-@media (max-width: 350px) { body { font-size: 15px; } .container { padding: 0 16px; } .widget svg text { font-size: 16px; } }
+@media (max-width: 350px) { body { font-size: 15px; } .container { padding: 0 16px; } .fig-scroll { margin: 0 -16px; padding: 0 16px 6px; } .widget svg text { font-size: 16px; } }
 @media (hover: none) { .card:hover { background: var(--paper-2); border-color: var(--line-2); } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
