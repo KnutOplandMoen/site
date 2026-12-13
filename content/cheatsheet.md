@@ -268,7 +268,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 - **What it is:** the return all investors require, net of the tax saving on interest.
 - \({WACC=\dfrac{E}{V}\,r_E+\dfrac{D}{V}\,r_D\,(1-\tau)}\). *Market values, not book values.*
 - Why \((1-\tau)\): interest is paid before tax, so each dollar of interest costs the firm only \(1-\tau\). That is how the WACC counts the tax shield.
-- Discount FCF (which has no interest in it) at the WACC: \(V=\dfrac{FCF_1}{WACC-g}\), \({FCF_1=FCF_0(1+g)}\). Equity \(=V-D\).
+- Discount FCF (which has no interest in it) at the WACC: \(V=\dfrac{FCF_1}{WACC-g}\), \({FCF_1=FCF_0(1+g)}\). \({\text{Equity}=V-D.}\)
 - *Do not also add the tax shield to the cash flows: the \((1-\tau)\) already counts it.*
 - No debt: \(WACC=r_E\) = the CAPM return at \(\beta_A\).
 - Use the WACC only if \(D/V\) stays constant and the project is as risky as the firm. *A project with different risk needs its own beta, not the firm's WACC.*
@@ -661,7 +661,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <text class="rdt" x="4" y="12">barrier 90: down first = dead</text>
 </svg></figure>
 
-> **Example: knock-out call (F23 Q7, 20 pts).** Up 30%, down 15%, \(r_f=5\%\), \(K=100\), out below 90. Up node: \({169a+1.05b=69}\), \({110.5a+1.05b=10.5}\) → \(a=1\), \(b=-95.24\), \({C_u=130-95.24=34.76}\). Down node: dead, \(a=b=0\). Start: \({130a+1.05b=34.76}\), \({85a+1.05b=0}\) → \(a=0.7725\), \(b=-62.53\) → **\(C_0=77.25-62.53=14.71\)**. Normal call 17.07 (\(C_d=4.44\)), so the knock-in is worth 2.35.
+> **Example: knock-out call (F23 Q7, 20 pts).** Up 30%, down 15%, \(r_f=5\%\), \(K=100\), out below 90. Up node: \({169a+1.05b=69}\), \({110.5a+1.05b=10.5}\) → \(a=1\), \(b=-95.24\), \({C_u=130-95.24=34.76}\). Down node: dead, \(a=b=0\). Start: \({130a+1.05b=34.76}\), \({85a+1.05b=0}\) → \(a=0.7725\), \(b=-62.53\) → **\(C_0=77.25-62.53=14.71\)**; normal call 17.07 (\(C_d=4.44\)), so the knock-in is worth 2.35.
 
 
 - An American call on a stock without dividends is never exercised early (review tree: exercising at the up node pays 10; keeping the call is worth 11.92). An American put: at each node take the larger of the tree value and \(K-S\), and use that value in the step before.
