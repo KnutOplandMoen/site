@@ -488,12 +488,14 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
 .cs-box th, .cs-box td, .cs-box th:first-child, .cs-box td:first-child { border: 1px solid var(--line); padding: 1px 5px; text-align: left; vertical-align: top; font-size: inherit; line-height: 1.3; letter-spacing: 0; }
 .cs-box th { background: var(--paper-2); font-weight: 600; font-family: inherit; text-transform: none; }
 .cs-box .table-wrap { margin: 0.35rem 0; background: none; }
-.cs-box svg { display: block; max-width: 100%; height: auto; margin: 0.3rem 0; }
+.cs-box .csf svg { display: block; max-width: 100%; height: auto; }
 .cs-box code { font: 0.92em var(--mono); }
 .csf { margin: 0.4rem 0; }
 .csf svg { overflow: visible; }
 .csf text { font: 7px var(--sans); fill: #000; }
-.csf .sm { font-size: 6px; fill: #333; }
+.csf .sm { font-size: 6.5px; fill: #333; }
+.csf .sb { font-size: 5.5px; }
+.csf .bx { fill: none; stroke: #000; stroke-width: 0.7; }
 .csf .nv { fill: var(--navy); }
 .csf .rdt { fill: var(--brick); }
 .csf .rdf { fill: var(--brick); }
@@ -525,7 +527,7 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
   .kind-cheat .cs-box table { margin: 0; font-size: 7.5pt; line-height: 1.15; break-inside: avoid; }
   .kind-cheat .cs-box th, .kind-cheat .cs-box td, .kind-cheat .cs-box th:first-child, .kind-cheat .cs-box td:first-child { border: 0.3pt solid #888; padding: 0.2pt 2pt; line-height: 1.15; }
   .kind-cheat .cs-box th { background: #e6e6e6; }
-  .kind-cheat .cs-box svg { margin: 0; }
   .kind-cheat .csf { margin: 1.5pt 0; break-inside: avoid; }
+  .kind-cheat .cs-box:has(> ol) { break-inside: avoid; }
   .kind-cheat .cs-box .table-wrap { margin: 1.2pt 0; overflow: visible; }
 }
