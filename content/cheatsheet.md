@@ -54,7 +54,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 - Why: step 1 puts both sides at \(t=0\). Step 3 works because, with \(r\) and \(g\) fixed in nominal terms, every nominal amount in step 1 scales by the same factor.
 
-> **Check:** target 3M, \(T=40\), \(r=8\%\), \(g=3\%\) → \(A_1=8{,}124.58\). Inflation 2% → real value \({3\text{M}/1.02^{40}=1.359\text{M}}\). Inflation 3% instead → \({A_1\times(1.03/1.02)^{40}=8{,}124.58\times1.4773=12{,}002.8}\).
+> **Check:** target 3M, \(T=40\), \(r=8\%\), \(g=3\%\) → \(A_1=8{,}124.58\). Inflation 2% → real value \({3\text{M}/1.02^{40}=1.359\text{M}}\). Inflation 3% instead → \({A_1\times(1.03/1.02)^{40}=8{,}124.58\times1.47735=12{,}002.8}\).
 
 ## Free cash flow and project NPV
 
@@ -166,7 +166,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 - **What it is:** the PV-weighted average wait for a bond's cash; it also gives the price move when yields change. Longer duration → bigger move.
 - **Duration** \(Dur=\dfrac{1}{P}\sum_t t\cdot\dfrac{CF_t}{(1+y)^t}\): the average time of the cash flows, weighted by present value. With spot rates: weights \(CF_t\,d_t/P\).
 
-- Zero-coupon bond: \(Dur=T\); coupon bond: \(Dur<T\). Higher coupon → more of the value comes early → shorter duration → less rate risk. Longer maturity → longer duration. Portfolio: value-weighted average.
+- Zero-coupon bond: \(Dur=T\); coupon bond: \(Dur<T\). Higher coupon → more of the value comes early → shorter duration → less rate risk. Longer maturity → usually longer duration. Portfolio: value-weighted.
 - **Perpetuity:** \({Dur=(1+y)/y}\) (21 years at 5%). **Level annuity:** \({Dur=\tfrac{1+y}{y}-\tfrac{T}{(1+y)^T-1}}\) (9.21 years for 20 years at 4%).
 - **Price change** \(\dfrac{\Delta P}{P}\approx-\dfrac{Dur}{1+y}\,\Delta y\). \({Dur/(1+y)}\) is the modified duration. *Use \(\Delta y\) as a decimal. Good for small changes only.*
 - Price against yield (10-year, 5% coupon): price = face where yield = coupon rate. The duration line touches the curve and lies below it, so it overstates falls and understates rises.
@@ -379,7 +379,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 > **Example: tangency mix (RS Q4, same data).** \(e_1=4\%\), \(e_2=8\%\) → **\(w_{ABC}=72.2\%\)**, \(E[r_T]=7.11\%\), \(\sigma_T=9.36\%\), \(SR=0.546\), above either stock alone (0.444, 0.40).
 
-> **Example: use \(T\) for a target (RS Q4 data).** Target 6%: \(w=(6-2)/5.11=0.78\) in \(T\) → \({\sigma=w\,\sigma_T=7.32\%}\), against 9% for ABC alone: same return, about a fifth less risk.
+> **Example: use \(T\) for a target (RS Q4 data).** Target 6%: \(w=(6-2)/5.11=0.783\) in \(T\) → \({\sigma=w\,\sigma_T=7.32\%}\), against 9% for ABC alone: same return, about a fifth less risk.
 
 - Everyone holds the same \(T\) plus \(r_f\). Risk preferences only decide how much goes in each.
 
@@ -454,7 +454,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 > **Check:** stock 1: 6.6%, \(\sigma=12\%\), \(\rho=0.6\). Stock 2: 5.4%, \(\sigma=24\%\), \(\rho=0.2\). \(\sigma_M=16\%\). \(\beta_1=0.45\), \(\beta_2=0.30\). Premium 8%, \(r_f=3\%\), \(E[r_M]=11\%\).
 
-> **Example: \(E[r_M]\) when \(r_f\) is given (F23 Q4).** \(\sigma_A=20\%\), \(\rho=0.6\); \(\sigma_B=10\%\), \(\rho=0.3\); \(\sigma_M=15\%\) → \(\beta_A=0.8\), \(\beta_B=0.2\). \(r_f=2\%\), \(E[r_A]=6.8\%\) → **\({E[r_M]=2+4.8/0.8=8\%}\)**. Stock B gives the same: \(2+1.2/0.2\).
+> **Example: \(E[r_M]\) when \(r_f\) is given (F23 Q4).** \(\sigma_A=20\%\), \(\rho=0.6\); \(\sigma_B=10\%\), \(\rho=0.3\); \(\sigma_M=15\%\) → \(\beta_A=0.8\), \(\beta_B=0.2\). \(r_f=2\%\), \(E[r_A]=6.8\%\) → **\({E[r_M]=2+4.8/0.8=8\%}\)**. Stock B (3.2%) agrees: \(2+1.2/0.2\).
 
 <figure class="csf"><svg viewBox="0 0 240 70" role="img" aria-label="F23 Q4: security market line through the risk-free rate and stocks B and A; the market return is read off at beta one">
 <path class="ax" d="M30 4 V62 H232"/>
@@ -631,7 +631,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <text x="4" y="70">3. solve a, b</text>
 </svg></figure>
 
-> **Example: normal call on the tree above (RS Q8a, 10 pts).** \(K=50\), \(r_f=4\%\) per step; end labels: stock price → call payoff. Up node: \({72a+1.04b=22}\), \({50a+1.04b=0}\) → \(a=1\), \(b=-48.08\), \({C_u=60-48.08=11.92}\). Down node: all payoffs 0 → \(C_d=0\). Start: \({60a+1.04b=11.92}\), \({40a+1.04b=0}\) → \(a=0.596\), \(b=-22.93\) → **\(C_0=50(0.596)-22.93=6.88\)**.
+> **Example: normal call on the tree above (RS Q8a, 10 pts).** \(K=50\), \(r_f=4\%\) per step; end labels: stock price → call payoff. Up node: \({72a+1.04b=22}\), \({50a+1.04b=0}\) → \(a=1\), \(b=-48.08\), \({C_u=60-48.08=11.92}\). Down node: all payoffs 0 → \(C_d=0\). Start: \({60a+1.04b=11.92}\), \({40a+1.04b=0}\) → \(a=0.5962\), \(b=-22.93\) → **\(C_0=50a+b=6.88\)**.
 
 1. **Two periods:** draw the stock tree. Keep all **four paths** (uu, ud, du, dd) apart.
 2. Write the option's payoff at the end of each path.
@@ -642,7 +642,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 - *Solve node by node. The up and down steps may differ between nodes.*
 - Quick check of a node with the risk-neutral probability \(q=\dfrac{S_{now}(1+r_f)-S_{down}}{S_{up}-S_{down}}\): value \(=\dfrac{q\,C_{up}+(1-q)\,C_{down}}{1+r_f}\). New \(q\) at every node.
 
-> **Example: put on the review tree.** \(K=50\), 4% a step. Payoffs uu, ud, du 0, dd 18. Down node: \(a=-1\), \(b=48.08\) → \(P_d=8.08\). Up node: 0. Start: \(a=-0.404\), \(b=23.30\) → **\(P_0=3.11\)**. Parity agrees: \({6.88+50/1.04^2-50=3.11}\).
+> **Example: put on the review tree.** \(K=50\), 4% a step. Payoffs uu, ud, du 0, dd 18. Down node: \(a=-1\), \(b=48.08\) → \(P_d=8.08\). Up node: 0. Start: \(a=-0.4038\), \(b=23.30\) → **\(P_0=3.11\)**. Parity agrees: \({6.88+50/1.04^2-50=3.11}\).
 
 ## Unusual payoffs on the tree
 
@@ -661,7 +661,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <text class="rdt" x="4" y="12">barrier 90: down first = dead</text>
 </svg></figure>
 
-> **Example: knock-out call (F23 Q7, 20 pts).** Up 30%, down 15%, \(r_f=5\%\), \(K=100\), out below 90. Up node: \({169a+1.05b=69}\), \({110.5a+1.05b=10.5}\) → \(a=1\), \(b=-95.24\), \({C_u=130-95.24=34.76}\). Down node: dead, \(a=b=0\). Start: \({130a+1.05b=34.76}\), \({85a+1.05b=0}\) → \(a=0.7725\), \(b=-62.53\) → **\(C_0=77.25-62.53=14.71\)**; normal call 17.07 (\(C_d=4.44\)), so the knock-in is worth 2.35.
+> **Example: knock-out call (F23 Q7, 20 pts).** Up 30%, down 15%, \(r_f=5\%\), \(K=100\), out below 90. Up node: \({169a+1.05b=69}\), \({110.5a+1.05b=10.5}\) → \(a=1\), \(b=-95.24\), \({C_u=130-95.24=34.76}\). Down node: dead, \(a=b=0\). Start: \({130a+1.05b=34.76}\), \({85a+1.05b=0}\) → \(a=0.7725\), \(b=-62.53\) → **\(C_0=100a+b=14.71\)**; normal call 17.07 (\(C_d=4.44\)), so the knock-in is worth 2.35.
 
 
 - An American call on a stock without dividends is never exercised early (review tree: exercising at the up node pays 10; keeping the call is worth 11.92). An American put: at each node take the larger of the tree value and \(K-S\), and use that value in the step before.
@@ -679,7 +679,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 | Interest rate \(r_f\) | up | down |
 | Time to expiry \(T\) | up | usually up |
 
-- Volatility helps both: the loss is limited, the gain is not.
+- Volatility helps both: payoff floored at 0, so swings only add.
 - \(r_f\) up lowers \(PV(K)\): good for a call holder (pays \(K\) later), bad for a put holder (receives \(K\) later). Longer \(T\): more room for big moves, but for a put a lower \(PV(K)\), hence “usually”.
 - **Black–Scholes** (the tree with very short steps) uses \(S\), \(K\), \(T\), \(r_f\), \(\sigma\), not the expected return. *No \(N(x)\) on the exam (L20): know the inputs and signs.*
 
