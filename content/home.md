@@ -13,6 +13,6 @@ Your answers are saved in this browser. The ones you got wrong collect on [Revie
 
 The final is cumulative but weighted toward the second half: **chapters 7 to 15**, capital structure through option pricing.
 
-Short on time? Start with [the plan for the final](/final/) and the [formula sheet](/formulas/).
+Short on time? Start with [the plan for the final](/final/) the [cheat sheet](/cheatsheet/) for the exam room, and the longer [formula sheet](/formulas/).
 
 </div>

@@ -307,6 +307,7 @@ const totalQ = allChapters.reduce((s, c) => s + (c.qcount || 0) + (c.examCount |
 </header>
 <div class="cards">
 ${card({ url: '/final/', tag: '★', title: 'Get ready for the final', desc: 'What is on it, and a plan for the days left', meta: `<span class="card-meta countdown" data-date="${course.final || ''}"></span>`, cls: 'card-banner' })}
+${exists(path.join(CONTENT, 'cheatsheet.md')) ? card({ url: '/cheatsheet/', tag: '▤', title: 'Cheat sheet', desc: 'Your two double-sided sheets, ready to print', cls: 'card-banner' }) : ''}
 ${card({ url: '/exams/', tag: '✎', title: 'Exams', desc: `${practiceExams.length} full practice exams and an exam for every chapter`, cls: 'card-banner' })}
 ${card({ url: '/practice/', tag: '⟳', title: 'Random drill', desc: 'Mixed questions from the chapters you pick', cls: 'card-banner' })}
 </div>
@@ -425,7 +426,8 @@ ${px.length ? `<h2 class="home-h2" id="practice-exams">Practice midterms and fin
     .map((c) => `<section class="formula-sec" id="ch-${c.slug}"><h2>${c.num}. ${esc(c.title)}</h2><div class="prose">${renderMarkdown(c.formulas, `${c.slug}/formulas.md`)}</div></section>`)
     .join('');
   const body = `<article class="formulas">
-${pageHead({ eyebrow: 'Reference', title: 'Formula sheet', lede: 'Every formula in the course, by chapter. Print it as a starting point for your own two sheets.' })}
+${pageHead({ eyebrow: 'Reference', title: 'Formula sheet', lede: 'Every formula in the course, by chapter. This is the long reference.' })}
+<p class="extras">Want the short version for the exam room? <a href="/cheatsheet/">The cheat sheet</a> fits it on two double-sided sheets.</p>
 <ol class="toc">${allChapters.filter((c) => c.formulas).map((c) => `<li><a href="#ch-${c.slug}"><span class="toc-n">${String(c.num).padStart(2, '0')}</span>${esc(c.short)}</a></li>`).join('')}</ol>
 <div class="prose">${intro}</div>${secs}</article>`;
   write('formulas/index.html', layout({ title: 'Formula sheet', body, kind: 'formulas' }));
