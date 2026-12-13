@@ -461,3 +461,57 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
   .formula-sec h2 { font-size: 13pt; margin: 10pt 0 4pt; padding-top: 4pt; }
   .callout { break-inside: avoid; }
 }
+
+/* ---------- Cheat sheet (/cheatsheet/) ---------- */
+.cheat-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.4rem 0 0.8rem; }
+.cheat-note { font: 0.9rem/1.5 var(--sans); color: var(--faded); margin: 0 0 1rem; max-width: 62ch; }
+.sheet { margin-top: 2.6rem; }
+.sheet-head { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--ink); font: 0.74rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.sheet-cols { columns: 2 320px; column-gap: 2rem; margin-top: 1rem; font: 0.86rem/1.45 var(--sans); }
+.cs-box { break-inside: avoid; margin: 0 0 1.3rem; overflow-x: auto; }
+.cs-box h3 { margin: 0 0 0.35rem; padding: 2px 6px; background: var(--navy); color: #fff; font: 600 0.8rem/1.4 var(--sans); letter-spacing: 0.03em; text-transform: uppercase; }
+.cs-box h3 .katex { color: #fff; }
+.cs-box h4 { margin: 0.5rem 0 0.1rem; font: 600 0.84rem var(--sans); color: var(--navy); }
+.cs-box p { margin: 0.25rem 0; }
+.cs-box ul, .cs-box ol { margin: 0.2rem 0; padding: 0; list-style: none; }
+.cs-box ol { counter-reset: cs; }
+.cs-box ol > li { counter-increment: cs; padding-left: 1.3em; position: relative; }
+.cs-box ol > li::before { content: counter(cs) '.'; position: absolute; left: 0; font-weight: 600; color: var(--navy); }
+.cs-box li { margin: 0.22rem 0; }
+.cs-box li + li { border-top: 1px dotted var(--line-2); padding-top: 0.22rem; }
+.cs-box strong { font-weight: 600; color: var(--navy-dark); }
+.cs-box em { font-style: normal; color: var(--brick); }
+.cs-box .katex { font-size: 1.04em; }
+.cs-box .katex-display { margin: 0.25rem 0; text-align: left; }
+.cs-box .katex-display > .katex { text-align: left; }
+.cs-box table { border-collapse: collapse; margin: 0.3rem 0; font-size: 0.94em; width: 100%; }
+.cs-box th, .cs-box td { border: 1px solid var(--line); padding: 1px 5px; text-align: left; vertical-align: top; }
+.cs-box th { background: var(--paper-2); font-weight: 600; }
+.cs-box svg { display: block; max-width: 100%; height: auto; margin: 0.3rem 0; }
+.cs-box code { font: 0.92em var(--mono); }
+
+@media print {
+  .kind-cheat .hero, .kind-cheat .cheat-actions, .kind-cheat .cheat-note, .kind-cheat .skip { display: none !important; }
+  .kind-cheat, .kind-cheat body { background: #fff !important; }
+  .kind-cheat { font-size: 7.3pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kind-cheat .container { max-width: none; padding: 0; margin: 0; }
+  .kind-cheat .sheet { margin: 0; height: 10.38in; overflow: hidden; break-after: page; break-inside: avoid; }
+  .kind-cheat .sheet:last-child { break-after: auto; }
+  .kind-cheat .sheet-head { height: 0.14in; padding: 0; border-bottom: 0.8pt solid #000; font-size: 5.6pt; color: #000; }
+  .kind-cheat .sheet-cols { columns: 3; column-gap: 0.13in; column-rule: 0.4pt solid #999; column-fill: auto; height: 10.19in; margin-top: 0.04in; font: 7.3pt/1.17 var(--sans); color: #000; overflow: hidden; }
+  .kind-cheat .cs-box { break-inside: auto; margin: 0 0 3.2pt; overflow: visible; }
+  .kind-cheat .cs-box h3 { margin: 0 0 1pt; padding: 0.6pt 3pt; font-size: 6.9pt; line-height: 1.2; break-after: avoid; }
+  .kind-cheat .cs-box h4 { margin: 1.5pt 0 0; font-size: 7.1pt; break-after: avoid; }
+  .kind-cheat .cs-box p { margin: 0.8pt 0; }
+  .kind-cheat .cs-box ul, .kind-cheat .cs-box ol { margin: 0; }
+  .kind-cheat .cs-box li { margin: 0; padding-top: 0.7pt; padding-bottom: 0.5pt; break-inside: avoid; }
+  .kind-cheat .cs-box li + li { border-top: 0.3pt dotted #aaa; }
+  .kind-cheat .cs-box strong { color: #0f2f52; }
+  .kind-cheat .cs-box em { color: #a01f14; }
+  .kind-cheat .cs-box .katex { font-size: 1em; }
+  .kind-cheat .cs-box .katex-display { margin: 0.6pt 0; }
+  .kind-cheat .cs-box table { margin: 1pt 0; font-size: 6.7pt; break-inside: avoid; }
+  .kind-cheat .cs-box th, .kind-cheat .cs-box td { border: 0.3pt solid #888; padding: 0.2pt 2pt; }
+  .kind-cheat .cs-box th { background: #e6e6e6; }
+  .kind-cheat .cs-box svg { margin: 1pt 0; break-inside: avoid; }
+}

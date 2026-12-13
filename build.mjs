@@ -327,6 +327,39 @@ ${pageHead({ eyebrow: esc(data.eyebrow || ''), title: styledTitle(esc(data.title
   write('final/index.html', layout({ title: 'The final', body }));
 }
 
+// Cheat sheet: the two double-sided sheets allowed in the final.
+//  content/cheatsheet.md: "# Page title" starts a printed page, "## Box title" starts a box on it.
+if (exists(path.join(CONTENT, 'cheatsheet.md'))) {
+  const { data, content } = parseMd(path.join(CONTENT, 'cheatsheet.md'));
+  const pages = content.split(/^# +/m).slice(1).map((chunk) => {
+    const nl = chunk.indexOf('\n');
+    const boxes = chunk.slice(nl + 1).split(/^## +/m).slice(1).map((b) => {
+      const i = b.indexOf('\n');
+      let title = b.slice(0, i).trim();
+      const wide = /\{wide\}$/.test(title);
+      title = title.replace(/\s*\{wide\}$/, '');
+      return { title, wide, html: renderMarkdown(b.slice(i + 1), `cheatsheet.md/${title}`) };
+    });
+    return { title: chunk.slice(0, nl).trim(), boxes };
+  });
+  const pdf = exists(path.join(ASSETS, 'cheatsheet.pdf'));
+  const sheets = pages
+    .map((pg, i) => `<section class="sheet" id="page-${i + 1}">
+<header class="sheet-head"><span>15.401 · ${esc(pg.title)}</span><span>Page ${i + 1} of ${pages.length}</span></header>
+<div class="sheet-cols">${pg.boxes.map((b) => `<section class="cs-box${b.wide ? ' cs-wide' : ''}"><h3>${renderInline(b.title, 'cheatsheet.md')}</h3>${b.html}</section>`).join('\n')}</div>
+</section>`)
+    .join('\n');
+  const body = `<article class="cheat">
+${pageHead({ eyebrow: esc(data.eyebrow || 'For the final'), title: styledTitle(esc(data.title || 'Cheat sheet')), lede: esc(data.lede || '') })}
+<p class="cheat-actions">${pdf ? `<a class="btn btn-primary" href="/assets/cheatsheet.pdf?v=${SITE.v}">Download the PDF (${pages.length} pages)</a>` : ''}<button class="btn" type="button" onclick="window.print()">Print this page</button></p>
+${data.note ? `<p class="cheat-note">${renderInline(data.note, 'cheatsheet.md')}</p>` : ''}
+<ol class="toc">${pages.map((pg, i) => `<li><a href="#page-${i + 1}"><span class="toc-n">${i + 1}</span>${esc(pg.title)}</a></li>`).join('')}</ol>
+${sheets}
+</article>
+<style>@page { size: letter; margin: 0.31in 0.33in; }</style>`;
+  write('cheatsheet/index.html', layout({ title: 'Cheat sheet', body, kind: 'cheat', description: 'Everything for the 15.401 final on two double-sided sheets.' }));
+}
+
 // Syllabus coverage map
 {
   const findTarget = (ref) => {
