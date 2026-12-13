@@ -357,7 +357,7 @@ ${data.note ? `<p class="cheat-note">${renderInline(data.note, 'cheatsheet.md')}
 <ol class="toc">${pages.map((pg, i) => `<li><a href="#page-${i + 1}"><span class="toc-n">${i + 1}</span>${esc(pg.title)}</a></li>`).join('')}</ol>
 ${sheets}
 </article>
-<style>@page { size: letter; margin: 0.31in 0.33in; }</style>`;
+<style>@page { size: A4; margin: 8mm 8.5mm; }</style>`;
   write('cheatsheet/index.html', layout({ title: 'Cheat sheet', body, kind: 'cheat', description: 'Everything for the 15.401 final on two double-sided sheets.' }));
 }
 

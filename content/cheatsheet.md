@@ -2,7 +2,7 @@
 title: "Cheat sheet: everything on two sheets"
 eyebrow: "For the final"
 lede: "The final allows two sheets of paper with writing on both sides. These are those four pages: the formulas, the step-by-step recipes for the question types that keep coming back, and the traps."
-note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works with “fit to page”). Red text marks a common mistake. Lines that start with “Check” use numbers from past exams so you can test that you are using a formula the right way. Check with your instructor whether a printed sheet is allowed or whether it must be handwritten."
+note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a common mistake. Lines that start with “Check” use numbers from past exams so you can test that you are using a formula the right way. Check with your instructor whether a printed sheet is allowed or whether it must be handwritten."
 ---
 
 # First half: time value, projects, stocks, bonds, startups
@@ -34,7 +34,7 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 2. Real value of the target: \({\text{Target}/(1+i)^T}\).
 3. Same real value at inflation \(i'\) instead of \({i\text{:}}\) multiply the target and \(A_1\) by \(\Big(\dfrac{1+i'}{1+i}\Big)^T\). *Only if \(r\) and \(g\) are fixed in nominal terms. If growth is real: \({1+g=(1+g_{real})(1+i')}\), then redo step 1.*
 
-- Check: target 3M, \(T=40\), \(r=8\%\), \(g=3\%\) → \(A_1=8{,}124.58\). Inflation 2% → real value 1.359M. Inflation 3% instead → \({A_1\times1.4773=12{,}002.8}\).
+> **Check:** target 3M, \(T=40\), \(r=8\%\), \(g=3\%\) → \(A_1=8{,}124.58\). Inflation 2% → real value 1.359M. Inflation 3% instead → \({A_1\times1.4773=12{,}002.8}\).
 
 ## Free cash flow and project NPV
 
@@ -57,14 +57,16 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 - Add the lines in each year: that is \(FCF_t\). \({NPV=\sum_t FCF_t/(1+r)^t}\). Accept if \(NPV>0\). Choosing one of several: highest NPV. If the project runs forever, WC never comes back.
 - **IRR** = the rate that makes NPV zero. *Do not rank projects by IRR: it ignores size and timing.* Cash in first and payments later (a loan): a low IRR is good. Cash flows that sum to zero → IRR = 0.
 - **From firm to share:** equity = firm value \(V\) + cash − debt. Price = equity / number of shares.
-- Check: sales 2.0M growing 10%, costs 40% + 5% of next year's sales, WC 10% of sales, Dep 50k, CapEx 150k, \(\tau=30\%\). \({EBITDA=2.2\text{M}\times0.55=1.21\text{M}}\). \({FCF=0.7(1.21\text{M})+0.3(50\text{k})}\) \({-150\text{k}-0.1(0.2\text{M})=692\text{k}}\)
+
+> **Check:** sales 2.0M growing 10%, costs 40% + 5% of next year's sales, WC 10% of sales, Dep 50k, CapEx 150k, \(\tau=30\%\). \({EBITDA=2.2\text{M}\times0.55=1.21\text{M}}\). \({FCF=0.7(1.21\text{M})+0.3(50\text{k})}\) \({-150\text{k}-0.1(0.2\text{M})=692\text{k}}\)
 
 ## Stocks: price from dividends
 
 - **Gordon growth** \(P_0=\dfrac{Div_1}{r-g}\), with \({Div_1=Div_0(1+g)}\). *“Just paid” means \(Div_0\).*
 - **Growth from reinvestment.** \(b\) = share of earnings kept, \(BV_0\) = book value per share. \({EPS_1=ROE\times BV_0}\), \({Div_1=(1-b)\,EPS_1}\), \({g=b\times ROE}\).
 - Keeping more earnings raises the price only if \(ROE>r\). If \(ROE=r\): \({P_0=BV_0=EPS_1/r}\) whatever \(b\) is.
-- Check: \(EPS_1=5\), \(b=0.4\), \(ROE=15\%\), \(r=13\%\) → \(g=6\%\), \(Div_1=3\), \(P_0=42.86\).
+
+> **Check:** \(EPS_1=5\), \(b=0.4\), \(ROE=15\%\), \(r=13\%\) → \(g=6\%\), \(Div_1=3\), \(P_0=42.86\).
 
 ## Bonds: spot rates and arbitrage
 
@@ -81,7 +83,7 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 3. Cost of the copy \(=\sum n_i P_i\). This is the fair price.
 4. Market price above cost: sell the target, buy the copy. Below: the reverse. Profit today = the gap. All later cash flows cancel.
 
-- Check: 1y zero costs 95.238; 2y bond B (4% coupon) costs 99.045. \(r_1=5\%\), \(r_2=4.5\%\). Copy of a 2y zero: buy \(\tfrac{100}{104}\) of B, short 0.03846 of the 1y zero. Cost 91.57. Quoted at 92 → sell it, buy the copy, keep 0.43.
+> **Check:** 1y zero costs 95.238; 2y bond B (4% coupon) costs 99.045. \(r_1=5\%\), \(r_2=4.5\%\). Copy of a 2y zero: buy \(\tfrac{100}{104}\) of B, short 0.03846 of the 1y zero. Cost 91.57. Quoted at 92 → sell it, buy the copy, keep 0.43.
 
 ## Duration and interest-rate risk
 
@@ -90,7 +92,8 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 - **Price change** \(\dfrac{\Delta P}{P}\approx-\dfrac{Dur}{1+y}\,\Delta y\). \({Dur/(1+y)}\) is the modified duration. *Use \(\Delta y\) as a decimal. Good for small changes only.*
 - **Immunize** (protect against rate moves): match \({Dur_A\,V_A=Dur_L\,V_L}\) (A = assets, L = liabilities).
 - Assets shorter than liabilities (pension fund in T-bills): you lose when rates **fall**. Assets longer (bank with long loans): you lose when rates **rise**.
-- Check: 2y bond, 5% coupon, face 1,000, \(y=4\%\): \(P=1{,}018.86\), \(Dur=1.95\), modified 1.88. Rates +2% → price about −3.76%.
+
+> **Check:** 2y bond, 5% coupon, face 1,000, \(y=4\%\): \(P=1{,}018.86\), \(Dur=1.95\), modified 1.88. Rates +2% → price about −3.76%.
 
 ## Startups: pre/post-money and dilution
 
@@ -168,7 +171,8 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 6. Explain: the value changes by the change in the PV of the tax shield. With no taxes it would not change.
 
 - *Get the new \(r_E\) from \(\beta_A\) and the CAPM. Do not average \(r_D\) and \(r_E\) to find \(r_A\): exam numbers may not agree.*
-- Check: \(\beta_E=1.8\), \(D/E=1\), \(r_f=4\%\), \(E[r_M]=9\%\), \(r_D=5\%\), \(\tau=30\%\), \(FCF_0=100\), \(g=2\%\). \({r_E=13\%}\), \({WACC=8.25\%}\), \({V=1{,}632}\). Pay off all debt: \(\beta_A=0.9\), \({r_E=8.5\%=WACC}\), \(V=1{,}569\). Value falls 63: the tax shield is gone.
+
+> **Check:** \(\beta_E=1.8\), \(D/E=1\), \(r_f=4\%\), \(E[r_M]=9\%\), \(r_D=5\%\), \(\tau=30\%\), \(FCF_0=100\), \(g=2\%\). \({r_E=13\%}\), \({WACC=8.25\%}\), \({V=1{,}632}\). Pay off all debt: \(\beta_A=0.9\), \({r_E=8.5\%=WACC}\), \(V=1{,}569\). Value falls 63: the tax shield is gone.
 
 ## Recipe: discount rate from comparable firms
 
@@ -178,8 +182,9 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 4. Project financed with equity only: \({r=r_f+\beta_A(E[r_M]-r_f)}\). With debt: add leverage at **your** \(D/E\) → \(r_E\) → WACC.
 5. Discount the project's FCF and terminal value at that rate.
 
-- Check: \(r_f=3\%\), premium 8%. Firm A: 19%, \(D/V=0.5\) → \(\beta_E=2\), \(\beta_A=1\). Firm B: 12.6%, \(D/V=0.25\) → \(\beta_E=1.2\), \(\beta_A=0.9\). Average 0.95 → \(r=10.6\%\).
-- Check (project): CapEx 5, Dep 2.5 in years 1–2, ΔWC 0.3 in years 0–2, EBITDA 0.9 from year 3 growing 1.5%, \(\tau=35\%\). FCF: −5.3, 0.575, 0.575, then \({TV_2=0.585/(r-0.015)}\). NPV −1.09 at 15%, +0.95 at 10.6%.
+> **Check:** \(r_f=3\%\), premium 8%. Firm A: 19%, \(D/V=0.5\) → \(\beta_E=2\), \(\beta_A=1\). Firm B: 12.6%, \(D/V=0.25\) → \(\beta_E=1.2\), \(\beta_A=0.9\). Average 0.95 → \(r=10.6\%\).
+
+> **Check (project):** CapEx 5, Dep 2.5 in years 1–2, ΔWC 0.3 in years 0–2, EBITDA 0.9 from year 3 growing 1.5%, \(\tau=35\%\). FCF: −5.3, 0.575, 0.575, then \({TV_2=0.585/(r-0.015)}\). NPV −1.09 at 15%, +0.95 at 10.6%.
 
 ## Portfolios of risky assets
 
@@ -225,7 +230,7 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 3. Lower risk at the same target (or a higher Sharpe ratio) = better.
 4. “Find the best mix”: choose \(w_1\) to maximize \(\dfrac{E[r_P]-r_f}{\sigma_P}\). Write this even if you cannot solve it. Equal expected returns → minimize \(\sigma_P^2\).
 
-- Check: \(r_f=5\%\); S&P 10%, \(\sigma=20\%\); EM 10%, \(\sigma=80\%\), \(\rho=0\). Target 7.5% with S&P only: \({w=0.5}\), risk 10%. With a 90/10 mix: \(\sigma_P=19.70\%\), risk 9.85%. Better. Best mix (equal returns → lowest-risk formula): \({0.8^2/(0.8^2+0.2^2)=94.1\%}\) S&P.
+> **Check:** \(r_f=5\%\); S&P 10%, \(\sigma=20\%\); EM 10%, \(\sigma=80\%\), \(\rho=0\). Target 7.5% with S&P only: \({w=0.5}\), risk 10%. With a 90/10 mix: \(\sigma_P=19.70\%\), risk 9.85%. Better. Best mix (equal returns → lowest-risk formula): \({0.8^2/(0.8^2+0.2^2)=94.1\%}\) S&P.
 
 ## CAPM
 
@@ -256,7 +261,7 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 3. \({r_f=E[r_1]-\beta_1\times\text{premium}}\). \({E[r_M]=r_f+\text{premium}}\). Check with stock 2.
 4. If \(r_f\) is given: \(E[r_M]=r_f+\dfrac{E[r_1]-r_f}{\beta_1}\).
 
-- Check: stock 1: 6.6%, \(\sigma=12\%\), \(\rho=0.6\). Stock 2: 5.4%, \(\sigma=24\%\), \(\rho=0.2\). \(\sigma_M=16\%\). \(\beta_1=0.45\), \(\beta_2=0.30\). Premium 8%, \(r_f=3\%\), \(E[r_M]=11\%\).
+> **Check:** stock 1: 6.6%, \(\sigma=12\%\), \(\rho=0.6\). Stock 2: 5.4%, \(\sigma=24\%\), \(\rho=0.2\). \(\sigma_M=16\%\). \(\beta_1=0.45\), \(\beta_2=0.30\). Premium 8%, \(r_f=3\%\), \(E[r_M]=11\%\).
 
 ## Alpha and the two kinds of risk
 
@@ -264,7 +269,9 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 - **Regression** \({r_i-r_f=\alpha_i+\beta_i\,(r_M-r_f)+\varepsilon_i}\). Slope = beta, intercept = alpha.
 - **Total risk** \({\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_\varepsilon^2}\): market (systematic) part + firm-specific (idiosyncratic) part. So \({\sigma_\varepsilon=\sqrt{\sigma_i^2-\beta_i^2\sigma_M^2}}\). *Subtract variances, not \(\sigma\)'s.*
 - \({R^2=\beta_i^2\sigma_M^2/\sigma_i^2=\rho_{iM}^2}\) = the share of the variance that is market risk.
-- Check: \(\beta=0.6\), \(\sigma_i=33\%\), \(\sigma_M=30\%\) → \({\sigma_\varepsilon=\sqrt{0.1089-0.0324}=27.66\%}\).
+
+> **Check:** \(\beta=0.6\), \(\sigma_i=33\%\), \(\sigma_M=30\%\) → \({\sigma_\varepsilon=\sqrt{0.1089-0.0324}=27.66\%}\).
+
 - In the data the line is flatter than the CAPM says, and small and “value” firms earn more than their betas explain.
 
 ## Is this table consistent with the CAPM?
@@ -288,7 +295,9 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 | **Total** | **0** | \(F-S_0(1+r_f)^T>0\) |
 
 - If \(F\) is too low: reverse every line (buy forward, sell the asset short, lend).
-- Check: gold 2,000, \(r_f=5\%\), one year → \({F=2{,}100}\), even if analysts expect 2,200.
+
+> **Check:** gold 2,000, \(r_f=5\%\), one year → \({F=2{,}100}\), even if analysts expect 2,200.
+
 - **Futures** = forwards traded on an exchange: standard contracts, settled daily, with a clearing house, so almost no default risk. Same pricing.
 
 ## Why firms hedge
@@ -366,7 +375,7 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 <text x="232" y="71" text-anchor="end">price at T →</text>
 </svg></figure>
 
-- Check (picture): gas price now 3.00. A producer sells a call \(K=3\) for 0.75 and buys a call \(K=3.5\) for 0.50, net +0.25. Below 3: \(S_T+0.25\). Between: 3.25. Above 3.5: \(S_T-0.25\). Low prices gain only 0.25 and the upside is given away. Not a hedge. Real hedges: sell futures, buy puts, a collar.
+> **Check (picture):** gas price now 3.00. A producer sells a call \(K=3\) for 0.75 and buys a call \(K=3.5\) for 0.50, net +0.25. Below 3: \(S_T+0.25\). Between: 3.25. Above 3.5: \(S_T-0.25\). Low prices gain only 0.25 and the upside is given away. Not a hedge. Real hedges: sell futures, buy puts, a collar.
 
 ## Put–call parity
 
@@ -393,7 +402,7 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 <text x="4" y="70">3. solve a, b</text>
 </svg></figure>
 
-- Check (picture): call, \(K=50\), \(r_f=4\%\) per step. Up node: \(a=1\), \(b=-48.08\). Start: \(a=0.596\), \(b=-22.93\).
+> **Check (picture):** call, \(K=50\), \(r_f=4\%\) per step. Up node: \(a=1\), \(b=-48.08\). Start: \(a=0.596\), \(b=-22.93\).
 
 **Recipe: two periods**
 
@@ -415,7 +424,8 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 - An Asian option can pay more on one path and less on another, so that test fails. It is usually cheaper, because an average moves less than the price. Price both to be sure.
 - An American call on a stock without dividends is never exercised early. An American put: at each node take the larger of the tree value and \(K-S\).
 - Check (tree above, average of \(t=1\) and \(t=2\)): averages 66, 55, 45, 36 → payoffs 16, 5, 0, 0. \(C_u=10.77\), \(C_d=0\), \(C_0=6.21\), below the normal call's 6.88.
-- Check (knock-out below 90): \(S_0=100\), up 30%, down 15%, \(r_f=5\%\), \(K=100\). Payoffs 69, 10.5, 0, 0 (down first → dead). \(C_u=34.76\), \(C_d=0\), \(C_0=14.71\). Normal call 17.07, so the knock-in is worth 2.35.
+
+> **Check (knock-out below 90):** \(S_0=100\), up 30%, down 15%, \(r_f=5\%\), \(K=100\). Payoffs 69, 10.5, 0, 0 (down first → dead). \(C_u=34.76\), \(C_d=0\), \(C_0=14.71\). Normal call 17.07, so the knock-in is worth 2.35.
 
 ## What moves an option's value
 

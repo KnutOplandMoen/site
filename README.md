@@ -48,9 +48,9 @@ Import this repository in Vercel. `vercel.json` already sets the build command (
 - A line starting `# ` begins a printed page and `## ` begins a box. Text in `*single asterisks*` prints red (a trap).
 - A formula written `\({ ... }\)` (braces just inside) never breaks across lines. Do not use `\[ \]` here.
 - Figures are small inline SVGs inside `<figure class="csf">`, 240 units wide, with plain-text labels.
-- On screen the page flows in one or two columns. In print each page is a fixed Letter sheet with three columns
+- On screen the page flows in one or two columns. In print each page is a fixed A4 sheet with three columns
   (rules at the end of `assets/style.css`). Content that does not fit a sheet is cut off, so check the fit after
   every edit.
 - `assets/cheatsheet.pdf` is made from the print view with headless Chrome and committed. After editing the
-  content, regenerate it (print `/cheatsheet/` to PDF at 100% on Letter with background graphics on, and confirm
+  content, regenerate it (print `/cheatsheet/` to PDF at 100% on A4 with background graphics on, and confirm
   it is exactly 4 pages) and replace the file.
