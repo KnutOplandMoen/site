@@ -346,7 +346,7 @@ if (exists(path.join(CONTENT, 'cheatsheet.md'))) {
   const pdf = exists(path.join(ASSETS, 'cheatsheet.pdf'));
   const sheets = pages
     .map((pg, i) => `<section class="sheet" id="page-${i + 1}">
-<header class="sheet-head"><span>15.401 · ${esc(pg.title)}</span><span>Page ${i + 1} of ${pages.length}</span></header>
+<p class="sheet-tab">Page ${i + 1} of ${pages.length} <span>· sheet ${Math.floor(i / 2) + 1}, ${i % 2 ? 'back' : 'front'}</span></p>
 <div class="sheet-cols">${pg.boxes.map((b) => `<section class="cs-box${b.wide ? ' cs-wide' : ''}"><h3>${renderInline(b.title, 'cheatsheet.md')}</h3>${b.html}</section>`).join('\n')}</div>
 </section>`)
     .join('\n');

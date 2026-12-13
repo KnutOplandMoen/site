@@ -7,22 +7,6 @@ note: "Print the PDF double-sided at 100% scale on Letter paper (A4 also works w
 
 # First half: time value, projects, stocks, bonds, startups
 
-## Which box answers it?
-
-- True/false (question 1) → **p3 True or false**
-- Savings goal → **p1 Saving for a target**
-- Project NPV → **p1 Free cash flow**
-- Project discount rate → **p2 Comparable firms**
-- Spot rates, copy a bond → **p1 Bonds**
-- Pension fund, rate risk → **p1 Duration**
-- Debt changes → **p2 The firm changes its debt**
-- Two funds + T-bills → **p3 Second fund**
-- Find \(r_f\), \(E[r_M]\) → **p3 Two stocks**
-- Forward price → **p3 Forwards**
-- Hedge chart → **p4 Is this a hedge?**
-- Option on a tree → **p4 Tree**
-- Barrier, Asian option → **p4 Unusual payoffs**
-
 ## Time value of money
 
 - **Timing rule.** Every annuity or perpetuity formula gives the value **one period before the first payment**. First payment at \(k+1\): the formula gives \(V_k\), then \({PV_0=V_k/(1+r)^k}\). Payments at dates 3 to 7: \({7-3+1=5}\) of them.
