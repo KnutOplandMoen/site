@@ -357,6 +357,7 @@ ${data.note ? `<p class="cheat-note">${renderInline(data.note, 'cheatsheet.md')}
 <ol class="toc">${pages.map((pg, i) => `<li><a href="#page-${i + 1}"><span class="toc-n">${i + 1}</span>${esc(pg.title)}</a></li>`).join('')}</ol>
 ${sheets}
 </article>
+<script>(function(){var a=document.querySelector('article.cheat');function f(){var cw=a.clientWidth,w=Math.min(document.documentElement.clientWidth-40,1240);a.style.setProperty('--cw',cw+'px');a.style.setProperty('--z',(w/793.7).toFixed(4));}f();addEventListener('resize',f);})();</script>
 <style>@page { size: A4; margin: 8mm 8.5mm; }</style>`;
   write('cheatsheet/index.html', layout({ title: 'Cheat sheet', body, kind: 'cheat', description: 'Everything for the 15.401 final on two double-sided sheets.' }));
 }

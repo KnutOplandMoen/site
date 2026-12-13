@@ -508,14 +508,8 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
 .csf .nvl { stroke: var(--navy); stroke-width: 1.5; fill: none; }
 .csf .rd { stroke: var(--brick); stroke-width: 1.3; fill: none; }
 
-@media print {
-  .kind-cheat .hero, .kind-cheat .cheat-actions, .kind-cheat .cheat-note, .kind-cheat .skip { display: none !important; }
-  .kind-cheat, .kind-cheat body { background: #fff !important; }
-  .kind-cheat { font-size: 7pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .kind-cheat .container { max-width: none; padding: 0; margin: 0; }
-  .kind-cheat .sheet { margin: 0; padding: 0; border: 0; box-shadow: none; height: 280.5mm; overflow: hidden; break-after: page; break-inside: avoid; }
-  .kind-cheat .sheet:last-child { break-after: auto; }
-  .kind-cheat .sheet-tab { display: none; }
+/* The paper layout (three columns, fixed A4 page) is used in print and on wide screens. */
+@media print, screen and (min-width: 900px) {
   .kind-cheat .sheet-cols { columns: 3; column-gap: 0.13in; column-rule: 0.4pt solid #999; column-fill: auto; height: 280.5mm; margin-top: 0; font: 7pt/1.16 var(--sans); color: #000; overflow: hidden; }
   .kind-cheat .cs-box { break-inside: auto; margin: 0 0 3.2pt; overflow: visible; }
   .kind-cheat .cs-box h3 { margin: 0 0 1pt; padding: 0.5pt 3pt; font-size: 6.6pt; line-height: 1.2; break-after: avoid; }
@@ -535,4 +529,18 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
   .kind-cheat .cs-box ol { break-inside: avoid; }
   .kind-cheat .cs-box blockquote { margin: 1pt 0; padding: 0.6pt 2.5pt; background: #eeece6; border-left: 1.2pt solid #0f2f52; break-inside: avoid; }
   .kind-cheat .cs-box .table-wrap { margin: 1.2pt 0; overflow: visible; }
+}
+@media screen and (min-width: 900px) {
+  /* Laid out at true A4 size, exactly as printed, then scaled up to the window (script in the page sets --z and --cw). */
+  .kind-cheat .sheet { box-sizing: border-box; width: 210mm; height: 297mm; padding: 8mm 8.5mm; transform: scale(var(--z, 1)); transform-origin: 0 0; margin: 4rem 0 calc(297mm * (var(--z, 1) - 1)) calc((var(--cw, 210mm) - 210mm * var(--z, 1)) / 2); }
+  .kind-cheat .sheet-tab { font-size: 6pt; margin-bottom: 2mm; }
+}
+@media print {
+  .kind-cheat .hero, .kind-cheat .cheat-actions, .kind-cheat .cheat-note, .kind-cheat .skip { display: none !important; }
+  .kind-cheat, .kind-cheat body { background: #fff !important; }
+  .kind-cheat { font-size: 7pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .kind-cheat .container { max-width: none; padding: 0; margin: 0; }
+  .kind-cheat .sheet { margin: 0; padding: 0; border: 0; box-shadow: none; width: 193mm; height: 280.5mm; overflow: hidden; break-after: page; break-inside: avoid; }
+  .kind-cheat .sheet:last-child { break-after: auto; }
+  .kind-cheat .sheet-tab { display: none; }
 }
