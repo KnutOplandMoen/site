@@ -528,6 +528,6 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
   .kind-cheat .cs-box th, .kind-cheat .cs-box td, .kind-cheat .cs-box th:first-child, .kind-cheat .cs-box td:first-child { border: 0.3pt solid #888; padding: 0.2pt 2pt; line-height: 1.15; }
   .kind-cheat .cs-box th { background: #e6e6e6; }
   .kind-cheat .csf { margin: 1.5pt 0; break-inside: avoid; }
-  .kind-cheat .cs-box:has(> ol) { break-inside: avoid; }
+  .kind-cheat .cs-box ol { break-inside: avoid; }
   .kind-cheat .cs-box .table-wrap { margin: 1.2pt 0; overflow: visible; }
 }
