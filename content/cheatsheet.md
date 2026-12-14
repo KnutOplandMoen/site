@@ -87,7 +87,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 - **Project that runs forever, short tax life:** value the pieces apart. \({NPV=-CapEx-WC_0+(1-\tau)EBITDA/r}\) \({+\,\tau\,Dep\cdot\tfrac1r\big[1-(1+r)^{-n}\big]}\), \(n\) = years of depreciation. WC never comes back.
 
-> **Example: data center (M25).** CapEx 100 depreciated over 3 years (Dep 33.3); WC 1 at 0; EBITDA \(20-1-3-1=15\) forever (revenue less labor, energy, other); \(\tau=14\%\), \(r=10\%\) → \({-101+0.86(15)/0.1=-101+129}\); shield \(0.14(33.3)=4.67\) a year for 3 years × 2.487 (3-year annuity factor at 10%) \(=11.61\) → **NPV = +39.61**.
+> **Example: data center (M25).** CapEx 100 depreciated over 3 years (Dep 33.3); WC 1 at 0; EBITDA \(20-1-3-1=15\) forever (revenue less labor, energy, other); \(\tau=14\%\), \(r=10\%\) → \({-101+0.86(15)/0.1=-101+129}\); shield \(0.14\,Dep=4.67\) a year for 3 years × 2.487 (3-year annuity factor at 10%) \(=11.61\) → **NPV = +39.61**.
 
 ## IRR, payback and PI
 
@@ -169,7 +169,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 - Quoted **below** 91.57 (say 91): buy the zero, sell 0.9615 of B, buy 0.03846 of the 1-year zero → \(-91+95.236-3.663=+0.57\) today.
 
-> **Example: copy with zeros (M26).** Buy \(CF_t/\text{face}\) of each \(t\)-year zero. Zeros (face 100) cost 99, 90.7, 88.9 for 1, 2, 3 years. Bond D: face 2,000, coupon 10% → pays 200, 200, 2,200 → buy 2, 2 and 22 zeros → **price \({2(99)+2(90.7)+22(88.9)=2{,}335.2}\)**. Spot rates 1.0%, 5.0%, 4.0%; the YTM solves \({2{,}335.2=\tfrac{200}{1+y}+\tfrac{200}{(1+y)^2}+\tfrac{2{,}200}{(1+y)^3}}\) → \(y=3.96\%\), near the 3-year rate, where most of the cash is.
+> **Example: copy with zeros (M26 practice).** Buy \(CF_t/\text{face}\) of each \(t\)-year zero. Zeros (face 100) cost 99, 90.7, 88.9 for 1, 2, 3 years. Bond D: face 2,000, coupon 10% → pays 200, 200, 2,200 → buy 2, 2 and 22 zeros → **price \({2(99)+2(90.7)+22(88.9)=2{,}335.2}\)**. Spot rates 1.0%, 5.0%, 4.0%; the YTM solves \({2{,}335.2=\tfrac{200}{1+y}+\tfrac{200}{(1+y)^2}+\tfrac{2{,}200}{(1+y)^3}}\) → \(y=3.96\%\), near the 3-year rate, where most of the cash is.
 
 # First half end and capital structure: duration, startups, MM, WACC
 
@@ -244,7 +244,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 > **Example: tax shield (Flower Farm).** Cost 200, FCF 17.775 a year forever, \(D/V=60\%\), \(r_D=7.75\%\), \(r_E=12\%\), \(\tau=21\%\) → \({WACC=0.6(7.75\%)(0.79)+0.4(12\%)=8.47\%}\), \(V_L=209.77\), NPV +9.77. At \({r_A=0.6(7.75\%)+0.4(12\%)=9.45\%}\): \(V_U=188.10\), NPV −11.90. Check: \({D=0.6(209.77)=125.86}\), shield \({0.21(7.75\%)(125.86)=2.0484}\) a year, \({2.0484/0.0945=21.68=V_L-V_U}\). **Debt makes this project worth doing.**
 
-- **Trade-off:** add debt until the extra tax saving equals the extra expected distress cost (lost customers, forced asset sales, legal fees). Firms with stable cash flows and physical assets can carry more debt. Direct distress costs (fees) are about 3–10% of asset value; indirect ones (lost customers, fire sales) are larger.
+- **Trade-off:** add debt until the extra tax saving equals the extra expected distress cost (lost customers, forced asset sales, legal fees). Firms with stable cash flows and physical assets can carry more debt. Direct distress costs (fees) are about 3–10% of asset value; indirect ones (lost sales, fire sales) are likely big.
 
 <figure class="csf"><svg viewBox="0 0 240 68" role="img" aria-label="Firm value against debt ratio: flat without taxes, rising with the tax shield, hump-shaped once distress costs are included">
 <path class="ax" d="M22 6 V58 H232"/>
@@ -327,7 +327,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 - Why remove leverage first: comparables' equity betas differ partly because of their debt. \(\beta_A\) is the risk of the business alone, which your project shares.
 
-> **Check:** \(r_f=3\%\), premium 8%. Firm A: 19%, \(D/V=0.5\) → \(\beta_E=2\), \(\beta_A=1\). Firm B: 12.6%, \(D/V=0.25\) → \(\beta_E=1.2\), \(\beta_A=0.9\). Average 0.95 → \(r=10.6\%\).
+> **Check:** \(r_f=3\%\), premium 8%, \(\beta_D=0\). A: 19%, \(D/V=0.5\) → \(\beta_E=2\), \(\beta_A=1\). B: 12.6%, \(D/V=0.25\) → \(\beta_E=1.2\), \(\beta_A=0.9\). Average 0.95 → \(r=10.6\%\).
 
 **Review Q3:** \(\tau=35\%\); CapEx 5 at 0, Dep 2.5 in years 1–2, ΔWC 0.3 in years 0–2; EBITDA 0.9 from year 3, growing 1.5%; \(TV_2=0.585/(r-0.015)\).
 
@@ -393,7 +393,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 > **Example: tangency mix (Review Q4).** \(e_1=4\%\), \(e_2=8\%\): \(w_{ABC}=\tfrac{0.04(0.04)-0.08(0.0036)}{0.04(0.04)+0.08(0.0081)-0.12(0.0036)}=\tfrac{0.001312}{0.001816}=72.2\%\), \(E[r_T]=7.11\%\), \(\sigma_T=9.36\%\), \(SR=0.546\), above either stock alone (0.444, 0.40).
 
-> **Example: use \(T\) for a target (Review Q4).** Target 6%: \(w=(6-2)/5.11=0.783\) in \(T\) → \({\sigma=w\,\sigma_T=7.32\%}\), against 9% for ABC alone: same return, about a fifth less risk.
+> **Example: use \(T\) for a target (Review Q4).** Target 6%: \(w=(6-2)/5.11=0.783\) in \(T\) → \({\sigma=w\,\sigma_T=7.3\%}\), against 9% for ABC alone: same return, about a fifth less risk.
 
 - **Formulate the best mix:** \(\max_{w}\ \big(w\,E[r_1]+(1-w)E[r_2]-r_f\big)\big/\sqrt{w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho\,\sigma_1\sigma_2}\). Then mix \(T\) with \(r_f\) for the target.
 - Everyone holds the same \(T\) plus \(r_f\). Risk preferences only decide how much goes in each.
@@ -625,7 +625,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 - Both sides pay \(\max(S_T,K)\) at \(T\), so they must cost the same today. Use it to get a put price from a call price (or back).
 - If the left side costs more: sell the call, borrow \(PV(K)\), buy the put and the stock. Keep the difference today; everything cancels at \(T\). Reverse if the right side costs more.
 
-> **Example: parity arbitrage (first tree in the next box).** \(C=6.88\), \(S_0=K=50\), \(PV(K)=50/1.04^2=46.23\). A put quoted at 4 gives \({P+S_0=54>C+PV(K)=53.11}\). Sell the put, short the stock, buy the call, lend 46.23 → **+0.89 today**. At \(T\) the positions cancel in every state.
+> **Example: parity arbitrage (two-step tree, next box).** \(C=6.88\), \(S_0=K=50\), \(PV(K)=50/1.04^2=46.23\). A put quoted at 4 gives \({P+S_0=54>C+PV(K)=53.11}\). Sell the put, short the stock, buy the call, lend 46.23 → **+0.89 today**. At \(T\) the positions cancel in every state.
 
 - **Synthetics:** call − put (same \(K\)) = long forward at \(K\). Stock + put = call + bond (protective put).
 
@@ -672,14 +672,14 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <text x="4" y="12">2023 exam tree: up 30%, down 15%, K = 100</text>
 </svg></figure>
 
-> **Example: the 2023 exam tree, normal call and put (F23 Q7 tree).** \(r_f=5\%\) a step. Call, up node: \({169a+1.05b=69}\), \({110.5a+1.05b=10.5}\) → \(a=1\), \(b=-95.24\), \(C_u=34.76\). Down node: \({110.5a+1.05b=10.5}\), \({72.25a+1.05b=0}\) → \(a=0.2745\), \(b=-18.89\), \(C_d=4.44\). Start: \({130a+1.05b=34.76}\), \({85a+1.05b=4.44}\) → \(a=0.6737\), \(b=-50.31\) → **\(C_0=17.07\)**. Put: only dd pays (27.75). \(P_u=0\); \(P_d=14.68\) (\(a=-0.7255\), \(b=76.35\)); start \(a=-0.3263\), \(b=40.40\) → **\(P_0=7.77\)**. Parity: \({17.07+100/1.05^2-100=7.77}\).
+> **Example: the 2023 exam tree, normal call and put (F23 Q7 tree).** \(r_f=5\%\) a step. Call, up node: \({169a+1.05b=69}\), \({110.5a+1.05b=10.5}\) → \(a=1\), \(b=-95.24\), \(C_u=34.76\). Down node: \({110.5a+1.05b=10.5}\), \({72.25a+1.05b=0}\) → \(a=0.2745\), \(b=-18.89\), \(C_d=4.44\). Start: \({130a+1.05b=34.76}\), \({85a+1.05b=4.44}\) → \(a=0.67372\), \(b=-50.306\) → **\(C_0=17.07\)**. Put: only dd pays (27.75). \(P_u=0\); \(P_d=14.68\) (\(a=-0.7255\), \(b=76.35\)); start \(a=-0.3263\), \(b=40.40\) → **\(P_0=7.77\)**. Parity: \({17.07+100/1.05^2-100=7.77}\).
 
 ## American options
 
 - An American call on a stock without dividends is never exercised early: keeping it is worth more (2023 tree, up node: exercise 30 < keep 34.76).
 - An American put may be: at each node take the larger of the tree value and \(K-S\), and use that value in the step before.
 
-> **Example: American put (first tree, \(S_0=K=50\)).** At the down node (40) exercising pays 10 > 8.08, so use 10. Up node: 0. Start: \({60a+1.04b=0}\), \({40a+1.04b=10}\) → \(a=-0.5\), \(b=28.85\) → **\(P_0=3.85\)** > European 3.11.
+> **Example: American put (4% two-step tree).** At the down node (40) exercising pays 10 > 8.08, so use 10. Up node: 0. Start: \({60a+1.04b=0}\), \({40a+1.04b=10}\) → \(a=-0.5\), \(b=28.85\) → **\(P_0=3.85\)** > European 3.11.
 
 ## What moves an option's value
 
