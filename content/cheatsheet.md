@@ -1,8 +1,8 @@
 ---
 title: "Cheat sheet: everything on two sheets"
 eyebrow: "For the final"
-lede: "The final allows two sheets of paper with writing on both sides. These are those four pages: the formulas, the step-by-step recipes for the question types that keep coming back, and the traps."
-note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a common mistake. Lines that start with “Check” or “Example” use numbers from past exams, problem sets and lectures so you can test that you are using a formula the right way. Check with your instructor whether a printed sheet is allowed or whether it must be handwritten."
+lede: "The final allows two sheets of paper with writing on both sides. These are those four pages: what each thing is, the formulas, step-by-step recipes for the question types that keep coming back, worked examples, figures and the traps."
+note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a common mistake. Grey blocks are worked examples and checks. Tags say where the numbers come from: F23 = the 2023 final, M25 and M26 = the midterms, Review = the review session. Check with your instructor whether a printed sheet is allowed or whether it must be handwritten."
 ---
 
 # First half: time value, projects, stocks, bonds
@@ -212,7 +212,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 > **Example: pre and post (F23).** Raise 2M for 20% → post \({2/0.2=10}\)M, **pre 8M**. With 4M old shares: price \({8\text{M}/4\text{M}=2}\), new shares \({2\text{M}/2=1\text{M}}\) = 20% of 5M.
 
-> **Example: staging.** Founders own 100%; the firm needs 8M. All now at 10M pre: founders keep \({10/18=55.6\%}\). All later at 20M pre: \({20/28=71.4\%}\). 2M now at 10M pre, 6M later at 20M pre: \({\tfrac{10}{12}\times\tfrac{20}{26}=64.1\%}\). **If value rises, raising later or in stages dilutes less.**
+> **Example: staging.** Founders own 100%; the firm needs 8M. All now at 10M pre: founders keep \({10/18=55.6\%}\). All later at 20M pre: \({20/28=71.4\%}\). 2M now at 10M pre, 6M later at 20M pre: \({\tfrac{10}{12}\times\tfrac{20}{26}=64.1\%}\). **If value rises, raising later or in stages dilutes less.** Stages also let the investor stop funding if the firm does badly.
 
 ## Leverage ratios
 
@@ -445,7 +445,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 - **Capital market line (CML, efficient portfolios only):** \(E[r]=r_f+\dfrac{E[r_M]-r_f}{\sigma_M}\,\sigma\). On this line the weight in \(M\) is \({w=\sigma/\sigma_M=\beta}\) and the correlation with \(M\) is 1.
 
-> **Example: a CML portfolio.** \(r_f=6\%\), \(E[r_M]=15\%\), \(\sigma_M=20\%\). Target 16% → \(w=10/9=1.11\) in \(M\) (borrow 11%) → **\(\beta=1.11\), \(\sigma=22.2\%\), \(\rho=1\)**.
+> **Example: a CML portfolio.** \(r_f=6\%\), \(E[r_M]=15\%\), \(\sigma_M=20\%\). Target 16% → \(w=10/9=1.11\) in \(M\) (borrow 11%) → **\(\beta=1.11\), \(\sigma=22.2\%\), \(\rho=1\)**. Sharpe ratio \(10/22.2=0.45\), the market's \(9/20\).
 
 <figure class="csf"><svg viewBox="0 0 240 86" role="img" aria-label="Security market line: expected return against beta, starting at the risk-free rate and passing through the market at beta one">
 <path class="ax" d="M12 76 H234 M60 78 V4"/>
@@ -461,7 +461,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <text class="nv" x="196" y="13" text-anchor="end">SML</text>
 </svg></figure>
 
-## Recipe: find the risk-free rate and the market return from two stocks
+## Recipe: the SML from two stocks
 
 - **Use for:** two stocks given with \(\sigma\), \(\rho\), \(E[r]\): find \(r_f\) and \(E[r_M]\) (F23 Q4, Review Q5).
 
@@ -513,7 +513,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 > **Check:** gold 2,000, \(r_f=5\%\), one year → \({F=2{,}100}\), even if analysts expect 2,200. Quoted at 2,200: borrow 2,000, buy the gold, sell it forward → **+100** at \(T\) (F23 Q1d).
 
-> **Check (too low):** \(S_0=50\), \(r_f=5\%\), one year → \(F=52.5\). Quoted 51: buy forward, short the share, lend 50 → at \(T\) receive 52.5, pay 51 for a share and return it → **+1.5**.
+> **Check (too low):** \(S_0=50\), \(r_f=5\%\), one year → \(F=52.5\). Quoted 51: buy forward, short the share, lend 50 → at \(T\) get 52.5, pay 51 → **+1.5**.
 
 - **Futures** = forwards traded on an exchange: standard contracts, settled daily, with a clearing house, so almost no default risk. Same pricing.
 
@@ -625,7 +625,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 - Both sides pay \(\max(S_T,K)\) at \(T\), so they must cost the same today. Use it to get a put price from a call price (or back).
 - If the left side costs more: sell the call, borrow \(PV(K)\), buy the put and the stock. Keep the difference today; everything cancels at \(T\). Reverse if the right side costs more.
 
-> **Example: parity arbitrage (tree in the next box).** \(C=6.88\), \(S_0=K=50\), \(PV(K)=50/1.04^2=46.23\). A put quoted at 4 gives \({P+S_0=54>C+PV(K)=53.11}\). Sell the put, short the stock, buy the call, lend 46.23 → **+0.89 today**. At \(T\) the positions cancel in every state.
+> **Example: parity arbitrage (first tree in the next box).** \(C=6.88\), \(S_0=K=50\), \(PV(K)=50/1.04^2=46.23\). A put quoted at 4 gives \({P+S_0=54>C+PV(K)=53.11}\). Sell the put, short the stock, buy the call, lend 46.23 → **+0.89 today**. At \(T\) the positions cancel in every state.
 
 - **Synthetics:** call − put (same \(K\)) = long forward at \(K\). Stock + put = call + bond (protective put).
 
@@ -676,10 +676,10 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 ## American options
 
-- An American call on a stock without dividends is never exercised early: keeping it is worth more (2023 tree: exercising at the up node pays 30; keeping the call is worth 34.76).
+- An American call on a stock without dividends is never exercised early: keeping it is worth more (2023 tree, up node: exercise 30 < keep 34.76).
 - An American put may be: at each node take the larger of the tree value and \(K-S\), and use that value in the step before.
 
-> **Example: American put (review tree, \(K=50\)).** At the down node (40) exercising pays 10 > 8.08, so use 10. Up node: 0. Start: \({60a+1.04b=0}\), \({40a+1.04b=10}\) → \(a=-0.5\), \(b=28.85\) → **\(P_0=3.85\)** > European 3.11.
+> **Example: American put (first tree, \(S_0=K=50\)).** At the down node (40) exercising pays 10 > 8.08, so use 10. Up node: 0. Start: \({60a+1.04b=0}\), \({40a+1.04b=10}\) → \(a=-0.5\), \(b=28.85\) → **\(P_0=3.85\)** > European 3.11.
 
 ## What moves an option's value
 
