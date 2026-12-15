@@ -275,14 +275,14 @@ In the table, sales are \(10\times1.2=12\), \(12\times1.2=14.4\) and \(14.4\time
 | 4. Old value | \({40.8/(0.087-0.02)=\mathbf{608.96}}\) |
 | 5. Asset beta | **old** weights: \({\beta_A=0.6(0)+0.4(2.5)=1.0}\) |
 | 6. **New** weights | \({D/V=0.25/1.25=0.2}\); \({E/V=0.8}\) |
-| 7. Add leverage, \(\beta_D=0\) | \({\beta_E=1.0(1+0.25)=1.25}\) |
+| 7. New equity beta | \({\beta_E=1.0(1+0.25)=1.25}\) |
 | 8. New cost of equity | \({r_E=4\%+1.25(5\%)=10.25\%}\) |
 | 9. New WACC | \({0.8(10.25\%)+0.2(5\%)(0.7)}\) \({=8.9\%}\) |
 | 10. New value | \({40.8/(0.089-0.02)=\mathbf{591.30}}\) |
 
 **The value falls by 608.96 − 591.30, about 17.7: less debt saves less tax. Borrowing more uses the same steps, and the value rises.**
 
-- *With betas given, use \(\beta_A\) and the CAPM. Averaging costs (financing box) differs here, because \(r_D=5\%\) is above \(r_f=4\%\) although \(\beta_D=0\). Use 5% in the WACC.* No betas? Average.
+- *With betas given, use \(\beta_A\) and the CAPM. Averaging costs (financing box) differs here, because \(r_D=5\%\) is above \(r_f=4\%\) although \(\beta_D=0\). Use 5% in the WACC.* No betas? Average. If \(\beta_D\) is not 0, use the full beta formulas (Betas box).
 
 ## Recipe: discount rate from comparable firms
 
@@ -295,7 +295,7 @@ In the table, sales are \(10\times1.2=12\), \(12\times1.2=14.4\) and \(14.4\time
 | What you do | With the numbers |
 |---|---|
 | 1. Equity betas | \({\beta_E=(E[r]-r_f)/7\%}\): A \({(18.4-3)/7=2.2}\); B \({(11.4-3)/7=1.2}\) |
-| 2. Remove **own** debt, \(\beta_D=0\) | \({\beta_A=\beta_E\,E/V}\): A \({0.5(2.2)=1.1}\); B \({0.75(1.2)=0.9}\) |
+| 2. Remove **own** debt | \({\beta_A=\beta_E\,E/V}\): A \({0.5(2.2)=1.1}\); B \({0.75(1.2)=0.9}\) |
 | 3. Average asset beta | \({(1.1+0.9)/2=1.0}\) |
 | 4. Add **your** debt | \({\beta_E=\beta_A(1+D/E)}\) \({=1.0(1+0.5)=1.5}\) |
 | 5. Cost of equity | \({r_E=3\%+1.5(7\%)=13.5\%}\) |
@@ -422,7 +422,7 @@ The extra returns are 15, 6 and −8. SML return: \(2+\beta(8)\).
 <circle cx="142" cy="32" r="2.2"/><text x="146" y="39">M: β 1, 10%</text>
 <circle class="rdf" cx="112.6" cy="36" r="2"/><text class="rdt" x="96" y="37" text-anchor="end">Steady: above, α +3.6</text>
 <circle class="rdf" cx="184" cy="18" r="2"/><text class="rdt" x="188" y="25">Rocket: α −1</text>
-<circle cx="58" cy="64" r="2"/><text x="53" y="67" text-anchor="end">Bear: −6%</text>
+<circle cx="58" cy="64" r="2"/><text x="50" y="71" text-anchor="end">Bear: −6%</text>
 <text class="nv" x="156" y="21" text-anchor="end">SML: slope 8</text>
 </svg></figure>
 
