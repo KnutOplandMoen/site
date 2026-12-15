@@ -1,263 +1,253 @@
 ---
 title: "Cheat sheet: everything on two sheets"
 eyebrow: "For the final"
-lede: "The final allows two sheets of paper with writing on both sides. These are those four pages: what each thing is, the formulas, step-by-step recipes for the question types that keep coming back, worked examples, figures and the traps."
-note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a common mistake. Grey blocks are worked examples and checks. Tags say where the numbers come from: F23 = the 2023 final, M25 and M26 = the midterms, Review = the review session. Check with your instructor whether a printed sheet is allowed or whether it must be handwritten."
+lede: "The final allows two sheets of paper with writing on both sides. These are those four pages, written in plain sentences: the idea behind each topic, the formulas with every symbol explained, and step-by-step examples for the questions that keep coming back."
+note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a common mistake. Grey blocks are worked examples, and the tables under them show each step next to its numbers. Check with your instructor whether a printed sheet is allowed or whether it must be handwritten."
 ---
 
-# First half: time value, projects, stocks, bonds
+# First half: time value, stocks, bonds, startups
 
 ## Time value of money
 
-- **What it is:** money later is worth less. Bring every cash flow to one date before adding: \(PV=CF_t/(1+r)^t\).
-- **Timing rule.** Every annuity or perpetuity formula gives the value **one period before the first payment**. First payment at \(k+1\): the formula gives \(V_k\), then \({PV_0=V_k/(1+r)^k}\). Payments at dates 3 to 7: \({7-3+1=5}\) of them.
+**The idea.** Money later is worth less than money today, because today's money can earn interest. So move all amounts to the same date (usually today) before you add them.
+
+- **Value today of one amount** (present value, PV): \({PV=CF_t/(1+r)^t}\). \(CF_t\) is the amount paid at date \(t\), and \(r\) is the interest rate per period. Future value, the other way: \({FV=PV(1+r)^T}\).
+- **Net present value** (NPV): the value today of all money in minus that of all money out. Value each part alone, then add.
+- **Timing rule.** Every stream formula below gives the value **one period before the first payment**. If the first payment is at date 3, you get the value at date 2, so divide by \((1+r)^2\) to reach today.
 
 <figure class="csf"><svg viewBox="0 0 240 38" role="img" aria-label="Timeline: payments at 3, 4 and 5 are valued at 2 by the formula, then discounted two periods to 0">
 <line class="ax" x1="12" y1="25" x2="228" y2="25"/>
 <g class="ax"><line x1="20" y1="22" x2="20" y2="28"/><line x1="60" y1="22" x2="60" y2="28"/><line x1="100" y1="22" x2="100" y2="28"/><line x1="140" y1="22" x2="140" y2="28"/><line x1="180" y1="22" x2="180" y2="28"/><line x1="220" y1="22" x2="220" y2="28"/></g>
-<text x="20" y="36" text-anchor="middle">0</text><text x="60" y="36" text-anchor="middle">1</text><text x="100" y="36" text-anchor="middle">2</text><text x="140" y="36" text-anchor="middle">3</text><text x="180" y="36" text-anchor="middle">4</text><text x="220" y="36" text-anchor="middle">5 …</text>
+<text x="20" y="36" text-anchor="middle">0 (today)</text><text x="60" y="36" text-anchor="middle">1</text><text x="100" y="36" text-anchor="middle">2</text><text x="140" y="36" text-anchor="middle">3</text><text x="180" y="36" text-anchor="middle">4</text><text x="220" y="36" text-anchor="middle">5 …</text>
 <text class="nv" x="140" y="19" text-anchor="middle">C₁</text><text class="nv" x="180" y="19" text-anchor="middle">C₁(1+g)</text><text class="nv" x="220" y="19" text-anchor="middle">…</text>
 <circle class="rdf" cx="100" cy="25" r="1.8"/><text class="rdt" x="100" y="19" text-anchor="middle">formula value</text>
 <path class="rd" d="M96 11 H26" marker-end="url(#csarr)"/><text class="rdt" x="60" y="7" text-anchor="middle">then ÷ (1+r)²</text>
 <defs><marker id="csarr" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#a83c32"/></marker></defs>
 </svg></figure>
 
-- **Perpetuity** \(PV=C_1/r\), \(C_1\) = first payment. **Growing** at \(g\) per period: \(PV=C_1/(r-g)\), needs \(r>g\).
-- **Annuity** (\(T\) payments of \(A\)): \({PV=\dfrac{A}{r}\Big[1-\dfrac{1}{(1+r)^T}\Big]}\)
-- **Growing annuity** (first payment \(A_1\)): \({PV=\dfrac{A_1}{r-g}\Big[1-\Big(\dfrac{1+g}{1+r}\Big)^{T}\Big]}\). If \(r=g\): \({PV=T\,A_1/(1+r)}\)
+- **Forever** (perpetuity): \(PV=C_1/r\), where \(C_1\) is the first payment. **Growing by \(g\) a period:** \(PV=C_1/(r-g)\). This needs \(r>g\), or the total has no limit.
+- **\(T\) equal payments of \(A\)** (annuity): \({PV=\dfrac{A}{r}\Big[1-\dfrac{1}{(1+r)^T}\Big]}\). With \(A=1\) this is the **annuity factor**. A loan payment is the loan ÷ that factor.
+- **\(T\) growing payments,** first one \(A_1\) (growing annuity): \({PV=\dfrac{A_1}{r-g}\Big[1-\Big(\dfrac{1+g}{1+r}\Big)^{T}\Big]}\).
+- First payment today, not in one period: multiply by \((1+r)\), since every payment comes a period sooner.
 
-> **Example: delayed growing stream (M25).** Salary 200k at \(t=3..40\), growing 5%, \(r=6\%\); tuition 80k at \(t=1,2\) → \({40-3+1=38}\) payments; value at \(t=2\): \({\tfrac{200\text{k}}{0.01}\big[1-(\tfrac{1.05}{1.06})^{38}\big]=6.049\text{M}}\); today \({6.049/1.06^2=5.384\text{M}}\); tuition \({80/1.06+80/1.06^2=146.7\text{k}}\) → **NPV = 5.237M** (the job now: 100k growing 4% for 40 years = 2.666M).
+> **Example (2025 midterm Q3).** A degree costs 80k of tuition at dates 1 and 2. It brings a salary of 200k from date 3 to date 40, growing 5% a year. The rate is 6%. What is the degree worth today?
 
-- **Future value** \({FV_T=PV\,(1+r)^T}\). First payment today (annuity due): multiply the ordinary value by \((1+r)\).
-- **FV of an annuity** (last payment at \(T\)): \({FV=A\,[(1+r)^T-1]/r}\); growing: \({FV=A_1[(1+r)^T-(1+g)^T]/(r-g)}\).
-- **Arithmetic growth** \(C_t=C_1+(t-1)G\): \({PV=C_1/r+G/r^2}\). **Difference stream** (lease buy-back: market rent − your rent): value only the difference.
+| What you do | With the numbers |
+|---|---|
+| 1. Count the salary payments: last − first + 1 | \(40-3+1=38\) |
+| 2. Growing annuity, \(r-g=0.06-0.05=0.01\). First payment at date 3, so this is the value at date 2 | \(200\text{k}/0.01\times\) \(\big[1-(1.05/1.06)^{38}\big]\) \(=6.049\text{M}\) |
+| 3. Move the step-2 value to today | \(6.049/1.06^2=5.384\text{M}\) |
+| 4. Subtract the tuition's value today, \(80/1.06+80/1.06^2=147\)k | \(5.384-0.147=5.237\text{M}\) |
 
-- **APR and EAR.** \(m\) = compounding periods per year (12 if monthly). Rate per period \(=APR/m\). Number of periods \(=m\times\) years. \({EAR=(1+APR/m)^m-1}\). Compare loans by EAR: lower is cheaper.
-- **Real and nominal.** \({1+r_{real}=\dfrac{1+r_{nom}}{1+i}}\), \({i=\text{inflation}}\). Real value (today's money) of \(X_T\) is \({X_T/(1+i)^T}\). Growth: \({1+g_{nom}=(1+g_{real})(1+i)}\). *Nominal cash flows with the nominal rate, real with real. Never mix.*
+**The degree is worth 5.237M today.**
 
-> **Example: rates (M25, M26, F23).** 15% APR monthly → \({EAR=1.0125^{12}-1=16.08\%}\), so a 16% EAR loan is cheaper. 10% APR semiannual → 10.25% > 10% EAR. Nominal 8%, inflation 2% → **real \({1.08/1.02-1=5.88\%}\)**, not 6%.
+- **APR and EAR.** APR is the quoted yearly rate, charged \(m\) times a year (12 if monthly). The rate you really pay is \({EAR=(1+APR/m)^m-1}\). Compare loans by EAR.
 
-- **NPV adds up:** value each cash flow or block on its own, then add. With spot rates, use each date's own \(r_t\).
+> **Example (2025 midterm Q1d).** Which is cheaper: 15% APR charged monthly, or 16% EAR? Per month \(0.15/12=0.0125\), so \(EAR=1.0125^{12}-1=16.08\%\). **The 16% EAR loan.**
 
-## Loans and mortgages
-
-- **Payment** on a loan \(L\), rate \(r\) per period, \(N\) payments: \({A=\dfrac{L\,r}{1-(1+r)^{-N}}}\) (the annuity formula solved for \(A\)). Mortgage: \(r=APR/12\), \(N=12\times\) years, \(L\) = price − down payment. Each period interest \(=r\times\) balance; the rest repays principal. **Balance** after \(k\) payments = PV of the \(N-k\) still to come.
-
-> **Example: mortgage.** Price 700k, 300k down, 30 years at 4.129% APR → \(L=400\)k, \(r=0.344\%\), \(N=360\) → **1,939.53 a month**. Still owed after 10 years: 316,503.
+- **Real and nominal.** Nominal amounts are in the money of their own date; real amounts are in today's money. With inflation \(i\): \({1+r_{real}=(1+r_{nom})/(1+i)}\), and the real value of \(X_T\) is \(X_T/(1+i)^T\). 8% nominal at 2% inflation is \(1.08/1.02-1=5.88\%\) real, not 6%.
+- *Discount nominal cash flows at the nominal rate and real ones at the real rate. Never mix them.*
 
 ## Recipe: saving for a target (retirement)
 
-- **Use for:** “how much must I save each year to reach X” (F23 Q8, M26 Q2, 25 pts each).
+**When to use it.** "How much must I save each year to have X when I retire?", then "what is X worth today?" and "what if inflation changes?" (2023 final Q8, 25 points; 2026 midterm Q2).
 
-1. Deposits at \(t=1..T\): first \(A_1\), growing at \(g\), earning \(r\). Solve for \(A_1\): \({\dfrac{\text{Target}}{(1+r)^T}=\dfrac{A_1}{r-g}\Big[1-\Big(\dfrac{1+g}{1+r}\Big)^{T}\Big]}\)
-2. Real value of the target: \({\text{Target}/(1+i)^T}\).
-3. Same real value at inflation \(i'\) instead of \({i\text{:}}\) multiply the target and \(A_1\) by \(\Big(\dfrac{1+i'}{1+i}\Big)^T\). *Only if \(r\) and \(g\) stay the same in nominal terms. If \(g\) is real growth: new target \({=\text{real value}\times(1+i')^T}\), \({1+g=(1+g_{real})(1+i')}\), redo step 1.*
+**The idea.** Bring the target back to today, then find the first deposit whose stream is worth the same.
 
-- Why: step 1 puts both sides at \(t=0\). Step 3 works because, with \(r\) and \(g\) fixed in nominal terms, every nominal amount in step 1 scales by the same factor.
+- **The equation:** \({\dfrac{\text{Target}}{(1+r)^T}=\dfrac{A_1}{r-g}\Big[1-\Big(\dfrac{1+g}{1+r}\Big)^{T}\Big]}\). Deposits come at dates 1 to \(T\), start at \(A_1\) and grow by \(g\) a year; savings earn \(r\).
 
-> **Check:** target 3M, \(T=40\), \(r=8\%\), \(g=3\%\): \(3\text{M}/1.08^{40}=138{,}093\); bracket\(/0.05=16.997\) → \(A_1=8{,}124.58\). Inflation 2% → real value \({3\text{M}/1.02^{40}=1.359\text{M}}\). Inflation 3% instead → \({A_1\times(1.03/1.02)^{40}=8{,}124.58\times1.47735=12{,}002.8}\).
+> **Example (2023 final Q8).** You want 3M in 40 years. Savings earn 8% and your deposit grows 3% a year; inflation is 2%. (a) First deposit? (b) What is 3M in today's money? (c) If inflation is 3%, what target keeps the same buying power, and what first deposit?
 
-## Free cash flow and project NPV
+| What you do | With the numbers |
+|---|---|
+| 1. Target back to today | \(3\text{M}/1.08^{40}=138{,}092.8\) |
+| 2. Value today of the deposits if \(A_1=1\) | \(\big[1-(1.03/1.08)^{40}\big]\) \(/(0.08-0.03)\) \(=16.99691\) |
+| 3. (a) Step 1 ÷ step 2 | \(A_1=138{,}092.8/16.99691\) \(=8{,}124.58\) |
+| 4. (b) Real value at 2% inflation | \(3\text{M}/1.02^{40}=1.359\text{M}\) |
+| 5. (c) Same real value at 3% | \(3\text{M}\times(1.03/1.02)^{40}\) \(=4.432\text{M}\) |
+| 6. (c) \(r\), \(g\) unchanged: grow the deposit by the target's factor | \((1.03/1.02)^{40}=1.47735\); \(8{,}124.58\times1.47735\) \(=12{,}002.8\) |
 
-- \({FCF=(1-\tau)\,EBITDA+\tau\,Dep}\) \({-\,CapEx-\Delta WC}\). \(\tau\) = tax rate, \(Dep\) = depreciation, \(\Delta WC\) = change in working capital. EBITDA = revenue − cash costs. Same: \({(1-\tau)\,EBIT+Dep-CapEx-\Delta WC}\), \({EBIT=EBITDA-Dep}\). *No interest in FCF.*
-- **Include:** opportunity cost of assets you own (what you could sell or rent them for), lost profit on other products the project takes sales from. **Leave out:** sunk costs, overhead that does not change, interest.
-- **Working capital** \(WC=\) inventory + receivables − payables, often a % of the same year's sales. The cash flow is the **change** \({WC_t-WC_{t-1}}\). A rise is an outflow.
+**First deposit 8,124.58. With 3% inflation the target is 4.432M and the first deposit 12,002.8.**
 
-- *One-year forecast: use the \(t=1\) column (next year's % of sales, next year's CapEx). This year's SG&A % and CapEx are distractors; this year's sales enter only through \(\Delta WC\).*
-- **Depreciation** is not a cash flow. Only the tax saving \(\tau\,Dep\) counts, and only during the tax life. Straight line: cost / tax life, down to 0 unless told otherwise. If the firm has other profits, the saving counts even in a loss year.
+- *If the deposits grow at a real rate (say 3% above inflation), \(g\) changes too: \(1+g=(1+g_{real})(1+i)\) with the new \(i\). Then redo steps 1 to 3.*
 
-- **Selling the asset** at price \(S\): after-tax salvage \({=S-\tau\,(S-\text{book value})}\); book value = cost − depreciation taken so far. *If the question already says “after-tax”, do not tax it again.*
-- **Terminal value** \(TV_N=\dfrac{FCF_{N+1}}{r-g}\). *It sits at \(N\): discount it by \((1+r)^N\).* *Use \(FCF_N(1+g)\) only if nothing in \(FCF_N\) stops after \(N\) (CapEx, ΔWC, depreciation).*
+## IRR and why NPV wins
 
-| Line | 0 | 1…N−1 | N |
-|---|---|---|---|
-| \((1-\tau)\,EBITDA\) | | ✓ | ✓ |
-| \(+\,\tau\,Dep\) (tax life) | | ✓ | ✓ |
-| \(-\,CapEx\) | ✓ | if any | if any |
-| \(-\,\Delta WC\) | ✓ | ✓ | + WC back (if it ends) |
-| + after-tax salvage | | | ✓ |
-| \(+\,TV_N\) (if it goes on) | | | ✓ |
+**The idea.** The internal rate of return (IRR) is the interest rate that makes NPV zero. It says how fast money grows, not how much you make.
 
-- Add the lines in each year: that is \(FCF_t\). \({NPV=\sum_t FCF_t/(1+r)^t}\). Accept if \(NPV>0\); of several, take the highest NPV.
-- **From firm to share:** equity = \(V\) (PV of the FCF) + cash − debt. Price = equity / number of shares.
+- *Do not choose between projects by IRR: it ignores size. Choose the highest NPV.* For one project that costs money first, an IRR above the discount rate does mean NPV > 0.
 
-> **Check (year-1 FCF):** sales 2.0M growing 10%, cost of sales 40% and SG&A 5% of year-1 sales, WC 10% of sales, Dep 50k, CapEx 150k, \(\tau=30\%\). \({EBITDA=2.2\text{M}\times(1-0.40-0.05)=1.21\text{M}}\). \({FCF=0.7(1.21\text{M})+0.3(50\text{k})}\) \({-150\text{k}-0.1(2.2\text{M}-2.0\text{M})=692\text{k}}\)
+> **Example.** The rate is 10% and you can do one project. Small: pay 10k, get 20k in a year. NPV \({-10+20/1.1=8.18\text{k}}\), IRR \(20/10-1=100\%\). Big: pay 20k, get 36k. NPV \({-20+36/1.1=12.73\text{k}}\), IRR \(36/20-1=80\%\). **Take the big one, though its IRR is lower.**
 
-> **Example: project that ends (M26).** CapEx 50 at 0, depreciated over 5 years (Dep 10); EBITDA \(20-5=15\) in years 1–5; \(\tau=20\%\); WC 5 at 0, back at 5; sold at 5 for 5 after tax; a study cost 3 last year; \(r=10\%\) → \({FCF_0=-50-5=-55}\), \({FCF_{1..4}=0.8(15)+0.2(10)=14}\), \({FCF_5=14+5+5=24}\); the 3 is sunk → **NPV = +4.28: build**.
-
-- **Project that runs forever, short tax life:** value the pieces apart. \({NPV=-CapEx-WC_0+(1-\tau)EBITDA/r}\) \({+\,\tau\,Dep\cdot\tfrac1r\big[1-(1+r)^{-n}\big]}\), \(n\) = years of depreciation. WC never comes back.
-
-> **Example: data center (M25).** CapEx 100 depreciated over 3 years (Dep 33.3); WC 1 at 0; EBITDA \(20-1-3-1=15\) forever (revenue less labor, energy, other); \(\tau=14\%\), \(r=10\%\) → \({-101+0.86(15)/0.1=-101+129}\); shield \(0.14\,Dep=4.67\) a year for 3 years × 2.487 (3-year annuity factor at 10%) \(=11.61\) → **NPV = +39.61**.
-
-## IRR, payback and PI
-
-- **IRR** = the rate that makes NPV zero. *Do not rank projects by it:* it ignores size and timing (use NPV, or the IRR of the difference). Signs that flip → no IRR or several. Cash in first (a loan) → a low IRR is good. Cash flows that sum to zero → IRR = 0. IRR agrees with NPV for one project with a single outflow at \(t=0\).
-- **Payback** (years until the cash flows repay the investment) ignores time value and all cash after the cutoff. **Profitability index** \({PI=PV(CF_1..CF_T)/I_0}\) (\(I_0\) = investment): accept if \(PI>1\); ignores size.
-
-<figure class="csf"><svg viewBox="0 0 240 70" role="img" aria-label="NPV against the discount rate for a small and a big project: the small one has the higher IRR, but the big one has the higher NPV at 10%; the lines cross at 60%">
-<path class="ax" d="M26 4 V64 M26 50.8 H232"/>
-<text x="4" y="9">NPV</text><text x="232" y="47" text-anchor="end">rate r</text>
-<path class="nvl" d="M26.0 6.0 L35.0 10.8 L44.0 15.2 L53.0 19.1 L62.0 22.8 L71.0 26.2 L80.0 29.3 L89.0 32.1 L98.0 34.8 L107.0 37.3 L116.0 39.6 L125.0 41.8 L134.0 43.8 L143.0 45.7 L152.0 47.5 L161.0 49.2 L170.0 50.8 L179.0 52.3 L188.0 53.7 L197.0 55.1 L206.0 56.4 L215.0 57.6 L224.0 58.8"/>
-<path class="rd" d="M26.0 22.8 L35.0 25.5 L44.0 27.9 L53.0 30.1 L62.0 32.1 L71.0 34.0 L80.0 35.7 L89.0 37.3 L98.0 38.8 L107.0 40.2 L116.0 41.5 L125.0 42.7 L134.0 43.8 L143.0 44.9 L152.0 45.9 L161.0 46.8 L170.0 47.7 L179.0 48.5 L188.0 49.3 L197.0 50.1 L206.0 50.8 L215.0 51.5 L224.0 52.1"/>
-<path class="ds" d="M44 15.2 V50.8 M134 43.8 V50.8"/>
-<circle cx="44" cy="15.2" r="1.6"/><circle cx="44" cy="27.9" r="1.6"/><circle cx="170" cy="50.8" r="1.6"/><circle cx="206" cy="50.8" r="1.6"/>
-<text x="44" y="66" text-anchor="middle">10%</text><text x="134" y="66" text-anchor="middle">60%</text><text class="nv" x="170" y="66" text-anchor="middle">80%</text><text class="rdt" x="206" y="66" text-anchor="middle">100%</text>
-<text class="nv" x="56" y="14">big</text><text class="rdt" x="50" y="46">small</text>
-<text class="nv" x="232" y="10" text-anchor="end">big: −20k, then +36k</text>
-<text class="rdt" x="232" y="18" text-anchor="end">small: −10k, then +20k</text>
-<text class="sm" x="232" y="27" text-anchor="end">IRR picks small; NPV at 10% picks big</text>
-</svg></figure>
-
-> **Example: size.** \(r=10\%\). Small: −10k, then +20k → IRR 100%, NPV 8,182. Big: −20k, then +36k → IRR 80%, NPV 12,727. The extra 10k returns 16k: IRR 60% > 10% → **take the big one**.
-
-> **Example: no IRR, two IRRs.** −105, +250, −150: NPV < 0 at every rate (best −0.83 at 20%). −1,100, then +1,000 three times, then −2,000: **IRRs 7.2% and 33.7%**.
+- **Cash in first, out later** (a loan): the IRR is the interest you pay, so a low IRR is good. Example (2023 final Q1a): get 20,000 now, pay 1,000 a year for 20 years. You repay exactly 20,000, so the IRR is 0%.
+- If the cash flows change sign more than once (out, in, out), there can be no IRR or several. **Payback** (years to repay the cost) and the **profitability index** (PV of later cash ÷ cost) ignore time value or size. Use NPV.
 
 ## Stocks: price from dividends
 
-- **Gordon growth** \(P_0=\dfrac{Div_1}{r-g}\), with \({Div_1=Div_0(1+g)}\); \(r\) = required return, \(g\) = dividend growth forever. *“Just paid” means \(Div_0\).*
-- **Growth from reinvestment.** \(b\) = share of earnings kept, \(BV\) = book value per share, \(ROE\) = earnings / book value. One year:
+**The idea.** A share is worth the value today of all its future dividends. A dividend that grows at a steady rate forever is a growing perpetuity.
 
-<figure class="csf"><svg viewBox="0 0 240 48" role="img" aria-label="Book value times ROE gives earnings; earnings split into the dividend and the retained part, which adds to book value; growth g equals b times ROE">
+- **Gordon growth:** \({P_0=\dfrac{Div_1}{r-g}}\). \(P_0\) is the price today, \(Div_1\) next year's dividend, \(r\) the return investors require, \(g\) the growth forever. Turned around: \({r=Div_1/P_0+g}\).
+- *"Just paid 2" means \(Div_0=2\). The formula needs next year's: \(Div_1=Div_0(1+g)\).*
+- **Where growth comes from.** Book value per share \(BV\) is what owners have put in. It earns the return on equity (ROE), so earnings per share are \(EPS_1=ROE\times BV_0\). The firm keeps a share \(b\) of earnings, pays out \(1-b\), and the kept part earns ROE too. So \({g=b\times ROE}\).
+
+<figure class="csf"><svg viewBox="0 0 240 48" role="img" aria-label="Book value times ROE gives earnings; earnings split into the dividend and the kept part, which adds to book value; growth g equals b times ROE">
 <defs><marker id="csark" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#000"/></marker></defs>
 <rect class="bx" x="4" y="36" width="26" height="11"/><text x="17" y="44" text-anchor="middle">BV₀</text>
 <path class="ax" d="M30 37 L60 27" marker-end="url(#csark)"/><text x="27" y="30" text-anchor="end">× ROE</text>
 <rect class="bx" x="62" y="19" width="70" height="11"/><text class="nv" x="97" y="27" text-anchor="middle">EPS₁ = ROE × BV₀</text>
 <path class="ax" d="M97 19 V12.5" marker-end="url(#csark)"/>
 <rect class="bx" x="62" y="1" width="70" height="11"/><text class="nv" x="97" y="9" text-anchor="middle">Div₁ = (1 − b) EPS₁</text>
-<path class="ax" d="M132 28 L152 39" marker-end="url(#csark)"/><text x="138" y="25">retained b × EPS₁</text>
+<path class="ax" d="M132 28 L152 39" marker-end="url(#csark)"/><text x="138" y="25">kept: b × EPS₁</text>
 <rect class="bx" x="154" y="36" width="72" height="11"/><text class="nv" x="190" y="44" text-anchor="middle">BV₁ = BV₀ + b × EPS₁</text>
 <text x="228" y="44">…</text>
 <text class="nv" x="92" y="44" text-anchor="middle">g = BV₁/BV₀ − 1 = b × ROE</text>
 <text class="sm" x="236" y="33" text-anchor="end">then again from BV₁</text>
 </svg></figure>
 
-- Keeping more raises the price only if \(ROE>r\): a dollar kept earns \(ROE\) a year, worth \(ROE/r\) once kept. Same idea: \({P_0=EPS_1/r+PVGO}\) (no-growth value + growth opportunities). If \(ROE=r\): \({P_0=BV_0=EPS_1/r}\) whatever \(b\) is.
+- **Keeping more raises the price only if \(ROE>r\),** because a kept dollar earns ROE while investors could earn \(r\) elsewhere. If \(ROE=r\), \(P_0=BV_0\) for any \(b\).
 
-> **Check:** \(EPS_1=5\), \(b=0.4\), \(ROE=15\%\), \(r=13\%\) → \(g=6\%\), \(Div_1=3\), \(P_0=42.86\).
-
-> **Example: plowback (M25).** \(EPS_1=7.5\text{M}/2\text{M}=3.75\), \(BV_0=70\text{M}/2\text{M}=35\) → \(ROE=10.71\%\). For \(g=5\%\): \({b=5\%/10.71\%=46.67\%}\), payout 53.33%. **\(ROE>r=7.3\%\): keeping more raises the price.**
-
-- **Required return from the price:** \({r=Div_1/P_0+g}\). High P/E = big growth opportunities or low risk.
+> **Example (2025 midterm Q5).** A firm with 2M shares will earn 7.5M next year on book equity of 70M; investors require 7.3%. What share must it keep to grow 5%? Should it keep more?
+> 1. \(EPS_1=7.5/2=3.75\) and \(BV_0=70/2=35\), so \(ROE=3.75/35=10.71\%\).
+> 2. \(b=g/ROE=5\%/10.71\%=46.67\%\); it pays out \(53.33\%\).
+>
+> **ROE 10.71% is above 7.3%, so keeping more raises the price.**
 
 ## Bonds: spot rates and arbitrage
 
-- **What it is:** a risk-free bond is a bundle of zeros; each date has its own spot rate.
-- **Discount factor** \(d_t=1/(1+r_t)^t\) = price today of 1 paid at \(t\). \(r_t\) = spot rate, the yearly rate from today to \(t\). From a zero-coupon bond: \({r_t=(\text{face}/P)^{1/t}-1}\).
-- **Price** \({P=\sum_t CF_t\,d_t}\). Coupon = coupon rate × face. Last cash flow = coupon + face.
+**The idea.** A safe bond is a list of fixed payments, and each payment is valued with the rate for its own date. A zero-coupon bond (a "zero") pays one amount, its face value, at the end.
 
-- **Next spot rate from a coupon bond:** \({d_T=\dfrac{P-\sum_{t<T}CF_t\,d_t}{CF_T}}\), then \({r_T=d_T^{-1/T}-1}\).
-- **Yield to maturity** \(y\): the one rate with \({P=\sum_t CF_t/(1+y)^t}\). Coupon rate \(=y\) ⇔ \({\text{price}=\text{face}}\). Yield up ⇔ price down.
-- **Premium, par, discount:** coupon rate \(>y\) → price above face; \(=y\) → at face; \(<y\) → below face. A zero's YTM is its spot rate; a coupon bond's YTM is a blend of the spot rates.
+- **Spot rate** \(r_t\): the yearly rate from today to date \(t\). **Discount factor** \({d_t=1/(1+r_t)^t}\): the price today of 1 paid at \(t\). From a zero that costs \(P\): \({r_t=(\text{face}/P)^{1/t}-1}\).
+- **Price** \({P=\sum_t CF_t\,d_t}\): each payment times its date's factor. The coupon is coupon rate × face; the last payment is coupon + face.
+- **Next spot rate from a coupon bond.** From the price, subtract the payments you can already value; what is left buys the last payment: \({d_T=\dfrac{P-\sum_{t<T}CF_t\,d_t}{CF_T}}\).
+- **Yield to maturity** \(y\): the single rate for all dates that gives the price, \({P=\sum_t CF_t/(1+y)^t}\). Yield up means price down. Coupon rate \(=y\) means price = face; a coupon rate above \(y\) means a price above face.
+- **Forward rate** \(f\): the rate from date 1 to 2, fixed today. Two years at \(r_2\) must equal a year at \(r_1\), then a year at \(f\): \({(1+r_2)^2=(1+r_1)(1+f)}\), so \({1+f=d_1/d_2}\). If \(f\) is the expected rate, rising spot rates mean rates are expected to rise.
 
-- **Forward rate** \(f\) (next year's one-year rate): \({(1+r_2)^2=(1+r_1)(1+f)}\), so \({1+f=d_1/d_2}\). Expectations hypothesis: \(f\) = expected rate, so a rising curve = rates expected to rise. A risk premium on long bonds can tilt the curve up even with no change expected. Zeros of 1 and 2 years both at 0.97 (M26): \(r_1=1/0.97-1=3.09\%\), \(1+f=d_1/d_2=1\), so rates are expected to fall (\(f=0<r_1\)). F23 data: \(f=1.045^2/1.05-1=4.0\%\).
+> **Example (2026 midterm Q1e).** 1- and 2-year zeros both cost 0.97 per 1 of face. Are rates expected to rise? \(r_1=1/0.97-1=3.09\%\) and \({1+f=0.97/0.97=1}\). **No: \(f=0\%\) is below 3.09%, so rates are expected to fall.**
 
-**Recipe: copy a bond, find the arbitrage**
+### Recipe: copy a bond, find the arbitrage
 
-1. Match the target's cash flows starting at the **last** date: units of the longest bond \({=CF^{target}_T/CF^{bond}_T}\).
-2. Go one date back. Gap = target's cash there − cash the bonds already bought pay there. Cover it with the next shorter bond: units = gap / (its cash per unit). Negative = sell short. Repeat back to date 1.
-3. Cost of the copy \(=\sum n_i P_i\), \(n_i\) = units of bond \(i\). This is the fair price.
-4. Market price above cost: sell the target, buy the copy. Below: the reverse. Profit today = the gap. All later cash flows cancel.
+**When to use it.** A bond's price does not fit the others: "find an arbitrage" (2023 final Q2). Arbitrage is a trade that pays today, with no risk and nothing owed later.
 
-> **Check (F23 Q2a–b):** 1-year zero 95.238 → \(r_1=5\%\). Bond B (2-year, 4%) at 99.045 → \({d_2=(99.045-4/1.05)/104=0.9157}\) → \(r_2=0.9157^{-1/2}-1=4.5\%\); a 2-year zero is worth 91.57.
+1. Start at the **last** date. Buy the longest bond to match the target's last payment: units \({=CF^{target}_T/CF^{bond}_T}\).
+2. One date back, find the cash still missing: the target's cash minus what your bonds pay there. Cover it with the next shorter bond. Negative units: sell short (sell a bond you borrowed). Repeat to date 1.
+3. The copy costs \(\sum n_iP_i\) (\(n_i\) units of bond \(i\)): the fair price.
+4. Market price above it: sell the target and buy the copy. Below: the reverse. You keep the difference today; later cash flows cancel.
 
-| F23 Q2c: zero quoted 92 | Today | \(t=1\) | \(t=2\) |
+> **Example (2023 final Q2).** A 1-year zero (face 100) costs 95.238. Bond B pays 4 at date 1 and 104 at date 2 and costs 99.045. A 2-year zero trades at 92. Is there an arbitrage?
+> 1. \(r_1=100/95.238-1=5\%\). B's date-1 coupon is worth \(4/1.05=3.810\), so \(d_2=(99.045-3.810)/104=0.9157\) and \(r_2=0.9157^{-1/2}-1=4.5\%\).
+> 2. The zero is worth \(100\times0.9157=91.57\), but trades at 92: sell it, buy the copy.
+> 3. Copy: \(100/104=0.9615\) of B costs \(0.9615\times99.045=95.236\). It pays \(0.9615\times4=3.846\) at date 1, so short \(3.846/100=0.03846\) of the 1-year zero for \(0.03846\times95.238=3.663\).
+
+| Trade | Today | \(t=1\) | \(t=2\) |
 |---|---|---|---|
 | Sell the 2-year zero | +92 | 0 | −100 |
-| Buy \(100/104=0.9615\) of B | −95.236 | +3.85 | +100 |
-| Short \(3.846/100=0.03846\) of the 1-year zero | +3.663 | −3.85 | 0 |
+| Buy 0.9615 of B | −95.236 | +3.846 | +100 |
+| Short 0.03846 1-yr zero | +3.663 | −3.846 | 0 |
 | **Total** | **+0.427** | 0 | 0 |
 
-- Quoted **below** 91.57 (say 91): buy the zero, sell 0.9615 of B, buy 0.03846 of the 1-year zero → \(-91+95.236-3.663=+0.57\) today.
+**Profit: 0.427 today, with nothing owed later.**
 
-> **Example: copy with zeros (M26 practice).** Buy \(CF_t/\text{face}\) of each \(t\)-year zero. Zeros (face 100) cost 99, 90.7, 88.9 for 1, 2, 3 years. Bond D: face 2,000, coupon 10% → pays 200, 200, 2,200 → buy 2, 2 and 22 zeros → **price \({2(99)+2(90.7)+22(88.9)=2{,}335.2}\)**. Spot rates 1.0%, 5.0%, 4.0%; the YTM solves \({2{,}335.2=\tfrac{200}{1+y}+\tfrac{200}{(1+y)^2}+\tfrac{2{,}200}{(1+y)^3}}\) → \(y=3.96\%\), near the 3-year rate, where most of the cash is.
-
-# First half end and capital structure: duration, startups, MM, WACC
+- **Copy with zeros** (2026 midterm Q4b): buy \(CF_t/\text{face}\) of each zero. Bond D pays 200, 200, 2,200; zeros of face 100 cost 99, 90.7, 88.9. **D costs \(2(99)+2(90.7)+22(88.9)=2{,}335.2\).**
 
 ## Duration and interest-rate risk
 
-- **What it is:** the PV-weighted average wait for a bond's cash; it also gives the price move when yields change. Longer duration → bigger move.
-- **Duration** \(Dur=\dfrac{1}{P}\sum_t t\cdot\dfrac{CF_t}{(1+y)^t}\). With spot rates: weights \(CF_t\,d_t/P\).
+**The idea.** Duration is the average wait for a bond's money, each date weighted by its share of the price. Longer duration means bigger price moves when rates change.
 
-- Zero-coupon bond: \(Dur=T\); coupon bond: \(Dur<T\). Higher coupon → more of the value comes early → shorter duration → less rate risk. Longer maturity → usually longer duration. Portfolio: value-weighted.
-- **Perpetuity:** \({Dur=(1+y)/y}\) (21 years at 5%). **Level annuity:** \({Dur=\tfrac{1+y}{y}-\tfrac{T}{(1+y)^T-1}}\) (9.21 years for 20 years at 4%).
-- **Price change** \(\dfrac{\Delta P}{P}\approx-\dfrac{Dur}{1+y}\,\Delta y\). \({Dur/(1+y)}\) is the modified duration. *Use \(\Delta y\) as a decimal. Good for small changes only.*
-- Price against yield (10-year, 5% coupon): price = face where yield = coupon rate. The duration line touches the curve and lies below it, so it overstates falls and understates rises.
+- **Duration:** \({Dur=\dfrac{1}{P}\sum_t t\cdot\dfrac{CF_t}{(1+y)^t}}\). A zero has \(Dur=T\), its maturity. A higher coupon pays more early, so duration and rate risk are lower. A portfolio's duration is the value-weighted average. *No yield given?* Use the spot-rate factors: \({Dur=\tfrac1P\sum_t t\,CF_t\,d_t}\). Bond D above has 2.75 years, so more rate risk than a 2-year zero (2026 midterm Q4c).
+- **Price change:** \({\dfrac{\Delta P}{P}\approx-\dfrac{Dur}{1+y}\,\Delta y}\), with \(\Delta y\) as a decimal (+2% is 0.02). \(Dur/(1+y)\) is the modified duration. A real fall is a bit smaller than this estimate.
 
-<figure class="csf"><svg viewBox="0 0 240 72" role="img" aria-label="Price of a 10-year 5% bond against its yield: a falling curve, bowed toward the origin, that crosses face value where the yield equals the coupon rate; the straight duration line touches it there and lies below it">
-<path class="ax" d="M26 4 V62 H232"/>
-<text x="4" y="9">price</text><text x="232" y="70" text-anchor="end">yield y →</text>
-<path class="ds" d="M26 36.8 H222 M106 36.8 V62"/><text x="4" y="39">face</text><text x="106" y="70" text-anchor="middle">y = coupon rate</text>
-<path class="nvl" d="M26.0 8.8 L34.0 12.3 L42.0 15.6 L50.0 18.7 L58.0 21.7 L66.0 24.5 L74.0 27.2 L82.0 29.8 L90.0 32.3 L98.0 34.6 L106.0 36.8 L114.0 38.9 L122.0 40.9 L130.0 42.8 L138.0 44.7 L146.0 46.4 L154.0 48.1 L162.0 49.7 L170.0 51.2 L178.0 52.6 L186.0 54.0 L194.0 55.3 L202.0 56.6 L210.0 57.8 L218.0 58.9"/>
-<path class="rd" d="M42 19.5 L170 54.1"/><circle cx="106" cy="36.8" r="1.8"/>
-<text class="nv" x="232" y="12" text-anchor="end">10-year 5% bond</text>
-<text x="32" y="33">premium</text><text x="146" y="43">discount</text>
-<text class="rdt" x="30" y="50">duration line</text><text class="sm" x="30" y="57">true price is above it</text>
-</svg></figure>
+> **Example (2025 midterm Q2).** A 2-year bond pays a 5% coupon on face 1,000 and yields 4%. About how much does its price change if the yield rises by 2%?
 
-> **Check:** 2y bond, 5% coupon, face 1,000, \(y=4\%\): \(P=1{,}018.86\), \(Dur=1.95\), modified 1.88. Rates +2% → price about −3.76%. Exact repricing at 6%: 981.67, −3.65%: the duration line overstates the fall.
+| What you do | With the numbers |
+|---|---|
+| 1. Price: \(50/1.04\) plus \(1{,}050/1.04^2\) | \(48.08+970.78=1{,}018.86\) |
+| 2. Duration: each date × its PV, ÷ price | \((48.08+2\times970.78)\) \(/1{,}018.86=1.953\) |
+| 3. Modified duration | \(1.953/1.04=1.878\) |
+| 4. Price change | \(-1.878\times0.02=-3.76\%\) |
 
-- **Immunize** (protect against rate moves): match \({Dur_A\,V_A=Dur_L\,V_L}\) (A = assets, L = liabilities). With two bonds, weight \(x\) in bond 1 solves \({x\,Dur_1+(1-x)\,Dur_2=Dur_LV_L/V_A}\), which is \(Dur_L\) if \(V_A=V_L\).
+**The price falls about 3.76%.**
 
-> **Example: GM pension.** Owes 100M in 15 years, rates 6% → \(V_L=41.73\)M, \(Dur_L=15\). Assets 41.73M in 1- and 30-year zeros (prices 94.34, 17.41) → **\({w_{30}=(15-1)/(30-1)=48.3\%}\)**: 20.14M in the 30-year, 21.58M in the 1-year.
+- **Immunize** (protect against rate changes): match assets and liabilities, \({Dur_A V_A=Dur_L V_L}\), so a rate change moves both alike.
+- *T-bills (short government bills) are not safe for a pension fund with long promises: when rates fall, the promises gain far more value than the T-bills.*
 
-- Assets shorter than liabilities (pension fund in T-bills): you lose when rates **fall**, because the long liabilities gain value and the T-bills barely do. So T-bills are not safe for a pension fund. Assets longer (bank with long loans): you lose when rates **rise**.
+## Startups: valuation and dilution
 
-## Startups: pre/post-money and dilution
+**When to use it.** A venture capitalist (VC) buys part of a young firm. What is the firm worth, and what do the founders keep?
 
-- **Use for:** what a VC's money buys and how much the founders keep after each round.
-- **Post-money** = pre-money + investment \(I\). Investor's stake \(=I/\text{post}\), so post \(=I/\text{stake}\). *Then pre = post − \(I\). \(I/\text{stake}\) is post, not pre.*
-- Price per share = pre-money / old shares. New shares \(=I\) / price.
-- **Dilution multiplies.** Founder's stake after several rounds \({=\prod_k(1-s_k)}\), \(s_k\) = stake sold in round \(k\). Selling 10% twice leaves 81%; selling 20% once leaves 80%.
-- An earlier investor is diluted by later rounds too: 20% after round A, round B sells 25% → \({20\%\times0.75=15\%}\).
+- **Post-money** = pre-money (the value before the money comes in) + the investment \(I\). The VC's stake is \(I/\text{post}\), so \({\text{post}=I/\text{stake}}\) and \({\text{pre}=\text{post}-I}\).
 
-> **Example: pre and post (F23).** Raise 2M for 20% → post \({2/0.2=10}\)M, **pre 8M**. With 4M old shares: price \({8\text{M}/4\text{M}=2}\), new shares \({2\text{M}/2=1\text{M}}\) = 20% of 5M.
+> **Example (from 2023 final Q1b).** A VC pays 2M for 20% of a firm with 4M shares. Post \(=2/0.2=10\)M, so **pre \(=10-2=8\)M**. A share costs \(8/4=2\), so the VC gets \(2/2=1\)M new shares.
 
-> **Example: staging.** Founders own 100%; the firm needs 8M. All now at 10M pre: founders keep \({10/18=55.6\%}\). All later at 20M pre: \({20/28=71.4\%}\). 2M now at 10M pre, 6M later at 20M pre: \({\tfrac{10}{12}\times\tfrac{20}{26}=64.1\%}\). **If value rises, raising later or in stages dilutes less.** Stages also let the investor stop funding if the firm does badly.
+- **Dilution multiplies.** Each round you keep \(1-s\) of what you had (\(s\) = share sold). Selling 10% twice leaves \(0.9\times0.9=81\%\), more than 80% after selling 20% once (2023 final Q1c).
 
-## Leverage ratios
 
-- \(V=D+E\) at market values. \(\dfrac{D}{V}=\dfrac{D/E}{1+D/E}\), \(\dfrac{E}{V}=\dfrac{1}{1+D/E}\), \(\dfrac{D}{E}=\dfrac{D/V}{1-D/V}\).
-- *“Debt-to-equity 100%” means \({D/V=E/V=50\%}\).*
-- Weights (WACC, removing leverage) use \(D/V\) and \(E/V\); adding leverage uses \(D/E\). \(D/V=40\%\) → \(D/E=0.667\); \(D/E=1/3\) → \(D/V=25\%\).
+# Projects, debt and the cost of capital
+
+## Free cash flow and project NPV
+
+**When to use it.** "Should the firm build this project?" or "forecast next year's free cash flow". Find the cash the project brings in each year, then discount it to today.
+
+- **Free cash flow** \({FCF=(1-\tau)\,EBITDA+\tau\,Dep}\) \({-\,CapEx-\Delta WC}\): the cash left each year after taxes and new investment.
+- Symbols: \(\tau\) = tax rate. EBITDA = revenue minus cash costs (if you get EBIT, profit after depreciation: EBITDA = EBIT + Dep). \(Dep\) = depreciation. CapEx = money spent on machines and buildings. \(\Delta WC\) = change in working capital.
+- *Never put interest in FCF. The cost of debt is already in the discount rate (WACC box).*
+- **Include** the opportunity cost of things you already own (what you could sell or rent them for) and profit lost on your other products. **Leave out** sunk costs (money already spent that you cannot get back), overhead that does not change, and interest.
+- **Working capital** \(WC\) = inventory + money customers owe you − money you owe suppliers, often a % of the same year's sales. The cash flow is the **change** \(WC_t-WC_{t-1}\): a rise ties up cash, so it is an outflow. When the project ends, the WC comes back as an inflow.
+- **Depreciation** spreads a machine's cost over its tax life (the years the tax rules allow). It is not cash. It only lowers tax, by \(\tau\,Dep\) in each year of the tax life. Straight line: \(Dep\) = cost / tax life.
+- **Selling the asset** for \(S\): after-tax salvage \({=S-\tau\,(S-\text{book value})}\), where book value = cost − depreciation taken so far. *If the question says the sale is already after tax, do not tax it again.*
+- **Terminal value** (TV, the value of all cash after year \(N\) if it grows at \(g\) forever): \(TV_N=\tfrac{FCF_{N+1}}{r-g}\). It sits at year \(N\), one year before its first cash flow, so divide it by \((1+r)^N\). Usually \(FCF_{N+1}=FCF_N(1+g)\). *If a line of \(FCF_N\) stops after year \(N\) (CapEx, ΔWC, depreciation), work out \(FCF_{N+1}\) line by line, leaving out what stops.*
+- **NPV** \(=\sum_t FCF_t/(1+r)^t\), with \(r\) the discount rate. Build if NPV > 0. Of several, take the highest NPV. Riskier cash flows need a higher \(r\), so bigger cash flows alone do not prove a higher NPV.
+
+> **Check: one-year forecast (2023 final Q3, 15 points).** Sales are 2.0M this year and grow 10%. Next year, cost of sales is 40% and SG&A (selling, general and admin costs) 5% of sales. WC is 10% of sales, Dep 50k, CapEx 150k, \(\tau=30\%\). What is next year's FCF? Next year's sales are \(2.0\times1.1=2.2\)M, so \({EBITDA=2.2\text{M}(1-0.40-0.05)=1.21\text{M}}\). \({FCF=0.7(1.21\text{M})+0.3(50\text{k})}\) \({-150\text{k}-0.1(2.2\text{M}-2.0\text{M})=692\text{k}}\). **Next year's FCF is 692k.**
+
+- *The exam table also shows this year's SG&A % and CapEx. Those are traps: use next year's.*
+
+> **Example: a project that ends (2026 midterm Q3).** A plant costs 50M now and is depreciated over 5 years, so Dep = 50/5 = 10 a year. EBITDA is revenue 20 minus costs 5 = 15 in years 1 to 5. It needs WC of 5 now, which comes back in year 5. In year 5 it sells for 5 after tax. Tax 20%, \(r=10\%\). A study last year cost 3. Should the firm build?
+
+| What you do | With the numbers |
+|---|---|
+| Year 0: CapEx and WC go out | \(-50-5=-55\) |
+| Years 1–4: taxed EBITDA + tax saving | \(0.8(15)+0.2(10)=14\) |
+| Year 5: also WC back (5) and sale (5) | \(14+5+5=24\) |
+| The study is sunk: leave it out | 0 |
+| Years 1–4: × annuity factor 3.170 (4 years, 10%) | \(14(3.170)=44.38\) |
+| Year 5: discount 5 years | \(24/1.1^5=14.90\) |
+| NPV: add it all up | \(-55+44.38+14.90=4.28\) |
+
+**NPV is +4.28M, so build it.**
+
+- **Project that runs forever, short tax life:** value each piece on its own. The profit is a perpetuity, the tax saving an annuity for the \(n\) years of depreciation, and the WC never comes back: \({NPV=-CapEx-WC_0+\tfrac{(1-\tau)EBITDA}{r}}\) \({+\,\tau\,Dep\cdot\tfrac1r\big[1-(1+r)^{-n}\big]}\).
+
+> **Example (2025 midterm Q4).** A data center costs 100 plus WC 1, earns EBITDA 15 forever and is depreciated over 3 years (Dep 33.3); \(\tau=14\%\), \(r=10\%\). NPV \(=-101+\tfrac{(1-0.14)15}{0.1}+0.14(100/3)(2.487)\) \(=-101+129+11.61\). **NPV is +39.61, so build it.** (2.487 is the 3-year annuity factor at 10%.)
 
 ## Does financing matter? (Modigliani–Miller)
 
-- **The question:** can the debt–equity mix change firm value? Only through frictions: taxes, distress costs.
-- **No taxes, no frictions:** \(V_L=V_U\) (value with debt = value without). Financing only decides who gets the cash flows.
-- Why: investors can borrow on their own, so they pay nothing extra for a firm that borrows for them; debt only slices the same \(V\). Equity then carries all the asset risk on a smaller base, so \(r_E\) rises while \(r_A\) stays.
-- **Cost of assets** \(r_A=\tfrac{D}{V}r_D+\tfrac{E}{V}r_E\) does not move with leverage. *If told \(\beta_D=0\) but \(r_D>r_f\), take \(r_A\) from \(\beta_A\) and the CAPM instead.*
-- **Cost of equity** \(r_E=r_A+\tfrac{D}{E}(r_A-r_D)\) rises with leverage.
+**The question.** Can a firm make itself worth more by changing its mix of debt and equity? Without taxes, no. With taxes, debt adds the value of the tax it saves.
+
+- Symbols: \(D\), \(E\) = market values of the debt and of the shares (equity); \(V=D+E\) = the whole firm. \(r_D\), \(r_E\) = returns that lenders and shareholders require.
+- **No taxes:** \(V_L=V_U\): the firm with debt (levered, L) is worth the same as without (unlevered, U). Debt only splits the same cash between lenders and shareholders. Investors can borrow on their own, so they pay nothing extra for a firm that borrows for them.
+- **Cost of assets** \(r_A=\tfrac{D}{V}r_D+\tfrac{E}{V}r_E\): the return on the whole firm, the average of what lenders and shareholders get. It depends only on the business, so debt does not change it.
+- **Cost of equity** \(r_E=r_A+\tfrac{D}{E}(r_A-r_D)\). More debt puts the same business risk on fewer equity dollars, so \(r_E\) rises.
+
 <figure class="csf"><svg viewBox="0 0 240 68" role="img" aria-label="Returns against debt-to-equity: cost of equity rises in a straight line, cost of assets stays flat, cost of debt is flat and lower, WACC with taxes falls slowly">
 <path class="ax" d="M22 4 V58 H232"/>
 <text x="232" y="66" text-anchor="end">debt-to-equity D/E →</text><text x="26" y="8">return</text>
 <path class="nvl" d="M22 34 L190 8"/><text class="nv" x="194" y="10">r<tspan dy="1.5" class="sb">E</tspan><tspan dy="-1.5"> rises</tspan></text>
 <path class="ax" d="M22 34 H190"/><text x="194" y="33">r<tspan dy="1.5" class="sb">A</tspan><tspan dy="-1.5"> flat</tspan></text>
-<path class="rd" d="M22 34 L190 40"/><text class="rdt" x="194" y="43">WACC if taxed</text>
+<path class="rd" d="M22 34 Q85 36.6 190 37"/><text class="rdt" x="194" y="43">WACC if taxed</text>
 <path class="ds" d="M22 50 H190"/><text x="194" y="53">r<tspan dy="1.5" class="sb">D</tspan></text>
 </svg></figure>
 
-- *“Debt is cheaper, so use more” is wrong:* more debt makes the equity riskier, \(r_E\) rises, and \(r_A\) stays the same.
-
-> **Example: “cheap” debt.** Project costs 90, pays 150 or 50 (even odds), \(r_A=16\%\) → \({NPV=-90+100/1.16=-3.8}\). Borrow 49 risk-free at 2.04% (repay 50); equity puts in 41. At 16% the equity NPV looks like \({-41+50/1.16=+2.1}\): wrong. (All equity risks 90 for +67% or −44%; with debt the equity risks 41 for +144% or −100%: riskier, so a higher \(r_E\).) Equity is worth \({86.2-49=37.2}\), so \({r_E=16\%+\tfrac{49}{37.2}(16\%-2.04\%)=34.4\%}\) → \({-41+50/1.344=-3.8}\). **Same NPV: without taxes financing adds nothing.**
-
-- **With taxes:** \({V_L=V_U+PV(\text{tax shield})}\) \({-\,PV(\text{distress costs})}\). Tax shield each year \({=\tau\times r_D\times D}\). Its PV \(=V_L-V_U\): the same FCF valued at the WACC minus valued at \(r_A\). Year by year (constant \(D/V\)): discount \(\tau\,r_D\,D\) at \(r_A\).
-
-> **Example: tax shield (Flower Farm).** Cost 200, FCF 17.775 a year forever, \(D/V=60\%\), \(r_D=7.75\%\), \(r_E=12\%\), \(\tau=21\%\) → \({WACC=0.6(7.75\%)(0.79)+0.4(12\%)=8.47\%}\), \(V_L=209.77\), NPV +9.77. At \({r_A=0.6(7.75\%)+0.4(12\%)=9.45\%}\): \(V_U=188.10\), NPV −11.90. Check: \({D=0.6(209.77)=125.86}\), shield \({0.21(7.75\%)(125.86)=2.0484}\) a year, \({2.0484/0.0945=21.68=V_L-V_U}\). **Debt makes this project worth doing.**
-
-- **Trade-off:** add debt until the extra tax saving equals the extra expected distress cost (lost customers, forced asset sales, legal fees). Firms with stable cash flows and physical assets can carry more debt. Direct distress costs (fees) are about 3–10% of asset value; indirect ones (lost sales, fire sales) are likely big.
-
-<figure class="csf"><svg viewBox="0 0 240 68" role="img" aria-label="Firm value against debt ratio: flat without taxes, rising with the tax shield, hump-shaped once distress costs are included">
-<path class="ax" d="M22 6 V58 H232"/>
-<text x="230" y="66" text-anchor="end">debt ratio D/V →</text><text x="26" y="8">firm value</text>
-<path class="ds" d="M22 46 H228"/><text x="27" y="55">no taxes: flat</text>
-<path class="nvl" d="M22 46 L210 12"/><text class="nv" x="146" y="15" text-anchor="end">with tax shield</text>
-<path class="rd" d="M22 46 Q140 24.6 214 56"/><text class="rdt" x="234" y="36" text-anchor="end">after distress costs</text>
-<path class="ds" d="M110 37 V58"/><text x="113" y="55">best D/V</text>
-</svg></figure>
+- *"Debt is cheaper, so more debt lowers the cost of capital" is wrong. Each dollar of cheap debt makes the equity riskier, so shareholders ask more and \(r_A\) stays the same.*
+- **With taxes:** interest is paid before tax, so debt saves tax of \(\tau\,r_D\,D\) each year (the tax shield). \({V_L=V_U+PV(\text{tax shield})}\). In this course, discount the tax shield at \(r_A\): \(D/V\) is assumed to stay fixed, so the debt and its tax saving rise and fall with the firm's value.
+- **Trade-off:** more debt also raises the risk of financial distress (lost customers, legal fees). Firms borrow until the extra tax saving equals the extra expected distress cost.
 
 ## Betas and leverage
 
-- **Use for:** moving between the equity beta (what the market shows) and the asset beta (the business).
+**When to use it.** You know the beta of a firm's shares and need the beta of its business, or the beta at a new debt level.
+
+- **Beta** \(\beta\) says how much a return moves with the whole stock market. \(\beta=1\) moves like the market; \(\beta=0\) does not move with it. Page 3 explains it fully.
+- **CAPM** (capital asset pricing model) turns a beta into the return investors require: \({r=r_f+\beta\,(E[r_M]-r_f)}\). \(r_f\) = risk-free rate (safe government debt), \(E[r_M]\) = expected market return, \(E[r_M]-r_f\) = market risk premium. *Check whether the question gives \(E[r_M]\) or the premium.*
+- **Ratios.** \(\tfrac{D}{V}=\tfrac{D/E}{1+D/E}\), \(\tfrac{E}{V}=1-\tfrac{D}{V}\), \(\tfrac{D}{E}=\tfrac{D/V}{1-D/V}\). *"Debt-to-equity 100%" means \(D=E\), so \(D/V=E/V=50\%\).*
 
 <figure class="csf"><svg viewBox="0 0 240 38" role="img" aria-label="Market-value balance sheet: assets on the left equal debt plus equity on the right">
 <rect class="bx" x="6" y="3" width="108" height="32"/><rect class="bx" x="126" y="3" width="108" height="14"/><rect class="bx" x="126" y="17" width="108" height="18"/>
@@ -267,185 +257,162 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <text x="120" y="22" text-anchor="middle">=</text>
 </svg></figure>
 
-- The left side is the value-weighted average of the right side. A change in debt changes only the right side; \(\beta_A\) and \(r_A\) stay.
-- **Remove leverage** \(\beta_A=\dfrac{D}{V}\beta_D+\dfrac{E}{V}\beta_E\).
-- **Add leverage** \(\beta_E=\beta_A+\dfrac{D}{E}(\beta_A-\beta_D)\).
-- If \(\beta_D=0\): \({\beta_A=\beta_E\cdot E/V}\) and \({\beta_E=\beta_A(1+D/E)}\).
-- *No tax term in these formulas in this course.*
-- If the question says \(\beta_D=0\): use 0 here, and still use its \(r_D\) in the WACC, even if \(r_D>r_f\).
-- Debt called risky and no \(\beta_D\) given: \({\beta_D=(r_D-r_f)/(E[r_M]-r_f)}\).
+- \(\beta_A\) is the value-weighted average of \(\beta_D\) and \(\beta_E\). Changing the debt changes only the right side, so \(\beta_A\) stays.
+- **Remove leverage** \(\beta_A=\tfrac{D}{V}\beta_D+\tfrac{E}{V}\beta_E\). **Add leverage** \(\beta_E=\beta_A+\tfrac{D}{E}(\beta_A-\beta_D)\).
+- Most questions say \(\beta_D=0\) (the debt is treated as safe). Then \({\beta_A=\beta_E\cdot E/V}\) and \({\beta_E=\beta_A(1+D/E)}\).
+- *This course uses no tax term in these formulas.*
 
-## WACC
+## WACC (weighted average cost of capital)
 
-- **What it is:** the return all investors require, net of the tax saving on interest.
-- \({WACC=\dfrac{E}{V}\,r_E+\dfrac{D}{V}\,r_D\,(1-\tau)}\). *Market values, not book values.*
-- Why \((1-\tau)\): interest is paid before tax, so each dollar of interest costs the firm only \(1-\tau\). That is how the WACC counts the tax shield.
-- Discount FCF (which has no interest in it) at the WACC: \(V=\dfrac{FCF_1}{WACC-g}\), \({FCF_1=FCF_0(1+g)}\). \({\text{Equity}=V+\text{cash}-D}\).
-- *Do not also add the tax shield to the cash flows: the \((1-\tau)\) already counts it.*
-- No debt: \(WACC=r_E\) = the CAPM return at \(\beta_A\).
-- Use the WACC only if \(D/V\) stays constant and the project is as risky as the firm. *A project with different risk needs its own beta, not the firm's WACC.*
+- **What it is:** the average return the firm pays lenders and shareholders, after the tax saving on interest. Discount the firm's FCF at it.
+- \({WACC=\tfrac{E}{V}\,r_E+\tfrac{D}{V}\,r_D\,(1-\tau)}\). *Use market values of \(D\) and \(E\), not book values.*
+- Why \((1-\tau)\): interest lowers tax, so each dollar of interest costs the firm only \(1-\tau\). That is how the WACC counts the tax shield. *So do not also add the tax shield to the FCF: you would count it twice.*
+- **Firm value** when FCF grows at \(g\) forever: \(V=\tfrac{FCF_1}{WACC-g}\), with \({FCF_1=FCF_0(1+g)}\) because this year's \(FCF_0\) is already paid. Equity = \(V\) + cash − debt. Price per share = equity / number of shares.
+- No debt: \(WACC=r_E=r_A\).
+- Use the WACC only if the project is as risky as the firm and \(D/V\) stays the same. *A project in another business needs its own beta (comparables recipe below).*
 
 ## Recipe: the firm changes its debt
 
-- **Use for:** “the firm pays down or adds debt: new \(r_E\), WACC, value?” (F23 Q6, 25 pts).
+**When to use it.** "The firm repays its debt (or borrows more). Find the new cost of equity, WACC and value" (2023 final Q6, 25 points).
 
-1. Old cost of equity: \({r_E=r_f+\beta_E(E[r_M]-r_f)}\). Turn \(D/E\) into \(D/V\).
-2. Old WACC, then old value \(V=\dfrac{FCF_0(1+g)}{WACC-g}\).
-3. Asset beta at the **old** weights: \({\beta_A=\tfrac{D}{V}\beta_D+\tfrac{E}{V}\beta_E}\).
-4. New equity beta at the **new** \(D/E\): \({\beta_E=\beta_A+\tfrac{D}{E}(\beta_A-\beta_D)}\), which is \({\beta_A(1+D/E)}\) if \(\beta_D=0\). Then the new \(r_E\) from the CAPM.
-5. New WACC at the new weights → new \(V\).
-6. Explain: the value changes by the change in the PV of the tax shield. With no taxes it would not change.
+**The idea.** The business does not change, so \(\beta_A\) stays. Only the split changes: less debt makes the equity safer, so \(r_E\) falls. The value moves only by the tax shield gained or lost.
 
-- *Get the new \(r_E\) from \(\beta_A\) and the CAPM. Here averaging gives \(0.5(13\%)+0.5(5\%)=9\%\), but the CAPM at \(\beta_A=0.9\) gives 8.5%: the data say \(\beta_D=0\) yet \(r_D=5\%>r_f\). Use 8.5%.*
+> **Question (2023 final Q6).** \(r_f=4\%\), market premium 5%. The firm has \(D/E=1\), \(\beta_E=1.8\), \(\beta_D=0\), \(r_D=5\%\), \(\tau=30\%\). Its FCF was 100 this year and grows 2% a year forever. It repays all its debt. Find \(r_E\), WACC and value before and after.
 
-**F23 Q6:** \(r_f=4\%\), premium 5%, \(r_D=5\%\), \(\beta_D=0\), \(\tau=30\%\), \(FCF_0=100\), \(g=2\%\) → \(FCF_1=102\). \(r_E=4\%+5\%\,\beta_E\); \(V=102/(WACC-2\%)\).
+| What you do | With the numbers |
+|---|---|
+| 1. Old \(D/V\) and \(E/V\) from \(D/E\) | both \(\tfrac{1}{1+1}=0.5\) |
+| 2. Old \(r_E\) by the CAPM | \(4\%+1.8(5\%)=13\%\) |
+| 3. Old WACC | \(0.5(13\%)+0.5(5\%)(0.7)=8.25\%\) |
+| 4. Old value: \(FCF_1=100(1.02)=102\) over \(8.25\%-2\%\) | \(102/0.0625=\mathbf{1{,}632}\) |
+| 5. \(\beta_A\) at the **old** weights | \(0.5(0)+0.5(1.8)=0.9\) |
+| 6. New \(\beta_E\) at the **new** \(D/E=0\) | \(0.9(1+0)=0.9\) |
+| 7. New \(r_E\) by the CAPM | \(4\%+0.9(5\%)=8.5\%\) |
+| 8. New WACC (no debt: \(=r_E\)) | \(8.5\%\) |
+| 9. New value, as in step 4 | \(102/0.065=\mathbf{1{,}569}\) |
 
-| | Before: \(D/E=1\) | After: no debt |
-|---|---|---|
-| \(D/V\) | 0.5 | 0 |
-| \(\beta_E\) | 1.8 (given) | \(=\beta_A=0.9\) |
-| \(r_E\) | 13% | 8.5% |
-| WACC | \(0.5(13\%)+0.5(5\%)(0.7)=8.25\%\) | \(=r_E=8.5\%\) |
-| \(V\) | **1,632** | **1,569** |
+**The value falls by 1,632 − 1,569 = 63 because the tax shield on the debt is gone. Without taxes, changing the debt would not change the value (MM box).**
 
-- Value falls 63: the PV of the tax shield is gone. With no taxes it would not move.
-- More debt instead: the same steps in reverse; \(V\) rises by the PV of the tax shield (1,569 → 1,632).
+- *When betas are given, get the new \(r_E\) from \(\beta_A\) and the CAPM (8.5%). Averaging the old costs (MM box) gives \(0.5(13\%)+0.5(5\%)=9\%\) here, because \(r_D=5\%\) is above \(r_f=4\%\) although \(\beta_D=0\). Still use \(r_D=5\%\) in the old WACC.* No betas given? Then average.
 
-> **Variant: to \(D/E=0.5\) instead.** \(\beta_E=0.9(1.5)=1.35\), \(r_E=10.75\%\); \(D/V=1/3\): \(WACC=\tfrac23(10.75\%)+\tfrac13(5\%)(0.7)=8.33\%\) → \(V=102/0.0633=1{,}611\).
-
-> **Example: add debt to an all-equity firm.** \(\beta_A=0.84\), \(r_f=3\%\), \(E[r_M]=10\%\) → \(r_A=8.88\%\). Move to \(D/V=40\%\) (\({D/E=0.4/0.6=2/3}\)), \(\beta_D=0\), borrow at \(r_D=3\%\), \(\tau=30\%\) → \({\beta_E=0.84(1+2/3)=1.40}\), \({r_E=3\%+1.4(7\%)=12.8\%}\) → **\({WACC=0.6(12.8\%)+0.4(3\%)(0.7)=8.52\%}\)**, below \(r_A\) because of the tax shield.
+> **Borrowing more instead** uses the same steps, and the value rises by the tax shield. Example: a firm with no debt has \(\beta_A=0.84\), \(r_f=3\%\), \(E[r_M]=10\%\) (premium 7%), \(\tau=30\%\). It borrows at 3% (\(\beta_D=0\)) up to \(D/V=40\%\), so \(D/E=0.4/0.6=2/3\). Then \(\beta_E=0.84(1+2/3)=1.40\), \(r_E=3\%+1.4(7\%)=12.8\%\) and \({WACC=0.6(12.8\%)+0.4(3\%)(0.7)=8.52\%}\). **The WACC falls below \(r_A=3\%+0.84(7\%)=8.88\%\) because of the tax shield.**
 
 ## Recipe: discount rate from comparable firms
 
-- **Use for:** a project unlike the firm: borrow the asset beta of firms that do only that (Review Q3, 20 pts).
+**When to use it.** The project is in another business, so the firm's own beta and WACC are wrong for it (review session Q3, 40 points). Use the beta of firms that do only that business (comparables).
 
-1. For each comparable: \(\beta_E=\dfrac{E[r]-r_f}{E[r_M]-r_f}\) if you are given its expected return.
-2. Remove **its own** leverage. If \(\beta_D=0\): \({\beta_A=\beta_E\cdot E/V}\), with \({E/V=1-D/V}\); else the full formula. *Never average equity betas.*
-3. Average the asset betas.
-4. Project financed with equity only: \({r=r_f+\beta_A(E[r_M]-r_f)}\). With debt: add leverage at **your** \(D/E\) → \(r_E\) → WACC.
-5. Discount the FCF and terminal value at that rate.
+**The idea.** Comparables' equity betas differ partly because of their debt. Remove each firm's own debt to get its asset beta: the risk of the business alone, which your project shares. *Never average equity betas.* If the project uses debt too, add leverage back at **your** \(D/E\) after step 6 (Betas box), then use the WACC.
 
-- Why remove leverage first: comparables' equity betas differ partly because of their debt. \(\beta_A\) is the risk of the business alone, which your project shares.
+> **Question (review session Q3).** A firm with asset beta 1.5 looks at a project in a new business, paid for with equity only. \(r_f=3\%\), premium 8%, \(\tau=35\%\). CapEx is 5 now, depreciated over years 1 and 2 (2.5 a year). WC rises by 0.3 in each of years 0, 1 and 2 and never comes back. EBITDA is 0.9 in year 3, then grows 1.5% a year forever. Comparable A: expected return 19%, \(D/V=0.5\). Comparable B: 12.6%, \(D/V=0.25\). Both have \(\beta_D=0\). What is the NPV at the firm's own rate, and at the comparables' rate?
 
-> **Check:** \(r_f=3\%\), premium 8%, \(\beta_D=0\). A: 19%, \(D/V=0.5\) → \(\beta_E=2\), \(\beta_A=1\). B: 12.6%, \(D/V=0.25\) → \(\beta_E=1.2\), \(\beta_A=0.9\). Average 0.95 → \(r=10.6\%\).
-
-**Review Q3:** \(\tau=35\%\); CapEx 5 at 0, Dep 2.5 in years 1–2, ΔWC 0.3 in years 0–2; EBITDA 0.9 from year 3, growing 1.5%; \(TV_2=0.585/(r-0.015)\).
-
-| | 0 | 1 | 2 | 3 on |
+| Year | 0 | 1 | 2 | 3 on |
 |---|---|---|---|---|
 | \((1-\tau)EBITDA\) | | | | 0.585 |
 | \(+\tau\,Dep\) | | 0.875 | 0.875 | |
 | \(-CapEx-\Delta WC\) | −5.3 | −0.3 | −0.3 | |
-| \(FCF\) | −5.3 | 0.575 | 0.575 | in \(TV_2\) |
-| \(TV_2\) at 15% | | | 4.333 | |
-| PV (FCF + TV) at 15% | −5.3 | 0.500 | 3.711 | |
+| FCF | −5.3 | 0.575 | 0.575 | grows |
 
-> **Example: project NPV (Review Q3a/c, 30 pts).** Own \(\beta_A=1.5\) → \(r=15\%\) → **NPV −1.09: reject**. Comparables' \(\beta_A=0.95\) → \(r=10.6\%\): \(TV_2=6.429\), \({-5.3+0.575/1.106+7.004/1.106^2=+0.95}\) → **build**.
+In the table, \(0.585=0.65(0.9)\), \(0.875=0.35(2.5)\) and \(-5.3=-5-0.3\).
 
-> **With debt:** the same project at \(D/E=0.5\), \(\beta_D=0\), \(r_D=3\%\): \(\beta_E=0.95(1.5)=1.425\), \(r_E=3\%+1.425(8\%)=14.4\%\), \(WACC=\tfrac23(14.4\%)+\tfrac13(3\%)(0.65)=10.25\%\).
+| What you do | With the numbers |
+|---|---|
+| 1. TV sits at year 2, one year before its first cash | \(TV_2=0.585/(r-0.015)\) |
+| 2. Firm's own rate, and the TV | \({3\%+1.5(8\%)=15\%}\), \({TV_2=0.585/(0.15-0.015)=4.333}\) |
+| 3. NPV: year 1 \(\div1.15\), year 2 (\(0.575+4.333\)) \(\div1.15^2\) | \(-5.3+0.500+3.711=-1.09\) |
+| 4. Each \(\beta_E\) from the CAPM: \((E[r]-r_f)/\)premium | A: \({(19-3)/8=2}\); B: \({(12.6-3)/8=1.2}\) |
+| 5. Remove each one's **own** debt: \(\beta_E\cdot E/V\) | A \(0.5(2)=1.0\); B \(0.75(1.2)=0.9\) |
+| 6. Average the asset betas | \((1.0+0.9)/2=0.95\) |
+| 7. Project rate (equity only), and the TV | \({3\%+0.95(8\%)=10.6\%}\), \({TV_2=0.585/0.091=6.429}\) |
+| 8. NPV: year 1 \(\div1.106\), year 2 (\(0.575+6.429\)) \(\div1.106^2\) | \(-5.3+0.520+5.726=+0.95\) |
+
+**At the firm's own 15% the NPV is −1.09M, which says reject. At the right rate, 10.6%, it is +0.95M, so build it:** the project is safer than the firm.
+
+
 
 # Second half: portfolios, CAPM, forwards
 
 ## Portfolios of risky assets
 
-- **What diversification does:** each firm's own news (a fire, a lawsuit) is offset by other firms' news and averages out. Moves that hit all firms together (recessions, rates) do not. A big portfolio keeps only the second kind.
-- \({\Cov(r_1,r_2)=\rho_{12}\,\sigma_1\,\sigma_2}\), with \(-1\le\rho\le1\). *Work in decimals: \(\sigma=20\%\) → \(\sigma^2=0.04\).*
-- Weights sum to 1; a negative weight is a short sale. \({E[r_P]=\sum_i w_i\,E[r_i]}\).
-- **From scenarios:** \({E[r]=\sum_s p_s r_s}\), \({\sigma^2=\sum_s p_s\,(r_s-E[r])^2}\), \({\Cov=\sum_s p_s(r_{1s}-E r_1)(r_{2s}-E r_2)}\). E.g. 0, 10, 20% with chances 10, 50, 40% → 13%, \(\sigma=6.4\%\).
-- **Two assets** \({\sigma_P^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2\,w_1w_2\,\rho_{12}\,\sigma_1\sigma_2}\)
+**The idea.** Each firm's own news (a fire, a lawsuit) is offset by other firms' news, so in a big portfolio it averages out. News that hits all firms together (a recession) does not. So even the whole market is still risky.
 
-> **Example: two-asset risk (Review Q4).** ABC: 6%, \(\sigma=9\%\). PQR: 10%, \(\sigma=20\%\). \(\rho=0.2\) → \({\Cov=0.2(0.09)(0.20)=0.0036}\). 50/50: \({\sigma_P^2=0.25(0.0081)+0.25(0.04)}\) \({+\,2(0.25)(0.0036)=0.0138}\) → \(\sigma_P=11.76\%\), below the average 14.5%, with \(E[r_P]=8\%\). Lowest-risk mix: **\(w_{ABC}=89.0\%\)**.
+- **The words.** \(E[r]\) = expected return, the average return you expect. \(\sigma\) = standard deviation: how much the return swings (its risk). \(\rho\) = correlation of two returns, from −1 (always opposite) to +1 (always together). \(w_i\) = the share of your money in asset \(i\). The weights add up to 1. A negative weight is a short sale: you sell a share you borrowed.
+- **Covariance** \({\Cov_{12}=\rho_{12}\,\sigma_1\,\sigma_2}\): how much two returns move together. *Work in decimals: \(\sigma=20\%\) is 0.20, so \(\sigma^2=0.04\), not 400.*
+- **Portfolio return** \({E[r_P]=w_1E[r_1]+w_2E[r_2]}\): the weighted average of the returns.
+- **Portfolio risk, two assets** \({\sigma_P^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\Cov_{12}}\). Take the square root to get \(\sigma_P\). With more assets, add \(w_i^2\sigma_i^2\) for every asset and \(2w_iw_j\Cov_{ij}\) for every pair.
+- If \(\rho<1\) (weights positive), \(\sigma_P\) is below the weighted average of the \(\sigma\)'s: the gain from diversification. \(\rho=1\) gives no gain; with \(\rho=-1\) one mix has zero risk.
+- **Lowest-risk mix (minimum-variance portfolio)** \({w_1=\dfrac{\sigma_2^2-\Cov_{12}}{\sigma_1^2+\sigma_2^2-2\Cov_{12}}}\) and \(w_2=1-w_1\).
 
-> **Example: a “dominated” stock still helps.** ABC 20%, \(\sigma=20\%\); XYZ 15%, \(\sigma=25\%\); \(\rho=0.2\) → \(\Cov=0.01\). 60/40: \(\sigma=17.09\%\). Target 19.5% (90/10): \(\sigma=18.66\%<20\%\) for ABC alone: low \(\rho\) makes a worse stock useful.
+> **Question (numbers from review session Q4).** Stock ABC: \(E[r]=6\%\), \(\sigma=9\%\). Stock PQR: \(E[r]=10\%\), \(\sigma=20\%\). Their correlation is 0.2. How risky is a 50/50 mix, and which mix has the lowest risk?
 
-- **More assets:** add \(w_i^2\sigma_i^2\) for every asset and \({2\,w_iw_j\Cov_{ij}}\) for every pair.
+| What you do | With the numbers |
+|---|---|
+| 1. Covariance from \(\rho\) | \(0.2(0.09)(0.20)=0.0036\) |
+| 2. Variance of the 50/50 mix | \(0.25(0.0081)+0.25(0.04)\) \(+\,2(0.25)(0.0036)=0.013825\) |
+| 3. Risk and return of the mix | \(\sigma_P=\sqrt{0.013825}=11.76\%\); \(E[r_P]=0.5(6)+0.5(10)=8\%\) |
+| 4. Lowest-risk weight in ABC | \((0.04-0.0036)/(0.0081+0.04-2(0.0036))\) \(=0.0364/0.0409=89.0\%\) |
 
-- If \(\rho<1\) and both weights are positive, \(\sigma_P\) is below the weighted average of the \(\sigma\)'s. That is diversification.
-
-<figure class="csf"><svg viewBox="0 0 240 72" role="img" aria-label="Expected return against risk for mixes of two assets: a straight line when the correlation is 1, a curve bending left when it is 0, and two lines reaching zero risk when it is minus 1">
-<path class="ax" d="M22 4 V62 H234"/>
-<text x="234" y="70" text-anchor="end">risk σ →</text><text x="26" y="9">E[r]</text>
-<path class="ds" d="M84.5 52.2 L209.5 12.9"/>
-<path class="nvl" d="M84.5 52.2 L82.1 50.2 L81.3 48.3 L82.1 46.3 L84.5 44.3 L93.3 40.4 L105.9 36.5 L120.8 32.5 L137.2 28.6 L154.6 24.7 L172.5 20.8 L190.9 16.8 L209.5 12.9"/>
-<path class="rd" d="M84.5 52.2 L22 42.4 L209.5 12.9"/>
-<circle cx="84.5" cy="52.2" r="2"/><text x="89" y="59">asset 1</text>
-<circle cx="209.5" cy="12.9" r="2"/><text x="205" y="9" text-anchor="end">asset 2</text>
-<text x="234" y="42" text-anchor="end">ρ = 1 (dashed): no gain</text>
-<text class="nv" x="234" y="50" text-anchor="end">ρ = 0: bends left</text>
-<text class="rdt" x="234" y="58" text-anchor="end">ρ = −1: can reach σ = 0</text>
-</svg></figure>
-
-- **Many stocks:** \(\sigma_P^2\) falls toward the average covariance, not to zero. Firm-specific risk goes; market risk stays, so even a portfolio of all stocks is risky. Equal weights, all \(\sigma\) and \(\rho\) alike: \({\sigma_P^2=\sigma^2\big[\tfrac1N+(1-\tfrac1N)\rho\big]}\), floor \(\sigma\sqrt\rho\).
-
-- **Target return \(\mu\) from two risky assets (no \(r_f\)):** \({w_1=\dfrac{\mu-E[r_2]}{E[r_1]-E[r_2]}}\).
-- **Lowest-risk (minimum-variance) mix of two:** \({w_1=\dfrac{\sigma_2^2-\Cov_{12}}{\sigma_1^2+\sigma_2^2-2\,\Cov_{12}}}\). If \(\rho=0\): \(w_1=\dfrac{\sigma_2^2}{\sigma_1^2+\sigma_2^2}\).
+**The 50/50 mix has 11.76% risk, below the 14.5% average of 9% and 20%. The lowest-risk mix is 89% ABC, 11% PQR.**
 
 ## Adding the risk-free asset
 
-- Put \(w\) in a risky mix \(P\), the rest in \(r_f\). Your portfolio: \({E[r]=r_f+w\,(E[r_P]-r_f)}\), \({\sigma=|w|\,\sigma_P}\). \(w>1\) means borrowing.
-- Target return \(\mu\): \(w=\dfrac{\mu-r_f}{E[r_P]-r_f}\). Target risk: \({w=\sigma_{target}/\sigma_P}\).
-- **Sharpe ratio** \(SR=\dfrac{E[r_P]-r_f}{\sigma_P}\) = slope of the line from \(r_f\) through \(P\) (the capital allocation line, CAL). Mixing with \(r_f\) does not change it.
+**The idea.** The risk-free asset (T-bills) pays \(r_f\) for sure, so its \(\sigma\) is 0. Mixing a risky portfolio \(P\) with T-bills puts you on a straight line from \(r_f\) through \(P\). A steeper line gives more return per unit of risk. So pick the risky portfolio with the steepest line, then choose how much to hold.
 
-> **Example: which stock to mix with \(r_f\) (Review Q4a).** \(r_f=2\%\). \(SR_{ABC}=4/9=0.444\), \(SR_{PQR}=8/20=0.40\) → **choose ABC**. At ABC's 9% risk, PQR with \(r_f\) gives \(w=0.45\) and only \(2+0.45(8)=5.6\%<6\%\).
+- **Your mix** \({E[r]=r_f+w\,(E[r_P]-r_f)}\) and \({\sigma=w\,\sigma_P}\), with \(w\) in \(P\) and \(1-w\) in T-bills. In words: you earn \(r_f\) plus \(w\) times \(P\)'s extra return, with \(w\) times its risk. \(w>1\) means you borrow at \(r_f\) to buy more of \(P\).
+- **Weight for a target return \(\mu\):** \({w=(\mu-r_f)/(E[r_P]-r_f)}\); for a target risk, \({w=\sigma_{target}/\sigma_P}\).
+- **Sharpe ratio** \({SR=(E[r_P]-r_f)/\sigma_P}\): extra return per unit of risk, which is the slope of the line. Mixing with T-bills does not change it.
+- **Which risky portfolio?** The one with the highest Sharpe ratio, called the tangency portfolio \(T\). Its line gives more return at every level of risk. *Not the one with the highest return or the lowest \(\sigma\).* How cautious you are changes only the split between \(T\) and T-bills, never the mix inside \(T\).
+- **Tangency mix of two risky assets.** Write \(e_i=E[r_i]-r_f\), asset \(i\)'s extra return over T-bills. Then \({w_1=\dfrac{e_1\sigma_2^2-e_2\Cov_{12}}{e_1\sigma_2^2+e_2\sigma_1^2-(e_1+e_2)\Cov_{12}}}\) and \(w_2=1-w_1\).
 
-- **Which risky portfolio?** The one with the highest Sharpe ratio. Call it \(T\), the tangency portfolio. Its line beats every other line at any level of risk. *Not the highest return or the lowest \(\sigma\).*
-- **Tangency mix \(T\) of two risky assets.** With \({e_i=E[r_i]-r_f}\): \({w_1=\dfrac{e_1\sigma_2^2-e_2\Cov_{12}}{e_1\sigma_2^2+e_2\sigma_1^2-(e_1+e_2)\Cov_{12}}}\), \({w_2=1-w_1}\).
+> **Question (review session Q4, continued).** \(r_f=2\%\); ABC and PQR as above. (a) Which one stock should you combine with T-bills? (b) What is the best mix of the two, and its risk at a 6% target?
 
-> **Example: tangency mix (Review Q4).** \(e_1=4\%\), \(e_2=8\%\): \(w_{ABC}=\tfrac{0.04(0.04)-0.08(0.0036)}{0.04(0.04)+0.08(0.0081)-0.12(0.0036)}=\tfrac{0.001312}{0.001816}=72.2\%\), \(E[r_T]=7.11\%\), \(\sigma_T=9.36\%\), \(SR=0.546\), above either stock alone (0.444, 0.40).
+| What you do | With the numbers |
+|---|---|
+| 1. (a) Sharpe ratios | ABC \((6-2)/9=0.444\); PQR \((10-2)/20=0.40\): **choose ABC** |
+| 2. (b) Tangency weight in ABC (\(e\): 0.04, 0.08) | top \(0.04(0.04)-0.08(0.0036)=0.001312\); bottom \(0.04(0.04)+0.08(0.0081)-(0.04+0.08)(0.0036)=0.001816\); \(w=72.2\%\) |
+| 3. Return, risk and Sharpe ratio of \(T\) | \(0.722(6)+0.278(10)=7.11\%\); \(\sigma_T=\sqrt{0.008753}=9.36\%\) (two-asset formula); \((7.11-2)/9.36=0.546\) |
+| 4. Weight in \(T\) for 6%, and its risk | \(w=(6-2)/(7.11-2)=0.783\); \(\sigma=0.783(9.36)=7.33\%\) |
 
-> **Example: use \(T\) for a target (Review Q4).** Target 6%: \(w=(6-2)/5.11=0.783\) in \(T\) → \({\sigma=w\,\sigma_T=7.3\%}\), against 9% for ABC alone: same return, about a fifth less risk.
+**The best mix is 72% ABC, 28% PQR. Its Sharpe ratio beats both stocks. It reaches 6% with 7.33% risk instead of 9% (ABC alone).**
 
-- **Formulate the best mix:** \(\max_{w}\ \big(w\,E[r_1]+(1-w)E[r_2]-r_f\big)\big/\sqrt{w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho\,\sigma_1\sigma_2}\). Then mix \(T\) with \(r_f\) for the target.
-- Everyone holds the same \(T\) plus \(r_f\). Risk preferences only decide how much goes in each.
-
-> **Example: three investors.** \(T\) = 25% A, 50% B, 25% C. Wealth 500, 1,000, 1,500, with 100, 200 and −300 in \(r_f\) (the last one borrows). Their A holdings \({0.25(400+800+1{,}800)=750}\) of 3,000 = **25%**; B 50%, C 25%. Lending nets to 0: together they hold \(T\), so \(T\) is the market.
-
-<figure class="csf"><svg viewBox="0 0 240 112" role="img" aria-label="Expected return against standard deviation: curved frontier of risky assets, and the straight line from the risk-free rate that touches it at the tangency portfolio">
-<path class="ax" d="M22 4 V100 H234"/>
-<text x="232" y="109" text-anchor="end">risk σ →</text><text x="2" y="9">E[r]</text>
-<path class="nvl" d="M175 95 Q40 62 190 18"/>
-<path class="rd" d="M22 78 L225 4"/>
-<circle cx="159.5" cy="27.8" r="2.4"/><text x="164" y="38">T (best Sharpe ratio)</text>
-<circle cx="111" cy="61.3" r="1.8"/><text x="107" y="70" text-anchor="end">lowest risk</text>
-<circle cx="152" cy="68" r="1.3"/><circle cx="182" cy="54" r="1.3"/><circle cx="205" cy="74" r="1.3"/><text x="236" y="86" text-anchor="end">single stocks</text>
-<text x="5" y="81">r<tspan dy="1.5" class="sb">f</tspan></text>
-<text class="rdt" x="50" y="62" transform="rotate(-20 50 62)">lend</text><text class="rdt" x="192" y="8" text-anchor="end">borrow</text>
-<text class="rdt" x="70" y="51" transform="rotate(-20 70 51)">slope = Sharpe ratio of T</text>
-<text class="nv" x="146" y="97" text-anchor="end">risky assets only</text>
+<figure class="csf"><svg viewBox="0 0 240 98" role="img" aria-label="Expected return against standard deviation: curved frontier of risky assets, and the straight line from the risk-free rate that touches it at the tangency portfolio">
+<path class="ax" d="M22 4 V86.6 H234"/>
+<text x="232" y="95.6" text-anchor="end">risk σ →</text><text x="2" y="9">E[r]</text>
+<path class="nvl" d="M175 82.3 Q40 53.9 190 15"/>
+<path class="rd" d="M22 67.6 L225 4"/>
+<circle cx="159.5" cy="24.5" r="2.4"/><text x="164" y="33">T (best Sharpe ratio)</text>
+<circle cx="111" cy="53.3" r="1.8"/><text x="107" y="61" text-anchor="end">lowest risk</text>
+<circle cx="152" cy="59" r="1.3"/><circle cx="182" cy="47" r="1.3"/><circle cx="205" cy="64.2" r="1.3"/><text x="236" y="75" text-anchor="end">single stocks</text>
+<text x="5" y="70.2">r<tspan dy="1.5" class="sb">f</tspan></text>
+<text class="rdt" x="50" y="54" transform="rotate(-17 50 54)">lend</text><text class="rdt" x="192" y="8" text-anchor="end">borrow</text>
+<text class="rdt" x="70" y="44.5" transform="rotate(-17 70 44.5)">slope = Sharpe ratio of T</text>
+<text class="nv" x="146" y="84" text-anchor="end">risky assets only</text>
 </svg></figure>
 
-- **Does adding asset \(j\) help?** A small amount raises the Sharpe ratio if \({SR_j>\rho_{jP}\,SR_P}\) (quick test; the exam way is to compute \(\sigma_P\) as in the second-fund recipe). With \(\rho=0\), any asset with \(E[r_j]>r_f\) helps, however volatile (F23: the EM fund, \(SR=0.0625>0\)).
+### Recipe: does a second fund help?
 
-## Recipe: does a second fund help?
+**When to use it.** You hold a fund plus T-bills and a second fund is offered: "does it help?", "best mix?" (2023 final Q5, 25 points).
 
-1. Mix \(P\) of the two funds: \(E[r_P]\) and \(\sigma_P\) from the two-asset formulas.
-2. Weight \(w\) in \(P\) for the target return (formula in the box above). Risk \(=w\,\sigma_P\).
-3. Lower risk at the same target (or a higher Sharpe ratio) = better.
-4. “Find the best mix”: write the max-Sharpe problem (box above) and solve it with the tangency formula. Equal expected returns: that is the lowest-risk mix.
+> **Question (2023 final Q5).** \(r_f=5\%\). S&P fund: 10%, \(\sigma=20\%\). Emerging-markets (EM) fund: 10%, \(\sigma=80\%\) and correlation 0 with the S&P. (a) Weights and risk for 7.5% with the S&P and T-bills? (b) Does a 90/10 S&P/EM mix do better? (c) Best mix of the two funds?
 
-> **Example: second fund (F23 Q5, 25 pts).** \(r_f=5\%\); S&P 10%, \(\sigma=20\%\); EM 10%, \(\sigma=80\%\), \(\rho=0\). (a) Target 7.5% with S&P: \(w=0.5\), \(\sigma=10\%\). (b) 90/10 mix: \({\sigma_P=\sqrt{0.81(0.04)+0.01(0.64)}=19.70\%}\), \(E[r_P]=10\%\); Sharpe \(0.254>0.25\); at 7.5% \(\sigma=0.5(19.70)=9.85\%<10\%\): **it helps**. (c) Equal returns → max Sharpe = min variance: \({\min_w w^2(0.04)+(1-w)^2(0.64)}\) → \({w=0.64/0.68=94.1\%}\) S&P; then mix with T-bills to the target.
+| What you do | With the numbers |
+|---|---|
+| 1. (a) Weight in the S&P for 7.5% | \(w=(7.5-5)/(10-5)=0.5\); \(\sigma=0.5(20)=10\%\) |
+| 2. (b) The 90/10 mix (\(\rho=0\)) | \(0.9(10)+0.1(10)=10\%\); \(\sqrt{0.81(0.04)+0.01(0.64)}=19.70\%\) |
+| 3. Compare Sharpe ratios | mix \((10-5)/19.70=0.254\), S&P \((10-5)/20=0.25\) |
+| 4. 7.5% with the mix (it also earns 10%) | \(w=0.5\) again; \(\sigma=0.5(19.70)=9.85\%<10\%\) |
+| 5. (c) Lowest-risk mix | \(\Cov=0\): S&P weight \(0.64/(0.04+0.64)=94.1\%\); add T-bills for 7.5% |
+
+**Yes, EM helps although it is four times as risky: same 7.5%, less risk. Best mix: 94% S&P, 6% EM.** Step 5 works because every mix of two 10% funds earns 10%, so the best Sharpe ratio is the lowest \(\sigma\). Unequal returns: use the tangency formula.
+
+- **"Formulate the best mix"** (full marks without solving): choose \(w\) to make the mix's Sharpe ratio as large as possible, \(\max_{w}\ \dfrac{w\,E[r_1]+(1-w)E[r_2]-r_f}{\sqrt{w^2\sigma_1^2+(1-w)^2\sigma_2^2+2w(1-w)\rho\,\sigma_1\sigma_2}}\). The top is the mix's extra return, the bottom its \(\sigma\).
+- **Does a new asset help?** A small slice raises your Sharpe ratio if the asset's own \(SR\) is above \(\rho\times\) your portfolio's \(SR\) (\(\rho\) = their correlation). So with \(\rho=0\), any asset with \(E[r]>r_f\) helps, however risky it is.
 
 ## CAPM
 
-- **What it is:** the required return from market risk alone; use it as the discount rate (cost of capital).
-- In equilibrium the tangency portfolio \(T\) is the **market portfolio** \(M\). Why: everyone holds the same \(T\), and together investors hold every stock, so \(T\) must be all stocks at market weights.
+**The idea.** Everyone holds the same best portfolio \(T\) plus T-bills. Together they own every stock, so \(T\) must be the whole market \(M\). A stock is then paid only for the risk it adds to the market, which beta measures. Use the CAPM return as the discount rate (cost of capital).
 
-- **Security market line (SML, every asset):** \({E[r_i]=r_f+\beta_i\,(E[r_M]-r_f)}\). The bracket is the market risk premium. *Check whether the question gives \(E[r_M]\) or the premium.*
-- **Price today:** \(P_0=E[P_1+Div_1]/(1+E[r_i])\), \(E[r_i]\) from the SML.
-
-> **Example: cost of equity (Apple).** Regression \(\beta=1.17\), T-bill 3.7%, historical premium 8.44% → **\(3.7+1.17(8.44)=13.57\%\)**.
-
-> **Example: price from the CAPM.** \(\beta=0.4\), \(r_f=5\%\), premium 6% → \(E[r]=7.4\%\). Expected price plus dividend next year 150 → **\(P_0=150/1.074=139.66\)**. With \(\rho=0.3\), \(\sigma_M=15\%\): \({\sigma_i=0.4(0.15)/0.3=20\%}\).
-
-> **Example: the sign of \(\rho\) sets the return.** \(\sigma_i=25\%\), \(\sigma_M=20\%\), \(E[r_M]=10\%\), \(r_f=2\%\). \(\rho=0\) → \(\beta=0\) → 2%. \(\rho=0.8\) → \(\beta=1\) → 10%. \(\rho=-0.5\) → \(\beta=-0.625\) → **\(E[r]=-3\%\)**, below \(r_f\): it pays off in crashes, like insurance.
-
-- **Portfolio beta** \({\beta_P=\sum_i w_i\,\beta_i}\); \(r_f\) counts with \(\beta=0\): 60% in a stock and 40% in \(r_f\) → \(0.6\,\beta\). A short position counts with \(-\beta\).
-
-> **Example: betas from a covariance table.** \(\Cov(A,M)=0.0525\), \(\Cov(B,M)=0.0427\), \(\sigma_M^2=0.0625\) → \(\beta_A=0.84\), \(\beta_B=0.683\). 60% A + 40% \(r_f\): 0.504. 60% A + 40% B: **0.777**. B is more volatile (\(\sigma\) 35% vs 30.5%) but has the lower beta, so under the CAPM **A must earn more**.
-
-- **Capital market line (CML, efficient portfolios only):** \(E[r]=r_f+\dfrac{E[r_M]-r_f}{\sigma_M}\,\sigma\). On this line the weight in \(M\) is \({w=\sigma/\sigma_M=\beta}\) and the correlation with \(M\) is 1.
-
-> **Example: a CML portfolio.** \(r_f=6\%\), \(E[r_M]=15\%\), \(\sigma_M=20\%\). Target 16% → \(w=10/9=1.11\) in \(M\) (borrow 11%) → **\(\beta=1.11\), \(\sigma=22.2\%\), \(\rho=1\)**. Sharpe ratio \(10/22.2=0.45\), the market's \(9/20\).
+- **Beta (\(\beta\))** \({\beta_i=\Cov(r_i,r_M)/\sigma_M^2}\), the same as \({\beta_i=\rho_{iM}\,\sigma_i/\sigma_M}\). It says how much the stock moves when the market moves 1%. The market has \(\beta=1\), T-bills \(\beta=0\).
+- **Security market line (SML), every asset:** \({E[r_i]=r_f+\beta_i\,(E[r_M]-r_f)}\). The bracket is the market risk premium, the market's extra return over T-bills. *Check whether the question gives \(E[r_M]\) or the premium: \(E[r_M]=10\%\) with \(r_f=2\%\) is a premium of 8%, not 10%.*
 
 <figure class="csf"><svg viewBox="0 0 240 86" role="img" aria-label="Security market line: expected return against beta, starting at the risk-free rate and passing through the market at beta one">
 <path class="ax" d="M12 76 H234 M60 78 V4"/>
@@ -454,53 +421,63 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <circle cx="60" cy="56" r="2"/><text x="50" y="54" text-anchor="end">r<tspan dy="1.5" class="sb">f</tspan></text>
 <circle cx="150" cy="30" r="2.4"/><text x="153" y="40">M</text>
 <path class="ds" d="M150 30 V76"/><text x="150" y="85" text-anchor="middle">1</text><text x="60" y="85" text-anchor="middle">0</text>
-<circle class="rdf" cx="104" cy="26" r="2"/><text class="rdt" x="100" y="22" text-anchor="end">α &gt; 0</text>
-<circle class="rdf" cx="196" cy="42" r="2"/><text class="rdt" x="200" y="46">α &lt; 0</text>
+<circle class="rdf" cx="104" cy="26" r="2"/><text class="rdt" x="100" y="22" text-anchor="end">above: α &gt; 0</text>
+<circle class="rdf" cx="196" cy="42" r="2"/><text class="rdt" x="200" y="46">below: α &lt; 0</text>
 <text x="14" y="62">β &lt; 0</text>
 <text class="nv" x="232" y="64" text-anchor="end">slope = E[r<tspan dy="1.5" class="sb">M</tspan><tspan dy="-1.5">] − r</tspan><tspan dy="1.5" class="sb">f</tspan></text>
 <text class="nv" x="196" y="13" text-anchor="end">SML</text>
 </svg></figure>
 
+- **Portfolio beta** \({\beta_P=\sum_i w_i\,\beta_i}\), the weighted average. T-bills count with \(\beta=0\): 60% in a stock and 40% in T-bills gives \(0.6\beta\). A short position counts with \(-\beta\).
+- **Price today** \({P_0=E[P_1+Div_1]/(1+E[r_i])}\): next year's expected price plus dividend, discounted at the SML return. Example: \(\beta=0.4\), \(r_f=5\%\), premium 6% give \(E[r]=5+0.4(6)=7.4\%\), so 150 next year is worth **\(150/1.074=139.66\)** today.
+- **Capital market line (CML), only for a mix of \(M\) and T-bills:** \({E[r]=r_f+\sigma\,(E[r_M]-r_f)/\sigma_M}\). Such a mix holds \(w\) in \(M\). So its \(\beta=w(1)+(1-w)(0)=w\), its \(\sigma=w\,\sigma_M\), and its correlation with \(M\) is 1.
+
+> **Below \(r_f\)?** Can a risky asset have \(E[r]<r_f\) (2023 final Q1e)? **Yes, if \(\beta<0\).** For example, with \(\beta=-0.625\), \(r_f=2\%\) and a premium of 8%: \(2-0.625(8)=-3\%\). Investors accept it as insurance: it pays off in a crash.
+
 ## Recipe: the SML from two stocks
 
-- **Use for:** two stocks given with \(\sigma\), \(\rho\), \(E[r]\): find \(r_f\) and \(E[r_M]\) (F23 Q4, Review Q5).
+**When to use it.** Two stocks are given with \(E[r]\), \(\sigma\) and correlation with the market. Find \(r_f\) or \(E[r_M]\) (2023 final Q4, 20 points; review session Q5).
 
-1. Betas: \({\beta_i=\rho_{iM}\,\sigma_i/\sigma_M}\).
-2. Market risk premium \({=\dfrac{E[r_1]-E[r_2]}{\beta_1-\beta_2}}\).
-3. \({r_f=E[r_1]-\beta_1\times\text{premium}}\). \({E[r_M]=r_f+\text{premium}}\). Check with stock 2.
-4. If \(r_f\) is given: \(E[r_M]=r_f+\dfrac{E[r_1]-r_f}{\beta_1}\).
-5. If \(E[r_M]\) is given but not \(r_f\): solve \({E[r_1]=r_f+\beta_1(E[r_M]-r_f)}\) for \(r_f\). E.g. A 21%, \(\beta=1.6\), \(M\) 15%: \({21=r_f+1.6(15-r_f)}\) → \(r_f=5\%\).
+**The idea.** Every stock lies on the SML, and two points fix a line. Its slope is the premium, its height at \(\beta=0\) is \(r_f\).
 
-> **Check:** stock 1: 6.6%, \(\sigma=12\%\), \(\rho=0.6\). Stock 2: 5.4%, \(\sigma=24\%\), \(\rho=0.2\). \(\sigma_M=16\%\). \(\beta_1=0.45\), \(\beta_2=0.30\). Premium 8%, \(r_f=3\%\), \(E[r_M]=11\%\).
+> **Question (review session Q5).** Stock 1: 6.6%, \(\sigma=12\%\), correlation with the market 0.6. Stock 2: 5.4%, \(\sigma=24\%\), correlation 0.2. The market's \(\sigma\) is 16%. Find \(r_f\) and \(E[r_M]\).
 
-> **Example: \(E[r_M]\) when \(r_f\) is given (F23 Q4).** \(\sigma_A=20\%\), \(\rho=0.6\); \(\sigma_B=10\%\), \(\rho=0.3\); \(\sigma_M=15\%\) → \(\beta_A=0.8\), \(\beta_B=0.2\). \(r_f=2\%\), \(E[r_A]=6.8\%\) → **\({E[r_M]=2+4.8/0.8=8\%}\)**. Stock B (3.2%) agrees: \(2+1.2/0.2\).
+| What you do | With the numbers |
+|---|---|
+| 1. Beta of each stock, \(\beta=\rho\,\sigma_i/\sigma_M\) | \(0.6(12)/16=0.45\); \(0.2(24)/16=0.30\) |
+| 2. Premium = slope = rise over run | \((6.6-5.4)/(0.45-0.30)\) \(=1.2/0.15=8\%\) |
+| 3. \(r_f\) = the line at \(\beta=0\): \(E[r_1]-\beta_1\times\) premium | \(6.6-0.45(8)=3\%\) |
+| 4. \(E[r_M]=r_f+\) premium; check stock 2 | \(3+8=11\%\); \(3+0.30(8)=5.4\%\), as given |
 
-## Alpha and the two kinds of risk
+**\(r_f=3\%\) and \(E[r_M]=11\%\).**
 
-- **Alpha** \({\alpha_i=E[r_i]-\big[r_f+\beta_i(E[r_M]-r_f)\big]}\). The CAPM says \(\alpha=0\). \(\alpha>0\): above the line. Either the stock is underpriced, or it carries a risk the CAPM misses. Or it is luck: past winners tend to fall back.
-- **Why only \(\beta\) is paid:** firm-specific risk cancels out across many stocks at no cost, so no one pays you to bear it. What is left is each stock's share of market risk, and \(\beta\) measures it.
-- **Regression** \({r_i-r_f=\alpha_i+\beta_i\,(r_M-r_f)+\varepsilon_i}\). Slope = beta, intercept = alpha.
-- **Total risk** \({\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_\varepsilon^2}\): market (systematic) part + firm-specific (idiosyncratic) part. So \({\sigma_\varepsilon=\sqrt{\sigma_i^2-\beta_i^2\sigma_M^2}}\). *Subtract variances, not \(\sigma\)'s.*
+- **If \(r_f\) is given (2023 final Q4),** one stock is enough: premium \(=(E[r_1]-r_f)/\beta_1\). There stock A has \(\rho=0.6\), \(\sigma=20\%\), \(E[r]=6.8\%\), with \(\sigma_M=15\%\) and \(r_f=2\%\). So \(\beta_A=0.6(20)/15=0.8\), the premium is \((6.8-2)/0.8=6\%\) and **\(E[r_M]=8\%\)**.
+- **If \(E[r_M]\) is given but not \(r_f\),** one stock gives \({r_f=(E[r_1]-\beta_1E[r_M])/(1-\beta_1)}\).
 
-> **Example: alpha and firm-specific risk.** \(\beta=0.6\), \(E[r]=4.7\%\), \(r_f=1\%\), \(E[r_M]=8\%\) → **\({\alpha=4.7-(1+0.6\times7)=-0.5\%}\)**. \(\sigma_i=33\%\), \(\sigma_M=30\%\) → **\({\sigma_\varepsilon=\sqrt{0.1089-0.0324}=27.66\%}\)**.
+## Alpha, the two kinds of risk, and the CAPM check
 
-- In the data the line is flatter than the CAPM says, and small and “value” firms earn more than their betas explain.
+- **Alpha** \({\alpha_i=E[r_i]-\big[r_f+\beta_i(E[r_M]-r_f)\big]}\): the expected return minus what the SML asks for. The CAPM says \(\alpha=0\) for every asset. \(\alpha>0\) puts the stock above the line: it is underpriced, or it carries a risk the CAPM misses, or its past return was luck. In a regression of the stock's extra return on the market's, \(\beta\) is the slope and \(\alpha\) the intercept.
+- **Why only \(\beta\) is paid.** Firm-specific risk cancels out in a big portfolio at no cost, so no one pays you to carry it. What is left is each stock's share of market risk, and \(\beta\) measures it. So a stock with a higher \(\sigma\) can have a lower expected return.
+- **Total risk** \({\sigma_i^2=\beta_i^2\sigma_M^2+\sigma_\varepsilon^2}\): the market (systematic) part plus the firm-specific (idiosyncratic) part \(\sigma_\varepsilon\). So \({\sigma_\varepsilon=\sqrt{\sigma_i^2-\beta_i^2\sigma_M^2}}\). *Subtract variances, not \(\sigma\)'s: \(33\%-0.6(30\%)\) is wrong.*
 
-## Is this table consistent with the CAPM?
+> **Example.** \(\beta=0.6\), \(E[r]=4.7\%\), \(r_f=1\%\), \(E[r_M]=8\%\): **\(\alpha=4.7-[1+0.6(8-1)]=-0.5\%\)**. With \(\sigma_i=33\%\), \(\sigma_M=30\%\): **\(\sigma_\varepsilon=\sqrt{0.33^2-0.6^2(0.30^2)}=27.66\%\)**.
 
-- Given betas: \({(E[r_i]-r_f)/\beta_i}\) must be the same for every asset (the market premium). Then all lie on one line through \(r_f\).
-- Given \(\sigma\)'s: compute each Sharpe ratio \({(E[r]-r_f)/\sigma}\). None may beat the market's.
-- A single stock sits **on** the SML but **below** the CML (on it only if its correlation with \(M\) is 1).
+### Is a table of returns consistent with the CAPM?
 
-> **Example: consistent?** A: 9%, \(\beta=1.2\); B: 14%, \(\beta=0.7\) → **no**: the higher beta earns less. A: 11%, \(\beta=0.9\); \(M\): 12%; \(r_f=2\%\) → \({2+0.9(10)=11\%}\) → **yes**.
+- **Betas given:** compute \((E[r_i]-r_f)/\beta_i\) for each asset. It must be the same number (the premium) for all, because all lie on one line through \(r_f\).
+- **\(\sigma\)'s given:** compute each Sharpe ratio. None may beat the market's, because the market is \(T\), the portfolio with the highest Sharpe ratio.
+- A single stock sits **on** the SML but **below** the CML. Its \(\sigma\) includes firm-specific risk, which earns nothing. Only a portfolio with correlation 1 to \(M\) is on the CML.
+
+> **Consistent?** A: 9%, \(\beta=1.2\). B: 14%, \(\beta=0.7\). **No:** a higher beta must earn more, but A earns less.
 
 ## Forwards and futures
 
-- **Forward:** agree today on price \(F\) for delivery at \(T\). No cash today. Payoff at \(T\): buyer (long) \(S_T-F\), seller (short) \(F-S_T\).
-- **Short sale:** borrow a share, sell it now, buy it back later to return it. You gain if the price falls. A short forward does the same with no cash today.
-- **Price** \({F=S_0\,(1+r_f)^T}\). You can copy the forward by buying the asset now with borrowed money.
-- If the asset pays income before \(T\): \({F=(S_0-PV(\text{income}))(1+r_f)^T}\).
-- *\(F\) is not a forecast of \(S_T\).* What people expect is already in \(S_0\).
+**The idea.** A forward is a deal made today to buy or sell an asset at a later date \(T\), at a price \(F\) fixed today. No money changes hands until \(T\).
+
+- **Payoff at \(T\):** the buyer (long) gets \(S_T-F\); the seller (short) gets \(F-S_T\). \(S_T\) is the asset's price at \(T\).
+- **Short sale:** borrow a share, sell it now, and buy it back later to return it. You gain if the price falls.
+- **Forward price** \({F=S_0\,(1+r_f)^T}\), with \(S_0\) the price today, \(T\) in years, no dividends or storage costs. Why: buying the asset today with borrowed money also gets it to you at \(T\), for \(S_0(1+r_f)^T\).
+- *\(F\) is not a forecast of \(S_T\). What people expect is already in today's price \(S_0\).*
 
 | If \(F>S_0(1+r_f)^T\) | Today | At \(T\) |
 |---|---|---|
@@ -509,25 +486,28 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 | Buy the asset | \(-S_0\) | \(+S_T\) |
 | **Total** | **0** | \(F-S_0(1+r_f)^T>0\) |
 
-- If \(F\) is too low: reverse every line (buy forward, sell the asset short, lend).
+- If \(F\) is too low, reverse every line: buy forward, sell the asset short, lend \(S_0\).
 
-> **Check:** gold 2,000, \(r_f=5\%\), one year → \({F=2{,}100}\), even if analysts expect 2,200. Quoted at 2,200: borrow 2,000, buy the gold, sell it forward → **+100** at \(T\) (F23 Q1d).
+> **Question (2023 final Q1d, true/false).** Gold costs 2,000 and \(r_f=5\%\). Analysts expect 2,200 in a year, so the one-year forward price is 2,200? **False:** \(F=2{,}000(1.05)=2{,}100\). If quoted at 2,200, borrow 2,000, buy gold and sell it forward. In a year deliver it for 2,200 and repay 2,100: **+100, no risk.**
 
-> **Check (too low):** \(S_0=50\), \(r_f=5\%\), one year → \(F=52.5\). Quoted 51: buy forward, short the share, lend 50 → at \(T\) get 52.5, pay 51 → **+1.5**.
+- **Futures** are forwards traded on an exchange, with gains and losses paid daily, so there is almost no default risk. Same price.
 
-- **Futures** = forwards traded on an exchange: standard contracts, settled daily, with a clearing house, so almost no default risk. Same pricing.
 
 # Second half: hedging and options
 
 ## Calls and puts
 
-- **Call** = right to buy at \(K\): payoff \(\max(S_T-K,\,0)\). **Put** = right to sell at \(K\): payoff \(\max(K-S_T,\,0)\).
-- **At the money:** \(K=S_0\). **In the money:** exercising now would pay (call \(S>K\), put \(S<K\)). **Out of the money:** it would not.
-- **Profit** = payoff at \(T\) − premium (the price paid today) for the buyer. The seller (writer) gets the mirror image.
-- Break-even (\(C\), \(P\) = premiums paid): call \({S_T=K+C}\), put \({S_T=K-P}\).
-- European: exercise only at \(T\); American: any time. Pictures: \(S_T\) across, payoff up, dashed = zero.
+**The idea.** An option is a right, but not a duty, to trade a share at a fixed price \(K\) (the strike) on a fixed date \(T\). You pay for the right today; that price is the premium. You use the right only when it helps you, so an option never pays less than 0.
 
-> **Example: payoff and profit.** \(K=100\), premium 10 (ignore interest). Call: \(S_T=90\) → payoff 0, profit −10; \(S_T=110\) → 10, 0; \(S_T=120\) → 20, **+10**; break-even 110. Put, same \(K\) and premium: \(S_T=70\) → payoff 30, profit **+20**; \(S_T\ge100\) → 0, −10; break-even 90.
+- **Call** (the right to buy at \(K\)): payoff \({\max(S_T-K,\,0)}\), where \(S_T\) is the share price at \(T\). If the share ends above \(K\), you buy at \(K\) and gain the difference.
+- **Put** (the right to sell at \(K\)): payoff \({\max(K-S_T,\,0)}\). It pays when the share ends below \(K\).
+- **Profit** = payoff − premium. The seller (writer) gets the premium now and pays the payoff later: the buyer's line turned upside down.
+- **Break-even** (profit 0): call \(S_T=K+C\) and put \(S_T=K-P\), where \(C\) and \(P\) are the premiums.
+- **In the money** = using it now would pay. **European** options are used only at \(T\) (this page), **American** ones at any time.
+
+> **Example.** Strike 100, premium 10, no interest. A call pays 20 at \(S_T=120\): profit \(20-10=10\). At 90 it pays 0: profit −10. A put at \(S_T=70\) pays 30, profit +20. Break-even: call \(100+10=110\), put \(100-10=90\).
+
+In the pictures \(S_T\) runs across, the payoff runs up, and dashed = 0.
 
 <figure class="csf"><svg viewBox="0 0 240 46" role="img" aria-label="Payoff shapes: buy call, buy put, sell call, sell put">
 <g transform="translate(4 0)"><path class="ds" d="M2 24 H52 M26 21 V27"/><path class="nvl" d="M2 24 H26 L46 4"/><text x="26" y="33" text-anchor="middle" class="sm">K</text><text x="27" y="43" text-anchor="middle">buy call</text></g>
@@ -536,75 +516,91 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <g transform="translate(181 0)"><path class="ds" d="M2 10 H52 M26 7 V13"/><path class="rd" d="M6 30 L26 10 H50"/><text x="26" y="5" text-anchor="middle" class="sm">K</text><text x="27" y="43" text-anchor="middle">sell put</text></g>
 </svg></figure>
 
-## Option strategies (payoff shapes)
+## Option strategies (several options at once)
 
-- **Slopes add.** Stock held: +1 everywhere. A call you buy adds +1 above its strike; a put you buy adds −1 below its strike. Selling flips the sign. Level at \(S_T=0\): \(+K\) per put bought, \(-K\) per put sold. Then shift down by premiums paid, up by premiums received. Pictures: dashed = stock alone (top row), zero (bottom row).
+**When to use it.** The question names a mix (spread, straddle, butterfly) and wants its payoff, or shows a chart and asks which options make it.
 
-<figure class="csf"><svg viewBox="0 0 240 94" role="img" aria-label="Payoff shapes of six combinations">
-<g transform="translate(1 0)"><path class="ds" d="M16 27 L43 0"/><path class="nvl" d="M10 19 H24 L43 0"/><text x="39" y="36" text-anchor="middle">Protective put</text><text x="39" y="43" text-anchor="middle" class="sm">stock + put: floor at K</text></g>
-<g transform="translate(81 0)"><path class="ds" d="M32 11 L43 0"/><path class="nvl" d="M16 27 L32 11 H62"/><text x="39" y="36" text-anchor="middle">Covered call</text><text x="39" y="43" text-anchor="middle" class="sm">stock − call: capped at K</text></g>
-<g transform="translate(161 0)"><path class="ds" d="M17 29 L46 0"/><path class="nvl" d="M10 22 H24 L40 6 H62"/><text x="39" y="36" text-anchor="middle">Collar</text><text x="39" y="43" text-anchor="middle" class="sm">stock + put K₁ − call K₂</text></g>
-<g transform="translate(1 49)"><path class="ds" d="M8 22 H66"/><path class="nvl" d="M10 22 H24 L40 6 H62"/><text x="39" y="36" text-anchor="middle">Bull spread</text><text x="39" y="43" text-anchor="middle" class="sm">buy K₁ call, sell K₂</text></g>
-<g transform="translate(81 49)"><path class="ds" d="M8 6 H66"/><path class="rd" d="M10 6 H24 L40 22 H62"/><text x="39" y="36" text-anchor="middle">Bear spread</text><text x="39" y="43" text-anchor="middle" class="sm">sell K₁ call, buy K₂</text></g>
-<g transform="translate(161 49)"><path class="ds" d="M8 24 H66"/><path class="nvl" d="M17 2 L39 24 L61 2"/><text x="39" y="36" text-anchor="middle">Straddle</text><text x="39" y="43" text-anchor="middle" class="sm">buy call + put, same K</text></g>
+**The idea.** Your payoff at \(T\) is the sum of the payoffs of all the pieces. Each piece is straight lines that bend only at its strike, so the total is too. Work it out at a few prices and join the dots.
+
+**How to draw any mix.**
+1. Take \(S_T=0\), every strike, and one price above the highest strike.
+2. At each price, add up what every piece pays: + if bought, − if sold. A share pays \(S_T\).
+3. Join the dots with straight lines. For profit, move the line down by the net cost (premiums paid − received).
+
+> **Example: butterfly.** You buy a call at 20, sell two calls at 30 and buy a call at 40. They cost 5, 2 and 1. When do you make money?
+
+| \(S_T\) | +call 20 | −2 calls 30 | +call 40 | Payoff |
+|---|---|---|---|---|
+| 0 or 20 | 0 | 0 | 0 | **0** |
+| 30 | 10 | 0 | 0 | **10** |
+| 40 | 20 | −20 | 0 | **0** |
+| 50 | 30 | −40 | 10 | **0** |
+
+- Net cost \({5-2\times2+1=2}\), so profit = payoff − 2. Rising 1 for 1 from 20, the payoff reaches 2 at \(20+2=22\); falling 1 for 1 to 40, it is back at 2 at \(40-2=38\). **You make money between 22 and 38; at most \(10-2=8\), at 30.**
+
+<figure class="csf"><svg viewBox="0 0 240 68" role="img" aria-label="Butterfly: the payoff is 0 up to 20, rises to 10 at 30, falls to 0 at 40 and stays 0. The profit line is the same line 2 lower and is above zero from 22 to 38">
+<text class="nv" x="20" y="7">navy: payoff</text><text class="rdt" x="20" y="15">red: profit = payoff − 2</text>
+<path class="ax" d="M20 48 H226 M70 46 V50 M120 46 V50 M170 46 V50"/>
+<path class="rd" d="M20 56 H70 L120 16 L170 56 H220"/>
+<path class="nvl" d="M20 48 H70 L120 8 L170 48 H220"/>
+<circle class="nv" cx="70" cy="48" r="1.8"/><circle class="nv" cx="120" cy="8" r="1.8"/><circle class="nv" cx="170" cy="48" r="1.8"/><circle class="nv" cx="220" cy="48" r="1.8"/>
+<text class="nv" x="126" y="7">10</text>
+<text x="88" y="26" text-anchor="end">slope +1</text><text x="152" y="26">slope −1</text>
+<text x="40" y="44" text-anchor="middle">slope 0</text><text x="198" y="44" text-anchor="middle">slope 0</text>
+<text x="70" y="65" text-anchor="middle">20</text><text class="rdt" x="80" y="65" text-anchor="middle">22</text><text x="120" y="65" text-anchor="middle">30</text><text class="rdt" x="160" y="65" text-anchor="middle">38</text><text x="170" y="65" text-anchor="middle">40</text>
+<text x="236" y="50" text-anchor="end">S<tspan dy="1.5" class="sb">T</tspan></text>
 </svg></figure>
 
-- **Protective put:** worst value at \(T\) is \(K\); net of the premium, \(K-P\). **Straddle:** a bet on a big move either way; break-even \({K\pm(C+P)}\).
+- **Slope** = how much the payoff rises when \(S_T\) rises by 1. Left to right, the line bends **up** by 1 at a strike for each option bought there, **down** by 1 for each one sold.
+- **Reading a chart backwards.** Find where the payoff is 0. Bends on the right of that stretch are calls, bends on its left are puts. The line bends up = bought, down = sold. Then check a few prices: if the chart is always higher by the same amount, that part is cash; if the gap grows 1 for 1 with \(S_T\), it is a share.
 
-> **Example: strategy profits.** Buy a share at 100. Covered call (sell a call \(K=110\) for 4): profit \({S_T-100+4-\max(S_T-110,0)}\): \(S_T=80\) → −16; 110 → **+14**; 130 → +14 (capped).
-- **Butterfly:** buy calls at \(K_1\) and \(K_3\), sell two at \(K_2\). A bet that the price stays near \(K_2\).
+> **Example: read a chart.** The payoff is \(30-S_T\) up to 30, 0 from 30 to 40, and \(S_T-40\) above 40: slopes −1, 0, +1. It is 0 between 30 and 40. On the left, the line bends up by 1 at 30: **buy a put at 30**. On the right, it bends up by 1 at 40: **buy a call at 40**. Check: at \(S_T=0\) the put pays 30, as on the chart.
 
-> **Example: butterfly.** Calls at 20, 30, 40 cost 5, 2, 1; \(r=0\). Cost \({5-2(2)+1=2}\). Payoff peaks at 10 when \(S_T=30\) → **profit if \(22<S_T<38\)**, at most 8.
+- **Six common mixes** are below (strikes \(K_1<K_2\); dashed = share alone, or 0). **Protective put** = share + put: never below \(K\) (\(K-P\) after the premium). **Straddle** = call + put, same \(K\): a bet on a big move, break-even \({K\pm(C+P)}\).
 
-- **Chart → positions:** where the slope rises by \(n\) at \(K\), buy \(n\) options at \(K\); where it falls, sell. If the line slopes down at the far left, one option at the lowest kink is a put.
+<figure class="csf"><svg viewBox="0 0 240 91" role="img" aria-label="Payoff shapes of six combinations">
+<g transform="translate(1 0)"><path class="ds" d="M16 27 L43 0"/><path class="nvl" d="M10 19 H24 L43 0"/><text x="39" y="36" text-anchor="middle">Protective put</text><text x="39" y="43" text-anchor="middle" class="sm">share + put: floor at K</text></g>
+<g transform="translate(81 0)"><path class="ds" d="M32 11 L43 0"/><path class="nvl" d="M16 27 L32 11 H62"/><text x="39" y="36" text-anchor="middle">Covered call</text><text x="39" y="43" text-anchor="middle" class="sm">share − call: capped at K</text></g>
+<g transform="translate(161 0)"><path class="ds" d="M17 29 L46 0"/><path class="nvl" d="M10 22 H24 L40 6 H62"/><text x="39" y="36" text-anchor="middle">Collar</text><text x="39" y="43" text-anchor="middle" class="sm">share + put K₁ − call K₂</text></g>
+<g transform="translate(1 46)"><path class="ds" d="M8 22 H66"/><path class="nvl" d="M10 22 H24 L40 6 H62"/><text x="39" y="36" text-anchor="middle">Bull spread</text><text x="39" y="43" text-anchor="middle" class="sm">buy call K₁, sell call K₂</text></g>
+<g transform="translate(81 46)"><path class="ds" d="M8 6 H66"/><path class="nvl" d="M10 6 H24 L40 22 H62"/><text x="39" y="36" text-anchor="middle">Bear spread</text><text x="39" y="43" text-anchor="middle" class="sm">sell call K₁, buy call K₂</text></g>
+<g transform="translate(161 46)"><path class="ds" d="M8 24 H66"/><path class="nvl" d="M17 2 L39 24 L61 2"/><text x="39" y="36" text-anchor="middle">Straddle</text><text x="39" y="43" text-anchor="middle" class="sm">buy call + put, same K</text></g>
+</svg></figure>
 
-> **Example: read a chart.** Payoff \(30-S_T\) up to 30, flat at 0 from 30 to 40, \(S_T-40\) above. Slopes −1, 0, +1: down at the far left → **buy a put at 30**; the slope rises by 1 at 40 → **buy a call at 40**. Check the level: at \(S_T=0\) the put pays 30.
+## Hedging: why, and which way
 
-## Why firms hedge
+**The idea.** A hedge is a position that gains when your business loses, so your total moves less. In perfect markets it adds no value, because investors can spread risk themselves. It adds value when risk is costly: it avoids near-bankruptcy costs, keeps cash for good projects, and protects owners who cannot spread their risk.
 
-- With perfect markets hedging adds no value: investors can diversify themselves.
-- It adds value only when risk is costly. It avoids distress costs. It keeps cash for good projects when outside money is expensive. It protects people who cannot diversify (employees, owner-managers).
+- **First ask: do you gain or lose when the price rises?** A producer (farmer, oil firm, mine) gains, so it fears a fall. A buyer (an airline buying fuel) loses, so it fears a rise.
+- A forward or futures contract (page 3) fixes the price today, for free. It removes the bad outcomes and the good ones. An option removes only the bad ones, for the premium.
 
-> **Example: fire insurance.** Plant 15M, 10% chance of fire, rebuilding 10M, fair premium 1M: worth 14M either way. If the firm cannot raise 10M after a fire: \({0.9(15)=13.5\text{M}}\) uninsured, 14M insured → **insurance adds 0.5M**.
-
-## Which way to hedge
-
-- **Use for:** “how should X hedge?” First ask: do you gain or lose when the price rises?
-- **Hedge:** a position that gains when your business loses, so the total moves less.
-
-| You are… | Your risk | Lock in the price | Keep the upside |
+| You are… | You fear | Fix the price | Keep the upside |
 |---|---|---|---|
-| Producer, owner (long) | price falls | sell forward or futures | buy a put |
-| Buyer, user (short) | price rises | buy forward or futures | buy a call |
+| Producer | a fall | sell forward or futures | buy a put |
+| Buyer | a rise | buy forward or futures | buy a call |
 
-- A forward removes both bad and good outcomes at no cost. An option removes only the bad ones, for a premium.
-- **Collar** = cheaper protection, strikes \(K_1<K_2\). Producer: buy a put at \(K_1\), sell a call at \(K_2\). Buyer: buy a call at \(K_2\), sell a put at \(K_1\). The price you get (or pay) stays between \(K_1\) and \(K_2\).
+- **Collar** (cheaper, two strikes \(K_1<K_2\)). Producer: buy a put at \(K_1\) and pay for it by selling a call at \(K_2\). The price you get stays between \(K_1\) and \(K_2\). A buyer does the mirror: buy a call at \(K_2\), sell a put at \(K_1\).
+- *Selling a call (producer) or a put (buyer) is not a hedge. It cushions bad outcomes only by the premium and gives away the good ones.*
 
-> **Check:** producer buys a put at 90 for 4 and sells a call at 110 for 4: costs 0; revenue stays between 90 and 110.
+> **Example: farmer.** A farmer sells futures on 10,000 bushels at 5. At a price of 4 the crop brings 40,000 and the futures gain \({10{,}000\times(5-4)=10{,}000}\): total 50,000. At 6: \(60{,}000-10{,}000=50{,}000\). **Revenue is fixed at 50,000.**
 
-> **Example: futures hedge.** A farmer will harvest 10,000 bushels and sells futures on 10,000 at 5. \(S_T=4\): crop 40,000 + futures \({10{,}000(5-4)}\) = 50,000. \(S_T=6\): 60,000 − 10,000 = **50,000**. Locked in both ways.
+> **Example: forward or put?** An oil producer can sell forward at 100, or buy a put at 100 for 10. Oil ends at 70: forward 100, put \({70+30-10=90}\). Oil ends at 130: forward 100, put \({130-10=120}\). **The put gives a floor of 90 and keeps the upside.** An airline buying a call at 100 for 10 caps its cost at \(100+10=110\).
 
-- *Selling a call (producer) or a put (buyer) is not a hedge.* It protects against a bad outcome only by the premium received, and gives up the good one.
+## Recipe: "is this a hedge?" (draw it)
 
-> **Example: forward or put?** Oil producer: forward at 100, or a put at \(K=100\) for 10. \(S_T=70\): unhedged 70, forward 100, put **90** (floor \(K-P\)). \(S_T=130\): 130, 100, put **120**. The put costs 10 and keeps the upside. Airline (buyer): forward at 100 → pays 100; a call at \(K=100\) for 10 → pays \({70+10=80}\) at \(S_T=70\), at most **\(K+C=110\)**.
+**When to use it.** A firm's planned options are given: draw its revenue (or cost) and say whether it is a hedge (review Q6).
 
-<figure class="csf"><svg viewBox="0 0 240 62" role="img" aria-label="Left: producer revenue with a put at 100 bought for 10 has a floor of 90. Right: airline fuel cost with a call at 100 bought for 10 has a cap of 110">
-<path class="ax" d="M8 12 V52 H112 M132 12 V52 H236"/>
-<text x="8" y="8">producer revenue, put 100 for 10</text><text x="132" y="8">airline cost, call 100 for 10</text>
-<path class="ds" d="M8 47.5 L108 11.5 M132 47.5 L232 11.5"/>
-<path class="nvl" d="M8 34 H58 L108 16"/><text class="nv" x="10" y="31">floor 90</text>
-<path class="nvl" d="M132 43 L182 25 H232"/><text class="nv" x="200" y="32">cap 110</text>
-<text x="58" y="59" text-anchor="middle">100</text><text x="182" y="59" text-anchor="middle">100</text>
-<text x="112" y="59" text-anchor="end">S<tspan dy="1.5" class="sb">T</tspan></text><text x="236" y="59" text-anchor="end">S<tspan dy="1.5" class="sb">T</tspan></text>
-<text class="sm" x="62" y="47">dashed = unhedged</text>
-</svg></figure>
+> **Question (review Q6).** Gas is 3.00 today. A gas producer sells a call at 3 for 0.75 and buys a call at 3.5 for 0.50. Draw its revenue per unit at \(T\). Is this a hedge?
 
-## Recipe: “is this a hedge?” (draw it)
+| What you do | With the numbers |
+|---|---|
+| 1. A producer earns \(S_T\). Add each option (bought +, sold −) and the net premium received | \(S_T-\max(S_T-3,0)\) \(+\max(S_T-3.5,0)\) \(+(0.75-0.50)\) |
+| 2. Total below the low strike (no option pays) | \(S_T+0.25\) |
+| 3. Between the strikes (the sold call costs \(S_T-3\)) | \(3+0.25=3.25\) |
+| 4. Above the high strike (calls cost \(0.5\) net) | \(S_T-0.5+0.25\) \({=S_T-0.25}\) |
+| 5. Compare with \(S_T\) at the bad (low) prices | only 0.25 better |
 
-1. Start with what the firm already has: a producer receives \(S_T\) (plot revenue); a buyer pays \(S_T\) (plot cost; each option it holds subtracts its payoff).
-2. Add the slope of each option in each region between strikes. Work out the level at each strike.
-3. Shift by the net premium. Producer's revenue: + (received − paid). Buyer's cost: + (paid − received).
-4. Draw it next to the unhedged line. A real hedge lifts the **bad** outcomes: a floor for a producer, a ceiling on cost for a buyer.
+**Not a hedge:** low prices improve by only 0.25 and high prices are given away. **For a buyer the signs flip:** cost = \(S_T\) − what bought options pay + what sold ones pay + net premium paid. A real hedge puts a ceiling on that cost.
 
 <figure class="csf"><svg viewBox="0 0 240 86" role="img" aria-label="Producer's revenue against the price: unhedged, with futures, and with the two calls">
 <path class="ax" d="M30 4 V74 H232"/>
@@ -614,86 +610,65 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 <path class="ds" d="M30 74 L225 14"/><text x="196" y="13" text-anchor="end">unhedged</text>
 <path class="nvl" d="M30 54 H225"/><text class="nv" x="232" y="51" text-anchor="end">sell futures at 3: fixed</text>
 <path class="rd" d="M30 64 L95 44 H160 L225 24"/><text class="rdt" x="232" y="63" text-anchor="end">sell call 3 + buy call 3.5: not a hedge</text>
-<text x="232" y="71" text-anchor="end">price at T →</text>
+<text x="232" y="71" text-anchor="end">gas price at T →</text>
 </svg></figure>
-
-> **Check (picture):** gas price now 3.00. A producer sells a call \(K=3\) for 0.75 and buys a call \(K=3.5\) for 0.50, net +0.25. Below 3: \(S_T+0.25\). Between: 3.25. Above 3.5: \(S_T-0.25\). Low prices gain only 0.25 and the upside is given away. Not a hedge. Real hedges: sell futures, buy puts, a collar.
-
-## Put–call parity
-
-- European options, same \(K\) and \(T\): \({C+\dfrac{K}{(1+r_f)^T}=P+S_0}\). *Use \(PV(K)\), not \(K\).*
-- Both sides pay \(\max(S_T,K)\) at \(T\), so they must cost the same today. Use it to get a put price from a call price (or back).
-- If the left side costs more: sell the call, borrow \(PV(K)\), buy the put and the stock. Keep the difference today; everything cancels at \(T\). Reverse if the right side costs more.
-
-> **Example: parity arbitrage (two-step tree, next box).** \(C=6.88\), \(S_0=K=50\), \(PV(K)=50/1.04^2=46.23\). A put quoted at 4 gives \({P+S_0=54>C+PV(K)=53.11}\). Sell the put, short the stock, buy the call, lend 46.23 → **+0.89 today**. At \(T\) the positions cancel in every state.
-
-- **Synthetics:** call − put (same \(K\)) = long forward at \(K\). Stock + put = call + bond (protective put).
 
 ## Pricing on a tree: copy the option
 
-- Find \(a\) shares and \(b\) dollars in the risk-free asset (the replicating portfolio). They must pay what the option pays one step later: \({a\,S_{up}+b\,(1+r_f)=C_{up}}\) and \({a\,S_{down}+b\,(1+r_f)=C_{down}}\).
-- **Why it works:** the copy pays exactly what the option pays in both states, so it must cost the same today. If the prices differ, sell the dear one and buy the cheap one.
-- Solution: \(a=\dfrac{C_{up}-C_{down}}{S_{up}-S_{down}}\), \(b=\dfrac{C_{up}-a\,S_{up}}{1+r_f}\). **Value:** \({C_{now}=a\,S_{now}+b}\). *No \((1+r_f)\) on \(b\) in the value.*
-- Normal call: \({0\le a\le1}\), \({b\le0}\) (you borrow). Normal put: \({-1\le a\le0}\), \({b\ge0}\). A node that pays 0 both ways gives \(a=b=0\).
-- The value does not use the probability of going up, the stock's expected return, or anyone's risk preferences.
-- Use the rate for one step. Annual \(r_f\) and steps of \(\Delta t\) years: \((1+r_f)^{\Delta t}\).
+**When to use it.** A tree of share prices and an option: "price the option", "find the replicating portfolio" (2023 final Q7, review Q8: 20 points each).
 
-> **Example: one step (Intel).** \(S_0=50\) → 75 or 25, \(K=50\), \(r_f=10\%\). Call: \({75a+1.1b=25}\), \({25a+1.1b=0}\) → \(a=0.5\), \(b=-11.36\) → **\(C_0=0.5(50)-11.36=13.64\)**: buy half a share, borrow 11.36. Put: \({75a+1.1b=0}\), \({25a+1.1b=25}\) → \(a=-0.5\), \(b=34.09\) → **\(P_0=9.09\)**. Parity: \({13.64+50/1.1-50=9.09}\).
+**The idea.** Build a copy: \(a\) shares plus \(b\) dollars in the risk-free asset that pays what the option pays one step later, up or down. Two things that always pay the same must cost the same today, or you could sell the dear one, buy the cheap one and keep the difference. So the option is worth what the copy costs.
 
-<figure class="csf"><svg viewBox="0 0 240 92" role="img" aria-label="Two-period tree with four separate paths, solved from right to left">
+- **Equations** (up, then down): \({a\,S_{up}+b\,(1+r_f)=C_{up}}\) and \({a\,S_{down}+b\,(1+r_f)=C_{down}}\). \(S\) = share price, \(C\) = option value (at the end, its payoff), \(r_f\) = risk-free rate for one step (yearly rate, steps of \(\Delta t\) years: use \((1+r_f)^{\Delta t}\)).
+- **Solve:** \(a=\dfrac{C_{up}-C_{down}}{S_{up}-S_{down}}\), then \(b=\dfrac{C_{up}-a\,S_{up}}{1+r_f}\). **Value now:** \({C_{now}=a\,S_{now}+b}\). *No \((1+r_f)\) on \(b\) here: \(b\) is already today's money.*
+- **Sign check.** Call: \(a\) between 0 and 1, \(b<0\) (you borrow). Put: \(a\) between −1 and 0, \(b>0\) (you sell borrowed shares and lend). The real chance of going up and the share's expected return are never used, so a faster-rising share does not make its call worth more.
+
+> **Example: one step.** A share is 50 and will be 75 or 25. A call has strike 50; \(r_f=10\%\) per step. What is it worth?
+> 1. Payoffs \(75-50=25\) and 0. With \(1+r_f=1.1\): \(75a+1.1b=25\) and \(25a+1.1b=0\).
+> 2. \(a=\tfrac{25-0}{75-25}=0.5\); \(b=\tfrac{25-0.5\times75}{1.1}=-11.36\).
+> 3. **Value \(0.5\times50-11.36=13.64\):** buy half a share, borrow 11.36. A put at 50 (pays 0 or 25) gives \(a=-0.5\), \(b=34.09\), value **9.09**.
+
+> **Question (two steps, review Q8a).** A share is 50 and goes to 60 or 40. From 60 it goes to 72 or 50; from 40 to 50 or 32. A call has strike 50; \(r_f=4\%\) per step. What is it worth? Work from the end back.
+
+| What you do | With the numbers |
+|---|---|
+| 1. Keep all four paths apart (uu = up, up); write each end payoff | uu 72: 22; ud 50: 0; du 50: 0; dd 32: 0 |
+| 2. Up node: solve with its two end points | \(72a+1.04b=22\), \(50a+1.04b=0\): \(a=1\), \(b=-48.08\) |
+| 3. Value it with the price **at** the node (60, not 72) | \(C_{up}=60-48.08=11.92\) |
+| 4. Down node: both ends pay 0 | \(C_{down}=0\) |
+| 5. Today: solve with \(C_{up}\), \(C_{down}\) as payoffs | \(60a+1.04b=11.92\), \(40a+1.04b=0\): \(a=0.5962\), \(b=-22.93\) |
+| 6. Value today | \(0.5962\times50-22.93=\mathbf{6.88}\) |
+
+<figure class="csf"><svg viewBox="0 0 240 92" role="img" aria-label="Two-step tree with four separate paths, solved from right to left">
 <g class="ax"><path d="M30 50 L84 26 M30 50 L84 74 M108 26 L160 10 M108 26 L160 38 M108 74 L160 62 M108 74 L160 88"/></g>
 <text x="4" y="48">S₀ = 50</text><text class="nv" x="4" y="57">C₀ = 6.88</text>
 <text x="86" y="22">60</text><text class="nv" x="82" y="36">C = 11.92</text>
 <text x="86" y="70">40</text><text class="nv" x="86" y="84">C = 0</text>
-<text x="163" y="12">uu: 72 → 22</text><text x="163" y="40">ud: 50 → 0</text><text x="163" y="64">du: 50 → 0</text><text x="163" y="90">dd: 32 → 0</text>
-<text x="238" y="26" text-anchor="end">1. payoffs</text>
-<text x="120" y="54" text-anchor="middle">2. solve a, b</text>
-<text x="4" y="70">3. solve a, b</text>
+<text x="163" y="12">uu: 72 → pays 22</text><text x="163" y="40">ud: 50 → 0</text><text x="163" y="64">du: 50 → 0</text><text x="163" y="90">dd: 32 → 0</text>
+<text x="238" y="26" text-anchor="end">step 1</text>
+<text x="120" y="54" text-anchor="middle">steps 2–4</text>
+<text x="4" y="70">steps 5–6</text>
 </svg></figure>
 
-> **Example: normal call on the tree above (Review Q8a, 10 pts).** \(K=50\), \(r_f=4\%\) per step; end labels: stock price → call payoff. Up node: \({72a+1.04b=22}\), \({50a+1.04b=0}\) → \(a=1\), \(b=-48.08\), \({C_u=60-48.08=11.92}\). Down node: all payoffs 0 → \(C_d=0\). Start: \({60a+1.04b=11.92}\), \({40a+1.04b=0}\) → \(a=0.5962\), \(b=-22.93\) → **\(C_0=50a+b=6.88\)**.
+- Write out every payoff and equation: they earn most of the points, even if a number slips. *Solve each node on its own: the moves differ (×1.2 from 60, ×1.25 from 40).*
+- **Check with \(q\)** (risk-neutral probability, not the real one): \(q=\dfrac{S_{now}(1+r_f)-S_{down}}{S_{up}-S_{down}}\), value \(=\dfrac{q\,C_{up}+(1-q)\,C_{down}}{1+r_f}\). Up node \(q=\tfrac{60\times1.04-50}{72-50}=0.564\); today \(q=\tfrac{50\times1.04-40}{60-40}=0.6.\) They give 11.92 and 6.88 again. *One \(q=0.6\) everywhere gives 7.32: wrong.*
 
-1. **Two periods:** draw the stock tree. Keep all **four paths** (uu, ud, du, dd) apart and write the option's payoff at the end of each.
-2. Each \(t=1\) node: its “up” and “down” are its two end points. Solve \(a\), \(b\); then \(C=a\,S_{node}+b\), with \(S\) **at** the node (60, not 72).
-3. Start: solve again with \(C_u\), \(C_d\), \(S_u\), \(S_d\) → \(C_0=a\,S_0+b\). Show the equations: the setup earns most of the points.
 
-- *Solve node by node. The up and down steps may differ between nodes.*
-- Quick check with the risk-neutral probability \(q=\dfrac{S_{now}(1+r_f)-S_{down}}{S_{up}-S_{down}}\): value \(=\dfrac{q\,C_{up}+(1-q)\,C_{down}}{1+r_f}\). *New \(q\) at every node:* tree above \(q_u=(62.4-50)/22=0.564\) → 11.92; \(q_0=(52-40)/20=0.6\) → 6.88. *One \(q=0.6\) everywhere gives 7.32: wrong.*
+## Option facts
 
-> **Example: put on the tree above.** \(K=50\), 4% a step. Payoffs uu, ud, du 0, dd 18. Down node: \(a=-1\), \(b=48.08\) → \(P_d=8.08\). Up node: 0. Start: \(a=-0.4038\), \(b=23.30\) → **\(P_0=3.11\)**. Parity agrees: \({6.88+50/1.04^2-50=3.11}\).
-
-<figure class="csf"><svg viewBox="0 0 240 92" role="img" aria-label="The 2023 exam tree as a normal call: stock price and call value at each node, solved from right to left">
-<g class="ax"><path d="M42 50 L84 26 M42 50 L84 74 M108 26 L160 10 M108 26 L160 38 M108 74 L160 62 M108 74 L160 88"/></g>
-<text x="4" y="48">S₀ = 100</text><text class="nv" x="4" y="57">C₀ = 17.07</text>
-<text x="86" y="22">130</text><text class="nv" x="80" y="36">C = 34.76</text>
-<text x="86" y="70">85</text><text class="nv" x="86" y="84">C = 4.44</text>
-<text x="163" y="12">uu: 169 → 69</text><text x="163" y="40">ud: 110.5 → 10.5</text>
-<text x="163" y="64">du: 110.5 → 10.5</text><text x="163" y="90">dd: 72.25 → 0</text>
-<text x="4" y="12">2023 exam tree: up 30%, down 15%, K = 100</text>
-</svg></figure>
-
-> **Example: the 2023 exam tree, normal call and put (F23 Q7 tree).** \(r_f=5\%\) a step. Call, up node: \({169a+1.05b=69}\), \({110.5a+1.05b=10.5}\) → \(a=1\), \(b=-95.24\), \(C_u=34.76\). Down node: \({110.5a+1.05b=10.5}\), \({72.25a+1.05b=0}\) → \(a=0.2745\), \(b=-18.89\), \(C_d=4.44\). Start: \({130a+1.05b=34.76}\), \({85a+1.05b=4.44}\) → \(a=0.67372\), \(b=-50.306\) → **\(C_0=17.07\)**. Put: only dd pays (27.75). \(P_u=0\); \(P_d=14.68\) (\(a=-0.7255\), \(b=76.35\)); start \(a=-0.3263\), \(b=40.40\) → **\(P_0=7.77\)**. Parity: \({17.07+100/1.05^2-100=7.77}\).
-
-## American options
-
-- An American call on a stock without dividends is never exercised early: keeping it is worth more (2023 tree, up node: exercise 30 < keep 34.76).
-- An American put may be: at each node take the larger of the tree value and \(K-S\), and use that value in the step before.
-
-> **Example: American put (4% two-step tree).** At the down node (40) exercising pays 10 > 8.08, so use 10. Up node: 0. Start: \({60a+1.04b=0}\), \({40a+1.04b=10}\) → \(a=-0.5\), \(b=28.85\) → **\(P_0=3.85\)** > European 3.11.
-
-## What moves an option's value
+- **Put–call parity** (same \(K\) and \(T\)): \({C+\dfrac{K}{(1+r_f)^T}=P+S_0}\). Both sides pay the larger of \(S_T\) and \(K\) at the end, so they must cost the same today. Use it to get a put price from a call price. *Use \(PV(K)=K/(1+r_f)^T\), not \(K\).* One-step check: \({13.64+50/1.1-50=9.09}\).
+- **If parity fails,** sell the dear side and buy the cheap side. Say \(C+PV(K)\) costs more: sell the call, borrow \(PV(K)\), buy the put and the share. You keep the difference today, and everything cancels at \(T\).
 
 | When this rises | Call | Put |
 |---|---|---|
-| Stock price \(S\) | up | down |
+| Share price \(S\) | up | down |
 | Strike \(K\) | down | up |
-| Volatility \(\sigma\) | up | up |
+| Volatility \(\sigma\) (swings) | up | up |
 | Interest rate \(r_f\) | up | down |
 | Time to expiry \(T\) | up | usually up |
 
-- Volatility helps both: payoff floored at 0, so swings only add. \(r_f\) up lowers \(PV(K)\): good for a call (pays \(K\) later), bad for a put. Longer \(T\): more room to move, but a lower \(PV(K)\) for a put, hence “usually”.
+- Bigger swings help both, because the payoff cannot fall below 0. A higher \(r_f\) lowers \(PV(K)\): good for a call (you pay \(K\)), bad for a put (you receive \(K\)).
+- **American:** a call on a share without dividends is never used early, because keeping it is worth more. An American put may be used early, so it can be worth more than a European put.
+- **Shares and debt are options.** The firm's assets are worth \(V\) at \(T\) and it owes \(D\). Shareholders get \(\max(V-D,0)\), because if \(V<D\) they walk away: a call on \(V\) with strike \(D\). Lenders get \(\min(V,D)\): safe debt minus a put on \(V\) with strike \(D\). So risky debt is worth less than safe debt by that put's value.
 
-## Options hidden in other things
-
-- **Equity** (debt of face value \(D\) due at \(T\)) = a call on the firm's assets \(V\), strike \(D\): pays \(\max(V-D,0)\). **Risky debt** = safe debt − a put on \(V\), strike \(D\).
 

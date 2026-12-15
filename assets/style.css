@@ -493,6 +493,7 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
 .cs-box .csf svg { display: block; max-width: 100%; height: auto; }
 .cs-box blockquote { margin: 0.4rem 0; padding: 0.3rem 0.55rem; background: #f3f1ea; border: 0; border-left: 3px solid var(--navy); font: inherit; color: inherit; }
 .cs-box blockquote p { margin: 0; }
+.cs-box blockquote li + li { border-top: 0; padding-top: 0; }
 .cs-box code { font: 0.92em var(--mono); }
 .csf { margin: 0.4rem 0; }
 .csf svg { overflow: visible; }
@@ -528,6 +529,8 @@ figcaption { margin-top: 0.7rem; font-family: var(--sans); font-size: 0.85rem; l
   .kind-cheat .csf { margin: 1.5pt 0; break-inside: avoid; }
   .kind-cheat .cs-box blockquote { margin: 1pt 0; padding: 0.6pt 2.5pt; background: #eeece6; border-left: 1.2pt solid #0f2f52; orphans: 2; widows: 2; }
   .kind-cheat .cs-box .table-wrap { margin: 1.2pt 0; overflow: visible; }
+  .kind-cheat .cs-box blockquote li { padding: 0.2pt 0 0.2pt 1.3em; }
+  .kind-cheat .cs-box blockquote li + li { border-top: 0; }
 }
 @media screen and (min-width: 900px) {
   /* Laid out at true A4 size, exactly as printed, then scaled up to the window (script in the page sets --z and --cw). */
