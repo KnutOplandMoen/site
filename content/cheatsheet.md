@@ -187,7 +187,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 **When to use it.** "Should the firm build this project?" or "forecast next year's free cash flow". Find the cash the project brings in each year, then discount it to today.
 
-- **Free cash flow** \({FCF=(1-\tau)\,EBITDA+\tau\,Dep}\) \({-\,CapEx-\Delta WC}\): the cash left each year after taxes and new investment.
+- **Free cash flow** \({FCF=(1-\tau)\,EBITDA+\tau\,Dep}\) \({-\,CapEx-\Delta WC}\): the cash left each year after taxes and new investment. In words: tax the operating profit, add back the tax that depreciation saves, then subtract what you invest.
 - Symbols: \(\tau\) = tax rate. EBITDA = revenue minus cash costs (if you get EBIT, profit after depreciation: EBITDA = EBIT + Dep). \(Dep\) = depreciation. CapEx = money spent on machines and buildings. \(\Delta WC\) = change in working capital.
 - *Never put interest in FCF. The cost of debt is already in the discount rate (WACC box).*
 - **Include** the opportunity cost of things you already own (what you could sell or rent them for) and profit lost on your other products. **Leave out** sunk costs (money already spent that you cannot get back), overhead that does not change, and interest.
@@ -239,7 +239,7 @@ note: "Print the PDF double-sided at 100% scale on A4 paper. Red text marks a co
 
 - *"Debt is cheaper, so more debt lowers the cost of capital" is wrong. Each dollar of cheap debt makes the equity riskier, so shareholders ask more and \(r_A\) stays the same.*
 - **With taxes:** interest is paid before tax, so debt saves tax of \(\tau\,r_D\,D\) each year (the tax shield). \({V_L=V_U+PV(\text{tax shield})}\). In this course, discount the tax shield at \(r_A\): \(D/V\) is assumed to stay fixed, so the debt and its tax saving rise and fall with the firm's value.
-- **Trade-off:** more debt also raises the risk of financial distress (lost customers, legal fees). Firms borrow until the extra tax saving equals the extra expected distress cost.
+- **Trade-off:** more debt also raises the risk of financial distress (lost customers, legal fees). Firms borrow until the extra tax saving equals the extra expected distress cost. Stable firms can borrow more.
 
 ## Betas and leverage
 
@@ -317,13 +317,13 @@ In the table, \(0.585=0.65(0.9)\), \(0.875=0.35(2.5)\) and \(-5.3=-5-0.3\).
 | What you do | With the numbers |
 |---|---|
 | 1. TV sits at year 2, one year before its first cash | \(TV_2=0.585/(r-0.015)\) |
-| 2. Firm's own rate, and the TV | \({3\%+1.5(8\%)=15\%}\), \({TV_2=0.585/(0.15-0.015)=4.333}\) |
-| 3. NPV: year 1 \(\div1.15\), year 2 (\(0.575+4.333\)) \(\div1.15^2\) | \(-5.3+0.500+3.711=-1.09\) |
+| 2. Firm's own rate, and the TV | \({3\%+1.5(8\%)=15\%}\), \(TV_2=0.585/(0.15-0.015)\) \(=4.333\) |
+| 3. NPV: year 1 \(\div1.15\), year 2 \({(0.575+4.333)}\) \(\div1.15^2\) | \(-5.3+0.500+3.711=-1.09\) |
 | 4. Each \(\beta_E\) from the CAPM: \((E[r]-r_f)/\)premium | A: \({(19-3)/8=2}\); B: \({(12.6-3)/8=1.2}\) |
 | 5. Remove each one's **own** debt: \(\beta_E\cdot E/V\) | A \(0.5(2)=1.0\); B \(0.75(1.2)=0.9\) |
 | 6. Average the asset betas | \((1.0+0.9)/2=0.95\) |
 | 7. Project rate (equity only), and the TV | \({3\%+0.95(8\%)=10.6\%}\), \({TV_2=0.585/0.091=6.429}\) |
-| 8. NPV: year 1 \(\div1.106\), year 2 (\(0.575+6.429\)) \(\div1.106^2\) | \(-5.3+0.520+5.726=+0.95\) |
+| 8. NPV: year 1 \(\div1.106\), year 2 \({(0.575+6.429)}\) \(\div1.106^2\) | \(-5.3+0.520+5.726=+0.95\) |
 
 **At the firm's own 15% the NPV is −1.09M, which says reject. At the right rate, 10.6%, it is +0.95M, so build it:** the project is safer than the firm.
 
@@ -363,7 +363,7 @@ In the table, \(0.585=0.65(0.9)\), \(0.875=0.35(2.5)\) and \(-5.3=-5-0.3\).
 - **Which risky portfolio?** The one with the highest Sharpe ratio, called the tangency portfolio \(T\). Its line gives more return at every level of risk. *Not the one with the highest return or the lowest \(\sigma\).* How cautious you are changes only the split between \(T\) and T-bills, never the mix inside \(T\).
 - **Tangency mix of two risky assets.** Write \(e_i=E[r_i]-r_f\), asset \(i\)'s extra return over T-bills. Then \({w_1=\dfrac{e_1\sigma_2^2-e_2\Cov_{12}}{e_1\sigma_2^2+e_2\sigma_1^2-(e_1+e_2)\Cov_{12}}}\) and \(w_2=1-w_1\).
 
-> **Question (review session Q4, continued).** \(r_f=2\%\); ABC and PQR as above. (a) Which one stock should you combine with T-bills? (b) What is the best mix of the two, and its risk at a 6% target?
+> **Question (part (a) is review session Q4a).** \(r_f=2\%\); ABC and PQR as above. (a) Which one stock should you combine with T-bills? (b) What is the best mix of the two, and its risk at a 6% target?
 
 | What you do | With the numbers |
 |---|---|
@@ -525,7 +525,7 @@ In the pictures \(S_T\) runs across, the payoff runs up, and dashed = 0.
 **How to draw any mix.**
 1. Take \(S_T=0\), every strike, and one price above the highest strike.
 2. At each price, add up what every piece pays: + if bought, − if sold. A share pays \(S_T\).
-3. Join the dots with straight lines. For profit, move the line down by the net cost (premiums paid − received).
+3. Join the dots. For profit, move the line down by the net cost (premiums paid − received).
 
 > **Example: butterfly.** You buy a call at 20, sell two calls at 30 and buy a call at 40. They cost 5, 2 and 1. When do you make money?
 
@@ -552,11 +552,11 @@ In the pictures \(S_T\) runs across, the payoff runs up, and dashed = 0.
 </svg></figure>
 
 - **Slope** = how much the payoff rises when \(S_T\) rises by 1. Left to right, the line bends **up** by 1 at a strike for each option bought there, **down** by 1 for each one sold.
-- **Reading a chart backwards.** Find where the payoff is 0. Bends on the right of that stretch are calls, bends on its left are puts. The line bends up = bought, down = sold. Then check a few prices: if the chart is always higher by the same amount, that part is cash; if the gap grows 1 for 1 with \(S_T\), it is a share.
+- **Reading a chart backwards.** Find where the payoff is 0. Bends on the right of that stretch are calls, bends on its left are puts. The line bends up = bought, down = sold. Then check a few prices. If the chart is always higher by a fixed amount, add cash; if the gap grows 1 for 1 with \(S_T\), add a share.
 
-> **Example: read a chart.** The payoff is \(30-S_T\) up to 30, 0 from 30 to 40, and \(S_T-40\) above 40: slopes −1, 0, +1. It is 0 between 30 and 40. On the left, the line bends up by 1 at 30: **buy a put at 30**. On the right, it bends up by 1 at 40: **buy a call at 40**. Check: at \(S_T=0\) the put pays 30, as on the chart.
+> **Example: read a chart.** The payoff is \(30-S_T\) up to 30, 0 from 30 to 40, and \(S_T-40\) above 40. Left of the zero stretch the line bends up at 30: **buy a put at 30**. Right of it, it bends up at 40: **buy a call at 40**.
 
-- **Six common mixes** are below (strikes \(K_1<K_2\); dashed = share alone, or 0). **Protective put** = share + put: never below \(K\) (\(K-P\) after the premium). **Straddle** = call + put, same \(K\): a bet on a big move, break-even \({K\pm(C+P)}\).
+- **Six common mixes** (strikes \(K_1<K_2\); dashed = share alone, or 0). A protective put never falls below \(K\), or \(K-P\) after the premium. A straddle is a bet on a big move either way; break-even \({K\pm(C+P)}\).
 
 <figure class="csf"><svg viewBox="0 0 240 91" role="img" aria-label="Payoff shapes of six combinations">
 <g transform="translate(1 0)"><path class="ds" d="M16 27 L43 0"/><path class="nvl" d="M10 19 H24 L43 0"/><text x="39" y="36" text-anchor="middle">Protective put</text><text x="39" y="43" text-anchor="middle" class="sm">share + put: floor at K</text></g>
@@ -649,6 +649,8 @@ In the pictures \(S_T\) runs across, the payoff runs up, and dashed = 0.
 <text x="120" y="54" text-anchor="middle">steps 2–4</text>
 <text x="4" y="70">steps 5–6</text>
 </svg></figure>
+
+> **A put on the same tree** (strike 50) uses the same steps. Only dd pays: \(50-32=18\). Up node: both ends pay 0, so it is worth 0. Down node: \(a=\tfrac{0-18}{50-32}=-1\), \(b=\tfrac{0+50}{1.04}=48.077\), so \({P_{down}=-40+48.077=8.077}\). Today: \(a=\tfrac{0-8.077}{60-40}=-0.4038\), \(b=23.30\), so **the put is worth \(-0.4038\times50+23.30=3.11\)**.
 
 - Write out every payoff and equation: they earn most of the points, even if a number slips. *Solve each node on its own: the moves differ (×1.2 from 60, ×1.25 from 40).*
 - **Check with \(q\)** (risk-neutral probability, not the real one): \(q=\dfrac{S_{now}(1+r_f)-S_{down}}{S_{up}-S_{down}}\), value \(=\dfrac{q\,C_{up}+(1-q)\,C_{down}}{1+r_f}\). Up node \(q=\tfrac{60\times1.04-50}{72-50}=0.564\); today \(q=\tfrac{50\times1.04-40}{60-40}=0.6.\) They give 11.92 and 6.88 again. *One \(q=0.6\) everywhere gives 7.32: wrong.*
