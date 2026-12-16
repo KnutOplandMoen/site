@@ -324,6 +324,22 @@ In the table, sales are \(10\times1.2=12\), \(12\times1.2=14.4\) and \(14.4\time
 
 # Second half: portfolios, CAPM, forwards
 
+## Variance, std dev and correlation
+
+**The idea.** Variance and standard deviation say how far a return usually lands from its average. Correlation says whether two returns move together.
+
+- **Average (expected return)** \({E[r]=\sum p\,r}\): each scenario's return times its probability \(p\), added up.
+- **Variance** \({\sigma^2=\sum p\,(r-E[r])^2}\). **Standard deviation** is its square root, \({\sigma=\sqrt{\sigma^2}}\).
+- **Covariance** \({\Cov_{12}=\sum p\,(r_1-E[r_1])(r_2-E[r_2])}\).
+- **Correlation** \({\rho_{12}=\Cov_{12}/(\sigma_1\sigma_2)}\): the covariance rescaled to lie between −1 and +1.
+- **From \(n\) past returns instead:** the average is \(\bar r=\sum r/n\). For variance and covariance, add up the same products without \(p\), then divide by \(n-1\): \({\sigma^2=\sum(r-\bar r)^2/(n-1)}\).
+
+> **Question.** Boom (probability 0.5): stock 1 earns 15%, stock 2 earns 20%. Slow (0.3): −5%, 20%. Crash (0.2): −5%, −30%. Find each \(\sigma\) and the correlation.
+> 1. Averages: \(0.5(15)+0.3(-5)+0.2(-5)=5\%\) and \(0.5(20)+0.3(20)+0.2(-30)=10\%\).
+> 2. Distance from average: stock 1 \(+10,-10,-10\); stock 2 \(+10,+10,-40\).
+> 3. Variances: \(0.5(0.1)^2+0.3(0.1)^2+0.2(0.1)^2=0.01\) and \(0.5(0.1)^2+0.3(0.1)^2+0.2(0.4)^2=0.04\). So **\(\sigma_1=10\%\), \(\sigma_2=20\%\)**.
+> 4. Covariance: \(0.5(0.1)(0.1)+0.3(-0.1)(0.1)\) \(+0.2(-0.1)(-0.4)=0.01\). **Correlation: \({0.01/(0.1\times0.2)=0.5}\).**
+
 ## Portfolios of risky assets
 
 **The idea.** Each firm's own news (a fire, a lawsuit) is offset by other firms' news, so in a big portfolio it averages out. News that hits all firms together (a recession) does not. So the whole market stays risky.
